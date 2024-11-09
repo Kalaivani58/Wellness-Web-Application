@@ -1,0 +1,357 @@
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-image: url('C:\Users\HP\OneDrive\Documents\KALAI\MAARRS\Wellness app\wellnessWebUI\src\assets\media\loginBg1.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    overflow: hidden;
+    height: 100vh;  
+    margin: 0; 
+}
+input[type="password"]::-ms-reveal, /* For Edge */
+input[type="password"]::-ms-clear,  /* For Edge */
+input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
+  display: none;
+}
+.main-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 800px;
+  max-height: 500px;
+  padding: 20px;
+  margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.471); 
+  border-radius: 8px; 
+  box-shadow: 0px 4px 15px rgba(154, 154, 154, 0.253); 
+}
+.container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+  
+  h2{
+    font-weight: 500;
+    color: white;
+    font-size: 30px;
+    margin: 0;
+  }
+
+  .left-container,
+  .right-container {
+    flex: 1;
+    padding: 1.5rem;
+    width: 400px;
+  }
+
+  .right-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+  
+  .input-container {
+    position: relative;
+    width: 100%;
+    background-color: rgba(80, 79, 79, 0.44);
+    border-radius: 4px;
+  }
+  
+  .input-icon {
+    position: absolute;
+    left: 10px; 
+    top: 50%;
+    font-size: 15px;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.903);
+    /* opacity: 1; */
+  }
+  
+  .input-field {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: none;
+    background-color: transparent;
+    width: 75%;
+    color: white;
+  }
+
+  .input-field:focus{
+    outline: none;
+    color: white;
+  }
+  
+
+  .input-field::placeholder {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12px; 
+    color: #a9a9a9;
+    opacity: 1;
+}
+
+.input-field:focus::placeholder {
+  opacity: 0; 
+}
+
+.input-field:focus + .input-icon {
+  display: none; 
+}
+  
+
+.container2{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  padding: 20px;
+}
+.email-container{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+}
+
+.field .title{
+  display: flex;
+  margin-bottom: 5px;
+  font-size: 12px;
+  justify-content: flex-start;
+}
+
+  
+  .eye-icon{
+    /* color: white; */
+    font-size: 13px;
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.903);
+    /* justify-content: flex-end; */
+  }
+
+  .eye-icon:focus{
+    outline: none;
+  }
+
+  .oldpswrd{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .next{
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+    padding: 8px;
+    margin: 20px 0 0;
+    /* background: linear-gradient(90deg, #E80A20, #E5433E); */
+    background-color: #E80A20;
+    
+  }
+
+  .next:hover {
+    /* background: linear-gradient(180deg, #E5433E, #E80A20); */
+    background-color: #da0217;
+    box-shadow: 0 4px 8px rgba(174, 174, 174, 0.456);
+  }
+
+  .next:focus{
+    outline: none;
+  }
+
+  .arrow-right{
+    margin-left: 10px;
+    font-size: 14px;
+    color: white;
+    font-weight: bold;
+  }
+
+
+  .service, .policy {
+    margin: 0 5px; /* Adjust the spacing as needed */
+    color: #E5433E;
+  }
+
+  
+  
+  .options {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 13px;
+  }
+
+
+  .terms {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 13px;
+  }
+  
+
+
+  .login-button {
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(90deg, #E80A20, #E5433E);
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    padding-right: 40px; 
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .login-button .arrow-icon {
+    position: absolute;
+    top: 13px;
+    right: -25px; 
+    opacity: 0; 
+    transition: right 0.4s ease, opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .login-button .arrow-icon svg {
+    fill: white;
+    width: 1rem;
+    height: 1rem;
+  }
+  
+  .login-button:hover .arrow-icon {
+    right: 115px; 
+    opacity: 1;
+  }
+  
+  .login-button:hover {
+    background: linear-gradient(180deg, #E5433E, #E80A20);
+    box-shadow: 0 4px 8px rgba(174, 174, 174, 0.456);
+  }
+
+  .login-button:focus{
+    outline: none;
+  }
+  
+  
+  .or-divider {
+    font-weight: bold;
+    color: #888;
+    padding: 0 1rem;
+    text-align: center;
+  }
+  
+  .qr-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  p{
+    color: white;
+  }
+
+
+
+  .error {
+    color: black;
+    padding: 5px;
+    background-color: rgba(255, 253, 253, 0.907);
+    border: 2px solid #fc0019;
+    border-radius: 5px;
+    box-shadow: 0px 4px 15px #f66d7bac;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center; 
+    text-align: center;
+  }
+  
+  .error-icon {
+    color: black;
+    font-size: 14px;
+    margin-right: 8px; 
+  }
+  
+  label{
+    color: white;
+    display: flex;
+    align-items: center;
+  }
+
+  .forgot-password{
+    color: white;
+  }
+
+  .forgot-password:hover{
+    color: #E5433E;
+  }
+
+
+
+.checkbox-input {
+  display: none;
+}
+
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+}
+
+.checkbox-label::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  margin-right: 8px;
+  background-color: #fff;
+  transition: background-color 0.3s ease, border 0.3s ease;
+}
+
+.checkbox-label.checked::before {
+  background-color: #E5433E; 
+  border-color: #E5433E; 
+  content: '✓';
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  color: white; 
+}
+
+
+
+  

@@ -5,6 +5,11 @@
   text-align: center;
 }
 
+:root {
+  --md-sys-color-primary: red;
+  --md-sys-color-secondary: blue;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
