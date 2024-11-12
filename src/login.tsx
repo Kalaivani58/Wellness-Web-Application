@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './Login.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faEnvelope, faLock,faTriangleExclamation,faEye,faEyeSlash } from '@fortawesome/free-solid-svg-icons';
@@ -11,13 +12,19 @@ const Login: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [agree, setAgree] = useState(false);
   const [error, setError] = useState('');
   const [qrImage, setQrImage] = useState('');
   const [isEmailContainerVisible, setIsEmailContainerVisible] = useState(true);
   const [isPswrdContainerVisible, setIsPswrdContainerVisible] = useState(false);
   const [isOldPwsrd, setIsOldPwsrd,] = useState(false);
   const [isNewPswrd, setIsNewPswrd] = useState(false);
+  const [pswrdStrength, setPswrdStrength] = useState('');
+  const [strengthColor, setStrengthColor] = useState('');
+  const [passwordMatch, setPasswordMatch] = useState(true);
+  const [showError, setShowError] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isValidPassword, setIsValidPassword] = useState(true);
 
 
   useEffect(() => {
@@ -33,8 +40,6 @@ const Login: React.FC = () => {
 
     fetchQrImage();
   }, []);
-
-
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -94,12 +99,23 @@ const Login: React.FC = () => {
     e.preventDefault();
     if (email) {
       // console.log("emailllll");
+      // validateEmail(email);
       setIsEmailContainerVisible(false);
       setIsPswrdContainerVisible(true);
-      // setIsOldPwsrd(true);
-      setIsNewPswrd(true);
-      // validateEmail(email);
+      setIsOldPwsrd(true);
+      // setIsNewPswrd(true);
+      setError('');
+      // setIsVisible(true);
+      setTimeout(() => {
+        setIsVisible(true);
+      }, 100);
+      
+      
     } else {
+      setShowError(true);
+      // setTimeout(() => {
+      //   setShowError(true);
+      // }, 10);
       setError('Email is required');
     }
   };
@@ -121,6 +137,102 @@ const Login: React.FC = () => {
     }
   };
 
+  const createAndLogin = async (e:React.FormEvent) => {
+      e.preventDefault();
+    // Check if any fields are empty or passwords don't match
+    if (!email || !newPassword || !confirmNewPassword) {
+      setError('Please fill out all fields.');
+      console.log("error");
+      return;
+    }
+
+    if(!agree){
+      setError("Please check the terms and conditions to login");
+      return;
+    }
+
+    if(!isValidPassword){
+      setError("Please create a valid password");
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+
+    try {
+      // Make API call to create the account
+      const createResponse = await fetch('/api/create-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: newPassword }),
+      });
+
+      if (!createResponse.ok) {
+        throw new Error('Failed to create account.');
+      }
+
+      // If account creation is successful, proceed to login
+      const loginResponse = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: newPassword }),
+      });
+
+      if (!loginResponse.ok) {
+        throw new Error('Login failed.');
+      }
+
+      const loginData = await loginResponse.json();
+      console.log('Login successful:', loginData);
+      // Handle successful login (e.g., navigate or show success message)
+
+    } catch (error) {
+      console.error('Error:', (error as Error).message);
+      setError((error as Error).message);
+    }
+  };
+
+  const passwordStrength = (password: string) => {
+    const isValidPassword = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<> ])/.test(password);
+
+    if (!isValidPassword) {
+      setPswrdStrength(
+        'The password should have at least one uppercase, lowercase, number, and special character or space.'
+      );
+      setIsValidPassword(false);
+      setStrengthColor('#E5433E');
+    } else {
+      if (password.length >= 4 && password.length <= 8) {
+        setPswrdStrength('Weak');
+        setStrengthColor('#E5433E');
+      } else if (password.length >= 9 && password.length <= 12) {
+        setPswrdStrength('Medium');
+        setStrengthColor('orange');
+      } else if (password.length >= 13) {
+        setPswrdStrength('Strong');
+        setStrengthColor('green');
+      }
+    }
+  };
+
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setNewPassword(value);
+    passwordStrength(value);
+  };
+
+  const handleConfirmPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setConfirmNewPassword(value);
+
+    // Check if the confirm password matches the new password
+    setPasswordMatch(value === newPassword);
+  };
+  
+
   // const handleNext = () =>{
   //   setIsEmailContainerVisible(false);
   //   setIsPswrdContainerVisible(true);
@@ -137,7 +249,7 @@ const Login: React.FC = () => {
         <form className="login-form">
           
           {error && (
-            <p className="error">
+            <p className={`error ${error ? "show" : ""}`}>
               <FontAwesomeIcon icon={faTriangleExclamation} className='error-icon' />
               {error}
             </p>
@@ -180,12 +292,12 @@ const Login: React.FC = () => {
 
 
    <>{isPswrdContainerVisible && (
-    <div className="container2">
+    <div className={`container2 ${isVisible ? 'visible' : ''}`}>
 
         <form className="login-form">
 
           {error && (
-            <p className="error">
+            <p className={`error ${error ? "show" : ""}`}>
               <FontAwesomeIcon icon={faTriangleExclamation} className='error-icon' />
               {error}
             </p>
@@ -269,7 +381,7 @@ const Login: React.FC = () => {
                       type={showNewPassword ? 'text' : 'password'}
                       placeholder="New Password"
                       value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
+                      onChange={handlePasswordChange}
                       className="input-field"
                     />
                     <FontAwesomeIcon
@@ -278,6 +390,15 @@ const Login: React.FC = () => {
                       onClick={toggleNewPasswordVisibility}
                     />
                   </div>
+                    <p
+                      className="pswrdStrength"
+                      style={{
+                        display: pswrdStrength ? 'block' : 'none',
+                        color: strengthColor,
+                      }}
+                    >
+                      {pswrdStrength}
+                    </p>
                 </div>
 
 
@@ -289,7 +410,7 @@ const Login: React.FC = () => {
                       type={showConfirmNewPassword ? 'text' : 'password'}
                       placeholder="Confirm Password"
                       value={confirmNewPassword}
-                      onChange={(e) => setConfirmNewPassword(e.target.value)}
+                      onChange={handleConfirmPasswordChange}
                       className="input-field"
                     />
                     <FontAwesomeIcon
@@ -298,26 +419,31 @@ const Login: React.FC = () => {
                       onClick={toggleConfirmNewPasswordVisibility}
                     />
                   </div>
+                  {!passwordMatch && (
+                    <p className= "passwordMatchError">
+                      Passwords do not match.
+                    </p>
+                  )}
                 </div>
 
           <div className="terms">
-                <label className={`checkbox-label ${rememberMe ? 'checked' : ''}`}>
+                <label className={`checkbox-label ${agree ? 'checked' : ''}`}>
                   <input
                     type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
+                    checked={agree}
+                    onChange={(e) => setAgree(e.target.checked)}
                     className="checkbox-input"
                     required
                   />
                   I agree to the 
-                  <a href="#" className="service"> Terms of Services </a> 
+                  <Link to="/terms" className="service">Terms of Services</Link>
                   and 
-                  <a href="#" className="policy">Privacy Policy</a>.
+                  <a href="#" className="service">Privacy Policy</a>.
                 </label>
           </div>
           
 
-          <button type='submit' className="next" onClick={handleLogin}>
+          <button type='submit' className="next" onClick={createAndLogin}>
            Create and Log In
             <FontAwesomeIcon icon={faArrowRight} className='arrow-right' />
           </button>

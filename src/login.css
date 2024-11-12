@@ -5,7 +5,7 @@ body {
     background-position: center; 
     background-repeat: no-repeat;
     overflow: hidden;
-    height: 100vh;  
+    height: 100vh;
     margin: 0; 
 }
 input[type="password"]::-ms-reveal, /* For Edge */
@@ -19,12 +19,13 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   align-items: center;
   flex: 1;
   max-width: 800px;
-  max-height: 500px;
+  /* max-height: 600px; */
   padding: 20px;
   margin: 0 auto;
   background-color: rgba(0, 0, 0, 0.471); 
   border-radius: 8px; 
   box-shadow: 0px 4px 15px rgba(154, 154, 154, 0.253); 
+  transition: max-height 5.5s ease, max-width 6s ease;
 }
 .container {
     display: flex;
@@ -68,6 +69,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     width: 100%;
     background-color: rgba(80, 79, 79, 0.44);
     border-radius: 4px;
+    transition: box-shadow 0.3s ease;
   }
   
   .input-icon {
@@ -94,6 +96,9 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     color: white;
   }
   
+  .input-container:focus-within {
+    box-shadow: 0 0px 6px rgba(255, 255, 255, 0.684); /* Customize the shadow */
+  }
 
   .input-field::placeholder {
     font-family: 'Open Sans', sans-serif;
@@ -109,6 +114,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
 .input-field:focus + .input-icon {
   display: none; 
 }
+
   
 
 .container2{
@@ -118,7 +124,18 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   justify-content: center;
   width: 350px;
   padding: 20px;
+  opacity: 0;
+  /* transform: scale(0.98); */
+  transform: translateX(15%);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
+
+.container2.visible {
+  opacity: 1;
+  transform: translateX(0);
+  /* transform: scale(1); */
+}
+
 .email-container{
   display: flex;
   flex-direction: column;
@@ -157,8 +174,20 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   .oldpswrd{
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.7rem;
   }
+
+  .pswrdStrength, .passwordMatchError{
+    color: #E80A20;
+    display: block;
+    font-size: 12px;
+    text-align: left;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+
+
 
   .next{
     font-size: 1rem;
@@ -172,7 +201,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     margin: 20px 0 0;
     /* background: linear-gradient(90deg, #E80A20, #E5433E); */
     background-color: #E80A20;
-    
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
   }
 
   .next:hover {
@@ -193,9 +222,14 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   }
 
 
-  .service, .policy {
-    margin: 0 5px; /* Adjust the spacing as needed */
+  .service{
+    margin: 0 5px; 
     color: #E5433E;
+  }
+
+  .service:hover{
+    text-decoration: underline;
+    color: #E80A20;
   }
 
   
@@ -213,6 +247,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     justify-content: flex-start;
     align-items: center;
     font-size: 13px;
+    margin-top: 10px;
   }
   
 
@@ -286,17 +321,25 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   .error {
     color: black;
     padding: 5px;
-    background-color: rgba(255, 253, 253, 0.907);
+    background-color: rgba(255, 253, 253, 0.929);
     border: 2px solid #fc0019;
     border-radius: 5px;
-    box-shadow: 0px 4px 15px #f66d7bac;
+    /* box-shadow: 0px 4px 15px #f66d7bac; */
     font-size: 12px;
     font-weight: 500;
     display: flex;
     align-items: center; 
     text-align: center;
+    opacity: 0; 
+    /* transform: translateY(-10px); Start slightly above */
+    /* transition: opacity 0.3s ease; Smooth transition */
   }
   
+  .error.show {
+    opacity: 1; /* Fade in */
+    /* transform: translateY(0); Slide into place */
+  }
+
   .error-icon {
     color: black;
     font-size: 14px;
