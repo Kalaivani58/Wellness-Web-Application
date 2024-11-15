@@ -1,5 +1,5 @@
-body {
-    font-family: 'Open Sans', sans-serif;
+.login-container {
+    /* font-family: 'Open Sans', sans-serif; */
     background-image: url('C:\Users\HP\OneDrive\Documents\KALAI\MAARRS\Wellness app\wellnessWebUI\src\assets\media\loginBg1.png');
     background-size: cover; 
     background-position: center; 
@@ -7,6 +7,9 @@ body {
     overflow: hidden;
     height: 100vh;
     margin: 0; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 input[type="password"]::-ms-reveal, /* For Edge */
 input[type="password"]::-ms-clear,  /* For Edge */
@@ -17,15 +20,16 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 1;
+  /* flex: 1; */
   max-width: 800px;
-  /* max-height: 600px; */
+  max-height: 600px;
   padding: 20px;
-  margin: 0 auto;
-  background-color: rgba(0, 0, 0, 0.471); 
+  /* margin: 0 auto; */
+  background-color: rgb(255, 255, 255); 
+  /* backdrop-filter: blur(1px); */
   border-radius: 8px; 
   box-shadow: 0px 4px 15px rgba(154, 154, 154, 0.253); 
-  transition: max-height 5.5s ease, max-width 6s ease;
+  /* transition: max-height 5.5s ease, max-width 6s ease; */
 }
 .container {
     display: flex;
@@ -35,6 +39,8 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     margin: 0 auto;
     gap: 1rem;
   }
+
+
   
   h2{
     font-weight: 500;
@@ -87,7 +93,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     font-size: 1rem;
     border: none;
     background-color: transparent;
-    width: 75%;
+    /* width: 75%; */
     color: white;
   }
 
@@ -107,6 +113,9 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     opacity: 1;
 }
 
+input{
+  color: #585858;
+}
 .input-field:focus::placeholder {
   opacity: 0; 
 }
@@ -124,17 +133,16 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
   justify-content: center;
   width: 350px;
   padding: 20px;
-  opacity: 0;
   /* transform: scale(0.98); */
-  transform: translateX(15%);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  /* transform: translateX(15%);
+  transition: opacity 0.4s ease, transform 0.4s ease; */
 }
 
-.container2.visible {
+/* .container2.visible {
   opacity: 1;
   transform: translateX(0);
-  /* transform: scale(1); */
-}
+  /* transform: scale(1);
+} */
 
 .email-container{
   display: flex;
@@ -145,6 +153,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
 .field{
   display: flex;
   flex-direction: column;
+  margin-bottom: 10px;
 }
 
 .field .title{
@@ -155,6 +164,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
 }
 
   
+
   .eye-icon{
     /* color: white; */
     font-size: 13px;
@@ -162,7 +172,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     right: 15px;
     cursor: pointer;
     top: 50%;
-    transform: translateY(-50%);
+    /* transform: translateY(-50%); */
     color: rgba(255, 255, 255, 0.903);
     /* justify-content: flex-end; */
   }
@@ -247,7 +257,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button { /* For Chrome */
     justify-content: flex-start;
     align-items: center;
     font-size: 13px;
-    margin-top: 10px;
+    /* margin-top: 10px; */
   }
   
 

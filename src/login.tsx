@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from './theme';
 import './Login.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faEnvelope, faLock,faTriangleExclamation,faEye,faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { TextField, Button, InputAdornment, Typography, Checkbox, Link, IconButton,Alert } from '@mui/material';
+import { ArrowBack , Visibility, VisibilityOff } from '@mui/icons-material';
 
+console.log("login");
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -14,19 +16,22 @@ const Login: React.FC = () => {
   const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false);
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [agreeError, setAgreeError] = useState('');
   const [qrImage, setQrImage] = useState('');
   const [isEmailContainerVisible, setIsEmailContainerVisible] = useState(true);
   const [isPswrdContainerVisible, setIsPswrdContainerVisible] = useState(false);
   const [isOldPwsrd, setIsOldPwsrd,] = useState(false);
   const [isNewPswrd, setIsNewPswrd] = useState(false);
-  const [pswrdStrength, setPswrdStrength] = useState('');
-  const [strengthColor, setStrengthColor] = useState('');
+  const [isErrorAlert, setIsErrorAlert] = useState(false);
   const [passwordMatch, setPasswordMatch] = useState(true);
-  const [showError, setShowError] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isValidPassword, setIsValidPassword] = useState(true);
-
-
+  // const [showError, setShowError] = useState(false);
+  // const [isVisible, setIsVisible] = useState(false);
+  const [isPasswordValid, setIsPasswordValid] = useState(true);
+  const [isEmailNotRegistered, setIsEmailNotRegistered] = useState(false);
+  const [emailValidationError, setEmailValidationError] = useState('');
+  const [passwordPageError, setPasswordPageError] = useState('');
+  
   useEffect(() => {
     const fetchQrImage = async () => {
       try {
@@ -48,7 +53,7 @@ const Login: React.FC = () => {
   const toggleNewPasswordVisibility = () => {
     setShowNewPassword(!showNewPassword);
   };
-  const toggleConfirmNewPasswordVisibility = () => {
+  const toggleConfirmPasswordVisibility = () => {
     setShowConfirmNewPassword(!showConfirmNewPassword);
   };
 
@@ -56,7 +61,7 @@ const Login: React.FC = () => {
   const validateEmail = async (email: string) => {
     const emailPattern = /^(?!.*\.\.)[a-zA-Z0-9!#$%&'*+/=?^_{|}~-]+([.][a-zA-Z0-9!#$%&'*+/=?^_{|}~-]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
   
-
+    
     if (emailPattern.test(email)) {
       try {
         const response = await fetch('https://example.com/api/check-email', {
@@ -70,27 +75,36 @@ const Login: React.FC = () => {
         const data = await response.json();
   
         if (response.ok) {
-          setError(''); 
+          setEmailError(''); 
           setIsPswrdContainerVisible(true);
           setIsOldPwsrd(true);
         } else {
           switch (data.code) {
-            case 404:
-              setError(data.message);
+            case 1001:
+              setEmailError('');
+              setEmailValidationError(data.message);
+              setIsEmailNotRegistered(true);
               break;
-            case 401:
+            case 1002:
               // setError(data.message);
+              setEmailError('');
+              setIsPswrdContainerVisible(true);
               setIsNewPswrd(true);
               break;
             default:
-              setError('Unexpected error occurred');
+              setEmailError('');
+              setEmailValidationError("Unexpected error");
+              setIsEmailNotRegistered(true);
           }
         }
       } catch (error) {
-        setError('Failed to validate email'); 
+        setEmailError('');
+        setEmailValidationError("Failed to validate email");
+        setIsEmailNotRegistered(true);
       }
     } else {
-      setError('Please enter a valid email'); 
+      // console.log('email')
+      setEmailError('Please enter a valid email'); 
     }
   };
 
@@ -98,42 +112,69 @@ const Login: React.FC = () => {
   const handleEmailChange = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setPassword('');
+      setIsErrorAlert(false);
+      setAgree(false);
+      setPasswordMatch(true);
       // console.log("emailllll");
-      // validateEmail(email);
-      setIsEmailContainerVisible(false);
-      setIsPswrdContainerVisible(true);
-      setIsOldPwsrd(true);
+      validateEmail(email);
+      // setIsEmailContainerVisible(false);
+      // setIsPswrdContainerVisible(true);
+      // setIsOldPwsrd(true);
       // setIsNewPswrd(true);
-      setError('');
-      // setIsVisible(true);
-      setTimeout(() => {
-        setIsVisible(true);
-      }, 100);
+      // setError('');
+      // setEmailError('');
       
       
     } else {
-      setShowError(true);
+      // setShowError(true);
       // setTimeout(() => {
       //   setShowError(true);
       // }, 10);
-      setError('Email is required');
+      setEmailError('Email is required');
     }
   };
 
-  const handleLogin = (e:React.FormEvent) => {
-    e.preventDefault();
-    // console.log("errorrrrrr");
 
-    if (!email || !password) {
-      setError('Please enter both email and password.');
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+  
+    if (!password) {
+      setError('Please enter the password.');
       return;
     }
-
-    if (email === 'test@example.com' && password === 'password') {
-      console.log('Login successful');
-      setError('');
-    } else {
-      setError('Invalid email or password.');
+  
+    try {
+      const response = await fetch('/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+  
+      const data = await response.json();
+  
+      if (response.ok && data.status.code === 200) {
+        console.log('Login successful');
+        setIsErrorAlert(false);
+        setPasswordPageError('');
+      } else if (data.status.code === 1005) {
+        setIsErrorAlert(true);
+        setPasswordPageError('Password incorrect');
+      } else {
+        setIsErrorAlert(true);
+        setPasswordPageError('Unexpected error occurred');
+      }
+    } catch (error) {
+      // console.error('Login failed:', error);
+      setIsErrorAlert(true);
+      setPasswordPageError('Login failed');
     }
   };
 
@@ -147,17 +188,20 @@ const Login: React.FC = () => {
     }
 
     if(!agree){
-      setError("Please check the terms and conditions to login");
+      setAgreeError("Please check the terms and conditions to login");
       return;
     }
 
-    if(!isValidPassword){
-      setError("Please create a valid password");
+    if(!isPasswordValid){
+      setError(
+        'The password should have at least one uppercase, lowercase, number, and special character or space.'
+      );
       return;
     }
 
     if (newPassword !== confirmNewPassword) {
-      setError('Passwords do not match.');
+      setPasswordMatch(false);
+      console.log('checked');
       return;
     }
 
@@ -171,7 +215,9 @@ const Login: React.FC = () => {
       });
 
       if (!createResponse.ok) {
-        throw new Error('Failed to create account.');
+        setIsErrorAlert(true);
+        setPasswordPageError('Failed to create account');
+        return;
       }
 
       // If account creation is successful, proceed to login
@@ -182,7 +228,8 @@ const Login: React.FC = () => {
       });
 
       if (!loginResponse.ok) {
-        throw new Error('Login failed.');
+        setIsErrorAlert(true);
+        setPasswordPageError('Login failed');
       }
 
       const loginData = await loginResponse.json();
@@ -190,8 +237,9 @@ const Login: React.FC = () => {
       // Handle successful login (e.g., navigate or show success message)
 
     } catch (error) {
-      console.error('Error:', (error as Error).message);
-      setError((error as Error).message);
+      // console.error('Error:', (error as Error).message);
+      setIsErrorAlert(true);
+      setPasswordPageError((error as Error).message);
     }
   };
 
@@ -199,22 +247,14 @@ const Login: React.FC = () => {
     const isValidPassword = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<> ])/.test(password);
 
     if (!isValidPassword) {
-      setPswrdStrength(
+      setError(
         'The password should have at least one uppercase, lowercase, number, and special character or space.'
       );
-      setIsValidPassword(false);
-      setStrengthColor('#E5433E');
+      setIsPasswordValid(false);
+      // setStrengthColor('#E5433E');
     } else {
-      if (password.length >= 4 && password.length <= 8) {
-        setPswrdStrength('Weak');
-        setStrengthColor('#E5433E');
-      } else if (password.length >= 9 && password.length <= 12) {
-        setPswrdStrength('Medium');
-        setStrengthColor('orange');
-      } else if (password.length >= 13) {
-        setPswrdStrength('Strong');
-        setStrengthColor('green');
-      }
+      setIsPasswordValid(true);
+      setError('');
     }
   };
 
@@ -222,6 +262,7 @@ const Login: React.FC = () => {
     const value = e.target.value;
     setNewPassword(value);
     passwordStrength(value);
+    // console.log("pswrd strngth");
   };
 
   const handleConfirmPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -233,239 +274,314 @@ const Login: React.FC = () => {
   };
   
 
-  // const handleNext = () =>{
-  //   setIsEmailContainerVisible(false);
-  //   setIsPswrdContainerVisible(true);
-  // }
+
 
   return (
-    <div className="main-container">
-      <h2>Welcome, Back!</h2>
 
-      <>
-      {isEmailContainerVisible && (
-      <div className="container">
-      <div className="left-container">
-        <form className="login-form">
-          
-          {error && (
-            <p className={`error ${error ? "show" : ""}`}>
-              <FontAwesomeIcon icon={faTriangleExclamation} className='error-icon' />
-              {error}
-            </p>
-          )}
+  <ThemeProvider theme={theme}>
+
+  <div className="login-container">
+      <div className="main-container" style={{ fontFamily: 'Roboto, sans-serif', position:'relative' }}>
+      <>{!isEmailContainerVisible && (
+             <div style={{ position: 'absolute', top: '15px', left: '15px' }}>
+             <ArrowBack
+               onClick={() => {
+                 // Define the back action to show the email container and adjust other states
+                 setIsEmailContainerVisible(true);
+                 setIsPswrdContainerVisible(false);
+                 setIsOldPwsrd(false);
+                 setIsNewPswrd(false);
+               }}
+               style={{
+                 cursor: 'pointer',
+                 fontSize: '24px', // Adjust the size as needed
+                 color:'#000'
+               }}
+             />
+           </div>
+      )}
+      </>
+      <Typography variant="h4" style={{color:'#000'}}>
+        Login
+      </Typography>
 
 
-        <div className="email-container">
-          <div className="field">
-            <p className='title'>Email</p>
-            <div className="input-container">
-              <FontAwesomeIcon icon={faEnvelope} className="input-icon" />
-              <input
-                type="email"
-                placeholder="example@gmail.com"
-                value={email}
-                // onChange={handleEmailChange}
-                onChange={(e) => setEmail(e.target.value)}
-                className="input-field"
-              />
+    <>
+    {isEmailContainerVisible && (
+            <div className="container">
+            <div className="left-container">
+              <form className="login-form">
+              <>{isEmailNotRegistered && (
+                <Alert severity="error" style={{marginBottom:'0.5rem', padding:'1px 10px'}}>
+                  {emailValidationError}
+                </Alert>
+              )}
+              </>
+                <div className="field">
+                  <TextField
+                    type="email"
+                    placeholder="Enter email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    label="Email Address"
+                    variant="outlined"
+                    fullWidth
+                    required
+                    error={!!emailError}
+                    helperText={emailError} 
+                    // slotProps={{
+                    //   input: {
+                    //     startAdornment: (
+                    //       <InputAdornment position="start">
+                    //         <EmailIcon />
+                    //       </InputAdornment>
+                    //     ),
+                    //   },
+                    // }}
+                  />
+                </div>
+                <Button
+                  variant="contained"
+                  color="primary"
+                  onClick={handleEmailChange}
+                  fullWidth
+                  style={{ marginTop: '1rem' }}
+                >
+                  Next
+                </Button>
+              </form>
             </div>
-          </div>
-          <button className="next" onClick={handleEmailChange}>
-            Next
-            <FontAwesomeIcon icon={faArrowRight} className='arrow-right' />
-          </button>
-        </div>
-  
-        </form>
+    
+    
+            <div className="right-container">
+              {/* QR code loading */}
+              {/* <img src={qrImage} alt="QR Code for login" className="qr-image" /> */}
+              {/* Example placeholder */}
+              <Typography style={{color:'black'}}>Loading QR...</Typography>
+            </div>
       </div>
-
-      <div className="or-divider">(OR)</div>
-
-      <div className="right-container">
-        {qrImage ? <img src={qrImage} alt="QR Code for login" className="qr-image" /> : <p>Loading QR...</p>}
-      </div>
-    </div>
-   )}
+    )}
     </>
 
 
+    <>{isPswrdContainerVisible && (
 
-   <>{isPswrdContainerVisible && (
-    <div className={`container2 ${isVisible ? 'visible' : ''}`}>
+        <div className="container2">
+        {/* <form className="login-form"> */}
+        <>
+        {isErrorAlert && (
+              <Alert severity="error" style={{marginBottom:'2rem', padding:'1px 10px', width:'95%'}}>
+                {passwordPageError}
+              </Alert>
+        )}
+        </>
 
-        <form className="login-form">
-
-          {error && (
-            <p className={`error ${error ? "show" : ""}`}>
-              <FontAwesomeIcon icon={faTriangleExclamation} className='error-icon' />
-              {error}
-            </p>
-          )}
-   
-
-          <div className="field">
-            <p className='title'>Email</p>
-            <div className="input-container">
-              <FontAwesomeIcon icon={faEnvelope} className="input-icon" />
-              <input
-                type="email"
-                // placeholder="example@gmail.com"
-                value={email}
-                // onChange={handleEmailChange}
-                onChange={(e) => setEmail(e.target.value)}
-                className="input-field"
-              />
-            </div>
-          </div>
 
           <>{isOldPwsrd && (
-            <div className="oldpswrd">
 
+            <form className="login-form">
             <div className="field">
-                  <p className="title">Password</p>
-                  <div className="input-container">
-                    <FontAwesomeIcon icon={faLock} className="input-icon" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      placeholder="Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="input-field"
-                    />
-                    <FontAwesomeIcon
-                      icon={showPassword ? faEye : faEyeSlash}
-                      className="eye-icon"
-                      onClick={togglePasswordVisibility}
-                    />
-                  </div>
-                </div>
-          
-
-          <div className="options">
-            <a href="#" className="forgot-password">Forget Password?</a>
-          </div>
-
-          
-
-          <button type='submit' className="next" onClick={handleLogin}>
-            Log In
-            <FontAwesomeIcon icon={faArrowRight} className='arrow-right' />
-          </button>
-            </div>
-          )}
-          </>
-
-
-          <>{isNewPswrd && (
-            <div className="oldpswrd">
-                        {/* <div className="field">
-            <p className="title">Password</p>
-            <div className="input-container">
-            <FontAwesomeIcon icon={faLock} className="input-icon"/>
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input-field"
-            />
-          </div>
-          </div> */}
-
-                <div className="field">
-                  <p className="title">New Password</p>
-                  <div className="input-container">
-                    <FontAwesomeIcon icon={faLock} className="input-icon" />
-                    <input
-                      type={showNewPassword ? 'text' : 'password'}
-                      placeholder="New Password"
-                      value={newPassword}
-                      onChange={handlePasswordChange}
-                      className="input-field"
-                    />
-                    <FontAwesomeIcon
-                      icon={showNewPassword ? faEye : faEyeSlash}
-                      className="eye-icon"
-                      onClick={toggleNewPasswordVisibility}
-                    />
-                  </div>
-                    <p
-                      className="pswrdStrength"
-                      style={{
-                        display: pswrdStrength ? 'block' : 'none',
-                        color: strengthColor,
-                      }}
-                    >
-                      {pswrdStrength}
-                    </p>
-                </div>
-
-
-                <div className="field">
-                  <p className="title">Confirm Password</p>
-                  <div className="input-container">
-                    <FontAwesomeIcon icon={faLock} className="input-icon" />
-                    <input
-                      type={showConfirmNewPassword ? 'text' : 'password'}
-                      placeholder="Confirm Password"
-                      value={confirmNewPassword}
-                      onChange={handleConfirmPasswordChange}
-                      className="input-field"
-                    />
-                    <FontAwesomeIcon
-                      icon={showConfirmNewPassword ? faEye : faEyeSlash}
-                      className="eye-icon"
-                      onClick={toggleConfirmNewPasswordVisibility}
-                    />
-                  </div>
-                  {!passwordMatch && (
-                    <p className= "passwordMatchError">
-                      Passwords do not match.
-                    </p>
-                  )}
-                </div>
-
-          <div className="terms">
-                <label className={`checkbox-label ${agree ? 'checked' : ''}`}>
-                  <input
-                    type="checkbox"
-                    checked={agree}
-                    onChange={(e) => setAgree(e.target.checked)}
-                    className="checkbox-input"
-                    required
+                  <TextField
+                    type="email"
+                    placeholder="example@gmail.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    label="Email Address"
+                    variant="outlined"
+                    fullWidth
+                    disabled
                   />
-                  I agree to the 
-                  <Link to="/terms" className="service">Terms of Services</Link>
-                  and 
-                  <a href="#" className="service">Privacy Policy</a>.
-                </label>
-          </div>
-          
-
-          <button type='submit' className="next" onClick={createAndLogin}>
-           Create and Log In
-            <FontAwesomeIcon icon={faArrowRight} className='arrow-right' />
-          </button>
+                </div>
+            <div className="field">
+              <TextField
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                label="Password"
+                variant="outlined"
+                fullWidth
+                error={Boolean(error)}
+                helperText={error} 
+                slotProps={{
+                  input: {
+                    // startAdornment: (
+                    //   <InputAdornment position="start">
+                    //     <LockIcon />
+                    //   </InputAdornment>
+                    // ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton onClick={togglePasswordVisibility} edge="end">
+                          {showPassword ? <Visibility /> : <VisibilityOff />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+              />
             </div>
+
+            <div className="options">
+              <Typography variant="body2" color="primary" style={{ cursor: 'pointer' }}>
+                Forget Password?
+              </Typography>
+            </div>
+
+            <Button
+              type="submit"
+              variant="contained"
+              color="primary"
+              fullWidth
+              onClick={handleLogin}
+              style={{ marginTop: '1rem' }}
+            >
+              Log In
+            </Button>
+            </form>
           )}
           </>
 
-          {/* <button type="submit" className="login-button">
-            Log In
-            <span className="arrow-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                <path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/>
-              </svg>
-            </span>
-          </button> */}
-        </form>
-    </div>
 
-   )}
-   </>
+          <>{isNewPswrd &&(
+
+
+            <form className="login-form">
+            
+              <div className="field">
+                  <TextField
+                    type="email"
+                    placeholder="example@gmail.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    label="Email Address"
+                    variant="outlined"
+                    fullWidth
+                    disabled
+                    // slotProps={{
+                    //   input: {
+                    //     startAdornment: (
+                    //       <InputAdornment position="start">
+                    //         <EmailIcon />
+                    //       </InputAdornment>
+                    //     ),
+                    //   },
+                    // }}
+                  />
+                </div>
+            <div className="field">
+                <TextField
+                  type={showNewPassword ? 'text' : 'password'}
+                  placeholder="New Password"
+                  value={newPassword}
+                  onChange={handlePasswordChange}
+                  label="New Password"
+                  variant="outlined"
+                  fullWidth
+                  error={Boolean(error)}
+                  helperText={error}
+                  slotProps={{
+                    input: {
+                      // startAdornment: (
+                      //   <InputAdornment position="start">
+                      //     <LockIcon />
+                      //   </InputAdornment>
+                      // ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton onClick={toggleNewPasswordVisibility} edge="end">
+                            {showNewPassword ? <Visibility /> : <VisibilityOff />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                />
+              </div>
+
+              <div className="field">
+                <TextField
+                  type={showConfirmNewPassword ? 'text' : 'password'}
+                  placeholder="Confirm Password"
+                  value={confirmNewPassword}
+                  onChange={handleConfirmPasswordChange}
+                  label="Confirm Password"
+                  variant="outlined"
+                  fullWidth
+                  slotProps={{
+                    input: {
+                      // startAdornment: (
+                      //   <InputAdornment position="start">
+                      //     <LockIcon />
+                      //   </InputAdornment>
+                      // ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton onClick={toggleConfirmPasswordVisibility} edge="end">
+                            {showConfirmNewPassword ? <Visibility /> : <VisibilityOff />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                  error={!passwordMatch}
+                  helperText={!passwordMatch ? "Passwords do not match." : ""}
+                />
+              </div>
+
+              <div className="terms">
+                <Checkbox
+                  checked={agree}
+                  onChange={(e) => setAgree(e.target.checked)}
+                  required
+                  color="primary"
+                  style={{padding:"0px" ,paddingRight:"9px"}}
+                />
+                <Typography variant="body2" style={{color:'#838383'}}>
+                  I agree to the{' '}
+                  <Link href="/terms" underline="hover" style={{color:'#000'}}>
+                    Terms of Service
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="#" underline="hover" style={{color:'#000'}}>
+                    Privacy Policy
+                  </Link>.
+                </Typography>
+              </div>
+              {/* Display error message */}
+              {!agree && (
+                <Typography variant="body2" color="error" style={{ color:'#d32f2f',fontSize:'0.75rem' }}>
+                  {agreeError}
+                </Typography>
+              )}
+
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                fullWidth
+                onClick={createAndLogin}
+                style={{ marginTop: '1rem' }}
+              >
+                Log In
+                
+              </Button>
+            </form>
+          )}
+          </>
+
+
+
+        {/* </form> */}
+        </div>
+    )}
+    </>
 
     </div>
+  </div>
+  </ThemeProvider>
+  
+
   );
 };
 

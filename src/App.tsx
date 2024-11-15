@@ -4,6 +4,8 @@ import './App.css';
 import Login from './login';
 import TermsOfService from './terms';
 
+
+console.log("app");
 const App: React.FC = () => {
   return (
     <BrowserRouter>
