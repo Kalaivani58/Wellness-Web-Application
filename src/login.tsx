@@ -1,50 +1,88 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './theme';
-import './Login.css';
-import { TextField, Button, InputAdornment, Typography, Checkbox, Link, IconButton,Alert } from '@mui/material';
+import CustomAlert from './common-components/customAlert';
+import './login.css';
+import { TextField, Button, InputAdornment, Typography, Checkbox, Link, IconButton} from '@mui/material';
 import { ArrowBack , Visibility, VisibilityOff } from '@mui/icons-material';
 
 console.log("login");
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false);
-  const [agree, setAgree] = useState(false);
-  const [error, setError] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [agreeError, setAgreeError] = useState('');
-  const [qrImage, setQrImage] = useState('');
-  const [isEmailContainerVisible, setIsEmailContainerVisible] = useState(true);
-  const [isPswrdContainerVisible, setIsPswrdContainerVisible] = useState(false);
   const [isOldPwsrd, setIsOldPwsrd,] = useState(false);
   const [isNewPswrd, setIsNewPswrd] = useState(false);
-  const [isErrorAlert, setIsErrorAlert] = useState(false);
   const [passwordMatch, setPasswordMatch] = useState(true);
-  // const [showError, setShowError] = useState(false);
-  // const [isVisible, setIsVisible] = useState(false);
   const [isPasswordValid, setIsPasswordValid] = useState(true);
-  const [isEmailNotRegistered, setIsEmailNotRegistered] = useState(false);
-  const [emailValidationError, setEmailValidationError] = useState('');
-  const [passwordPageError, setPasswordPageError] = useState('');
-  
+  const [oldPswrdError, setOldPswrdError] = useState('');
+  const [newPswrdError, setNewPswrdError] = useState('');
+  const [agree, setAgree] = useState(false);
+  const [agreeError, setAgreeError] = useState('');
+  const [qrImage, setQrImage] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [isEmailContainerVisible, setIsEmailContainerVisible] = useState(true);
+  const [isPswrdContainerVisible, setIsPswrdContainerVisible] = useState(false);
+  const [isForgetPassword, setIsForgetPassword] = useState(false);
+  const [isFirstTime, setIsFirstTime] = useState(true);
+  const [otp, setOtp] = useState('');
+  const [otpError, setOtpError] = useState('');
+  const [timer, setTimer] = useState(60); 
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<'error' | 'warning' | 'info' | 'success'>('error');
+  const [isForgetPasswordDisabled, setIsForgetPasswordDisabled] = useState(false);
+  const navigate = useNavigate();
+
+  // useEffect(() => {
+  //   const fetchQrImage = async () => {
+  //     try {
+  //       const response = await fetch("http://127.0.0.1:8000/generate-qr");
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch QR image");
+  //       }
+  //       const blob = await response.blob();
+  //       const qrImageUrl = URL.createObjectURL(blob);
+  //       setQrImage(qrImageUrl);
+  //     } catch (error) {
+  //       console.error("Failed to load QR image", error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchQrImage();
+  // }, []);
+
+
   useEffect(() => {
     const fetchQrImage = async () => {
       try {
-        const response = await fetch('https://example.com/api/qr-code');
-        const data = await response.json();
-        setQrImage(data.qrImageUrl);
+        setLoading(true); 
+        const response = await fetch("http://127.0.0.1:8000/generate-qr");
+        if (!response.ok) {
+          throw new Error("Failed to fetch QR image");
+        }
+        const blob = await response.blob();
+        const qrImageUrl = URL.createObjectURL(blob);
+        setQrImage(qrImageUrl); 
       } catch (error) {
         console.error("Failed to load QR image", error);
+        setQrImage(null); 
       }
     };
-
+  
     fetchQrImage();
   }, []);
+  
+
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -64,7 +102,7 @@ const Login: React.FC = () => {
     
     if (emailPattern.test(email)) {
       try {
-        const response = await fetch('https://example.com/api/check-email', {
+        const response = await fetch('http://127.0.0.1:8000/check-email', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -74,33 +112,37 @@ const Login: React.FC = () => {
   
         const data = await response.json();
   
-        if (response.ok) {
-          setEmailError(''); 
-          setIsPswrdContainerVisible(true);
-          setIsOldPwsrd(true);
-        } else {
-          switch (data.code) {
-            case 1001:
-              setEmailError('');
-              setEmailValidationError(data.message);
-              setIsEmailNotRegistered(true);
-              break;
-            case 1002:
-              // setError(data.message);
-              setEmailError('');
-              setIsPswrdContainerVisible(true);
-              setIsNewPswrd(true);
-              break;
-            default:
-              setEmailError('');
-              setEmailValidationError("Unexpected error");
-              setIsEmailNotRegistered(true);
-          }
+        switch (data.status.code) {
+          case 1000: 
+            setIsEmailContainerVisible(false);
+            setEmailError('');
+            setIsPswrdContainerVisible(true);
+            setIsOldPwsrd(true); 
+            break;
+          case 1001: 
+            setEmailError('');
+            setIsAlertVisible(true);
+            setAlertSeverity('error');
+            setAlertMessage(data.status.message);
+            break;
+          case 1002: 
+            setEmailError('');
+            setIsEmailContainerVisible(false);
+            setIsPswrdContainerVisible(true);
+            setIsNewPswrd(true);
+            break;
+          default:
+            setEmailError('');
+            setIsAlertVisible(true);
+            setAlertSeverity('error');
+            setAlertMessage("Unexpected error occurred.");
         }
       } catch (error) {
         setEmailError('');
-        setEmailValidationError("Failed to validate email");
-        setIsEmailNotRegistered(true);
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage("Failed to validate email");
+
       }
     } else {
       // console.log('email')
@@ -112,27 +154,14 @@ const Login: React.FC = () => {
   const handleEmailChange = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
-      setNewPassword('');
-      setConfirmNewPassword('');
-      setPassword('');
-      setIsErrorAlert(false);
-      setAgree(false);
-      setPasswordMatch(true);
-      // console.log("emailllll");
-      validateEmail(email);
+      validateEmail(email);      
       // setIsEmailContainerVisible(false);
       // setIsPswrdContainerVisible(true);
       // setIsOldPwsrd(true);
       // setIsNewPswrd(true);
-      // setError('');
+      // setIsForgetPassword(true);
       // setEmailError('');
-      
-      
     } else {
-      // setShowError(true);
-      // setTimeout(() => {
-      //   setShowError(true);
-      // }, 10);
       setEmailError('Email is required');
     }
   };
@@ -142,12 +171,12 @@ const Login: React.FC = () => {
     e.preventDefault();
   
     if (!password) {
-      setError('Please enter the password.');
+      setOldPswrdError('Please enter the password.');
       return;
     }
   
     try {
-      const response = await fetch('/login', {
+      const response = await fetch('http://127.0.0.1:8000/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -159,102 +188,214 @@ const Login: React.FC = () => {
       });
   
       const data = await response.json();
-  
-      if (response.ok && data.status.code === 200) {
-        console.log('Login successful');
-        setIsErrorAlert(false);
-        setPasswordPageError('');
-      } else if (data.status.code === 1005) {
-        setIsErrorAlert(true);
-        setPasswordPageError('Password incorrect');
-      } else {
-        setIsErrorAlert(true);
-        setPasswordPageError('Unexpected error occurred');
-      }
+
+    switch (data.status.code) {
+      case 1000: 
+        setOldPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('success');
+        setAlertMessage('Login successful');
+        break;
+      case 1005:
+        setOldPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage(data.status.message || 'Password incorrect');
+        break;
+      default: 
+        setOldPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage(data.status.message || 'Unexpected error occurred');
+        break;
+    }
     } catch (error) {
-      // console.error('Login failed:', error);
-      setIsErrorAlert(true);
-      setPasswordPageError('Login failed');
+      setOldPswrdError('');
+      setIsAlertVisible(true);
+      setAlertSeverity('error');
+      setAlertMessage('Login failed');
     }
   };
 
-  const createAndLogin = async (e:React.FormEvent) => {
-      e.preventDefault();
-    // Check if any fields are empty or passwords don't match
+
+  const createAndLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+  
     if (!email || !newPassword || !confirmNewPassword) {
-      setError('Please fill out all fields.');
-      console.log("error");
+      setNewPswrdError('Please fill out all fields.');
       return;
     }
-
-    if(!agree){
-      setAgreeError("Please check the terms and conditions to login");
+  
+    if (!agree) {
+      setAgreeError('Please check the terms and conditions to login.');
       return;
     }
-
-    if(!isPasswordValid){
-      setError(
+  
+    if (!isPasswordValid) {
+      setNewPswrdError(
         'The password should have at least one uppercase, lowercase, number, and special character or space.'
       );
       return;
     }
-
+  
     if (newPassword !== confirmNewPassword) {
       setPasswordMatch(false);
-      console.log('checked');
       return;
     }
-
-
+  
     try {
-      // Make API call to create the account
-      const createResponse = await fetch('/api/create-account', {
+      const response = await fetch('http://127.0.0.1:8000/create-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password: newPassword }),
       });
-
-      if (!createResponse.ok) {
-        setIsErrorAlert(true);
-        setPasswordPageError('Failed to create account');
-        return;
+  
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
+  
+      const responseData = await response.json();
 
-      // If account creation is successful, proceed to login
-      const loginResponse = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: newPassword }),
-      });
+      if (responseData.status.code === 1000) {
+        const { role, message } = responseData.data || {};
+        setAgreeError('');
+        setNewPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('success');
+        setAlertMessage(message || 'Password created and logged in successfully.');
+  
 
-      if (!loginResponse.ok) {
-        setIsErrorAlert(true);
-        setPasswordPageError('Login failed');
+        switch (role) {
+          case 'user':
+            console.log('Redirecting to Trainer Dashboard...');
+            navigate('/trainer-dashboard');
+            break;
+          case 'center manager':
+            console.log('Redirecting to Center Manager Dashboard...');
+            break;
+          case 'fom':
+            console.log('Redirecting to Front Office Manager Dashboard...');
+            break;
+          case 'admin':
+            console.log('Redirecting to Admin Dashboard...');
+            break;
+          case 'owner':
+            console.log('Redirecting to Owner Dashboard...');
+            break;
+          case 'finance manager':
+            console.log('Redirecting to Finance Manager Dashboard...');
+            break;
+          default:
+            console.log('Unknown role. Redirecting to default page...');
+        }
+      } else {
+        setAgreeError('');
+        setNewPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage('Unexpected error occurred.');
       }
-
-      const loginData = await loginResponse.json();
-      console.log('Login successful:', loginData);
-      // Handle successful login (e.g., navigate or show success message)
-
     } catch (error) {
-      // console.error('Error:', (error as Error).message);
-      setIsErrorAlert(true);
-      setPasswordPageError((error as Error).message);
+      setAgreeError('');
+      setNewPswrdError('');
+      setIsAlertVisible(true);
+      setAlertSeverity('error');
+      setAlertMessage('Something went wrong. Please try again later.');
     }
   };
+  
+  const resetAndLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+  
+
+    if (!email || !newPassword || !confirmNewPassword) {
+      setNewPswrdError('Please fill out all fields.');
+      return;
+    }
+  
+    if (!isPasswordValid) {
+      setNewPswrdError(
+        'The password should have at least one uppercase, lowercase, number, and special character or space.'
+      );
+      return;
+    }
+  
+    if (newPassword !== confirmNewPassword) {
+      setPasswordMatch(false);
+      return;
+    }
+  
+    try {
+      const response = await fetch('http://127.0.0.1:8000/create-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: newPassword }),
+      });
+  
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+  
+      const responseData = await response.json();
+
+      if (responseData.status.code === 1000) {
+        const { role, message } = responseData.data || {};
+        setNewPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('success');
+        setAlertMessage(message || 'Password created and logged in successfully.');
+  
+
+        switch (role) {
+          case 'user':
+            console.log('Redirecting to Trainer Dashboard...');
+            navigate('/trainer-dashboard');
+            break;
+          case 'center manager':
+            console.log('Redirecting to Center Manager Dashboard...');
+            break;
+          case 'fom':
+            console.log('Redirecting to Front Office Manager Dashboard...');
+            break;
+          case 'admin':
+            console.log('Redirecting to Admin Dashboard...');
+            break;
+          case 'owner':
+            console.log('Redirecting to Owner Dashboard...');
+            break;
+          case 'finance manager':
+            console.log('Redirecting to Finance Manager Dashboard...');
+            break;
+          default:
+            console.log('Unknown role. Redirecting to default page...');
+        }
+      } else {
+        setNewPswrdError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage('Unexpected error occurred.');
+      }
+    } catch (error) {
+      setNewPswrdError('');
+      setIsAlertVisible(true);
+      setAlertSeverity('error');
+      setAlertMessage('Something went wrong. Please try again later.');
+    }
+  };
+
+  
 
   const passwordStrength = (password: string) => {
     const isValidPassword = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<> ])/.test(password);
 
     if (!isValidPassword) {
-      setError(
+      setNewPswrdError(
         'The password should have at least one uppercase, lowercase, number, and special character or space.'
       );
       setIsPasswordValid(false);
-      // setStrengthColor('#E5433E');
     } else {
       setIsPasswordValid(true);
-      setError('');
+      setNewPswrdError('');
     }
   };
 
@@ -269,32 +410,192 @@ const Login: React.FC = () => {
     const value = e.target.value;
     setConfirmNewPassword(value);
 
-    // Check if the confirm password matches the new password
+
     setPasswordMatch(value === newPassword);
   };
   
 
+  const maskEmail = (email: string): string => {
+    const [localPart, domain] = email.split('@');
+    if (localPart.length > 3) {
+      return `${localPart.slice(0, 3)}...@${domain}`;
+    }
+    return `${localPart}@${domain}`;
+  };
 
+  const handleGenerateOtp = async (email: string): Promise<void> => {
+    setOldPswrdError('');
+    setIsForgetPasswordDisabled(true);
+    try {
+      const response = await fetch('http://127.0.0.1:8000/forgot-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+  
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+  
+      const result: {
+        status: { code: number; message: string };
+        data?: { message: string };
+      } = await response.json();
+  
+
+      if (result.status.code === 1000) {
+        setIsForgetPassword(true);
+        setIsOldPwsrd(false);
+        setIsForgetPasswordDisabled(false);
+        // console.log(result.data?.message || 'Success'); 
+        // alert('OTP sent successfully. Please check your email.');
+        setIsAlertVisible(true);
+        setAlertSeverity('success');
+        setAlertMessage(`OTP sent successfully. Please check the registered email: ${maskEmail(email)}.`);
+      } else {
+        setIsForgetPasswordDisabled(false);
+        console.error(result.status.message);
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage(result.status.message);
+      }
+    } catch (error) {
+      setIsForgetPasswordDisabled(false);
+      console.error('Error:', error);
+      setIsAlertVisible(true);
+      setAlertSeverity('error');
+      setAlertMessage('Something went wrong. Please try again later.');
+    }
+  };
+  
+  
+
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const secondsLeft = seconds % 60;
+    return `${String(minutes).padStart(2, '0')}:${String(secondsLeft).padStart(2, '0')} s`;
+  };
+
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval> | undefined;
+
+    if (isButtonDisabled && timer > 0) {
+      interval = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+    } else if (timer === 0) {
+      setIsButtonDisabled(false);
+      clearInterval(interval);
+    }
+
+    return () => clearInterval(interval);
+  }, [timer, isButtonDisabled]);
+
+
+  const handleVerifyOtp = async (email: string, otp: string): Promise<void> => {
+    if (!otp) {
+      setOtpError('OTP required');
+      return; 
+    }
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/validate-otp', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, otp }), 
+      });
+  
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+  
+      const result: {
+        status: { code: number; message: string };
+        data?: { message: string };
+      } = await response.json();
+  
+      if (result.status.code === 1000) {
+        console.log(result.data?.message || 'OTP validated successfully.');
+        // alert('OTP validated successfully. You can now reset your password.');
+        setOtpError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('success');
+        setAlertMessage('OTP validated successfully. You can now reset your password.');
+        setIsFirstTime(false);
+        setIsNewPswrd(true);
+        setIsForgetPassword(false);
+      } else {
+        console.error(result.status.message);
+        setOtpError('');
+        setIsAlertVisible(true);
+        setAlertSeverity('error');
+        setAlertMessage(result.status.message);
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      setOtpError('');
+      setIsAlertVisible(true);
+      setAlertSeverity('error');
+      setAlertMessage('Something went wrong. Please try again later.');
+    }
+  };
+  
+
+  const handleBackButtonClick = () => {
+    if (isOldPwsrd || (isNewPswrd && isFirstTime)) {
+      setIsOldPwsrd(false);
+      setIsNewPswrd(false);
+      setOldPswrdError('');
+      setNewPswrdError('');
+      setPassword('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setIsPswrdContainerVisible(false);
+      setIsEmailContainerVisible(true);
+    } else if (isForgetPassword) {
+      setIsForgetPassword(false);
+      setOtpError('');
+      setOtp('');
+      setOldPswrdError('');
+      setPassword('');
+      setIsOldPwsrd(true);
+    } else if (isNewPswrd && !isFirstTime) {
+      setNewPswrdError('');
+      setPassword('');
+      setOldPswrdError('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setIsNewPswrd(false);
+      setIsOldPwsrd(true);
+    }
+  };
+  
 
   return (
 
   <ThemeProvider theme={theme}>
 
   <div className="login-container">
+
+            <CustomAlert
+                message={alertMessage}
+                severity={alertSeverity}
+                isVisible={isAlertVisible}
+                onClose={() => setIsAlertVisible(false)} 
+              />
       <div className="main-container" style={{ fontFamily: 'Roboto, sans-serif', position:'relative' }}>
+        
       <>{!isEmailContainerVisible && (
              <div style={{ position: 'absolute', top: '15px', left: '15px' }}>
              <ArrowBack
-               onClick={() => {
-                 // Define the back action to show the email container and adjust other states
-                 setIsEmailContainerVisible(true);
-                 setIsPswrdContainerVisible(false);
-                 setIsOldPwsrd(false);
-                 setIsNewPswrd(false);
-               }}
+               onClick={handleBackButtonClick}
                style={{
                  cursor: 'pointer',
-                 fontSize: '24px', // Adjust the size as needed
+                 fontSize: '24px',
                  color:'#000'
                }}
              />
@@ -311,12 +612,7 @@ const Login: React.FC = () => {
             <div className="container">
             <div className="left-container">
               <form className="login-form">
-              <>{isEmailNotRegistered && (
-                <Alert severity="error" style={{marginBottom:'0.5rem', padding:'1px 10px'}}>
-                  {emailValidationError}
-                </Alert>
-              )}
-              </>
+              
                 <div className="field">
                   <TextField
                     type="email"
@@ -328,16 +624,7 @@ const Login: React.FC = () => {
                     fullWidth
                     required
                     error={!!emailError}
-                    helperText={emailError} 
-                    // slotProps={{
-                    //   input: {
-                    //     startAdornment: (
-                    //       <InputAdornment position="start">
-                    //         <EmailIcon />
-                    //       </InputAdornment>
-                    //     ),
-                    //   },
-                    // }}
+                    helperText={emailError}
                   />
                 </div>
                 <Button
@@ -353,12 +640,44 @@ const Login: React.FC = () => {
             </div>
     
     
+            {/* <div className="right-container">
+              {loading ? (
+                <Typography style={{ color: "black" }}>Loading QR...</Typography>
+              ) : qrImage ? (
+                <div style={{ textAlign: "center" }}>
+                  <img
+                    src={qrImage}
+                    alt="QR Code for login"
+                    className="qr-image"
+                    style={{ width: "350px", height: "350px" }}
+                  />
+                  <Typography style={{ marginTop: "10px", color: "black" }}>
+                    Scan QR to login
+                  </Typography>
+                </div>
+              ) : (
+                <Typography style={{ color: "red" }}>Failed to load QR code</Typography>
+              )}
+            </div> */}
+
             <div className="right-container">
-              {/* QR code loading */}
-              {/* <img src={qrImage} alt="QR Code for login" className="qr-image" /> */}
-              {/* Example placeholder */}
-              <Typography style={{color:'black'}}>Loading QR...</Typography>
+              {loading ? (
+                <Typography style={{ color: "black" }}>Loading QR...</Typography> 
+              ) : qrImage ? (
+                <div style={{ textAlign: "center" }}>
+                  <img
+                    src={qrImage}
+                    alt="QR Code for login"
+                    className="qr-image"
+                    style={{ width: "350px", height: "350px" }}
+                  />
+                  <Typography style={{ marginTop: "10px", color: "black" }}>
+                    Scan QR to login
+                  </Typography>
+                </div>
+              ) : null}
             </div>
+
       </div>
     )}
     </>
@@ -367,16 +686,6 @@ const Login: React.FC = () => {
     <>{isPswrdContainerVisible && (
 
         <div className="container2">
-        {/* <form className="login-form"> */}
-        <>
-        {isErrorAlert && (
-              <Alert severity="error" style={{marginBottom:'2rem', padding:'1px 10px', width:'95%'}}>
-                {passwordPageError}
-              </Alert>
-        )}
-        </>
-
-
           <>{isOldPwsrd && (
 
             <form className="login-form">
@@ -401,15 +710,10 @@ const Login: React.FC = () => {
                 label="Password"
                 variant="outlined"
                 fullWidth
-                error={Boolean(error)}
-                helperText={error} 
+                error={Boolean(oldPswrdError)}
+                helperText={oldPswrdError} 
                 slotProps={{
                   input: {
-                    // startAdornment: (
-                    //   <InputAdornment position="start">
-                    //     <LockIcon />
-                    //   </InputAdornment>
-                    // ),
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton onClick={togglePasswordVisibility} edge="end">
@@ -423,7 +727,21 @@ const Login: React.FC = () => {
             </div>
 
             <div className="options">
-              <Typography variant="body2" color="primary" style={{ cursor: 'pointer' }}>
+              <Typography 
+                variant="body2" 
+                color={isForgetPasswordDisabled ? 'grey' : 'primary'}
+                sx={{
+                  cursor: isForgetPasswordDisabled ? 'not-allowed' : 'pointer',
+                  '&:hover': {
+                    textDecoration: isForgetPasswordDisabled ? 'none' : 'underline',
+                  },
+                }}
+                onClick={() => {
+                  if (!isForgetPasswordDisabled) {
+                    handleGenerateOtp(email); 
+                  }
+                }}
+              >
                 Forget Password?
               </Typography>
             </div>
@@ -442,6 +760,50 @@ const Login: React.FC = () => {
           )}
           </>
 
+          <>{isForgetPassword && (
+                        <form className="login-form">
+                        <div className="field">
+                        <TextField
+                          type="text"
+                          placeholder="Enter OTP"
+                          value={otp}
+                          onChange={(e) => setOtp(e.target.value)} 
+                          label="OTP"
+                          variant="outlined"
+                          fullWidth
+                          error={Boolean(otpError)}
+                          helperText={otpError}
+                          slotProps={{
+                            input: {
+                              inputProps: {
+                                maxLength: 6, 
+                              },
+                            },
+                          }}
+                        />
+
+                        </div>
+                          
+
+                        <div className="options">
+                          <Typography variant="body2" color={isButtonDisabled ? "grey" : "primary"} style={{ cursor: isButtonDisabled ? "default" : "pointer" }} onClick={!isButtonDisabled ? () => handleGenerateOtp(email): undefined}>
+                            {isButtonDisabled ? `Resend OTP in ${formatTime(timer)}` : "Resend OTP"}
+                          </Typography>
+                        </div>
+            
+                        <Button
+                          type="button"
+                          variant="contained"
+                          color="primary"
+                          fullWidth
+                          onClick={()=> handleVerifyOtp(email,otp)}
+                          style={{ marginTop: '1rem' }}
+                        >
+                          Verify OTP
+                        </Button>
+                        </form>
+          )}
+          </>
 
           <>{isNewPswrd &&(
 
@@ -458,15 +820,6 @@ const Login: React.FC = () => {
                     variant="outlined"
                     fullWidth
                     disabled
-                    // slotProps={{
-                    //   input: {
-                    //     startAdornment: (
-                    //       <InputAdornment position="start">
-                    //         <EmailIcon />
-                    //       </InputAdornment>
-                    //     ),
-                    //   },
-                    // }}
                   />
                 </div>
             <div className="field">
@@ -478,15 +831,10 @@ const Login: React.FC = () => {
                   label="New Password"
                   variant="outlined"
                   fullWidth
-                  error={Boolean(error)}
-                  helperText={error}
+                  error={Boolean(newPswrdError)}
+                  helperText={newPswrdError}
                   slotProps={{
                     input: {
-                      // startAdornment: (
-                      //   <InputAdornment position="start">
-                      //     <LockIcon />
-                      //   </InputAdornment>
-                      // ),
                       endAdornment: (
                         <InputAdornment position="end">
                           <IconButton onClick={toggleNewPasswordVisibility} edge="end">
@@ -510,11 +858,6 @@ const Login: React.FC = () => {
                   fullWidth
                   slotProps={{
                     input: {
-                      // startAdornment: (
-                      //   <InputAdornment position="start">
-                      //     <LockIcon />
-                      //   </InputAdornment>
-                      // ),
                       endAdornment: (
                         <InputAdornment position="end">
                           <IconButton onClick={toggleConfirmPasswordVisibility} edge="end">
@@ -529,50 +872,69 @@ const Login: React.FC = () => {
                 />
               </div>
 
-              <div className="terms">
-                <Checkbox
-                  checked={agree}
-                  onChange={(e) => setAgree(e.target.checked)}
-                  required
-                  color="primary"
-                  style={{padding:"0px" ,paddingRight:"9px"}}
-                />
-                <Typography variant="body2" style={{color:'#838383'}}>
-                  I agree to the{' '}
-                  <Link href="/terms" underline="hover" style={{color:'#000'}}>
-                    Terms of Service
-                  </Link>{' '}
-                  and{' '}
-                  <Link href="#" underline="hover" style={{color:'#000'}}>
-                    Privacy Policy
-                  </Link>.
-                </Typography>
-              </div>
-              {/* Display error message */}
-              {!agree && (
-                <Typography variant="body2" color="error" style={{ color:'#d32f2f',fontSize:'0.75rem' }}>
-                  {agreeError}
-                </Typography>
-              )}
 
-              <Button
+
+              <>{isFirstTime && (
+                <div style={{display:'flex',gap:'1rem', flexDirection:'column'}}>
+                          <div className="terms">
+                              <Checkbox
+                                checked={agree}
+                                onChange={(e) => setAgree(e.target.checked)}
+                                required
+                                color="primary"
+                                style={{padding:"0px" ,paddingRight:"9px"}}
+                              />
+                              <Typography variant="body2" style={{color:'#838383'}}>
+                                I agree to the{' '}
+                                <Link href="/terms-of-services" underline="hover"  target="_blank" rel="noopener noreferrer" style={{color:'#000'}}>
+                                  Terms of Service
+                                </Link>{' '}
+                                and{' '}
+                                <Link href="/privacy-policy" underline="hover" target="_blank" rel="noopener noreferrer" style={{color:'#000'}}>
+                                  Privacy Policy
+                                </Link>.
+                              </Typography>
+                            </div>
+                            
+                            {!agree && (
+                              <Typography variant="body2" color="error" style={{ color:'#d32f2f',fontSize:'0.75rem' }}>
+                                {agreeError}
+                              </Typography>
+                            )}
+              
+                            <Button
+                              type="submit"
+                              variant="contained"
+                              color="primary"
+                              fullWidth
+                              onClick={createAndLogin}
+                              style={{ marginTop: '1rem' }}
+                            >
+                              Log In
+                              
+                            </Button>
+                </div>
+
+              )}
+              </>
+
+
+              <>{!isFirstTime && (
+                <Button
                 type="submit"
                 variant="contained"
                 color="primary"
                 fullWidth
-                onClick={createAndLogin}
+                onClick={resetAndLogin}
                 style={{ marginTop: '1rem' }}
               >
-                Log In
+                Reset Password
                 
               </Button>
+              )}</>
             </form>
           )}
           </>
-
-
-
-        {/* </form> */}
         </div>
     )}
     </>

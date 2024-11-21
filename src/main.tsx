@@ -10,7 +10,7 @@ import App from './App.tsx'
 
 console.log("main");
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+  // <StrictMode>
     <App />
-  </StrictMode>,
+  // </StrictMode>,
 )
