@@ -167,6 +167,58 @@ const Login: React.FC = () => {
   };
 
 
+  // const handleLogin = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  
+  //   if (!password) {
+  //     setOldPswrdError('Please enter the password.');
+  //     return;
+  //   }
+  
+  //   try {
+  //     const response = await fetch('http://127.0.0.1:8000/login', {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //       body: JSON.stringify({
+  //         email,
+  //         password,
+  //       }),
+  //     });
+  
+  //     const data = await response.json();
+
+  //   switch (data.status.code) {
+  //     case 1000: 
+  //       setOldPswrdError('');
+  //       setIsAlertVisible(true);
+  //       setAlertSeverity('success');
+  //       setAlertMessage('Login successful');
+  //       break;
+  //     case 1005:
+  //       setOldPswrdError('');
+  //       setIsAlertVisible(true);
+  //       setAlertSeverity('error');
+  //       setAlertMessage(data.status.message || 'Password incorrect');
+  //       break;
+  //     default: 
+  //       setOldPswrdError('');
+  //       setIsAlertVisible(true);
+  //       setAlertSeverity('error');
+  //       setAlertMessage(data.status.message || 'Unexpected error occurred');
+  //       break;
+  //   }
+  //   } catch (error) {
+  //     setOldPswrdError('');
+  //     setIsAlertVisible(true);
+  //     setAlertSeverity('error');
+  //     setAlertMessage('Login failed');
+  //   }
+  // };
+
+
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
   
@@ -188,27 +240,51 @@ const Login: React.FC = () => {
       });
   
       const data = await response.json();
-
-    switch (data.status.code) {
-      case 1000: 
-        setOldPswrdError('');
-        setIsAlertVisible(true);
-        setAlertSeverity('success');
-        setAlertMessage('Login successful');
-        break;
-      case 1005:
-        setOldPswrdError('');
-        setIsAlertVisible(true);
-        setAlertSeverity('error');
-        setAlertMessage(data.status.message || 'Password incorrect');
-        break;
-      default: 
-        setOldPswrdError('');
-        setIsAlertVisible(true);
-        setAlertSeverity('error');
-        setAlertMessage(data.status.message || 'Unexpected error occurred');
-        break;
-    }
+  
+      switch (data.status.code) {
+        case 1000:
+          setOldPswrdError('');
+          setIsAlertVisible(true);
+          setAlertSeverity('success');
+          setAlertMessage('Login successful');
+  
+          const role = data.data.role;
+          switch (role) {
+            case 'user':
+              navigate('/trainer-dashboard');
+              break;
+              case 'center manager':
+                console.log('Redirecting to Center Manager Dashboard...');
+                break;
+              case 'fom':
+                console.log('Redirecting to Front Office Manager Dashboard...');
+                break;
+              case 'admin':
+                console.log('Redirecting to Admin Dashboard...');
+                break;
+              case 'owner':
+                console.log('Redirecting to Owner Dashboard...');
+                break;
+              case 'finance manager':
+                console.log('Redirecting to Finance Manager Dashboard...');
+                break;
+              default:
+                console.log('Unknown role. Redirecting to default page...');
+            }
+          break;
+        case 1005:
+          setOldPswrdError('');
+          setIsAlertVisible(true);
+          setAlertSeverity('error');
+          setAlertMessage(data.status.message || 'Password incorrect');
+          break;
+        default:
+          setOldPswrdError('');
+          setIsAlertVisible(true);
+          setAlertSeverity('error');
+          setAlertMessage(data.status.message || 'Unexpected error occurred');
+          break;
+      }
     } catch (error) {
       setOldPswrdError('');
       setIsAlertVisible(true);
@@ -216,8 +292,7 @@ const Login: React.FC = () => {
       setAlertMessage('Login failed');
     }
   };
-
-
+  
   const createAndLogin = async (e: React.FormEvent) => {
     e.preventDefault();
   
@@ -886,7 +961,7 @@ const Login: React.FC = () => {
                               />
                               <Typography variant="body2" style={{color:'#838383'}}>
                                 I agree to the{' '}
-                                <Link href="/terms-of-services" underline="hover"  target="_blank" rel="noopener noreferrer" style={{color:'#000'}}>
+                                <Link href="/terms-of-service" underline="hover"  target="_blank" rel="noopener noreferrer" style={{color:'#000'}}>
                                   Terms of Service
                                 </Link>{' '}
                                 and{' '}
@@ -928,7 +1003,7 @@ const Login: React.FC = () => {
                 onClick={resetAndLogin}
                 style={{ marginTop: '1rem' }}
               >
-                Reset Password
+                Log In
                 
               </Button>
               )}</>
