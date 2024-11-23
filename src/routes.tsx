@@ -1,11 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
+import { Routes, Route, useNavigate, Navigate, Outlet } from "react-router-dom";
 import Cookies from "js-cookie";
 import axios from "axios";
 import Login from "./login";
 import TermsOfService from "./terms";
 import PrivacyPolicy from "./policy";
 import TrainerDashboard from "./trainerDashboard";
+
+const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
+  isAllowed,
+  redirectTo,
+}) => {
+  return isAllowed ? <Outlet /> : <Navigate to={redirectTo} />;
+};
 
 const AppRoutes: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -15,24 +22,20 @@ const AppRoutes: React.FC = () => {
   useEffect(() => {
     const checkToken = async () => {
       const token = Cookies.get("access_token");
+      const role = Cookies.get("user_role");
 
-      if (!token) {
+      if (!token || !role) {
         setIsAuthenticated(false);
         return;
       }
 
       try {
-        const response = await axios.post(
-          "http://127.0.0.1:8000/verify-token",
-          {},
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await axios.get("http://127.0.0.1:8000/verify-token", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
-        const { role } = response.data.data;
         setUserRole(role);
         setIsAuthenticated(true);
       } catch (error) {
@@ -46,8 +49,24 @@ const AppRoutes: React.FC = () => {
   useEffect(() => {
     if (isAuthenticated === false) {
       navigate("/login", { replace: true });
+    } else if (isAuthenticated && userRole) {
+      const roleToRoute: { [key: string]: string } = {
+        "finance manager": "/dashboard/finance-dashboard",
+        "center manager": "/dashboard/center-manager-dashboard",
+        fom: "/dashboard/fom-dashboard",
+        admin: "/dashboard/admin-dashboard",
+        owner: "/dashboard/owner-dashboard",
+        user: "/dashboard/trainer-dashboard",
+      };
+
+      const route = roleToRoute[userRole];
+      if (route) {
+        navigate(route, { replace: true });
+      } else {
+        navigate("/login", { replace: true });
+      }
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, userRole, navigate]);
 
   if (isAuthenticated === null) {
     return <div>Loading...</div>;
@@ -59,24 +78,27 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      {userRole === "user" && (
-        <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
-      )}
-      {userRole === "center manager" && (
-        <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
-      )}
-      {userRole === "fom" && (
-        <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
-      )}
-      {userRole === "admin" && (
-        <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
-      )}
-      {userRole === "owner" && (
-        <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
-      )}
-      {userRole === "finance manager" && (
-        <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
-      )}
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute
+            isAllowed={isAuthenticated && !!userRole}
+            redirectTo="/login"
+          />
+        }
+      >
+        <Route
+          path="trainer-dashboard"
+          element={
+            userRole === "user" ? (
+              <TrainerDashboard />
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
+        />
+      </Route>
     </Routes>
   );
 };

@@ -53,26 +53,6 @@ const Login: React.FC = () => {
     useState(false);
   const navigate = useNavigate();
 
-  // useEffect(() => {
-  //   const fetchQrImage = async () => {
-  //     try {
-  //       setLoading(true);
-  //       const response = await fetch("http://127.0.0.1:8000/generate-qr");
-  //       if (!response.ok) {
-  //         throw new Error("Failed to fetch QR image");
-  //       }
-  //       const blob = await response.blob();
-  //       const qrImageUrl = URL.createObjectURL(blob);
-  //       setQrImage(qrImageUrl);
-  //     } catch (error) {
-  //       setQrImage(null);
-  //     }
-  //     setLoading(false);
-  //   };
-
-  //   fetchQrImage();
-  // }, []);
-
   useEffect(() => {
     const fetchQrImage = async () => {
       try {
@@ -83,7 +63,6 @@ const Login: React.FC = () => {
         const qrImageUrl = URL.createObjectURL(response.data);
         setQrImage(qrImageUrl);
       } catch (error) {
-        console.error("Error fetching QR image:", error);
         setQrImage(null);
       }
       setLoading(false);
@@ -102,58 +81,6 @@ const Login: React.FC = () => {
   const toggleConfirmPasswordVisibility = () => {
     setShowConfirmNewPassword(!showConfirmNewPassword);
   };
-
-  // const validateEmail = async (email: string) => {
-  //   const emailPattern =
-  //     /^(?!.*\.\.)[a-zA-Z0-9!#$%&'*+/=?^_{|}~-]+([.][a-zA-Z0-9!#$%&'*+/=?^_{|}~-]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
-
-  //   if (emailPattern.test(email)) {
-  //     try {
-  //       const response = await fetch("http://127.0.0.1:8000/check-email", {
-  //         method: "POST",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //         body: JSON.stringify({ email }),
-  //       });
-
-  //       const data = await response.json();
-
-  //       switch (data.status.code) {
-  //         case 1000:
-  //           setIsEmailContainerVisible(false);
-  //           setEmailError("");
-  //           setIsPswrdContainerVisible(true);
-  //           setIsOldPwsrd(true);
-  //           break;
-  //         case 1001:
-  //           setEmailError("");
-  //           setIsAlertVisible(true);
-  //           setAlertSeverity("error");
-  //           setAlertMessage(data.status.message);
-  //           break;
-  //         case 1002:
-  //           setEmailError("");
-  //           setIsEmailContainerVisible(false);
-  //           setIsPswrdContainerVisible(true);
-  //           setIsNewPswrd(true);
-  //           break;
-  //         default:
-  //           setEmailError("");
-  //           setIsAlertVisible(true);
-  //           setAlertSeverity("error");
-  //           setAlertMessage("Unexpected error occurred.");
-  //       }
-  //     } catch (error) {
-  //       setEmailError("");
-  //       setIsAlertVisible(true);
-  //       setAlertSeverity("error");
-  //       setAlertMessage("Failed to validate email");
-  //     }
-  //   } else {
-  //     setEmailError("Please enter a valid email");
-  //   }
-  // };
 
   const validateEmail = async (email: string) => {
     const emailPattern =
@@ -212,80 +139,6 @@ const Login: React.FC = () => {
     }
   };
 
-  // const handleLogin = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!password) {
-  //     setOldPswrdError("Please enter the password.");
-  //     return;
-  //   }
-
-  //   try {
-  //     const response = await fetch("http://127.0.0.1:8000/login", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         email,
-  //         password,
-  //       }),
-  //     });
-
-  //     const data = await response.json();
-
-  //     switch (data.status.code) {
-  //       case 1000:
-  //         setOldPswrdError("");
-  //         setIsAlertVisible(true);
-  //         setAlertSeverity("success");
-  //         setAlertMessage("Login successful");
-
-  //         const role = data.data.role;
-  //         switch (role) {
-  //           case "user":
-  //             navigate("/trainer-dashboard");
-  //             break;
-  //           case "center manager":
-  //             navigate("/trainer-dashboard");
-  //             break;
-  //           case "fom":
-  //             navigate("/trainer-dashboard");
-  //             break;
-  //           case "admin":
-  //             navigate("/trainer-dashboard");
-  //             break;
-  //           case "owner":
-  //             navigate("/trainer-dashboard");
-  //             break;
-  //           case "finance manager":
-  //             navigate("/trainer-dashboard");
-  //             break;
-  //           default:
-  //             return;
-  //         }
-  //         break;
-  //       case 1005:
-  //         setOldPswrdError("");
-  //         setIsAlertVisible(true);
-  //         setAlertSeverity("error");
-  //         setAlertMessage(data.status.message || "Password incorrect");
-  //         break;
-  //       default:
-  //         setOldPswrdError("");
-  //         setIsAlertVisible(true);
-  //         setAlertSeverity("error");
-  //         setAlertMessage(data.status.message || "Unexpected error occurred");
-  //         break;
-  //     }
-  //   } catch (error) {
-  //     setOldPswrdError("");
-  //     setIsAlertVisible(true);
-  //     setAlertSeverity("error");
-  //     setAlertMessage("Login failed");
-  //   }
-  // };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -315,25 +168,32 @@ const Login: React.FC = () => {
           });
 
           const role = data.data.role;
-          switch (role) {
-            case "finance manager":
-            case "center manager":
-            case "fom":
-            case "admin":
-            case "owner":
-            case "user":
-              navigate("/trainer-dashboard");
-              break;
-            default:
-              return;
+          Cookies.set("user_role", role, { secure: true, sameSite: "strict" });
+
+          const roleToRoute: { [key: string]: string } = {
+            "finance manager": "/dashboard/finance-dashboard",
+            "center manager": "/dashboard/center-manager-dashboard",
+            fom: "/dashboard/fom-dashboard",
+            admin: "/dashboard/admin-dashboard",
+            owner: "/dashboard/owner-dashboard",
+            user: "/dashboard/trainer-dashboard",
+          };
+
+          const route = roleToRoute[role];
+          if (route) {
+            navigate(route);
+          } else {
+            navigate("/login");
           }
           break;
+
         case 1005:
           setOldPswrdError("");
           setIsAlertVisible(true);
           setAlertSeverity("error");
           setAlertMessage(data.status.message || "Password incorrect");
           break;
+
         default:
           setOldPswrdError("");
           setIsAlertVisible(true);
@@ -348,92 +208,6 @@ const Login: React.FC = () => {
       setAlertMessage(error.response?.data?.message || "Login failed");
     }
   };
-
-  // const createAndLogin = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!email || !newPassword || !confirmNewPassword) {
-  //     setNewPswrdError("Please fill out all fields.");
-  //     return;
-  //   }
-
-  //   if (!agree) {
-  //     setAgreeError("Please check the terms and conditions to login.");
-  //     return;
-  //   }
-
-  //   if (!isPasswordValid) {
-  //     setNewPswrdError(
-  //       "The password should have at least one uppercase, lowercase, number, and special character or space."
-  //     );
-  //     return;
-  //   }
-
-  //   if (newPassword !== confirmNewPassword) {
-  //     setPasswordMatch(false);
-  //     return;
-  //   }
-
-  //   try {
-  //     const response = await fetch("http://127.0.0.1:8000/create-password", {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify({ email, password: newPassword }),
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error(`HTTP error! status: ${response.status}`);
-  //     }
-
-  //     const responseData = await response.json();
-
-  //     if (responseData.status.code === 1000) {
-  //       const { role, message } = responseData.data || {};
-  //       setAgreeError("");
-  //       setNewPswrdError("");
-  //       setIsAlertVisible(true);
-  //       setAlertSeverity("success");
-  //       setAlertMessage(
-  //         message || "Password created and logged in successfully."
-  //       );
-
-  //       switch (role) {
-  //         case "user":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "center manager":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "fom":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "admin":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "owner":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "finance manager":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         default:
-  //           return;
-  //       }
-  //     } else {
-  //       setAgreeError("");
-  //       setNewPswrdError("");
-  //       setIsAlertVisible(true);
-  //       setAlertSeverity("error");
-  //       setAlertMessage("Unexpected error occurred.");
-  //     }
-  //   } catch (error) {
-  //     setAgreeError("");
-  //     setNewPswrdError("");
-  //     setIsAlertVisible(true);
-  //     setAlertSeverity("error");
-  //     setAlertMessage("Something went wrong. Please try again later.");
-  //   }
-  // };
 
   const createAndLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -469,41 +243,59 @@ const Login: React.FC = () => {
         }
       );
 
-      const responseData = response.data;
+      const data = response.data;
 
-      if (responseData.status.code === 1000) {
-        const { role, message } = responseData.data || {};
-        setAgreeError("");
-        setNewPswrdError("");
-        setIsAlertVisible(true);
-        setAlertSeverity("success");
-        setAlertMessage(
-          message || "Password created and logged in successfully."
-        );
+      switch (data.status.code) {
+        case 1000:
+          setNewPswrdError("");
+          setAgreeError("");
+          setIsAlertVisible(true);
+          setAlertSeverity("success");
+          setAlertMessage(
+            data.status.message ||
+              "Password created and logged in successfully."
+          );
 
-        Cookies.set("access_token", responseData.data.access_token, {
-          secure: true,
-          sameSite: "strict",
-        });
+          Cookies.set("access_token", data.data.access_token, {
+            secure: true,
+            sameSite: "strict",
+          });
 
-        switch (role) {
-          case "finance manager":
-          case "center manager":
-          case "fom":
-          case "admin":
-          case "owner":
-          case "user":
-            navigate("/trainer-dashboard");
-            break;
-          default:
-            return;
-        }
-      } else {
-        setAgreeError("");
-        setNewPswrdError("");
-        setIsAlertVisible(true);
-        setAlertSeverity("error");
-        setAlertMessage("Unexpected error occurred.");
+          const role = data.data.role;
+          Cookies.set("user_role", role, { secure: true, sameSite: "strict" });
+
+          const roleToRoute: { [key: string]: string } = {
+            "finance manager": "/dashboard/finance-dashboard",
+            "center manager": "/dashboard/center-manager-dashboard",
+            fom: "/dashboard/fom-dashboard",
+            admin: "/dashboard/admin-dashboard",
+            owner: "/dashboard/owner-dashboard",
+            user: "/dashboard/trainer-dashboard",
+          };
+
+          const route = roleToRoute[role];
+          if (route) {
+            navigate(route);
+          } else {
+            navigate("/login");
+          }
+          break;
+
+        case 1005:
+          setAgreeError("");
+          setNewPswrdError("");
+          setIsAlertVisible(true);
+          setAlertSeverity("error");
+          setAlertMessage(data.status.message || "Password incorrect");
+          break;
+
+        default:
+          setAgreeError("");
+          setNewPswrdError("");
+          setIsAlertVisible(true);
+          setAlertSeverity("error");
+          setAlertMessage(data.status.message || "Unexpected error occurred");
+          break;
       }
     } catch (error: any) {
       setAgreeError("");
@@ -516,84 +308,6 @@ const Login: React.FC = () => {
       );
     }
   };
-
-  // const resetAndLogin = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!email || !newPassword || !confirmNewPassword) {
-  //     setNewPswrdError("Please fill out all fields.");
-  //     return;
-  //   }
-
-  //   if (!isPasswordValid) {
-  //     setNewPswrdError(
-  //       "The password should have at least one uppercase, lowercase, number, and special character or space."
-  //     );
-  //     return;
-  //   }
-
-  //   if (newPassword !== confirmNewPassword) {
-  //     setPasswordMatch(false);
-  //     return;
-  //   }
-
-  //   try {
-  //     const response = await fetch("http://127.0.0.1:8000/create-password", {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify({ email, password: newPassword }),
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error(`HTTP error! status: ${response.status}`);
-  //     }
-
-  //     const responseData = await response.json();
-
-  //     if (responseData.status.code === 1000) {
-  //       const { role, message } = responseData.data || {};
-  //       setNewPswrdError("");
-  //       setIsAlertVisible(true);
-  //       setAlertSeverity("success");
-  //       setAlertMessage(
-  //         message || "Password created and logged in successfully."
-  //       );
-
-  //       switch (role) {
-  //         case "user":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "center manager":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "fom":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "admin":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "owner":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         case "finance manager":
-  //           navigate("/trainer-dashboard");
-  //           break;
-  //         default:
-  //           return;
-  //       }
-  //     } else {
-  //       setNewPswrdError("");
-  //       setIsAlertVisible(true);
-  //       setAlertSeverity("error");
-  //       setAlertMessage("Unexpected error occurred.");
-  //     }
-  //   } catch (error) {
-  //     setNewPswrdError("");
-  //     setIsAlertVisible(true);
-  //     setAlertSeverity("error");
-  //     setAlertMessage("Something went wrong. Please try again later.");
-  //   }
-  // };
 
   const resetAndLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -624,41 +338,62 @@ const Login: React.FC = () => {
         }
       );
 
-      const responseData = response.data;
+      const data = response.data;
 
-      if (responseData.status.code === 1000) {
-        const { role, message } = responseData.data || {};
-        setNewPswrdError("");
-        setIsAlertVisible(true);
-        setAlertSeverity("success");
-        setAlertMessage(
-          message || "Password created and logged in successfully."
-        );
+      switch (data.status.code) {
+        case 1000:
+          setNewPswrdError("");
+          setAgreeError("");
+          setIsAlertVisible(true);
+          setAlertSeverity("success");
+          setAlertMessage(
+            data.status.message ||
+              "Password created and logged in successfully."
+          );
 
-        Cookies.set("access_token", responseData.data.access_token, {
-          secure: true,
-          sameSite: "strict",
-        });
+          Cookies.set("access_token", data.data.access_token, {
+            secure: true,
+            sameSite: "strict",
+          });
 
-        switch (role) {
-          case "finance manager":
-          case "center manager":
-          case "fom":
-          case "admin":
-          case "owner":
-          case "user":
-            navigate("/trainer-dashboard");
-            break;
-          default:
-            return;
-        }
-      } else {
-        setNewPswrdError("");
-        setIsAlertVisible(true);
-        setAlertSeverity("error");
-        setAlertMessage("Unexpected error occurred.");
+          const role = data.data.role;
+          Cookies.set("user_role", role, { secure: true, sameSite: "strict" });
+
+          const roleToRoute: { [key: string]: string } = {
+            "finance manager": "/dashboard/finance-dashboard",
+            "center manager": "/dashboard/center-manager-dashboard",
+            fom: "/dashboard/fom-dashboard",
+            admin: "/dashboard/admin-dashboard",
+            owner: "/dashboard/owner-dashboard",
+            user: "/dashboard/trainer-dashboard",
+          };
+
+          const route = roleToRoute[role];
+          if (route) {
+            navigate(route);
+          } else {
+            navigate("/login");
+          }
+          break;
+
+        case 1005:
+          setAgreeError("");
+          setNewPswrdError("");
+          setIsAlertVisible(true);
+          setAlertSeverity("error");
+          setAlertMessage(data.status.message || "Password incorrect");
+          break;
+
+        default:
+          setAgreeError("");
+          setNewPswrdError("");
+          setIsAlertVisible(true);
+          setAlertSeverity("error");
+          setAlertMessage(data.status.message || "Unexpected error occurred");
+          break;
       }
     } catch (error: any) {
+      setAgreeError("");
       setNewPswrdError("");
       setIsAlertVisible(true);
       setAlertSeverity("error");
@@ -712,23 +447,22 @@ const Login: React.FC = () => {
   const handleGenerateOtp = async (email: string): Promise<void> => {
     setOldPswrdError("");
     setIsForgetPasswordDisabled(true);
-    try {
-      const response = await fetch("http://127.0.0.1:8000/forgot-password", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+    try {
+      const response = await axios.post(
+        "http://127.0.0.1:8000/forgot-password",
+        { email },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
       const result: {
         status: { code: number; message: string };
         data?: { message: string };
-      } = await response.json();
+      } = response.data;
 
       if (result.status.code === 1000) {
         setIsForgetPassword(true);
@@ -751,7 +485,14 @@ const Login: React.FC = () => {
       setIsForgetPasswordDisabled(false);
       setIsAlertVisible(true);
       setAlertSeverity("error");
-      setAlertMessage("Something went wrong. Please try again later.");
+
+      if (axios.isAxiosError(error) && error.response) {
+        setAlertMessage(
+          error.response.data?.status?.message || "Unexpected error occurred."
+        );
+      } else {
+        setAlertMessage("Something went wrong. Please try again later.");
+      }
     }
   };
 
@@ -786,22 +527,20 @@ const Login: React.FC = () => {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/validate-otp", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, otp }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+      const response = await axios.post(
+        "http://127.0.0.1:8000/validate-otp",
+        { email, otp },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
       const result: {
         status: { code: number; message: string };
         data?: { message: string };
-      } = await response.json();
+      } = response.data;
 
       if (result.status.code === 1000) {
         setOtpError("");
@@ -823,7 +562,14 @@ const Login: React.FC = () => {
       setOtpError("");
       setIsAlertVisible(true);
       setAlertSeverity("error");
-      setAlertMessage("Something went wrong. Please try again later.");
+
+      if (axios.isAxiosError(error) && error.response) {
+        setAlertMessage(
+          error.response.data?.status?.message || "Unexpected error occurred."
+        );
+      } else {
+        setAlertMessage("Something went wrong. Please try again later.");
+      }
     }
   };
 

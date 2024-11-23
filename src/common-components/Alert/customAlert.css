@@ -1,9 +1,10 @@
 .alert-container {
   position: absolute;
   top: 5rem;
-  left: 50rem;
+  left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
+  left: calc(50rem - 12.5rem);
   opacity: 0;
   visibility: hidden;
   width: 25rem;
