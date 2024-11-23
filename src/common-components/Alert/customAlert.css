@@ -1,0 +1,16 @@
+.alert-container {
+  position: absolute;
+  top: 5rem;
+  left: 50rem;
+  transform: translateX(-50%);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  width: 25rem;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.alert-container.visible {
+  opacity: 1;
+  visibility: visible;
+}
