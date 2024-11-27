@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Alert } from "@mui/material";
-import "./customAlert.css";
+import "./customAlert.scss";
 
 interface CustomAlertProps {
   message: string;
@@ -29,10 +29,7 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
     <div className={`alert-container ${isVisible ? "visible" : ""}`}>
       <Alert
         severity={severity}
-        style={{
-          marginBottom: "0.5rem",
-          padding: "0.063rem 0.625rem",
-        }}
+        className="alert-component"
         onClose={onClose}
       >
         {message}

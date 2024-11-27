@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Routes, Route, useNavigate, Navigate, Outlet } from "react-router-dom";
 import Cookies from "js-cookie";
 import axios from "axios";
-import Login from "./login";
-import TermsOfService from "./terms";
-import PrivacyPolicy from "./policy";
-import TrainerDashboard from "./trainerDashboard";
+import Login from "../src/pages/Login/login";
+import TermsOfService from "../src/pages/TermsOfService/terms";
+import PrivacyPolicy from "../src/pages/PrivacyPolicy/policy";
+import TrainerDashboard from "../src/pages/Dashboard/trainerDashboard";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
@@ -20,7 +20,7 @@ const AppRoutes: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const checkToken = async () => {
+    const checkToken = () => {
       const token = Cookies.get("access_token");
       const role = Cookies.get("user_role");
 
@@ -29,18 +29,19 @@ const AppRoutes: React.FC = () => {
         return;
       }
 
-      try {
-        const response = await axios.get("http://127.0.0.1:8000/verify-token", {
+      axios
+        .get("http://127.0.0.1:8000/verify-token", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
+        })
+        .then(() => {
+          setUserRole(role);
+          setIsAuthenticated(true);
+        })
+        .catch(() => {
+          setIsAuthenticated(false);
         });
-
-        setUserRole(role);
-        setIsAuthenticated(true);
-      } catch (error) {
-        setIsAuthenticated(false);
-      }
     };
 
     checkToken();

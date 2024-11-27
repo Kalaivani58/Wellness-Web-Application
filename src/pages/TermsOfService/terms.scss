@@ -1,0 +1,67 @@
+.terms-container {
+  background-color: white;
+}
+
+.headings-container {
+  width: 25%;
+  background-color: #f8f9fa;
+  padding: 1.875rem 1.25rem;
+  overflow-y: auto;
+  position: sticky;
+  height: 91.5vh;
+  top: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.listContainer {
+  margin: 0;
+  padding: 0;
+
+  .listItem {
+    margin-bottom: 1.25rem;
+    padding: 0.625rem;
+    border-radius: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #f1f1f1;
+    }
+  }
+
+  .listItemIcon {
+    min-width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 0.75rem;
+  }
+}
+
+.rightContainer {
+  overflow-y: scroll;
+  height: 99vh;
+  padding: 1.875rem 0.625rem;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.date {
+  font-style: italic;
+  margin-bottom: 1.563rem;
+}
+
+.contactLink {
+  color: black;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
