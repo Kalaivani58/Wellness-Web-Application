@@ -50,7 +50,6 @@ const AppRoutes: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    // Define public pages
     const publicPages = ["/terms-of-service", "/privacy-policy", "/login"];
 
     if (!publicPages.includes(location.pathname)) {
