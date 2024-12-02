@@ -1,13 +1,12 @@
-// theme.ts
 import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#000',  // Set your primary color here
+      main: '#000',
     },
     secondary: {
-      main: '#4caf50',  // Set your secondary color here
+      main: '#4caf50', 
     },
   },
   components: {

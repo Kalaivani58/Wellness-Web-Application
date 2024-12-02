@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter } from "react-router-dom";
 import "./App.scss";
-import AppRoutes from "./routes";
+import AppRoutes from "./Routes";
 
 const App: React.FC = () => {
   return (

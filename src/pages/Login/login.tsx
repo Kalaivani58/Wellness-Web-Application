@@ -3,11 +3,11 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";
 import { ThemeProvider } from "@mui/material/styles";
-import theme from "../../theme";
-import CustomAlert from "../../common-components/Alert/customAlert";
-import { EMAIL_PATTERN } from "../../constants/regexPattern";
-import * as API from "../../constants/api";
-import "./login.scss";
+import theme from "../../Theme";
+import CustomAlert from "../../components/Alert/CustomAlert";
+import { EMAIL_PATTERN } from "../../constants/RegexPattern";
+import * as API from "../../constants/Api";
+import "./Login.scss";
 import {
   TextField,
   Button,
@@ -33,7 +33,7 @@ const Login: React.FC = () => {
   const [passwordMatch, setPasswordMatch] = useState(true);
   const [isPasswordValid, setIsPasswordValid] = useState(true);
   const [oldPasswordError, setOldPasswordError] = useState("");
-  const [newPasswordError, setnewPasswordError] = useState("");
+  const [newPasswordError, setNewPasswordError] = useState("");
   const [agree, setAgree] = useState(false);
   const [agreeError, setAgreeError] = useState("");
   const [qrImage, setQrImage] = useState<string | null>(null);
@@ -51,12 +51,18 @@ const Login: React.FC = () => {
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
   };
-  const [isForgetPasswordDisabled, setIsForgetPasswordDisabled] = useState(false);
+
+  const [isForgetPasswordDisabled, setIsForgetPasswordDisabled] =
+    useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -109,7 +115,7 @@ const Login: React.FC = () => {
               break;
             case 1001:
               setEmailError("");
-              showAlert(data.status.message,"error");
+              showAlert(data.status.message, "error");
               break;
             case 1002:
               setEmailError("");
@@ -119,12 +125,12 @@ const Login: React.FC = () => {
               break;
             default:
               setEmailError("");
-              showAlert("Unexpected error occurred","error");
+              showAlert("Unexpected error occurred", "error");
           }
         })
         .catch(() => {
           setEmailError("");
-          showAlert("Failed to validate email","error");
+          showAlert("Failed to validate email", "error");
         });
     } else {
       setEmailError("Please enter a valid email");
@@ -156,7 +162,7 @@ const Login: React.FC = () => {
         switch (data.status.code) {
           case 1000:
             setOldPasswordError("");
-            showAlert("Login successful","success");
+            showAlert("Login successful", "success");
 
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
@@ -188,18 +194,18 @@ const Login: React.FC = () => {
 
           case 1005:
             setOldPasswordError("");
-            showAlert("Password incorrect","error");
+            showAlert("Password incorrect", "error");
             break;
 
           default:
             setOldPasswordError("");
-            showAlert("Unexpected error occurred","error");
+            showAlert("Unexpected error occurred", "error");
             break;
         }
       })
       .catch((error) => {
         setOldPasswordError("");
-        showAlert("Login failed","error");
+        showAlert("Login failed", "error");
       });
   };
 
@@ -207,7 +213,7 @@ const Login: React.FC = () => {
     e.preventDefault();
 
     if (!email || !newPassword || !confirmNewPassword) {
-      setnewPasswordError("Please fill out all fields.");
+      setNewPasswordError("Please fill out all fields.");
       return;
     }
 
@@ -217,7 +223,7 @@ const Login: React.FC = () => {
     }
 
     if (!isPasswordValid) {
-      setnewPasswordError(
+      setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       return;
@@ -238,9 +244,9 @@ const Login: React.FC = () => {
 
         switch (data.status.code) {
           case 1000:
-            setnewPasswordError("");
+            setNewPasswordError("");
             setAgreeError("");
-            showAlert("Password created and logged in successfully","success");
+            showAlert("Password created and logged in successfully", "success");
 
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
@@ -272,21 +278,21 @@ const Login: React.FC = () => {
 
           case 1005:
             setAgreeError("");
-            setnewPasswordError("");
-            showAlert("Password incorrect","error");
+            setNewPasswordError("");
+            showAlert("Password incorrect", "error");
             break;
 
           default:
             setAgreeError("");
-            setnewPasswordError("");
-            showAlert("Unexpected error occurred","error");
+            setNewPasswordError("");
+            showAlert("Unexpected error occurred", "error");
             break;
         }
       })
       .catch((error) => {
         setAgreeError("");
-        setnewPasswordError("");
-        showAlert("Something went wrong. Please try again later.","error");
+        setNewPasswordError("");
+        showAlert("Something went wrong. Please try again later.", "error");
       });
   };
 
@@ -294,12 +300,12 @@ const Login: React.FC = () => {
     e.preventDefault();
 
     if (!email || !newPassword || !confirmNewPassword) {
-      setnewPasswordError("Please fill out all fields.");
+      setNewPasswordError("Please fill out all fields.");
       return;
     }
 
     if (!isPasswordValid) {
-      setnewPasswordError(
+      setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       return;
@@ -320,9 +326,9 @@ const Login: React.FC = () => {
 
         switch (data.status.code) {
           case 1000:
-            setnewPasswordError("");
+            setNewPasswordError("");
             setAgreeError("");
-            showAlert("Password reset and logged in successfully","success");
+            showAlert("Password reset and logged in successfully", "success");
 
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
@@ -354,21 +360,21 @@ const Login: React.FC = () => {
 
           case 1005:
             setAgreeError("");
-            setnewPasswordError("");
-            showAlert("Password incorrect","error");
+            setNewPasswordError("");
+            showAlert("Password incorrect", "error");
             break;
 
           default:
             setAgreeError("");
-            setnewPasswordError("");
-            showAlert("Unexpected error occurred","error");
+            setNewPasswordError("");
+            showAlert("Unexpected error occurred", "error");
             break;
         }
       })
       .catch((error) => {
         setAgreeError("");
-        setnewPasswordError("");
-        showAlert("Something went wrong. Please try again later.","error");
+        setNewPasswordError("");
+        showAlert("Something went wrong. Please try again later.", "error");
       });
   };
 
@@ -379,13 +385,13 @@ const Login: React.FC = () => {
       );
 
     if (!isValidPassword) {
-      setnewPasswordError(
+      setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       setIsPasswordValid(false);
     } else {
       setIsPasswordValid(true);
-      setnewPasswordError("");
+      setNewPasswordError("");
     }
   };
 
@@ -436,10 +442,15 @@ const Login: React.FC = () => {
           setIsForgetPassword(true);
           setIsOldPassword(false);
           setIsForgetPasswordDisabled(false);
-          showAlert(`OTP sent successfully. Please check the registered email: ${maskEmail(email)}`,"success");
+          showAlert(
+            `OTP sent successfully. Please check the registered email: ${maskEmail(
+              email
+            )}`,
+            "success"
+          );
         } else {
           setIsForgetPasswordDisabled(false);
-          showAlert(result.status.message,"error");
+          showAlert(result.status.message, "error");
         }
       })
       .catch((error) => {
@@ -449,8 +460,8 @@ const Login: React.FC = () => {
           axios.isAxiosError(error) && error.response
             ? error.response.data?.status?.message
             : "Something went wrong. Please try again later.";
-        
-        showAlert(errorMessage,"error");
+
+        showAlert(errorMessage, "error");
       });
   };
 
@@ -502,13 +513,16 @@ const Login: React.FC = () => {
 
         if (result.status.code === 1000) {
           setOtpError("");
-          showAlert("OTP validated successfully. You can now reset your password","success");
+          showAlert(
+            "OTP validated successfully. You can now reset your password",
+            "success"
+          );
           setIsFirstTime(false);
           setIsNewPassword(true);
           setIsForgetPassword(false);
         } else {
           setOtpError("");
-          showAlert(result.status.message,"error");
+          showAlert(result.status.message, "error");
         }
       })
       .catch((error) => {
@@ -519,7 +533,7 @@ const Login: React.FC = () => {
             ? error.response.data?.status?.message
             : "Something went wrong. Please try again later.";
 
-        showAlert(errorMessage,"error");
+        showAlert(errorMessage, "error");
       });
   };
 
@@ -528,7 +542,7 @@ const Login: React.FC = () => {
       setIsOldPassword(false);
       setIsNewPassword(false);
       setOldPasswordError("");
-      setnewPasswordError("");
+      setNewPasswordError("");
       setPassword("");
       setNewPassword("");
       setConfirmNewPassword("");
@@ -542,7 +556,7 @@ const Login: React.FC = () => {
       setPassword("");
       setIsOldPassword(true);
     } else if (isNewPassword && !isFirstTime) {
-      setnewPasswordError("");
+      setNewPasswordError("");
       setPassword("");
       setOldPasswordError("");
       setNewPassword("");
@@ -581,7 +595,7 @@ const Login: React.FC = () => {
               <div className="container">
                 <div className="left-container">
                   <form className="login-form">
-                    <div className="inputField">
+                    <div className="input-field">
                       <TextField
                         type="email"
                         placeholder="Enter email address"
@@ -607,7 +621,7 @@ const Login: React.FC = () => {
                   </form>
                 </div>
 
-                <div className="right-container">
+                <div className="qr-container">
                   {loading ? (
                     <Typography style={{ color: "black" }}>
                       Loading QR...
@@ -633,11 +647,11 @@ const Login: React.FC = () => {
 
           <>
             {isPswrdContainerVisible && (
-              <div className="passwordContainer">
+              <div className="password-container">
                 <>
                   {isOldPassword && (
                     <form className="login-form">
-                      <div className="inputField">
+                      <div className="input-field">
                         <TextField
                           type="email"
                           placeholder="example@gmail.com"
@@ -649,7 +663,7 @@ const Login: React.FC = () => {
                           disabled
                         />
                       </div>
-                      <div className="inputField">
+                      <div className="input-field">
                         <TextField
                           type={showPassword ? "text" : "password"}
                           placeholder="Password"
@@ -722,7 +736,7 @@ const Login: React.FC = () => {
                 <>
                   {isForgetPassword && (
                     <form className="login-form">
-                      <div className="inputField">
+                      <div className="input-field">
                         <TextField
                           type="text"
                           placeholder="Enter OTP"
@@ -779,7 +793,7 @@ const Login: React.FC = () => {
                 <>
                   {isNewPassword && (
                     <form className="login-form">
-                      <div className="inputField">
+                      <div className="input-field">
                         <TextField
                           type="email"
                           placeholder="example@gmail.com"
@@ -791,7 +805,7 @@ const Login: React.FC = () => {
                           disabled
                         />
                       </div>
-                      <div className="inputField">
+                      <div className="input-field">
                         <TextField
                           type={showNewPassword ? "text" : "password"}
                           placeholder="New Password"
@@ -823,7 +837,7 @@ const Login: React.FC = () => {
                         />
                       </div>
 
-                      <div className="inputField">
+                      <div className="input-field">
                         <TextField
                           type={showConfirmNewPassword ? "text" : "password"}
                           placeholder="Confirm Password"
@@ -903,7 +917,7 @@ const Login: React.FC = () => {
                               <Typography
                                 variant="body2"
                                 color="error"
-                                className="agreeError"
+                                className="agree-error"
                               >
                                 {agreeError}
                               </Typography>

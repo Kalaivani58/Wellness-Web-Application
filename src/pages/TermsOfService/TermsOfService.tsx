@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ThemeProvider } from "@mui/material/styles";
-import theme from "../../theme";
-import "./terms.scss";
+import theme from "../../Theme";
+import "./TermsOfService.scss";
 import {
   Container,
   Typography,
@@ -55,7 +55,7 @@ const TermsOfService = () => {
       <div className="terms-container">
         <Grid2 container spacing={0}>
           <Box className="headings-container">
-            <List className="listContainer">
+            <List className="list-container">
               {sections.map((item, index) => (
                 <ListItem
                   key={index}
@@ -63,7 +63,7 @@ const TermsOfService = () => {
                     setSelectedIndex(index);
                     handleScroll(item.ref);
                   }}
-                  className="listItem"
+                  className="list-item"
                   sx={{
                     backgroundColor:
                       selectedIndex === index ? "#e0f7fa" : "transparent",
@@ -75,7 +75,7 @@ const TermsOfService = () => {
                         selectedIndex === index ? "#00acc1" : "#e0f7fa",
                       color: selectedIndex === index ? "#fff" : "#00acc1",
                     }}
-                    className="listItemIcon"
+                    className="list-item-icon"
                   >
                     {index + 1}
                   </ListItemIcon>
@@ -95,7 +95,7 @@ const TermsOfService = () => {
           </Box>
 
           <Grid2 size={8}>
-            <Container maxWidth="md" className="rightContainer">
+            <Container maxWidth="md" className="right-container">
               <Typography variant="h4" gutterBottom>
                 Terms of Service
               </Typography>
@@ -311,7 +311,7 @@ const TermsOfService = () => {
                   <strong>Email:</strong>{" "}
                   <a
                     href="mailto:slamvadavalli@gmail.com"
-                    className="contactLink"
+                    className="contact-link"
                   >
                     slamvadavalli@gmail.com
                   </a>
@@ -322,7 +322,7 @@ const TermsOfService = () => {
                 </Typography>
                 <Typography variant="body1">
                   <strong>Phone:</strong>{" "}
-                  <a href="tel:+8110000882" className="contactLink">
+                  <a href="tel:+8110000882" className="contact-link">
                     8110000882
                   </a>
                 </Typography>

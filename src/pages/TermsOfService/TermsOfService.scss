@@ -13,11 +13,11 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.listContainer {
+.list-container {
   margin: 0;
   padding: 0;
 
-  .listItem {
+  .list-item {
     margin-bottom: 1.25rem;
     padding: 0.625rem;
     border-radius: 1.25rem;
@@ -29,7 +29,7 @@
     }
   }
 
-  .listItemIcon {
+  .list-item-icon {
     min-width: 2rem;
     height: 2rem;
     border-radius: 50%;
@@ -41,7 +41,7 @@
   }
 }
 
-.rightContainer {
+.right-container {
   overflow-y: scroll;
   height: 99vh;
   padding: 1.875rem 0.625rem;
@@ -57,7 +57,7 @@
   margin-bottom: 1.563rem;
 }
 
-.contactLink {
+.contact-link {
   color: black;
   text-decoration: none;
 
