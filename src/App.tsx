@@ -1,12 +1,14 @@
-import './App.css'
+import React from "react";
+import { BrowserRouter } from "react-router-dom";
+import "./App.scss";
+import AppRoutes from "./Routes";
 
-function App() {
-
+const App: React.FC = () => {
   return (
-    <>
-      <h1>Vite + React</h1>
-    </>
-  )
-}
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+};
 
-export default App
+export default App;
