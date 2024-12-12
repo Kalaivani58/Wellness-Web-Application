@@ -19,7 +19,7 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
     if (isVisible) {
       const timer = setTimeout(() => {
         onClose();
-      }, 3000);
+      }, 5000);
 
       return () => clearTimeout(timer);
     }

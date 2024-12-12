@@ -119,6 +119,7 @@ const Login: React.FC = () => {
               break;
             case 1002:
               setEmailError("");
+              showAlert(data.status.message, "info");
               setIsEmailContainerVisible(false);
               setIsPswrdContainerVisible(true);
               setIsNewPassword(true);
@@ -194,7 +195,7 @@ const Login: React.FC = () => {
 
           case 1005:
             setOldPasswordError("");
-            showAlert("Password incorrect", "error");
+            showAlert("Incorrect Password", "error");
             break;
 
           default:
@@ -279,7 +280,7 @@ const Login: React.FC = () => {
           case 1005:
             setAgreeError("");
             setNewPasswordError("");
-            showAlert("Password incorrect", "error");
+            showAlert("Incorrect Password", "error");
             break;
 
           default:
@@ -361,7 +362,7 @@ const Login: React.FC = () => {
           case 1005:
             setAgreeError("");
             setNewPasswordError("");
-            showAlert("Password incorrect", "error");
+            showAlert("Incorrect Password", "error");
             break;
 
           default:
