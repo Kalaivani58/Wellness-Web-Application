@@ -6,25 +6,17 @@ const theme = createTheme({
       main: '#000',
     },
     secondary: {
-      main: '#4caf50', 
+      main: '#f90606df', 
     },
   },
   components: {
-    MuiTypography: {
-      styleOverrides: {
-        root: {
-          color: 'black',
-        },
-      },
-    },
     MuiListItem: {
       styleOverrides: {
         root: {
-          padding: '2px 16px',
+          padding: '4px 16px',
         },
       },
     },
-    
   },
 });
 

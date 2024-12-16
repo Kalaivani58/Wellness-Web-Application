@@ -1,0 +1,137 @@
+// .sidebar {
+//   width: 250px;
+//   background-color: #000;
+//   color: white;
+//   height: 100vh;
+//   padding: 1rem;
+//   overflow-y: auto;
+//   position: fixed;
+//   top: 4rem; /* Ensures it aligns with the top of the viewport */
+//   left: 0; /* Sidebar starts off-screen to the left */
+//   transform: translateX(-100%); /* Start off-screen */
+//   transition: transform 0.3s ease-in-out; /* Smooth slide-in transition */
+//   z-index: 1000; /* Ensure it stays above other elements */
+// }
+
+// .sidebar.visible {
+//   transform: translateX(0); /* Fully visible */
+// }
+
+
+// // .subitem-list {
+// //   padding-left: 37px; /* Indent for subitems */
+// // }
+
+// .main-item{
+//   border-style: none;
+//   padding: 0.25rem;
+//   background-color: transparent;
+//   color: rgba(255, 255, 255, 0.875);
+//   border-radius: 0.25rem;
+//   cursor: pointer;
+//   transition: background-color 0.3s ease;
+
+//   &:hover {
+//     background-color: rgba(128, 128, 128, 0.488);
+//   }
+// }
+
+// .subitem {
+//   text-align: center;
+//   border-style: none;
+//   padding: 0.25rem;
+//   background-color: transparent;
+//   color: rgba(255, 255, 255, 0.875);
+//   border-radius: 0.25rem;
+//   cursor: pointer;
+//   transition: background-color 0.3s ease;
+
+//   &:hover {
+//     background-color: rgba(128, 128, 128, 0.488);
+//   }
+// }
+
+// .icon-class {
+//   width: 0.8em;
+//   height: auto; /* Maintain aspect ratio */
+// }
+
+
+
+.sidebar {
+  width: 250px;
+  background-color: #000;
+  color: white;
+  height: 100vh;
+  padding: 1rem;
+  overflow-y: auto;
+  position: fixed;
+  top: 4rem; // Ensures it aligns with the top of the viewport
+  left: 0; // Sidebar starts off-screen to the left
+  transform: translateX(-100%); // Start off-screen
+  transition: transform 0.3s ease-in-out; // Smooth slide-in transition
+  z-index: 1000; // Ensure it stays above other elements
+
+  &.visible {
+    transform: translateX(0); // Fully visible
+  }
+}
+
+.main-item {
+  border-style: none;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.875);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(128, 128, 128, 0.488);
+  }
+
+  .main-item-icon {
+    color: rgba(255, 255, 255, 0.875);
+    min-width: 2rem;
+  }
+
+  .main-item-text {
+    color: inherit; // Ensures consistent text color
+  }
+
+  .main-item-toggle {
+    color: rgba(255, 255, 255, 0.875);
+    padding: 0 2px 0 0;
+  }
+}
+
+.subitem-list {
+  padding-left: 3rem;
+}
+
+.subitem {
+  text-align: center;
+  border-style: none;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.875);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(128, 128, 128, 0.488);
+  }
+
+  .subitem-icon {
+    color: rgba(255, 255, 255, 0.875);
+    min-width: 35px;
+  }
+
+  .subitem-text {
+    color: inherit; // Ensures consistent text color
+  }
+}
+
+.icon-class {
+  width: 0.8em;
+  height: auto; // Maintain aspect ratio
+}

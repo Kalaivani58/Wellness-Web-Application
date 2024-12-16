@@ -1,0 +1,45 @@
+.navbar {
+    background-color:grey;
+  }
+  
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  .search-container {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 0 10px;
+  }
+  
+  .search-icon {
+    color: white;
+  }
+  
+  .search-input {
+    color: white;
+    margin-left: 8px;
+    flex: 1;
+  }
+  
+  .icon-container {
+    display: flex;
+    align-items: center;
+  }
+  
+  .icon {
+    color: white;
+  }
+  
