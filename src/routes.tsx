@@ -2,7 +2,6 @@ import { useLocation } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useNavigate, Navigate, Outlet } from "react-router-dom";
 import Cookies from "js-cookie";
-// import axios from "axios";
 import Login from "./pages/Login/Login";
 import TermsOfService from "./pages/TermsOfService/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
@@ -23,45 +22,17 @@ const AppRoutes: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // useEffect(() => {
-  //   const checkToken = () => {
-  //     const token = Cookies.get("access_token");
-  //     const role = Cookies.get("user_role");
-
-  //     if (!token || !role) {
-  //       setIsAuthenticated(false);
-  //       return;
-  //     }
-
-  //     axios
-  //       .get(API.VERIFY_TOKEN_API, {
-  //         headers: {
-  //           Authorization: `Bearer ${token}`,
-  //         },
-  //       })
-  //       .then(() => {
-  //         setUserRole(role);
-  //         setIsAuthenticated(true);
-  //       })
-  //       .catch(() => {
-  //         setIsAuthenticated(false);
-  //       });
-  //   };
-
-  //   checkToken();
-  // }, []);
-
   useEffect(() => {
     const checkToken = () => {
       const token = Cookies.get("access_token");
       const role = Cookies.get("user_role");
-  
+
       if (!token || !role) {
         setIsAuthenticated(false);
         return;
       }
-  
-      apiGet(API.VERIFY_TOKEN_API) 
+
+      apiGet(API.VERIFY_TOKEN_API)
         .then(() => {
           setUserRole(role);
           setIsAuthenticated(true);
@@ -70,13 +41,12 @@ const AppRoutes: React.FC = () => {
           setIsAuthenticated(false);
         });
     };
-  
+
     checkToken();
   }, []);
-  
 
   useEffect(() => {
-    const publicPages = ["/terms-of-service", "/privacy-policy", "/login"];
+    const publicPages = ["/terms-of-service", "/privacy-policy"];
 
     if (!publicPages.includes(location.pathname)) {
       if (isAuthenticated === false) {

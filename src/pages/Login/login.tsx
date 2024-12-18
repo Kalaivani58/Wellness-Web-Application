@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import CustomAlert from "../../components/Alert/CustomAlert";
 import { EMAIL_PATTERN } from "../../constants/RegexPattern";
 import * as API from "../../constants/Api";
-import { apiGet, apiPost } from '../../services/ApiServices';
+import { apiGet, apiPost } from "../../services/ApiServices";
 import "./Login.scss";
 import {
   TextField,
@@ -64,33 +64,10 @@ const Login: React.FC = () => {
     useState(false);
   const navigate = useNavigate();
 
-  // useEffect(() => {
-  //   const fetchQrImage = () => {
-  //     setLoading(true);
-
-  //     axios
-  //       .get(API.GENERATE_QR_API, { responseType: "blob" })
-  //       .then((response) => {
-  //         const qrImageUrl = URL.createObjectURL(response.data);
-  //         setQrImage(qrImageUrl);
-  //       })
-  //       .catch(() => {
-  //         setQrImage(null);
-  //       })
-  //       .finally(() => {
-  //         setLoading(false);
-  //       });
-  //   };
-
-  //   fetchQrImage();
-  // }, []);
-
-
-
   useEffect(() => {
     const fetchQrImage = () => {
       setLoading(true);
-      apiGet(API.GENERATE_QR_API, { responseType: 'blob' })
+      apiGet(API.GENERATE_QR_API, { responseType: "blob" })
         .then((data: Blob) => {
           const qrImageUrl = URL.createObjectURL(data);
           setQrImage(qrImageUrl);
@@ -106,7 +83,6 @@ const Login: React.FC = () => {
     fetchQrImage();
   }, []);
 
-
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
@@ -119,51 +95,9 @@ const Login: React.FC = () => {
     setShowConfirmNewPassword(!showConfirmNewPassword);
   };
 
-  // const validateEmail = (email: string) => {
-  //   const emailPattern = EMAIL_PATTERN;
-
-  //   if (emailPattern.test(email)) {
-  //     axios
-  //       .post(API.CHECK_EMAIL_API, { email })
-  //       .then((response) => {
-  //         const data = response.data;
-
-  //         switch (data.status.code) {
-  //           case 1000:
-  //             setIsEmailContainerVisible(false);
-  //             setEmailError("");
-  //             setIsPswrdContainerVisible(true);
-  //             setIsOldPassword(true);
-  //             break;
-  //           case 1001:
-  //             setEmailError("");
-  //             showAlert(data.status.message, "error");
-  //             break;
-  //           case 1002:
-  //             setEmailError("");
-  //             showAlert(data.status.message, "info");
-  //             setIsEmailContainerVisible(false);
-  //             setIsPswrdContainerVisible(true);
-  //             setIsNewPassword(true);
-  //             break;
-  //           default:
-  //             setEmailError("");
-  //             showAlert("Unexpected error occurred", "error");
-  //         }
-  //       })
-  //       .catch(() => {
-  //         setEmailError("");
-  //         showAlert("Failed to validate email", "error");
-  //       });
-  //   } else {
-  //     setEmailError("Please enter a valid email");
-  //   }
-  // };
-
-
   const validateEmail = (email: string) => {
     const emailPattern = EMAIL_PATTERN;
-  
+
     if (emailPattern.test(email)) {
       apiPost(API.CHECK_EMAIL_API, { email })
         .then((data) => {
@@ -199,7 +133,6 @@ const Login: React.FC = () => {
     }
   };
 
-
   const handleEmailChange = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
@@ -209,95 +142,32 @@ const Login: React.FC = () => {
     }
   };
 
-  // const handleLogin = (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!password) {
-  //     setOldPasswordError("Please enter the password.");
-  //     return;
-  //   }
-
-  //   axios
-  //     .post(API.LOGIN_API, { email, password })
-  //     .then((response) => {
-  //       const data = response.data;
-
-  //       switch (data.status.code) {
-  //         case 1000:
-  //           setOldPasswordError("");
-  //           showAlert("Login successful", "success");
-
-  //           Cookies.set("access_token", data.data.access_token, {
-  //             secure: true,
-  //             sameSite: "strict",
-  //           });
-
-  //           const role = data.data.role;
-  //           Cookies.set("user_role", role, {
-  //             secure: true,
-  //             sameSite: "strict",
-  //           });
-
-  //           const roleToRoute: { [key: string]: string } = {
-  //             "finance manager": "/dashboard/finance-dashboard",
-  //             "center manager": "/dashboard/center-manager-dashboard",
-  //             fom: "/dashboard/fom-dashboard",
-  //             admin: "/dashboard/admin-dashboard",
-  //             owner: "/dashboard/owner-dashboard",
-  //             user: "/dashboard/trainer-dashboard",
-  //           };
-
-  //           const route = roleToRoute[role];
-  //           if (route) {
-  //             navigate(route);
-  //           } else {
-  //             navigate("/login");
-  //           }
-  //           break;
-
-  //         case 1005:
-  //           setOldPasswordError("");
-  //           showAlert("Incorrect Password", "error");
-  //           break;
-
-  //         default:
-  //           setOldPasswordError("");
-  //           showAlert("Unexpected error occurred", "error");
-  //           break;
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       setOldPasswordError("");
-  //       showAlert("Login failed", "error");
-  //     });
-  // };
-
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     if (!password) {
       setOldPasswordError("Please enter the password.");
       return;
     }
-  
+
     apiPost(API.LOGIN_API, { email, password })
       .then((data) => {
         switch (data.status.code) {
           case 1000:
             setOldPasswordError("");
             showAlert("Login successful", "success");
-  
+
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
               sameSite: "strict",
             });
-  
+
             const role = data.data.role;
             Cookies.set("user_role", role, {
               secure: true,
               sameSite: "strict",
             });
-  
+
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
@@ -306,7 +176,7 @@ const Login: React.FC = () => {
               "owner": "/dashboard/owner-dashboard",
               "user": "/dashboard/trainer-dashboard",
             };
-  
+
             const route = roleToRoute[role];
             if (route) {
               navigate(route);
@@ -314,12 +184,12 @@ const Login: React.FC = () => {
               navigate("/login");
             }
             break;
-  
+
           case 1005:
             setOldPasswordError("");
             showAlert("Incorrect Password", "error");
             break;
-  
+
           default:
             setOldPasswordError("");
             showAlert("Unexpected error occurred", "error");
@@ -332,119 +202,31 @@ const Login: React.FC = () => {
       });
   };
 
-  
-  // const createAndLogin = (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!email || !newPassword || !confirmNewPassword) {
-  //     setNewPasswordError("Please fill out all fields.");
-  //     return;
-  //   }
-
-  //   if (!agree) {
-  //     setAgreeError("Please check the terms and conditions to login.");
-  //     return;
-  //   }
-
-  //   if (!isPasswordValid) {
-  //     setNewPasswordError(
-  //       "The password should have at least one uppercase, lowercase, number, and special character or space."
-  //     );
-  //     return;
-  //   }
-
-  //   if (newPassword !== confirmNewPassword) {
-  //     setPasswordMatch(false);
-  //     return;
-  //   }
-
-  //   axios
-  //     .post(API.CREATE_PASSWORD_API, {
-  //       email,
-  //       password: newPassword,
-  //     })
-  //     .then((response) => {
-  //       const data = response.data;
-
-  //       switch (data.status.code) {
-  //         case 1000:
-  //           setNewPasswordError("");
-  //           setAgreeError("");
-  //           showAlert("Password created and logged in successfully", "success");
-
-  //           Cookies.set("access_token", data.data.access_token, {
-  //             secure: true,
-  //             sameSite: "strict",
-  //           });
-
-  //           const role = data.data.role;
-  //           Cookies.set("user_role", role, {
-  //             secure: true,
-  //             sameSite: "strict",
-  //           });
-
-  //           const roleToRoute: { [key: string]: string } = {
-  //             "finance manager": "/dashboard/finance-dashboard",
-  //             "center manager": "/dashboard/center-manager-dashboard",
-  //             fom: "/dashboard/fom-dashboard",
-  //             admin: "/dashboard/admin-dashboard",
-  //             owner: "/dashboard/owner-dashboard",
-  //             user: "/dashboard/trainer-dashboard",
-  //           };
-
-  //           const route = roleToRoute[role];
-  //           if (route) {
-  //             navigate(route);
-  //           } else {
-  //             navigate("/login");
-  //           }
-  //           break;
-
-  //         case 1005:
-  //           setAgreeError("");
-  //           setNewPasswordError("");
-  //           showAlert("Incorrect Password", "error");
-  //           break;
-
-  //         default:
-  //           setAgreeError("");
-  //           setNewPasswordError("");
-  //           showAlert("Unexpected error occurred", "error");
-  //           break;
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       setAgreeError("");
-  //       setNewPasswordError("");
-  //       showAlert("Something went wrong. Please try again later.", "error");
-  //     });
-  // };
-
   const createAndLogin = (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     if (!email || !newPassword || !confirmNewPassword) {
       setNewPasswordError("Please fill out all fields.");
       return;
     }
-  
+
     if (!agree) {
       setAgreeError("Please check the terms and conditions to login.");
       return;
     }
-  
+
     if (!isPasswordValid) {
       setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       return;
     }
-  
+
     if (newPassword !== confirmNewPassword) {
       setPasswordMatch(false);
       return;
     }
-  
+
     apiPost(API.CREATE_PASSWORD_API, {
       email,
       password: newPassword,
@@ -455,18 +237,18 @@ const Login: React.FC = () => {
             setNewPasswordError("");
             setAgreeError("");
             showAlert("Password created and logged in successfully", "success");
-  
+
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
               sameSite: "strict",
             });
-  
+
             const role = data.data.role;
             Cookies.set("user_role", role, {
               secure: true,
               sameSite: "strict",
             });
-  
+
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
@@ -475,7 +257,7 @@ const Login: React.FC = () => {
               "owner": "/dashboard/owner-dashboard",
               "user": "/dashboard/trainer-dashboard",
             };
-  
+
             const route = roleToRoute[role];
             if (route) {
               navigate(route);
@@ -483,13 +265,13 @@ const Login: React.FC = () => {
               navigate("/login");
             }
             break;
-  
+
           case 1005:
             setAgreeError("");
             setNewPasswordError("");
             showAlert("Incorrect Password", "error");
             break;
-  
+
           default:
             setAgreeError("");
             setNewPasswordError("");
@@ -503,109 +285,27 @@ const Login: React.FC = () => {
         showAlert("Something went wrong. Please try again later.", "error");
       });
   };
-  
-  // const resetAndLogin = (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!email || !newPassword || !confirmNewPassword) {
-  //     setNewPasswordError("Please fill out all fields.");
-  //     return;
-  //   }
-
-  //   if (!isPasswordValid) {
-  //     setNewPasswordError(
-  //       "The password should have at least one uppercase, lowercase, number, and special character or space."
-  //     );
-  //     return;
-  //   }
-
-  //   if (newPassword !== confirmNewPassword) {
-  //     setPasswordMatch(false);
-  //     return;
-  //   }
-
-  //   axios
-  //     .post(API.CREATE_PASSWORD_API, {
-  //       email,
-  //       password: newPassword,
-  //     })
-  //     .then((response) => {
-  //       const data = response.data;
-
-  //       switch (data.status.code) {
-  //         case 1000:
-  //           setNewPasswordError("");
-  //           setAgreeError("");
-  //           showAlert("Password reset and logged in successfully", "success");
-
-  //           Cookies.set("access_token", data.data.access_token, {
-  //             secure: true,
-  //             sameSite: "strict",
-  //           });
-
-  //           const role = data.data.role;
-  //           Cookies.set("user_role", role, {
-  //             secure: true,
-  //             sameSite: "strict",
-  //           });
-
-  //           const roleToRoute: { [key: string]: string } = {
-  //             "finance manager": "/dashboard/finance-dashboard",
-  //             "center manager": "/dashboard/center-manager-dashboard",
-  //             fom: "/dashboard/fom-dashboard",
-  //             admin: "/dashboard/admin-dashboard",
-  //             owner: "/dashboard/owner-dashboard",
-  //             user: "/dashboard/trainer-dashboard",
-  //           };
-
-  //           const route = roleToRoute[role];
-  //           if (route) {
-  //             navigate(route);
-  //           } else {
-  //             navigate("/login");
-  //           }
-  //           break;
-
-  //         case 1005:
-  //           setAgreeError("");
-  //           setNewPasswordError("");
-  //           showAlert("Incorrect Password", "error");
-  //           break;
-
-  //         default:
-  //           setAgreeError("");
-  //           setNewPasswordError("");
-  //           showAlert("Unexpected error occurred", "error");
-  //           break;
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       setAgreeError("");
-  //       setNewPasswordError("");
-  //       showAlert("Something went wrong. Please try again later.", "error");
-  //     });
-  // };
 
   const resetAndLogin = (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     if (!email || !newPassword || !confirmNewPassword) {
       setNewPasswordError("Please fill out all fields.");
       return;
     }
-  
+
     if (!isPasswordValid) {
       setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       return;
     }
-  
+
     if (newPassword !== confirmNewPassword) {
       setPasswordMatch(false);
       return;
     }
-  
+
     apiPost(API.CREATE_PASSWORD_API, {
       email,
       password: newPassword,
@@ -616,18 +316,18 @@ const Login: React.FC = () => {
             setNewPasswordError("");
             setAgreeError("");
             showAlert("Password reset and logged in successfully", "success");
-  
+
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
               sameSite: "strict",
             });
-  
+
             const role = data.data.role;
             Cookies.set("user_role", role, {
               secure: true,
               sameSite: "strict",
             });
-  
+
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
@@ -636,7 +336,7 @@ const Login: React.FC = () => {
               "owner": "/dashboard/owner-dashboard",
               "user": "/dashboard/trainer-dashboard",
             };
-  
+
             const route = roleToRoute[role];
             if (route) {
               navigate(route);
@@ -644,13 +344,13 @@ const Login: React.FC = () => {
               navigate("/login");
             }
             break;
-  
+
           case 1005:
             setAgreeError("");
             setNewPasswordError("");
             showAlert("Incorrect Password", "error");
             break;
-  
+
           default:
             setAgreeError("");
             setNewPasswordError("");
@@ -664,7 +364,7 @@ const Login: React.FC = () => {
         showAlert("Something went wrong. Please try again later.", "error");
       });
   };
-  
+
   const passwordStrength = (password: string) => {
     const isValidPassword =
       /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<> ])/.test(
@@ -705,61 +405,11 @@ const Login: React.FC = () => {
     return `${localPart}@${domain}`;
   };
 
-  // const handleGenerateOtp = (email: string): void => {
-  //   setOldPasswordError("");
-  //   setIsForgetPasswordDisabled(true);
-
-  //   axios
-  //     .post(
-  //       API.FORGOT_PASSWORD_API,
-  //       { email },
-  //       {
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //       }
-  //     )
-  //     .then((response) => {
-  //       const result: {
-  //         status: { code: number; message: string };
-  //         data?: { message: string };
-  //       } = response.data;
-
-  //       if (result.status.code === 1000) {
-  //         setIsForgetPassword(true);
-  //         setIsOldPassword(false);
-  //         setIsForgetPasswordDisabled(false);
-  //         showAlert(
-  //           `OTP sent successfully. Please check the registered email: ${maskEmail(
-  //             email
-  //           )}`,
-  //           "success"
-  //         );
-  //       } else {
-  //         setIsForgetPasswordDisabled(false);
-  //         showAlert(result.status.message, "error");
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       setIsForgetPasswordDisabled(false);
-
-  //       const errorMessage =
-  //         axios.isAxiosError(error) && error.response
-  //           ? error.response.data?.status?.message
-  //           : "Something went wrong. Please try again later.";
-
-  //       showAlert(errorMessage, "error");
-  //     });
-  // };
-
   const handleGenerateOtp = (email: string): void => {
     setOldPasswordError("");
     setIsForgetPasswordDisabled(true);
-  
-    apiPost(
-      API.FORGOT_PASSWORD_API,
-      { email }
-    )
+
+    apiPost(API.FORGOT_PASSWORD_API, { email })
       .then((result) => {
         if (result.status.code === 1000) {
           setIsForgetPassword(true);
@@ -778,16 +428,16 @@ const Login: React.FC = () => {
       })
       .catch((error) => {
         setIsForgetPasswordDisabled(false);
-  
+
         const errorMessage =
           axios.isAxiosError(error) && error.response
             ? error.response.data?.status?.message
             : "Something went wrong. Please try again later.";
-  
+
         showAlert(errorMessage, "error");
       });
   };
-  
+
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const secondsLeft = seconds % 60;
@@ -812,64 +462,13 @@ const Login: React.FC = () => {
     return () => clearInterval(interval);
   }, [timer, isButtonDisabled]);
 
-  // const handleVerifyOtp = (email: string, otp: string): void => {
-  //   if (!otp) {
-  //     setOtpError("OTP required");
-  //     return;
-  //   }
-
-  //   axios
-  //     .post(
-  //       API.VALIDATE_OTP_API,
-  //       { email, otp },
-  //       {
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //       }
-  //     )
-  //     .then((response) => {
-  //       const result: {
-  //         status: { code: number; message: string };
-  //         data?: { message: string };
-  //       } = response.data;
-
-  //       if (result.status.code === 1000) {
-  //         setOtpError("");
-  //         showAlert(
-  //           "OTP validated successfully. You can now reset your password",
-  //           "success"
-  //         );
-  //         setIsFirstTime(false);
-  //         setIsNewPassword(true);
-  //         setIsForgetPassword(false);
-  //       } else {
-  //         setOtpError("");
-  //         showAlert(result.status.message, "error");
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       setOtpError("");
-
-  //       const errorMessage =
-  //         axios.isAxiosError(error) && error.response
-  //           ? error.response.data?.status?.message
-  //           : "Something went wrong. Please try again later.";
-
-  //       showAlert(errorMessage, "error");
-  //     });
-  // };
-
   const handleVerifyOtp = (email: string, otp: string): void => {
     if (!otp) {
       setOtpError("OTP required");
       return;
     }
-  
-    apiPost(
-      API.VALIDATE_OTP_API,
-      { email, otp }
-    )
+
+    apiPost(API.VALIDATE_OTP_API, { email, otp })
       .then((result) => {
         if (result.status.code === 1000) {
           setOtpError("");
@@ -887,16 +486,16 @@ const Login: React.FC = () => {
       })
       .catch((error) => {
         setOtpError("");
-  
+
         const errorMessage =
           axios.isAxiosError(error) && error.response
             ? error.response.data?.status?.message
             : "Something went wrong. Please try again later.";
-  
+
         showAlert(errorMessage, "error");
       });
   };
-  
+
   const handleBackButtonClick = () => {
     if (isOldPassword || (isNewPassword && isFirstTime)) {
       setIsOldPassword(false);
