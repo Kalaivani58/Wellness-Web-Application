@@ -1,137 +1,128 @@
-// .sidebar {
-//   width: 250px;
-//   background-color: #000;
-//   color: white;
-//   height: 100vh;
-//   padding: 1rem;
-//   overflow-y: auto;
-//   position: fixed;
-//   top: 4rem; /* Ensures it aligns with the top of the viewport */
-//   left: 0; /* Sidebar starts off-screen to the left */
-//   transform: translateX(-100%); /* Start off-screen */
-//   transition: transform 0.3s ease-in-out; /* Smooth slide-in transition */
-//   z-index: 1000; /* Ensure it stays above other elements */
-// }
-
-// .sidebar.visible {
-//   transform: translateX(0); /* Fully visible */
-// }
-
-
-// // .subitem-list {
-// //   padding-left: 37px; /* Indent for subitems */
-// // }
-
-// .main-item{
-//   border-style: none;
-//   padding: 0.25rem;
-//   background-color: transparent;
-//   color: rgba(255, 255, 255, 0.875);
-//   border-radius: 0.25rem;
-//   cursor: pointer;
-//   transition: background-color 0.3s ease;
-
-//   &:hover {
-//     background-color: rgba(128, 128, 128, 0.488);
-//   }
-// }
-
-// .subitem {
-//   text-align: center;
-//   border-style: none;
-//   padding: 0.25rem;
-//   background-color: transparent;
-//   color: rgba(255, 255, 255, 0.875);
-//   border-radius: 0.25rem;
-//   cursor: pointer;
-//   transition: background-color 0.3s ease;
-
-//   &:hover {
-//     background-color: rgba(128, 128, 128, 0.488);
-//   }
-// }
-
-// .icon-class {
-//   width: 0.8em;
-//   height: auto; /* Maintain aspect ratio */
-// }
-
-
+@use "../../styles/mixins" as *;
+@use "../../styles/variables" as *;
 
 .sidebar {
-  width: 250px;
-  background-color: #000;
-  color: white;
+  background-color: $mui-primary;
   height: 100vh;
   padding: 1rem;
   overflow-y: auto;
-  position: fixed;
-  top: 4rem; // Ensures it aligns with the top of the viewport
-  left: 0; // Sidebar starts off-screen to the left
-  transform: translateX(-100%); // Start off-screen
-  transition: transform 0.3s ease-in-out; // Smooth slide-in transition
-  z-index: 1000; // Ensure it stays above other elements
+  box-shadow: 0 0.5rem 0.5rem #575757;
+
+  @include positioned-element(
+    fixed,
+    4rem,
+    0,
+    translateX(-100%),
+    1000,
+    transform 0.3s ease-in-out,
+    18rem
+  );
+
+  @include flex-column(1rem);
 
   &.visible {
-    transform: translateX(0); // Fully visible
+    transform: translateX(0);
+  }
+
+  &.hidden {
+    transform: translateX(-100%);
+  }
+
+  .logout-button {
+    position: absolute;
+    bottom: 9rem;
+    left: 1rem;
+    width: calc(100% - 2rem);
+    padding: 0.75rem 0;
+    background-color: $mui-secondary;
+
+    @include hover-effect($mui-secondary, $mui-white, rgba(87, 87, 87, 0.32));
+  }
+
+  .main-item {
+    @include text-styling(1rem, $mui-light-grey);
+    border: none;
+    background-color: transparent;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    margin-bottom: 0.3rem;
+    transition: background-color 0.3s ease;
+
+    @include hover-effect($mui-dark-grey, $mui-white);
+
+    &:hover {
+      .main-item-icon,
+      .main-item-toggle {
+        color: $mui-white;
+      }
+    }
+    .main-item-icon {
+      @include text-styling(1rem, $mui-light-grey);
+      min-width: 2rem;
+      transition: color 0.3s ease;
+    }
+
+    .main-item-text {
+      flex-grow: 1;
+      color: inherit;
+    }
+
+    .main-item-toggle {
+      @include text-styling(1rem, $mui-light-grey);
+      padding: 0;
+      transition: color 0.3s ease;
+    }
+  }
+
+  .subitem {
+    @include text-styling(1rem, $mui-light-grey);
+    border: none;
+    background-color: transparent;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    margin-bottom: 0.4rem;
+    transition: background-color 0.3s ease;
+
+    @include hover-effect($mui-dark-grey, $mui-white);
+
+    &.active {
+      background-color: $mui-dark-grey;
+      color: $mui-white;
+    }
+
+    .subitem-text {
+      color: inherit;
+    }
   }
 }
 
-.main-item {
-  border-style: none;
-  background-color: transparent;
-  color: rgba(255, 255, 255, 0.875);
-  border-radius: 0.25rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-
-  &:hover {
-    background-color: rgba(128, 128, 128, 0.488);
+.custom-dialog {
+  .MuiDialog-paper {
+    @include box-styling(400px, auto, 1rem);
+    text-align: center;
   }
 
-  .main-item-icon {
-    color: rgba(255, 255, 255, 0.875);
-    min-width: 2rem;
+  .MuiDialogTitle-root {
+    @include text-styling(1.5rem, $mui-primary);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
   }
 
-  .main-item-text {
-    color: inherit; // Ensures consistent text color
+  .MuiDialogContent-root {
+    @include text-styling(1rem, var(--mui-text-primary));
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 1rem;
   }
 
-  .main-item-toggle {
-    color: rgba(255, 255, 255, 0.875);
-    padding: 0 2px 0 0;
+  .MuiDialogActions-root {
+    @include center-container;
+    gap: 1rem;
+
+    button {
+      padding: 0.5rem 2.5rem;
+      font-size: 1rem;
+    }
   }
-}
-
-.subitem-list {
-  padding-left: 3rem;
-}
-
-.subitem {
-  text-align: center;
-  border-style: none;
-  background-color: transparent;
-  color: rgba(255, 255, 255, 0.875);
-  border-radius: 0.25rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-
-  &:hover {
-    background-color: rgba(128, 128, 128, 0.488);
-  }
-
-  .subitem-icon {
-    color: rgba(255, 255, 255, 0.875);
-    min-width: 35px;
-  }
-
-  .subitem-text {
-    color: inherit; // Ensures consistent text color
-  }
-}
-
-.icon-class {
-  width: 0.8em;
-  height: auto; // Maintain aspect ratio
 }

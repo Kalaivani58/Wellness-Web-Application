@@ -1,27 +1,26 @@
-// Navbar.tsx
 import React, { useState } from "react";
 import {
-    AppBar,
-    Toolbar,
-    Typography,
-    IconButton,
-    InputBase,
-  } from "@mui/material";
-  import {
-    Notifications,
-    AccountCircle,
-    Search,
-    Menu,
-    MenuOpen,
-  } from "@mui/icons-material";
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  InputBase,
+} from "@mui/material";
+import {
+  Notifications,
+  AccountCircle,
+  Search,
+  Menu,
+  MenuOpen,
+} from "@mui/icons-material";
 import "./CustomNavBar.scss";
 
 type NavbarProps = {
-  showSearchBar?: boolean; // true to display the search bar, false otherwise
-  onSearch?: (query: string) => void; // Function to handle search input
-  onNotificationClick?: () => void; // Function to handle notification icon click
-  onProfileClick?: () => void; // Function to handle profile icon click
-  onSidebarToggle?: (value: boolean) => void;  // Function to handle sidebar toggle
+  showSearchBar?: boolean;
+  onSearch?: (query: string) => void;
+  onNotificationClick?: () => void;
+  onProfileClick?: () => void;
+  onSidebarToggle?: (value: boolean) => void;
 };
 
 const Navbar: React.FC<NavbarProps> = ({
@@ -40,27 +39,27 @@ const Navbar: React.FC<NavbarProps> = ({
   };
 
   const handleMenuToggle = () => {
-    const newValue = !menuOpen; // Determine the new value
+    const newValue = !menuOpen;
     setMenuOpen(newValue);
     if (onSidebarToggle) {
-      onSidebarToggle(newValue); // Pass the boolean value
+      onSidebarToggle(newValue);
     }
   };
-  
 
   return (
     <AppBar position="static" className="navbar">
       <Toolbar className="toolbar">
-
-        {/* Logo and Menu Icon */}
         <Typography variant="h6" className="logo">
           <IconButton onClick={handleMenuToggle}>
-            {menuOpen ? <MenuOpen className="icon" /> : <Menu className="icon" />}
+            {menuOpen ? (
+              <MenuOpen className="icon" />
+            ) : (
+              <Menu className="icon" />
+            )}
           </IconButton>
           MyLogo
         </Typography>
 
-        {/* Search Bar */}
         {showSearchBar && (
           <div className="search-container">
             <Search className="search-icon" />
@@ -72,14 +71,11 @@ const Navbar: React.FC<NavbarProps> = ({
           </div>
         )}
 
-        {/* Icons */}
         <div className="icon-container">
-          {/* Notification Icon */}
           <IconButton onClick={onNotificationClick}>
-            <Notifications className="icon"/>
+            <Notifications className="icon" />
           </IconButton>
 
-          {/* Profile Icon */}
           <IconButton onClick={onProfileClick}>
             <AccountCircle className="icon" />
           </IconButton>

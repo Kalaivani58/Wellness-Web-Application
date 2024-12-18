@@ -3,21 +3,13 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#000',
+      main: '#1b1c1c',
     },
     secondary: {
-      main: '#f90606df', 
-    },
-  },
-  components: {
-    MuiListItem: {
-      styleOverrides: {
-        root: {
-          padding: '4px 16px',
-        },
-      },
+      main: '#b91422', 
     },
   },
 });
+
 
 export default theme;

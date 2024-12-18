@@ -1,45 +1,61 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variables" as *;
+
 .navbar {
-    background-color:grey;
-  }
-  
+  background-color: $mui-primary;
+
   .toolbar {
-    display: flex;
+    @include center-container;
     justify-content: space-between;
-    align-items: center;
   }
-  
+
   .logo {
-    display: flex;
-    align-items: center;
+    @include flex-column(0);
+    flex-direction: row;
     gap: 1rem;
     font-weight: bold;
-    color: #fff;
+    @include center-container;
+    @include text-styling(1.3rem, $mui-white);
+    background-color: transparent;
+
+    .icon {
+      color: $mui-light-grey;
+
+      &:hover {
+        color: $mui-white;
+      }
+    }
   }
-  
+
   .search-container {
-    display: flex;
-    align-items: center;
+    @include center-container;
     background-color: rgba(255, 255, 255, 0.15);
     border-radius: 4px;
     padding: 0 10px;
+
+    .search-icon {
+      color: $mui-white;
+    }
+
+    .search-input {
+      @include text-styling(1rem, $mui-white);
+      margin-left: 8px;
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
   }
-  
-  .search-icon {
-    color: white;
-  }
-  
-  .search-input {
-    color: white;
-    margin-left: 8px;
-    flex: 1;
-  }
-  
+
   .icon-container {
-    display: flex;
-    align-items: center;
+    @include center-container;
+
+    .icon {
+      color: $mui-light-grey;
+
+      &:hover {
+        color: $mui-white;
+      }
+    }
   }
-  
-  .icon {
-    color: white;
-  }
-  
+}

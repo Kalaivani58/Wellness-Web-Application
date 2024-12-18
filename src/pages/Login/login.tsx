@@ -2,11 +2,10 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";
-import { ThemeProvider } from "@mui/material/styles";
-import theme from "../../Theme";
 import CustomAlert from "../../components/Alert/CustomAlert";
 import { EMAIL_PATTERN } from "../../constants/RegexPattern";
 import * as API from "../../constants/Api";
+import { apiGet, apiPost } from '../../services/ApiServices';
 import "./Login.scss";
 import {
   TextField,
@@ -65,14 +64,35 @@ const Login: React.FC = () => {
     useState(false);
   const navigate = useNavigate();
 
+  // useEffect(() => {
+  //   const fetchQrImage = () => {
+  //     setLoading(true);
+
+  //     axios
+  //       .get(API.GENERATE_QR_API, { responseType: "blob" })
+  //       .then((response) => {
+  //         const qrImageUrl = URL.createObjectURL(response.data);
+  //         setQrImage(qrImageUrl);
+  //       })
+  //       .catch(() => {
+  //         setQrImage(null);
+  //       })
+  //       .finally(() => {
+  //         setLoading(false);
+  //       });
+  //   };
+
+  //   fetchQrImage();
+  // }, []);
+
+
+
   useEffect(() => {
     const fetchQrImage = () => {
       setLoading(true);
-
-      axios
-        .get(API.GENERATE_QR_API, { responseType: "blob" })
-        .then((response) => {
-          const qrImageUrl = URL.createObjectURL(response.data);
+      apiGet(API.GENERATE_QR_API, { responseType: 'blob' })
+        .then((data: Blob) => {
+          const qrImageUrl = URL.createObjectURL(data);
           setQrImage(qrImageUrl);
         })
         .catch(() => {
@@ -86,6 +106,7 @@ const Login: React.FC = () => {
     fetchQrImage();
   }, []);
 
+
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
@@ -93,19 +114,59 @@ const Login: React.FC = () => {
   const toggleNewPasswordVisibility = () => {
     setShowNewPassword(!showNewPassword);
   };
+
   const toggleConfirmPasswordVisibility = () => {
     setShowConfirmNewPassword(!showConfirmNewPassword);
   };
 
+  // const validateEmail = (email: string) => {
+  //   const emailPattern = EMAIL_PATTERN;
+
+  //   if (emailPattern.test(email)) {
+  //     axios
+  //       .post(API.CHECK_EMAIL_API, { email })
+  //       .then((response) => {
+  //         const data = response.data;
+
+  //         switch (data.status.code) {
+  //           case 1000:
+  //             setIsEmailContainerVisible(false);
+  //             setEmailError("");
+  //             setIsPswrdContainerVisible(true);
+  //             setIsOldPassword(true);
+  //             break;
+  //           case 1001:
+  //             setEmailError("");
+  //             showAlert(data.status.message, "error");
+  //             break;
+  //           case 1002:
+  //             setEmailError("");
+  //             showAlert(data.status.message, "info");
+  //             setIsEmailContainerVisible(false);
+  //             setIsPswrdContainerVisible(true);
+  //             setIsNewPassword(true);
+  //             break;
+  //           default:
+  //             setEmailError("");
+  //             showAlert("Unexpected error occurred", "error");
+  //         }
+  //       })
+  //       .catch(() => {
+  //         setEmailError("");
+  //         showAlert("Failed to validate email", "error");
+  //       });
+  //   } else {
+  //     setEmailError("Please enter a valid email");
+  //   }
+  // };
+
+
   const validateEmail = (email: string) => {
     const emailPattern = EMAIL_PATTERN;
-
+  
     if (emailPattern.test(email)) {
-      axios
-        .post(API.CHECK_EMAIL_API, { email })
-        .then((response) => {
-          const data = response.data;
-
+      apiPost(API.CHECK_EMAIL_API, { email })
+        .then((data) => {
           switch (data.status.code) {
             case 1000:
               setIsEmailContainerVisible(false);
@@ -129,14 +190,15 @@ const Login: React.FC = () => {
               showAlert("Unexpected error occurred", "error");
           }
         })
-        .catch(() => {
+        .catch((errorMessage) => {
           setEmailError("");
-          showAlert("Failed to validate email", "error");
+          showAlert(errorMessage || "Failed to validate email", "error");
         });
     } else {
       setEmailError("Please enter a valid email");
     }
   };
+
 
   const handleEmailChange = (e: React.FormEvent) => {
     e.preventDefault();
@@ -147,44 +209,104 @@ const Login: React.FC = () => {
     }
   };
 
+  // const handleLogin = (e: React.FormEvent) => {
+  //   e.preventDefault();
+
+  //   if (!password) {
+  //     setOldPasswordError("Please enter the password.");
+  //     return;
+  //   }
+
+  //   axios
+  //     .post(API.LOGIN_API, { email, password })
+  //     .then((response) => {
+  //       const data = response.data;
+
+  //       switch (data.status.code) {
+  //         case 1000:
+  //           setOldPasswordError("");
+  //           showAlert("Login successful", "success");
+
+  //           Cookies.set("access_token", data.data.access_token, {
+  //             secure: true,
+  //             sameSite: "strict",
+  //           });
+
+  //           const role = data.data.role;
+  //           Cookies.set("user_role", role, {
+  //             secure: true,
+  //             sameSite: "strict",
+  //           });
+
+  //           const roleToRoute: { [key: string]: string } = {
+  //             "finance manager": "/dashboard/finance-dashboard",
+  //             "center manager": "/dashboard/center-manager-dashboard",
+  //             fom: "/dashboard/fom-dashboard",
+  //             admin: "/dashboard/admin-dashboard",
+  //             owner: "/dashboard/owner-dashboard",
+  //             user: "/dashboard/trainer-dashboard",
+  //           };
+
+  //           const route = roleToRoute[role];
+  //           if (route) {
+  //             navigate(route);
+  //           } else {
+  //             navigate("/login");
+  //           }
+  //           break;
+
+  //         case 1005:
+  //           setOldPasswordError("");
+  //           showAlert("Incorrect Password", "error");
+  //           break;
+
+  //         default:
+  //           setOldPasswordError("");
+  //           showAlert("Unexpected error occurred", "error");
+  //           break;
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       setOldPasswordError("");
+  //       showAlert("Login failed", "error");
+  //     });
+  // };
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-
+  
     if (!password) {
       setOldPasswordError("Please enter the password.");
       return;
     }
-
-    axios
-      .post(API.LOGIN_API, { email, password })
-      .then((response) => {
-        const data = response.data;
-
+  
+    apiPost(API.LOGIN_API, { email, password })
+      .then((data) => {
         switch (data.status.code) {
           case 1000:
             setOldPasswordError("");
             showAlert("Login successful", "success");
-
+  
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
               sameSite: "strict",
             });
-
+  
             const role = data.data.role;
             Cookies.set("user_role", role, {
               secure: true,
               sameSite: "strict",
             });
-
+  
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
-              fom: "/dashboard/fom-dashboard",
-              admin: "/dashboard/admin-dashboard",
-              owner: "/dashboard/owner-dashboard",
-              user: "/dashboard/trainer-dashboard",
+              "fom": "/dashboard/fom-dashboard",
+              "admin": "/dashboard/admin-dashboard",
+              "owner": "/dashboard/owner-dashboard",
+              "user": "/dashboard/trainer-dashboard",
             };
-
+  
             const route = roleToRoute[role];
             if (route) {
               navigate(route);
@@ -192,83 +314,168 @@ const Login: React.FC = () => {
               navigate("/login");
             }
             break;
-
+  
           case 1005:
             setOldPasswordError("");
             showAlert("Incorrect Password", "error");
             break;
-
+  
           default:
             setOldPasswordError("");
             showAlert("Unexpected error occurred", "error");
             break;
         }
       })
-      .catch((error) => {
+      .catch(() => {
         setOldPasswordError("");
         showAlert("Login failed", "error");
       });
   };
 
+  
+  // const createAndLogin = (e: React.FormEvent) => {
+  //   e.preventDefault();
+
+  //   if (!email || !newPassword || !confirmNewPassword) {
+  //     setNewPasswordError("Please fill out all fields.");
+  //     return;
+  //   }
+
+  //   if (!agree) {
+  //     setAgreeError("Please check the terms and conditions to login.");
+  //     return;
+  //   }
+
+  //   if (!isPasswordValid) {
+  //     setNewPasswordError(
+  //       "The password should have at least one uppercase, lowercase, number, and special character or space."
+  //     );
+  //     return;
+  //   }
+
+  //   if (newPassword !== confirmNewPassword) {
+  //     setPasswordMatch(false);
+  //     return;
+  //   }
+
+  //   axios
+  //     .post(API.CREATE_PASSWORD_API, {
+  //       email,
+  //       password: newPassword,
+  //     })
+  //     .then((response) => {
+  //       const data = response.data;
+
+  //       switch (data.status.code) {
+  //         case 1000:
+  //           setNewPasswordError("");
+  //           setAgreeError("");
+  //           showAlert("Password created and logged in successfully", "success");
+
+  //           Cookies.set("access_token", data.data.access_token, {
+  //             secure: true,
+  //             sameSite: "strict",
+  //           });
+
+  //           const role = data.data.role;
+  //           Cookies.set("user_role", role, {
+  //             secure: true,
+  //             sameSite: "strict",
+  //           });
+
+  //           const roleToRoute: { [key: string]: string } = {
+  //             "finance manager": "/dashboard/finance-dashboard",
+  //             "center manager": "/dashboard/center-manager-dashboard",
+  //             fom: "/dashboard/fom-dashboard",
+  //             admin: "/dashboard/admin-dashboard",
+  //             owner: "/dashboard/owner-dashboard",
+  //             user: "/dashboard/trainer-dashboard",
+  //           };
+
+  //           const route = roleToRoute[role];
+  //           if (route) {
+  //             navigate(route);
+  //           } else {
+  //             navigate("/login");
+  //           }
+  //           break;
+
+  //         case 1005:
+  //           setAgreeError("");
+  //           setNewPasswordError("");
+  //           showAlert("Incorrect Password", "error");
+  //           break;
+
+  //         default:
+  //           setAgreeError("");
+  //           setNewPasswordError("");
+  //           showAlert("Unexpected error occurred", "error");
+  //           break;
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       setAgreeError("");
+  //       setNewPasswordError("");
+  //       showAlert("Something went wrong. Please try again later.", "error");
+  //     });
+  // };
+
   const createAndLogin = (e: React.FormEvent) => {
     e.preventDefault();
-
+  
     if (!email || !newPassword || !confirmNewPassword) {
       setNewPasswordError("Please fill out all fields.");
       return;
     }
-
+  
     if (!agree) {
       setAgreeError("Please check the terms and conditions to login.");
       return;
     }
-
+  
     if (!isPasswordValid) {
       setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       return;
     }
-
+  
     if (newPassword !== confirmNewPassword) {
       setPasswordMatch(false);
       return;
     }
-
-    axios
-      .post(API.CREATE_PASSWORD_API, {
-        email,
-        password: newPassword,
-      })
-      .then((response) => {
-        const data = response.data;
-
+  
+    apiPost(API.CREATE_PASSWORD_API, {
+      email,
+      password: newPassword,
+    })
+      .then((data) => {
         switch (data.status.code) {
           case 1000:
             setNewPasswordError("");
             setAgreeError("");
             showAlert("Password created and logged in successfully", "success");
-
+  
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
               sameSite: "strict",
             });
-
+  
             const role = data.data.role;
             Cookies.set("user_role", role, {
               secure: true,
               sameSite: "strict",
             });
-
+  
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
-              fom: "/dashboard/fom-dashboard",
-              admin: "/dashboard/admin-dashboard",
-              owner: "/dashboard/owner-dashboard",
-              user: "/dashboard/trainer-dashboard",
+              "fom": "/dashboard/fom-dashboard",
+              "admin": "/dashboard/admin-dashboard",
+              "owner": "/dashboard/owner-dashboard",
+              "user": "/dashboard/trainer-dashboard",
             };
-
+  
             const route = roleToRoute[role];
             if (route) {
               navigate(route);
@@ -276,13 +483,13 @@ const Login: React.FC = () => {
               navigate("/login");
             }
             break;
-
+  
           case 1005:
             setAgreeError("");
             setNewPasswordError("");
             showAlert("Incorrect Password", "error");
             break;
-
+  
           default:
             setAgreeError("");
             setNewPasswordError("");
@@ -290,67 +497,146 @@ const Login: React.FC = () => {
             break;
         }
       })
-      .catch((error) => {
+      .catch(() => {
         setAgreeError("");
         setNewPasswordError("");
         showAlert("Something went wrong. Please try again later.", "error");
       });
   };
+  
+  // const resetAndLogin = (e: React.FormEvent) => {
+  //   e.preventDefault();
+
+  //   if (!email || !newPassword || !confirmNewPassword) {
+  //     setNewPasswordError("Please fill out all fields.");
+  //     return;
+  //   }
+
+  //   if (!isPasswordValid) {
+  //     setNewPasswordError(
+  //       "The password should have at least one uppercase, lowercase, number, and special character or space."
+  //     );
+  //     return;
+  //   }
+
+  //   if (newPassword !== confirmNewPassword) {
+  //     setPasswordMatch(false);
+  //     return;
+  //   }
+
+  //   axios
+  //     .post(API.CREATE_PASSWORD_API, {
+  //       email,
+  //       password: newPassword,
+  //     })
+  //     .then((response) => {
+  //       const data = response.data;
+
+  //       switch (data.status.code) {
+  //         case 1000:
+  //           setNewPasswordError("");
+  //           setAgreeError("");
+  //           showAlert("Password reset and logged in successfully", "success");
+
+  //           Cookies.set("access_token", data.data.access_token, {
+  //             secure: true,
+  //             sameSite: "strict",
+  //           });
+
+  //           const role = data.data.role;
+  //           Cookies.set("user_role", role, {
+  //             secure: true,
+  //             sameSite: "strict",
+  //           });
+
+  //           const roleToRoute: { [key: string]: string } = {
+  //             "finance manager": "/dashboard/finance-dashboard",
+  //             "center manager": "/dashboard/center-manager-dashboard",
+  //             fom: "/dashboard/fom-dashboard",
+  //             admin: "/dashboard/admin-dashboard",
+  //             owner: "/dashboard/owner-dashboard",
+  //             user: "/dashboard/trainer-dashboard",
+  //           };
+
+  //           const route = roleToRoute[role];
+  //           if (route) {
+  //             navigate(route);
+  //           } else {
+  //             navigate("/login");
+  //           }
+  //           break;
+
+  //         case 1005:
+  //           setAgreeError("");
+  //           setNewPasswordError("");
+  //           showAlert("Incorrect Password", "error");
+  //           break;
+
+  //         default:
+  //           setAgreeError("");
+  //           setNewPasswordError("");
+  //           showAlert("Unexpected error occurred", "error");
+  //           break;
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       setAgreeError("");
+  //       setNewPasswordError("");
+  //       showAlert("Something went wrong. Please try again later.", "error");
+  //     });
+  // };
 
   const resetAndLogin = (e: React.FormEvent) => {
     e.preventDefault();
-
+  
     if (!email || !newPassword || !confirmNewPassword) {
       setNewPasswordError("Please fill out all fields.");
       return;
     }
-
+  
     if (!isPasswordValid) {
       setNewPasswordError(
         "The password should have at least one uppercase, lowercase, number, and special character or space."
       );
       return;
     }
-
+  
     if (newPassword !== confirmNewPassword) {
       setPasswordMatch(false);
       return;
     }
-
-    axios
-      .post(API.CREATE_PASSWORD_API, {
-        email,
-        password: newPassword,
-      })
-      .then((response) => {
-        const data = response.data;
-
+  
+    apiPost(API.CREATE_PASSWORD_API, {
+      email,
+      password: newPassword,
+    })
+      .then((data) => {
         switch (data.status.code) {
           case 1000:
             setNewPasswordError("");
             setAgreeError("");
             showAlert("Password reset and logged in successfully", "success");
-
+  
             Cookies.set("access_token", data.data.access_token, {
               secure: true,
               sameSite: "strict",
             });
-
+  
             const role = data.data.role;
             Cookies.set("user_role", role, {
               secure: true,
               sameSite: "strict",
             });
-
+  
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
-              fom: "/dashboard/fom-dashboard",
-              admin: "/dashboard/admin-dashboard",
-              owner: "/dashboard/owner-dashboard",
-              user: "/dashboard/trainer-dashboard",
+              "fom": "/dashboard/fom-dashboard",
+              "admin": "/dashboard/admin-dashboard",
+              "owner": "/dashboard/owner-dashboard",
+              "user": "/dashboard/trainer-dashboard",
             };
-
+  
             const route = roleToRoute[role];
             if (route) {
               navigate(route);
@@ -358,13 +644,13 @@ const Login: React.FC = () => {
               navigate("/login");
             }
             break;
-
+  
           case 1005:
             setAgreeError("");
             setNewPasswordError("");
             showAlert("Incorrect Password", "error");
             break;
-
+  
           default:
             setAgreeError("");
             setNewPasswordError("");
@@ -372,13 +658,13 @@ const Login: React.FC = () => {
             break;
         }
       })
-      .catch((error) => {
+      .catch(() => {
         setAgreeError("");
         setNewPasswordError("");
         showAlert("Something went wrong. Please try again later.", "error");
       });
   };
-
+  
   const passwordStrength = (password: string) => {
     const isValidPassword =
       /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<> ])/.test(
@@ -419,26 +705,62 @@ const Login: React.FC = () => {
     return `${localPart}@${domain}`;
   };
 
+  // const handleGenerateOtp = (email: string): void => {
+  //   setOldPasswordError("");
+  //   setIsForgetPasswordDisabled(true);
+
+  //   axios
+  //     .post(
+  //       API.FORGOT_PASSWORD_API,
+  //       { email },
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //       }
+  //     )
+  //     .then((response) => {
+  //       const result: {
+  //         status: { code: number; message: string };
+  //         data?: { message: string };
+  //       } = response.data;
+
+  //       if (result.status.code === 1000) {
+  //         setIsForgetPassword(true);
+  //         setIsOldPassword(false);
+  //         setIsForgetPasswordDisabled(false);
+  //         showAlert(
+  //           `OTP sent successfully. Please check the registered email: ${maskEmail(
+  //             email
+  //           )}`,
+  //           "success"
+  //         );
+  //       } else {
+  //         setIsForgetPasswordDisabled(false);
+  //         showAlert(result.status.message, "error");
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       setIsForgetPasswordDisabled(false);
+
+  //       const errorMessage =
+  //         axios.isAxiosError(error) && error.response
+  //           ? error.response.data?.status?.message
+  //           : "Something went wrong. Please try again later.";
+
+  //       showAlert(errorMessage, "error");
+  //     });
+  // };
+
   const handleGenerateOtp = (email: string): void => {
     setOldPasswordError("");
     setIsForgetPasswordDisabled(true);
-
-    axios
-      .post(
-        API.FORGOT_PASSWORD_API,
-        { email },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      )
-      .then((response) => {
-        const result: {
-          status: { code: number; message: string };
-          data?: { message: string };
-        } = response.data;
-
+  
+    apiPost(
+      API.FORGOT_PASSWORD_API,
+      { email }
+    )
+      .then((result) => {
         if (result.status.code === 1000) {
           setIsForgetPassword(true);
           setIsOldPassword(false);
@@ -456,16 +778,16 @@ const Login: React.FC = () => {
       })
       .catch((error) => {
         setIsForgetPasswordDisabled(false);
-
+  
         const errorMessage =
           axios.isAxiosError(error) && error.response
             ? error.response.data?.status?.message
             : "Something went wrong. Please try again later.";
-
+  
         showAlert(errorMessage, "error");
       });
   };
-
+  
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const secondsLeft = seconds % 60;
@@ -490,28 +812,65 @@ const Login: React.FC = () => {
     return () => clearInterval(interval);
   }, [timer, isButtonDisabled]);
 
+  // const handleVerifyOtp = (email: string, otp: string): void => {
+  //   if (!otp) {
+  //     setOtpError("OTP required");
+  //     return;
+  //   }
+
+  //   axios
+  //     .post(
+  //       API.VALIDATE_OTP_API,
+  //       { email, otp },
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //       }
+  //     )
+  //     .then((response) => {
+  //       const result: {
+  //         status: { code: number; message: string };
+  //         data?: { message: string };
+  //       } = response.data;
+
+  //       if (result.status.code === 1000) {
+  //         setOtpError("");
+  //         showAlert(
+  //           "OTP validated successfully. You can now reset your password",
+  //           "success"
+  //         );
+  //         setIsFirstTime(false);
+  //         setIsNewPassword(true);
+  //         setIsForgetPassword(false);
+  //       } else {
+  //         setOtpError("");
+  //         showAlert(result.status.message, "error");
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       setOtpError("");
+
+  //       const errorMessage =
+  //         axios.isAxiosError(error) && error.response
+  //           ? error.response.data?.status?.message
+  //           : "Something went wrong. Please try again later.";
+
+  //       showAlert(errorMessage, "error");
+  //     });
+  // };
+
   const handleVerifyOtp = (email: string, otp: string): void => {
     if (!otp) {
       setOtpError("OTP required");
       return;
     }
-
-    axios
-      .post(
-        API.VALIDATE_OTP_API,
-        { email, otp },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      )
-      .then((response) => {
-        const result: {
-          status: { code: number; message: string };
-          data?: { message: string };
-        } = response.data;
-
+  
+    apiPost(
+      API.VALIDATE_OTP_API,
+      { email, otp }
+    )
+      .then((result) => {
         if (result.status.code === 1000) {
           setOtpError("");
           showAlert(
@@ -528,16 +887,16 @@ const Login: React.FC = () => {
       })
       .catch((error) => {
         setOtpError("");
-
+  
         const errorMessage =
           axios.isAxiosError(error) && error.response
             ? error.response.data?.status?.message
             : "Something went wrong. Please try again later.";
-
+  
         showAlert(errorMessage, "error");
       });
   };
-
+  
   const handleBackButtonClick = () => {
     if (isOldPassword || (isNewPassword && isFirstTime)) {
       setIsOldPassword(false);
@@ -568,399 +927,397 @@ const Login: React.FC = () => {
   };
 
   return (
-    <ThemeProvider theme={theme}>
-      <div className="login-container">
-        <CustomAlert
-          message={alertMessage}
-          severity={alertSeverity}
-          isVisible={isAlertVisible}
-          onClose={() => setIsAlertVisible(false)}
-        />
-        <div className="main-container">
-          <>
-            {!isEmailContainerVisible && (
-              <div className="back-arrow-container">
-                <ArrowBack
-                  onClick={handleBackButtonClick}
-                  className="back-arrow"
-                />
-              </div>
-            )}
-          </>
-          <Typography variant="h4" style={{ color: "#000" }}>
-            Login
-          </Typography>
+    <div className="login-container">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+      <div className="main-container">
+        <>
+          {!isEmailContainerVisible && (
+            <div className="back-arrow-container">
+              <ArrowBack
+                onClick={handleBackButtonClick}
+                className="back-arrow"
+              />
+            </div>
+          )}
+        </>
+        <Typography variant="h4" style={{ color: "#000" }}>
+          Login
+        </Typography>
 
-          <>
-            {isEmailContainerVisible && (
-              <div className="container">
-                <div className="left-container">
+        <>
+          {isEmailContainerVisible && (
+            <div className="container">
+              <div className="left-container">
+                <form className="login-form">
+                  <div className="input-field">
+                    <TextField
+                      type="email"
+                      placeholder="Enter email address"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      label="Email Address"
+                      variant="outlined"
+                      fullWidth
+                      required
+                      error={!!emailError}
+                      helperText={emailError}
+                    />
+                  </div>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={handleEmailChange}
+                    fullWidth
+                    className="button"
+                  >
+                    Next
+                  </Button>
+                </form>
+              </div>
+
+              <div className="qr-container">
+                {loading ? (
+                  <Typography style={{ color: "black" }}>
+                    Loading QR...
+                  </Typography>
+                ) : qrImage ? (
+                  <div style={{ textAlign: "center" }}>
+                    <img
+                      src={qrImage}
+                      alt="QR Code for login"
+                      className="qr-image"
+                    />
+                    <Typography
+                      style={{ marginTop: "0.625rem", color: "black" }}
+                    >
+                      Scan QR to login
+                    </Typography>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          )}
+        </>
+
+        <>
+          {isPswrdContainerVisible && (
+            <div className="password-container">
+              <>
+                {isOldPassword && (
                   <form className="login-form">
                     <div className="input-field">
                       <TextField
                         type="email"
-                        placeholder="Enter email address"
+                        placeholder="example@gmail.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         label="Email Address"
                         variant="outlined"
                         fullWidth
-                        required
-                        error={!!emailError}
-                        helperText={emailError}
+                        disabled
                       />
                     </div>
-                    <Button
-                      variant="contained"
-                      color="primary"
-                      onClick={handleEmailChange}
-                      fullWidth
-                      className="button"
-                    >
-                      Next
-                    </Button>
-                  </form>
-                </div>
-
-                <div className="qr-container">
-                  {loading ? (
-                    <Typography style={{ color: "black" }}>
-                      Loading QR...
-                    </Typography>
-                  ) : qrImage ? (
-                    <div style={{ textAlign: "center" }}>
-                      <img
-                        src={qrImage}
-                        alt="QR Code for login"
-                        className="qr-image"
+                    <div className="input-field">
+                      <TextField
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        label="Password"
+                        variant="outlined"
+                        fullWidth
+                        error={Boolean(oldPasswordError)}
+                        helperText={oldPasswordError}
+                        slotProps={{
+                          input: {
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <IconButton
+                                  onClick={togglePasswordVisibility}
+                                  edge="end"
+                                >
+                                  {showPassword ? (
+                                    <Visibility />
+                                  ) : (
+                                    <VisibilityOff />
+                                  )}
+                                </IconButton>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
                       />
+                    </div>
+
+                    <div className="options">
                       <Typography
-                        style={{ marginTop: "0.625rem", color: "black" }}
+                        variant="body2"
+                        color={isForgetPasswordDisabled ? "grey" : "primary"}
+                        sx={{
+                          cursor: isForgetPasswordDisabled
+                            ? "not-allowed"
+                            : "pointer",
+                          "&:hover": {
+                            textDecoration: isForgetPasswordDisabled
+                              ? "none"
+                              : "underline",
+                          },
+                        }}
+                        onClick={() => {
+                          if (!isForgetPasswordDisabled) {
+                            handleGenerateOtp(email);
+                          }
+                        }}
                       >
-                        Scan QR to login
+                        Forget Password?
                       </Typography>
                     </div>
-                  ) : null}
-                </div>
-              </div>
-            )}
-          </>
 
-          <>
-            {isPswrdContainerVisible && (
-              <div className="password-container">
-                <>
-                  {isOldPassword && (
-                    <form className="login-form">
-                      <div className="input-field">
-                        <TextField
-                          type="email"
-                          placeholder="example@gmail.com"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          label="Email Address"
-                          variant="outlined"
-                          fullWidth
-                          disabled
-                        />
-                      </div>
-                      <div className="input-field">
-                        <TextField
-                          type={showPassword ? "text" : "password"}
-                          placeholder="Password"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          label="Password"
-                          variant="outlined"
-                          fullWidth
-                          error={Boolean(oldPasswordError)}
-                          helperText={oldPasswordError}
-                          slotProps={{
-                            input: {
-                              endAdornment: (
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    onClick={togglePasswordVisibility}
-                                    edge="end"
-                                  >
-                                    {showPassword ? (
-                                      <Visibility />
-                                    ) : (
-                                      <VisibilityOff />
-                                    )}
-                                  </IconButton>
-                                </InputAdornment>
-                              ),
-                            },
-                          }}
-                        />
-                      </div>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="primary"
+                      fullWidth
+                      onClick={handleLogin}
+                      className="button"
+                    >
+                      Log In
+                    </Button>
+                  </form>
+                )}
+              </>
 
-                      <div className="options">
-                        <Typography
-                          variant="body2"
-                          color={isForgetPasswordDisabled ? "grey" : "primary"}
-                          sx={{
-                            cursor: isForgetPasswordDisabled
-                              ? "not-allowed"
-                              : "pointer",
-                            "&:hover": {
-                              textDecoration: isForgetPasswordDisabled
-                                ? "none"
-                                : "underline",
-                            },
-                          }}
-                          onClick={() => {
-                            if (!isForgetPasswordDisabled) {
-                              handleGenerateOtp(email);
-                            }
-                          }}
-                        >
-                          Forget Password?
-                        </Typography>
-                      </div>
-
-                      <Button
-                        type="submit"
-                        variant="contained"
-                        color="primary"
+              <>
+                {isForgetPassword && (
+                  <form className="login-form">
+                    <div className="input-field">
+                      <TextField
+                        type="text"
+                        placeholder="Enter OTP"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                        label="OTP"
+                        variant="outlined"
                         fullWidth
-                        onClick={handleLogin}
-                        className="button"
-                      >
-                        Log In
-                      </Button>
-                    </form>
-                  )}
-                </>
-
-                <>
-                  {isForgetPassword && (
-                    <form className="login-form">
-                      <div className="input-field">
-                        <TextField
-                          type="text"
-                          placeholder="Enter OTP"
-                          value={otp}
-                          onChange={(e) => setOtp(e.target.value)}
-                          label="OTP"
-                          variant="outlined"
-                          fullWidth
-                          error={Boolean(otpError)}
-                          helperText={otpError}
-                          slotProps={{
-                            input: {
-                              inputProps: {
-                                maxLength: 6,
-                              },
+                        error={Boolean(otpError)}
+                        helperText={otpError}
+                        slotProps={{
+                          input: {
+                            inputProps: {
+                              maxLength: 6,
                             },
-                          }}
-                        />
-                      </div>
+                          },
+                        }}
+                      />
+                    </div>
 
-                      <div className="options">
-                        <Typography
-                          variant="body2"
-                          color={isButtonDisabled ? "grey" : "primary"}
-                          style={{
-                            cursor: isButtonDisabled ? "default" : "pointer",
-                          }}
-                          onClick={
-                            !isButtonDisabled
-                              ? () => handleGenerateOtp(email)
-                              : undefined
-                          }
-                        >
-                          {isButtonDisabled
-                            ? `Resend OTP in ${formatTime(timer)}`
-                            : "Resend OTP"}
-                        </Typography>
-                      </div>
+                    <div className="options">
+                      <Typography
+                        variant="body2"
+                        color={isButtonDisabled ? "grey" : "primary"}
+                        style={{
+                          cursor: isButtonDisabled ? "default" : "pointer",
+                        }}
+                        onClick={
+                          !isButtonDisabled
+                            ? () => handleGenerateOtp(email)
+                            : undefined
+                        }
+                      >
+                        {isButtonDisabled
+                          ? `Resend OTP in ${formatTime(timer)}`
+                          : "Resend OTP"}
+                      </Typography>
+                    </div>
 
-                      <Button
-                        type="button"
-                        variant="contained"
-                        color="primary"
+                    <Button
+                      type="button"
+                      variant="contained"
+                      color="primary"
+                      fullWidth
+                      onClick={() => handleVerifyOtp(email, otp)}
+                      className="button"
+                    >
+                      Verify OTP
+                    </Button>
+                  </form>
+                )}
+              </>
+
+              <>
+                {isNewPassword && (
+                  <form className="login-form">
+                    <div className="input-field">
+                      <TextField
+                        type="email"
+                        placeholder="example@gmail.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        label="Email Address"
+                        variant="outlined"
                         fullWidth
-                        onClick={() => handleVerifyOtp(email, otp)}
-                        className="button"
-                      >
-                        Verify OTP
-                      </Button>
-                    </form>
-                  )}
-                </>
-
-                <>
-                  {isNewPassword && (
-                    <form className="login-form">
-                      <div className="input-field">
-                        <TextField
-                          type="email"
-                          placeholder="example@gmail.com"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          label="Email Address"
-                          variant="outlined"
-                          fullWidth
-                          disabled
-                        />
-                      </div>
-                      <div className="input-field">
-                        <TextField
-                          type={showNewPassword ? "text" : "password"}
-                          placeholder="New Password"
-                          value={newPassword}
-                          onChange={handlePasswordChange}
-                          label="New Password"
-                          variant="outlined"
-                          fullWidth
-                          error={Boolean(newPasswordError)}
-                          helperText={newPasswordError}
-                          slotProps={{
-                            input: {
-                              endAdornment: (
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    onClick={toggleNewPasswordVisibility}
-                                    edge="end"
-                                  >
-                                    {showNewPassword ? (
-                                      <Visibility />
-                                    ) : (
-                                      <VisibilityOff />
-                                    )}
-                                  </IconButton>
-                                </InputAdornment>
-                              ),
-                            },
-                          }}
-                        />
-                      </div>
-
-                      <div className="input-field">
-                        <TextField
-                          type={showConfirmNewPassword ? "text" : "password"}
-                          placeholder="Confirm Password"
-                          value={confirmNewPassword}
-                          onChange={handleConfirmPasswordChange}
-                          label="Confirm Password"
-                          variant="outlined"
-                          fullWidth
-                          slotProps={{
-                            input: {
-                              endAdornment: (
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    onClick={toggleConfirmPasswordVisibility}
-                                    edge="end"
-                                  >
-                                    {showConfirmNewPassword ? (
-                                      <Visibility />
-                                    ) : (
-                                      <VisibilityOff />
-                                    )}
-                                  </IconButton>
-                                </InputAdornment>
-                              ),
-                            },
-                          }}
-                          error={!passwordMatch}
-                          helperText={
-                            !passwordMatch ? "Passwords do not match." : ""
-                          }
-                        />
-                      </div>
-
-                      <>
-                        {isFirstTime && (
-                          <div className="agreement-section">
-                            <div className="terms">
-                              <Checkbox
-                                checked={agree}
-                                onChange={(e) => setAgree(e.target.checked)}
-                                required
-                                color="primary"
-                                style={{
-                                  padding: "0rem",
-                                  paddingRight: "0.563rem",
-                                }}
-                              />
-                              <Typography
-                                variant="body2"
-                                style={{ color: "#838383" }}
-                              >
-                                I agree to the{" "}
-                                <Link
-                                  href="/terms-of-service"
-                                  underline="hover"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ color: "#000" }}
+                        disabled
+                      />
+                    </div>
+                    <div className="input-field">
+                      <TextField
+                        type={showNewPassword ? "text" : "password"}
+                        placeholder="New Password"
+                        value={newPassword}
+                        onChange={handlePasswordChange}
+                        label="New Password"
+                        variant="outlined"
+                        fullWidth
+                        error={Boolean(newPasswordError)}
+                        helperText={newPasswordError}
+                        slotProps={{
+                          input: {
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <IconButton
+                                  onClick={toggleNewPasswordVisibility}
+                                  edge="end"
                                 >
-                                  Terms of Service
-                                </Link>{" "}
-                                and{" "}
-                                <Link
-                                  href="/privacy-policy"
-                                  underline="hover"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ color: "#000" }}
+                                  {showNewPassword ? (
+                                    <Visibility />
+                                  ) : (
+                                    <VisibilityOff />
+                                  )}
+                                </IconButton>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
+                      />
+                    </div>
+
+                    <div className="input-field">
+                      <TextField
+                        type={showConfirmNewPassword ? "text" : "password"}
+                        placeholder="Confirm Password"
+                        value={confirmNewPassword}
+                        onChange={handleConfirmPasswordChange}
+                        label="Confirm Password"
+                        variant="outlined"
+                        fullWidth
+                        slotProps={{
+                          input: {
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <IconButton
+                                  onClick={toggleConfirmPasswordVisibility}
+                                  edge="end"
                                 >
-                                  Privacy Policy
-                                </Link>
-                                .
-                              </Typography>
-                            </div>
+                                  {showConfirmNewPassword ? (
+                                    <Visibility />
+                                  ) : (
+                                    <VisibilityOff />
+                                  )}
+                                </IconButton>
+                              </InputAdornment>
+                            ),
+                          },
+                        }}
+                        error={!passwordMatch}
+                        helperText={
+                          !passwordMatch ? "Passwords do not match." : ""
+                        }
+                      />
+                    </div>
 
-                            {!agree && (
-                              <Typography
-                                variant="body2"
-                                color="error"
-                                className="agree-error"
-                              >
-                                {agreeError}
-                              </Typography>
-                            )}
-
-                            <Button
-                              type="submit"
-                              variant="contained"
+                    <>
+                      {isFirstTime && (
+                        <div className="agreement-section">
+                          <div className="terms">
+                            <Checkbox
+                              checked={agree}
+                              onChange={(e) => setAgree(e.target.checked)}
+                              required
                               color="primary"
-                              fullWidth
-                              onClick={createAndLogin}
-                              className="button"
+                              style={{
+                                padding: "0rem",
+                                paddingRight: "0.563rem",
+                              }}
+                            />
+                            <Typography
+                              variant="body2"
+                              style={{ color: "#838383" }}
                             >
-                              Log In
-                            </Button>
+                              I agree to the{" "}
+                              <Link
+                                href="/terms-of-service"
+                                underline="hover"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: "#000" }}
+                              >
+                                Terms of Service
+                              </Link>{" "}
+                              and{" "}
+                              <Link
+                                href="/privacy-policy"
+                                underline="hover"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: "#000" }}
+                              >
+                                Privacy Policy
+                              </Link>
+                              .
+                            </Typography>
                           </div>
-                        )}
-                      </>
 
-                      <>
-                        {!isFirstTime && (
+                          {!agree && (
+                            <Typography
+                              variant="body2"
+                              color="error"
+                              className="agree-error"
+                            >
+                              {agreeError}
+                            </Typography>
+                          )}
+
                           <Button
                             type="submit"
                             variant="contained"
                             color="primary"
                             fullWidth
-                            onClick={resetAndLogin}
+                            onClick={createAndLogin}
                             className="button"
                           >
                             Log In
                           </Button>
-                        )}
-                      </>
-                    </form>
-                  )}
-                </>
-              </div>
-            )}
-          </>
-        </div>
+                        </div>
+                      )}
+                    </>
+
+                    <>
+                      {!isFirstTime && (
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          color="primary"
+                          fullWidth
+                          onClick={resetAndLogin}
+                          className="button"
+                        >
+                          Log In
+                        </Button>
+                      )}
+                    </>
+                  </form>
+                )}
+              </>
+            </div>
+          )}
+        </>
       </div>
-    </ThemeProvider>
+    </div>
   );
 };
 
