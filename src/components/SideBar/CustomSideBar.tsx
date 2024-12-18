@@ -15,6 +15,10 @@ import {
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
+import * as API from "../../constants/Api";
+import CustomAlert from "../../components/Alert/CustomAlert";
+import { apiPost } from "../../services/ApiServices";
+import Cookies from "js-cookie";
 
 type SubItem = {
   label: string;
@@ -38,6 +42,20 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
   const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
   const navigate = useNavigate();
 
   const handleToggle = (label: string) => {
@@ -57,9 +75,33 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
   };
 
   const handleConfirmLogout = () => {
-    document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    navigate("/login");
-    setOpenLogoutDialog(false);
+    apiPost(API.LOGOUT_API, {})
+      .then((data) => {
+        switch (data.status.code) {
+          case 1000:
+            showAlert("Logout successful", "success");
+
+            Cookies.remove("access_token", { path: "/" });
+            Cookies.remove("user_role", { path: "/" });
+
+            navigate("/login");
+            break;
+
+          default:
+            showAlert(
+              data.status.message || "Unexpected error occurred during logout",
+              "error"
+            );
+            break;
+        }
+      })
+      .catch((error) => {
+        console.error("Logout failed:", error);
+        showAlert("Logout failed. Please try again.", "error");
+      })
+      .finally(() => {
+        setOpenLogoutDialog(false);
+      });
   };
 
   const handleCancelLogout = () => {
@@ -68,6 +110,12 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
 
   return (
     <div>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <div className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
         <List>
           {items.map((item) => (

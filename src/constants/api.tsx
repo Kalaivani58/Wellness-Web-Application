@@ -7,6 +7,8 @@ export const CHECK_EMAIL_API = `${BASE_URL}/check-email` as const;
 
 export const LOGIN_API = `${BASE_URL}/login` as const;
 
+export const LOGOUT_API = `${BASE_URL}/logout` as const;
+
 export const CREATE_PASSWORD_API = `${BASE_URL}/create-password` as const;
 
 export const FORGOT_PASSWORD_API = `${BASE_URL}/forgot-password` as const;
