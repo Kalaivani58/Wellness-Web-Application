@@ -47,7 +47,7 @@ const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <AppBar position="static" className="navbar">
+    <AppBar position="fixed" className="navbar">
       <Toolbar className="toolbar">
         <Typography variant="h6" className="logo">
           <IconButton onClick={handleMenuToggle}>

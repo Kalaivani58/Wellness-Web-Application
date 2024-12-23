@@ -9,19 +9,19 @@
       position: relative; 
   
       .sidebar-container {
-        flex: 0 0 0;
-        transition: flex-basis 0.3s ease-in-out; 
+        width: 0;
+        transition: width 0.5s ease-in-out; 
         height: 100%;
         overflow: hidden; 
   
         &.visible {
-          flex: 0 0 250px; 
+          width: 20rem;
         }
       }
   
       .main {
         flex: 1;
-        padding: 24px; 
+        padding: 1.5rem; 
   
         .container {
           margin: 0 auto;

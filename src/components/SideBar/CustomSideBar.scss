@@ -14,7 +14,7 @@
     0,
     translateX(-100%),
     1000,
-    transform 0.3s ease-in-out,
+    transform 0.5s ease-in-out,
     18rem
   );
 
@@ -39,7 +39,7 @@
     @include hover-effect($mui-secondary, $mui-white, rgba(87, 87, 87, 0.32));
   }
 
-  .main-item {
+  .menu-item {
     @include text-styling(1rem, $mui-light-grey);
     border: none;
     background-color: transparent;
@@ -51,30 +51,30 @@
     @include hover-effect($mui-dark-grey, $mui-white);
 
     &:hover {
-      .main-item-icon,
-      .main-item-toggle {
+      .menu-item-icon,
+      .menu-item-toggle {
         color: $mui-white;
       }
     }
-    .main-item-icon {
+    .menu-item-icon {
       @include text-styling(1rem, $mui-light-grey);
       min-width: 2rem;
       transition: color 0.3s ease;
     }
 
-    .main-item-text {
+    .menu-item-text {
       flex-grow: 1;
       color: inherit;
     }
 
-    .main-item-toggle {
+    .menu-item-toggle {
       @include text-styling(1rem, $mui-light-grey);
       padding: 0;
       transition: color 0.3s ease;
     }
   }
 
-  .subitem {
+  .submenu-item {
     @include text-styling(1rem, $mui-light-grey);
     border: none;
     background-color: transparent;
@@ -90,7 +90,7 @@
       color: $mui-white;
     }
 
-    .subitem-text {
+    .submenu-item-text {
       color: inherit;
     }
   }
@@ -105,7 +105,6 @@
   .MuiDialogTitle-root {
     @include text-styling(1.5rem, $mui-primary);
     text-align: center;
-    font-weight: bold;
     margin-bottom: 0.5rem;
   }
 
@@ -118,11 +117,10 @@
 
   .MuiDialogActions-root {
     @include center-container;
-    gap: 1rem;
+    gap: 6rem;
 
     button {
-      padding: 0.5rem 2.5rem;
-      font-size: 1rem;
+      padding: 0.5rem 2rem;
     }
   }
 }

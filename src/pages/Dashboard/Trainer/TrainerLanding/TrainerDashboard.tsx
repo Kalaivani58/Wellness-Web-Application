@@ -166,7 +166,7 @@ const TrainerDashboard = () => {
     },
   ];
 
-  // Render content based on activeContent
+
   const renderContent = () => {
     switch (activeContent) {
       case "dashboard":
