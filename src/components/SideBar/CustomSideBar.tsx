@@ -124,34 +124,34 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
                 component="button"
                 onClick={(e) => {
                   if (item.subItems) {
-                    e.stopPropagation();
                     handleToggle(item.label);
+                    e.stopPropagation();
                   } else {
                     handleItemClick(item.label, item.onClick);
                   }
                 }}
-                className="main-item"
+                className="menu-item"
                 sx={{
                   paddingTop: "0.25rem",
                   paddingBottom: "0.25rem",
                 }}
               >
                 {item.icon && (
-                  <ListItemIcon className="main-item-icon">
+                  <ListItemIcon className="menu-item-icon">
                     {React.cloneElement(item.icon as React.ReactElement, {
                       sx: { width: "0.8em" },
                     })}
                   </ListItemIcon>
                 )}
-                <ListItemText primary={item.label} className="main-item-text" />
+                <ListItemText primary={item.label} className="menu-item-text" />
                 {item.subItems && (
                   <IconButton
                     edge="end"
                     onClick={(e) => {
-                      e.stopPropagation();
                       handleToggle(item.label);
+                      e.stopPropagation();
                     }}
-                    className="main-item-toggle"
+                    className="menu-item-toggle"
                   >
                     {openItems[item.label] ? <ExpandLess /> : <ExpandMore />}
                   </IconButton>
@@ -163,7 +163,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
                   timeout="auto"
                   unmountOnExit
                 >
-                  <List component="div" className="subitem-list">
+                  <List component="div" className="submenu-item-list">
                     {item.subItems.map((subItem) => (
                       <ListItem
                         component="button"
@@ -171,7 +171,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
                         onClick={() =>
                           handleItemClick(subItem.label, subItem.onClick)
                         }
-                        className={`subitem ${
+                        className={`submenu-item ${
                           activeItem === subItem.label ? "active" : ""
                         }`}
                         sx={{
@@ -182,7 +182,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
                       >
                         <ListItemText
                           primary={subItem.label}
-                          className="subitem-text"
+                          className="submenu-item-text"
                         />
                       </ListItem>
                     ))}
@@ -209,10 +209,9 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
         aria-describedby="logout-dialog-description"
         className="custom-dialog"
       >
-        <DialogTitle id="logout-dialog-title">{"Logout Account"}</DialogTitle>
+        <DialogTitle id="logout-dialog-title">{"Logout"}</DialogTitle>
         <DialogContent>
-          Are you sure you want to logout of the account? Once you logout, you
-          need to login again. Are you OK?
+          Are you sure you want to logout of the account?
         </DialogContent>
         <DialogActions>
           <Button

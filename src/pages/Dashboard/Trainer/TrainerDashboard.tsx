@@ -8,10 +8,6 @@ import "./TrainerDashboard.scss";
 const TrainerDashboard = () => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
 
-  const handleSearch = (query: string) => {
-    console.log("Search query:", query);
-  };
-
   const handleNotificationClick = () => {
     console.log("Notification clicked");
   };
@@ -22,7 +18,6 @@ const TrainerDashboard = () => {
 
   const handleSidebarToggle = () => {
     setIsSideBarVisible(!isSideBarVisible);
-    console.log("Sidebar toggled");
   };
 
   const sidebarItems = [
@@ -67,7 +62,6 @@ const TrainerDashboard = () => {
     <Box className="trainer-dashboard">
       <CustomNavBar
         showSearchBar={false}
-        onSearch={handleSearch}
         onNotificationClick={handleNotificationClick}
         onProfileClick={handleProfileClick}
         onSidebarToggle={handleSidebarToggle}
