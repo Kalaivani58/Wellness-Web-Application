@@ -9,11 +9,11 @@ const TrainerDashboard = () => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
 
   const handleNotificationClick = () => {
-    console.log("Notification clicked");
+    console.log("Notification clicked"); //this is used as testing . Functions will be created in upcoming module.
   };
 
   const handleProfileClick = () => {
-    console.log("Profile clicked");
+    console.log("Profile clicked"); //this is used as testing . Functions will be created in upcoming module.
   };
 
   const handleSidebarToggle = () => {
@@ -24,37 +24,37 @@ const TrainerDashboard = () => {
     {
       label: "My Schedule",
       icon: <CalendarToday />,
-      onClick: () => console.log("Dashboard clicked"),
+      onClick: () => console.log("Dashboard clicked"), //this is used as testing . Functions will be created in upcoming module.
       subItems: [
         {
           label: "View Schedule",
-          onClick: () => console.log("Upcoming Sessions clicked"),
+          onClick: () => console.log("Upcoming Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
         },
         {
-          label: "Create class",
-          onClick: () => console.log("Completed Sessions clicked"),
+          label: "Create Class/Session",
+          onClick: () => console.log("Create Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
         },
       ],
     },
     {
       label: "Resources",
       icon: <VideoLibrary />,
-      onClick: () => console.log("Training Sessions clicked"),
+      onClick: () => console.log("Training Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
       subItems: [
         {
           label: "Upcoming Sessions",
-          onClick: () => console.log("Upcoming Sessions clicked"),
+          onClick: () => console.log("Upcoming Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
         },
         {
           label: "Completed Sessions",
-          onClick: () => console.log("Completed Sessions clicked"),
+          onClick: () => console.log("Completed Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
         },
       ],
     },
     {
       label: "Settings",
       icon: <Settings />,
-      onClick: () => console.log("Schedules clicked"),
+      onClick: () => console.log("Settings clicked"), //this is used as testing . Functions will be created in upcoming module.
     },
   ];
 

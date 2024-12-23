@@ -77,27 +77,23 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
   const handleConfirmLogout = () => {
     apiPost(API.LOGOUT_API, {})
       .then((data) => {
-        switch (data.status.code) {
-          case 1000:
-            showAlert("Logout successful", "success");
+        if (data.status.code === 1000) {
+          showAlert("Logout successful", "success");
 
-            Cookies.remove("access_token", { path: "/" });
-            Cookies.remove("user_role", { path: "/" });
+          ["access_token", "user_role"].forEach((cookie) =>
+            Cookies.remove(cookie, { path: "/" })
+          );
 
-            navigate("/login");
-            break;
-
-          default:
-            showAlert(
-              data.status.message || "Unexpected error occurred during logout",
-              "error"
-            );
-            break;
+          navigate("/login");
+        } else {
+          throw new Error(
+            data.status.message || "Unexpected error occurred during logout"
+          );
         }
       })
       .catch((error) => {
         console.error("Logout failed:", error);
-        showAlert("Logout failed. Please try again.", "error");
+        showAlert(error.message || "Logout failed. Please try again.", "error");
       })
       .finally(() => {
         setOpenLogoutDialog(false);
