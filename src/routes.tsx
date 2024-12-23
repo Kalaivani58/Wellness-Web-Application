@@ -22,58 +22,58 @@ const AppRoutes: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // useEffect(() => {
-  //   const checkToken = () => {
-  //     const token = Cookies.get("access_token");
-  //     const role = Cookies.get("user_role");
+  useEffect(() => {
+    const checkToken = () => {
+      const token = Cookies.get("access_token");
+      const role = Cookies.get("user_role");
 
-  //     if (!token || !role) {
-  //       setIsAuthenticated(false);
-  //       return;
-  //     }
+      if (!token || !role) {
+        setIsAuthenticated(false);
+        return;
+      }
 
-  //     apiGet(API.VERIFY_TOKEN_API)
-  //       .then(() => {
-  //         setUserRole(role);
-  //         setIsAuthenticated(true);
-  //       })
-  //       .catch(() => {
-  //         setIsAuthenticated(false);
-  //       });
-  //   };
+      apiGet(API.VERIFY_TOKEN_API)
+        .then(() => {
+          setUserRole(role);
+          setIsAuthenticated(true);
+        })
+        .catch(() => {
+          setIsAuthenticated(false);
+        });
+    };
 
-  //   checkToken();
-  // }, []);
+    checkToken();
+  }, []);
 
-  // useEffect(() => {
-  //   const publicPages = ["/terms-of-service", "/privacy-policy"];
+  useEffect(() => {
+    const publicPages = ["/terms-of-service", "/privacy-policy"];
 
-  //   if (!publicPages.includes(location.pathname)) {
-  //     if (isAuthenticated === false) {
-  //       navigate("/login", { replace: true });
-  //     } else if (isAuthenticated && userRole) {
-  //       const roleToRoute: { [key: string]: string } = {
-  //         "finance manager": "/dashboard/finance-dashboard",
-  //         "center manager": "/dashboard/center-manager-dashboard",
-  //         "fom": "/dashboard/fom-dashboard",
-  //         "admin": "/dashboard/admin-dashboard",
-  //         "owner": "/dashboard/owner-dashboard",
-  //         "user": "/dashboard/trainer-dashboard",
-  //       };
+    if (!publicPages.includes(location.pathname)) {
+      if (isAuthenticated === false) {
+        navigate("/login", { replace: true });
+      } else if (isAuthenticated && userRole) {
+        const roleToRoute: { [key: string]: string } = {
+          "finance manager": "/dashboard/finance-dashboard",
+          "center manager": "/dashboard/center-manager-dashboard",
+          "fom": "/dashboard/fom-dashboard",
+          "admin": "/dashboard/admin-dashboard",
+          "owner": "/dashboard/owner-dashboard",
+          "user": "/dashboard/trainer-dashboard",
+        };
 
-  //       const route = roleToRoute[userRole];
-  //       if (route) {
-  //         navigate(route, { replace: true });
-  //       } else {
-  //         navigate("/login", { replace: true });
-  //       }
-  //     }
-  //   }
-  // }, [isAuthenticated, userRole, location.pathname, navigate]);
+        const route = roleToRoute[userRole];
+        if (route) {
+          navigate(route, { replace: true });
+        } else {
+          navigate("/login", { replace: true });
+        }
+      }
+    }
+  }, [isAuthenticated, userRole, location.pathname, navigate]);
 
-  // if (isAuthenticated === null) {
-  //   return <div>Loading...</div>;
-  // }
+  if (isAuthenticated === null) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <Routes>
@@ -81,9 +81,8 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/dashboard/trainer-dashboard" element={<TrainerDashboard />} />
 
-      {/* <Route
+      <Route
         path="/dashboard"
         element={
           <ProtectedRoute
@@ -102,7 +101,7 @@ const AppRoutes: React.FC = () => {
             )
           }
         />
-      </Route> */}
+      </Route>
     </Routes>
   );
 };
