@@ -1,0 +1,61 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variables" as *;
+
+.navbar {
+  background-color: $mui-primary;
+
+  .toolbar {
+    @include center-container;
+    justify-content: space-between;
+  }
+
+  .logo {
+    @include flex-column(0);
+    flex-direction: row;
+    gap: 1rem;
+    font-weight: bold;
+    @include center-container;
+    @include text-styling(1.3rem, $mui-white);
+    background-color: transparent;
+
+    .icon {
+      color: $mui-light-grey;
+
+      &:hover {
+        color: $mui-white;
+      }
+    }
+  }
+
+  .search-container {
+    @include center-container;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 2rem;
+    padding: 0 3rem;
+
+    .search-icon {
+      color: $mui-white;
+    }
+
+    .search-input {
+      @include text-styling(1rem, $mui-white);
+      margin-left: 4rem;
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+  }
+
+  .icon-container {
+    @include center-container;
+
+    .icon {
+      color: $mui-light-grey;
+
+      &:hover {
+        color: $mui-white;
+      }
+    }
+  }
+}

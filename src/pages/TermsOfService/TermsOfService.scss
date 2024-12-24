@@ -1,16 +1,19 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variables" as *;
+
 .terms-container {
-  background-color: white;
+  background-color: $mui-white;
 }
 
 .headings-container {
   width: 25%;
-  background-color: #f8f9fa;
+  background-color: $mui-primary;
   padding: 1.875rem 1.25rem;
   overflow-y: auto;
   position: sticky;
-  height: 91.5vh;
+  height: 100vh;
   top: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
 }
 
 .list-container {
@@ -18,33 +21,34 @@
   padding: 0;
 
   .list-item {
-    margin-bottom: 1.25rem;
     padding: 0.625rem;
-    border-radius: 1.25rem;
+    border-radius: 0.6rem;
+    margin-bottom: 1.25rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: #f1f1f1;
+      background-color: #f63c4b4e;
+      box-shadow: 0 0.25rem 0.25rem $mui-dark-grey;
     }
   }
 
   .list-item-icon {
+    @include center-container;
     min-width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-weight: bold;
     margin-right: 0.75rem;
+    background-color: transparent;
+    color: $mui-white;
   }
 }
 
 .right-container {
+  padding: 1.875rem 0.625rem;
   overflow-y: scroll;
   height: 99vh;
-  padding: 1.875rem 0.625rem;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -58,7 +62,7 @@
 }
 
 .contact-link {
-  color: black;
+  color: $mui-primary;
   text-decoration: none;
 
   &:hover {

@@ -2,11 +2,12 @@ import { useLocation } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useNavigate, Navigate, Outlet } from "react-router-dom";
 import Cookies from "js-cookie";
-import axios from "axios";
 import Login from "./pages/Login/Login";
 import TermsOfService from "./pages/TermsOfService/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
 import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerDashboard";
+import * as API from "./constants/Api";
+import { apiGet } from "./services/ApiServices";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
@@ -31,12 +32,7 @@ const AppRoutes: React.FC = () => {
         return;
       }
 
-      axios
-        .get("http://127.0.0.1:8000/verify-token", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        })
+      apiGet(API.VERIFY_TOKEN_API)
         .then(() => {
           setUserRole(role);
           setIsAuthenticated(true);
@@ -50,7 +46,7 @@ const AppRoutes: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const publicPages = ["/terms-of-service", "/privacy-policy", "/login"];
+    const publicPages = ["/terms-of-service", "/privacy-policy"];
 
     if (!publicPages.includes(location.pathname)) {
       if (isAuthenticated === false) {
@@ -59,10 +55,10 @@ const AppRoutes: React.FC = () => {
         const roleToRoute: { [key: string]: string } = {
           "finance manager": "/dashboard/finance-dashboard",
           "center manager": "/dashboard/center-manager-dashboard",
-          fom: "/dashboard/fom-dashboard",
-          admin: "/dashboard/admin-dashboard",
-          owner: "/dashboard/owner-dashboard",
-          user: "/dashboard/trainer-dashboard",
+          "fom": "/dashboard/fom-dashboard",
+          "admin": "/dashboard/admin-dashboard",
+          "owner": "/dashboard/owner-dashboard",
+          "user": "/dashboard/trainer-dashboard",
         };
 
         const route = roleToRoute[userRole];

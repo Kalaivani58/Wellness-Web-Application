@@ -1,0 +1,127 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variables" as *;
+
+.sidebar {
+  background-color: $mui-primary;
+  height: 100vh;
+  padding: 1rem;
+  overflow-y: auto;
+  box-shadow: 0 0.5rem 0.5rem #575757;
+
+  @include positioned-element(
+    fixed,
+    4rem,
+    0,
+    translateX(-100%),
+    1000,
+    transform 0.5s ease-in-out,
+    18rem
+  );
+
+  @include flex-column(1rem);
+
+  &.visible {
+    transform: translateX(0);
+  }
+
+  &.hidden {
+    transform: translateX(-100%);
+  }
+
+  .logout-button {
+    position: absolute;
+    bottom: 9rem;
+    left: 1rem;
+    width: calc(100% - 2rem);
+    padding: 0.75rem 0;
+    background-color: $mui-secondary;
+
+    @include hover-effect($mui-secondary, $mui-white, rgba(87, 87, 87, 0.32));
+  }
+
+  .menu-item {
+    @include text-styling(1rem, $mui-light-grey);
+    border: none;
+    background-color: transparent;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    margin-bottom: 0.3rem;
+    transition: background-color 0.3s ease;
+
+    @include hover-effect($mui-dark-grey, $mui-white);
+
+    &:hover {
+      .menu-item-icon,
+      .menu-item-toggle {
+        color: $mui-white;
+      }
+    }
+    .menu-item-icon {
+      @include text-styling(1rem, $mui-light-grey);
+      min-width: 2rem;
+      transition: color 0.3s ease;
+    }
+
+    .menu-item-text {
+      flex-grow: 1;
+      color: inherit;
+    }
+
+    .menu-item-toggle {
+      @include text-styling(1rem, $mui-light-grey);
+      padding: 0;
+      transition: color 0.3s ease;
+    }
+  }
+
+  .submenu-item {
+    @include text-styling(1rem, $mui-light-grey);
+    border: none;
+    background-color: transparent;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    margin-bottom: 0.4rem;
+    transition: background-color 0.3s ease;
+
+    @include hover-effect($mui-dark-grey, $mui-white);
+
+    &.active {
+      background-color: $mui-dark-grey;
+      color: $mui-white;
+    }
+
+    .submenu-item-text {
+      color: inherit;
+    }
+  }
+}
+
+.custom-dialog {
+  .MuiDialog-paper {
+    @include box-styling(25rem, auto, 1rem);
+    text-align: center;
+  }
+
+  .MuiDialogTitle-root {
+    @include text-styling(1.5rem, $mui-primary);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+
+  .MuiDialogContent-root {
+    @include text-styling(1rem, var(--mui-text-primary));
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .MuiDialogActions-root {
+    @include center-container;
+    gap: 6rem;
+
+    button {
+      padding: 0.5rem 2rem;
+    }
+  }
+}
