@@ -1,33 +1,31 @@
 .trainer-dashboard {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-  
-    .content {
-      display: flex;
-      flex: 1; 
-      position: relative; 
-  
-      .sidebar-container {
-        width: 0;
-        transition: width 0.5s ease-in-out; 
-        height: 100%;
-        overflow: hidden; 
-  
-        &.visible {
-          width: 20rem;
-        }
-      }
-  
-      .main {
-        flex: 1;
-        padding: 1.5rem; 
-  
-        .container {
-          margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 
-        }
+  .content {
+    display: flex;
+    flex: 1;
+    position: relative;
+
+    .sidebar-container {
+      width: 0;
+      transition: width 0.5s ease-in-out;
+      height: 100%;
+      overflow: hidden;
+
+      &.visible {
+        width: 20rem;
+      }
+    }
+
+    .main {
+      flex: 1;
+      padding: 3rem;
+
+      .container {
+        margin: 0 auto;
       }
     }
   }
-  
+}

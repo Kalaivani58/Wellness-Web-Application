@@ -4,12 +4,78 @@
 .create-session {
   @include center-container;
   flex-direction: column;
-  padding: 4rem;
+  padding: 4rem 2rem;
+
+  .page-title {
+    @include text-styling($margin-bottom: 2rem);
+  }
 
   .session-form {
     width: 100%;
     & > * {
       margin-bottom: 1.5rem;
+    }
+
+    .error-info-text {
+      @include text-styling($margin-bottom: 0.5rem);
+    }
+
+    .slot-container {
+      @include container-style(#616161ff, #d24b4b);
+    }
+
+    .duration-container {
+      @include container-style(#616161ff, #d24b4b, #61616184);
+    }
+
+    .participants-field {
+      display: flex;
+      flex-wrap: wrap;
+      overflow-x: auto;
+      max-height: 6rem;
+
+      .participants-value-display {
+        background-color: #b91422;
+        color: #fff;
+        padding: 0.25rem 0.75rem;
+        border-radius: 0.25rem;
+        margin-right: 0.5rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+
+        .participants-value-close {
+          margin-left: 0.5rem;
+          cursor: pointer;
+          font-size: 0.8rem;
+        }
+      }
+    }
+
+    .max-participants {
+      &.Mui-disabled {
+        color: rgba(0, 0, 0, 0.6);
+        cursor: not-allowed;
+      }
+
+      .MuiSelect-select {
+        cursor: not-allowed;
+      }
+
+      &:not(.Mui-disabled) .MuiSelect-select {
+        cursor: pointer;
+      }
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+
+      .button {
+        padding: 0.5rem 2.5rem;
+      }
     }
   }
 }

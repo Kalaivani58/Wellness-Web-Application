@@ -41,10 +41,18 @@
   box-shadow: $box-shadow;
 }
 
-@mixin text-styling($font-size: 1rem, $color: black) {
-  font-size: $font-size;
-  color: $color;
+@mixin text-styling($font-size: null, $color: null, $margin-bottom: null) {
+  @if $font-size != null {
+    font-size: $font-size;
+  }
+  @if $margin-bottom != null {
+    margin-bottom: $margin-bottom;
+  }
+  @if $color != null {
+    color : $color;
+  }
 }
+
 
 @mixin hover-effect(
   $bg-color,
@@ -54,7 +62,7 @@
   &:hover {
     background-color: $bg-color;
     color: $text-color;
-    box-shadow: 0 4px 6px $box-shadow-color;
+    box-shadow: 0 0.25rem 0.375rem $box-shadow-color;
     transition: all 0.3s ease-in-out;
   }
 }
@@ -78,5 +86,33 @@
 
   @if $transition {
     transition: $transition;
+  }
+}
+
+
+@mixin container-style($default-bg-color, $hover-bg-color, $disabled-bg-color: null) {
+  height: 2.5rem;
+  color: white;
+  @include center-container;
+  margin-top: 0.5rem;
+  border-radius: 0.25rem;
+  background-color: $default-bg-color;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $hover-bg-color;
+  }
+
+  &.disabled {
+    background-color: $disabled-bg-color;
+    cursor: not-allowed;
+
+    &:hover {
+      background-color: $disabled-bg-color;
+    }
+  }
+
+  &.selected {
+    background-color: #b91422;
   }
 }

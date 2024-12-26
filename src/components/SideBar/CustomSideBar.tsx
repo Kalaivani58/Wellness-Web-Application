@@ -12,7 +12,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@mui/material";
-import { ExpandLess, ExpandMore } from "@mui/icons-material";
+import { ExpandLess, ExpandMore,Logout } from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
 import * as API from "../../constants/Api";
@@ -77,26 +77,19 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
   const handleConfirmLogout = () => {
     apiPost(API.LOGOUT_API, {})
       .then((data) => {
-        switch (data.status.code) {
-          case 1000:
-            showAlert("Logout successful", "success");
-
-            Cookies.remove("access_token", { path: "/" });
-            Cookies.remove("user_role", { path: "/" });
-
-            navigate("/login");
-            break;
-
-          default:
-            showAlert(
-              data.status.message || "Unexpected error occurred during logout",
-              "error"
-            );
-            break;
+        if (data.status.code === 1000) {
+          showAlert("Logout successful", "success");
+          ["access_token", "user_role"].forEach((cookie) =>
+            Cookies.remove(cookie, { path: "/" })
+          );
+          navigate("/login");
+        } else {
+          throw new Error(
+            data.status.message || "Unexpected error occurred during logout"
+          );
         }
       })
       .catch((error) => {
-        console.error("Logout failed:", error);
         showAlert("Logout failed. Please try again.", "error");
       })
       .finally(() => {
@@ -105,6 +98,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
   };
 
   const handleCancelLogout = () => {
+    showAlert("Logout failed. Please try again.", "error");
     setOpenLogoutDialog(false);
   };
 
@@ -121,7 +115,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
           {items.map((item) => (
             <div key={item.label}>
               <ListItem
-                component="button"
+                component="div"
                 onClick={(e) => {
                   if (item.subItems) {
                     handleToggle(item.label);
@@ -166,7 +160,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
                   <List component="div" className="submenu-item-list">
                     {item.subItems.map((subItem) => (
                       <ListItem
-                        component="button"
+                        component="div"
                         key={subItem.label}
                         onClick={() =>
                           handleItemClick(subItem.label, subItem.onClick)
@@ -197,6 +191,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
           color="secondary"
           onClick={handleLogout}
           className="logout-button"
+          endIcon={<Logout />}
         >
           Logout
         </Button>

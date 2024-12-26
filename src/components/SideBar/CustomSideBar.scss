@@ -34,7 +34,6 @@
     left: 1rem;
     width: calc(100% - 2rem);
     padding: 0.75rem 0;
-    background-color: $mui-secondary;
 
     @include hover-effect($mui-secondary, $mui-white, rgba(87, 87, 87, 0.32));
   }
@@ -98,7 +97,7 @@
 
 .custom-dialog {
   .MuiDialog-paper {
-    @include box-styling(400px, auto, 1rem);
+    @include box-styling(25rem, auto, 1rem);
     text-align: center;
   }
 
