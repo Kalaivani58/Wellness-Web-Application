@@ -113,6 +113,12 @@
   }
 
   &.selected {
-    background-color: #b91422;
+    background-color: $mui-secondary;
   }
+}
+
+@mixin grid-layout($columns, $rows) {
+  display: grid;
+  grid-template-columns: $columns;
+  grid-template-rows: $rows;
 }

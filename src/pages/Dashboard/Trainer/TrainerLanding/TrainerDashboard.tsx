@@ -4,6 +4,7 @@ import { VideoLibrary, Settings, CalendarToday } from "@mui/icons-material";
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import CreateSession from "../CreateSession/CreateSession";
+import CalendarPage from "../CalendarPage/CalendarPage";
 import "./TrainerDashboard.scss";
 
 const TrainerDashboard = () => {
@@ -30,7 +31,7 @@ const TrainerDashboard = () => {
       subItems: [
         {
           label: "View Schedule",
-          onClick: () => setActiveContent("view-schedule"),
+          onClick: () => setActiveContent("dashboard"),
         },
         {
           label: "Create Session",
@@ -64,16 +65,7 @@ const TrainerDashboard = () => {
   const renderContent = () => {
     switch (activeContent) {
       case "dashboard":
-        return (
-          <>
-            <Typography variant="h4" gutterBottom>
-              Welcome to the Trainer Dashboard
-            </Typography>
-            <Typography variant="body1">
-              This is where you can manage your training sessions, view schedules, and interact with your clients.
-            </Typography>
-          </>
-        );
+        return <CalendarPage />;
       case "create-class":
         return <CreateSession />; 
       case "view-schedule":
@@ -112,7 +104,7 @@ const TrainerDashboard = () => {
         </Box>
 
         <Box className="main">
-          <Container className="container">{renderContent()}</Container>
+          <Box className="container">{renderContent()}</Box>
         </Box>
       </Box>
     </Box>
