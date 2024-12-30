@@ -26,7 +26,6 @@ const TrainerDashboard = () => {
     {
       label: "My Schedule",
       icon: <CalendarToday />,
-<<<<<<< HEAD:src/pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard.tsx
       onClick: () => setActiveContent("schedule"),
       subItems: [
         {
@@ -36,24 +35,12 @@ const TrainerDashboard = () => {
         {
           label: "Create Session",
           onClick: () => setActiveContent("create-class"),
-=======
-      onClick: () => console.log("Dashboard clicked"), //this is used as testing . Functions will be created in upcoming module.
-      subItems: [
-        {
-          label: "View Schedule",
-          onClick: () => console.log("Upcoming Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
-        },
-        {
-          label: "Create Class/Session",
-          onClick: () => console.log("Create Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
->>>>>>> a525fdbaa914a63b12f86c51ffd653a046fdeb2f:src/pages/Dashboard/Trainer/TrainerDashboard.tsx
         },
       ],
     },
     {
       label: "Resources",
       icon: <VideoLibrary />,
-<<<<<<< HEAD:src/pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard.tsx
       onClick: () => setActiveContent("resources"),
       subItems: [
         {
@@ -63,28 +50,13 @@ const TrainerDashboard = () => {
         {
           label: "Completed Sessions",
           onClick: () => setActiveContent("completed-sessions"),
-=======
-      onClick: () => console.log("Training Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
-      subItems: [
-        {
-          label: "Upcoming Sessions",
-          onClick: () => console.log("Upcoming Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
-        },
-        {
-          label: "Completed Sessions",
-          onClick: () => console.log("Completed Sessions clicked"), //this is used as testing . Functions will be created in upcoming module.
->>>>>>> a525fdbaa914a63b12f86c51ffd653a046fdeb2f:src/pages/Dashboard/Trainer/TrainerDashboard.tsx
         },
       ],
     },
     {
       label: "Settings",
       icon: <Settings />,
-<<<<<<< HEAD:src/pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard.tsx
       onClick: () => setActiveContent("settings"),
-=======
-      onClick: () => console.log("Settings clicked"), //this is used as testing . Functions will be created in upcoming module.
->>>>>>> a525fdbaa914a63b12f86c51ffd653a046fdeb2f:src/pages/Dashboard/Trainer/TrainerDashboard.tsx
     },
   ];
 
