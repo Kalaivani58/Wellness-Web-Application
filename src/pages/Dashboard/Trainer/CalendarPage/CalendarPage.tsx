@@ -89,72 +89,36 @@ const CalendarPage: React.FC = () => {
   };
 
   const fetchTasks = async (startDate: string, endDate?: string) => {
-    // const requestData = {
-    //   startDate,
-    //   endDate: endDate || "",
-    //   sessionType: filterOptions.join(","),
-    // };
+    const requestData = {
+      startDate,
+      endDate: endDate || "",
+      sessionType: filterOptions.join(","),
+    };
 
-    // apiGet(API.GET_TRAINER_SCHEDULE, requestData)
-    //   .then((response) => {
-    //     const tasks = response?.data?.tasks || [];
+    apiGet(API.GET_TRAINER_SCHEDULE, requestData)
+      .then((response) => {
+        const tasks = response?.data?.tasks || [];
 
-    //     if (tasks && tasks.length > 0) {
-    //       const formattedTasks = tasks.map((task: any) => ({
-    //         sessionId: task.sessionId,
-    //         sessionName: task.sessionName,
-    //         sessionType: task.sessionType,
-    //         scheduledDate: task.scheduledDate,
-    //         sessionStartTime: task.sessionStartTime,
-    //         sessionEndTime: task.sessionEndTime,
-    //       }));
+        if (tasks && tasks.length > 0) {
+          const formattedTasks = tasks.map((task: any) => ({
+            sessionId: task.sessionId,
+            sessionName: task.sessionName,
+            sessionType: task.sessionType,
+            scheduledDate: task.scheduledDate,
+            sessionStartTime: task.sessionStartTime,
+            sessionEndTime: task.sessionEndTime,
+          }));
 
-    //       setTasks(formattedTasks);
-    //     } else {
-    //       setTasks([]);
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     console.error("Error fetching tasks:", error);
-    //     showAlert("Failed to fetch tasks", "error");
-    //   });
+          setTasks(formattedTasks);
+        } else {
+          setTasks([]);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching tasks:", error);
+        showAlert("Failed to fetch tasks", "error");
+      });
 
-    const sampleTasks = [
-      {
-        sessionId: "1",
-        sessionName: "Morning Yoga",
-        sessionType: "Yoga",
-        scheduledDate: "2024-12-10",
-        sessionStartTime: "2024-12-10T06:00:00Z",
-        sessionEndTime: "2024-12-10T07:00:00Z",
-      },
-      {
-        sessionId: "2",
-        sessionName: "Personal Training",
-        sessionType: "Personal Training",
-        scheduledDate: "2024-12-10",
-        sessionStartTime: "2024-12-10T08:00:00Z",
-        sessionEndTime: "2024-12-10T09:30:00Z",
-      },
-      {
-        sessionId: "3",
-        sessionName: "HIIT Workout",
-        sessionType: "HIIT",
-        scheduledDate: "2024-12-10",
-        sessionStartTime: "2024-12-10T10:00:00Z",
-        sessionEndTime: "2024-12-10T11:00:00Z",
-      },
-      {
-        sessionId: "4",
-        sessionName: "Zumba Class",
-        sessionType: "Zumba",
-        scheduledDate: "2024-12-10",
-        sessionStartTime: "2024-12-10T12:00:00Z",
-        sessionEndTime: "2024-12-10T13:00:00Z",
-      },
-    ];
-
-    setTasks(sampleTasks);
   };
 
   useEffect(() => {
@@ -182,70 +146,6 @@ const CalendarPage: React.FC = () => {
     return [hours, minutes];
   };
 
-  // const renderTasksForDay = (date: Date) => {
-  //   const filteredTasks = tasks.filter(
-  //     (task) =>
-  //       new Date(task.scheduledDate).toDateString() === date.toDateString()
-  //   );
-
-  //   return filteredTasks.map((task, index) => {
-  //     const [startHours, startMinutes] = parseTime(task.sessionStartTime);
-  //     const [endHours, endMinutes] = parseTime(task.sessionEndTime);
-  //     console.log(startHours, endHours);
-
-  //     const startOffset = startHours * 60 + startMinutes;
-  //     const endOffset = endHours * 60 + endMinutes;
-  //     const height = endOffset - startOffset;
-  //     console.log("date", startHours, startMinutes, endHours, endMinutes);
-
-  //     const formatTime = (hours: number, minutes: number) => {
-  //       const period = hours >= 12 ? "PM" : "AM";
-  //       const adjustedHours = hours % 12 || 12;
-  //       return `${adjustedHours.toString().padStart(2, "0")}:${minutes
-  //         .toString()
-  //         .padStart(2, "0")} ${period}`;
-  //     };
-
-  //     const startTime = formatTime(startHours, startMinutes);
-  //     const endTime = formatTime(endHours, endMinutes);
-
-  //     return (
-  //       <Box
-  //         key={index}
-  //         className={`task-box ${task.sessionType
-  //           .toLowerCase()
-  //           .trim()
-  //           .replace(" ", "-")}`}
-  //         sx={{
-  //           top: `${startOffset}px`,
-  //           height: `${height}px`,
-  //         }}
-  //       >
-  //         {view === "week" && (
-  //              <div style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
-  //              <div style={{ fontSize: "0.8rem", fontWeight: "bold" }}>
-  //                {task.sessionName}
-  //              </div>
-  //              <div style={{ fontSize: "0.6em", fontWeight: "200px" }}>
-  //                {startTime} - {endTime}
-  //              </div>
-  //            </div>
-  //         )}
-
-  //         {view === "day" && (
-  //           <div style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
-  //             <div style={{ fontSize: "1rem", fontWeight: "bold" }}>
-  //               {task.sessionName}
-  //             </div>
-  //             <div style={{ fontSize: "0.8em", fontWeight: "200px" }}>
-  //               {startTime} - {endTime}
-  //             </div>
-  //           </div>
-  //         )}
-  //       </Box>
-  //     );
-  //   });
-  // };
 
   const renderTasksForDay = (date: Date) => {
     const filteredTasks = tasks.filter(
