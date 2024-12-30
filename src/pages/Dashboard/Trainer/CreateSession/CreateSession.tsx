@@ -136,31 +136,72 @@ const CreateSession: React.FC = () => {
   const fetchTimeSlots = (selectedDate: string) => {
     apiGet(`${API.CHECK_AVAILABILITY_API}?date=${selectedDate}`)
       .then((response) => {
-        const availableSlots = response?.data?.availableSlots;
+        const statusCode: number = response?.status?.code;
 
-        if (availableSlots && availableSlots.length > 0) {
-          const formattedTimeSlots: TimeSlot[] = availableSlots.map(
-            (slot: { startTime: string; endTime: string }, index: number) => {
-              return {
-                id: String(index + 1),
-                start: new Date(slot.startTime).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }),
-                end: new Date(slot.endTime).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }),
-              };
+        switch (statusCode) {
+          case 1000:
+            const availableSlots: { startTime: string; endTime: string }[] =
+              response?.data?.data?.[0]?.availableSlots || [];
+
+            if (availableSlots.length > 0) {
+              const formattedTimeSlots: TimeSlot[] = availableSlots.map(
+                (slot, index) => ({
+                  id: String(index + 1),
+                  start: new Date(slot.startTime).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
+                  end: new Date(slot.endTime).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }),
+                })
+              );
+              setTimeSlots(formattedTimeSlots);
+            } else {
+              setTimeSlots([]);
+              showAlert("No available slots for the selected date", "info");
             }
-          );
-          setTimeSlots(formattedTimeSlots);
-        } else {
-          setTimeSlots([]);
+            break;
+
+          case 2003:
+            showAlert("Trainer information not found.", "error");
+            break;
+
+          case 2004:
+            showAlert(
+              "You don't have permission to view available slots.",
+              "error"
+            );
+            break;
+
+          case 2005:
+            showAlert(
+              "Shift timings not found for the selected date.",
+              "error"
+            );
+            break;
+
+          case 500:
+            showAlert(
+              "An internal server error occurred. Please try again later.",
+              "error"
+            );
+            break;
+
+          default:
+            showAlert(
+              "An unknown error occurred. Please try again later.",
+              "error"
+            );
+            break;
         }
       })
-      .catch((error) => {
-        showAlert("Failed to fetch time slots", "error");
+      .catch((error: Error) => {
+        showAlert(
+          "Failed to fetch time slots. Please check your connection.",
+          "error"
+        );
       });
   };
 
@@ -244,19 +285,48 @@ const CreateSession: React.FC = () => {
   };
 
   const fetchParticipants = () => {
-    apiGet(API.GET_CLIENTS_OF_TRAINER, {})
+    apiGet(API.GET_CLIENTS_OF_TRAINER)
       .then((response) => {
-        const participants: Participant[] = response.data.map(
-          (client: { id: string; name: string }) => ({
-            id: client.id,
-            name: client.name,
-          })
-        );
+        const statusCode: number = response?.status?.code;
 
-        setParticipants(participants);
+        switch (statusCode) {
+          case 1000:
+            const clients: { id: string; name: string }[] =
+              response?.data?.data?.[0]?.clients || [];
+
+            if (clients.length > 0) {
+              const participants: Participant[] = clients.map((client) => ({
+                id: client.id,
+                name: client.name,
+              }));
+              setParticipants(participants);
+            } else {
+              setParticipants([]);
+              showAlert("No clients found.", "info");
+            }
+            break;
+
+          case 2003:
+            showAlert("Trainer information not found.", "error");
+            break;
+
+          case 2004:
+            showAlert("You don't have permission to view clients.", "error");
+            break;
+
+          default:
+            showAlert(
+              "An unknown error occurred. Please try again later.",
+              "error"
+            );
+            break;
+        }
       })
-      .catch(() => {
-        showAlert("Failed to fetch participants. Please try again.", "error");
+      .catch((error: Error) => {
+        showAlert(
+          "Failed to fetch participants. Please check your connection.",
+          "error"
+        );
       });
   };
 
@@ -365,20 +435,44 @@ const CreateSession: React.FC = () => {
       participants: selectedParticipants,
     };
 
-    apiPost(API.CREATE_SESSION_API, { sessionData })
+    apiPost(API.CREATE_SESSION_API, sessionData)
       .then((response) => {
-        if (response.data?.success) {
-          showAlert("Session created successfully.", "success");
-        } else {
-          showAlert(
-            response.data.message || "Failed to create session.",
-            "error"
-          );
+        const statusCode = response?.data?.status?.code;
+
+        switch (statusCode) {
+          case 1000:
+            showAlert("Session created successfully.", "success");
+            break;
+
+          case 2003:
+            showAlert("Trainer not found. Please contact support.", "error");
+            break;
+
+          case 2004:
+            showAlert(
+              "You do not have permission to create a session.",
+              "error"
+            );
+            break;
+
+          case 3001:
+            const conflictMessage =
+              response?.data?.message ||
+              "Session timings conflict detected. Please choose a different time.";
+            showAlert(conflictMessage, "error");
+            break;
+
+          default:
+            const errorMessage =
+              response?.data?.message || "Failed to create session.";
+            showAlert(errorMessage, "error");
+            break;
         }
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error("Error creating session:", error);
         showAlert(
-          "An error occurred while creating the session. Please try again.",
+          "An error occurred while creating the session. Please try again later.",
           "error"
         );
       });
