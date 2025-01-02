@@ -21,11 +21,11 @@
     }
 
     .slot-container {
-      @include container-style(#616161ff, #d24b4b);
+      @include container-style($mui-default-slot, $mui-light-red);
     }
 
     .duration-container {
-      @include container-style(#616161ff, #d24b4b, #61616184);
+      @include container-style($mui-default-slot, $mui-light-red , $mui-disabled-slot);
     }
 
     .participants-field {
@@ -35,8 +35,8 @@
       max-height: 6rem;
 
       .participants-value-display {
-        background-color: #b91422;
-        color: #fff;
+        background-color: $mui-secondary;
+        color: $mui-white;
         padding: 0.25rem 0.75rem;
         border-radius: 0.25rem;
         margin-right: 0.5rem;

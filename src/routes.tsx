@@ -44,7 +44,7 @@ const AppRoutes: React.FC = () => {
     };
 
     checkToken();
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
@@ -59,10 +59,11 @@ const AppRoutes: React.FC = () => {
           fom: "/dashboard/fom-dashboard",
           admin: "/dashboard/admin-dashboard",
           owner: "/dashboard/owner-dashboard",
-          user: "/dashboard/trainer-dashboard",
+          trainer: "/dashboard/trainer-dashboard",
         };
 
         const route = roleToRoute[userRole];
+
         if (route) {
           navigate(route, { replace: true });
         } else {
@@ -95,7 +96,7 @@ const AppRoutes: React.FC = () => {
         <Route
           path="trainer-dashboard"
           element={
-            userRole === "user" ? (
+            userRole === "trainer" ? (
               <TrainerDashboard />
             ) : (
               <Navigate to="/login" />

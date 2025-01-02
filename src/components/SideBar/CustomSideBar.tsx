@@ -97,6 +97,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
       });
   };
 
+  
   const handleCancelLogout = () => {
     showAlert("Logout failed. Please try again.", "error");
     setOpenLogoutDialog(false);
