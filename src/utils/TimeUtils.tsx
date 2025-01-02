@@ -1,7 +1,6 @@
 export const parseTime = (time: string): Date => {
   const [hourMinute, meridian] = time.split(" ");
   const [hour, minute] = hourMinute.split(":").map(Number);
-  console.log(hourMinute,meridian,hour,minute);
   const adjustedHour =
     meridian.toLocaleUpperCase() === "PM" && hour !== 12
       ? hour + 12
@@ -10,7 +9,6 @@ export const parseTime = (time: string): Date => {
       : hour;
   const date = new Date();
   date.setHours(adjustedHour, minute, 0, 0);
-  console.log("date",date);
   return date;
 };
 

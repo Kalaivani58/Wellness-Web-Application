@@ -44,7 +44,7 @@ const AppRoutes: React.FC = () => {
     };
 
     checkToken();
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
@@ -63,6 +63,7 @@ const AppRoutes: React.FC = () => {
         };
 
         const route = roleToRoute[userRole];
+
         if (route) {
           navigate(route, { replace: true });
         } else {
@@ -82,7 +83,6 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      
 
       <Route
         path="/dashboard"

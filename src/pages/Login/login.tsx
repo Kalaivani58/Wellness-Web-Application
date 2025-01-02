@@ -67,9 +67,10 @@ const Login: React.FC = () => {
   useEffect(() => {
     const fetchQrImage = () => {
       setLoading(true);
-      apiGet(API.GENERATE_QR_API, { responseType: "blob" })
+      apiGet(API.GENERATE_QR_API)
         .then((data: Blob) => {
           const qrImageUrl = URL.createObjectURL(data);
+
           setQrImage(qrImageUrl);
         })
         .catch(() => {
@@ -171,13 +172,14 @@ const Login: React.FC = () => {
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
-              "fom": "/dashboard/fom-dashboard",
-              "admin": "/dashboard/admin-dashboard",
-              "owner": "/dashboard/owner-dashboard",
-              "trainer": "/dashboard/trainer-dashboard",
+              fom: "/dashboard/fom-dashboard",
+              admin: "/dashboard/admin-dashboard",
+              owner: "/dashboard/owner-dashboard",
+              trainer: "/dashboard/trainer-dashboard",
             };
 
             const route = roleToRoute[role];
+
             if (route) {
               navigate(route);
             } else {
@@ -252,10 +254,10 @@ const Login: React.FC = () => {
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
-              "fom": "/dashboard/fom-dashboard",
-              "admin": "/dashboard/admin-dashboard",
-              "owner": "/dashboard/owner-dashboard",
-              "trainer": "/dashboard/trainer-dashboard",
+              fom: "/dashboard/fom-dashboard",
+              admin: "/dashboard/admin-dashboard",
+              owner: "/dashboard/owner-dashboard",
+              trainer: "/dashboard/trainer-dashboard",
             };
 
             const route = roleToRoute[role];
@@ -331,10 +333,10 @@ const Login: React.FC = () => {
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
               "center manager": "/dashboard/center-manager-dashboard",
-              "fom": "/dashboard/fom-dashboard",
-              "admin": "/dashboard/admin-dashboard",
-              "owner": "/dashboard/owner-dashboard",
-              "trainer": "/dashboard/trainer-dashboard",
+              fom: "/dashboard/fom-dashboard",
+              admin: "/dashboard/admin-dashboard",
+              owner: "/dashboard/owner-dashboard",
+              trainer: "/dashboard/trainer-dashboard",
             };
 
             const route = roleToRoute[role];
