@@ -174,7 +174,7 @@ const Login: React.FC = () => {
               "fom": "/dashboard/fom-dashboard",
               "admin": "/dashboard/admin-dashboard",
               "owner": "/dashboard/owner-dashboard",
-              "user": "/dashboard/trainer-dashboard",
+              "trainer": "/dashboard/trainer-dashboard",
             };
 
             const route = roleToRoute[role];
@@ -255,7 +255,7 @@ const Login: React.FC = () => {
               "fom": "/dashboard/fom-dashboard",
               "admin": "/dashboard/admin-dashboard",
               "owner": "/dashboard/owner-dashboard",
-              "user": "/dashboard/trainer-dashboard",
+              "trainer": "/dashboard/trainer-dashboard",
             };
 
             const route = roleToRoute[role];
@@ -334,7 +334,7 @@ const Login: React.FC = () => {
               "fom": "/dashboard/fom-dashboard",
               "admin": "/dashboard/admin-dashboard",
               "owner": "/dashboard/owner-dashboard",
-              "user": "/dashboard/trainer-dashboard",
+              "trainer": "/dashboard/trainer-dashboard",
             };
 
             const route = roleToRoute[role];

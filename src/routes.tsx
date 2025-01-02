@@ -59,7 +59,7 @@ const AppRoutes: React.FC = () => {
           fom: "/dashboard/fom-dashboard",
           admin: "/dashboard/admin-dashboard",
           owner: "/dashboard/owner-dashboard",
-          user: "/dashboard/trainer-dashboard",
+          trainer: "/dashboard/trainer-dashboard",
         };
 
         const route = roleToRoute[userRole];
@@ -82,6 +82,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      
 
       <Route
         path="/dashboard"
@@ -95,7 +96,7 @@ const AppRoutes: React.FC = () => {
         <Route
           path="trainer-dashboard"
           element={
-            userRole === "user" ? (
+            userRole === "trainer" ? (
               <TrainerDashboard />
             ) : (
               <Navigate to="/login" />

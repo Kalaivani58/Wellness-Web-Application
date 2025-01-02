@@ -6,9 +6,16 @@ import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import CreateSession from "../CreateSession/CreateSession";
 import "./TrainerDashboard.scss";
 
-const TrainerDashboard = () => {
+interface TrainerDashboardProps {
+  initialActiveContent?: string;
+}
+
+const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
+  initialActiveContent = "dashboard",
+}) => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
-  const [activeContent, setActiveContent] = useState<string>("dashboard"); 
+  const [activeContent, setActiveContent] =
+    useState<string>(initialActiveContent);
 
   const handleNotificationClick = () => {
     console.log("Notification clicked"); //this is used as testing . Functions will be created in upcoming module.
@@ -60,7 +67,6 @@ const TrainerDashboard = () => {
     },
   ];
 
-
   const renderContent = () => {
     switch (activeContent) {
       case "dashboard":
@@ -70,19 +76,22 @@ const TrainerDashboard = () => {
               Welcome to the Trainer Dashboard
             </Typography>
             <Typography variant="body1">
-              This is where you can manage your training sessions, view schedules, and interact with your clients.
+              This is where you can manage your training sessions, view
+              schedules, and interact with your clients.
             </Typography>
           </>
         );
       case "create-class":
-        return <CreateSession />; 
+        return <CreateSession navigateTo={() => setActiveContent("dashboard")} />;
       case "view-schedule":
         return (
           <>
             <Typography variant="h4" gutterBottom>
               View Schedule
             </Typography>
-            <Typography variant="body1">Here is your schedule for the week.</Typography>
+            <Typography variant="body1">
+              Here is your schedule for the week.
+            </Typography>
           </>
         );
 

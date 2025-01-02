@@ -92,7 +92,7 @@
 
 @mixin container-style($default-bg-color, $hover-bg-color, $disabled-bg-color: null) {
   height: 2.5rem;
-  color: white;
+  color: $mui-white;
   @include center-container;
   margin-top: 0.5rem;
   border-radius: 0.25rem;
@@ -113,6 +113,6 @@
   }
 
   &.selected {
-    background-color: #b91422;
+    background-color: $mui-secondary;
   }
 }
