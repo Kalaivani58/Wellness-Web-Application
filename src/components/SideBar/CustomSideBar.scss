@@ -34,7 +34,6 @@
     left: 1rem;
     width: calc(100% - 2rem);
     padding: 0.75rem 0;
-    background-color: $mui-secondary;
 
     @include hover-effect($mui-secondary, $mui-white, rgba(87, 87, 87, 0.32));
   }
@@ -105,7 +104,6 @@
   .MuiDialogTitle-root {
     @include text-styling(1.5rem, $mui-primary);
     text-align: center;
-    font-weight: bold;
     margin-bottom: 0.5rem;
   }
 

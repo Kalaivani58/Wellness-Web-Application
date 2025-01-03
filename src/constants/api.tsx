@@ -15,3 +15,9 @@ export const FORGOT_PASSWORD_API = `${BASE_URL}/forgot-password`;
 export const VALIDATE_OTP_API = `${BASE_URL}/validate-otp`;
 
 export const VERIFY_TOKEN_API = `${BASE_URL}/verify-token`;
+
+export const CREATE_SESSION_API = `${BASE_URL}/trainer/create-session`;
+
+export const CHECK_AVAILABILITY_API = `${BASE_URL}/trainer/availability`;
+
+export const GET_CLIENTS_OF_TRAINER = `${BASE_URL}/trainer/clients`;

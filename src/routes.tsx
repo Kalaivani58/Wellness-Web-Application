@@ -5,7 +5,8 @@ import Cookies from "js-cookie";
 import Login from "./pages/Login/Login";
 import TermsOfService from "./pages/TermsOfService/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
-import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerDashboard";
+import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard";
+import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
 import * as API from "./constants/Api";
 import { apiGet } from "./services/ApiServices";
 
@@ -43,7 +44,7 @@ const AppRoutes: React.FC = () => {
     };
 
     checkToken();
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
@@ -55,13 +56,14 @@ const AppRoutes: React.FC = () => {
         const roleToRoute: { [key: string]: string } = {
           "finance manager": "/dashboard/finance-dashboard",
           "center manager": "/dashboard/center-manager-dashboard",
-          "fom": "/dashboard/fom-dashboard",
-          "admin": "/dashboard/admin-dashboard",
-          "owner": "/dashboard/owner-dashboard",
-          "user": "/dashboard/trainer-dashboard",
+          fom: "/dashboard/fom-dashboard",
+          admin: "/dashboard/admin-dashboard",
+          owner: "/dashboard/owner-dashboard",
+          trainer: "/dashboard/trainer-dashboard",
         };
 
         const route = roleToRoute[userRole];
+
         if (route) {
           navigate(route, { replace: true });
         } else {
@@ -94,13 +96,15 @@ const AppRoutes: React.FC = () => {
         <Route
           path="trainer-dashboard"
           element={
-            userRole === "user" ? (
+            userRole === "trainer" ? (
               <TrainerDashboard />
             ) : (
               <Navigate to="/login" />
             )
           }
-        />
+        >
+          <Route path="create-session" element={<CreateSession />} />
+        </Route>
       </Route>
     </Routes>
   );

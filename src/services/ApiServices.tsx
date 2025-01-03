@@ -1,5 +1,6 @@
 import axios, { AxiosResponse, AxiosError } from "axios";
 import Cookies from "js-cookie";
+import * as API from "../constants/api";
 
 interface ApiErrorResponse {
   message?: string;
@@ -23,7 +24,7 @@ const apiCall = async (
   method: "get" | "post" | "put" | "delete",
   url: string,
   data?: any,
-  headers?: Record<string, string>
+  headers?: Record<string, string | null>
 ): Promise<any> => {
   const token = Cookies.get("access_token") || null;
 
@@ -33,13 +34,19 @@ const apiCall = async (
     ...headers,
   };
 
+  const config: any = {
+    method,
+    url: `${url}`,
+    data,
+    headers: finalHeaders,
+  };
+
+  if (url === API.GENERATE_QR_API) {
+    config.responseType = "blob";
+  }
+
   try {
-    const response = await axios({
-      method,
-      url: `${url}`,
-      data,
-      headers: finalHeaders,
-    });
+    const response = await axios(config);
     return handleResponse(response);
   } catch (error) {
     return handleError(error as AxiosError);
@@ -48,19 +55,20 @@ const apiCall = async (
 
 export const apiGet = (
   url: string,
-  headers?: Record<string, string>
+  headers?: Record<string, string | null>
 ): Promise<any> => apiCall("get", url, undefined, headers);
+
 export const apiPost = (
   url: string,
   data: any,
-  headers?: Record<string, string>
+  headers?: Record<string, string | null>
 ): Promise<any> => apiCall("post", url, data, headers);
 export const apiPut = (
   url: string,
   data: any,
-  headers?: Record<string, string>
+  headers?: Record<string, string | null>
 ): Promise<any> => apiCall("put", url, data, headers);
 export const apiDelete = (
   url: string,
-  headers?: Record<string, string>
+  headers?: Record<string, string | null>
 ): Promise<any> => apiCall("delete", url, undefined, headers);
