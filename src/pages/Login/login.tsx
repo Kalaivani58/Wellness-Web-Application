@@ -65,24 +65,25 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchQrImage = () => {
-      setLoading(true);
-      apiGet(API.GENERATE_QR_API)
-        .then((data: Blob) => {
-          const qrImageUrl = URL.createObjectURL(data);
+    if (location.pathname === "/login") {
+      const fetchQrImage = () => {
+        setLoading(true);
+        apiGet(API.GENERATE_QR_API)
+          .then((data: Blob) => {
+            const qrImageUrl = URL.createObjectURL(data);
+            setQrImage(qrImageUrl);
+          })
+          .catch(() => {
+            setQrImage(null);
+          })
+          .finally(() => {
+            setLoading(false);
+          });
+      };
 
-          setQrImage(qrImageUrl);
-        })
-        .catch(() => {
-          setQrImage(null);
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-    };
-
-    fetchQrImage();
-  }, []);
+      fetchQrImage();
+    }
+  }, [location.pathname]);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);

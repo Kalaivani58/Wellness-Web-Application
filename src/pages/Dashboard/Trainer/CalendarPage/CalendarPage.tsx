@@ -18,7 +18,11 @@ import { apiGet } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";
 
-const CalendarPage: React.FC = () => {
+interface CalendarPageProps {
+  setActiveContent: (content: string) => void;
+}
+
+const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [filterOptions, setFilterOptions] = useState<string[]>([
     "Personal Training",
@@ -28,7 +32,6 @@ const CalendarPage: React.FC = () => {
   ]);
   const [view, setView] = useState<"day" | "week">("day");
   const [tasks, setTasks] = useState<any[]>([]);
-  const navigate = useNavigate();
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -45,7 +48,7 @@ const CalendarPage: React.FC = () => {
   };
 
   const handleCreateClick = () => {
-    navigate("/dashboard/trainer-dashboard/create-session");
+    setActiveContent("create session");
   };
 
   const handleDateChange = (date: Date | null) => {
@@ -88,53 +91,56 @@ const CalendarPage: React.FC = () => {
     return new Date(start.setDate(start.getDate() + 6));
   };
 
-  const fetchTasks = async (startDate: string, endDate?: string) => {
-    const requestData = {
+  const fetchTasks = (startDate: string, endDate: string | null) => {
+    const sessionTypes = filterOptions.map(option => option.replace(/ /g, '')).join(',');
+    const requestParams = {
       startDate,
-      endDate: endDate || "",
-      sessionType: filterOptions.join(","),
+      endDate: endDate,
+      sessionType: sessionTypes,
     };
 
-    apiGet(API.GET_TRAINER_SCHEDULE, requestData)
+    console.log(requestParams);
+
+    apiGet(`${API.GET_TRAINER_SCHEDULE}?startDate=${startDate}&endDate=${endDate}&sessionType=${sessionTypes}`)
       .then((response) => {
-        const tasks = response?.data?.tasks || [];
-
-        if (tasks && tasks.length > 0) {
-          const formattedTasks = tasks.map((task: any) => ({
-            sessionId: task.sessionId,
-            sessionName: task.sessionName,
-            sessionType: task.sessionType,
-            scheduledDate: task.scheduledDate,
-            sessionStartTime: task.sessionStartTime,
-            sessionEndTime: task.sessionEndTime,
+        if (response?.status?.code === 1000) {
+          const schedule = response?.data?.schedule || [];
+          const formattedTasks = schedule.map((session: any) => ({
+            sessionId: session.sessionId,
+            sessionName: session.sessionName,
+            sessionType: session.sessionType,
+            scheduledDate: session.scheduledDate,
+            sessionStartTime: session.sessionStartTime,
+            sessionEndTime: session.sessionEndTime,
+            totalParticipants: session.totalParticipants,
+            maxParticipants: session.maxParticipants,
           }));
-
           setTasks(formattedTasks);
         } else {
-          setTasks([]);
+          showAlert(
+            response?.status?.message || "Failed to fetch tasks",
+            "error"
+          );
         }
       })
       .catch((error) => {
         console.error("Error fetching tasks:", error);
         showAlert("Failed to fetch tasks", "error");
       });
-
   };
 
   useEffect(() => {
     if (selectedDate) {
       if (view === "day") {
         setSelectedDate(selectedDate);
-        fetchTasks(selectedDate.toISOString().split("T")[0]);
+        fetchTasks(selectedDate.toISOString().split("T")[0], null);
       } else if (view === "week") {
         const start = startOfWeek(selectedDate);
         const end = endOfWeek(start);
-        console.log(selectedDate);
         fetchTasks(
           start.toISOString().split("T")[0],
           end.toISOString().split("T")[0]
         );
-        console.log("selected");
       }
     }
   }, [selectedDate, view, filterOptions]);
@@ -146,51 +152,58 @@ const CalendarPage: React.FC = () => {
     return [hours, minutes];
   };
 
-
   const renderTasksForDay = (date: Date) => {
     const filteredTasks = tasks.filter(
-      (task) => new Date(task.scheduledDate).toDateString() === date.toDateString()
+      (task) =>
+        new Date(task.scheduledDate).toDateString() === date.toDateString()
     );
-  
+
     const formatTime = (hours: number, minutes: number) => {
       const period = hours >= 12 ? "PM" : "AM";
       const adjustedHours = hours % 12 || 12;
-      return `${adjustedHours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")} ${period}`;
+      return `${adjustedHours.toString().padStart(2, "0")}:${minutes
+        .toString()
+        .padStart(2, "0")} ${period}`;
     };
-  
-    const TaskDetails: React.FC<{ sessionName: string; startTime: string; endTime: string; view: string }> = ({
-      sessionName,
-      startTime,
-      endTime,
-      view,
-    }) => {
-      const nameFontSize = view === 'week' ? '0.8rem' : '1.05rem';
-      const timeFontSize = view === 'week' ? '0.7rem' : '0.8rem';
+
+    const TaskDetails: React.FC<{
+      sessionName: string;
+      startTime: string;
+      endTime: string;
+      view: string;
+    }> = ({ sessionName, startTime, endTime, view }) => {
+      const nameFontSize = view === "week" ? "0.8rem" : "1.05rem";
+      const timeFontSize = view === "week" ? "0.7rem" : "0.8rem";
       return (
         <div className="task-detail-box">
-          <div style={{ fontSize:nameFontSize, fontWeight: "bold" }}>{sessionName}</div>
+          <div style={{ fontSize: nameFontSize, fontWeight: "bold" }}>
+            {sessionName}
+          </div>
           <div style={{ fontSize: timeFontSize, fontWeight: "200px" }}>
             {startTime} - {endTime}
           </div>
         </div>
       );
     };
-  
+
     return filteredTasks.map((task, index) => {
       const [startHours, startMinutes] = parseTime(task.sessionStartTime);
       const [endHours, endMinutes] = parseTime(task.sessionEndTime);
-  
+
       const startOffset = startHours * 60 + startMinutes;
       const endOffset = endHours * 60 + endMinutes;
-      const height = endOffset - startOffset;
-  
+      const height = endOffset - startOffset - 2;
+
       const startTime = formatTime(startHours, startMinutes);
       const endTime = formatTime(endHours, endMinutes);
-  
+
       return (
         <Box
           key={index}
-          className={`task-box ${task.sessionType.toLowerCase().trim().replace(" ", "-")}`}
+          className={`task-box ${task.sessionType
+            .toLowerCase()
+            .trim()
+            .replace(" ", "-")}`}
           sx={{
             top: `${startOffset}px`,
             height: `${height}px`,
@@ -206,7 +219,7 @@ const CalendarPage: React.FC = () => {
       );
     });
   };
-  
+
   const renderWeekView = () => {
     if (!selectedDate) return null;
 

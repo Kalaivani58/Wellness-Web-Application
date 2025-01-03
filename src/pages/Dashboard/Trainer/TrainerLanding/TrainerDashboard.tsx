@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { VideoLibrary, Settings, CalendarToday } from "@mui/icons-material";
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
@@ -12,7 +12,7 @@ interface TrainerDashboardProps {
 }
 
 const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
-  initialActiveContent = "dashboard",
+  initialActiveContent = "view schedule",
 }) => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
   const [activeContent, setActiveContent] =
@@ -34,15 +34,15 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     {
       label: "My Schedule",
       icon: <CalendarToday />,
-      onClick: () => setActiveContent("schedule"),
+      onClick: () => setActiveContent("my schedule"),
       subItems: [
         {
           label: "View Schedule",
-          onClick: () => setActiveContent("dashboard"),
+          onClick: () => setActiveContent("view schedule"),
         },
         {
           label: "Create Session",
-          onClick: () => setActiveContent("create-class"),
+          onClick: () => setActiveContent("create session"),
         },
       ],
     },
@@ -53,11 +53,11 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
       subItems: [
         {
           label: "Upcoming Sessions",
-          onClick: () => setActiveContent("upcoming-sessions"),
+          onClick: () => setActiveContent("upcoming sessions"),
         },
         {
           label: "Completed Sessions",
-          onClick: () => setActiveContent("completed-sessions"),
+          onClick: () => setActiveContent("completed sessions"),
         },
       ],
     },
@@ -68,13 +68,35 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     },
   ];
 
+  const findActiveItemLabel = (
+    items: typeof sidebarItems,
+    activeContent: string
+  ): string | undefined => {
+    for (const item of items) {
+      if (item.label.toLowerCase() === activeContent.toLowerCase()) {
+        return item.label;
+      }
+      if (item.subItems) {
+        const subItem = item.subItems.find(
+          (sub) => sub.label.toLowerCase() === activeContent.toLowerCase()
+        );
+        if (subItem) {
+          return subItem.label;
+        }
+      }
+    }
+    return undefined;
+  };
+
   const renderContent = () => {
     switch (activeContent) {
-      case "dashboard":
-        return <CalendarPage />;
-      case "create-class":
-        return <CreateSession navigateTo={() => setActiveContent("dashboard")} />;
-      case "view-schedule":
+      case "view schedule":
+        return <CalendarPage setActiveContent={setActiveContent} />;
+      case "create session":
+        return (
+          <CreateSession navigateTo={() => setActiveContent("view schedule")} />
+        );
+      case "settings":
         return (
           <>
             <Typography variant="h4" gutterBottom>
@@ -108,7 +130,11 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
         <Box
           className={`sidebar-container ${isSideBarVisible ? "visible" : ""}`}
         >
-          <CustomSidebar items={sidebarItems} isVisible={isSideBarVisible} />
+          <CustomSidebar
+            items={sidebarItems}
+            isVisible={isSideBarVisible}
+            defaultActiveItem={findActiveItemLabel(sidebarItems, activeContent)}
+          />
         </Box>
 
         <Box className="main">
@@ -120,3 +146,7 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 };
 
 export default TrainerDashboard;
+
+
+
+

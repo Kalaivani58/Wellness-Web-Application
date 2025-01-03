@@ -9,8 +9,7 @@
     padding: 0 1.8rem;
 
     .filter-options {
-      display: flex;
-      flex-direction: column;
+      @include flex-column($gap: 0);
     }
   }
 
@@ -61,38 +60,18 @@
     .time-header {
       grid-column: 1 / span 1;
       grid-row: 1 / span 1;
-      display: flex;
-      justify-content: center;
-      font-weight: bold;
-      border-bottom: 0.063rem solid $mui-light-grey;
-      height: 3.125rem;
-      align-items: center;
-      background-color: #f9f9f9;
-      position: sticky;
-      top: 0;
-      z-index: 2;
+      @include table-header(2);
     }
 
     .date-header {
       grid-row: 1 / span 1;
       text-align: center;
-      font-weight: bold;
-      border-bottom: 0.063rem solid $mui-light-grey;
-      background-color: #f9f9f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: sticky;
-      height: 3.125rem;
-      top: 0;
-      z-index: 11;
+      @include table-header(11);
     }
 
     .time-item {
       grid-column: 1 / span 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      @include center-container;
       border-bottom: 0.063rem solid $mui-light-grey;
       height: 3.75rem;
       box-sizing: border-box;
@@ -127,48 +106,29 @@
       border-radius: 0.25rem;
       text-align: center;
       z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      @include center-container;
 
       &.personal-training {
-        background-color: $mui-personal-training;
-        &:hover {
-          box-shadow: 0 0 0.25rem 0.15rem $mui-personal-training-hover;
-        }
+        @include session-item(
+          $mui-personal-training,
+          $mui-personal-training-hover
+        );
       }
 
       &.yoga {
-        background-color: $mui-yoga;
-        &:hover {
-          box-shadow: 0 0 0.25rem 0.15rem $mui-yoga-hover;
-        }
+        @include session-item($mui-yoga, $mui-yoga-hover);
       }
 
       &.hiit {
-        background-color: $mui-hiit;
-        &:hover {
-          box-shadow: 0 0 0.25rem 0.15rem $mui-hiit-hover;
-        }
+        @include session-item($mui-hiit, $mui-hiit-hover);
       }
 
       &.zumba {
-        background-color: $mui-zumba;
-        &:hover {
-          box-shadow: 0 0 0.25rem 0.15rem $mui-zumba-hover;
-        }
+        @include session-item($mui-zumba, $mui-zumba-hover);
       }
 
-      &:hover {
-        border: 0.01rem solid $mui-white;
-        transition: box-shadow 0.5s ease border 0.5s ease;
-        cursor: pointer;
-      }
-
-      .task-detail-box{
-        display: flex;
-        justify-content: center;
-        align-items: center;
+      .task-detail-box {
+        @include center-container;
         flex-direction: column;
       }
     }

@@ -6,7 +6,6 @@ import Login from "./pages/Login/Login";
 import TermsOfService from "./pages/TermsOfService/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
 import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard";
-import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
 import * as API from "./constants/Api";
 import { apiGet } from "./services/ApiServices";
 
@@ -24,54 +23,53 @@ const AppRoutes: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const checkToken = () => {
+    const publicPages = ["/terms-of-service", "/privacy-policy"];
+
+    const checkAndNavigate = async () => {
       const token = Cookies.get("access_token");
       const role = Cookies.get("user_role");
 
       if (!token || !role) {
         setIsAuthenticated(false);
+        if (!publicPages.includes(location.pathname)) {
+          navigate("/login", { replace: true });
+        }
         return;
       }
 
-      apiGet(API.VERIFY_TOKEN_API)
-        .then(() => {
+      try {
+        // Verify token only if not already authenticated
+        if (!isAuthenticated) {
+          await apiGet(API.VERIFY_TOKEN_API);
           setUserRole(role);
           setIsAuthenticated(true);
-        })
-        .catch(() => {
-          setIsAuthenticated(false);
-        });
-    };
+        }
 
-    checkToken();
-  }, [location]);
+        if (!publicPages.includes(location.pathname)) {
+          const roleToRoute: { [key: string]: string } = {
+            "finance manager": "/dashboard/finance-dashboard",
+            "center manager": "/dashboard/center-manager-dashboard",
+            fom: "/dashboard/fom-dashboard",
+            admin: "/dashboard/admin-dashboard",
+            owner: "/dashboard/owner-dashboard",
+            trainer: "/dashboard/trainer-dashboard",
+          };
 
-  useEffect(() => {
-    const publicPages = ["/terms-of-service", "/privacy-policy"];
-
-    if (!publicPages.includes(location.pathname)) {
-      if (isAuthenticated === false) {
-        navigate("/login", { replace: true });
-      } else if (isAuthenticated && userRole) {
-        const roleToRoute: { [key: string]: string } = {
-          "finance manager": "/dashboard/finance-dashboard",
-          "center manager": "/dashboard/center-manager-dashboard",
-          fom: "/dashboard/fom-dashboard",
-          admin: "/dashboard/admin-dashboard",
-          owner: "/dashboard/owner-dashboard",
-          trainer: "/dashboard/trainer-dashboard",
-        };
-
-        const route = roleToRoute[userRole];
-
-        if (route) {
-          navigate(route, { replace: true });
-        } else {
+          const route = roleToRoute[role];
+          if (route && location.pathname !== route) {
+            navigate(route, { replace: true });
+          }
+        }
+      } catch {
+        setIsAuthenticated(false);
+        if (!publicPages.includes(location.pathname)) {
           navigate("/login", { replace: true });
         }
       }
-    }
-  }, [isAuthenticated, userRole, location.pathname, navigate]);
+    };
+
+    checkAndNavigate();
+  }, [location.pathname, navigate]);
 
   if (isAuthenticated === null) {
     return <div>Loading...</div>;
@@ -96,15 +94,13 @@ const AppRoutes: React.FC = () => {
         <Route
           path="trainer-dashboard"
           element={
-            userRole === "trainer" ? (
+            userRole === "trainer" && isAuthenticated ? (
               <TrainerDashboard />
             ) : (
               <Navigate to="/login" />
             )
           }
-        >
-          <Route path="create-session" element={<CreateSession />} />
-        </Route>
+        ></Route>
       </Route>
     </Routes>
   );

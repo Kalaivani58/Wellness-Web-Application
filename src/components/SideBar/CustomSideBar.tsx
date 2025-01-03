@@ -1,4 +1,4 @@
-import React, { useState, ReactNode } from "react";
+import React, { useState, ReactNode, useEffect } from "react";
 import {
   List,
   ListItem,
@@ -12,7 +12,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@mui/material";
-import { ExpandLess, ExpandMore,Logout } from "@mui/icons-material";
+import { ExpandLess, ExpandMore, Logout } from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
 import * as API from "../../constants/Api";
@@ -28,7 +28,7 @@ type SubItem = {
 
 type MainItem = {
   label: string;
-  onClick: () => void;
+  onClick?: () => void;
   icon?: ReactNode;
   subItems?: SubItem[];
 };
@@ -36,12 +36,19 @@ type MainItem = {
 type SidebarProps = {
   items: MainItem[];
   isVisible: boolean;
+  defaultActiveItem?: string;
 };
 
-const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
+const Sidebar: React.FC<SidebarProps> = ({
+  items,
+  isVisible,
+  defaultActiveItem,
+}) => {
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
-  const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [activeItem, setActiveItem] = useState<string | null>(
+    defaultActiveItem || null
+  );
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -74,6 +81,10 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
     setOpenLogoutDialog(true);
   };
 
+  useEffect(() => {
+    setActiveItem(defaultActiveItem || null);
+  }, [defaultActiveItem]);
+
   const handleConfirmLogout = () => {
     apiPost(API.LOGOUT_API, {})
       .then((data) => {
@@ -89,7 +100,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
           );
         }
       })
-      .catch((error) => {
+      .catch(() => {
         showAlert("Logout failed. Please try again.", "error");
       })
       .finally(() => {
@@ -97,7 +108,6 @@ const Sidebar: React.FC<SidebarProps> = ({ items, isVisible }) => {
       });
   };
 
-  
   const handleCancelLogout = () => {
     showAlert("Logout failed. Please try again.", "error");
     setOpenLogoutDialog(false);
