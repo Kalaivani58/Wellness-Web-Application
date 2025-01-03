@@ -38,7 +38,6 @@ const AppRoutes: React.FC = () => {
       }
 
       try {
-        // Verify token only if not already authenticated
         if (!isAuthenticated) {
           await apiGet(API.VERIFY_TOKEN_API);
           setUserRole(role);

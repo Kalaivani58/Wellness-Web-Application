@@ -99,8 +99,6 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       sessionType: sessionTypes,
     };
 
-    console.log(requestParams);
-
     apiGet(`${API.GET_TRAINER_SCHEDULE}?startDate=${startDate}&endDate=${endDate}&sessionType=${sessionTypes}`)
       .then((response) => {
         if (response?.status?.code === 1000) {
