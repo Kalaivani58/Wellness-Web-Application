@@ -22,57 +22,57 @@ const AppRoutes: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // useEffect(() => {
-  //   const publicPages = ["/terms-of-service", "/privacy-policy"];
+  useEffect(() => {
+    const publicPages = ["/terms-of-service", "/privacy-policy"];
 
-  //   const checkAndNavigate = async () => {
-  //     const token = Cookies.get("access_token");
-  //     const role = Cookies.get("user_role");
+    const checkAndNavigate = async () => {
+      const token = Cookies.get("access_token");
+      const role = Cookies.get("user_role");
 
-  //     if (!token || !role) {
-  //       setIsAuthenticated(false);
-  //       if (!publicPages.includes(location.pathname)) {
-  //         navigate("/login", { replace: true });
-  //       }
-  //       return;
-  //     }
+      if (!token || !role) {
+        setIsAuthenticated(false);
+        if (!publicPages.includes(location.pathname)) {
+          navigate("/login", { replace: true });
+        }
+        return;
+      }
 
-  //     try {
-  //       if (!isAuthenticated) {
-  //         await apiGet(API.VERIFY_TOKEN_API);
-  //         setUserRole(role);
-  //         setIsAuthenticated(true);
-  //       }
+      try {
+        if (!isAuthenticated) {
+          await apiGet(API.VERIFY_TOKEN_API);
+          setUserRole(role);
+          setIsAuthenticated(true);
+        }
 
-  //       if (!publicPages.includes(location.pathname)) {
-  //         const roleToRoute: { [key: string]: string } = {
-  //           "finance manager": "/dashboard/finance-dashboard",
-  //           "center manager": "/dashboard/center-manager-dashboard",
-  //           fom: "/dashboard/fom-dashboard",
-  //           admin: "/dashboard/admin-dashboard",
-  //           owner: "/dashboard/owner-dashboard",
-  //           trainer: "/dashboard/trainer-dashboard",
-  //         };
+        if (!publicPages.includes(location.pathname)) {
+          const roleToRoute: { [key: string]: string } = {
+            "finance manager": "/dashboard/finance-dashboard",
+            "center manager": "/dashboard/center-manager-dashboard",
+            fom: "/dashboard/fom-dashboard",
+            admin: "/dashboard/admin-dashboard",
+            owner: "/dashboard/owner-dashboard",
+            trainer: "/dashboard/trainer-dashboard",
+          };
 
-  //         const route = roleToRoute[role];
-  //         if (route && location.pathname !== route) {
-  //           navigate(route, { replace: true });
-  //         }
-  //       }
-  //     } catch {
-  //       setIsAuthenticated(false);
-  //       if (!publicPages.includes(location.pathname)) {
-  //         navigate("/login", { replace: true });
-  //       }
-  //     }
-  //   };
+          const route = roleToRoute[role];
+          if (route && location.pathname !== route) {
+            navigate(route, { replace: true });
+          }
+        }
+      } catch {
+        setIsAuthenticated(false);
+        if (!publicPages.includes(location.pathname)) {
+          navigate("/login", { replace: true });
+        }
+      }
+    };
 
-  //   checkAndNavigate();
-  // }, [location.pathname, navigate]);
+    checkAndNavigate();
+  }, [location.pathname, navigate]);
 
-  // if (isAuthenticated === null) {
-  //   return <div>Loading...</div>;
-  // }
+  if (isAuthenticated === null) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <Routes>
@@ -80,8 +80,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/dashboard/trainer-dashboard" element={<TrainerDashboard />} />
-{/* 
+
       <Route
         path="/dashboard"
         element={
@@ -101,7 +100,7 @@ const AppRoutes: React.FC = () => {
             )
           }
         ></Route>
-      </Route> */}
+      </Route>
     </Routes>
   );
 };
