@@ -11,13 +11,23 @@ interface TrainerDashboardProps {
   initialActiveContent?: string;
 }
 
+export enum ActiveContent {
+  VIEW_SCHEDULE = "view schedule",
+  CREATE_SESSION = "create session",
+  MY_SCHEDULE = "my schedule",
+  SETTINGS = "settings",
+  RESOURCES = "resources",
+  UPCOMING_SESSIONS = "upcoming sessions",
+  COMPLETED_SESSIONS = "completed sessions",
+}
+
 const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
-  initialActiveContent = "view schedule",
+  initialActiveContent = ActiveContent.VIEW_SCHEDULE,
 }) => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
-  const [activeContent, setActiveContent] =
-    useState<string>(initialActiveContent);
-
+  const [activeContent, setActiveContent] = useState<ActiveContent>(
+    initialActiveContent as ActiveContent
+  );
   const handleNotificationClick = () => {
     console.log("Notification clicked"); //this is used as testing . Functions will be created in upcoming module.
   };
@@ -34,37 +44,37 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     {
       label: "My Schedule",
       icon: <CalendarToday />,
-      onClick: () => setActiveContent("my schedule"),
+      onClick: () => setActiveContent(ActiveContent.MY_SCHEDULE),
       subItems: [
         {
           label: "View Schedule",
-          onClick: () => setActiveContent("view schedule"),
+          onClick: () => setActiveContent(ActiveContent.VIEW_SCHEDULE),
         },
         {
           label: "Create Session",
-          onClick: () => setActiveContent("create session"),
+          onClick: () => setActiveContent(ActiveContent.CREATE_SESSION),
         },
       ],
     },
     {
       label: "Resources",
       icon: <VideoLibrary />,
-      onClick: () => setActiveContent("resources"),
+      onClick: () => setActiveContent(ActiveContent.RESOURCES),
       subItems: [
         {
           label: "Upcoming Sessions",
-          onClick: () => setActiveContent("upcoming sessions"),
+          onClick: () => setActiveContent(ActiveContent.UPCOMING_SESSIONS),
         },
         {
           label: "Completed Sessions",
-          onClick: () => setActiveContent("completed sessions"),
+          onClick: () => setActiveContent(ActiveContent.COMPLETED_SESSIONS),
         },
       ],
     },
     {
       label: "Settings",
       icon: <Settings />,
-      onClick: () => setActiveContent("settings"),
+      onClick: () => setActiveContent(ActiveContent.SETTINGS),
     },
   ];
 
@@ -72,20 +82,16 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     items: typeof sidebarItems,
     activeContent: string
   ): string | undefined => {
-    for (const item of items) {
-      if (item.label.toLowerCase() === activeContent.toLowerCase()) {
-        return item.label;
-      }
+    const flatItems = items.reduce<string[]>((acc, item) => {
+      acc.push(item.label);
       if (item.subItems) {
-        const subItem = item.subItems.find(
-          (sub) => sub.label.toLowerCase() === activeContent.toLowerCase()
-        );
-        if (subItem) {
-          return subItem.label;
-        }
+        acc.push(...item.subItems.map((sub) => sub.label));
       }
-    }
-    return undefined;
+      return acc;
+    }, []);
+    return flatItems.find(
+      (label) => label.toLowerCase() === activeContent.toLowerCase()
+    );
   };
 
   const renderContent = () => {
@@ -94,7 +100,9 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
         return <CalendarPage setActiveContent={setActiveContent} />;
       case "create session":
         return (
-          <CreateSession navigateTo={() => setActiveContent("view schedule")} />
+          <CreateSession
+            navigateTo={() => setActiveContent(ActiveContent.VIEW_SCHEDULE)}
+          />
         );
       case "settings":
         return (
@@ -146,7 +154,3 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 };
 
 export default TrainerDashboard;
-
-
-
-

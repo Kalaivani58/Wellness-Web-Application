@@ -9,17 +9,18 @@ import {
   ToggleButtonGroup,
 } from "@mui/material";
 import Grid from "@mui/material/Grid2";
+import { parseTime } from "../../../../utils/TimeUtils";
 import { StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { useNavigate } from "react-router-dom";
 import * as API from "../../../../constants/Api";
 import { apiGet } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";
+import { ActiveContent } from '../TrainerLanding/TrainerDashboard';
 
 interface CalendarPageProps {
-  setActiveContent: (content: string) => void;
+  setActiveContent: (content: ActiveContent) => void;
 }
 
 const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
@@ -48,26 +49,22 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const handleCreateClick = () => {
-    setActiveContent("create session");
+    setActiveContent(ActiveContent.CREATE_SESSION);
   };
 
   const handleDateChange = (date: Date | null) => {
     setSelectedDate(date);
   };
 
-  const getCheckboxColor = (option: string) => {
-    switch (option.toLowerCase()) {
-      case "personal training":
-        return "#6babce";
-      case "yoga":
-        return "#88e6c3";
-      case "hiit":
-        return "#fa9c9f";
-      case "zumba":
-        return "#fde748";
-      default:
-        return "#1976d2";
-    }
+  const sessionColors: Record<string, string> = {
+    "Personal Training": "#6babce",
+    Yoga: "#88e6c3",
+    HIIT: "#fa9c9f",
+    Zumba: "#fde748",
+  };
+
+  const getCheckboxColor = (option: string): string => {
+    return sessionColors[option] || "#1976d2";
   };
 
   const handleFilterChange = (option: string) => {
@@ -92,14 +89,13 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const fetchTasks = (startDate: string, endDate: string | null) => {
-    const sessionTypes = filterOptions.map(option => option.replace(/ /g, '')).join(',');
-    const requestParams = {
-      startDate,
-      endDate: endDate,
-      sessionType: sessionTypes,
-    };
+    const sessionTypes = filterOptions
+      .map((option) => option.replace(/ /g, ""))
+      .join(",");
 
-    apiGet(`${API.GET_TRAINER_SCHEDULE}?startDate=${startDate}&endDate=${endDate}&sessionType=${sessionTypes}`)
+    apiGet(
+      `${API.GET_TRAINER_SCHEDULE}?startDate=${startDate}&endDate=${endDate}&sessionType=${sessionTypes}`
+    )
       .then((response) => {
         if (response?.status?.code === 1000) {
           const schedule = response?.data?.schedule || [];
@@ -142,13 +138,6 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       }
     }
   }, [selectedDate, view, filterOptions]);
-
-  const parseTime = (timestamp: string) => {
-    const date = new Date(timestamp);
-    const hours = date.getUTCHours();
-    const minutes = date.getUTCMinutes();
-    return [hours, minutes];
-  };
 
   const renderTasksForDay = (date: Date) => {
     const filteredTasks = tasks.filter(

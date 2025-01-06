@@ -1,4 +1,4 @@
-export const parseTime = (time: string): Date => {
+export const convertTimeToDate = (time: string): Date => {
   const [hourMinute, meridian] = time.split(" ");
   const [hour, minute] = hourMinute.split(":").map(Number);
   const adjustedHour =
@@ -19,21 +19,29 @@ export const formatTime = (date: Date): string => {
   return `${hours}:${minutes} ${meridian}`;
 };
 
-
 export const convertToTimestamp = (date: string, time: string) => {
-    const dateParts = date.split("-");
-    const year = parseInt(dateParts[0], 10);
-    const month = parseInt(dateParts[1], 10) - 1;
-    const day = parseInt(dateParts[2], 10);
+  const dateParts = date.split("-");
+  const year = parseInt(dateParts[0], 10);
+  const month = parseInt(dateParts[1], 10) - 1;
+  const day = parseInt(dateParts[2], 10);
 
-    const [timeString, period] = time.split(" ");
-    const [hours, minutes] = timeString.split(":").map(Number);
+  const [timeString, period] = time.split(" ");
+  const [hours, minutes] = timeString.split(":").map(Number);
 
-    let convertedHours = hours;
-    if (period === "PM" && convertedHours !== 12) convertedHours += 12;
-    if (period === "AM" && convertedHours === 12) convertedHours = 0;
+  let convertedHours = hours;
+  if (period === "PM" && convertedHours !== 12) convertedHours += 12;
+  if (period === "AM" && convertedHours === 12) convertedHours = 0;
 
-    const combinedDate = new Date(Date.UTC(year, month, day, convertedHours, minutes));
+  const combinedDate = new Date(
+    Date.UTC(year, month, day, convertedHours, minutes)
+  );
 
-    return combinedDate.toISOString();
-  };
+  return combinedDate.toISOString();
+};
+
+export const parseTime = (timestamp: string) => {
+  const date = new Date(timestamp);
+  const hours = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
+  return [hours, minutes];
+};
