@@ -6,19 +6,10 @@ import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import CreateSession from "../CreateSession/CreateSession";
 import CalendarPage from "../CalendarPage/CalendarPage";
 import "./TrainerDashboard.scss";
+import { ActiveContent } from "../../../../enums/ActiveContent";
 
 interface TrainerDashboardProps {
   initialActiveContent?: string;
-}
-
-export enum ActiveContent {
-  VIEW_SCHEDULE = "view schedule",
-  CREATE_SESSION = "create session",
-  MY_SCHEDULE = "my schedule",
-  SETTINGS = "settings",
-  RESOURCES = "resources",
-  UPCOMING_SESSIONS = "upcoming sessions",
-  COMPLETED_SESSIONS = "completed sessions",
 }
 
 const TrainerDashboard: React.FC<TrainerDashboardProps> = ({

@@ -12,11 +12,28 @@ export const convertTimeToDate = (time: string): Date => {
   return date;
 };
 
-export const formatTime = (date: Date): string => {
+export const formatTimeFromDate = (date: Date): string => {
   const hours = date.getHours() % 12 || 12;
   const minutes = date.getMinutes().toString().padStart(2, "0");
   const meridian = date.getHours() >= 12 ? "PM" : "AM";
   return `${hours}:${minutes} ${meridian}`;
+};
+
+export const formatTimeFromValues = (hours: number, minutes: number) => {
+  const period = hours >= 12 ? "PM" : "AM";
+  const adjustedHours = hours % 12 || 12;
+  return `${adjustedHours.toString().padStart(2, "0")}:${minutes
+    .toString()
+    .padStart(2, "0")} ${period}`;
+};
+
+export const formatTimeForTimer = (seconds: number) => {
+  const minutes = Math.floor(seconds / 60);
+  const secondsLeft = seconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(secondsLeft).padStart(
+    2,
+    "0"
+  )} s`;
 };
 
 export const convertToTimestamp = (date: string, time: string) => {
@@ -39,7 +56,7 @@ export const convertToTimestamp = (date: string, time: string) => {
   return combinedDate.toISOString();
 };
 
-export const parseTime = (timestamp: string) => {
+export const parseTimeStamp = (timestamp: string) => {
   const date = new Date(timestamp);
   const hours = date.getUTCHours();
   const minutes = date.getUTCMinutes();

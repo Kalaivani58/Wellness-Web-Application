@@ -17,6 +17,7 @@ import {
   IconButton,
 } from "@mui/material";
 import { ArrowBack, Visibility, VisibilityOff } from "@mui/icons-material";
+import { formatTimeForTimer } from "../../utils/TimeUtils";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -441,15 +442,6 @@ const Login: React.FC = () => {
       });
   };
 
-  const formatTime = (seconds: number) => {
-    const minutes = Math.floor(seconds / 60);
-    const secondsLeft = seconds % 60;
-    return `${String(minutes).padStart(2, "0")}:${String(secondsLeft).padStart(
-      2,
-      "0"
-    )} s`;
-  };
-
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;
 
@@ -732,7 +724,7 @@ const Login: React.FC = () => {
                         }
                       >
                         {isButtonDisabled
-                          ? `Resend OTP in ${formatTime(timer)}`
+                          ? `Resend OTP in ${formatTimeForTimer(timer)}`
                           : "Resend OTP"}
                       </Typography>
                     </div>

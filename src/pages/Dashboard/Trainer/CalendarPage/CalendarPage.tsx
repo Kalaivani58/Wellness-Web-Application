@@ -9,7 +9,7 @@ import {
   ToggleButtonGroup,
 } from "@mui/material";
 import Grid from "@mui/material/Grid2";
-import { parseTime } from "../../../../utils/TimeUtils";
+import { parseTimeStamp } from "../../../../utils/TimeUtils";
 import { StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -17,7 +17,9 @@ import * as API from "../../../../constants/Api";
 import { apiGet } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";
-import { ActiveContent } from '../TrainerLanding/TrainerDashboard';
+import { ActiveContent } from "../../../../enums/ActiveContent";
+import { startOfWeek, endOfWeek } from "date-fns";
+import { formatTimeFromValues } from "../../../../utils/TimeUtils";
 
 interface CalendarPageProps {
   setActiveContent: (content: ActiveContent) => void;
@@ -75,27 +77,18 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
     );
   };
 
-  const startOfWeek = (date: Date): Date => {
-    const day = date.getDay();
-    const diff = date.getDate() - day;
-    const start = new Date(date);
-    start.setDate(diff);
-    return start;
-  };
-
-  const endOfWeek = (date: Date): Date => {
-    const start = date;
-    return new Date(start.setDate(start.getDate() + 6));
-  };
-
   const fetchTasks = (startDate: string, endDate: string | null) => {
     const sessionTypes = filterOptions
       .map((option) => option.replace(/ /g, ""))
       .join(",");
 
-    apiGet(
-      `${API.GET_TRAINER_SCHEDULE}?startDate=${startDate}&endDate=${endDate}&sessionType=${sessionTypes}`
-    )
+    const requestParams = new URLSearchParams({
+      ...(startDate && { startDate }),
+      ...(endDate && { endDate }),
+      ...(sessionTypes && { sessionType: sessionTypes }),
+    }).toString();
+
+    apiGet(`${API.GET_TRAINER_SCHEDULE}?params=${requestParams}`)
       .then((response) => {
         if (response?.status?.code === 1000) {
           const schedule = response?.data?.schedule || [];
@@ -117,8 +110,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
           );
         }
       })
-      .catch((error) => {
-        console.error("Error fetching tasks:", error);
+      .catch(() => {
         showAlert("Failed to fetch tasks", "error");
       });
   };
@@ -145,14 +137,6 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
         new Date(task.scheduledDate).toDateString() === date.toDateString()
     );
 
-    const formatTime = (hours: number, minutes: number) => {
-      const period = hours >= 12 ? "PM" : "AM";
-      const adjustedHours = hours % 12 || 12;
-      return `${adjustedHours.toString().padStart(2, "0")}:${minutes
-        .toString()
-        .padStart(2, "0")} ${period}`;
-    };
-
     const TaskDetails: React.FC<{
       sessionName: string;
       startTime: string;
@@ -174,15 +158,15 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
     };
 
     return filteredTasks.map((task, index) => {
-      const [startHours, startMinutes] = parseTime(task.sessionStartTime);
-      const [endHours, endMinutes] = parseTime(task.sessionEndTime);
+      const [startHours, startMinutes] = parseTimeStamp(task.sessionStartTime);
+      const [endHours, endMinutes] = parseTimeStamp(task.sessionEndTime);
 
       const startOffset = startHours * 60 + startMinutes;
       const endOffset = endHours * 60 + endMinutes;
       const height = endOffset - startOffset - 2;
 
-      const startTime = formatTime(startHours, startMinutes);
-      const endTime = formatTime(endHours, endMinutes);
+      const startTime = formatTimeFromValues(startHours, startMinutes);
+      const endTime = formatTimeFromValues(endHours, endMinutes);
 
       return (
         <Box

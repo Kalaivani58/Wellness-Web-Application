@@ -21,11 +21,15 @@
     }
 
     .slot-container {
-      @include container-style($mui-default-slot, $mui-light-red);
+      @include container-style($mui-default-grey, $mui-light-red);
     }
 
     .duration-container {
-      @include container-style($mui-default-slot, $mui-light-red , $mui-disabled-slot);
+      @include container-style(
+        $mui-default-grey,
+        $mui-light-red,
+        $mui-disabled-grey
+      );
     }
 
     .participants-field {

@@ -4,7 +4,7 @@ import * as API from "../../../../constants/Api";
 import { apiPost, apiGet } from "../../../../services/ApiServices";
 import {
   convertTimeToDate,
-  formatTime,
+  formatTimeFromDate,
   convertToTimestamp,
 } from "../../../../utils/TimeUtils";
 import {
@@ -217,7 +217,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
         (end.getTime() - current.getTime()) / (60 * 1000)
       );
       intervals.push({
-        interval: formatTime(current),
+        interval: formatTimeFromDate(current),
         durationToEnd,
       });
       current = new Date(current.getTime() + 5 * 60 * 1000);
