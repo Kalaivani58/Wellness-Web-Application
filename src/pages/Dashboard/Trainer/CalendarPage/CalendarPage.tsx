@@ -86,7 +86,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       ...(startDate && { startDate }),
       ...(endDate && { endDate }),
       ...(sessionTypes && { sessionType: sessionTypes }),
-    }).toString();
+    });
 
     apiGet(`${API.GET_TRAINER_SCHEDULE}?${requestParams}`)
       .then((response) => {
@@ -104,17 +104,10 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
           }));
           setTasks(formattedTasks);
         } else {
-          if (response?.status?.code === 2005) {
-            showAlert(
-              response?.status?.message || "No sessions available today.",
-              "info"
-            );
-          } else {
-            showAlert(
-              response?.status?.message || "Failed to fetch tasks",
-              "error"
-            );
-          }
+          showAlert(
+            response?.status?.message || "Failed to fetch tasks",
+            "error"
+          );
         }
       })
       .catch(() => {

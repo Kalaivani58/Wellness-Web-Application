@@ -109,22 +109,19 @@
       @include center-container;
 
       &.personal-training {
-        @include session-item(
-          $mui-personal-training,
-          $mui-personal-training-hover
-        );
+        @include session-item($mui-pastel-blue, $mui-pastel-blue-hover);
       }
 
       &.yoga {
-        @include session-item($mui-yoga, $mui-yoga-hover);
+        @include session-item($mui-pastel-green, $mui-pastel-green-hover);
       }
 
       &.hiit {
-        @include session-item($mui-hiit, $mui-hiit-hover);
+        @include session-item($mui-pastel-pink, $mui-pastel-pink-hover);
       }
 
       &.zumba {
-        @include session-item($mui-zumba, $mui-zumba-hover);
+        @include session-item($mui-pastel-yellow, $mui-pastel-yellow-hover);
       }
 
       .task-detail-box {
