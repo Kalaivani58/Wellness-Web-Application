@@ -17,6 +17,7 @@ import {
   IconButton,
 } from "@mui/material";
 import { ArrowBack, Visibility, VisibilityOff } from "@mui/icons-material";
+import { formatTimeForTimer } from "../../utils/TimeUtils";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -65,24 +66,25 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchQrImage = () => {
-      setLoading(true);
-      apiGet(API.GENERATE_QR_API)
-        .then((data: Blob) => {
-          const qrImageUrl = URL.createObjectURL(data);
+    if (location.pathname === "/login") {
+      const fetchQrImage = () => {
+        setLoading(true);
+        apiGet(API.GENERATE_QR_API)
+          .then((data: Blob) => {
+            const qrImageUrl = URL.createObjectURL(data);
+            setQrImage(qrImageUrl);
+          })
+          .catch(() => {
+            setQrImage(null);
+          })
+          .finally(() => {
+            setLoading(false);
+          });
+      };
 
-          setQrImage(qrImageUrl);
-        })
-        .catch(() => {
-          setQrImage(null);
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-    };
-
-    fetchQrImage();
-  }, []);
+      fetchQrImage();
+    }
+  }, [location.pathname]);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -440,15 +442,6 @@ const Login: React.FC = () => {
       });
   };
 
-  const formatTime = (seconds: number) => {
-    const minutes = Math.floor(seconds / 60);
-    const secondsLeft = seconds % 60;
-    return `${String(minutes).padStart(2, "0")}:${String(secondsLeft).padStart(
-      2,
-      "0"
-    )} s`;
-  };
-
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;
 
@@ -731,7 +724,7 @@ const Login: React.FC = () => {
                         }
                       >
                         {isButtonDisabled
-                          ? `Resend OTP in ${formatTime(timer)}`
+                          ? `Resend OTP in ${formatTimeForTimer(timer)}`
                           : "Resend OTP"}
                       </Typography>
                     </div>

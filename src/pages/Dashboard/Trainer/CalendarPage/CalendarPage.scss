@@ -1,0 +1,133 @@
+@use "../../../../styles/variables.scss" as *;
+@use "../../../../styles/mixins" as *;
+
+.schedule-container {
+  padding: 6rem 0rem 1rem 2rem;
+  height: 45rem;
+
+  .filter-container {
+    padding: 0 1.8rem;
+
+    .filter-options {
+      @include flex-column($gap: 0);
+    }
+  }
+
+  .calendar-container {
+    padding-left: 1.9rem;
+
+    .toggle-button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-right: 1rem;
+
+      .toggle-button-container {
+        border-radius: 0.5rem;
+        box-shadow: 0.125rem 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+
+        .MuiToggleButton-root {
+          padding: 0.5rem 1rem;
+          transition: background-color 0.3s, color 0.3s;
+
+          &:hover {
+            background-color: $mui-light-grey;
+            color: $mui-primary;
+          }
+
+          &.Mui-selected {
+            border-radius: 0.375rem;
+            background-color: $mui-primary;
+            color: $mui-white;
+          }
+        }
+      }
+    }
+
+    .week-calendar-grid {
+      @include grid-layout(5rem repeat(7, 1fr), 2.5rem repeat(24, 3.75rem));
+    }
+
+    .day-calendar-grid {
+      @include grid-layout(5rem 1fr, 2.5rem repeat(24, 3.75rem));
+    }
+    .calendar-grid-container {
+      height: 36rem;
+      overflow-y: scroll;
+      box-sizing: border-box;
+    }
+
+    .time-header {
+      grid-column: 1 / span 1;
+      grid-row: 1 / span 1;
+      @include table-header(2);
+    }
+
+    .date-header {
+      grid-row: 1 / span 1;
+      text-align: center;
+      @include table-header(11);
+    }
+
+    .time-item {
+      grid-column: 1 / span 1;
+      @include center-container;
+      border-bottom: 0.063rem solid $mui-light-grey;
+      height: 3.75rem;
+      box-sizing: border-box;
+    }
+
+    .task-column {
+      grid-row: 2 / span 24;
+      border-left: 0.063rem solid $mui-light-grey;
+      position: relative;
+
+      .task-row {
+        border-bottom: 0.063rem solid $mui-light-grey;
+        height: 3.75rem;
+        box-sizing: border-box;
+      }
+
+      .task-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+    }
+
+    .task-box {
+      position: absolute;
+      left: 5%;
+      width: 90%;
+      background-color: $mui-light-red;
+      color: $mui-primary;
+      border-radius: 0.25rem;
+      text-align: center;
+      z-index: 10;
+      @include center-container;
+
+      &.personal-training {
+        @include session-item($mui-pastel-blue, $mui-pastel-blue-hover);
+      }
+
+      &.yoga {
+        @include session-item($mui-pastel-green, $mui-pastel-green-hover);
+      }
+
+      &.hiit {
+        @include session-item($mui-pastel-pink, $mui-pastel-pink-hover);
+      }
+
+      &.zumba {
+        @include session-item($mui-pastel-yellow, $mui-pastel-yellow-hover);
+      }
+
+      .task-detail-box {
+        @include center-container;
+        flex-direction: column;
+      }
+    }
+  }
+}

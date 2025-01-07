@@ -1,4 +1,3 @@
-
 @use "./variables" as *;
 
 @mixin hide-autofill-buttons {
@@ -49,10 +48,9 @@
     margin-bottom: $margin-bottom;
   }
   @if $color != null {
-    color : $color;
+    color: $color;
   }
 }
-
 
 @mixin hover-effect(
   $bg-color,
@@ -89,8 +87,11 @@
   }
 }
 
-
-@mixin container-style($default-bg-color, $hover-bg-color, $disabled-bg-color: null) {
+@mixin container-style(
+  $default-bg-color,
+  $hover-bg-color,
+  $disabled-bg-color: null
+) {
   height: 2.5rem;
   color: $mui-white;
   @include center-container;
@@ -114,5 +115,33 @@
 
   &.selected {
     background-color: $mui-secondary;
+  }
+}
+
+@mixin grid-layout($columns, $rows) {
+  display: grid;
+  grid-template-columns: $columns;
+  grid-template-rows: $rows;
+}
+
+@mixin table-header($z-index) {
+  @include center-container;
+  font-weight: bold;
+  border-bottom: 0.063rem solid $mui-light-grey;
+  height: 3.125rem;
+  background-color: $mui-cloudy-white;
+  position: sticky;
+  top: 0;
+  z-index: $z-index;
+}
+
+@mixin session-item($bg-color, $hover-shadow) {
+  background-color: $bg-color;
+
+  &:hover {
+    box-shadow: 0 0 0.25rem 0.15rem $hover-shadow;
+    border: 0.01rem solid $mui-white;
+    transition: box-shadow 0.5s ease border 0.5s ease;
+    cursor: pointer;
   }
 }

@@ -3,8 +3,8 @@ import CustomAlert from "../../../../components/Alert/CustomAlert";
 import * as API from "../../../../constants/Api";
 import { apiPost, apiGet } from "../../../../services/ApiServices";
 import {
-  parseTime,
-  formatTime,
+  convertTimeToDate,
+  formatTimeFromDate,
   convertToTimestamp,
 } from "../../../../utils/TimeUtils";
 import {
@@ -205,8 +205,8 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     startTime: string,
     endTime: string
   ): { interval: string; durationToEnd: number }[] => {
-    const start = parseTime(startTime);
-    const end = parseTime(endTime);
+    const start = convertTimeToDate(startTime);
+    const end = convertTimeToDate(endTime);
     const convertedEnd = new Date(end.getTime() - 45 * 60 * 1000);
 
     const intervals: { interval: string; durationToEnd: number }[] = [];
@@ -217,7 +217,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
         (end.getTime() - current.getTime()) / (60 * 1000)
       );
       intervals.push({
-        interval: formatTime(current),
+        interval: formatTimeFromDate(current),
         durationToEnd,
       });
       current = new Date(current.getTime() + 5 * 60 * 1000);
@@ -268,7 +268,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           );
         }
       })
-      .catch((error) => {
+      .catch(() => {
         showAlert(
           "Failed to fetch participants. Please check your connection.",
           "error"
@@ -413,7 +413,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           showAlert(message || "Failed to create session.", "error");
         }
       })
-      .catch((error) => {
+      .catch(() => {
         showAlert(
           "An error occurred while creating the session. Please try again later.",
           "error"
