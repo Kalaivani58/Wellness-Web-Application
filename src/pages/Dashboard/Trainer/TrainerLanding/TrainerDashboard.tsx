@@ -19,9 +19,6 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
   const [activeContent, setActiveContent] = useState<ActiveContent>(
     initialActiveContent as ActiveContent
   );
-  const handleNotificationClick = () => {
-    console.log("Notification clicked"); //this is used as testing . Functions will be created in upcoming module.
-  };
 
   const handleProfileClick = () => {
     console.log("Profile clicked"); //this is used as testing . Functions will be created in upcoming module.
@@ -120,7 +117,6 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     <Box className="trainer-dashboard">
       <CustomNavBar
         showSearchBar={false}
-        onNotificationClick={handleNotificationClick}
         onProfileClick={handleProfileClick}
         onSidebarToggle={handleSidebarToggle}
       />

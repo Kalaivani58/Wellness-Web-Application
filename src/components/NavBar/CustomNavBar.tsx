@@ -14,11 +14,11 @@ import {
   MenuOpen,
 } from "@mui/icons-material";
 import "./CustomNavBar.scss";
+import NotificationModal from "../Notification/Notification";
 
 type NavbarProps = {
   showSearchBar?: boolean;
   onSearch?: (query: string) => void;
-  onNotificationClick?: () => void;
   onProfileClick?: () => void;
   onSidebarToggle?: (value: boolean) => void;
 };
@@ -26,11 +26,18 @@ type NavbarProps = {
 const Navbar: React.FC<NavbarProps> = ({
   showSearchBar = true,
   onSearch,
-  onNotificationClick,
   onProfileClick,
   onSidebarToggle,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [notificationClicked, setNotificationClicked] = useState(false);
+
+  const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {
+    console.log("vanthutaaa",notificationClicked);
+    setNotificationClicked(!notificationClicked);
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (onSearch) {
@@ -46,7 +53,7 @@ const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  return (
+  return ( 
     <AppBar position="fixed" className="navbar">
       <Toolbar className="toolbar">
         <Typography variant="h6" className="logo">
@@ -72,9 +79,18 @@ const Navbar: React.FC<NavbarProps> = ({
         )}
 
         <div className="icon-container">
-          <IconButton onClick={onNotificationClick}>
-            <Notifications className="icon" />
+          <IconButton onClick={handleNotificationClick}>
+            <Notifications className="icon" sx={{
+            color: notificationClicked ? "#b91422" : "#adadad", 
+          }}/>
           </IconButton>
+          <NotificationModal
+            anchorEl={anchorEl}
+            onClose={() => setAnchorEl(null)}
+            onNavigateToSession={(sessionId) =>
+              console.log("Navigate to", sessionId)
+            }
+          />
 
           <IconButton onClick={onProfileClick}>
             <AccountCircle className="icon" />

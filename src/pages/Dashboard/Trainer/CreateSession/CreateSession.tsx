@@ -96,12 +96,6 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     fetchParticipants();
   }, []);
 
-  useEffect(() => {
-    if (sessionDate) {
-      fetchTimeSlots(sessionDate.format("YYYY-MM-DD"));
-    }
-  }, [sessionDate]);
-
   const handleSessionTypeChange = (value: string) => {
     setSessionType(value);
     const newErrors: { [key: string]: string } = {};
@@ -159,8 +153,14 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     }
   }, [timeSlots]);
 
-  const fetchTimeSlots = (selectedDate: string) => {
-    apiGet(`${API.CHECK_AVAILABILITY_API}?date=${selectedDate}`)
+  useEffect(() => {
+    if (sessionDate) {
+      fetchTimeSlots(Math.floor(sessionDate.toDate().getTime())/1000);
+    }
+  }, [sessionDate]);
+
+  const fetchTimeSlots = (selectedDate: number) => {
+    apiGet(`${API.CHECK_AVAILABILITY_API}?timeStamp=${selectedDate}`)
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message: string =

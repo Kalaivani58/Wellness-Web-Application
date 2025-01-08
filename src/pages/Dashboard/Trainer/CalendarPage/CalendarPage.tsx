@@ -77,16 +77,16 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
     );
   };
 
-  const fetchTasks = (startDate: string, endDate: string | null) => {
+  const fetchTasks = (startDate: number, endDate: number | null) => {
     const sessionTypes = filterOptions
       .map((option) => option.replace(/ /g, ""))
       .join(",");
 
-    const requestParams = new URLSearchParams({
-      ...(startDate && { startDate }),
-      ...(endDate && { endDate }),
-      ...(sessionTypes && { sessionType: sessionTypes }),
-    }).toString();
+      const requestParams = new URLSearchParams({
+        ...(startDate && { startDate: startDate.toString() }),
+        ...(endDate && { endDate: endDate.toString() }),
+        ...(sessionTypes && { sessionType: sessionTypes }),
+      });
 
     apiGet(`${API.GET_TRAINER_SCHEDULE}?${requestParams}`)
       .then((response) => {
@@ -126,18 +126,16 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
     if (selectedDate) {
       if (view === "day") {
         setSelectedDate(selectedDate);
-        fetchTasks(selectedDate.toISOString().split("T")[0], null);
+        fetchTasks(Math.floor(new Date(selectedDate).getTime() / 1000), null);
       } else if (view === "week") {
-        const start = startOfWeek(selectedDate);
-        const end = endOfWeek(start);
-        fetchTasks(
-          start.toISOString().split("T")[0],
-          end.toISOString().split("T")[0]
-        );
+        const startDate = startOfWeek(selectedDate);
+        const start = Math.floor(new Date(startDate).getTime() / 1000);
+        const end = Math.floor(new Date(endOfWeek(startDate)).getTime() / 1000);
+        fetchTasks(start, end);
       }
     }
   }, [selectedDate, view, filterOptions]);
-
+  
   const renderTasksForDay = (date: Date) => {
     const filteredTasks = tasks.filter(
       (task) =>
