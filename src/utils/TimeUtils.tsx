@@ -43,8 +43,26 @@ export const convertToTimestamp = (
   time: string
 ): number => {
   const dayjsDate = dayjs(date);
-  const [hours, minutes] = time.split(":").map(Number);
-  const timestamp = dayjsDate.set("hour", hours).set("minute", minutes).unix();
+
+  const parsedTime = dayjs(time, "h:mm A");
+
+  const adjustedDate = dayjsDate
+    .set("hour", parsedTime.hour())
+    .set("minute", parsedTime.minute());
+  const timestamp = adjustedDate
+    .add(adjustedDate.utcOffset(), "minute")
+    .utc()
+    .unix();
+
+  return timestamp;
+};
+
+export const convertDayjsToTimestamp = (date: Dayjs): number => {
+  const adjustedDate = date
+    .add(date.utcOffset(), "minute")
+    .utc()
+    .startOf("day");
+  const timestamp = adjustedDate.unix();
   return timestamp;
 };
 

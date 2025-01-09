@@ -9,6 +9,9 @@ import {
   List,
   ListItem,
   IconButton,
+  Card,
+  CardContent,
+  Avatar,
 } from "@mui/material";
 import {
   ChevronLeft as ChevronLeftIcon,
@@ -20,10 +23,11 @@ import {
 interface Notification {
   id: string;
   title: string;
+  category : string;
+  notificationTime:number;
   message: string;
   sessionId?: string;
   isUnread: boolean;
-  date: string;
 }
 
 interface NotificationPopoverProps {
@@ -43,14 +47,10 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const open = Boolean(anchorEl);
 
-  const sessionTypes = [
-    "Personal Training",
-    "HIIT",
-    "Zumba",
-    "Yoga",
-    "Article Update",
-    "xyz",
-    "abfdv",
+  const filterOptions = [
+    "sessions",
+    "articles",
+    "plans",
   ];
 
   useEffect(() => {
@@ -61,15 +61,73 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
 
   const fetchNotifications = async (page: number) => {
     setLoading(true);
-    try {
-      const response = await fetch(`/api/notifications?page=${page}`);
-      const data: Notification[] = await response.json();
-      setNotifications((prev) => (page === 1 ? data : [...prev, ...data]));
-    } catch (error) {
-      console.error("Failed to fetch notifications:", error);
-    }
+
+    const mockData: Notification[] = [
+      {
+        id: "1",
+        title: "Upcoming Yoga Workshop",
+        category: "session",
+        notificationTime: 1672748400000,
+        isUnread: false,
+        message: "The session 'Yoga for Beginners' will start tomorrow.",
+        sessionId: "S1",
+      },
+      {
+        id: "2",
+        title: "New Article Published",
+        category: "article",
+        notificationTime: 1672834800000,
+        isUnread: true,
+        message: "A new article on 'Health Tips' has been published.",
+      },
+      {
+        id: "3",
+        title: "Plan Renewal Reminder",
+        category: "plans",
+        notificationTime: 1672921200000,
+        isUnread: true,
+        message: "Your premium plan is about to expire, renew soon.",
+      },
+      {
+        id: "4",
+        title: "Workshop Recap Available",
+        category: "session",
+        notificationTime: 1673007600000,
+        isUnread: true,
+        message: "The recap of the 'Advanced Yoga Techniques' workshop is now available.",
+        sessionId: "S2",
+      },
+      {
+        id: "5",
+        title: "New Plan Offered",
+        category: "plans",
+        notificationTime: 1673094000000,
+        isUnread: false,
+        message: "A new 'Premium Plus' plan is now available.",
+      },
+      {
+        id: "6",
+        title: "Webinar Invitation",
+        category: "session",
+        notificationTime: 1673180400000,
+        isUnread: true,
+        message: "You're invited to a webinar on 'Yoga for Mental Health'.",
+        sessionId: "S3",
+      },
+      {
+        id: "7",
+        title: "New Article Published",
+        category: "article",
+        notificationTime: 1673266800000,
+        isUnread: false,
+        message: "An article on 'Yoga for Flexibility' has been published.",
+      },
+    ];
+
+    setNotifications(mockData);
     setLoading(false);
   };
+
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -94,10 +152,10 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
 
   const today = new Date().toISOString().split("T")[0];
   const todayNotifications = filteredNotifications.filter(
-    (notification) => notification.date === today
+    (notification) => new Date(notification.notificationTime).toISOString().split("T")[0] === today
   );
   const olderNotifications = filteredNotifications.filter(
-    (notification) => notification.date !== today
+    (notification) => new Date(notification.notificationTime).toISOString().split("T")[0] !== today
   );
 
   return (
@@ -117,14 +175,14 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
         position: "absolute",
         left: "30px",
         top: "55px",
+        zIndex:"13"
       }}
-      disableEnforceFocus // Allow focus on underlying elements
-      disableScrollLock // Prevent scroll-lock
+      // disableEnforceFocus 
+      // disableScrollLock
       slotProps={{
         paper: {
           style: {
-            // pointerEvents: 'auto', // Ensure popover receives pointer events
-            zIndex: 1, // Ensure popover appears above other elements
+            pointerEvents: 'auto',
           },
         },
       }}
@@ -140,6 +198,15 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
           justifyContent="space-between"
           alignItems="center"
           mb={2}
+          sx={{
+            position: "sticky", 
+            top: "5px", 
+            left: "30px",
+            zIndex: 11,
+            // height:"2rem",
+            width: "100%", 
+            backgroundColor:"white",
+          }}
         >
           <Typography variant="h6" fontWeight="bold">
             Notifications
@@ -233,7 +300,7 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
               "&::-webkit-scrollbar": { display: "none" },
             }}
           >
-            {sessionTypes.map((type) => (
+            {filterOptions.map((type) => (
               <Box
                 key={type}
                 py={1}
@@ -289,19 +356,25 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
         <List>
           {todayNotifications.map((notification) => (
             <ListItem key={notification.id}>
-              <Box>
-                <Typography variant="subtitle1">
-                  {notification.title}
-                </Typography>
-                <Typography variant="body2">{notification.message}</Typography>
-                {notification.sessionId && (
-                  <Button
-                    onClick={() => onNavigateToSession(notification.sessionId)}
-                  >
-                    View Session
-                  </Button>
-                )}
-              </Box>
+              <Card sx={{ width: "100%", mb: 2 }}>
+                <CardContent>
+                  <Box display="flex" justifyContent="space-between" alignItems="center">
+                    <Typography variant="subtitle1">{notification.title}</Typography>
+                    <Avatar
+                      sx={{
+                        bgcolor: notification.isUnread ? "red" : "transparent",
+                        border: "2px solid red",
+                        width: 24,
+                        height: 24,
+                      }}
+                    />
+                  </Box>
+                  <Typography variant="body2">{notification.message}</Typography>
+                  {notification.sessionId && (
+                    <Button onClick={() => onNavigateToSession(notification.sessionId)}>View Session</Button>
+                  )}
+                </CardContent>
+              </Card>
             </ListItem>
           ))}
         </List>
@@ -312,19 +385,25 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
         <List>
           {olderNotifications.map((notification) => (
             <ListItem key={notification.id}>
-              <Box>
-                <Typography variant="subtitle1">
-                  {notification.title}
-                </Typography>
-                <Typography variant="body2">{notification.message}</Typography>
-                {notification.sessionId && (
-                  <Button
-                    onClick={() => onNavigateToSession(notification.sessionId)}
-                  >
-                    View Session
-                  </Button>
-                )}
-              </Box>
+              <Card sx={{ width: "100%", mb: 2 }}>
+                <CardContent>
+                  <Box display="flex" justifyContent="space-between" alignItems="center">
+                    <Typography variant="subtitle1">{notification.title}</Typography>
+                    <Avatar
+                      sx={{
+                        bgcolor: notification.isUnread ? "red" : "transparent",
+                        border: "2px solid red",
+                        width: 24,
+                        height: 24,
+                      }}
+                    />
+                  </Box>
+                  <Typography variant="body2">{notification.message}</Typography>
+                  {notification.sessionId && (
+                    <Button onClick={() => onNavigateToSession(notification.sessionId)}>View Session</Button>
+                  )}
+                </CardContent>
+              </Card>
             </ListItem>
           ))}
         </List>

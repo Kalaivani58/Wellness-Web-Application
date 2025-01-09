@@ -75,12 +75,14 @@
       border-bottom: 0.063rem solid $mui-light-grey;
       height: 3.75rem;
       box-sizing: border-box;
+      margin-top: 0.8rem;
     }
 
     .task-column {
       grid-row: 2 / span 24;
       border-left: 0.063rem solid $mui-light-grey;
       position: relative;
+      top: 0.8rem;
 
       .task-row {
         border-bottom: 0.063rem solid $mui-light-grey;

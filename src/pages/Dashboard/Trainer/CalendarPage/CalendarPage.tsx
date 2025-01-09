@@ -15,19 +15,25 @@ import { StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import * as API from "../../../../constants/Api";
-import { apiGet } from "../../../../services/ApiServices";
+import { apiGet, apiPost } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";
 import { ActiveContent } from "../../../../enums/ActiveContent";
-import { startOfWeek, endOfWeek } from "date-fns";
-import { formatTimeFromValues } from "../../../../utils/TimeUtils";
+import dayjs, { Dayjs } from "dayjs";
+import {
+  formatTimeFromValues,
+  convertDayjsToTimestamp,
+} from "../../../../utils/TimeUtils";
+import weekday from "dayjs/plugin/weekday";
+
+dayjs.extend(weekday);
 
 interface CalendarPageProps {
   setActiveContent: (content: ActiveContent) => void;
 }
 
 const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
-  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
   const { userId } = useUserContext();
 
   const [sessionTypes, setSessionTypes] = useState<
@@ -58,7 +64,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
     setActiveContent(ActiveContent.CREATE_SESSION);
   };
 
-  const handleDateChange = (date: Date | null) => {
+  const handleDateChange = (date: Dayjs | null) => {
     setSelectedDate(date);
   };
 
@@ -75,17 +81,15 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
 
   const handleFilterChange = (option: string) => {
     const sessionType = sessionTypes.find((item) => item.typeName === option);
-  
+
     if (sessionType) {
       setFilterOptions((prev) =>
         prev.some((item) => item.typeName === option)
           ? prev.filter((item) => item.typeName !== option)
-          : [...prev, { id: sessionType.id, typeName: option }] 
+          : [...prev, { id: sessionType.id, typeName: option }]
       );
     }
   };
-  
-  
 
   useEffect(() => {
     fetchSessionTypes();
@@ -135,19 +139,15 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const fetchTasks = (startDate: number, endDate: number | null) => {
-    const sessionTypes = filterOptions
-    .map((option) => option.id);
-  
+    const sessionTypes = filterOptions.map((option) => option.id);
 
     const requestParams = {
       startDate: startDate,
-      endDate:endDate,
+      endDate: endDate,
       sessionType: sessionTypes,
     };
-    console.log(requestParams);
 
-
-    apiGet(`${API.getTrainerScheduleApi(userId)}`, requestParams)
+    apiPost(`${API.getTrainerScheduleApi(userId)}`, requestParams)
       .then((response) => {
         if (response?.status?.code === 1000) {
           const schedule = response?.data?.schedule || [];
@@ -155,13 +155,12 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             sessionId: session.sessionId,
             sessionName: session.sessionName,
             sessionType: session.sessionType,
-            scheduledDate: session.scheduledDate,
-            sessionStartTime: session.sessionStartTime,
-            sessionEndTime: session.sessionEndTime,
+            scheduledDate: new Date(session.scheduledDate * 1000),
+            sessionStartTime: new Date(session.sessionStartTime * 1000),
+            sessionEndTime: new Date(session.sessionEndTime * 1000),
             totalParticipants: session.totalParticipants,
             maxParticipants: session.maxParticipants,
           }));
-          console.log(formattedTasks);
           setTasks(formattedTasks);
         } else {
           if (response?.status?.code === 2005) {
@@ -180,14 +179,14 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   useEffect(() => {
-    if (selectedDate) {
+    if (selectedDate && filterOptions.length) {
       if (view === "day") {
         setSelectedDate(selectedDate);
-        fetchTasks(Math.floor(new Date(selectedDate).getTime() / 1000), null);
+        fetchTasks(convertDayjsToTimestamp(dayjs(selectedDate)), null);
       } else if (view === "week") {
-        const startDate = startOfWeek(selectedDate);
-        const start = Math.floor(new Date(startDate).getTime() / 1000);
-        const end = Math.floor(new Date(endOfWeek(startDate)).getTime() / 1000);
+        const startDate = dayjs(selectedDate).weekday(0);
+        const start = convertDayjsToTimestamp(startDate);
+        const end = convertDayjsToTimestamp(dayjs(selectedDate).endOf("week"));
         fetchTasks(start, end);
       }
     }
@@ -198,6 +197,8 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       (task) =>
         new Date(task.scheduledDate).toDateString() === date.toDateString()
     );
+
+    console.log(filteredTasks);
 
     const TaskDetails: React.FC<{
       sessionName: string;
@@ -233,8 +234,9 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       return (
         <Box
           key={index}
-          className={`task-box ${task.sessionType
-            .toLowerCase()
+          className={`task-box ${sessionTypes
+            .find((session) => session.id === task.sessionType)
+            ?.typeName.toLowerCase()
             .trim()
             .replace(" ", "-")}`}
           sx={{
@@ -256,11 +258,10 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   const renderWeekView = () => {
     if (!selectedDate) return null;
 
-    const start = startOfWeek(new Date(selectedDate));
-    const daysOfWeek = Array.from(
-      { length: 7 },
-      (_, i) =>
-        new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
+    const start = dayjs(selectedDate).weekday(0);
+
+    const daysOfWeek = Array.from({ length: 7 }, (_, i) =>
+      start.add(i, "day").toDate()
     );
 
     const hours = Array.from({ length: 24 }, (_, i) => {
@@ -334,12 +335,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
         <Box className="time-header">Time</Box>
 
         <Box className="date-header" sx={{ gridColumn: "2/span 1" }}>
-          {new Date(selectedDate).toLocaleDateString(undefined, {
-            weekday: "short",
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          })}
+          {dayjs(selectedDate).format("ddd, D MMM YYYY")}
         </Box>
 
         {hours.map((hour, index) => (
@@ -363,7 +359,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
           ))}
 
           <Box className="task-overlay">
-            {renderTasksForDay(new Date(selectedDate))}
+            {renderTasksForDay(dayjs(selectedDate).toDate())}
           </Box>
         </Box>
       </Box>
@@ -388,38 +384,6 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             />
           </Box>
 
-          {/* <Box className="filter-container">
-            <Typography variant="subtitle1" gutterBottom>
-              Session Types
-            </Typography>
-            <Box className="filter-options">
-              {["Personal Training", "Yoga", "HIIT", "Zumba"].map((option) => (
-                <FormControlLabel
-                  key={option}
-                  control={
-                    <Checkbox
-                      checked={filterOptions.includes(option)}
-                      onChange={() => handleFilterChange(option)}
-                      sx={{
-                        "&.Mui-checked": {
-                          color: getCheckboxColor(option),
-                          backgroundColor: "transparent",
-                        },
-                        "&:hover": {
-                          "& .MuiSvgIcon-root": {
-                            boxShadow: `0 0 0.5rem ${getCheckboxColor(option)}`,
-                            borderRadius: "0.25rem",
-                          },
-                        },
-                      }}
-                    />
-                  }
-                  label={option}
-                />
-              ))}
-            </Box>
-          </Box> */}
-
           <Box className="filter-container">
             <Typography variant="subtitle1" gutterBottom>
               Session Types
@@ -427,13 +391,13 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             <Box className="filter-options">
               {filterOptions.map((option) => (
                 <FormControlLabel
-                  key={option.id} 
+                  key={option.id}
                   control={
                     <Checkbox
                       checked={filterOptions.some(
                         (item) => item.typeName === option.typeName
                       )}
-                      onChange={() => handleFilterChange(option.typeName)} 
+                      onChange={() => handleFilterChange(option.typeName)}
                       sx={{
                         "&.Mui-checked": {
                           color: getCheckboxColor(option.typeName),
@@ -450,7 +414,14 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
                       }}
                     />
                   }
-                  label={option.typeName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')} 
+                  label={option.typeName
+                    .split(" ")
+                    .map(
+                      (word) =>
+                        word.charAt(0).toUpperCase() +
+                        word.slice(1).toLowerCase()
+                    )
+                    .join(" ")}
                 />
               ))}
             </Box>

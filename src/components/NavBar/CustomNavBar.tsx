@@ -36,6 +36,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {
     setNotificationClicked(!notificationClicked);
+    setIsModalOpen(!isModalOpen);
     setAnchorEl(notificationClicked ? null : event.currentTarget);
   };
   
@@ -86,14 +87,13 @@ const Navbar: React.FC<NavbarProps> = ({
             color: notificationClicked ? "#b91422" : "#adadad", 
           }}/>
           </IconButton>
-          { isModalOpen &&
           <NotificationModal
           anchorEl={anchorEl}
           onClose={() => {}}
           onNavigateToSession={(sessionId) =>
             console.log("Navigate to", sessionId)
           }
-        /> }
+        /> 
           
 
           <IconButton onClick={onProfileClick}>

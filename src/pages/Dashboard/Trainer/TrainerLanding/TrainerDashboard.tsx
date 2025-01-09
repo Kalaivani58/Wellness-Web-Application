@@ -8,6 +8,7 @@ import CalendarPage from "../CalendarPage/CalendarPage";
 import "./TrainerDashboard.scss";
 import { ActiveContent } from "../../../../enums/ActiveContent";
 
+
 interface TrainerDashboardProps {
   initialActiveContent?: string;
 }

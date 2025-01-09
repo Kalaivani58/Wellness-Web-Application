@@ -28,7 +28,6 @@ const apiCall = async (
 ): Promise<any> => {
   const token = Cookies.get("access_token") || null;
 
-  console.log(headers);
   const finalHeaders = {
     "Content-Type": "application/json",
     Authorization: token ? `Bearer ${token}` : "Bearer null",
