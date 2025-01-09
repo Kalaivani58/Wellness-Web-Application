@@ -32,18 +32,20 @@ const Navbar: React.FC<NavbarProps> = ({
   const [menuOpen, setMenuOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [notificationClicked, setNotificationClicked] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {
-    console.log("vanthutaaa",notificationClicked);
     setNotificationClicked(!notificationClicked);
-    setAnchorEl(anchorEl ? null : event.currentTarget);
+    setAnchorEl(notificationClicked ? null : event.currentTarget);
   };
+  
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (onSearch) {
       onSearch(event.target.value);
     }
   };
+
 
   const handleMenuToggle = () => {
     const newValue = !menuOpen;
@@ -84,13 +86,15 @@ const Navbar: React.FC<NavbarProps> = ({
             color: notificationClicked ? "#b91422" : "#adadad", 
           }}/>
           </IconButton>
+          { isModalOpen &&
           <NotificationModal
-            anchorEl={anchorEl}
-            onClose={() => setAnchorEl(null)}
-            onNavigateToSession={(sessionId) =>
-              console.log("Navigate to", sessionId)
-            }
-          />
+          anchorEl={anchorEl}
+          onClose={() => {}}
+          onNavigateToSession={(sessionId) =>
+            console.log("Navigate to", sessionId)
+          }
+        /> }
+          
 
           <IconButton onClick={onProfileClick}>
             <AccountCircle className="icon" />

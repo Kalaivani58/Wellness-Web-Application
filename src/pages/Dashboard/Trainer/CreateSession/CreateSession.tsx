@@ -25,6 +25,7 @@ import {
 } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import "./CreateSession.scss";
+import { useUserContext } from "../../../../context/UserContext";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { DatePicker } from "@mui/x-date-pickers";
@@ -51,8 +52,13 @@ interface CreateSessionProps {
 const durations = [45, 60, 75, 90];
 
 const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
-  const sessionTypes = ["personal training", "yoga", "zumba", "HIIT"];
-  const [sessionType, setSessionType] = useState("");
+  const [sessionTypes, setSessionTypes] = useState<
+    { id: number; typeName: string }[]
+  >([]);
+  const [sessionType, setSessionType] = useState<number | null>(null);
+  const personalTrainingId = sessionTypes.find(
+    (type) => type.typeName.toLowerCase() === "personal training"
+  )?.id;  
   const [sessionName, setSessionName] = useState("");
   const today = dayjs();
   const [sessionDate, setSessionDate] = useState<Dayjs | null>(null);
@@ -75,6 +81,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     Array(durations.length).fill(false)
   );
   const [selectedDuration, setSelectedDuration] = useState<number | null>(null);
+  const { userId } = useUserContext();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -94,17 +101,11 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
   useEffect(() => {
     fetchParticipants();
+    fetchSessionTypes();
   }, []);
 
-  const handleSessionTypeChange = (value: string) => {
-    setSessionType(value);
-    const newErrors: { [key: string]: string } = {};
-    if (value) {
-      newErrors.sessionType = "";
-      setErrors(newErrors);
-    }
-    setSelectedParticipants([]);
-    setMaxParticipants(null);
+  const handleSessionTypeChange = (selectedId: number) => {
+    setSessionType(selectedId);
   };
 
   const handleSessionNameChange = (value: string) => {
@@ -155,30 +156,32 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
   useEffect(() => {
     if (sessionDate) {
-      fetchTimeSlots(Math.floor(sessionDate.toDate().getTime())/1000);
+      fetchTimeSlots(Math.floor(sessionDate.toDate().getTime()) / 1000);
     }
   }, [sessionDate]);
 
   const fetchTimeSlots = (selectedDate: number) => {
-    apiGet(`${API.CHECK_AVAILABILITY_API}?timeStamp=${selectedDate}`)
+    const date = Math.floor(new Date(selectedDate).getTime() / 1000);
+    console.log("date", date);
+    apiGet(`${API.CHECK_AVAILABILITY_API}?timeStamp=${date}`)
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message: string =
           response?.status?.message || "An unknown error occurred.";
 
         if (statusCode === 1000) {
-          const availableSlots: { startTime: string; endTime: string }[] =
+          const availableSlots: { startTime: number; endTime: number }[] =
             response?.data?.availableSlots || [];
 
           if (availableSlots.length > 0) {
             const formattedTimeSlots: TimeSlot[] = availableSlots.map(
               (slot, index) => ({
                 id: String(index + 1),
-                start: new Date(slot.startTime).toLocaleTimeString([], {
+                start: new Date(slot.startTime * 1000).toLocaleTimeString([], {
                   hour: "2-digit",
                   minute: "2-digit",
                 }),
-                end: new Date(slot.endTime).toLocaleTimeString([], {
+                end: new Date(slot.endTime * 1000).toLocaleTimeString([], {
                   hour: "2-digit",
                   minute: "2-digit",
                 }),
@@ -239,6 +242,42 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
       setSelectedDuration(durations[index]);
       errors.selectedDuration = "";
     }
+  };
+
+  const fetchSessionTypes = () => {
+    apiGet(API.GET_SESSION_TYPES)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const sessionTypes: { id: number; typeName: string }[] =
+            response?.data?.session_types || [];
+
+          if (sessionTypes.length > 0) {
+            setSessionTypes(
+              sessionTypes.map((sessionType) => ({
+                id: sessionType.id,
+                typeName: sessionType.typeName,
+              }))
+            );
+          } else {
+            setSessionTypes([]);
+            showAlert("No session types found.", "info");
+          }
+        } else {
+          showAlert(
+            message || "An unknown error occurred. Please try again later.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Failed to fetch session types. Please check your connection.",
+          "error"
+        );
+      });
   };
 
   const fetchParticipants = () => {
@@ -336,16 +375,16 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
 
-    if (sessionType.trim() === "") {
+    if (sessionType === null) {
       newErrors.sessionType = "Session type is required";
     } else if (
-      sessionType.trim() === "personal training" &&
+      sessionType === personalTrainingId &&
       selectedParticipants.length === 0
     ) {
       newErrors.selectedParticipants =
         "Select at least one participant for Personal Training";
     } else if (
-      sessionType !== "personal training" &&
+      sessionType !== personalTrainingId &&
       maxParticipants === null
     ) {
       newErrors.maxParticipants =
@@ -385,16 +424,14 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     if (!validateForm()) return;
 
     const sessionData = {
-      sessionStartTime: convertToTimestamp(
-        sessionDate.format("YYYY-MM-DD"),
-        selectedTime
-      ),
+      trainerId: userId,
+      sessionStartTime: convertToTimestamp(sessionDate, selectedTime),
       duration: selectedDuration,
       sessionType,
       sessionName,
       maxParticipants,
       recurringPattern,
-      recurrenceEndDate,
+      recurrenceEndDate: recurrenceEndDate?.unix(),
       participants: selectedParticipants.map((id) => {
         const participant = participants.find((p) => p.id === id);
         return { id: participant?.id, name: participant?.name };
@@ -440,13 +477,15 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           </InputLabel>
           <Select
             value={sessionType}
-            onChange={(e) => handleSessionTypeChange(e.target.value)}
+            onChange={(e) => handleSessionTypeChange(Number(e.target.value))} 
             label="Session Type"
             required
           >
-            {sessionTypes.map((type) => (
-              <MenuItem key={type} value={type}>
-                {type.charAt(0).toUpperCase() + type.slice(1)}
+            {sessionTypes.map((session) => (
+              <MenuItem key={session.id} value={session.id}>
+                {" "}
+                {session.typeName.charAt(0).toUpperCase() +
+                  session.typeName.slice(1)}{" "}
               </MenuItem>
             ))}
           </Select>
@@ -592,7 +631,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
               setSelectedParticipants(values);
               errors.selectedParticipants = "";
             }}
-            disabled={sessionType !== "personal training"}
+            disabled={sessionType !== personalTrainingId}
             renderValue={(selected) => (
               <Box className="participants-field">
                 {(selected as string[]).map((value) => {
@@ -623,7 +662,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
               <MenuItem key={participant.id} value={participant.id}>
                 <Checkbox
                   checked={selectedParticipants.indexOf(participant.id) > -1}
-                  disabled={sessionType !== "personal training"}
+                  disabled={sessionType !== personalTrainingId}
                 />
                 <ListItemText primary={participant.name} />
               </MenuItem>
@@ -643,7 +682,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           placeholder="1"
           error={!!errors.maxParticipants}
           helperText={errors.maxParticipants}
-          disabled={sessionType === "personal training"}
+          disabled={sessionType === personalTrainingId}
           className="max-participants"
         />
 

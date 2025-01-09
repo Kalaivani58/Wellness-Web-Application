@@ -9,6 +9,7 @@ import {
   ToggleButtonGroup,
 } from "@mui/material";
 import Grid from "@mui/material/Grid2";
+import { useUserContext } from "../../../../context/UserContext";
 import { parseTimeStamp } from "../../../../utils/TimeUtils";
 import { StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -27,12 +28,15 @@ interface CalendarPageProps {
 
 const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
-  const [filterOptions, setFilterOptions] = useState<string[]>([
-    "Personal Training",
-    "Yoga",
-    "HIIT",
-    "Zumba",
-  ]);
+  const { userId } = useUserContext();
+
+  const [sessionTypes, setSessionTypes] = useState<
+    { id: number; typeName: string }[]
+  >([]);
+
+  const [filterOptions, setFilterOptions] = useState<
+    { id: number; typeName: string }[]
+  >([]);
   const [view, setView] = useState<"day" | "week">("day");
   const [tasks, setTasks] = useState<any[]>([]);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -59,10 +63,10 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const sessionColors: Record<string, string> = {
-    "Personal Training": "#6babce",
-    Yoga: "#88e6c3",
+    "PERSONAL TRAINING": "#6babce",
+    YOGA: "#88e6c3",
     HIIT: "#fa9c9f",
-    Zumba: "#fde748",
+    ZUMBA: "#fde748",
   };
 
   const getCheckboxColor = (option: string): string => {
@@ -70,25 +74,80 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const handleFilterChange = (option: string) => {
-    setFilterOptions((prev) =>
-      prev.includes(option)
-        ? prev.filter((item) => item !== option)
-        : [...prev, option]
-    );
+    const sessionType = sessionTypes.find((item) => item.typeName === option);
+  
+    if (sessionType) {
+      setFilterOptions((prev) =>
+        prev.some((item) => item.typeName === option)
+          ? prev.filter((item) => item.typeName !== option)
+          : [...prev, { id: sessionType.id, typeName: option }] 
+      );
+    }
+  };
+  
+  
+
+  useEffect(() => {
+    fetchSessionTypes();
+  }, []);
+
+  const fetchSessionTypes = () => {
+    apiGet(API.GET_SESSION_TYPES)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const sessionTypes: { id: number; typeName: string }[] =
+            response?.data?.session_types || [];
+
+          if (sessionTypes.length > 0) {
+            setFilterOptions(
+              sessionTypes.map((sessionType) => ({
+                id: sessionType.id,
+                typeName: sessionType.typeName,
+              }))
+            );
+            setSessionTypes(
+              sessionTypes.map((sessionType) => ({
+                id: sessionType.id,
+                typeName: sessionType.typeName,
+              }))
+            );
+          } else {
+            setFilterOptions([]);
+            setSessionTypes([]);
+            showAlert("No session types found.", "info");
+          }
+        } else {
+          showAlert(
+            message || "An unknown error occurred. Please try again later.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Failed to fetch session types. Please check your connection.",
+          "error"
+        );
+      });
   };
 
   const fetchTasks = (startDate: number, endDate: number | null) => {
     const sessionTypes = filterOptions
-      .map((option) => option.replace(/ /g, ""))
-      .join(",");
+    .map((option) => option.id);
+  
 
-      const requestParams = new URLSearchParams({
-        ...(startDate && { startDate: startDate.toString() }),
-        ...(endDate && { endDate: endDate.toString() }),
-        ...(sessionTypes && { sessionType: sessionTypes }),
-      });
+    const requestParams = {
+      startDate: startDate,
+      endDate:endDate,
+      sessionType: sessionTypes,
+    };
+    console.log(requestParams);
 
-    apiGet(`${API.GET_TRAINER_SCHEDULE}?${requestParams}`)
+
+    apiGet(`${API.getTrainerScheduleApi(userId)}`, requestParams)
       .then((response) => {
         if (response?.status?.code === 1000) {
           const schedule = response?.data?.schedule || [];
@@ -102,13 +161,11 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             totalParticipants: session.totalParticipants,
             maxParticipants: session.maxParticipants,
           }));
+          console.log(formattedTasks);
           setTasks(formattedTasks);
         } else {
           if (response?.status?.code === 2005) {
-            showAlert(
-              response?.status?.message || "No sessions available.",
-              "info"
-            );
+            return;
           } else {
             showAlert(
               response?.status?.message || "Failed to fetch tasks",
@@ -135,7 +192,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       }
     }
   }, [selectedDate, view, filterOptions]);
-  
+
   const renderTasksForDay = (date: Date) => {
     const filteredTasks = tasks.filter(
       (task) =>
@@ -331,7 +388,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             />
           </Box>
 
-          <Box className="filter-container">
+          {/* <Box className="filter-container">
             <Typography variant="subtitle1" gutterBottom>
               Session Types
             </Typography>
@@ -358,6 +415,42 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
                     />
                   }
                   label={option}
+                />
+              ))}
+            </Box>
+          </Box> */}
+
+          <Box className="filter-container">
+            <Typography variant="subtitle1" gutterBottom>
+              Session Types
+            </Typography>
+            <Box className="filter-options">
+              {filterOptions.map((option) => (
+                <FormControlLabel
+                  key={option.id} 
+                  control={
+                    <Checkbox
+                      checked={filterOptions.some(
+                        (item) => item.typeName === option.typeName
+                      )}
+                      onChange={() => handleFilterChange(option.typeName)} 
+                      sx={{
+                        "&.Mui-checked": {
+                          color: getCheckboxColor(option.typeName),
+                          backgroundColor: "transparent",
+                        },
+                        "&:hover": {
+                          "& .MuiSvgIcon-root": {
+                            boxShadow: `0 0 0.5rem ${getCheckboxColor(
+                              option.typeName
+                            )}`,
+                            borderRadius: "0.25rem",
+                          },
+                        },
+                      }}
+                    />
+                  }
+                  label={option.typeName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')} 
                 />
               ))}
             </Box>

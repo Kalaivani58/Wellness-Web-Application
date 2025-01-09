@@ -4,14 +4,17 @@ import "./App.scss";
 import AppRoutes from "./Routes";
 import { ThemeProvider } from "@mui/material";
 import theme from "./Theme";
+import { UserProvider } from "./context/UserContext";
 
 const App: React.FC = () => {
   return (
-    <ThemeProvider theme={theme}> 
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
-  </ThemeProvider>
+    <UserProvider>
+      <ThemeProvider theme={theme}>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ThemeProvider>
+    </UserProvider>
   );
 };
 

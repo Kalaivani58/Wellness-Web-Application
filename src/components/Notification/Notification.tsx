@@ -116,7 +116,17 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
       sx={{
         position: "absolute",
         left: "30px",
-        top: "40px",    
+        top: "55px",
+      }}
+      disableEnforceFocus // Allow focus on underlying elements
+      disableScrollLock // Prevent scroll-lock
+      slotProps={{
+        paper: {
+          style: {
+            // pointerEvents: 'auto', // Ensure popover receives pointer events
+            zIndex: 1, // Ensure popover appears above other elements
+          },
+        },
       }}
     >
       <Box
@@ -153,17 +163,17 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
                 justifyContent: "center",
                 alignItems: "center",
                 position: "relative",
-                transition: "background-color 0.3s ease", 
-                backgroundColor: showUnreadOnly ? "green" : "black", 
+                transition: "background-color 0.3s ease",
+                backgroundColor: showUnreadOnly ? "green" : "black",
 
                 "&.Mui-selected": {
-                  backgroundColor: "green", 
+                  backgroundColor: "green",
                   "&:hover": {
                     backgroundColor: "green",
                   },
                 },
                 "&:not(.Mui-selected)": {
-                  backgroundColor: "black", 
+                  backgroundColor: "black",
                   "&:hover": {
                     backgroundColor: "black",
                   },
@@ -186,18 +196,17 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
               <CheckIcon
                 sx={{
                   fontSize: "14px",
-                  opacity: showUnreadOnly ? 1 : 0, 
-                  transition: "opacity 0.3s ease", 
+                  opacity: showUnreadOnly ? 1 : 0,
+                  transition: "opacity 0.3s ease",
                   color: "white",
                 }}
               />
 
-
               <CloseIcon
                 sx={{
                   fontSize: "14px",
-                  opacity: !showUnreadOnly ? 1 : 0, 
-                  transition: "opacity 0.3s ease", 
+                  opacity: !showUnreadOnly ? 1 : 0,
+                  transition: "opacity 0.3s ease",
                   color: "white",
                 }}
               />
@@ -218,10 +227,10 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
             overflow="hidden"
             flexWrap="nowrap"
             sx={{
-              width: "530px", 
+              width: "530px",
               gap: "2px",
-              scrollbarWidth: "none", 
-              "&::-webkit-scrollbar": { display: "none" }, 
+              scrollbarWidth: "none",
+              "&::-webkit-scrollbar": { display: "none" },
             }}
           >
             {sessionTypes.map((type) => (
@@ -267,10 +276,10 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
             sx={{
               fontSize: "13px",
               cursor: "pointer",
-              textDecoration: "none", 
+              textDecoration: "none",
               transition: "text-decoration 0.5s ease",
               "&:hover": {
-                textDecoration: "underline", 
+                textDecoration: "underline",
               },
             }}
           >
