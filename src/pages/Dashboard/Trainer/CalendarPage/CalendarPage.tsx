@@ -155,9 +155,13 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             sessionId: session.sessionId,
             sessionName: session.sessionName,
             sessionType: session.sessionType,
-            scheduledDate: new Date(session.scheduledDate * 1000),
-            sessionStartTime: new Date(session.sessionStartTime * 1000),
-            sessionEndTime: new Date(session.sessionEndTime * 1000),
+            scheduledDate: new Date(session.scheduledDate * 1000).toISOString(),
+            sessionStartTime: new Date(
+              session.sessionStartTime * 1000
+            ).toISOString(),
+            sessionEndTime: new Date(
+              session.sessionEndTime * 1000
+            ).toISOString(),
             totalParticipants: session.totalParticipants,
             maxParticipants: session.maxParticipants,
           }));
@@ -193,12 +197,22 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   }, [selectedDate, view, filterOptions]);
 
   const renderTasksForDay = (date: Date) => {
+    const utcDate = new Date(
+      Date.UTC(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate(),
+        date.getHours(),
+        date.getMinutes(),
+        date.getSeconds(),
+        date.getMilliseconds()
+      )
+    );
     const filteredTasks = tasks.filter(
       (task) =>
-        new Date(task.scheduledDate).toDateString() === date.toDateString()
+        new Date(task.scheduledDate).toISOString().split("T")[0] ===
+        utcDate.toISOString().split("T")[0]
     );
-
-    console.log(filteredTasks);
 
     const TaskDetails: React.FC<{
       sessionName: string;

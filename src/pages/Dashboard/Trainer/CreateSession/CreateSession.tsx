@@ -74,12 +74,16 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   const [availableTimes, setAvailableTimes] = useState<
     { interval: string; durationToEnd: number }[]
   >([]);
-  const [selectedTime, setSelectedTime] = useState<string | undefined>(undefined);
+  const [selectedTime, setSelectedTime] = useState<string | undefined>(
+    undefined
+  );
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [selectedParticipants, setSelectedParticipants] = useState<string[]>(
     []
   );
-  const [maxParticipants, setMaxParticipants] = useState<number | undefined>(undefined);
+  const [maxParticipants, setMaxParticipants] = useState<number | undefined>(
+    undefined
+  );
   const recurringPatterns = ["none", "daily", "weekly", "monthly"];
   const [recurringPattern, setRecurringPattern] = useState("none");
   const [recurrenceEndDate, setRecurrenceEndDate] = useState<Dayjs | null>(
@@ -88,7 +92,9 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   const [enabledDurations, setEnabledDurations] = useState<boolean[]>(
     Array(durations.length).fill(false)
   );
-  const [selectedDuration, setSelectedDuration] = useState<number | undefined>(undefined);
+  const [selectedDuration, setSelectedDuration] = useState<number | undefined>(
+    undefined
+  );
   const { userId } = useUserContext();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -170,7 +176,6 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   }, [sessionDateTimeStamp]);
 
   const fetchTimeSlots = (selectedDate: number) => {
-    console.log("date", selectedDate);
     apiGet(`${API.CHECK_AVAILABILITY_API}?timeStamp=${selectedDate}`)
       .then((response) => {
         const statusCode: number = response?.status?.code;
@@ -185,14 +190,14 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
             const formattedTimeSlots: TimeSlot[] = availableSlots.map(
               (slot, index) => ({
                 id: String(index + 1),
-                start: new Date(slot.startTime * 1000).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }),
-                end: new Date(slot.endTime * 1000).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }),
+                start: new Date(slot.startTime * 1000)
+                  .toISOString()
+                  .split("T")[1]
+                  .slice(0, 5),
+                end: new Date(slot.endTime * 1000)
+                  .toISOString()
+                  .split("T")[1]
+                  .slice(0, 5),
               })
             );
 
@@ -391,7 +396,10 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     ) {
       newErrors.selectedParticipants =
         "Select at least one participant for Personal Training";
-    } else if (sessionType !== personalTrainingId && maxParticipants === undefined) {
+    } else if (
+      sessionType !== personalTrainingId &&
+      maxParticipants === undefined
+    ) {
       newErrors.maxParticipants =
         "Please set the maximum number of participants";
     }
@@ -428,8 +436,6 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
     if (!validateForm()) return;
 
-    console.log(sessionDate, selectedTime);
-
     const sessionData = {
       trainerId: userId,
       sessionStartTime: sessionDate
@@ -440,8 +446,8 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
       duration: selectedDuration,
       sessionType: sessionType === "" ? null : sessionType,
       sessionName,
-      maxParticipants: maxParticipants? maxParticipants : null,
-      recurringPattern,
+      maxParticipants: maxParticipants ? maxParticipants : null,
+      recurrencePattern: recurringPattern,
       recurrenceEndDate: recurrenceEndDate
         ? convertDayjsToTimestamp(recurrenceEndDate)
         : null,
@@ -450,8 +456,6 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
         return { id: participant?.id, name: participant?.name };
       }),
     };
-
-    console.log(sessionData);
 
     apiPost(API.CREATE_SESSION_API, sessionData)
       .then((response) => {
@@ -473,15 +477,26 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
       });
   };
 
-  const CustomInputComponent = React.forwardRef<HTMLInputElement, InputBaseComponentProps>(
-    (props, ref) => {
-      const { value, ...rest } = props;
-      const formattedValue = value ? String(value) : ""; 
-      return <input ref={ref} {...rest} value={formattedValue} />;
-    }
-  );
-  
-  
+  const CustomInputComponent = React.forwardRef<
+    HTMLInputElement,
+    InputBaseComponentProps
+  >((props, ref) => {
+    const { value, ...rest } = props;
+
+    const formatDate = (date: any): string => {
+      if (!date) return "";
+      const d = new Date(date);
+      if (isNaN(d.getTime())) return "";
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      return `${day}/${month}/${year}`;
+    };
+
+    const formattedValue = value ? formatDate(value) : "";
+
+    return <input ref={ref} {...rest} value={formattedValue} />;
+  });
 
   return (
     <Box className="create-session">

@@ -1,16 +1,9 @@
 import dayjs, { Dayjs } from "dayjs";
 
 export const convertTimeToDate = (time: string): Date => {
-  const [hourMinute, meridian] = time.split(" ");
-  const [hour, minute] = hourMinute.split(":").map(Number);
-  const adjustedHour =
-    meridian.toLocaleUpperCase() === "PM" && hour !== 12
-      ? hour + 12
-      : hour === 12 && meridian.toLocaleUpperCase() === "AM"
-      ? 0
-      : hour;
+  const [hour, minute] = time.split(":").map(Number);
   const date = new Date();
-  date.setHours(adjustedHour, minute, 0, 0);
+  date.setHours(hour, minute, 0, 0);
   return date;
 };
 
@@ -72,3 +65,5 @@ export const parseTimeStamp = (timestamp: string) => {
   const minutes = date.getUTCMinutes();
   return [hours, minutes];
 };
+
+
