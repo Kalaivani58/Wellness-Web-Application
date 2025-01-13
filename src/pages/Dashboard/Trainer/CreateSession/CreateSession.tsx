@@ -8,6 +8,7 @@ import {
   convertToTimestamp,
   convertDayjsToTimestamp,
 } from "../../../../utils/TimeUtils";
+import { SelectChangeEvent } from "@mui/material/Select";
 import {
   TextField,
   Select,
@@ -95,7 +96,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   const [selectedDuration, setSelectedDuration] = useState<number | undefined>(
     undefined
   );
-  const { userId } = useUserContext();
+  const { roleId } = useUserContext();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -120,42 +121,48 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
   const handleSessionTypeChange = (selectedId: number) => {
     setSessionType(selectedId);
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      if (selectedId) {
+        newErrors.sessionType = "";
+      }
+      return newErrors;
+    });
   };
 
   const handleSessionNameChange = (value: string) => {
     setSessionName(value);
-    const newErrors: { [key: string]: string } = {};
-    if (value) {
-      newErrors.sessionName = "";
-      setErrors(newErrors);
-    }
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      if (value) {
+        newErrors.sessionName = "";
+      }
+      return newErrors;
+    });
   };
 
   const handleSessionDateChange = (selectedDate: Dayjs | null) => {
-    if (!selectedDate) {
-      setErrors({ sessionDate: "Please select a valid date." });
-      setSessionDate(null);
-      return;
-    }
-
     const today = dayjs().startOf("day");
-    const chosenDate = selectedDate.startOf("day");
-    const newErrors: { [key: string]: string } = {};
+    const chosenDate = selectedDate?.startOf("day");
+    const newErrors: { [key: string]: string } = { ...errors };
 
-    if (chosenDate.isBefore(today)) {
+    if (!selectedDate) {
+      newErrors.sessionDate = "Please select a valid date.";
+      setSessionDate(null);
+    } else if (chosenDate?.isBefore(today)) {
       newErrors.sessionDate =
         "The chosen date is in the past. Please select a valid date.";
-      setErrors(newErrors);
       setSessionDate(null);
-      return;
+    } else {
+      newErrors.sessionDate = "";
+      setSessionDate(selectedDate);
+      setSessionDateTimeStamp(convertDayjsToTimestamp(selectedDate));
+      setSelectedDuration(undefined);
+      setSelectedTime(undefined);
+      setEnabledDurations([false, false, false, false]);
     }
 
-    setErrors({});
-    setSessionDate(selectedDate);
-    setSessionDateTimeStamp(convertDayjsToTimestamp(selectedDate));
-    setSelectedDuration(undefined);
-    setSelectedTime(undefined);
-    setEnabledDurations([false, false, false, false]);
+    setErrors(newErrors);
   };
 
   useEffect(() => {
@@ -245,7 +252,13 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   const handleSlotClick = (slot: string, duration: number) => {
     setSelectedDuration(undefined);
     setSelectedTime(slot);
-    errors.selectedTime = "";
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      if (slot) {
+        newErrors.selectedTime = "";
+      }
+      return newErrors;
+    });
     const updatedEnabledDurations = durations.map((d) => d <= duration);
     setEnabledDurations(updatedEnabledDurations);
   };
@@ -253,7 +266,13 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   const handleDurationClick = (index: number) => {
     if (enabledDurations[index]) {
       setSelectedDuration(durations[index]);
-      errors.selectedDuration = "";
+      setErrors((prevErrors) => {
+        const newErrors = { ...prevErrors };
+        if (index) {
+          newErrors.selectedDuration = "";
+        }
+        return newErrors;
+      });
     }
   };
 
@@ -294,7 +313,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   };
 
   const fetchParticipants = () => {
-    apiGet(API.getClientsApi(userId))
+    apiGet(API.getClientsApi(roleId))
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message = response?.status?.message;
@@ -330,46 +349,47 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
   const handleMaxParticipantsChange = (value: string | number) => {
     setMaxParticipants(value === undefined ? undefined : Number(value));
-    const newErrors: { [key: string]: string } = {};
-    if (Number(value) <= 0) {
-      newErrors.maxParticipants = "The value cannot be zero or negative";
-      setErrors(newErrors);
-      return;
-    }
-    newErrors.maxParticipants = "";
-    setErrors(newErrors);
+
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+
+      if (Number(value) <= 0) {
+        newErrors.maxParticipants = "The value cannot be zero or negative";
+      } else {
+        newErrors.maxParticipants = "";
+      }
+
+      return newErrors;
+    });
   };
 
   const handleRecurrenceEndDateChange = (endDate: Dayjs | null) => {
-    const newErrors: { [key: string]: string } = {};
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
 
-    if (!sessionDate) {
-      newErrors.recurrenceEndDate =
-        "Choose the session date first to set the end date.";
-      setErrors(newErrors);
-      setRecurrenceEndDate(null);
-      return;
-    }
+      if (!sessionDate) {
+        newErrors.recurrenceEndDate =
+          "Choose the session date first to set the end date.";
+        setRecurrenceEndDate(null);
+      } else if (!endDate) {
+        newErrors.recurrenceEndDate = "Please select a valid end date.";
+        setRecurrenceEndDate(null);
+      } else {
+        const startDate = dayjs(sessionDate).startOf("day");
+        const endDateObj = endDate.startOf("day");
 
-    if (!endDate) {
-      newErrors.recurrenceEndDate = "Please select a valid end date.";
-      setErrors(newErrors);
-      setRecurrenceEndDate(null);
-      return;
-    }
+        if (endDateObj.isSameOrBefore(startDate)) {
+          newErrors.recurrenceEndDate =
+            "Recurrence end date must be after the session date.";
+          setRecurrenceEndDate(null);
+        } else {
+          newErrors.recurrenceEndDate = "";
+          setRecurrenceEndDate(endDate);
+        }
+      }
 
-    const startDate = dayjs(sessionDate).startOf("day");
-    const endDateObj = endDate.startOf("day");
-
-    if (endDateObj.isSameOrBefore(startDate)) {
-      newErrors.recurrenceEndDate =
-        "Recurrence end date must be after the session date.";
-      setErrors(newErrors);
-      setRecurrenceEndDate(null);
-    } else {
-      setErrors((prev) => ({ ...prev, recurrenceEndDate: "" }));
-      setRecurrenceEndDate(endDate);
-    }
+      return newErrors;
+    });
   };
 
   const handleCancelClick = () => {
@@ -426,7 +446,10 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
         "Recurrence end date must be after the session date.";
     }
 
-    setErrors(newErrors);
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      ...newErrors,
+    }));
 
     return Object.keys(newErrors).length === 0;
   };
@@ -437,7 +460,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     if (!validateForm()) return;
 
     const sessionData = {
-      trainerId: userId,
+      trainerId: roleId,
       sessionStartTime: sessionDate
         ? selectedTime
           ? convertToTimestamp(sessionDate, selectedTime)
@@ -477,6 +500,25 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
       });
   };
 
+  const handleSelectedParticipantsChange = (e: SelectChangeEvent<string[]>) => {
+    const values = e.target.value as string[];
+
+    setSelectedParticipants(values);
+
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+
+      if (sessionType === personalTrainingId && values.length === 0) {
+        newErrors.selectedParticipants =
+          "Select at least one participant for Personal Training";
+      } else {
+        newErrors.selectedParticipants = "";
+      }
+
+      return newErrors;
+    });
+  };
+
   const CustomInputComponent = React.forwardRef<
     HTMLInputElement,
     InputBaseComponentProps
@@ -499,273 +541,15 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   });
 
   return (
-    <Box className="create-session">
-      <CustomAlert
-        message={alertMessage}
-        severity={alertSeverity}
-        isVisible={isAlertVisible}
-        onClose={() => setIsAlertVisible(false)}
-      />
-      <Typography variant="h4" className="page-title">
-        Create Session
-      </Typography>
-
-      <form onSubmit={handleSubmit} className="session-form" noValidate>
-        <FormControl fullWidth error={!!errors.sessionType}>
-          <InputLabel>
-            Session Type<span> *</span>
-          </InputLabel>
-          <Select
-            value={sessionType}
-            onChange={(e) => handleSessionTypeChange(Number(e.target.value))}
-            label="Session Type"
-            required
-          >
-            {sessionTypes.map((session) => (
-              <MenuItem key={session.id} value={session.id}>
-                {" "}
-                {session.typeName.charAt(0).toUpperCase() +
-                  session.typeName.slice(1)}{" "}
-              </MenuItem>
-            ))}
-          </Select>
-          {errors.sessionType && (
-            <FormHelperText>{errors.sessionType}</FormHelperText>
-          )}
-        </FormControl>
-
-        <TextField
-          label="Session Name"
-          value={sessionName}
-          onChange={(e) => handleSessionNameChange(e.target.value)}
-          fullWidth
-          required
-          error={!!errors.sessionName}
-          helperText={errors.sessionName}
-        />
-
-        <LocalizationProvider dateAdapter={AdapterDayjs}>
-          <DatePicker
-            label="Session Date"
-            value={sessionDate}
-            onChange={(newValue) => {
-              if (newValue) {
-                handleSessionDateChange(newValue);
-              }
-            }}
-            minDate={today}
-            slotProps={{
-              textField: {
-                fullWidth: true,
-                error: !!errors.sessionDate,
-                helperText: errors.sessionDate,
-                InputProps: {
-                  inputComponent: CustomInputComponent,
-                },
-              },
-            }}
-          />
-        </LocalizationProvider>
-
-        <Box>
-          <Typography gutterBottom>Available Time Slots</Typography>
-          {!sessionDate ? (
-            <Typography
-              variant="body2"
-              color="textSecondary"
-              className="error-info-text"
-            >
-              Select a date to know your availability.
-            </Typography>
-          ) : availableTimes.length === 0 ? (
-            <Typography
-              variant="body2"
-              color="textSecondary"
-              className="error-info-text"
-            >
-              There is no availability for the selected date.
-            </Typography>
-          ) : (
-            <Grid container spacing={1}>
-              {availableTimes.map((item, index) => (
-                <Grid
-                  size={{ xs: 1.5 }}
-                  key={index}
-                  className={`slot-container ${
-                    selectedTime === item.interval ? "selected" : ""
-                  }`}
-                  onClick={() =>
-                    handleSlotClick(item.interval, item.durationToEnd)
-                  }
-                >
-                  {item.interval}
-                </Grid>
-              ))}
-            </Grid>
-          )}
-        </Box>
-
-        {errors.selectedTime && (
-          <>
-            <Box>
-              <Typography
-                variant="body2"
-                color="error"
-                className="error-info-text"
-              >
-                {errors.selectedTime} *
-              </Typography>
-            </Box>
-          </>
-        )}
-
-        <Box>
-          <Typography gutterBottom>Available Duration</Typography>
-          <Grid container spacing={1}>
-            {durations.map((duration, index) => (
-              <Grid
-                size={{ xs: 3 }}
-                key={index}
-                onClick={() => {
-                  if (enabledDurations[index]) handleDurationClick(index);
-                }}
-                className={`duration-container ${
-                  !enabledDurations[index]
-                    ? "disabled"
-                    : selectedDuration === duration
-                    ? "selected"
-                    : ""
-                }`}
-              >
-                {`${duration} mins`}
-              </Grid>
-            ))}
-          </Grid>
-        </Box>
-
-        {errors.selectedDuration && (
-          <>
-            <Box>
-              <Typography
-                variant="body2"
-                color="error"
-                className="error-info-text"
-              >
-                {errors.selectedDuration} *
-              </Typography>
-            </Box>
-          </>
-        )}
-
-        <FormControl fullWidth error={!!errors.selectedParticipants}>
-          <InputLabel>Participants</InputLabel>
-          <Select
-            multiple
-            value={selectedParticipants}
-            label="Participants"
-            onChange={(e) => {
-              const values = e.target.value as string[];
-              setSelectedParticipants(values);
-              errors.selectedParticipants = "";
-            }}
-            disabled={sessionType !== personalTrainingId}
-            renderValue={(selected) => (
-              <Box className="participants-field">
-                {(selected as string[]).map((value) => {
-                  const participant = participants.find((p) => p.id === value);
-                  return (
-                    <Box key={value} className="participants-value-display">
-                      {participant?.name || value}
-                      <span
-                        className="participants-value-close"
-                        onMouseDown={(e) => {
-                          e.stopPropagation();
-                        }}
-                        onClick={() => {
-                          setSelectedParticipants((prev) =>
-                            prev.filter((id) => id !== value)
-                          );
-                        }}
-                      >
-                        ✖
-                      </span>
-                    </Box>
-                  );
-                })}
-              </Box>
-            )}
-          >
-            {participants.map((participant) => (
-              <MenuItem key={participant.id} value={participant.id}>
-                <Checkbox
-                  checked={selectedParticipants.indexOf(participant.id) > -1}
-                  disabled={sessionType !== personalTrainingId}
-                />
-                <ListItemText primary={participant.name} />
-              </MenuItem>
-            ))}
-          </Select>
-          {errors.selectedParticipants && (
-            <FormHelperText>{errors.selectedParticipants}</FormHelperText>
-          )}
-        </FormControl>
-
-        <TextField
-          label="Max Participants"
-          type="number"
-          value={maxParticipants}
-          onChange={(e) => handleMaxParticipantsChange(e.target.value)}
-          fullWidth
-          placeholder="1"
-          error={!!errors.maxParticipants}
-          helperText={errors.maxParticipants}
-          disabled={sessionType === personalTrainingId}
-          className="max-participants"
-        />
-
-        <FormControl fullWidth>
-          <InputLabel>Recurring Pattern</InputLabel>
-          <Select
-            value={recurringPattern}
-            label="Recurring Pattern"
-            onChange={(e) => setRecurringPattern(e.target.value)}
-          >
-            {recurringPatterns.map((pattern) => (
-              <MenuItem key={pattern} value={pattern}>
-                {pattern.charAt(0).toUpperCase() + pattern.slice(1)}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-
-        {recurringPattern && recurringPattern !== "none" && (
-          <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <DatePicker
-              label="Recurrence End Date"
-              value={recurrenceEndDate}
-              onChange={(newValue) => {
-                handleRecurrenceEndDateChange(newValue);
-              }}
-              slotProps={{
-                textField: {
-                  fullWidth: true,
-                  error: !!errors.recurrenceEndDate,
-                  helperText: errors.recurrenceEndDate,
-                  InputProps: {
-                    inputComponent: CustomInputComponent,
-                  },
-                },
-              }}
-            />
-          </LocalizationProvider>
-        )}
-
+    <Box className="create-session-outer-container">
+      <Box className="header">
+        <Typography className="page-title">Create Session</Typography>
         <Box className="buttons-container">
           <Button
-            variant="outlined"
-            color="primary"
+            variant="contained"
             className="button"
             onClick={handleCancelClick}
+            sx={{ backgroundColor: "#f9f9f9", color: "#b91422" }}
           >
             Cancel
           </Button>
@@ -774,6 +558,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
             variant="contained"
             color="secondary"
             className="button"
+            onClick={handleSubmit}
           >
             Create
           </Button>
@@ -802,7 +587,267 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
             </DialogActions>
           </Dialog>
         </Box>
-      </form>
+      </Box>
+      <Box className="create-session">
+        <CustomAlert
+          message={alertMessage}
+          severity={alertSeverity}
+          isVisible={isAlertVisible}
+          onClose={() => setIsAlertVisible(false)}
+        />
+
+        <form onSubmit={handleSubmit} className="session-form" noValidate>
+          <FormControl fullWidth error={!!errors.sessionType}>
+            <InputLabel>
+              Session Type<span> *</span>
+            </InputLabel>
+            <Select
+              value={sessionType}
+              onChange={(e) => handleSessionTypeChange(Number(e.target.value))}
+              label="Session Type"
+              required
+            >
+              {sessionTypes.map((session) => (
+                <MenuItem key={session.id} value={session.id}>
+                  {" "}
+                  {session.typeName.charAt(0).toUpperCase() +
+                    session.typeName.slice(1)}{" "}
+                </MenuItem>
+              ))}
+            </Select>
+            {errors.sessionType && (
+              <FormHelperText>{errors.sessionType}</FormHelperText>
+            )}
+          </FormControl>
+
+          <TextField
+            label="Session Name"
+            value={sessionName}
+            onChange={(e) => handleSessionNameChange(e.target.value)}
+            fullWidth
+            required
+            error={!!errors.sessionName}
+            helperText={errors.sessionName}
+          />
+
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DatePicker
+              label="Session Date"
+              value={sessionDate}
+              onChange={(newValue) => {
+                if (newValue) {
+                  handleSessionDateChange(newValue);
+                }
+              }}
+              minDate={today}
+              slotProps={{
+                textField: {
+                  fullWidth: true,
+                  required: true,
+                  error: !!errors.sessionDate,
+                  helperText: errors.sessionDate,
+                  InputProps: {
+                    inputComponent: CustomInputComponent,
+                  },
+                },
+              }}
+            />
+          </LocalizationProvider>
+
+          <Box>
+            <Typography gutterBottom>Available Time Slots *</Typography>
+            {!sessionDate ? (
+              <Typography
+                variant="body2"
+                color="textSecondary"
+                className="error-info-text"
+              >
+                Select a date to know your availability.
+              </Typography>
+            ) : availableTimes.length === 0 ? (
+              <Typography
+                variant="body2"
+                color="textSecondary"
+                className="error-info-text"
+              >
+                There is no availability for the selected date.
+              </Typography>
+            ) : (
+              <Box className="slot-container-scrollable">
+                <Grid container spacing={1}>
+                  {availableTimes.map((item, index) => (
+                    <Grid
+                      size={{ xs: 1.5 }}
+                      key={index}
+                      className={`slot-container ${
+                        selectedTime === item.interval ? "selected" : ""
+                      }`}
+                      onClick={() =>
+                        handleSlotClick(item.interval, item.durationToEnd)
+                      }
+                    >
+                      {item.interval}
+                    </Grid>
+                  ))}
+                </Grid>
+              </Box>
+            )}
+          </Box>
+
+          {errors.selectedTime && (
+            <>
+              <Box>
+                <Typography
+                  variant="body2"
+                  color="error"
+                  className="error-info-text"
+                >
+                  {errors.selectedTime} *
+                </Typography>
+              </Box>
+            </>
+          )}
+
+          <Box>
+            <Typography gutterBottom>Available Duration *</Typography>
+            <Grid container spacing={1}>
+              {durations.map((duration, index) => (
+                <Grid
+                  size={{ xs: 3 }}
+                  key={index}
+                  onClick={() => {
+                    if (enabledDurations[index]) handleDurationClick(index);
+                  }}
+                  className={`duration-container ${
+                    !enabledDurations[index]
+                      ? "disabled"
+                      : selectedDuration === duration
+                      ? "selected"
+                      : ""
+                  }`}
+                >
+                  {`${duration} mins`}
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+
+          {errors.selectedDuration && (
+            <>
+              <Box>
+                <Typography
+                  variant="body2"
+                  color="error"
+                  className="error-info-text"
+                >
+                  {errors.selectedDuration} *
+                </Typography>
+              </Box>
+            </>
+          )}
+
+          <FormControl fullWidth error={!!errors.selectedParticipants}>
+            <InputLabel>Participants</InputLabel>
+            <Select
+              multiple
+              value={selectedParticipants}
+              label="Participants"
+              onChange={handleSelectedParticipantsChange}
+              disabled={sessionType !== personalTrainingId}
+              renderValue={(selected) => (
+                <Box className="participants-field">
+                  {(selected as string[]).map((value) => {
+                    const participant = participants.find(
+                      (p) => p.id === value
+                    );
+                    return (
+                      <Box key={value} className="participants-value-display">
+                        {participant?.name || value}
+                        <span
+                          className="participants-value-close"
+                          onMouseDown={(e) => {
+                            e.stopPropagation();
+                          }}
+                          onClick={() => {
+                            setSelectedParticipants((prev) =>
+                              prev.filter((id) => id !== value)
+                            );
+                          }}
+                        >
+                          ✖
+                        </span>
+                      </Box>
+                    );
+                  })}
+                </Box>
+              )}
+            >
+              {participants.map((participant) => (
+                <MenuItem key={participant.id} value={participant.id}>
+                  <Checkbox
+                    checked={selectedParticipants.indexOf(participant.id) > -1}
+                    disabled={sessionType !== personalTrainingId}
+                  />
+                  <ListItemText primary={participant.name} />
+                </MenuItem>
+              ))}
+            </Select>
+            {errors.selectedParticipants && (
+              <FormHelperText>{errors.selectedParticipants}</FormHelperText>
+            )}
+          </FormControl>
+
+          <TextField
+            label="Max Participants"
+            type="number"
+            value={maxParticipants}
+            onChange={(e) => handleMaxParticipantsChange(e.target.value)}
+            fullWidth
+            placeholder="1"
+            error={!!errors.maxParticipants}
+            helperText={errors.maxParticipants}
+            disabled={sessionType === personalTrainingId}
+            className="max-participants"
+          />
+
+          <FormControl fullWidth>
+            <InputLabel>Recurring Pattern</InputLabel>
+            <Select
+              value={recurringPattern}
+              label="Recurring Pattern"
+              onChange={(e) => setRecurringPattern(e.target.value)}
+            >
+              {recurringPatterns.map((pattern) => (
+                <MenuItem key={pattern} value={pattern}>
+                  {pattern.charAt(0).toUpperCase() + pattern.slice(1)}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          {recurringPattern && recurringPattern !== "none" && (
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
+                label="Recurrence End Date"
+                value={recurrenceEndDate}
+                onChange={(newValue) => {
+                  handleRecurrenceEndDateChange(newValue);
+                }}
+                slotProps={{
+                  textField: {
+                    fullWidth: true,
+                    error: !!errors.recurrenceEndDate,
+                    helperText: errors.recurrenceEndDate,
+                    InputProps: {
+                      inputComponent: CustomInputComponent,
+                    },
+                  },
+                }}
+              />
+            </LocalizationProvider>
+          )}
+        </form>
+      </Box>
     </Box>
   );
 };

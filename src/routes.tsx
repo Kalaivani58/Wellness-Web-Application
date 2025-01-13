@@ -22,7 +22,7 @@ const AppRoutes: React.FC = () => {
   const [userRole, setUserRole] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const { setUserId } = useUserContext();
+  const { setRoleId, setUsername, setUserId } = useUserContext();
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
@@ -43,11 +43,13 @@ const AppRoutes: React.FC = () => {
         apiGet(API.VERIFY_TOKEN_API)
           .then((response) => {
             if (response?.status?.code === 1000) {
-              const { role: userRole, roleId } = response?.data || {};
+              const { role: userRole, roleId, name, id } = response?.data || {};
               setUserRole(userRole);
               setIsAuthenticated(true);
 
-              setUserId(roleId);
+              setRoleId(roleId);
+              setUsername(name);
+              setUserId(id);
 
               if (!publicPages.includes(location.pathname)) {
                 const roleToRoute: { [key: string]: string } = {
@@ -90,7 +92,6 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      {/* <Route path="/dashboard/trainer-dashboard" element={<TrainerDashboard />} /> */}
 
       <Route
         path="/dashboard"

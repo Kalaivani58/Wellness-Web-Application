@@ -1,80 +1,113 @@
 @use "../../../../styles/variables.scss" as *;
 @use "../../../../styles/mixins" as *;
 
-.create-session {
-  @include center-container;
-  flex-direction: column;
-  padding: 6rem 8rem;
+.create-session-outer-container {
+  @include flexBox(
+    $align-items: center,
+    $justify-content: center,
+    $direction: column
+  );
+  padding: 4rem 0;
 
-  .page-title {
-    @include text-styling($margin-bottom: 2rem);
-  }
-
-  .session-form {
+  .header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 2rem;
+    background-color: #ededed;
+    position: sticky;
+    top: 4rem;
     width: 100%;
-    & > * {
-      margin-bottom: 1.5rem;
-    }
+    z-index: 13;
 
-    .error-info-text {
-      @include text-styling($margin-bottom: 0.5rem);
-    }
-
-    .slot-container {
-      @include container-style($mui-ash-grey, $mui-light-red);
-    }
-
-    .duration-container {
-      @include container-style($mui-ash-grey, $mui-light-red, $mui-muted-grey);
-    }
-
-    .participants-field {
-      display: flex;
-      flex-wrap: wrap;
-      overflow-x: auto;
-      max-height: 6rem;
-
-      .participants-value-display {
-        background-color: $mui-secondary;
-        color: $mui-white;
-        padding: 0.25rem 0.75rem;
-        border-radius: 0.25rem;
-        margin-right: 0.5rem;
-        margin-top: 0.5rem;
-        display: flex;
-        align-items: center;
-        white-space: nowrap;
-
-        .participants-value-close {
-          margin-left: 0.5rem;
-          cursor: pointer;
-          font-size: 0.8rem;
-        }
-      }
-    }
-
-    .max-participants {
-      &.Mui-disabled {
-        color: rgba(0, 0, 0, 0.6);
-        cursor: not-allowed;
-      }
-
-      .MuiSelect-select {
-        cursor: not-allowed;
-      }
-
-      &:not(.Mui-disabled) .MuiSelect-select {
-        cursor: pointer;
-      }
+    .page-title {
+      @include text-styling($font-size: 1.3rem);
+      padding: 0.4rem 0 0.4rem 1.5rem;
+      color: $mui-primary;
     }
 
     .buttons-container {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 1rem;
-
+      @include flexBox($gap: 1rem);
+      padding: 0.4rem 1rem 0.4rem 0;
       .button {
-        padding: 0.5rem 2.5rem;
+        padding: 0.2rem 0.8rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+        text-transform: none;
+      }
+    }
+  }
+
+  .create-session {
+    @include flexBox(
+      $align-items: center,
+      $justify-content: center,
+      $direction: column
+    );
+    width: 50rem;
+
+    .session-form {
+      width: 100%;
+      & > * {
+        margin-bottom: 1.5rem;
+      }
+
+      .error-info-text {
+        @include text-styling($margin-bottom: 0.5rem);
+      }
+
+      .slot-container-scrollable {
+        max-height: calc(2 * 2.5rem + 1.6rem);
+        overflow-y: auto;
+
+        .slot-container {
+          @include container-style($mui-ash-grey, $mui-light-red);
+        }
+      }
+
+      .duration-container {
+        @include container-style(
+          $mui-ash-grey,
+          $mui-light-red,
+          $mui-muted-grey
+        );
+      }
+
+      .participants-field {
+        display: flex;
+        flex-wrap: wrap;
+        overflow-x: auto;
+        max-height: 6rem;
+
+        .participants-value-display {
+          background-color: $mui-secondary;
+          color: $mui-white;
+          padding: 0.25rem 0.75rem;
+          border-radius: 0.25rem;
+          margin-right: 0.5rem;
+          margin-top: 0.5rem;
+          @include flexBox($align-items: center);
+          white-space: nowrap;
+
+          .participants-value-close {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+          }
+        }
+      }
+
+      .max-participants {
+        &.Mui-disabled {
+          color: rgba(0, 0, 0, 0.6);
+          cursor: not-allowed;
+        }
+
+        .MuiSelect-select {
+          cursor: not-allowed;
+        }
+
+        &:not(.Mui-disabled) .MuiSelect-select {
+          cursor: pointer;
+        }
       }
     }
   }

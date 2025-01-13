@@ -7,18 +7,17 @@ import {
   Box,
   List,
   ListItem,
-  IconButton,
   Tooltip,
 } from "@mui/material";
-import {
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  Check as CheckIcon,
-  Close as CloseIcon,
-} from "@mui/icons-material";
+import { Check as CheckIcon, Close as CloseIcon } from "@mui/icons-material";
+import "./Notification.scss";
+import { apiGet, apiPut } from "../../services/ApiServices";
+import { useUserContext } from "../../context/UserContext";
+import * as API from "../../constants/Api";
+import CustomAlert from "../Alert/CustomAlert";
 
 interface Notification {
-  id: string;
+  id: number;
   title: string;
   category: string;
   notificationTime: number;
@@ -30,138 +29,205 @@ interface Notification {
 interface NotificationPopoverProps {
   anchorEl: null | HTMLElement;
   onClose: () => void;
-  updateUnreadCount: (count: number) => void;
 }
 
 const NotificationModal: React.FC<NotificationPopoverProps> = ({
   anchorEl,
   onClose,
-  updateUnreadCount,
 }) => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);
   const [showUnreadOnly, setShowUnreadOnly] = useState(false);
-  const [selectedType, setSelectedType] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
   const open = Boolean(anchorEl);
+  const { userId, setUnreadCount } = useUserContext();
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
 
-  const filterOptions = ["Sessions", "Articles", "Plans"];
-
-  useEffect(() => {
-    if (open) {
-      fetchNotifications(1);
-    }
-  }, [open]);
-
-  useEffect(() => {
-    const unreadNotifications = notifications.filter((notif) => notif.isUnread);
-    updateUnreadCount(unreadNotifications.length);
-  }, [notifications, updateUnreadCount]);
-
-
-  const fetchNotifications = async (page: number) => {
-    setLoading(true);
-  
-    const mockData: Notification[] = [
-      {
-        id: "1",
-        title: "Session Reminder: Yoga for Beginners",
-        category: "session",
-        notificationTime: 1736118642,
-        isUnread: false,
-        message: "Your session 'Yoga for Beginners' starts tomorrow at 10:00 AM.",
-        sessionId: "S1",
-      },
-      {
-        id: "2",
-        title: "New Article: Top 10 Health Tips",
-        category: "article",
-        notificationTime: 1736102600,
-        isUnread: true,
-        message: "Check out our latest article on 'Top 10 Health Tips' for a healthier you.",
-      },
-      {
-        id: "3",
-        title: "New Workout Plan: Full Body Routine",
-        category: "plans",  
-        notificationTime: 1736602600,
-        isUnread: true,
-        message: "A new 'Full Body Routine' workout plan has been added to your dashboard. Check it out now!",
-      },
-      {
-        id: "4",
-        title: "Workshop Recap: Advanced Yoga Techniques",
-        category: "session",
-        notificationTime: 1732002600,
-        isUnread: true,
-        message: "The recap video for 'Advanced Yoga Techniques' is now available. Watch it today!",
-        sessionId: "S2",
-      },
-      {
-        id: "5",
-        title: "New Workout Plan: Cardio Blast",
-        category: "plans", 
-        notificationTime: 1731002600,
-        isUnread: false,
-        message: "A new 'Cardio Blast' workout plan is now available to help you burn fat and improve endurance.",
-      },
-      {
-        id: "6",
-        title: "You're Invited: Yoga for Mental Health Webinar",
-        category: "session",
-        notificationTime: 1731002900,
-        isUnread: true,
-        message: "Join our webinar on 'Yoga for Mental Health' this Saturday at 4:00 PM.",
-        sessionId: "S3",
-      },
-      {
-        id: "7",
-        title: "New Article: Yoga for Flexibility",
-        category: "article",
-        notificationTime: 1736000900,
-        isUnread: false,
-        message: "Discover tips and techniques in our new article 'Yoga for Flexibility'.",
-      },
-    ];
-  
-    setNotifications(mockData);
-    setLoading(false);
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
   };
-  
 
-  const handleReadStatusClick = (id: string) => {
-    setNotifications((prevNotifications) =>
-      prevNotifications.map((notification) =>
-        notification.id === id
-          ? { ...notification, isUnread: !notification.isUnread }
-          : notification
-      )
-    );
+  useEffect(() => {
+    let intervalId: number;
+    if (loading) return;
+
+    fetchNotifications(0);
+    intervalId = setInterval(() => {
+      fetchNotifications(0);
+    }, 100000);
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
+  }, []);
+
+  const fetchNotifications = (requestedPage: number, showUnread?: boolean) => {
+    if (loading) return;
+    setLoading(true);
+
+    const filterUnread = showUnread ?? false;
+    const pageSize = 4;
+    const url = `${API.NOTIFICATION_API}/${userId}?page=${requestedPage}&pageSize=${pageSize}&showUnread=${filterUnread}`;
+
+    apiGet(url)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const { notifications, unreadCount } = response?.data;
+
+          setNotifications((prevNotifications) => {
+            const updatedNotifications =
+              requestedPage > 0
+                ? [...prevNotifications, ...notifications]
+                : notifications;
+
+            const scrollContainer = document.getElementById("popover-box");
+            if (scrollContainer && requestedPage > 0) {
+              const itemHeight = 360;
+              const previousItemsCount = prevNotifications.length;
+              const newScrollPosition = previousItemsCount * itemHeight;
+              scrollContainer.scrollTo({
+                top: newScrollPosition,
+                behavior: "smooth",
+              });
+            }
+
+            return updatedNotifications;
+          });
+
+          setPage(requestedPage);
+          setUnreadCount(unreadCount);
+        } else {
+          setNotifications((prevNotifications) =>
+            prevNotifications.length ? prevNotifications : []
+          );
+          showAlert(message, "error");
+          const scrollContainer = document.getElementById("popover-box");
+          if (scrollContainer) {
+            scrollContainer.scrollTo({ top: 10, behavior: "smooth" });
+          }
+        }
+      })
+      .catch(() => {
+        setNotifications((prevNotifications) =>
+          prevNotifications.length ? prevNotifications : []
+        );
+        const scrollContainer = document.getElementById("popover-box");
+        if (scrollContainer) {
+          scrollContainer.scrollTo({ top: 10, behavior: "smooth" });
+        }
+        showAlert(
+          "Error occured in fetching notifications. Please try again later.",
+          "error"
+        );
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const handleScroll = (event: React.UIEvent<HTMLElement>) => {
+    const bottom =
+      event.currentTarget.scrollHeight - 5 <=
+      event.currentTarget.scrollTop + event.currentTarget.clientHeight;
+    if (bottom && !loading) {
+      if (bottom && !loading) {
+        const nextPage = page + 1;
+        showUnreadOnly
+          ? fetchNotifications(nextPage, true)
+          : fetchNotifications(nextPage);
+      }
+    }
+  };
+
+  const manageNotifications = (
+    notificationId?: number,
+    id?: number | null
+  ): Promise<boolean | string> => {
+    const data: any = {};
+    if (notificationId) {
+      data.notificationId = notificationId;
+    }
+    if (id !== null && id !== undefined) {
+      data.userId = id;
+    }
+
+    return apiPut(API.MANAGE_NOTIFICATION_API, data)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          return true;
+        } else {
+          return message;
+        }
+      })
+      .catch(() => {
+        return "Error managing notifications. Please try again later.";
+      });
+  };
+
+  const handleReadStatusClick = (id: number) => {
+    manageNotifications(Number(id))
+      .then((result) => {
+        if (result === true) {
+          setNotifications((prevNotifications) =>
+            prevNotifications.map((notification) =>
+              notification.id === id
+                ? { ...notification, isUnread: !notification.isUnread }
+                : notification
+            )
+          );
+        } else if (typeof result === "string") {
+          showAlert(result, "error");
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Unexpected error occurred. Please try again later.",
+          "error"
+        );
+      });
   };
 
   const handleMarkAllAsRead = () => {
-    setNotifications((prevNotifications) =>
-      prevNotifications.map((notification) => ({
-        ...notification,
-        isUnread: false,
-      }))
-    );
-  };
-
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const container = scrollContainerRef.current;
-    if (container) {
-      const scrollAmount = 150;
-      container.scrollBy({
-        left: direction === "right" ? scrollAmount : -scrollAmount,
-        behavior: "smooth",
+    manageNotifications(undefined, userId)
+      .then((result) => {
+        if (result === true) {
+          setNotifications((prevNotifications) =>
+            prevNotifications.map((notification) => ({
+              ...notification,
+              isUnread: false,
+            }))
+          );
+        } else if (typeof result === "string") {
+          showAlert(result, "error");
+        }
+      })
+      .catch(() => {
+        showAlert("Unexpected error occured. Please try again later.", "error");
       });
-    }
   };
 
-  const handleClick = (type: string) => {
-    setSelectedType(type);
+  const handleToggleUnread = () => {
+    setShowUnreadOnly((prevValue) => {
+      const newValue = !prevValue;
+      fetchNotifications(page, newValue);
+      return newValue;
+    });
   };
 
   const sortedNotifications = [...notifications].sort(
@@ -197,34 +263,11 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
           );
 
           return (
-            <ListItem
-              key={notification.id}
-              sx={{ paddingLeft: "5px", paddingRight: "5px" }}
-            >
-              <Box
-                sx={{
-                  width: "100%",
-                  backgroundColor: "transparent",
-                  boxShadow: "0 0 0 transparent",
-                  "&:hover": {
-                    backgroundColor: "#61616157",
-                  },
-                  padding: "5px 10px",
-                  alignItems: "center",
-                  borderRadius: "5px",
-                }}
-              >
-                <Box sx={{ padding: "0" }}>
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    sx={{ paddingBottom: "0" }}
-                  >
-                    <Typography
-                      variant="subtitle1"
-                      sx={{ fontSize: "15px", fontWeight: "400" }}
-                    >
+            <ListItem key={notification.id} className="notification-list">
+              <Box className="notification-item">
+                <Box className="notification-content">
+                  <Box className="message-header">
+                    <Typography variant="subtitle1" className="message-title">
                       {notification.title}
                     </Typography>
 
@@ -239,54 +282,32 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
                     >
                       <Box
                         onClick={() => handleReadStatusClick(notification.id)}
-                        sx={{
-                          border: "1px solid gray",
-                          borderRadius: "50%",
-                          width: 15,
-                          height: 15,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          cursor: "pointer",
-                        }}
+                        className="read-status"
                       >
                         <Box
-                          sx={{
-                            bgcolor: notification.isUnread
-                              ? "#b91422"
-                              : "transparent",
-                            width: 6,
-                            height: 6,
-                            borderRadius: "100%",
-                          }}
+                          className={`status-indicator ${
+                            notification.isUnread ? "unread" : ""
+                          }`}
                         />
                       </Box>
                     </Tooltip>
                   </Box>
                   <Typography
                     variant="body2"
-                    sx={{ fontSize: "13px", color: "#616161ff" }}
+                    className="notification-description"
                   >
                     {notification.message}
                   </Typography>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      fontSize: "12px",
-                      marginTop:"2px",
-                    }}
-                  >
+                  <Box className="notification-footer">
                     <Typography
                       variant="caption"
-                      sx={{ fontSize: "12px", color: "inherit" }}
+                      className="notification-datetime"
                     >
                       {date}
                     </Typography>
                     <Typography
                       variant="caption"
-                      sx={{ fontSize: "12px", color: "inherit" }}
+                      className="notification-datetime"
                     >
                       {time}
                     </Typography>
@@ -301,228 +322,113 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
   };
 
   return (
-    <Popover
-      open={open}
-      anchorEl={anchorEl}
-      onClose={onClose}
-      anchorOrigin={{
-        vertical: "top",
-        horizontal: "left",
-      }}
-      transformOrigin={{
-        vertical: "bottom",
-        horizontal: "right",
-      }}
-      sx={{
-        position: "absolute",
-        left: "30px",
-        top: "55px",
-        zIndex: "13",
-      }}
-      slotProps={{
-        paper: {
-          style: {
-            pointerEvents: "auto",
-          },
-        },
-      }}
-    >
-      <Box width={480} height={500} sx={{ overflow: "auto", padding: "0" }}>
-        <Box
-          sx={{
-            position: "sticky",
-            top: "0.5px",
-            left: "30px",
-            zIndex: 11,
-            width: "100%",
-            backgroundColor: "white",
-            boxShadow: "0 4px 4px -4px rgba(0, 0, 0, 0.2)",
-          }}
-        >
-          <Box
-            mb={2}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "5px 16px",
-            }}
-          >
-            <Typography variant="h6" fontWeight="bold">
-              Notifications
-            </Typography>
+    <div>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
 
-            <Box display="flex" alignItems="center" gap={1}>
-              <Typography variant="body2" sx={{ fontSize: "13px" }}>
-                Only show unread
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={onClose}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+        transformOrigin={{
+          vertical: "bottom",
+          horizontal: "right",
+        }}
+        sx={{ top: "3.3rem", left: "1.8rem", zIndex: "20" }}
+        className="popover-container"
+      >
+        <Box className="popover-box" onScroll={handleScroll}>
+          <Box className="notification-header">
+            <Box className="header-content">
+              <Typography variant="h6" fontWeight="bold">
+                Notifications
               </Typography>
-              <ToggleButton
-                value="showUnread"
-                selected={showUnreadOnly}
-                onChange={() => setShowUnreadOnly(!showUnreadOnly)}
-                sx={{
-                  height: "17px",
-                  width: "32px",
-                  borderRadius: "15px",
-                  padding: "0",
-                  textTransform: "none",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  position: "relative",
-                  transition: "background-color 0.3s ease",
-                  backgroundColor: showUnreadOnly ? "green" : "black",
 
-                  "&.Mui-selected": {
-                    backgroundColor: "green",
-                    "&:hover": {
+              <Box className="unread-toggle">
+                <Typography variant="body2" sx={{ fontSize: "0.81rem" }}>
+                  Only show unread
+                </Typography>
+                <ToggleButton
+                  value="showUnread"
+                  selected={showUnreadOnly}
+                  onChange={handleToggleUnread}
+                  className="toggle-button"
+                  sx={{
+                    "&.Mui-selected": {
                       backgroundColor: "green",
+                      "&:hover": {
+                        backgroundColor: "green",
+                      },
                     },
-                  },
-                  "&:not(.Mui-selected)": {
-                    backgroundColor: "black",
-                    "&:hover": {
+                    "&:not(.Mui-selected)": {
                       backgroundColor: "black",
-                    },
-                  },
-                }}
-              >
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: "50%",
-                    left: showUnreadOnly ? "51%" : "8%",
-                    transform: "translateY(-50%)",
-                    backgroundColor: "white",
-                    borderRadius: "50%",
-                    width: "12px",
-                    height: "12px",
-                  }}
-                />
-
-                <CheckIcon
-                  sx={{
-                    fontSize: "14px",
-                    opacity: showUnreadOnly ? 1 : 0,
-                    transition: "opacity 0.3s ease",
-                    color: "white",
-                  }}
-                />
-
-                <CloseIcon
-                  sx={{
-                    fontSize: "14px",
-                    opacity: !showUnreadOnly ? 1 : 0,
-                    transition: "opacity 0.3s ease",
-                    color: "white",
-                  }}
-                />
-              </ToggleButton>
-            </Box>
-          </Box>
-
-          <Box
-            display="flex"
-            alignItems="center"
-            mb={2}
-            sx={{
-              padding: "0 16px 1px",
-            }}
-          >
-            <IconButton
-              onClick={() => handleScroll("left")}
-              sx={{ padding: "0", marginRight: "2px" }}
-            >
-              <ChevronLeftIcon sx={{ fontSize: "16px" }} />
-            </IconButton>
-            <Box
-              ref={scrollContainerRef}
-              display="flex"
-              overflow="hidden"
-              flexWrap="nowrap"
-              sx={{
-                width: "530px",
-                gap: "2px",
-                scrollbarWidth: "none",
-                "&::-webkit-scrollbar": { display: "none" },
-              }}
-            >
-              {filterOptions.map((type) => (
-                <Box
-                  key={type}
-                  py={1}
-                  px={1}
-                  textAlign="center"
-                  onClick={() => handleClick(type)}
-                  sx={{
-                    width: "fit-content",
-                    maxWidth: "100%",
-                    whiteSpace: "nowrap",
-                    fontSize: "15px",
-                    cursor: "pointer",
-                    color: selectedType === type ? "#b91422" : "black",
-                    position: "relative",
-                    borderBottom:
-                      selectedType === type ? "2px solid #b91422" : "none",
-                    "&:hover": {
-                      borderBottom:
-                        selectedType === type
-                          ? "2px solid #b91422"
-                          : "2px solid gray",
-                      color: "black",
+                      "&:hover": {
+                        backgroundColor: "black",
+                      },
                     },
                   }}
                 >
-                  {type}
-                </Box>
-              ))}
+                  <Box
+                    className="toggle-indicator"
+                    sx={{
+                      left: showUnreadOnly ? "51%" : "8%",
+                    }}
+                  />
+
+                  <CheckIcon
+                    className={`icon ${showUnreadOnly ? "visible" : "hidden"}`}
+                    sx={{
+                      fontSize: "0.875rem",
+                      color: "white",
+                    }}
+                  />
+
+                  <CloseIcon
+                    className={`icon ${!showUnreadOnly ? "visible" : "hidden"}`}
+                    sx={{
+                      fontSize: "0.875rem",
+                      color: "white",
+                    }}
+                  />
+                </ToggleButton>
+              </Box>
             </Box>
-            <IconButton
-              onClick={() => handleScroll("right")}
-              sx={{ padding: "0", marginLeft: "2px" }}
-            >
-              <ChevronRightIcon sx={{ fontSize: "16px" }} />
-            </IconButton>
-          </Box>
-        </Box>
-
-        <Box sx={{ padding: "0 16px" }}>
-          <Box
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-            mb={1}
-          >
-            <Typography variant="subtitle1" sx={{ fontSize: "13px" }}>
-              Recent
-            </Typography>
-            <Typography
-              onClick={handleMarkAllAsRead}
-              sx={{
-                fontSize: "13px",
-                cursor: "pointer",
-                textDecoration: "none",
-                transition: "text-decoration 0.5s ease",
-                "&:hover": {
-                  textDecoration: "underline",
-                },
-              }}
-            >
-              Mark all as read
-            </Typography>
           </Box>
 
-          <div>{renderNotificationList(todayNotifications)}</div>
+          <Box className="notification-section">
+            <Box className="notification-title">
+              <Typography variant="subtitle1" sx={{ fontSize: "0.81rem" }}>
+                Recent
+              </Typography>
+              <Typography onClick={handleMarkAllAsRead} className="mark-read">
+                Mark all as read
+              </Typography>
+            </Box>
 
-          <Typography variant="subtitle1" mt={2} sx={{ fontSize: "13px" }}>
-            Older
-          </Typography>
-          <div>{renderNotificationList(olderNotifications)}</div>
+            <div>{renderNotificationList(todayNotifications)}</div>
+
+            <Typography variant="subtitle1" mt={2} sx={{ fontSize: "0.81rem" }}>
+              Older
+            </Typography>
+            <div>{renderNotificationList(olderNotifications)}</div>
+          </Box>
+
+          {loading && (
+            <Box className="loading-spinner">
+              <CircularProgress />
+            </Box>
+          )}
         </Box>
-
-        {loading && <CircularProgress />}
-      </Box>
-    </Popover>
+      </Popover>
+    </div>
   );
 };
 

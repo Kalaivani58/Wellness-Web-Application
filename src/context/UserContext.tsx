@@ -1,17 +1,28 @@
 import React, { createContext, useContext, useState } from "react";
 
 interface UserContextProps {
+  roleId: number | null;
+  setRoleId: (id: number) => void;
   userId: number | null;
   setUserId: (id: number) => void;
+  username: string | null;
+  setUsername: (name: string) => void;
+  unreadCount : number | null;
+  setUnreadCount: (value: number) => void;
 }
 
 const UserContext = createContext<UserContextProps | undefined>(undefined);
 
-export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const [roleId, setRoleId] = useState<number | null>(null);
   const [userId, setUserId] = useState<number | null>(null);
+  const [username, setUsername] = useState<string | null>(null);
+  const [unreadCount, setUnreadCount] = useState<number | null>(null);
 
   return (
-    <UserContext.Provider value={{ userId, setUserId }}>
+    <UserContext.Provider value={{ roleId, setRoleId, username, setUsername, userId, setUserId, unreadCount, setUnreadCount }}>
       {children}
     </UserContext.Provider>
   );

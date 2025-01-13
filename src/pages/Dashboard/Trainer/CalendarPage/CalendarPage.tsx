@@ -34,7 +34,7 @@ interface CalendarPageProps {
 
 const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
-  const { userId } = useUserContext();
+  const { roleId, username } = useUserContext();
 
   const [sessionTypes, setSessionTypes] = useState<
     { id: number; typeName: string }[]
@@ -83,11 +83,14 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
     const sessionType = sessionTypes.find((item) => item.typeName === option);
 
     if (sessionType) {
-      setFilterOptions((prev) =>
-        prev.some((item) => item.typeName === option)
-          ? prev.filter((item) => item.typeName !== option)
-          : [...prev, { id: sessionType.id, typeName: option }]
-      );
+      setFilterOptions((prev) => {
+        const isSelected = prev.some((item) => item.typeName === option);
+        if (isSelected) {
+          return prev.filter((item) => item.typeName !== option);
+        } else {
+          return [...prev, { id: sessionType.id, typeName: option }];
+        }
+      });
     }
   };
 
@@ -139,15 +142,15 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const fetchTasks = (startDate: number, endDate: number | null) => {
-    const sessionTypes = filterOptions.map((option) => option.id);
+    const filteredSessions = filterOptions.map((option) => option.id);
 
     const requestParams = {
       startDate: startDate,
       endDate: endDate,
-      sessionType: sessionTypes,
+      sessionType: filteredSessions,
     };
 
-    apiPost(`${API.getTrainerScheduleApi(userId)}`, requestParams)
+    apiPost(`${API.getTrainerScheduleApi(roleId)}`, requestParams)
       .then((response) => {
         if (response?.status?.code === 1000) {
           const schedule = response?.data?.schedule || [];
@@ -183,7 +186,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   useEffect(() => {
-    if (selectedDate && filterOptions.length) {
+    if (selectedDate && sessionTypes.length) {
       if (view === "day") {
         setSelectedDate(selectedDate);
         fetchTasks(convertDayjsToTimestamp(dayjs(selectedDate)), null);
@@ -390,6 +393,9 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       />
       <Grid container spacing={5} className="schedule-container">
         <Grid size={{ xs: 3 }}>
+          <Typography className="user-name">
+            <span style={{ fontSize: "25px" }}>👋</span> Hi! {username}
+          </Typography>
           <Box>
             <StaticDatePicker
               displayStaticWrapperAs="desktop"
@@ -403,7 +409,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
               Session Types
             </Typography>
             <Box className="filter-options">
-              {filterOptions.map((option) => (
+              {sessionTypes.map((option) => (
                 <FormControlLabel
                   key={option.id}
                   control={

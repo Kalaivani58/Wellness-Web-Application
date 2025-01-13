@@ -47,7 +47,7 @@ const Login: React.FC = () => {
   const [otpError, setOtpError] = useState("");
   const [timer, setTimer] = useState(60);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const { setUserId } = useUserContext();
+  const { setRoleId, setUsername,setUserId } = useUserContext();
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -161,7 +161,7 @@ const Login: React.FC = () => {
           case 1000:
             setOldPasswordError("");
             showAlert("Login successful", "success");
-            const { access_token, role, id } = data.data;
+            const { access_token, role, roleId, name, userId } = data.data;
 
             Cookies.set("access_token", access_token, {
               secure: true,
@@ -173,7 +173,9 @@ const Login: React.FC = () => {
               sameSite: "strict",
             });
 
-            setUserId(id);
+            setRoleId(roleId);
+            setUserId(userId);
+            setUsername(name);
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -246,7 +248,7 @@ const Login: React.FC = () => {
             setAgreeError("");
             showAlert("Password created and logged in successfully", "success");
 
-            const { access_token, role, userid } = data.data;
+            const { access_token, role, roleId, name, userId } = data.data;
 
             Cookies.set("access_token", access_token, {
               secure: true,
@@ -258,7 +260,9 @@ const Login: React.FC = () => {
               sameSite: "strict",
             });
 
-            setUserId(userid);
+            setRoleId(roleId);
+            setUserId(userId);
+            setUsername(name);
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -328,7 +332,7 @@ const Login: React.FC = () => {
             setAgreeError("");
             showAlert("Password reset and logged in successfully", "success");
 
-            const { access_token, role, userid } = data.data;
+            const { access_token, role, roleId, name, userId } = data.data;
 
             Cookies.set("access_token", access_token, {
               secure: true,
@@ -340,7 +344,9 @@ const Login: React.FC = () => {
               sameSite: "strict",
             });
 
-            setUserId(userid);
+            setRoleId(roleId);
+            setUserId(userId);
+            setUsername(name);
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",

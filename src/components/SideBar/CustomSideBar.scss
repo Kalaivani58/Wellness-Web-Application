@@ -18,7 +18,7 @@
     18rem
   );
 
-  @include flex-column(1rem);
+  @include flexBox($gap:1rem, $direction:column);
 
   &.visible {
     transform: translateX(0);
@@ -115,7 +115,7 @@
   }
 
   .MuiDialogActions-root {
-    @include center-container;
+    @include flexBox($align-items: center, $justify-content: center);
     gap: 6rem;
 
     button {
