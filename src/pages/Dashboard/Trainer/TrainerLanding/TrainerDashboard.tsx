@@ -1,12 +1,11 @@
-import { useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { useState} from "react";
+import { Box} from "@mui/material";
 import { VideoLibrary, Settings, CalendarToday } from "@mui/icons-material";
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
-import CreateSession from "../CreateSession/CreateSession";
-import CalendarPage from "../CalendarPage/CalendarPage";
 import "./TrainerDashboard.scss";
 import { ActiveContent } from "../../../../enums/ActiveContent";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 
 interface TrainerDashboardProps {
   initialActiveContent?: string;
@@ -20,13 +19,18 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     initialActiveContent as ActiveContent
   );
 
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const handleProfileClick = () => {
-    console.log("Profile clicked"); //this is used as testing . Functions will be created in upcoming module.
+    console.log("Profile clicked"); //as part of testing, the value is logged.
   };
+
 
   const handleSidebarToggle = () => {
     setIsSideBarVisible(!isSideBarVisible);
   };
+
 
   const sidebarItems = [
     {
@@ -36,11 +40,11 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
       subItems: [
         {
           label: "View Schedule",
-          onClick: () => setActiveContent(ActiveContent.VIEW_SCHEDULE),
+          onClick: () => navigate("view-schedule"),
         },
         {
           label: "Create Session",
-          onClick: () => setActiveContent(ActiveContent.CREATE_SESSION),
+          onClick: () => navigate("create-session"),
         },
       ],
     },
@@ -66,52 +70,30 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     },
   ];
 
+  const currentPath = location.pathname;
+
   const findActiveItemLabel = (
     items: typeof sidebarItems,
-    activeContent: string
+    currentPath: string
   ): string | undefined => {
-    const flatItems = items.reduce<string[]>((acc, item) => {
-      acc.push(item.label);
-      if (item.subItems) {
-        acc.push(...item.subItems.map((sub) => sub.label));
+    for (let item of items) {
+      if (currentPath.includes(item.label.toLowerCase().replace(" ", "-"))) {
+        return item.label;
       }
-      return acc;
-    }, []);
-    return flatItems.find(
-      (label) => label.toLowerCase() === activeContent.toLowerCase()
-    );
-  };
-
-  const renderContent = () => {
-    switch (activeContent) {
-      case "view schedule":
-        return <CalendarPage setActiveContent={setActiveContent} />;
-      case "create session":
-        return (
-          <CreateSession
-            navigateTo={() => setActiveContent(ActiveContent.VIEW_SCHEDULE)}
-          />
-        );
-      case "settings":
-        return (
-          <>
-            <Typography variant="h4" gutterBottom>
-              View Schedule
-            </Typography>
-            <Typography variant="body1">
-              Here is your schedule for the week.
-            </Typography>
-          </>
-        );
-
-      default:
-        return (
-          <Typography variant="body1">
-            Select an option from the sidebar to get started.
-          </Typography>
-        );
+      if (item.subItems) {
+        for (let subItem of item.subItems) {
+          if (
+            currentPath.includes(subItem.label.toLowerCase().replace(" ", "-"))
+          ) {
+            return subItem.label;
+          }
+        }
+      }
     }
+    return "";
   };
+
+  const activeItemLabel = findActiveItemLabel(sidebarItems, currentPath);
 
   return (
     <Box className="trainer-dashboard">
@@ -128,12 +110,14 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
           <CustomSidebar
             items={sidebarItems}
             isVisible={isSideBarVisible}
-            defaultActiveItem={findActiveItemLabel(sidebarItems, activeContent)}
+            defaultActiveItem={activeItemLabel}
           />
         </Box>
 
         <Box className="main">
-          <Box className="container">{renderContent()}</Box>
+          <Box className="container">
+            <Outlet />
+          </Box>
         </Box>
       </Box>
     </Box>

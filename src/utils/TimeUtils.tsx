@@ -15,11 +15,11 @@ export const formatTimeFromDate = (date: Date): string => {
 };
 
 export const formatTimeFromValues = (hours: number, minutes: number) => {
-  const period = hours >= 12 ? "PM" : "AM";
-  const adjustedHours = hours % 12 || 12;
-  return `${adjustedHours.toString().padStart(2, "0")}:${minutes
+  const timePeriod = hours >= 12 ? "PM" : "AM";
+  const formattedHours = hours % 12 || 12;
+  return `${formattedHours.toString().padStart(2, "0")}:${minutes
     .toString()
-    .padStart(2, "0")} ${period}`;
+    .padStart(2, "0")} ${timePeriod}`;
 };
 
 export const formatTimeForTimer = (seconds: number) => {
@@ -35,15 +35,15 @@ export const convertToTimestamp = (
   date: string | Dayjs,
   time: string
 ): number => {
-  const dayjsDate = dayjs(date);
+  const parsedDate = dayjs(date);
 
   const parsedTime = dayjs(time, "h:mm A");
 
-  const adjustedDate = dayjsDate
+  const combinedDateTime = parsedDate
     .set("hour", parsedTime.hour())
     .set("minute", parsedTime.minute());
-  const timestamp = adjustedDate
-    .add(adjustedDate.utcOffset(), "minute")
+  const timestamp = combinedDateTime
+    .add(combinedDateTime.utcOffset(), "minute")
     .utc()
     .unix();
 
@@ -51,11 +51,11 @@ export const convertToTimestamp = (
 };
 
 export const convertDayjsToTimestamp = (date: Dayjs): number => {
-  const adjustedDate = date
+  const startOfDayInUtc = date
     .add(date.utcOffset(), "minute")
     .utc()
     .startOf("day");
-  const timestamp = adjustedDate.unix();
+  const timestamp = startOfDayInUtc.unix();
   return timestamp;
 };
 
@@ -65,5 +65,3 @@ export const parseTimeStamp = (timestamp: string) => {
   const minutes = date.getUTCMinutes();
   return [hours, minutes];
 };
-
-

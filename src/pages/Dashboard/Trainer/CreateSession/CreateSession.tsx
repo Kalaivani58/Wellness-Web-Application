@@ -9,6 +9,7 @@ import {
   convertDayjsToTimestamp,
 } from "../../../../utils/TimeUtils";
 import { SelectChangeEvent } from "@mui/material/Select";
+import { useNavigate } from "react-router-dom";
 import {
   TextField,
   Select,
@@ -51,13 +52,10 @@ interface TimeSlot {
   end: string;
 }
 
-interface CreateSessionProps {
-  navigateTo?: () => void;
-}
 
 const durations = [45, 60, 75, 90];
 
-const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
+const CreateSession: React.FC = () => {
   const [sessionTypes, setSessionTypes] = useState<
     { id: number; typeName: string }[]
   >([]);
@@ -97,6 +95,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
     undefined
   );
   const { roleId } = useUserContext();
+  const navigate = useNavigate();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -193,7 +192,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           const availableSlots: { startTime: number; endTime: number }[] =
             response?.data?.availableSlots || [];
 
-          if (availableSlots.length > 0) {
+          if (availableSlots.length) {
             const formattedTimeSlots: TimeSlot[] = availableSlots.map(
               (slot, index) => ({
                 id: String(index + 1),
@@ -286,7 +285,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           const sessionTypes: { id: number; typeName: string }[] =
             response?.data?.session_types || [];
 
-          if (sessionTypes.length > 0) {
+          if (sessionTypes.length) {
             setSessionTypes(
               sessionTypes.map((sessionType) => ({
                 id: sessionType.id,
@@ -313,7 +312,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
   };
 
   const fetchParticipants = () => {
-    apiGet(API.getClientsApi(roleId))
+    apiGet(API.getClientsOfTrainer(roleId))
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message = response?.status?.message;
@@ -322,7 +321,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
           const clients: { id: string; name: string }[] =
             response?.data?.clients || [];
 
-          if (clients.length > 0) {
+          if (clients.length) {
             const participants: Participant[] = clients.map((client) => ({
               id: client.id,
               name: client.name,
@@ -402,7 +401,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
   const handleConfirmCancel = () => {
     setOpenDialog(false);
-    navigateTo();
+    navigate("/dashboard/trainer-dashboard/view-schedule", { replace: true });
   };
 
   const validateForm = () => {
@@ -487,7 +486,7 @@ const CreateSession: React.FC<CreateSessionProps> = ({ navigateTo }) => {
 
         if (statusCode === 1000) {
           showAlert("Session created successfully.", "success");
-          navigateTo();
+          navigate("/dashboard/trainer-dashboard/session-details", { replace: true });
         } else {
           showAlert(message || "Failed to create session.", "error");
         }

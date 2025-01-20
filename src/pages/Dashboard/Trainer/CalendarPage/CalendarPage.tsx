@@ -18,27 +18,25 @@ import * as API from "../../../../constants/Api";
 import { apiGet, apiPost } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";
-import { ActiveContent } from "../../../../enums/ActiveContent";
 import dayjs, { Dayjs } from "dayjs";
 import {
   formatTimeFromValues,
   convertDayjsToTimestamp,
 } from "../../../../utils/TimeUtils";
 import weekday from "dayjs/plugin/weekday";
+import { useNavigate } from "react-router-dom";
 
 dayjs.extend(weekday);
 
-interface CalendarPageProps {
-  setActiveContent: (content: ActiveContent) => void;
-}
-
-const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
+const CalendarPage: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
   const { roleId, username } = useUserContext();
 
   const [sessionTypes, setSessionTypes] = useState<
     { id: number; typeName: string }[]
   >([]);
+
+  const navigate = useNavigate();
 
   const [filterOptions, setFilterOptions] = useState<
     { id: number; typeName: string }[]
@@ -61,7 +59,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const handleCreateClick = () => {
-    setActiveContent(ActiveContent.CREATE_SESSION);
+    navigate("/dashboard/trainer-dashboard/create-session", { replace: true });
   };
 
   const handleDateChange = (date: Dayjs | null) => {

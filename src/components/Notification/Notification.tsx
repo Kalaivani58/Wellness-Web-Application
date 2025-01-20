@@ -1,7 +1,6 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Popover,
-  ToggleButton,
   Typography,
   CircularProgress,
   Box,
@@ -9,38 +8,26 @@ import {
   ListItem,
   Tooltip,
 } from "@mui/material";
-import { Check as CheckIcon, Close as CloseIcon } from "@mui/icons-material";
 import "./Notification.scss";
 import { apiGet, apiPut } from "../../services/ApiServices";
 import { useUserContext } from "../../context/UserContext";
 import * as API from "../../constants/Api";
 import CustomAlert from "../Alert/CustomAlert";
-
-interface Notification {
-  id: number;
-  title: string;
-  category: string;
-  notificationTime: number;
-  message: string;
-  sessionId?: string;
-  isUnread: boolean;
-}
+import InfiniteScroll from "react-infinite-scroll-component";
+import { Notification } from "../../interfaces/Notification";
 
 interface NotificationPopoverProps {
   anchorEl: null | HTMLElement;
-  onClose: () => void;
 }
 
 const NotificationModal: React.FC<NotificationPopoverProps> = ({
   anchorEl,
-  onClose,
 }) => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(false);
-  const [showUnreadOnly, setShowUnreadOnly] = useState(false);
   const [page, setPage] = useState(0);
   const open = Boolean(anchorEl);
-  const { userId, setUnreadCount } = useUserContext();
+  const { setUnreadCount } = useUserContext();
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -71,14 +58,12 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
     };
   }, []);
 
-  const fetchNotifications = (requestedPage: number, showUnread?: boolean) => {
+  const fetchNotifications = (requestedPage: number) => {
     if (loading) return;
     setLoading(true);
 
-    const filterUnread = showUnread ?? false;
-    const pageSize = 4;
-    const url = `${API.NOTIFICATION_API}/${userId}?page=${requestedPage}&pageSize=${pageSize}&showUnread=${filterUnread}`;
-
+    const pageSize = 4; // for testing it is set as 4.
+    const url = `${API.NOTIFICATION_API}?page=${requestedPage}&pageSize=${pageSize}`;
     apiGet(url)
       .then((response) => {
         const statusCode: number = response?.status?.code;
@@ -92,17 +77,6 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
               requestedPage > 0
                 ? [...prevNotifications, ...notifications]
                 : notifications;
-
-            const scrollContainer = document.getElementById("popover-box");
-            if (scrollContainer && requestedPage > 0) {
-              const itemHeight = 360;
-              const previousItemsCount = prevNotifications.length;
-              const newScrollPosition = previousItemsCount * itemHeight;
-              scrollContainer.scrollTo({
-                top: newScrollPosition,
-                behavior: "smooth",
-              });
-            }
 
             return updatedNotifications;
           });
@@ -124,10 +98,6 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
         setNotifications((prevNotifications) =>
           prevNotifications.length ? prevNotifications : []
         );
-        const scrollContainer = document.getElementById("popover-box");
-        if (scrollContainer) {
-          scrollContainer.scrollTo({ top: 10, behavior: "smooth" });
-        }
         showAlert(
           "Error occured in fetching notifications. Please try again later.",
           "error"
@@ -138,39 +108,25 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
       });
   };
 
-  const handleScroll = (event: React.UIEvent<HTMLElement>) => {
-    const bottom =
-      event.currentTarget.scrollHeight - 5 <=
-      event.currentTarget.scrollTop + event.currentTarget.clientHeight;
-    if (bottom && !loading) {
-      if (bottom && !loading) {
-        const nextPage = page + 1;
-        showUnreadOnly
-          ? fetchNotifications(nextPage, true)
-          : fetchNotifications(nextPage);
-      }
-    }
-  };
-
   const manageNotifications = (
-    notificationId?: number,
-    id?: number | null
-  ): Promise<boolean | string> => {
-    const data: any = {};
-    if (notificationId) {
-      data.notificationId = notificationId;
-    }
-    if (id !== null && id !== undefined) {
-      data.userId = id;
-    }
+    readStatus: boolean,
+    notificationId?: number
+  ): Promise<boolean | { unreadCount: number } | string> => {
+    const data: any = {
+      markAsRead: readStatus,
+    };
 
-    return apiPut(API.MANAGE_NOTIFICATION_API, data)
+    const url = notificationId
+      ? `${API.MANAGE_NOTIFICATION_API}/${notificationId}`
+      : `${API.MANAGE_NOTIFICATION_API}`;
+
+    return apiPut(url, data)
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          return true;
+          return response.data;
         } else {
           return message;
         }
@@ -180,14 +136,15 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
       });
   };
 
-  const handleReadStatusClick = (id: number) => {
-    manageNotifications(Number(id))
+  const handleReadStatusClick = (id: number, readStatus: boolean) => {
+    manageNotifications(!readStatus, Number(id))
       .then((result) => {
-        if (result === true) {
+        if (typeof result === "object" && result.unreadCount !== undefined) {
+          setUnreadCount(result.unreadCount);
           setNotifications((prevNotifications) =>
             prevNotifications.map((notification) =>
               notification.id === id
-                ? { ...notification, isUnread: !notification.isUnread }
+                ? { ...notification, markAsRead: !notification.markAsRead }
                 : notification
             )
           );
@@ -204,13 +161,15 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
   };
 
   const handleMarkAllAsRead = () => {
-    manageNotifications(undefined, userId)
+    manageNotifications(true)
       .then((result) => {
-        if (result === true) {
+        if (typeof result === "object" && result.unreadCount !== undefined) {
+          setUnreadCount(result.unreadCount);
+
           setNotifications((prevNotifications) =>
             prevNotifications.map((notification) => ({
               ...notification,
-              isUnread: false,
+              markAsRead: true,
             }))
           );
         } else if (typeof result === "string") {
@@ -218,27 +177,15 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
         }
       })
       .catch(() => {
-        showAlert("Unexpected error occured. Please try again later.", "error");
+        showAlert(
+          "Unexpected error occurred. Please try again later.",
+          "error"
+        );
       });
   };
 
-  const handleToggleUnread = () => {
-    setShowUnreadOnly((prevValue) => {
-      const newValue = !prevValue;
-      fetchNotifications(page, newValue);
-      return newValue;
-    });
-  };
-
-  const sortedNotifications = [...notifications].sort(
-    (a, b) =>
-      new Date(b.notificationTime).getTime() -
-      new Date(a.notificationTime).getTime()
-  );
-
-  const todayNotifications = sortedNotifications.slice(0, 3);
-
-  const olderNotifications = sortedNotifications.slice(3);
+  const recentNotifications = notifications.slice(0, 3);
+  const olderNotifications = notifications.slice(3);
 
   const renderNotificationList = (notifications: Notification[]) => {
     const formatDateAndTime = (timestamp: number) => {
@@ -273,20 +220,25 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
 
                     <Tooltip
                       title={
-                        notification.isUnread
-                          ? "Mark as Read"
-                          : "Mark as Unread"
+                        notification.markAsRead
+                          ? "Mark as Unread"
+                          : "Mark as Read"
                       }
                       arrow
                       placement="left"
                     >
                       <Box
-                        onClick={() => handleReadStatusClick(notification.id)}
+                        onClick={() =>
+                          handleReadStatusClick(
+                            notification.id,
+                            notification.markAsRead
+                          )
+                        }
                         className="read-status"
                       >
                         <Box
                           className={`status-indicator ${
-                            notification.isUnread ? "unread" : ""
+                            notification.markAsRead ? "" : "unread"
                           }`}
                         />
                       </Box>
@@ -333,7 +285,6 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
       <Popover
         open={open}
         anchorEl={anchorEl}
-        onClose={onClose}
         anchorOrigin={{
           vertical: "top",
           horizontal: "left",
@@ -345,61 +296,16 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
         sx={{ top: "3.3rem", left: "1.8rem", zIndex: "20" }}
         className="popover-container"
       >
-        <Box className="popover-box" onScroll={handleScroll}>
+        <Box className="popover-box" id="popover-box">
           <Box className="notification-header">
             <Box className="header-content">
               <Typography variant="h6" fontWeight="bold">
                 Notifications
               </Typography>
 
-              <Box className="unread-toggle">
-                <Typography variant="body2" sx={{ fontSize: "0.81rem" }}>
-                  Only show unread
-                </Typography>
-                <ToggleButton
-                  value="showUnread"
-                  selected={showUnreadOnly}
-                  onChange={handleToggleUnread}
-                  className="toggle-button"
-                  sx={{
-                    "&.Mui-selected": {
-                      backgroundColor: "green",
-                      "&:hover": {
-                        backgroundColor: "green",
-                      },
-                    },
-                    "&:not(.Mui-selected)": {
-                      backgroundColor: "black",
-                      "&:hover": {
-                        backgroundColor: "black",
-                      },
-                    },
-                  }}
-                >
-                  <Box
-                    className="toggle-indicator"
-                    sx={{
-                      left: showUnreadOnly ? "51%" : "8%",
-                    }}
-                  />
-
-                  <CheckIcon
-                    className={`icon ${showUnreadOnly ? "visible" : "hidden"}`}
-                    sx={{
-                      fontSize: "0.875rem",
-                      color: "white",
-                    }}
-                  />
-
-                  <CloseIcon
-                    className={`icon ${!showUnreadOnly ? "visible" : "hidden"}`}
-                    sx={{
-                      fontSize: "0.875rem",
-                      color: "white",
-                    }}
-                  />
-                </ToggleButton>
-              </Box>
+              <Typography onClick={handleMarkAllAsRead} className="mark-read">
+                Mark all as read
+              </Typography>
             </Box>
           </Box>
 
@@ -408,24 +314,27 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
               <Typography variant="subtitle1" sx={{ fontSize: "0.81rem" }}>
                 Recent
               </Typography>
-              <Typography onClick={handleMarkAllAsRead} className="mark-read">
-                Mark all as read
-              </Typography>
             </Box>
 
-            <div>{renderNotificationList(todayNotifications)}</div>
+            <div>{renderNotificationList(recentNotifications)}</div>
 
             <Typography variant="subtitle1" mt={2} sx={{ fontSize: "0.81rem" }}>
               Older
             </Typography>
-            <div>{renderNotificationList(olderNotifications)}</div>
+            <InfiniteScroll
+              dataLength={olderNotifications.length}
+              next={() => {
+                fetchNotifications(page + 1);
+              }}
+              hasMore={!loading}
+              loader={<CircularProgress className="loading-spinner" />}
+              scrollThreshold={0.95}
+              scrollableTarget="popover-box"
+              style={{ overflow: "hidden" }}
+            >
+              {renderNotificationList(olderNotifications)}
+            </InfiniteScroll>
           </Box>
-
-          {loading && (
-            <Box className="loading-spinner">
-              <CircularProgress />
-            </Box>
-          )}
         </Box>
       </Popover>
     </div>

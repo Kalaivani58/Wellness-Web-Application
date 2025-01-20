@@ -11,7 +11,7 @@
   .popover-box {
     width: 30rem;
     height: 32rem;
-    overflow: auto;
+    overflow-y: auto;
     padding: 0;
 
     .notification-header {
@@ -28,41 +28,15 @@
         @include flexBox($align-items: center, $justify-content: space-between);
         padding: 0.313rem 1rem;
 
-        .unread-toggle {
-          @include flexBox($align-items: center, $gap: 0.5rem);
+        
+        .mark-read {
+          font-size: 0.813rem;
+          cursor: pointer;
+          text-decoration: none;
+          transition: text-decoration 0.5s ease;
 
-          .toggle-button {
-            height: 1.063rem;
-            width: 2rem;
-            border-radius: 1rem;
-            padding: 0;
-            text-transform: none;
-            @include flexBox($align-items: center, $justify-content: center);
-            position: relative;
-            transition: background-color 0.3s ease;
-
-            .toggle-indicator {
-              position: absolute;
-              top: 50%;
-              transform: translateY(-50%);
-              background-color: $mui-white;
-              border-radius: 50%;
-              width: 0.75rem;
-              height: 0.75rem;
-              transition: left 0.3s ease;
-
-              .icon {
-                transition: opacity 0.3s ease;
-
-                &.visible {
-                  opacity: 1;
-                }
-
-                &.hidden {
-                  opacity: 0;
-                }
-              }
-            }
+          &:hover {
+            text-decoration: underline;
           }
         }
       }
@@ -74,17 +48,6 @@
       .notification-title {
         @include flexBox($align-items: center, $justify-content: space-between);
         margin-bottom: 0.5rem;
-
-        .mark-read {
-          font-size: 0.813rem;
-          cursor: pointer;
-          text-decoration: none;
-          transition: text-decoration 0.5s ease;
-
-          &:hover {
-            text-decoration: underline;
-          }
-        }
       }
 
       .notification-list {
@@ -160,11 +123,11 @@
           }
         }
       }
-    }
 
-    .loading-spinner {
-      @include flexBox($align-items: center, $justify-content: center);
-      margin-top: 1rem;
+      .loading-spinner {
+        @include flexBox($align-items: center, $justify-content: center);
+        margin-top: 1rem;
+      }
     }
   }
 }

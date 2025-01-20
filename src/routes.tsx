@@ -8,6 +8,9 @@ import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
 import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard";
 import * as API from "./constants/Api";
 import { apiGet } from "./services/ApiServices";
+import CalendarPage from "./pages/Dashboard/Trainer/CalendarPage/CalendarPage";
+import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
+import { storeUserData } from "./utils/AuthDataUtils";
 import { useUserContext } from "./context/UserContext";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
@@ -22,7 +25,7 @@ const AppRoutes: React.FC = () => {
   const [userRole, setUserRole] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const { setRoleId, setUsername, setUserId } = useUserContext();
+  const { setUserId, setUsername, setRoleId } = useUserContext();
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
@@ -47,9 +50,16 @@ const AppRoutes: React.FC = () => {
               setUserRole(userRole);
               setIsAuthenticated(true);
 
-              setRoleId(roleId);
-              setUsername(name);
-              setUserId(id);
+              storeUserData(
+                {
+                  roleId: roleId,
+                  username: name,
+                  userId: id,
+                },
+                setRoleId,
+                setUserId,
+                setUsername
+              );
 
               if (!publicPages.includes(location.pathname)) {
                 const roleToRoute: { [key: string]: string } = {
@@ -103,7 +113,7 @@ const AppRoutes: React.FC = () => {
         }
       >
         <Route
-          path="trainer-dashboard"
+          path="trainer-dashboard/*"
           element={
             userRole === "trainer" && isAuthenticated ? (
               <TrainerDashboard />
@@ -111,7 +121,11 @@ const AppRoutes: React.FC = () => {
               <Navigate to="/login" />
             )
           }
-        ></Route>
+        >
+          <Route index element={<Navigate to="view-schedule" replace />} />
+          <Route path="view-schedule" element={<CalendarPage />} />
+          <Route path="create-session" element={<CreateSession />} />
+        </Route>
       </Route>
     </Routes>
   );

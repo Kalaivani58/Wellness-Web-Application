@@ -7,7 +7,7 @@ interface UserContextProps {
   setUserId: (id: number) => void;
   username: string | null;
   setUsername: (name: string) => void;
-  unreadCount : number | null;
+  unreadCount : number | undefined;
   setUnreadCount: (value: number) => void;
 }
 
@@ -19,7 +19,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({
   const [roleId, setRoleId] = useState<number | null>(null);
   const [userId, setUserId] = useState<number | null>(null);
   const [username, setUsername] = useState<string | null>(null);
-  const [unreadCount, setUnreadCount] = useState<number | null>(null);
+  const [unreadCount, setUnreadCount] = useState<number | undefined>(undefined);
 
   return (
     <UserContext.Provider value={{ roleId, setRoleId, username, setUsername, userId, setUserId, unreadCount, setUnreadCount }}>

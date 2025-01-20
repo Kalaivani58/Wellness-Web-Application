@@ -33,42 +33,41 @@ const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [notificationClicked, setNotificationClicked] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const { unreadCount } = useUserContext();
 
   const [activeIcon, setActiveIcon] = useState<string | null>(null);
 
-  const handleNotificationClick = (event: React.MouseEvent<HTMLElement>) => {
-    const newActiveIcon = activeIcon === "notification" ? null : "notification";
+  const toggleIcon = (
+    iconName: string,
+    event?: React.MouseEvent<HTMLElement>
+  ) => {
+    const newActiveIcon = activeIcon === iconName ? null : iconName;
     setActiveIcon(newActiveIcon);
 
-    setNotificationClicked(!notificationClicked);
-    setIsModalOpen(!isModalOpen);
-    setAnchorEl(notificationClicked ? null : event.currentTarget);
+    if (iconName === "notification" && event) {
+      setAnchorEl(newActiveIcon ? event.currentTarget : null);
+    }
   };
 
   const handleMenuToggle = () => {
-    const newActiveIcon = activeIcon === "menu" ? null : "menu";
-    setActiveIcon(newActiveIcon);
-
     const newValue = !menuOpen;
     setMenuOpen(newValue);
     if (onSidebarToggle) {
       onSidebarToggle(newValue);
     }
+    toggleIcon("menu");
   };
 
   const handleProfileClick = () => {
-    const newActiveIcon = activeIcon === "profile" ? null : "profile";
-    setActiveIcon(newActiveIcon);
-
+    toggleIcon("profile");
+    setAnchorEl(null);
     if (onProfileClick) {
       onProfileClick();
     }
   };
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //not implemented as a fullfledged function.
     if (onSearch) {
       onSearch(event.target.value);
     }
@@ -106,11 +105,8 @@ const Navbar: React.FC<NavbarProps> = ({
         )}
 
         <div className="icon-container">
-          <IconButton onClick={handleNotificationClick}>
-            <Badge
-              badgeContent={unreadCount > 0 ? unreadCount : null}
-              color="error"
-            >
+          <IconButton onClick={(e) => toggleIcon("notification", e)}>
+            <Badge badgeContent={unreadCount || undefined} color="error">
               <Notifications
                 className={`icon ${
                   activeIcon === "notification" ? "active" : ""
@@ -121,7 +117,7 @@ const Navbar: React.FC<NavbarProps> = ({
               />
             </Badge>
           </IconButton>
-          <NotificationModal anchorEl={anchorEl} onClose={() => {}} />
+          <NotificationModal anchorEl={anchorEl} />
 
           <IconButton onClick={handleProfileClick}>
             <AccountCircle
