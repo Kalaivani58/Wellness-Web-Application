@@ -22,8 +22,6 @@ export const CHECK_AVAILABILITY_API = `${BASE_URL}/trainer/availability`;
 
 export const NOTIFICATION_API = `${BASE_URL}/notifications`;
 
-export const MANAGE_NOTIFICATION_API = `${BASE_URL}/notifications/markAsRead`;
-
 export const getClientsOfTrainer = (roleId: number | null) => {
   return `${BASE_URL}/trainer/${roleId}/clients`;
 };

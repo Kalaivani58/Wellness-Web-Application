@@ -108,39 +108,22 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
       });
   };
 
-  const manageNotifications = (
-    readStatus: boolean,
-    notificationId?: number
-  ): Promise<boolean | { unreadCount: number } | string> => {
-    const data: any = {
-      markAsRead: readStatus,
-    };
+  const handleReadStatusClick = (id: number, readStatus: boolean) => {
+    const url = `${API.NOTIFICATION_API}/${id}`;
+    const data = { markAsRead: !readStatus };
 
-    const url = notificationId
-      ? `${API.MANAGE_NOTIFICATION_API}/${notificationId}`
-      : `${API.MANAGE_NOTIFICATION_API}`;
-
-    return apiPut(url, data)
+    apiPut(url, data)
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          return response.data;
-        } else {
-          return message;
-        }
-      })
-      .catch(() => {
-        return "Error managing notifications. Please try again later.";
-      });
-  };
+          const unreadCount: number = response?.data?.unreadCount;
 
-  const handleReadStatusClick = (id: number, readStatus: boolean) => {
-    manageNotifications(!readStatus, Number(id))
-      .then((result) => {
-        if (typeof result === "object" && result.unreadCount !== undefined) {
-          setUnreadCount(result.unreadCount);
+          if (unreadCount !== undefined) {
+            setUnreadCount(unreadCount);
+          }
+
           setNotifications((prevNotifications) =>
             prevNotifications.map((notification) =>
               notification.id === id
@@ -148,8 +131,11 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
                 : notification
             )
           );
-        } else if (typeof result === "string") {
-          showAlert(result, "error");
+        } else {
+          showAlert(
+            message || "Failed to update notification status.",
+            "error"
+          );
         }
       })
       .catch(() => {
@@ -161,10 +147,20 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
   };
 
   const handleMarkAllAsRead = () => {
-    manageNotifications(true)
-      .then((result) => {
-        if (typeof result === "object" && result.unreadCount !== undefined) {
-          setUnreadCount(result.unreadCount);
+    const url = `${API.NOTIFICATION_API}`;
+    const data = { markAllAsRead: true };
+
+    apiPut(url, data)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const unreadCount: number = response?.data?.unreadCount;
+
+          if (unreadCount !== undefined) {
+            setUnreadCount(unreadCount);
+          }
 
           setNotifications((prevNotifications) =>
             prevNotifications.map((notification) => ({
@@ -172,8 +168,11 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
               markAsRead: true,
             }))
           );
-        } else if (typeof result === "string") {
-          showAlert(result, "error");
+        } else {
+          showAlert(
+            message || "Failed to mark all notifications as read.",
+            "error"
+          );
         }
       })
       .catch(() => {
