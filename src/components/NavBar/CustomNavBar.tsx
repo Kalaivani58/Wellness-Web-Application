@@ -33,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const { unreadCount, setIsSidebarOpen } = useUserContext();
+  const { unreadCount } = useUserContext();
 
   const [activeIcon, setActiveIcon] = useState<string | null>(null);
 
@@ -52,7 +52,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const handleMenuToggle = () => {
     const newValue = !menuOpen;
     setMenuOpen(newValue);
-    setIsSidebarOpen(newValue);
     if (onSidebarToggle) {
       onSidebarToggle(newValue);
     }

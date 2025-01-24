@@ -94,7 +94,7 @@ const CreateSession: React.FC = () => {
   const [selectedDuration, setSelectedDuration] = useState<number | undefined>(
     undefined
   );
-  const { roleId, isSidebarOpen } = useUserContext();
+  const { roleId } = useUserContext();
   const navigate = useNavigate();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -587,7 +587,7 @@ const CreateSession: React.FC = () => {
           </Dialog>
         </Box>
       </Box>
-      <Box className="create-session" sx={{width : isSidebarOpen ? "60%" : "50%" }}>
+      <Box className="create-session">
         <CustomAlert
           message={alertMessage}
           severity={alertSeverity}
