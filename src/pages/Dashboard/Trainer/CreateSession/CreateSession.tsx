@@ -94,7 +94,7 @@ const CreateSession: React.FC = () => {
   const [selectedDuration, setSelectedDuration] = useState<number | undefined>(
     undefined
   );
-  const { roleId } = useUserContext();
+  const { roleId, isSidebarOpen } = useUserContext();
   const navigate = useNavigate();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -182,7 +182,7 @@ const CreateSession: React.FC = () => {
   }, [sessionDateTimeStamp]);
 
   const fetchTimeSlots = (selectedDate: number) => {
-    apiGet(`${API.CHECK_AVAILABILITY_API}?timeStamp=${selectedDate}`)
+    apiGet(`${API.CHECK_AVAILABILITY_API}?scheduleDate=${selectedDate}`)
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message: string =
@@ -312,7 +312,7 @@ const CreateSession: React.FC = () => {
   };
 
   const fetchParticipants = () => {
-    apiGet(API.getClientsOfTrainer(roleId))
+    apiGet(API.getClientsApi(roleId))
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message = response?.status?.message;
@@ -587,7 +587,7 @@ const CreateSession: React.FC = () => {
           </Dialog>
         </Box>
       </Box>
-      <Box className="create-session">
+      <Box className="create-session" sx={{width : isSidebarOpen ? "60%" : "50%" }}>
         <CustomAlert
           message={alertMessage}
           severity={alertSeverity}

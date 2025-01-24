@@ -22,12 +22,12 @@ export const CHECK_AVAILABILITY_API = `${BASE_URL}/trainer/availability`;
 
 export const NOTIFICATION_API = `${BASE_URL}/notifications`;
 
-export const getClientsOfTrainer = (roleId: number | null) => {
-  return `${BASE_URL}/trainer/${roleId}/clients`;
+export const getClientsApi = (trainerId: number | null) => {
+  return `${BASE_URL}/trainer/${trainerId}/clients`;
 };
 
-export const getTrainerScheduleApi = (roleId: number | null) => {
-  return `${BASE_URL}/trainer/${roleId}/schedules`;
+export const getTrainerScheduleApi = (trainerId: number | null) => {
+  return `${BASE_URL}/trainer/${trainerId}/schedules`;
 };
 
 export const GET_SESSION_TYPES = `${BASE_URL}/session-types`;

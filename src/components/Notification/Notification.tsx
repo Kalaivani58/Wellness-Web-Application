@@ -15,6 +15,7 @@ import * as API from "../../constants/Api";
 import CustomAlert from "../Alert/CustomAlert";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { Notification } from "../../interfaces/Notification";
+import { parseAndFormatUTCDateTime } from "../../utils/TimeUtils";
 
 interface NotificationPopoverProps {
   anchorEl: null | HTMLElement;
@@ -62,7 +63,7 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
     if (loading) return;
     setLoading(true);
 
-    const pageSize = 4; // for testing it is set as 4.
+    const pageSize = 6; // for testing it is set as 6.
     const url = `${API.NOTIFICATION_API}?page=${requestedPage}&pageSize=${pageSize}`;
     apiGet(url)
       .then((response) => {
@@ -183,28 +184,12 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
       });
   };
 
-  const recentNotifications = notifications.slice(0, 3);
-  const olderNotifications = notifications.slice(3);
-
   const renderNotificationList = (notifications: Notification[]) => {
-    const formatDateAndTime = (timestamp: number) => {
-      const date = new Date(timestamp * 1000);
-      const day = String(date.getDate()).padStart(2, "0");
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const year = date.getFullYear();
-      const hours = String(date.getHours()).padStart(2, "0");
-      const minutes = String(date.getMinutes()).padStart(2, "0");
-
-      return {
-        date: `${day}/${month}/${year}`,
-        time: `${hours}:${minutes}`,
-      };
-    };
 
     return (
       <List>
         {notifications.map((notification) => {
-          const { date, time } = formatDateAndTime(
+          const { date, time } = parseAndFormatUTCDateTime(
             notification.notificationTime
           );
 
@@ -309,19 +294,8 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
           </Box>
 
           <Box className="notification-section">
-            <Box className="notification-title">
-              <Typography variant="subtitle1" sx={{ fontSize: "0.81rem" }}>
-                Recent
-              </Typography>
-            </Box>
-
-            <div>{renderNotificationList(recentNotifications)}</div>
-
-            <Typography variant="subtitle1" mt={2} sx={{ fontSize: "0.81rem" }}>
-              Older
-            </Typography>
             <InfiniteScroll
-              dataLength={olderNotifications.length}
+              dataLength={notifications.length}
               next={() => {
                 fetchNotifications(page + 1);
               }}
@@ -331,7 +305,7 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
               scrollableTarget="popover-box"
               style={{ overflow: "hidden" }}
             >
-              {renderNotificationList(olderNotifications)}
+              {renderNotificationList(notifications)}
             </InfiniteScroll>
           </Box>
         </Box>
