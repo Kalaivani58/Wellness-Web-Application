@@ -47,7 +47,13 @@ const Login: React.FC = () => {
   const [otpError, setOtpError] = useState("");
   const [timer, setTimer] = useState(60);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const { setUserId, setUsername, setRoleId } = useUserContext();
+  const {
+    setUserId,
+    setUsername,
+    setRoleId,
+    setIsAuthenticated,
+    isAuthenticated,
+  } = useUserContext();
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -68,7 +74,7 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (location.pathname === "/login") {
+    if (isAuthenticated === false) {
       const fetchQrImage = () => {
         setLoading(true);
         apiGet(API.GENERATE_QR_API)
@@ -86,7 +92,7 @@ const Login: React.FC = () => {
 
       fetchQrImage();
     }
-  }, [location.pathname]);
+  }, [isAuthenticated]);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -163,13 +169,18 @@ const Login: React.FC = () => {
             showAlert("Login successful", "success");
             const { access_token, role, roleId, name, userId } = data.data;
 
-            storeUserData({
-              accessToken: access_token,
-              userRole: role,
-              roleId: roleId,
-              username: name,
-              userId: userId,
-            },setRoleId, setUserId, setUsername);
+            storeUserData(
+              {
+                accessToken: access_token,
+                userRole: role,
+                roleId: roleId,
+                username: name,
+                userId: userId,
+              },
+              setRoleId,
+              setUserId,
+              setUsername
+            );
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -183,7 +194,8 @@ const Login: React.FC = () => {
             const route = roleToRoute[role];
 
             if (route) {
-              navigate(route);
+              setIsAuthenticated(true);
+              navigate(route, { replace: true });
             } else {
               navigate("/login");
             }
@@ -244,13 +256,18 @@ const Login: React.FC = () => {
 
             const { access_token, role, roleId, name, userId } = data.data;
 
-            storeUserData({
-              accessToken: access_token,
-              userRole: role,
-              roleId: roleId,
-              username: name,
-              userId: userId,
-            },setRoleId, setUserId, setUsername);
+            storeUserData(
+              {
+                accessToken: access_token,
+                userRole: role,
+                roleId: roleId,
+                username: name,
+                userId: userId,
+              },
+              setRoleId,
+              setUserId,
+              setUsername
+            );
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -263,7 +280,8 @@ const Login: React.FC = () => {
 
             const route = roleToRoute[role];
             if (route) {
-              navigate(route);
+              setIsAuthenticated(true);
+              navigate(route, { replace: true });
             } else {
               navigate("/login");
             }
@@ -322,13 +340,18 @@ const Login: React.FC = () => {
 
             const { access_token, role, roleId, name, userId } = data.data;
 
-            storeUserData({
-              accessToken: access_token,
-              userRole: role,
-              roleId: roleId,
-              username: name,
-              userId: userId,
-            },setRoleId, setUserId, setUsername);
+            storeUserData(
+              {
+                accessToken: access_token,
+                userRole: role,
+                roleId: roleId,
+                username: name,
+                userId: userId,
+              },
+              setRoleId,
+              setUserId,
+              setUsername
+            );
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -341,7 +364,8 @@ const Login: React.FC = () => {
 
             const route = roleToRoute[role];
             if (route) {
-              navigate(route);
+              setIsAuthenticated(true);
+              navigate(route, { replace: true });
             } else {
               navigate("/login");
             }

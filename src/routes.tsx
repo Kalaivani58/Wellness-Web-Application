@@ -21,11 +21,18 @@ const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
 };
 
 const AppRoutes: React.FC = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-  const [userRole, setUserRole] = useState<string | null>(null);
+  const [userRole, setUserRole] = useState<string | undefined>(undefined);
   const navigate = useNavigate();
   const location = useLocation();
-  const { setUserId, setUsername, setRoleId } = useUserContext();
+  const {
+    setUserId,
+    setUsername,
+    setRoleId,
+    setIsAuthenticated,
+    isAuthenticated,
+    hasLoggedOut,
+    setHasLoggedOut,
+  } = useUserContext();
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
@@ -33,6 +40,7 @@ const AppRoutes: React.FC = () => {
     const checkAndNavigate = () => {
       const token = Cookies.get("access_token");
       const role = Cookies.get("user_role");
+      setUserRole(role);
 
       if (!token || !role) {
         setIsAuthenticated(false);
@@ -42,7 +50,26 @@ const AppRoutes: React.FC = () => {
         return;
       }
 
-      if (!isAuthenticated) {
+      if (isAuthenticated && !!userRole && !hasLoggedOut) {
+        setHasLoggedOut(true);
+
+        const roleToRoute: { [key: string]: string } = {
+          "finance manager": "/dashboard/finance-dashboard",
+          "center manager": "/dashboard/center-manager-dashboard",
+          fom: "/dashboard/fom-dashboard",
+          admin: "/dashboard/admin-dashboard",
+          owner: "/dashboard/owner-dashboard",
+          trainer: "/dashboard/trainer-dashboard",
+        };
+
+        const route = roleToRoute[userRole];
+        if (route && location.pathname !== route) {
+          navigate(route, { replace: true });
+        }
+      }
+
+      if (isAuthenticated === null && !hasLoggedOut) {
+        setHasLoggedOut(true);
         apiGet(API.VERIFY_TOKEN_API)
           .then((response) => {
             if (response?.status?.code === 1000) {
@@ -61,20 +88,18 @@ const AppRoutes: React.FC = () => {
                 setUsername
               );
 
-              if (!publicPages.includes(location.pathname)) {
-                const roleToRoute: { [key: string]: string } = {
-                  "finance manager": "/dashboard/finance-dashboard",
-                  "center manager": "/dashboard/center-manager-dashboard",
-                  fom: "/dashboard/fom-dashboard",
-                  admin: "/dashboard/admin-dashboard",
-                  owner: "/dashboard/owner-dashboard",
-                  trainer: "/dashboard/trainer-dashboard",
-                };
+              const roleToRoute: { [key: string]: string } = {
+                "finance manager": "/dashboard/finance-dashboard",
+                "center manager": "/dashboard/center-manager-dashboard",
+                fom: "/dashboard/fom-dashboard",
+                admin: "/dashboard/admin-dashboard",
+                owner: "/dashboard/owner-dashboard",
+                trainer: "/dashboard/trainer-dashboard",
+              };
 
-                const route = roleToRoute[userRole];
-                if (route && location.pathname !== route) {
-                  navigate(route, { replace: true });
-                }
+              const route = roleToRoute[userRole];
+              if (route && location.pathname !== route) {
+                navigate(route, { replace: true });
               }
             } else {
               throw new Error("Token verification failed");
@@ -90,7 +115,7 @@ const AppRoutes: React.FC = () => {
     };
 
     checkAndNavigate();
-  }, [location.pathname, navigate]);
+  }, [location.pathname, isAuthenticated, navigate, userRole]);
 
   if (isAuthenticated === null) {
     return <div>Loading...</div>;
@@ -115,7 +140,7 @@ const AppRoutes: React.FC = () => {
         <Route
           path="trainer-dashboard/*"
           element={
-            userRole === "trainer" && isAuthenticated ? (
+            userRole === "trainer" ? (
               <TrainerDashboard />
             ) : (
               <Navigate to="/login" />
