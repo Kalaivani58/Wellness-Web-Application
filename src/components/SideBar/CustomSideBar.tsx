@@ -19,6 +19,7 @@ import * as API from "../../constants/Api";
 import CustomAlert from "../../components/Alert/CustomAlert";
 import { apiPost } from "../../services/ApiServices";
 import Cookies from "js-cookie";
+import { useUserContext } from "../../context/UserContext";
 
 type SubItem = {
   label: string;
@@ -46,6 +47,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
+  const { setIsAuthenticated, setHasLoggedOut } = useUserContext();
   const [activeItem, setActiveItem] = useState<string | null>(
     defaultActiveItem || null
   );
@@ -93,6 +95,8 @@ const Sidebar: React.FC<SidebarProps> = ({
           ["access_token", "user_role"].forEach((cookie) =>
             Cookies.remove(cookie, { path: "/" })
           );
+          setIsAuthenticated(false);
+          setHasLoggedOut(false);
           navigate("/login");
         } else {
           throw new Error(

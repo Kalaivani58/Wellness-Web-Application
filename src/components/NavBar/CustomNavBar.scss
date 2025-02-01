@@ -5,21 +5,28 @@
   background-color: $mui-primary;
 
   .toolbar {
-    @include center-container;
-    justify-content: space-between;
+    @include flexBox($align-items: center, $justify-content: space-between);
   }
 
   .logo {
-    @include flex-column(0);
-    flex-direction: row;
-    gap: 1rem;
     font-weight: bold;
-    @include center-container;
+    @include flexBox(
+      $align-items: center,
+      $justify-content: center,
+      $direction: row,
+      $gap: 1rem
+    );
     @include text-styling(1.3rem, $mui-white);
     background-color: transparent;
 
     .icon {
-      color: $mui-light-grey;
+      .active-icon {
+        color: $mui-white;
+      }
+
+      .inactive-icon {
+        color: $mui-light-grey;
+      }
 
       &:hover {
         color: $mui-white;
@@ -28,7 +35,7 @@
   }
 
   .search-container {
-    @include center-container;
+    @include flexBox($align-items: center, $justify-content: center);
     background-color: rgba(255, 255, 255, 0.15);
     border-radius: 2rem;
     padding: 0 3rem;
@@ -48,10 +55,16 @@
   }
 
   .icon-container {
-    @include center-container;
+    @include flexBox($align-items: center, $justify-content: center);
 
     .icon {
-      color: $mui-light-grey;
+      .active-icon {
+        color: $mui-white;
+      }
+
+      .inactive-icon {
+        color: $mui-light-grey;
+      }
 
       &:hover {
         color: $mui-white;

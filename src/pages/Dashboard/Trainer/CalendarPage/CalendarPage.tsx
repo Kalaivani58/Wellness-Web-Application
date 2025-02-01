@@ -9,30 +9,38 @@ import {
   ToggleButtonGroup,
 } from "@mui/material";
 import Grid from "@mui/material/Grid2";
+import { useUserContext } from "../../../../context/UserContext";
 import { parseTimeStamp } from "../../../../utils/TimeUtils";
 import { StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import * as API from "../../../../constants/Api";
-import { apiGet } from "../../../../services/ApiServices";
+import { apiGet, apiPost } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";
-import { ActiveContent } from "../../../../enums/ActiveContent";
-import { startOfWeek, endOfWeek } from "date-fns";
-import { formatTimeFromValues } from "../../../../utils/TimeUtils";
+import dayjs, { Dayjs } from "dayjs";
+import {
+  formatTimeFromValues,
+  convertDayjsToTimestamp,
+} from "../../../../utils/TimeUtils";
+import weekday from "dayjs/plugin/weekday";
+import { useNavigate } from "react-router-dom";
 
-interface CalendarPageProps {
-  setActiveContent: (content: ActiveContent) => void;
-}
+dayjs.extend(weekday);
 
-const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
-  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
-  const [filterOptions, setFilterOptions] = useState<string[]>([
-    "Personal Training",
-    "Yoga",
-    "HIIT",
-    "Zumba",
-  ]);
+const CalendarPage: React.FC = () => {
+  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
+  const { roleId, username } = useUserContext();
+
+  const [sessionTypes, setSessionTypes] = useState<
+    { id: number; typeName: string }[]
+  >([]);
+
+  const navigate = useNavigate();
+
+  const [filterOptions, setFilterOptions] = useState<
+    { id: number; typeName: string }[]
+  >([]);
   const [view, setView] = useState<"day" | "week">("day");
   const [tasks, setTasks] = useState<any[]>([]);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -51,18 +59,18 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const handleCreateClick = () => {
-    setActiveContent(ActiveContent.CREATE_SESSION);
+    navigate("/dashboard/trainer-dashboard/create-session", { replace: true });
   };
 
-  const handleDateChange = (date: Date | null) => {
+  const handleDateChange = (date: Dayjs | null) => {
     setSelectedDate(date);
   };
 
   const sessionColors: Record<string, string> = {
-    "Personal Training": "#6babce",
-    Yoga: "#88e6c3",
+    "PERSONAL TRAINING": "#6babce",
+    YOGA: "#88e6c3",
     HIIT: "#fa9c9f",
-    Zumba: "#fde748",
+    ZUMBA: "#fde748",
   };
 
   const getCheckboxColor = (option: string): string => {
@@ -70,25 +78,77 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   const handleFilterChange = (option: string) => {
-    setFilterOptions((prev) =>
-      prev.includes(option)
-        ? prev.filter((item) => item !== option)
-        : [...prev, option]
-    );
+    const sessionType = sessionTypes.find((item) => item.typeName === option);
+
+    if (sessionType) {
+      setFilterOptions((prev) => {
+        const isSelected = prev.some((item) => item.typeName === option);
+        if (isSelected) {
+          return prev.filter((item) => item.typeName !== option);
+        } else {
+          return [...prev, { id: sessionType.id, typeName: option }];
+        }
+      });
+    }
   };
 
-  const fetchTasks = (startDate: string, endDate: string | null) => {
-    const sessionTypes = filterOptions
-      .map((option) => option.replace(/ /g, ""))
-      .join(",");
+  useEffect(() => {
+    fetchSessionTypes();
+  }, []);
 
-    const requestParams = new URLSearchParams({
-      ...(startDate && { startDate }),
-      ...(endDate && { endDate }),
-      ...(sessionTypes && { sessionType: sessionTypes }),
-    });
+  const fetchSessionTypes = () => {
+    apiGet(API.GET_SESSION_TYPES)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message = response?.status?.message;
 
-    apiGet(`${API.GET_TRAINER_SCHEDULE}?${requestParams}`)
+        if (statusCode === 1000) {
+          const sessionTypes: { id: number; typeName: string }[] =
+            response?.data?.session_types || [];
+
+          if (sessionTypes.length > 0) {
+            setFilterOptions(
+              sessionTypes.map((sessionType) => ({
+                id: sessionType.id,
+                typeName: sessionType.typeName,
+              }))
+            );
+            setSessionTypes(
+              sessionTypes.map((sessionType) => ({
+                id: sessionType.id,
+                typeName: sessionType.typeName,
+              }))
+            );
+          } else {
+            setFilterOptions([]);
+            setSessionTypes([]);
+            showAlert("No session types found.", "info");
+          }
+        } else {
+          showAlert(
+            message || "An unknown error occurred. Please try again later.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Failed to fetch session types. Please check your connection.",
+          "error"
+        );
+      });
+  };
+
+  const fetchTasks = (startDate: number, endDate: number | null) => {
+    const filteredSessions = filterOptions.map((option) => option.id);
+
+    const requestParams = {
+      startDate: startDate,
+      endDate: endDate,
+      sessionType: filteredSessions,
+    };
+
+    apiPost(`${API.getTrainerScheduleApi(roleId)}`, requestParams)
       .then((response) => {
         if (response?.status?.code === 1000) {
           const schedule = response?.data?.schedule || [];
@@ -96,18 +156,26 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
             sessionId: session.sessionId,
             sessionName: session.sessionName,
             sessionType: session.sessionType,
-            scheduledDate: session.scheduledDate,
-            sessionStartTime: session.sessionStartTime,
-            sessionEndTime: session.sessionEndTime,
+            scheduledDate: new Date(session.scheduledDate * 1000).toISOString(),
+            sessionStartTime: new Date(
+              session.sessionStartTime * 1000
+            ).toISOString(),
+            sessionEndTime: new Date(
+              session.sessionEndTime * 1000
+            ).toISOString(),
             totalParticipants: session.totalParticipants,
             maxParticipants: session.maxParticipants,
           }));
           setTasks(formattedTasks);
         } else {
-          showAlert(
-            response?.status?.message || "Failed to fetch tasks",
-            "error"
-          );
+          if (response?.status?.code === 2005) {
+            return;
+          } else {
+            showAlert(
+              response?.status?.message || "Failed to fetch tasks",
+              "error"
+            );
+          }
         }
       })
       .catch(() => {
@@ -116,25 +184,35 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   };
 
   useEffect(() => {
-    if (selectedDate) {
+    if (selectedDate && sessionTypes.length) {
       if (view === "day") {
         setSelectedDate(selectedDate);
-        fetchTasks(selectedDate.toISOString().split("T")[0], null);
+        fetchTasks(convertDayjsToTimestamp(dayjs(selectedDate)), null);
       } else if (view === "week") {
-        const start = startOfWeek(selectedDate);
-        const end = endOfWeek(start);
-        fetchTasks(
-          start.toISOString().split("T")[0],
-          end.toISOString().split("T")[0]
-        );
+        const startDate = dayjs(selectedDate).weekday(0);
+        const start = convertDayjsToTimestamp(startDate);
+        const end = convertDayjsToTimestamp(dayjs(selectedDate).endOf("week"));
+        fetchTasks(start, end);
       }
     }
   }, [selectedDate, view, filterOptions]);
 
   const renderTasksForDay = (date: Date) => {
+    const utcDate = new Date(
+      Date.UTC(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate(),
+        date.getHours(),
+        date.getMinutes(),
+        date.getSeconds(),
+        date.getMilliseconds()
+      )
+    );
     const filteredTasks = tasks.filter(
       (task) =>
-        new Date(task.scheduledDate).toDateString() === date.toDateString()
+        new Date(task.scheduledDate).toISOString().split("T")[0] ===
+        utcDate.toISOString().split("T")[0]
     );
 
     const TaskDetails: React.FC<{
@@ -171,8 +249,9 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       return (
         <Box
           key={index}
-          className={`task-box ${task.sessionType
-            .toLowerCase()
+          className={`task-box ${sessionTypes
+            .find((session) => session.id === task.sessionType)
+            ?.typeName.toLowerCase()
             .trim()
             .replace(" ", "-")}`}
           sx={{
@@ -194,11 +273,10 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
   const renderWeekView = () => {
     if (!selectedDate) return null;
 
-    const start = startOfWeek(new Date(selectedDate));
-    const daysOfWeek = Array.from(
-      { length: 7 },
-      (_, i) =>
-        new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
+    const start = dayjs(selectedDate).weekday(0);
+
+    const daysOfWeek = Array.from({ length: 7 }, (_, i) =>
+      start.add(i, "day").toDate()
     );
 
     const hours = Array.from({ length: 24 }, (_, i) => {
@@ -272,12 +350,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
         <Box className="time-header">Time</Box>
 
         <Box className="date-header" sx={{ gridColumn: "2/span 1" }}>
-          {new Date(selectedDate).toLocaleDateString(undefined, {
-            weekday: "short",
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          })}
+          {dayjs(selectedDate).format("ddd, D MMM YYYY")}
         </Box>
 
         {hours.map((hour, index) => (
@@ -301,7 +374,7 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
           ))}
 
           <Box className="task-overlay">
-            {renderTasksForDay(new Date(selectedDate))}
+            {renderTasksForDay(dayjs(selectedDate).toDate())}
           </Box>
         </Box>
       </Box>
@@ -318,6 +391,9 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
       />
       <Grid container spacing={5} className="schedule-container">
         <Grid size={{ xs: 3 }}>
+          <Typography className="user-name">
+            <span style={{ fontSize: "25px" }}>👋</span> Hi! {username}
+          </Typography>
           <Box>
             <StaticDatePicker
               displayStaticWrapperAs="desktop"
@@ -331,28 +407,39 @@ const CalendarPage: React.FC<CalendarPageProps> = ({ setActiveContent }) => {
               Session Types
             </Typography>
             <Box className="filter-options">
-              {["Personal Training", "Yoga", "HIIT", "Zumba"].map((option) => (
+              {sessionTypes.map((option) => (
                 <FormControlLabel
-                  key={option}
+                  key={option.id}
                   control={
                     <Checkbox
-                      checked={filterOptions.includes(option)}
-                      onChange={() => handleFilterChange(option)}
+                      checked={filterOptions.some(
+                        (item) => item.typeName === option.typeName
+                      )}
+                      onChange={() => handleFilterChange(option.typeName)}
                       sx={{
                         "&.Mui-checked": {
-                          color: getCheckboxColor(option),
+                          color: getCheckboxColor(option.typeName),
                           backgroundColor: "transparent",
                         },
                         "&:hover": {
                           "& .MuiSvgIcon-root": {
-                            boxShadow: `0 0 0.5rem ${getCheckboxColor(option)}`,
+                            boxShadow: `0 0 0.5rem ${getCheckboxColor(
+                              option.typeName
+                            )}`,
                             borderRadius: "0.25rem",
                           },
                         },
                       }}
                     />
                   }
-                  label={option}
+                  label={option.typeName
+                    .split(" ")
+                    .map(
+                      (word) =>
+                        word.charAt(0).toUpperCase() +
+                        word.slice(1).toLowerCase()
+                    )
+                    .join(" ")}
                 />
               ))}
             </Box>

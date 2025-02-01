@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";
 import CustomAlert from "../../components/Alert/CustomAlert";
 import { EMAIL_PATTERN } from "../../constants/RegexPattern";
@@ -18,6 +17,8 @@ import {
 } from "@mui/material";
 import { ArrowBack, Visibility, VisibilityOff } from "@mui/icons-material";
 import { formatTimeForTimer } from "../../utils/TimeUtils";
+import { storeUserData } from "../../utils/AuthDataUtils";
+import { useUserContext } from "../../context/UserContext";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -46,6 +47,13 @@ const Login: React.FC = () => {
   const [otpError, setOtpError] = useState("");
   const [timer, setTimer] = useState(60);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const {
+    setUserId,
+    setUsername,
+    setRoleId,
+    setIsAuthenticated,
+    isAuthenticated,
+  } = useUserContext();
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -66,7 +74,7 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (location.pathname === "/login") {
+    if (isAuthenticated === false) {
       const fetchQrImage = () => {
         setLoading(true);
         apiGet(API.GENERATE_QR_API)
@@ -84,7 +92,7 @@ const Login: React.FC = () => {
 
       fetchQrImage();
     }
-  }, [location.pathname]);
+  }, [isAuthenticated]);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -159,17 +167,20 @@ const Login: React.FC = () => {
           case 1000:
             setOldPasswordError("");
             showAlert("Login successful", "success");
+            const { access_token, role, roleId, name, userId } = data.data;
 
-            Cookies.set("access_token", data.data.access_token, {
-              secure: true,
-              sameSite: "strict",
-            });
-
-            const role = data.data.role;
-            Cookies.set("user_role", role, {
-              secure: true,
-              sameSite: "strict",
-            });
+            storeUserData(
+              {
+                accessToken: access_token,
+                userRole: role,
+                roleId: roleId,
+                username: name,
+                userId: userId,
+              },
+              setRoleId,
+              setUserId,
+              setUsername
+            );
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -183,7 +194,8 @@ const Login: React.FC = () => {
             const route = roleToRoute[role];
 
             if (route) {
-              navigate(route);
+              setIsAuthenticated(true);
+              navigate(route, { replace: true });
             } else {
               navigate("/login");
             }
@@ -242,16 +254,20 @@ const Login: React.FC = () => {
             setAgreeError("");
             showAlert("Password created and logged in successfully", "success");
 
-            Cookies.set("access_token", data.data.access_token, {
-              secure: true,
-              sameSite: "strict",
-            });
+            const { access_token, role, roleId, name, userId } = data.data;
 
-            const role = data.data.role;
-            Cookies.set("user_role", role, {
-              secure: true,
-              sameSite: "strict",
-            });
+            storeUserData(
+              {
+                accessToken: access_token,
+                userRole: role,
+                roleId: roleId,
+                username: name,
+                userId: userId,
+              },
+              setRoleId,
+              setUserId,
+              setUsername
+            );
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -264,7 +280,8 @@ const Login: React.FC = () => {
 
             const route = roleToRoute[role];
             if (route) {
-              navigate(route);
+              setIsAuthenticated(true);
+              navigate(route, { replace: true });
             } else {
               navigate("/login");
             }
@@ -321,16 +338,20 @@ const Login: React.FC = () => {
             setAgreeError("");
             showAlert("Password reset and logged in successfully", "success");
 
-            Cookies.set("access_token", data.data.access_token, {
-              secure: true,
-              sameSite: "strict",
-            });
+            const { access_token, role, roleId, name, userId } = data.data;
 
-            const role = data.data.role;
-            Cookies.set("user_role", role, {
-              secure: true,
-              sameSite: "strict",
-            });
+            storeUserData(
+              {
+                accessToken: access_token,
+                userRole: role,
+                roleId: roleId,
+                username: name,
+                userId: userId,
+              },
+              setRoleId,
+              setUserId,
+              setUsername
+            );
 
             const roleToRoute: { [key: string]: string } = {
               "finance manager": "/dashboard/finance-dashboard",
@@ -343,7 +364,8 @@ const Login: React.FC = () => {
 
             const route = roleToRoute[role];
             if (route) {
-              navigate(route);
+              setIsAuthenticated(true);
+              navigate(route, { replace: true });
             } else {
               navigate("/login");
             }

@@ -20,6 +20,14 @@ export const CREATE_SESSION_API = `${BASE_URL}/trainer/create-session`;
 
 export const CHECK_AVAILABILITY_API = `${BASE_URL}/trainer/availability`;
 
-export const GET_CLIENTS_OF_TRAINER = `${BASE_URL}/trainer/clients`;
+export const NOTIFICATION_API = `${BASE_URL}/notifications`;
 
-export const GET_TRAINER_SCHEDULE = `${BASE_URL}/trainer/schedules`;
+export const getClientsApi = (trainerId: number | null) => {
+  return `${BASE_URL}/trainer/${trainerId}/clients`;
+};
+
+export const getTrainerScheduleApi = (trainerId: number | null) => {
+  return `${BASE_URL}/trainer/${trainerId}/schedules`;
+};
+
+export const GET_SESSION_TYPES = `${BASE_URL}/session-types`;

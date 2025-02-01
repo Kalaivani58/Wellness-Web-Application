@@ -8,6 +8,10 @@ import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
 import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard";
 import * as API from "./constants/Api";
 import { apiGet } from "./services/ApiServices";
+import CalendarPage from "./pages/Dashboard/Trainer/CalendarPage/CalendarPage";
+import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
+import { storeUserData } from "./utils/AuthDataUtils";
+import { useUserContext } from "./context/UserContext";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
@@ -17,17 +21,26 @@ const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
 };
 
 const AppRoutes: React.FC = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-  const [userRole, setUserRole] = useState<string | null>(null);
+  const [userRole, setUserRole] = useState<string | undefined>(undefined);
   const navigate = useNavigate();
   const location = useLocation();
+  const {
+    setUserId,
+    setUsername,
+    setRoleId,
+    setIsAuthenticated,
+    isAuthenticated,
+    hasLoggedOut,
+    setHasLoggedOut,
+  } = useUserContext();
 
   useEffect(() => {
     const publicPages = ["/terms-of-service", "/privacy-policy"];
 
-    const checkAndNavigate = async () => {
+    const checkAndNavigate = () => {
       const token = Cookies.get("access_token");
       const role = Cookies.get("user_role");
+      setUserRole(role);
 
       if (!token || !role) {
         setIsAuthenticated(false);
@@ -37,38 +50,72 @@ const AppRoutes: React.FC = () => {
         return;
       }
 
-      try {
-        if (!isAuthenticated) {
-          await apiGet(API.VERIFY_TOKEN_API);
-          setUserRole(role);
-          setIsAuthenticated(true);
-        }
+      if (isAuthenticated && !!userRole && !hasLoggedOut) {
+        setHasLoggedOut(true);
 
-        if (!publicPages.includes(location.pathname)) {
-          const roleToRoute: { [key: string]: string } = {
-            "finance manager": "/dashboard/finance-dashboard",
-            "center manager": "/dashboard/center-manager-dashboard",
-            fom: "/dashboard/fom-dashboard",
-            admin: "/dashboard/admin-dashboard",
-            owner: "/dashboard/owner-dashboard",
-            trainer: "/dashboard/trainer-dashboard",
-          };
+        const roleToRoute: { [key: string]: string } = {
+          "finance manager": "/dashboard/finance-dashboard",
+          "center manager": "/dashboard/center-manager-dashboard",
+          fom: "/dashboard/fom-dashboard",
+          admin: "/dashboard/admin-dashboard",
+          owner: "/dashboard/owner-dashboard",
+          trainer: "/dashboard/trainer-dashboard",
+        };
 
-          const route = roleToRoute[role];
-          if (route && location.pathname !== route) {
-            navigate(route, { replace: true });
-          }
+        const route = roleToRoute[userRole];
+        if (route && location.pathname !== route) {
+          navigate(route, { replace: true });
         }
-      } catch {
-        setIsAuthenticated(false);
-        if (!publicPages.includes(location.pathname)) {
-          navigate("/login", { replace: true });
-        }
+      }
+
+      if (isAuthenticated === null && !hasLoggedOut) {
+        setHasLoggedOut(true);
+        apiGet(API.VERIFY_TOKEN_API)
+          .then((response) => {
+            if (response?.status?.code === 1000) {
+              const { role: userRole, roleId, name, id } = response?.data || {};
+              setUserRole(userRole);
+              setIsAuthenticated(true);
+
+              storeUserData(
+                {
+                  roleId: roleId,
+                  username: name,
+                  userId: id,
+                },
+                setRoleId,
+                setUserId,
+                setUsername
+              );
+
+              const roleToRoute: { [key: string]: string } = {
+                "finance manager": "/dashboard/finance-dashboard",
+                "center manager": "/dashboard/center-manager-dashboard",
+                fom: "/dashboard/fom-dashboard",
+                admin: "/dashboard/admin-dashboard",
+                owner: "/dashboard/owner-dashboard",
+                trainer: "/dashboard/trainer-dashboard",
+              };
+
+              const route = roleToRoute[userRole];
+              if (route && location.pathname !== route) {
+                navigate(route, { replace: true });
+              }
+            } else {
+              throw new Error("Token verification failed");
+            }
+          })
+          .catch(() => {
+            setIsAuthenticated(false);
+            if (!publicPages.includes(location.pathname)) {
+              navigate("/login", { replace: true });
+            }
+          });
       }
     };
 
     checkAndNavigate();
-  }, [location.pathname, navigate]);
+  }, [location.pathname, isAuthenticated, navigate, userRole]);
 
   if (isAuthenticated === null) {
     return <div>Loading...</div>;
@@ -91,15 +138,19 @@ const AppRoutes: React.FC = () => {
         }
       >
         <Route
-          path="trainer-dashboard"
+          path="trainer-dashboard/*"
           element={
-            userRole === "trainer" && isAuthenticated ? (
+            userRole === "trainer" ? (
               <TrainerDashboard />
             ) : (
               <Navigate to="/login" />
             )
           }
-        ></Route>
+        >
+          <Route index element={<Navigate to="view-schedule" replace />} />
+          <Route path="view-schedule" element={<CalendarPage />} />
+          <Route path="create-session" element={<CreateSession />} />
+        </Route>
       </Route>
     </Routes>
   );

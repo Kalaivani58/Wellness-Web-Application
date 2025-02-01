@@ -24,7 +24,7 @@ const apiCall = async (
   method: "get" | "post" | "put" | "delete",
   url: string,
   data?: any,
-  headers?: Record<string, string | null>
+  headers?: Record<string, string | number | null | (string | number)[]>
 ): Promise<any> => {
   const token = Cookies.get("access_token") || null;
 
@@ -55,7 +55,7 @@ const apiCall = async (
 
 export const apiGet = (
   url: string,
-  headers?: Record<string, string | null>
+  headers?: Record<string, string | number | null | (string | number)[]>,
 ): Promise<any> => apiCall("get", url, undefined, headers);
 
 export const apiPost = (

@@ -1,14 +1,9 @@
+import dayjs, { Dayjs } from "dayjs";
+
 export const convertTimeToDate = (time: string): Date => {
-  const [hourMinute, meridian] = time.split(" ");
-  const [hour, minute] = hourMinute.split(":").map(Number);
-  const adjustedHour =
-    meridian.toLocaleUpperCase() === "PM" && hour !== 12
-      ? hour + 12
-      : hour === 12 && meridian.toLocaleUpperCase() === "AM"
-      ? 0
-      : hour;
+  const [hour, minute] = time.split(":").map(Number);
   const date = new Date();
-  date.setHours(adjustedHour, minute, 0, 0);
+  date.setHours(hour, minute, 0, 0);
   return date;
 };
 
@@ -20,11 +15,11 @@ export const formatTimeFromDate = (date: Date): string => {
 };
 
 export const formatTimeFromValues = (hours: number, minutes: number) => {
-  const period = hours >= 12 ? "PM" : "AM";
-  const adjustedHours = hours % 12 || 12;
-  return `${adjustedHours.toString().padStart(2, "0")}:${minutes
+  const timePeriod = hours >= 12 ? "PM" : "AM";
+  const formattedHours = hours % 12 || 12;
+  return `${formattedHours.toString().padStart(2, "0")}:${minutes
     .toString()
-    .padStart(2, "0")} ${period}`;
+    .padStart(2, "0")} ${timePeriod}`;
 };
 
 export const formatTimeForTimer = (seconds: number) => {
@@ -36,24 +31,32 @@ export const formatTimeForTimer = (seconds: number) => {
   )} s`;
 };
 
-export const convertToTimestamp = (date: string, time: string) => {
-  const dateParts = date.split("-");
-  const year = parseInt(dateParts[0], 10);
-  const month = parseInt(dateParts[1], 10) - 1;
-  const day = parseInt(dateParts[2], 10);
+export const convertToTimestamp = (
+  date: string | Dayjs,
+  time: string
+): number => {
+  const parsedDate = dayjs(date);
 
-  const [timeString, period] = time.split(" ");
-  const [hours, minutes] = timeString.split(":").map(Number);
+  const parsedTime = dayjs(time, "h:mm A");
 
-  let convertedHours = hours;
-  if (period === "PM" && convertedHours !== 12) convertedHours += 12;
-  if (period === "AM" && convertedHours === 12) convertedHours = 0;
+  const combinedDateTime = parsedDate
+    .set("hour", parsedTime.hour())
+    .set("minute", parsedTime.minute());
+  const timestamp = combinedDateTime
+    .add(combinedDateTime.utcOffset(), "minute")
+    .utc()
+    .unix();
 
-  const combinedDate = new Date(
-    Date.UTC(year, month, day, convertedHours, minutes)
-  );
+  return timestamp;
+};
 
-  return combinedDate.toISOString();
+export const convertDayjsToTimestamp = (date: Dayjs): number => {
+  const startOfDayInUtc = date
+    .add(date.utcOffset(), "minute")
+    .utc()
+    .startOf("day");
+  const timestamp = startOfDayInUtc.unix();
+  return timestamp;
 };
 
 export const parseTimeStamp = (timestamp: string) => {
@@ -62,3 +65,18 @@ export const parseTimeStamp = (timestamp: string) => {
   const minutes = date.getUTCMinutes();
   return [hours, minutes];
 };
+
+export const parseAndFormatUTCDateTime = (timestamp: number) => {
+  const date = new Date(timestamp * 1000); 
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0"); 
+  const year = date.getUTCFullYear();
+  const hours = String(date.getUTCHours()).padStart(2, "0");
+  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
+
+  return {
+    date: `${day}/${month}/${year}`,
+    time: `${hours}:${minutes}`, 
+  };
+};
+
