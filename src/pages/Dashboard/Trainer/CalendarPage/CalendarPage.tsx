@@ -466,8 +466,8 @@ const CalendarPage: React.FC = () => {
 
             <Button
               variant="contained"
-              color="secondary"
               onClick={handleCreateClick}
+              sx={{backgroundColor:"#dc362e"}}
             >
               Create
             </Button>

@@ -203,7 +203,6 @@ const Sidebar: React.FC<SidebarProps> = ({
         </List>
         <Button
           variant="contained"
-          color="secondary"
           onClick={handleLogout}
           className="logout-button"
           endIcon={<Logout />}
@@ -233,7 +232,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </Button>
           <Button
             onClick={handleConfirmLogout}
-            color="secondary"
+            sx={{backgroundColor:"#dc362e"}}
             variant="contained"
           >
             Logout

@@ -1,4 +1,6 @@
-export const BASE_URL = "http://127.0.0.1:8000";
+// export const BASE_URL = "http://127.0.0.1:8000";
+
+export const BASE_URL = "https://lkw8xdxb-8000.inc1.devtunnels.ms";
 
 export const GENERATE_QR_API = `${BASE_URL}/generate-qr`;
 
@@ -31,3 +33,15 @@ export const getTrainerScheduleApi = (trainerId: number | null) => {
 };
 
 export const GET_SESSION_TYPES = `${BASE_URL}/session-types`;
+
+export const GET_WORKOUT_SUB_CATEGORIES = `${BASE_URL}/library/sub-categories`;
+
+export const WORKOUT_API = `${BASE_URL}/library/workouts`;
+
+export const GET_WORKOUT_INFO_API = `${BASE_URL}/library/workouts/details`;
+
+export const DELETE_WORKOUT_API = `${BASE_URL}/library/workouts/delete`;
+
+export const CREATE_WORKOUT_API = `${BASE_URL}/library/workouts/upload`;
+
+export const UPDATE_WORKOUT_API = `${BASE_URL}/library/workouts/edit`;

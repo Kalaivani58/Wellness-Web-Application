@@ -548,15 +548,15 @@ const CreateSession: React.FC = () => {
             variant="contained"
             className="button"
             onClick={handleCancelClick}
-            sx={{ backgroundColor: "#f9f9f9", color: "#b91422" }}
+            sx={{ backgroundColor: "#f9f9f9", color: "#dc362e" }}
           >
             Cancel
           </Button>
           <Button
             type="submit"
             variant="contained"
-            color="secondary"
             className="button"
+            sx={{backgroundColor:"#dc362e"}}
             onClick={handleSubmit}
           >
             Create
@@ -577,9 +577,8 @@ const CreateSession: React.FC = () => {
               </Button>
               <Button
                 onClick={handleConfirmCancel}
-                color="secondary"
                 variant="contained"
-                sx={{ marginBottom: "1rem", marginRight: "0.5rem" }}
+                sx={{ marginBottom: "1rem", marginRight: "0.5rem", backgroundColor:"#dc362e" }}
               >
                 Yes, sure
               </Button>

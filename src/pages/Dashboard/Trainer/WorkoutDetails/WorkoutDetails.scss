@@ -1,0 +1,53 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.dialog-header {
+  position: relative;
+  @include flexBox($align-items: center, $justify-content: flex-end);
+  .icon-buttons {
+    border-radius: 0.5rem;
+    padding: 0.32rem;
+    &:hover {
+      background-color: $mui-secondary;
+      border-radius: 0.5rem;
+      .icon {
+        color: $mui-white;
+      }
+    }
+    .icon {
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+  }
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  .table-row {
+    .row-label {
+      font-weight: bold;
+      padding: 0.375rem 1rem 0.375rem 0;
+      width: 40%;
+      border-bottom: none;
+    }
+
+    .row-value {
+      padding: 0.375rem 0;
+      border-bottom: none;
+    }
+  }
+}
+
+.instructions-container {
+  max-height: 100px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  margin-top: 0.7rem;
+
+  .instruction-item {
+    margin-bottom: 1rem;
+    font-size: 0.94rem;
+  }
+}

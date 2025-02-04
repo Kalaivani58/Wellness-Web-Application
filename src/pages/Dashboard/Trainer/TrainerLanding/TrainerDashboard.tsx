@@ -54,8 +54,8 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
       onClick: () => setActiveContent(ActiveContent.RESOURCES),
       subItems: [
         {
-          label: "Upcoming Sessions",
-          onClick: () => setActiveContent(ActiveContent.UPCOMING_SESSIONS),
+          label: "Workout Library",
+          onClick: () => navigate("workout-library"),
         },
         {
           label: "Completed Sessions",

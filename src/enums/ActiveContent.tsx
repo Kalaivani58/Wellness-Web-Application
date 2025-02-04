@@ -4,6 +4,7 @@ export enum ActiveContent {
   MY_SCHEDULE = "my schedule",
   SETTINGS = "settings",
   RESOURCES = "resources",
+  WORKOUT_LIBRARY = "workout library",
   UPCOMING_SESSIONS = "upcoming sessions",
   COMPLETED_SESSIONS = "completed sessions",
 }

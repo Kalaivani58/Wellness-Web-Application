@@ -10,6 +10,7 @@ import * as API from "./constants/Api";
 import { apiGet } from "./services/ApiServices";
 import CalendarPage from "./pages/Dashboard/Trainer/CalendarPage/CalendarPage";
 import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
+import WorkoutLibrary from "./pages/Dashboard/Trainer/WorkoutLibrary/WorkoutLibrary";
 import { storeUserData } from "./utils/AuthDataUtils";
 import { useUserContext } from "./context/UserContext";
 
@@ -127,6 +128,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      {/* <Route path="/dashboard/trainer-dashboard/workout-library" element={<WorkoutLibrary />} /> */}
 
       <Route
         path="/dashboard"
@@ -150,6 +152,7 @@ const AppRoutes: React.FC = () => {
           <Route index element={<Navigate to="view-schedule" replace />} />
           <Route path="view-schedule" element={<CalendarPage />} />
           <Route path="create-session" element={<CreateSession />} />
+          <Route path="workout-library" element={<WorkoutLibrary />} />
         </Route>
       </Route>
     </Routes>

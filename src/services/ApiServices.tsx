@@ -63,11 +63,13 @@ export const apiPost = (
   data: any,
   headers?: Record<string, string | null>
 ): Promise<any> => apiCall("post", url, data, headers);
+
 export const apiPut = (
   url: string,
   data: any,
   headers?: Record<string, string | null>
 ): Promise<any> => apiCall("put", url, data, headers);
+
 export const apiDelete = (
   url: string,
   headers?: Record<string, string | null>
