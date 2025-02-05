@@ -22,22 +22,26 @@ import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import * as API from "../../../../constants/api";
 import "./WorkoutDetails.scss";
+import SpinningLoader from "../../../../components/SpinningLoader/SpinningLoader";
 
 interface WorkoutDetailsProps {
   open: boolean;
   onClose: () => void;
   workoutId: number | null;
-  onEdit: (workoutDetails: {
-    id: number;
-    name: string;
-    categoryId: number;
-    subcategoryId: number;
-    levelId: number;
-    caloriesBurnt: number;
-    description: string;
-    fileUrl: string;
-    musclesTargeted: string[];
-  }) => void;
+  onEdit: (
+    workoutDetails: {
+      id: number;
+      name: string;
+      categoryId: number;
+      subcategoryId: number;
+      levelId: number;
+      caloriesBurnt: number;
+      description: string;
+      fileUrl: string;
+      musclesTargeted: string[];
+    },
+    callback: () => void
+  ) => void;
   onDelete: () => void;
 }
 
@@ -75,6 +79,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
     isCreator: false,
   });
   const [loading, setLoading] = useState(false);
+  const [isDeleteLoading, setIsDeleteLoading] = useState(false);
   const [openConfirm, setOpenConfirm] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
@@ -101,6 +106,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
   };
 
   const handleConfirmDelete = () => {
+    setIsDeleteLoading(true);
     if (!workoutId) {
       showAlert("Invalid workout ID.", "error");
       return;
@@ -122,6 +128,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
         showAlert("Failed to delete workout. Please try again.", "error");
       })
       .finally(() => {
+        setIsDeleteLoading(false);
         setOpenConfirm(false);
       });
   };
@@ -160,7 +167,6 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
 
   useEffect(() => {
     if (workoutId) {
-      console.log(refreshTrigger);
       setLoading(true);
       fetchWorkoutDetails();
     }
@@ -179,8 +185,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           <Tooltip title="Edit">
             <IconButton
               onClick={() => {
-                onEdit(workout);
-                refreshWorkoutDetails();
+                onEdit(workout, refreshWorkoutDetails);
               }}
               className="icon-buttons"
             >
@@ -201,11 +206,27 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           </Tooltip>
 
           <Dialog open={openConfirm} onClose={() => setOpenConfirm(false)}>
-            <DialogTitle>Delete Workout</DialogTitle>
+            <DialogTitle>
+              Delete Workout
+              <IconButton
+                edge="end"
+                onClick={() => setOpenConfirm(false)}
+                aria-label="close"
+                sx={{
+                  position: "absolute",
+                  right: 15,
+                  top: 5,
+                }}
+              >
+                <Close />
+              </IconButton>
+            </DialogTitle>
             <DialogContent>
               Are you sure you want to delete this workout?
             </DialogContent>
-            <DialogActions>
+            <DialogActions
+              sx={{ marginBottom: "0.5rem", marginRight: "0.5rem" }}
+            >
               <Button
                 onClick={() => setOpenConfirm(false)}
                 color="primary"
@@ -227,7 +248,9 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
 
         <DialogContent>
           {loading ? (
-            <CircularProgress />
+            <Box mt={10} mb={10}>
+              <SpinningLoader />
+            </Box>
           ) : workout ? (
             <Grid container spacing={3}>
               <Grid size={{ sm: 7.6 }}>
@@ -304,7 +327,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
                     sx={{ paddingLeft: 2 }}
                   >
                     {workout.description
-                      .split(". ")
+                      .split(".")
                       .filter((sentence) => sentence.trim().length > 0)
                       .map((sentence, index) => (
                         <Typography
@@ -324,6 +347,23 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           )}
         </DialogContent>
       </Dialog>
+      {isDeleteLoading && (
+        <Box
+          sx={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 2700,
+          }}
+        >
+          <SpinningLoader />
+        </Box>
+      )}
     </Box>
   );
 };

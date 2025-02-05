@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   AppBar,
   Tabs,
@@ -28,18 +28,23 @@ import Grid from "@mui/material/Grid2";
 import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import Loader from "../../../../components/Loader/Loader";
 import "./WorkoutLibrary.scss";
+import { useDebounce } from "use-debounce";
 
 const WorkoutLibrary: React.FC = () => {
+  const [editCallback, setEditCallback] = useState<(() => void) | null>(null);
   const [workoutDetails, setWorkoutDetails] = useState(undefined);
   const [loading, setLoading] = useState(false);
+  const [isWorkoutAvailable, setIsWorkoutAvailable] = useState(true);
   const [activeTab, setActiveTab] = useState(1);
   const [search, setSearch] = useState("");
+  const [debouncedSearch] = useDebounce(search, 500);
   const { subcategories, setSubcategories, levelOptions, categoryOptions } =
     useWorkoutContext();
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
     []
   );
+  const isFirstRender = useRef(true);
   const [workouts, setWorkouts] = useState<
     {
       id: number;
@@ -80,6 +85,14 @@ const WorkoutLibrary: React.FC = () => {
     fetchWorkouts(activeTab, [], []);
   }, []);
 
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    fetchSearchedWorkouts(debouncedSearch, activeTab);
+  }, [debouncedSearch, activeTab]);
+
   const fetchSubcategories = () => {
     apiGet(API.GET_WORKOUT_SUB_CATEGORIES)
       .then((response) => {
@@ -117,6 +130,7 @@ const WorkoutLibrary: React.FC = () => {
     levelIds: number[]
   ) => {
     setLoading(true);
+    setIsWorkoutAvailable(true);
     const filters = {
       categoryId: categoryId,
       subcategoryIds: subcategoryIds,
@@ -147,13 +161,19 @@ const WorkoutLibrary: React.FC = () => {
             setWorkouts(workouts);
           } else {
             setWorkouts([]);
-            showAlert("No workouts found.", "info");
+            setIsWorkoutAvailable(false);
           }
         } else {
-          showAlert(
-            message || "An unknown error occurred. Please try again later.",
-            "error"
-          );
+          if (statusCode === 4002) {
+            setWorkouts([]);
+            setIsWorkoutAvailable(false);
+          } else {
+            setWorkouts([]);
+            showAlert(
+              message || "An unknown error occurred. Please try again later.",
+              "error"
+            );
+          }
         }
       })
       .catch(() => {
@@ -164,6 +184,48 @@ const WorkoutLibrary: React.FC = () => {
       })
       .finally(() => {
         setLoading(false);
+      });
+  };
+
+  const fetchSearchedWorkouts = (searchQuery: string, categoryId: number) => {
+    setIsWorkoutAvailable(true);
+    const url = `${API.SEARCH_WORKOUT_API}?search_query=${encodeURIComponent(
+      searchQuery
+    )}&categoryId=${categoryId}`;
+    apiGet(url, {
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    })
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const workouts = response?.data?.workouts || [];
+          if (workouts.length) {
+            setWorkouts(workouts);
+          } else {
+            setWorkouts([]);
+            setIsWorkoutAvailable(false);
+          }
+        } else {
+          if (statusCode === 4002) {
+            setWorkouts([]);
+            setIsWorkoutAvailable(false);
+          } else {
+            setWorkouts([]);
+            showAlert(
+              message || "An unknown error occurred. Please try again later.",
+              "error"
+            );
+          }
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Failed to fetch workouts. Please check your connection.",
+          "error"
+        );
       });
   };
 
@@ -190,21 +252,26 @@ const WorkoutLibrary: React.FC = () => {
     setOpenDetails(true);
   };
 
-  const handleEditWorkout = (workoutDetails) => {
+  const handleEditWorkout = (workoutDetails, callback) => {
     setOpenDetails(false);
     setWorkoutDetails(workoutDetails);
     setAddNewWorkout(true);
+
+    if (callback && typeof callback === "function") {
+      setEditCallback(() => callback);
+    }
   };
 
   const handleDeleteWorkout = () => {
     setOpenDetails(false);
     fetchWorkouts(activeTab, selectedSubcategories, selectedLevels);
-  }
+  };
 
-  const handleCreateWorkout = (workoutId : number) => {
-    fetchWorkouts(activeTab,selectedSubcategories,selectedLevels);
+  const handleCreateWorkout = (workoutId: number) => {
+    fetchWorkouts(activeTab, selectedSubcategories, selectedLevels);
+    editCallback();
     handleOpenDetails(workoutId);
-  }
+  };
 
   return (
     <Box className="workout-library-container">
@@ -261,6 +328,7 @@ const WorkoutLibrary: React.FC = () => {
             variant="outlined"
             size="small"
             fullWidth
+            autoComplete="off"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="search-input"
@@ -360,7 +428,7 @@ const WorkoutLibrary: React.FC = () => {
                 setAddNewWorkout(false);
                 setWorkoutDetails(undefined);
               }}
-              onCreate = {handleCreateWorkout}
+              onCreate={handleCreateWorkout}
               activeTab={activeTab}
               workoutDetails={workoutDetails}
             />
@@ -377,6 +445,19 @@ const WorkoutLibrary: React.FC = () => {
         {loading ? (
           <Box className="loading-container">
             <Loader />
+          </Box>
+        ) : !isWorkoutAvailable ? (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "50vh",
+            }}
+          >
+            <Typography variant="h6" color="textSecondary">
+              No workouts available.
+            </Typography>
           </Box>
         ) : (
           <Grid container spacing={3}>
@@ -395,8 +476,7 @@ const WorkoutLibrary: React.FC = () => {
                           src={workout.fileUrl}
                           controls
                           width="100%"
-                          height="90%"
-                          mt={1.5}
+                          height="100%"
                           sx={{ borderRadius: 2, objectFit: "cover" }}
                         />
                       ) : (
@@ -415,7 +495,7 @@ const WorkoutLibrary: React.FC = () => {
           onClose={() => setOpenDetails(false)}
           workoutId={selectedWorkoutId}
           onEdit={handleEditWorkout}
-          onDelete = {handleDeleteWorkout}
+          onDelete={handleDeleteWorkout}
         />
       </Box>
     </Box>

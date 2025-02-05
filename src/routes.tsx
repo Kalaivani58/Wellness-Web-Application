@@ -99,7 +99,6 @@ const AppRoutes: React.FC = () => {
               };
 
               const expectedRoute = roleToRoute[userRole];
-              console.log(expectedRoute, location.pathname);
               if (
                 expectedRoute &&
                 !location.pathname.startsWith(expectedRoute)

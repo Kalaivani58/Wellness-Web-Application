@@ -24,6 +24,7 @@ import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { apiPost, apiPut } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import "./NewWorkout.scss";
+import SpinningLoader from "../../../../components/SpinningLoader/SpinningLoader";
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(-10px); }
@@ -68,6 +69,7 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { subcategories, levelOptions } = useWorkoutContext();
   const [editingMode, setEditingMode] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const selectedSubcategory = subcategories.find(
     (subcategory) => subcategory.id === subcategoryId
   );
@@ -190,7 +192,8 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
           error.message || "Failed to update workout. Please try again.",
           "error"
         );
-      });
+      })
+      .finally(() => setIsLoading(false));
   };
 
   const createWorkout = () => {
@@ -228,14 +231,17 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
           error.message || "Failed to upload workout. Please try again.",
           "error"
         );
-      });
+      })
+      .finally(() => setIsLoading(false));
   };
 
   const handleSubmit = () => {
     if (validateForm()) {
       if (editingMode) {
+        setIsLoading(true);
         updateWorkout();
       } else {
+        setIsLoading(true);
         createWorkout();
       }
     }
@@ -335,6 +341,7 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
                 label="Workout Name"
                 fullWidth
                 value={workoutName}
+                autoComplete="off"
                 onChange={(e) => {
                   setWorkoutName(e.target.value);
                   setErrors((prevErrors) => ({
@@ -424,13 +431,16 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
                   <FormHelperText>{errors.level}</FormHelperText>
                 )}
               </FormControl>
+
               <TextField
                 label="Calories Burnt"
-                type="number"
+                type="text"
                 fullWidth
+                autoComplete="off"
                 value={calories}
                 onChange={(e) => {
-                  setCalories(Number(e.target.value));
+                  const numericValue = e.target.value.replace(/[^0-9]/g, "");
+                  setCalories(Number(numericValue));
                   setErrors((prevErrors) => ({
                     ...prevErrors,
                     calories: "",
@@ -439,6 +449,11 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
                 error={!!errors.calories}
                 helperText={errors.calories}
                 required
+                slotProps={{
+                  htmlInput: {
+                    pattern: "^[0-9]*$", // Regex pattern to allow only numbers (positive integers)
+                  },
+                }}
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "0.5rem",
@@ -451,6 +466,7 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
                 multiline
                 rows={4}
                 fullWidth
+                autoComplete="off"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 sx={{
@@ -469,7 +485,7 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
         </DialogContent>
         <DialogActions sx={{ padding: "1rem 1.5rem", gap: "1rem" }}>
           <Button onClick={onClose} variant="outlined" sx={{ borderRadius: 2 }}>
-            {editingMode ? "Discard" : "Cancel"}
+            Cancel
           </Button>
           <Button
             onClick={handleSubmit}
@@ -482,6 +498,24 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
             {editingMode ? "Update" : "Create"}
           </Button>
         </DialogActions>
+
+        {isLoading && (
+          <Box
+            sx={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              width: "100vw",
+              height: "100vh",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              zIndex: 1400,
+            }}
+          >
+            <SpinningLoader />
+          </Box>
+        )}
       </Dialog>
     </Box>
   );
