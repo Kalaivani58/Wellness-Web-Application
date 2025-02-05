@@ -38,9 +38,8 @@ interface WorkoutDetailsProps {
     fileUrl: string;
     musclesTargeted: string[];
   }) => void;
-  onDelete: () => void; 
+  onDelete: () => void;
 }
-
 
 const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
   open,
@@ -90,6 +89,11 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
+  };
+
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const refreshWorkoutDetails = () => {
+    setRefreshTrigger((prev) => prev + 1);
   };
 
   const handleDeleteClick = () => {
@@ -156,10 +160,11 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
 
   useEffect(() => {
     if (workoutId) {
+      console.log(refreshTrigger);
       setLoading(true);
       fetchWorkoutDetails();
     }
-  }, []);
+  }, [workoutId, refreshTrigger]);
 
   return (
     <Box>
@@ -173,7 +178,10 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
         <DialogTitle className="dialog-header" sx={{ padding: "2px" }}>
           <Tooltip title="Edit">
             <IconButton
-              onClick={() => {onEdit(workout)}}
+              onClick={() => {
+                onEdit(workout);
+                refreshWorkoutDetails();
+              }}
               className="icon-buttons"
             >
               <Edit className="icon" />

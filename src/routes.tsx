@@ -98,9 +98,13 @@ const AppRoutes: React.FC = () => {
                 trainer: "/dashboard/trainer-dashboard",
               };
 
-              const route = roleToRoute[userRole];
-              if (route && location.pathname !== route) {
-                navigate(route, { replace: true });
+              const expectedRoute = roleToRoute[userRole];
+              console.log(expectedRoute, location.pathname);
+              if (
+                expectedRoute &&
+                !location.pathname.startsWith(expectedRoute)
+              ) {
+                navigate(expectedRoute, { replace: true });
               }
             } else {
               throw new Error("Token verification failed");
@@ -128,7 +132,6 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      {/* <Route path="/dashboard/trainer-dashboard/workout-library" element={<WorkoutLibrary />} /> */}
 
       <Route
         path="/dashboard"
@@ -149,10 +152,10 @@ const AppRoutes: React.FC = () => {
             )
           }
         >
-          <Route index element={<Navigate to="view-schedule" replace />} />
           <Route path="view-schedule" element={<CalendarPage />} />
           <Route path="create-session" element={<CreateSession />} />
           <Route path="workout-library" element={<WorkoutLibrary />} />
+          <Route path="" element={<Navigate to="view-schedule" replace />} />
         </Route>
       </Route>
     </Routes>
