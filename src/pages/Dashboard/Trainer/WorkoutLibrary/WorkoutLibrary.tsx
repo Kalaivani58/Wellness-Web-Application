@@ -97,7 +97,7 @@ const WorkoutLibrary: React.FC = () => {
       return;
     }
     fetchSearchedWorkouts(debouncedSearch, activeTab);
-  }, [debouncedSearch, activeTab]);
+  }, [debouncedSearch]);
 
   const fetchSubcategories = () => {
     apiGet(API.GET_WORKOUT_SUB_CATEGORIES)
