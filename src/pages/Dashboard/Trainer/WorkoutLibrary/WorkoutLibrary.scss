@@ -85,9 +85,18 @@
   }
 
   .card-content {
-    .workout-title {
-      font-size: 1.2rem;
-      font-weight: 600;
+    .card-title {
+      @include flexBox($align-items: center, $justify-content: space-between);
+
+      .workout-level{
+        @include flexBox($align-items: center, $gap: 0.25rem);
+
+        .level-indicator{
+          width: 0.5rem;
+          height: 0.5rem;
+          border-radius: 0.5rem;
+        }
+      }
     }
 
     .workout-preview {
@@ -97,6 +106,18 @@
       @include flexBox($align-items: center, $justify-content: center);
       border-radius: 0.5rem;
       box-shadow: 0.063rem 0.063rem 0.313rem $mui-shadow-grey;
+
+      .workout-video{
+        width: 100%;
+        height: 100%;
+        border-radius: 0.5rem;
+        object-fit: cover;
+      }
+
+      .workout-svg{
+        @include flexBox($gap:2rem , $justify-content: center);
+        height: 8.2rem;
+      }
     }
   }
 }

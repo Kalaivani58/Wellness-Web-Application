@@ -29,6 +29,14 @@ import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import Loader from "../../../../components/Loader/Loader";
 import "./WorkoutLibrary.scss";
 import { useDebounce } from "use-debounce";
+import PTMaleBackSvg from "../../../../components/Svg/PTMaleSvg/PTMaleBackSvg";
+import PTMaleFrontSvg from "../../../../components/Svg/PTMaleSvg/PTMaleFrontSvg";
+
+type Muscle = {
+  id: string[];
+  name: string;
+  benefit: string;
+};
 
 const WorkoutLibrary: React.FC = () => {
   const [editCallback, setEditCallback] = useState<(() => void) | null>(null);
@@ -38,8 +46,12 @@ const WorkoutLibrary: React.FC = () => {
   const [activeTab, setActiveTab] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebounce(search, 500);
-  const { subcategories, setSubcategories, levelOptions, categoryOptions } =
-    useWorkoutContext();
+  const {
+    subcategories,
+    setSubcategories,
+    levelOptions,
+    categoryOptions,
+  } = useWorkoutContext();
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
     []
@@ -49,15 +61,9 @@ const WorkoutLibrary: React.FC = () => {
     {
       id: number;
       name: string;
-      categoryId: number;
-      subcategoryId: number;
       levelId: number;
-      caloriesBurnt: number;
-      description: string;
       fileUrl: string;
-      musclesTargeted: string[];
-      createdBy: string;
-      isCreator: boolean;
+      musclesTargeted: Muscle[];
     }[]
   >([]);
   const [addNewWorkout, setAddNewWorkout] = useState(false);
@@ -146,15 +152,9 @@ const WorkoutLibrary: React.FC = () => {
           const workouts: {
             id: number;
             name: string;
-            categoryId: number;
-            subcategoryId: number;
             levelId: number;
-            caloriesBurnt: number;
-            description: string;
             fileUrl: string;
-            musclesTargeted: string[];
-            createdBy: string;
-            isCreator: boolean;
+            musclesTargeted: Muscle[];
           }[] = response?.data?.workouts || [];
 
           if (workouts.length) {
@@ -271,6 +271,29 @@ const WorkoutLibrary: React.FC = () => {
     fetchWorkouts(activeTab, selectedSubcategories, selectedLevels);
     editCallback();
     handleOpenDetails(workoutId);
+  };
+
+  const getClickedPaths = (
+    musclesTargeted: string | Muscle[]
+  ): Record<string, boolean> => {
+    try {
+      const parsedMuscles: Muscle[] =
+        typeof musclesTargeted === "string"
+          ? JSON.parse(musclesTargeted)
+          : musclesTargeted;
+
+      if (!Array.isArray(parsedMuscles)) {
+        return {};
+      }
+      return parsedMuscles.reduce((acc, muscle) => {
+        muscle.id.forEach((id) => {
+          acc[id] = true;
+        });
+        return acc;
+      }, {} as Record<string, boolean>);
+    } catch (error) {
+      return {};
+    }
   };
 
   return (
@@ -468,19 +491,50 @@ const WorkoutLibrary: React.FC = () => {
                   onClick={() => handleOpenDetails(workout.id)}
                 >
                   <CardContent className="card-content">
-                    <Typography variant="h6">{workout.name}</Typography>
+                    <Box className="card-title">
+                      <Typography variant="h6">{workout.name}</Typography>
+
+                      {workout.levelId &&
+                        (() => {
+                          const level = levelOptions.find(
+                            (l) => l.id === workout.levelId
+                          );
+                          return level ? (
+                            <Box className="workout-level">
+                              <Box
+                                sx={{
+                                  backgroundColor: level.color,
+                                }}
+                                className="level-indicator"
+                              />
+                              <Typography variant="body2" fontSize={12}>
+                                {level.name}
+                              </Typography>
+                            </Box>
+                          ) : null;
+                        })()}
+                    </Box>
                     <Box className="workout-preview">
                       {activeTab === 2 ? (
                         <Box
                           component="video"
                           src={workout.fileUrl}
                           controls
-                          width="100%"
-                          height="100%"
-                          sx={{ borderRadius: 2, objectFit: "cover" }}
+                          className="workout-video"
                         />
                       ) : (
-                        "3D Model Preview"
+                        <Box className="workout-svg">
+                          <PTMaleFrontSvg
+                            clickedPaths={getClickedPaths(
+                              workout.musclesTargeted
+                            )}
+                          />
+                          <PTMaleBackSvg
+                            clickedPaths={getClickedPaths(
+                              workout.musclesTargeted
+                            )}
+                          />
+                        </Box>
                       )}
                     </Box>
                   </CardContent>

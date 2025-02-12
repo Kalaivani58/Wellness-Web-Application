@@ -1,12 +1,20 @@
 @use "../../../../styles/mixins" as *;
 @use "../../../../styles/variables" as *;
 
-.dialog-header {
-  position: relative;
-  @include flexBox($align-items: center, $justify-content: flex-end);
+.dialog-title {
+  background-color: $mui-primary;
+  color: $mui-white;
+  padding: 1rem 1.5rem;
+  @include flexBox($align-items: center, $justify-content: space-between);
+
+  .MuiTypography-root {
+    font-weight: bold;
+  }
+
   .icon-buttons {
     border-radius: 0.5rem;
     padding: 0.32rem;
+    color: $mui-white;
     &:hover {
       background-color: $mui-secondary;
       border-radius: 0.5rem;
@@ -50,4 +58,56 @@
     margin-bottom: 1rem;
     font-size: 0.94rem;
   }
+}
+
+.chip-container {
+  @include flexBox($gap: 1rem);
+  flex-wrap: wrap;
+  margin-top: 1rem;
+
+  .chip {
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
+
+    &:hover {
+      transform: scale(1.1);
+      background-color: $mui-primary;
+      color: $mui-white;
+    }
+  }
+}
+
+.svg-container {
+  @include flexBox($justify-content: center, $align-items: center);
+  flex: 1;
+
+  .svg-display-box {
+    @include flexBox($justify-content: center);
+    max-height: 30rem;
+    width: 100%;
+  }
+}
+
+.dialog-actions {
+  margin-bottom: 0.5rem;
+  margin-right: 0.5rem;
+
+  button {
+    text-transform: none;
+    border-radius: 0.5rem;
+  }
+
+  .delete-workout {
+    background-color: $mui-secondary;
+  }
+}
+
+.spinning-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  @include flexBox($justify-content: center, $align-items: center);
+  z-index: 2700;
 }

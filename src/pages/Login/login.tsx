@@ -574,6 +574,7 @@ const Login: React.FC = () => {
                     <TextField
                       type="email"
                       placeholder="Enter email address"
+                      autoComplete="off"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       label="Email Address"
@@ -643,6 +644,7 @@ const Login: React.FC = () => {
                         type={showPassword ? "text" : "password"}
                         placeholder="Password"
                         value={password}
+                        autoComplete="off"
                         onChange={(e) => setPassword(e.target.value)}
                         label="Password"
                         variant="outlined"
@@ -716,6 +718,7 @@ const Login: React.FC = () => {
                         type="text"
                         placeholder="Enter OTP"
                         value={otp}
+                        autoComplete="off"
                         onChange={(e) => setOtp(e.target.value)}
                         label="OTP"
                         variant="outlined"
@@ -773,6 +776,7 @@ const Login: React.FC = () => {
                         type="email"
                         placeholder="example@gmail.com"
                         value={email}
+                        autoComplete="off"
                         onChange={(e) => setEmail(e.target.value)}
                         label="Email Address"
                         variant="outlined"
@@ -785,6 +789,7 @@ const Login: React.FC = () => {
                         type={showNewPassword ? "text" : "password"}
                         placeholder="New Password"
                         value={newPassword}
+                        autoComplete="off"
                         onChange={handlePasswordChange}
                         label="New Password"
                         variant="outlined"
@@ -817,6 +822,7 @@ const Login: React.FC = () => {
                         type={showConfirmNewPassword ? "text" : "password"}
                         placeholder="Confirm Password"
                         value={confirmNewPassword}
+                        autoComplete="off"
                         onChange={handleConfirmPasswordChange}
                         label="Confirm Password"
                         variant="outlined"

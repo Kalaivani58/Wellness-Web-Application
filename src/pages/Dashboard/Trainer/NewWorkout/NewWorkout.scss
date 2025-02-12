@@ -85,12 +85,94 @@
           margin-top: 1.25rem;
         }
       }
+
+      .svg-container {
+        @include flexBox($justify-content: center, $align-items: center);
+        flex: 1;
+
+        .svg-display-box {
+          @include flexBox($justify-content: center);
+          max-height: 30rem;
+          width: 100%;
+        }
+      }
     }
 
     .form-container {
       @include flexBox($direction: column);
       gap: 0.7rem;
       width: 50%;
+
+      .chip-container {
+        @include flexBox($gap: 1rem);
+        flex-wrap: wrap;
+
+        .chip {
+          cursor: pointer;
+          transition: transform 0.2s ease-in-out,
+            background-color 0.1s ease-in-out;
+
+          &:hover {
+            transform: scale(1.1);
+            background-color: $mui-primary;
+            color: $mui-white;
+
+            .MuiChip-deleteIcon {
+              color: white;
+              background-color: rgba(255, 255, 255, 0.2);
+              border-radius: 10rem;
+            }
+          }
+        }
+      }
     }
   }
+
+  .dialog-actions {
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+
+    button {
+      border-radius: 0.5rem;
+    }
+    .workout-create {
+      background-color: $mui-secondary;
+    }
+  }
+}
+
+.muscle-modal {
+  .muscle-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30rem;
+    background-color: $mui-white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+
+    .buttons-container {
+      @include flexBox($justify-content: flex-end, $gap: 1rem);
+      margin-top: 1.5rem;
+
+      button {
+        border-radius: 0.5rem;
+      }
+
+      .muscle-create {
+        background-color: $mui-secondary;
+      }
+    }
+  }
+}
+
+.spinning-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  @include flexBox($justify-content: center, $align-items: center);
+  z-index: 1400;
 }

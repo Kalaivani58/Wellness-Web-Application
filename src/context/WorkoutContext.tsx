@@ -10,6 +10,7 @@ interface WorkoutContextProps {
   setSubcategories: (subcategories: Subcategory[]) => void;
   levelOptions: { id: number; name: string }[];
   categoryOptions: { id: number; name: string }[];
+  workoutType: { id: number; type: string }[];
 }
 
 const WorkoutContext = createContext<WorkoutContextProps | undefined>(undefined);
@@ -18,9 +19,9 @@ export const WorkoutProvider: React.FC<{ children: ReactNode }> = ({ children })
   const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
 
   const levelOptions = [
-    { id: 1, name: "Beginner" },
-    { id: 2, name: "Intermediate" },
-    { id: 3, name: "Advanced" },
+    { id: 1, name: "Beginner", color: "red" },
+    { id: 2, name: "Intermediate", color: "yellow" },
+    { id: 3, name: "Advanced", color: "green" },
   ];
   
   const categoryOptions = [
@@ -28,8 +29,13 @@ export const WorkoutProvider: React.FC<{ children: ReactNode }> = ({ children })
     { id: 2, name: "General Training" },
   ];
 
+  const workoutType = [
+    {id : 1, type: "Primary"},
+    {id : 2, type: "Secondary"}
+  ];
+
   return (
-    <WorkoutContext.Provider value={{ subcategories, setSubcategories, levelOptions, categoryOptions }}>
+    <WorkoutContext.Provider value={{ subcategories, setSubcategories, levelOptions, categoryOptions, workoutType }}>
       {children}
     </WorkoutContext.Provider>
   );

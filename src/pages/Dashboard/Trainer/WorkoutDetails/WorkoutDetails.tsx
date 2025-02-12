@@ -7,22 +7,36 @@ import {
   Button,
   IconButton,
   Typography,
-  CircularProgress,
   Box,
   Table,
   TableBody,
   TableRow,
   TableCell,
   Tooltip,
+  Chip,
 } from "@mui/material";
 import Grid from "@mui/material/Grid2";
-import { Close, Edit, Delete } from "@mui/icons-material";
+import {
+  Close,
+  Edit,
+  Delete,
+  ArrowBackIos,
+  ArrowForwardIos,
+} from "@mui/icons-material";
 import { apiDelete, apiGet } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import * as API from "../../../../constants/api";
 import "./WorkoutDetails.scss";
 import SpinningLoader from "../../../../components/SpinningLoader/SpinningLoader";
+import PTMaleBackSvg from "../../../../components/Svg/PTMaleSvg/PTMaleBackSvg";
+import PTMaleFrontSvg from "../../../../components/Svg/PTMaleSvg/PTMaleFrontSvg";
+
+type Muscle = {
+  id: string[];
+  name: string;
+  benefit: string;
+};
 
 interface WorkoutDetailsProps {
   open: boolean;
@@ -36,9 +50,10 @@ interface WorkoutDetailsProps {
       subcategoryId: number;
       levelId: number;
       caloriesBurnt: number;
+      workoutTypeId: number;
       description: string;
       fileUrl: string;
-      musclesTargeted: string[];
+      musclesTargeted: Muscle[];
     },
     callback: () => void
   ) => void;
@@ -52,7 +67,8 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
   onEdit,
   onDelete,
 }) => {
-  const { subcategories, levelOptions, categoryOptions } = useWorkoutContext();
+  const { subcategories, levelOptions, categoryOptions, workoutType } =
+    useWorkoutContext();
   const [workout, setWorkout] = useState<{
     id: number;
     name: string;
@@ -60,9 +76,10 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
     subcategoryId: number;
     levelId: number;
     caloriesBurnt: number;
+    workoutTypeId: number;
     description: string;
     fileUrl: string;
-    musclesTargeted: string[];
+    musclesTargeted: Muscle[];
     createdBy: string;
     isCreator: boolean;
   }>({
@@ -72,6 +89,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
     subcategoryId: 0,
     levelId: 0,
     caloriesBurnt: 0,
+    workoutTypeId: 0,
     description: "",
     fileUrl: "",
     musclesTargeted: [],
@@ -94,6 +112,49 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
+  };
+
+  const clickedPaths = workout.musclesTargeted.reduce((acc, muscle) => {
+    muscle.id.forEach((muscleId) => {
+      acc[muscleId] = true;
+    });
+    return acc;
+  }, {} as Record<string, boolean>);
+
+  const [hoveredMuscleIds, setHoveredMuscleIds] = useState<string[]>([]);
+
+  const handleMouseEnter = (id: string[]) => {
+    setHoveredMuscleIds(id);
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredMuscleIds([]);
+  };
+
+  const svgs = [
+    <PTMaleFrontSvg
+      clickedPaths={clickedPaths}
+      hoveredMuscleIds={hoveredMuscleIds}
+      targetedMuscles={workout.musclesTargeted}
+    />,
+    <PTMaleBackSvg
+      clickedPaths={clickedPaths}
+      hoveredMuscleIds={hoveredMuscleIds}
+      targetedMuscles={workout.musclesTargeted}
+    />,
+  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handleNext = () => {
+    if (currentIndex < svgs.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+    }
   };
 
   const [refreshTrigger, setRefreshTrigger] = useState(0);
@@ -143,7 +204,13 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           const workoutDetails = response?.data || {};
 
           if (workoutDetails.id) {
-            setWorkout(workoutDetails);
+            setWorkout({
+              ...workoutDetails,
+              musclesTargeted:
+                typeof workoutDetails.musclesTargeted === "string"
+                  ? JSON.parse(workoutDetails.musclesTargeted)
+                  : workoutDetails.musclesTargeted,
+            });
           } else {
             showAlert("No details found for this workout.", "info");
           }
@@ -180,30 +247,33 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
-        <DialogTitle className="dialog-header" sx={{ padding: "2px" }}>
-          <Tooltip title="Edit">
-            <IconButton
-              onClick={() => {
-                onEdit(workout, refreshWorkoutDetails);
-              }}
-              className="icon-buttons"
-            >
-              <Edit className="icon" />
-            </IconButton>
-          </Tooltip>
+      <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" sx={{borderRadius:5}}>
+        <DialogTitle className="dialog-title">
+          <Typography variant="h6">Workout Details</Typography>
+          <Box>
+            <Tooltip title="Edit">
+              <IconButton
+                onClick={() => {
+                  onEdit(workout, refreshWorkoutDetails);
+                }}
+                className="icon-buttons"
+              >
+                <Edit className="icon" />
+              </IconButton>
+            </Tooltip>
 
-          <Tooltip title="Delete">
-            <IconButton onClick={handleDeleteClick} className="icon-buttons">
-              <Delete className="icon" />
-            </IconButton>
-          </Tooltip>
+            <Tooltip title="Delete">
+              <IconButton onClick={handleDeleteClick} className="icon-buttons">
+                <Delete className="icon" />
+              </IconButton>
+            </Tooltip>
 
-          <Tooltip title="Close">
-            <IconButton onClick={onClose} className="icon-buttons">
-              <Close className="icon" />
-            </IconButton>
-          </Tooltip>
+            <Tooltip title="Close">
+              <IconButton onClick={onClose} className="icon-buttons">
+                <Close className="icon" />
+              </IconButton>
+            </Tooltip>
+          </Box>
 
           <Dialog open={openConfirm} onClose={() => setOpenConfirm(false)}>
             <DialogTitle>
@@ -224,21 +294,18 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
             <DialogContent>
               Are you sure you want to delete this workout?
             </DialogContent>
-            <DialogActions
-              sx={{ marginBottom: "0.5rem", marginRight: "0.5rem" }}
-            >
+            <DialogActions className="dialog-actions">
               <Button
                 onClick={() => setOpenConfirm(false)}
                 color="primary"
                 variant="outlined"
-                sx={{ textTransform: "none" }}
               >
                 Cancel
               </Button>
               <Button
                 onClick={handleConfirmDelete}
-                sx={{ backgroundColor: "#dc362e", textTransform: "none" }}
                 variant="contained"
+                className="delete-workout"
               >
                 Delete
               </Button>
@@ -246,26 +313,48 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           </Dialog>
         </DialogTitle>
 
-        <DialogContent>
+        <DialogContent sx={{mt:1}}>
           {loading ? (
             <Box mt={10} mb={10}>
               <SpinningLoader />
             </Box>
           ) : workout ? (
             <Grid container spacing={3}>
-              <Grid size={{ sm: 7.6 }}>
-                <Box
-                  component="video"
-                  src={workout.fileUrl}
-                  controls
-                  width="100%"
-                  height="90%"
-                  mt={1.5}
-                  sx={{ borderRadius: 2, objectFit: "cover" }}
-                />
-              </Grid>
+              {workout?.categoryId === 2 ? (
+                <Grid size={{ sm: 7.6 }}>
+                  <Box
+                    component="video"
+                    src={workout.fileUrl}
+                    controls
+                    width="100%"
+                    height="90%"
+                    mt={1.5}
+                    sx={{ borderRadius: 2, objectFit: "cover" }}
+                  />
+                </Grid>
+              ) : (
+                <Grid size={{ sm: 7 }}>
+                  <Box className="svg-container">
+                    <IconButton
+                      onClick={handlePrev}
+                      disabled={currentIndex === 0}
+                    >
+                      <ArrowBackIos />
+                    </IconButton>
 
-              <Grid size={{ sm: 4.3 }}>
+                    <Box className="svg-display-box">{svgs[currentIndex]}</Box>
+
+                    <IconButton
+                      onClick={handleNext}
+                      disabled={currentIndex === svgs.length - 1}
+                    >
+                      <ArrowForwardIos />
+                    </IconButton>
+                  </Box>
+                </Grid>
+              )}
+
+              <Grid size={{ sm: workout.categoryId === 2 ? 4.3 : 5 }}>
                 <Typography variant="h5" fontWeight="bold" gutterBottom mt={1}>
                   {workout.name}
                 </Typography>
@@ -273,6 +362,21 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
                 <Table className="details-table">
                   <TableBody>
                     {[
+                      {
+                        label: "Workout Type",
+                        value:
+                          workoutType.find(
+                            (workoutType) =>
+                              workoutType.id === workout.workoutTypeId
+                          )?.type || "Unknown",
+                      },
+                      {
+                        label: "Level",
+                        value:
+                          levelOptions.find(
+                            (level) => level.id === workout.levelId
+                          )?.name || "Unknown",
+                      },
                       {
                         label: "Category",
                         value:
@@ -288,13 +392,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
                               subcategory.id === workout.subcategoryId
                           )?.name || "Unknown",
                       },
-                      {
-                        label: "Level",
-                        value:
-                          levelOptions.find(
-                            (level) => level.id === workout.levelId
-                          )?.name || "Unknown",
-                      },
+
                       {
                         label: "Calories Burnt",
                         value: `${workout.caloriesBurnt} kcal`,
@@ -305,41 +403,78 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
                         sx={{ borderBottom: "none" }}
                         className="table-row"
                       >
-                        <TableCell className="row-label">
+                        <TableCell
+                          className="row-label"
+                          sx={{
+                            fontSize:
+                              workout.categoryId === 2 ? "0.8rem" : "1rem",
+                          }}
+                        >
                           {row.label}:
                         </TableCell>
-                        <TableCell className="row-value">{row.value}</TableCell>
+                        <TableCell
+                          className="row-value"
+                          sx={{
+                            fontSize:
+                              workout.categoryId === 2 ? "0.8rem" : "1rem",
+                          }}
+                        >
+                          {row.value}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
-                <Typography
-                  sx={{ fontSize: "15px", fontWeight: "bold" }}
-                  mt={1}
-                  className="instructions-title"
-                >
-                  Instructions:{" "}
-                </Typography>
-                <Box className="instructions-container">
-                  <Typography
-                    variant="body1"
-                    component="ol"
-                    sx={{ paddingLeft: 2 }}
-                  >
-                    {workout.description
-                      .split(".")
-                      .filter((sentence) => sentence.trim().length > 0)
-                      .map((sentence, index) => (
-                        <Typography
-                          component="li"
+                {workout.categoryId === 2 ? (
+                  <>
+                    <Typography
+                      sx={{ fontSize: "15px", fontWeight: "bold" }}
+                      mt={1}
+                    >
+                      Instructions:
+                    </Typography>
+                    <Box className="instructions-container">
+                      <Typography
+                        variant="body1"
+                        component="ol"
+                        sx={{ paddingLeft: 2 }}
+                      >
+                        {workout.description
+                          .split(".")
+                          .filter((sentence) => sentence.trim().length > 0)
+                          .map((sentence, index) => (
+                            <Typography
+                              component="li"
+                              key={index}
+                              className="instruction-item"
+                            >
+                              {sentence.trim()}
+                            </Typography>
+                          ))}
+                      </Typography>
+                    </Box>
+                  </>
+                ) : workout.categoryId === 1 ? (
+                  <>
+                    <Typography
+                      sx={{ fontSize: "1rem", fontWeight: "bold" }}
+                      mt={2}
+                    >
+                      Target Muscles:
+                    </Typography>
+                    <Box className="chip-container">
+                      {workout.musclesTargeted.map((muscle, index) => (
+                        <Chip
                           key={index}
-                          className="instruction-item"
-                        >
-                          {sentence.trim()}
-                        </Typography>
+                          label={muscle.name}
+                          onMouseEnter={() => handleMouseEnter(muscle.id)}
+                          onMouseLeave={handleMouseLeave}
+                          className="chip"
+                        />
                       ))}
-                  </Typography>
-                </Box>
+                    </Box>
+                  </>
+                ) : null}
               </Grid>
             </Grid>
           ) : (
@@ -348,19 +483,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
         </DialogContent>
       </Dialog>
       {isDeleteLoading && (
-        <Box
-          sx={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100vw",
-            height: "100vh",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 2700,
-          }}
-        >
+        <Box className="spinning-loader">
           <SpinningLoader />
         </Box>
       )}
