@@ -103,19 +103,13 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
     setAlertMessage(message);
     setAlertSeverity(severity);
   };
-  const [selectedMuscles, setSelectedMuscles] = useState<
-    { id: string[]; name: string; benefit: string }[]
-  >([]);
+  const [selectedMuscles, setSelectedMuscles] = useState<Muscle[]>([]);
 
   const [clickedPaths, setClickedPaths] = useState<{ [key: string]: boolean }>(
     {}
   );
   const [isMuscleFieldsVisible, setIsMuscleFieldsVisible] = useState(false);
-  const [currentMuscle, setCurrentMuscle] = useState<{
-    id: string[];
-    name: string;
-    benefit: string;
-  } | null>(null);
+  const [currentMuscle, setCurrentMuscle] = useState<Muscle | null>(null);
 
   const [hoveredMuscleIds, setHoveredMuscleIds] = useState<string[]>([]);
   const [tempSelectedIds, setTempSelectedIds] = useState<string[]>([]);
@@ -254,12 +248,12 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
           ? value
               .split("\n")
               .map((line) => {
-                const trimmedLine = line.trim(); // Trim spaces only for bullet check
+                const trimmedLine = line.trim(); 
                 return trimmedLine === ""
-                  ? line // Keep empty lines untouched
+                  ? line 
                   : trimmedLine.startsWith("• ")
-                  ? line // Keep existing bullets
-                  : `• ${line}`; // Add bullet to lines without one
+                  ? line 
+                  : `• ${line}`; 
               })
               .join("\n")
           : value;
