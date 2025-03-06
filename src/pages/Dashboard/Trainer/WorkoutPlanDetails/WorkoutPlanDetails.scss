@@ -1,0 +1,52 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.workout-plan-details {
+  .workout-plan-dialog {
+    .dialog-title {
+      .icons-box {
+        position: absolute;
+        right: 16;
+        top: 16;
+        display: flex;
+        gap: 1;
+
+        .icon-buttons {
+          border-radius: 0.5rem;
+          padding: 0.32rem;
+          color: $mui-white;
+          &:hover {
+            background-color: $mui-secondary;
+            border-radius: 0.5rem;
+            .icon {
+              color: $mui-white;
+            }
+          }
+          .icon {
+            font-size: 1.2rem;
+            transition: color 0.3s;
+          }
+        }
+      }
+    }
+
+    .dialog-actions {
+      @include flexBox($justify-content: flex-end);
+      padding: 1rem;
+
+      .delete-workout {
+        background-color: $mui-secondary;
+      }
+    }
+
+    .spinning-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        @include flexBox($justify-content: center, $align-items: center);
+        z-index: 2700;
+      }
+  }
+}

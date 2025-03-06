@@ -1,0 +1,99 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.workout-plans-container {
+  padding: 1rem 2rem 0;
+
+  .header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+
+    .title {
+      font-weight: bold;
+    }
+
+    .create-btn {
+      background-color: $mui-secondary;
+      border-radius: 0.5rem;
+    }
+  }
+
+  .workout-content {
+    height: 82vh;
+    margin-top: 1rem;
+    @include flexBox($gap: 4rem);
+
+    .library-section {
+      flex: 1.5;
+      overflow-y: auto;
+      max-height: 100%;
+    }
+
+    .create-plan-section {
+      flex: 2;
+      overflow-y: auto;
+      max-height: 100%;
+    }
+  }
+
+  .tabs-container {
+    margin: 1rem 0;
+
+    .MuiTabs-root {
+      background-color: $mui-white;
+      transition: background-color 0.3s;
+      border-radius: 0.4rem;
+
+      .Mui-selected {
+        color: $mui-secondary;
+        border-radius: 0.4rem;
+        border: 0.063rem solid $mui-secondary;
+      }
+    }
+  }
+
+  .loading-container {
+    @include flexBox($align-items: center, $justify-content: center);
+    margin-top: 10rem;
+  }
+
+  .plans-container {
+    flex-wrap: wrap;
+    @include flexBox($gap: 4rem, $direction: row);
+
+    .plan-card {
+      width: 15.625rem;
+      padding: 0.25rem;
+      cursor: pointer;
+
+      .plan-header {
+        @include flexBox($align-items: center, $gap: 1rem, $direction: row);
+
+        .avatar {
+          width: 3.125rem;
+          height: 3.125rem;
+        }
+
+        .plan-details {
+          .client-name {
+            color: $mui-muted-grey;
+          }
+          .plan-duration {
+            color: $mui-muted-grey;
+            margin-top: 0.25rem;
+          }
+        }
+      }
+
+      .plan-name {
+        font-size: 1rem;
+        font-weight: bold;
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  .no-plans {
+    @include flexBox($align-items: center, $justify-content: center);
+    height: 10rem;
+  }
+}

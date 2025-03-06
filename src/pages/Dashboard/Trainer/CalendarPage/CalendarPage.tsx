@@ -21,7 +21,7 @@ import "./CalendarPage.scss";
 import dayjs, { Dayjs } from "dayjs";
 import {
   formatTimeFromValues,
-  convertDayjsToTimestamp,
+  getStartOfDayTimestamp,
 } from "../../../../utils/TimeUtils";
 import weekday from "dayjs/plugin/weekday";
 import { useNavigate } from "react-router-dom";
@@ -187,11 +187,11 @@ const CalendarPage: React.FC = () => {
     if (selectedDate && sessionTypes.length) {
       if (view === "day") {
         setSelectedDate(selectedDate);
-        fetchTasks(convertDayjsToTimestamp(dayjs(selectedDate)), null);
+        fetchTasks(getStartOfDayTimestamp(dayjs(selectedDate)), null);
       } else if (view === "week") {
         const startDate = dayjs(selectedDate).weekday(0);
-        const start = convertDayjsToTimestamp(startDate);
-        const end = convertDayjsToTimestamp(dayjs(selectedDate).endOf("week"));
+        const start = getStartOfDayTimestamp(startDate);
+        const end = getStartOfDayTimestamp(dayjs(selectedDate).endOf("week"));
         fetchTasks(start, end);
       }
     }
@@ -467,7 +467,7 @@ const CalendarPage: React.FC = () => {
             <Button
               variant="contained"
               onClick={handleCreateClick}
-              sx={{backgroundColor:"#dc362e"}}
+              sx={{ backgroundColor: "#dc362e" }}
             >
               Create
             </Button>

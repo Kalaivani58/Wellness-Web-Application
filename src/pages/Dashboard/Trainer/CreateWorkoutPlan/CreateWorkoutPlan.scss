@@ -1,0 +1,100 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.create-plan-container {
+  padding: 0.5rem;
+
+  .header {
+    @include flexBox($align-items: center);
+    margin: 0.5rem 0;
+
+    .title {
+      font-weight: bold;
+    }
+
+    .options-container {
+      @include flexBox($gap: 0.5rem, $justify-content: flex-end);
+
+      button {
+        border-radius: 0.5rem;
+      }
+
+      .create-button {
+        background-color: $mui-secondary;
+      }
+    }
+  }
+
+  .picker-box {
+    @include flexBox($align-items: center, $gap: 0.5rem);
+    margin: 0.6rem 0;
+  }
+
+  .milestone-accordion {
+    margin-bottom: 0.5rem;
+    padding: 0 0.2rem;
+    border-radius: 0.5rem;
+
+    .day-accordion {
+      margin-top: 0.2rem;
+      margin-left: 0.2rem;
+
+      .drop-area {
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        min-height: 9.375rem;
+        @include flexBox($justify-content: center, $align-items: center);
+
+        .dropped-workout-box {
+          flex-wrap: wrap;
+          @include flexBox($gap: 0.5rem);
+
+          .dropped-workout {
+            height: 5.5rem;
+            @include flexBox(
+              $align-items: center,
+              $direction: column,
+              $gap: 0.5rem
+            );
+            background-color: $mui-muted-grey;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+
+            .video {
+              width: 8.125rem;
+              height: 4.5rem;
+              object-fit: cover;
+              border-radius: 0.2rem;
+            }
+
+            .svg-box {
+              @include flexBox($justify-content: center, $gap: 0.5rem);
+              height: 4rem;
+              width: 6.25rem;
+            }
+          }
+        }
+      }
+
+      .accordion-summary {
+        @include flexBox($align-items: center);
+
+        .remove-button {
+          margin-left: auto;
+        }
+      }
+    }
+  }
+
+  .add-milestone-button {
+    margin: 1rem 0;
+    border-radius: 0.5rem;
+  }
+
+  .error-text {
+    color: $mui-error-text;
+    font-size: 0.8rem;
+    margin-left: 2rem;
+  }
+}

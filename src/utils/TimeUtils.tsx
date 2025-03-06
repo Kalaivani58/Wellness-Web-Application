@@ -50,12 +50,17 @@ export const convertToTimestamp = (
   return timestamp;
 };
 
-export const convertDayjsToTimestamp = (date: Dayjs): number => {
+export const getStartOfDayTimestamp  = (date: Dayjs): number => {
   const startOfDayInUtc = date
     .add(date.utcOffset(), "minute")
     .utc()
     .startOf("day");
   const timestamp = startOfDayInUtc.unix();
+  return timestamp;
+};
+
+export const convertDayjsToTimestamp = (date: Dayjs | null): number => {
+  const timestamp = date.utc(true).valueOf() / 1000;
   return timestamp;
 };
 

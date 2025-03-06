@@ -24,13 +24,13 @@ import WorkoutDetails from "../WorkoutDetails/WorkoutDetails";
 import { apiGet, apiPost } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import * as API from "../../../../constants/api";
-import Grid from "@mui/material/Grid2";
 import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import Loader from "../../../../components/Loader/Loader";
 import "./WorkoutLibrary.scss";
 import { useDebounce } from "use-debounce";
 import PTMaleBackSvg from "../../../../components/Svg/PTMaleSvg/PTMaleBackSvg";
 import PTMaleFrontSvg from "../../../../components/Svg/PTMaleSvg/PTMaleFrontSvg";
+import { useDrag } from "react-dnd";
 
 type Muscle = {
   id: string[];
@@ -38,7 +38,9 @@ type Muscle = {
   benefit: string;
 };
 
-const WorkoutLibrary: React.FC = () => {
+const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
+  topValue = "4rem",
+}) => {
   const [editCallback, setEditCallback] = useState<(() => void) | null>(null);
   const [workoutDetails, setWorkoutDetails] = useState(undefined);
   const [loading, setLoading] = useState(false);
@@ -46,12 +48,8 @@ const WorkoutLibrary: React.FC = () => {
   const [activeTab, setActiveTab] = useState(1);
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebounce(search, 500);
-  const {
-    subcategories,
-    setSubcategories,
-    levelOptions,
-    categoryOptions,
-  } = useWorkoutContext();
+  const { subcategories, setSubcategories, levelOptions, categoryOptions } =
+    useWorkoutContext();
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
     []
@@ -296,6 +294,81 @@ const WorkoutLibrary: React.FC = () => {
     }
   };
 
+  const ITEM_TYPE = "WORKOUT";
+
+  const DraggableWorkoutCard = ({ workout }) => {
+    const [{ isDragging }, drag] = useDrag(() => ({
+      type: ITEM_TYPE,
+      item: { workout, activeTab },
+      collect: (monitor) => ({
+        isDragging: monitor.isDragging(),
+      }),
+    }));
+
+    return (
+      <Box
+        ref={drag}
+        sx={{
+          flex: "1 1 calc(25% - 16px)",
+          minWidth: "200px",
+          maxWidth: "400px",
+          opacity: isDragging ? 0.5 : 1,
+          cursor: "grab",
+        }}
+      >
+        <Card
+          className="workout-card"
+          onClick={() => handleOpenDetails(workout.id)}
+        >
+          <CardContent className="card-content">
+            <Box className="card-title">
+              <Typography variant="h6">{workout.name}</Typography>
+
+              {workout.levelId &&
+                (() => {
+                  const level = levelOptions.find(
+                    (l) => l.id === workout.levelId
+                  );
+                  return level ? (
+                    <Box className="workout-level">
+                      <Box
+                        sx={{
+                          backgroundColor: level.color,
+                        }}
+                        className="level-indicator"
+                      />
+                      <Typography variant="body2" fontSize={12}>
+                        {level.name}
+                      </Typography>
+                    </Box>
+                  ) : null;
+                })()}
+            </Box>
+            <Box className="workout-preview">
+              {activeTab === 2 ? (
+                <Box
+                  component="video"
+                  src={workout.fileUrl}
+                  controls
+                  className="workout-video"
+                />
+              ) : (
+                <Box className="workout-svg">
+                  <PTMaleFrontSvg
+                    clickedPaths={getClickedPaths(workout.musclesTargeted)}
+                  />
+                  <PTMaleBackSvg
+                    clickedPaths={getClickedPaths(workout.musclesTargeted)}
+                  />
+                </Box>
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Box>
+    );
+  };
+
   return (
     <Box className="workout-library-container">
       <CustomAlert
@@ -304,7 +377,7 @@ const WorkoutLibrary: React.FC = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Box className="sticky-header">
+      <Box className="sticky-header" sx={{ top: topValue }}>
         <Box className="header-title">
           <Typography variant="h5" className="title-text">
             Workout Library
@@ -470,78 +543,25 @@ const WorkoutLibrary: React.FC = () => {
             <Loader />
           </Box>
         ) : !isWorkoutAvailable ? (
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "50vh",
-            }}
-          >
+          <Box className="no-workout-container">
             <Typography variant="h6" color="textSecondary">
               No workouts available.
             </Typography>
           </Box>
         ) : (
-          <Grid container spacing={3}>
+          <Box
+            display="flex"
+            flexWrap="wrap"
+            gap={2}
+            sx={{
+              width: "100%",
+              justifyContent: "flex-start",
+            }}
+          >
             {workouts.map((workout) => (
-              <Grid size={{ xs: 3 }} key={workout.id}>
-                <Card
-                  className="workout-card"
-                  onClick={() => handleOpenDetails(workout.id)}
-                >
-                  <CardContent className="card-content">
-                    <Box className="card-title">
-                      <Typography variant="h6">{workout.name}</Typography>
-
-                      {workout.levelId &&
-                        (() => {
-                          const level = levelOptions.find(
-                            (l) => l.id === workout.levelId
-                          );
-                          return level ? (
-                            <Box className="workout-level">
-                              <Box
-                                sx={{
-                                  backgroundColor: level.color,
-                                }}
-                                className="level-indicator"
-                              />
-                              <Typography variant="body2" fontSize={12}>
-                                {level.name}
-                              </Typography>
-                            </Box>
-                          ) : null;
-                        })()}
-                    </Box>
-                    <Box className="workout-preview">
-                      {activeTab === 2 ? (
-                        <Box
-                          component="video"
-                          src={workout.fileUrl}
-                          controls
-                          className="workout-video"
-                        />
-                      ) : (
-                        <Box className="workout-svg">
-                          <PTMaleFrontSvg
-                            clickedPaths={getClickedPaths(
-                              workout.musclesTargeted
-                            )}
-                          />
-                          <PTMaleBackSvg
-                            clickedPaths={getClickedPaths(
-                              workout.musclesTargeted
-                            )}
-                          />
-                        </Box>
-                      )}
-                    </Box>
-                  </CardContent>
-                </Card>
-              </Grid>
+              <DraggableWorkoutCard key={workout.id} workout={workout} />
             ))}
-          </Grid>
+          </Box>
         )}
 
         <WorkoutDetails

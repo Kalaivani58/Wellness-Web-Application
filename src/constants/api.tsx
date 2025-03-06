@@ -44,4 +44,19 @@ export const CREATE_WORKOUT_API = `${BASE_URL}/library/workouts/upload`;
 
 export const UPDATE_WORKOUT_API = `${BASE_URL}/library/workouts/edit`;
 
-export const SEARCH_WORKOUT_API = `${BASE_URL}/library/workouts/search`
+export const SEARCH_WORKOUT_API = `${BASE_URL}/library/workouts/search`;
+
+export const getClientsOfTrainer = (trainerId: number | null, categoryBoolean:number | null) => {
+  
+  return `${BASE_URL}/trainer/customers?trainerId=${trainerId}&personalTraining=${categoryBoolean}`;
+};
+
+export const CREATE_WORKOUT_PLAN = `${BASE_URL}/trainer/workout-plan/create`;
+
+export const UPDATE_WORKOUT_PLAN = `${BASE_URL}/trainer/workout-plan`;
+
+export const GET_WORKOUT_PLAN_INFO_API = `${BASE_URL}/trainer/workout-plan/details`;
+
+export const GET_FILTERED_WORKOUT_PLAN = `${BASE_URL}/trainer/workout-plans`;
+
+export const DELETE_WORKOUT_PLAN_API = `${BASE_URL}/trainer/workout-plan`;

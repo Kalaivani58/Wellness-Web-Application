@@ -1,5 +1,7 @@
 import React from "react";
 import { BrowserRouter } from "react-router-dom";
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
 import "./App.scss";
 import AppRoutes from "./Routes";
 import { ThemeProvider } from "@mui/material";
@@ -9,15 +11,17 @@ import { WorkoutProvider } from "./context/WorkoutContext";
 
 const App: React.FC = () => {
   return (
-    <WorkoutProvider>
-      <UserProvider>
-        <ThemeProvider theme={theme}>
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
-        </ThemeProvider>
-      </UserProvider>
-    </WorkoutProvider>
+    <DndProvider backend={HTML5Backend}>
+      <WorkoutProvider>
+        <UserProvider>
+          <ThemeProvider theme={theme}>
+            <BrowserRouter>
+              <AppRoutes />
+            </BrowserRouter>
+          </ThemeProvider>
+        </UserProvider>
+      </WorkoutProvider>
+    </DndProvider>
   );
 };
 

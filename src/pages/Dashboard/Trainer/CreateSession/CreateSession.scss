@@ -6,14 +6,13 @@
     $justify-content: center,
     $direction: column
   );
-  padding: 4rem 0;
 
   .header {
     @include flexBox($align-items: center, $justify-content: space-between);
     margin-bottom: 2rem;
     position: sticky;
-    background-color: #ededed;
     top: 4rem;
+    background-color: #ededed;
     width: 100%;
     z-index: 13;
 

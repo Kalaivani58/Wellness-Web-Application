@@ -11,8 +11,11 @@ import { apiGet } from "./services/ApiServices";
 import CalendarPage from "./pages/Dashboard/Trainer/CalendarPage/CalendarPage";
 import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
 import WorkoutLibrary from "./pages/Dashboard/Trainer/WorkoutLibrary/WorkoutLibrary";
+// import CreateWorkoutPlan from "./pages/Dashboard/Trainer/CreateWorkoutPlan/CreateWorkoutPlan";
+import WorkoutPlans from "./pages/Dashboard/Trainer/WorkoutPlans/WorkoutPlans";
 import { storeUserData } from "./utils/AuthDataUtils";
 import { useUserContext } from "./context/UserContext";
+// import WorkoutPlanDetails from "./pages/Dashboard/Trainer/WorkoutPlanDetails/WorkoutPlanDetails";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
@@ -131,7 +134,6 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-
       <Route
         path="/dashboard"
         element={
@@ -154,6 +156,7 @@ const AppRoutes: React.FC = () => {
           <Route path="view-schedule" element={<CalendarPage />} />
           <Route path="create-session" element={<CreateSession />} />
           <Route path="workout-library" element={<WorkoutLibrary />} />
+          <Route path="workout-plans" element={<WorkoutPlans />} />
           <Route path="" element={<Navigate to="view-schedule" replace />} />
         </Route>
       </Route>

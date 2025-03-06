@@ -6,7 +6,7 @@ import {
   convertTimeToDate,
   formatTimeFromDate,
   convertToTimestamp,
-  convertDayjsToTimestamp,
+  getStartOfDayTimestamp,
 } from "../../../../utils/TimeUtils";
 import { SelectChangeEvent } from "@mui/material/Select";
 import { useNavigate } from "react-router-dom";
@@ -51,7 +51,6 @@ interface TimeSlot {
   start: string;
   end: string;
 }
-
 
 const durations = [45, 60, 75, 90];
 
@@ -155,7 +154,7 @@ const CreateSession: React.FC = () => {
     } else {
       newErrors.sessionDate = "";
       setSessionDate(selectedDate);
-      setSessionDateTimeStamp(convertDayjsToTimestamp(selectedDate));
+      setSessionDateTimeStamp(getStartOfDayTimestamp(selectedDate));
       setSelectedDuration(undefined);
       setSelectedTime(undefined);
       setEnabledDurations([false, false, false, false]);
@@ -471,7 +470,7 @@ const CreateSession: React.FC = () => {
       maxParticipants: maxParticipants ? maxParticipants : null,
       recurrencePattern: recurringPattern,
       recurrenceEndDate: recurrenceEndDate
-        ? convertDayjsToTimestamp(recurrenceEndDate)
+        ? getStartOfDayTimestamp(recurrenceEndDate)
         : null,
       participants: selectedParticipants.map((id) => {
         const participant = participants.find((p) => p.id === id);
@@ -486,7 +485,9 @@ const CreateSession: React.FC = () => {
 
         if (statusCode === 1000) {
           showAlert("Session created successfully.", "success");
-          navigate("/dashboard/trainer-dashboard/session-details", { replace: true });
+          navigate("/dashboard/trainer-dashboard/session-details", {
+            replace: true,
+          });
         } else {
           showAlert(message || "Failed to create session.", "error");
         }
@@ -556,7 +557,7 @@ const CreateSession: React.FC = () => {
             type="submit"
             variant="contained"
             className="button"
-            sx={{backgroundColor:"#dc362e"}}
+            sx={{ backgroundColor: "#dc362e" }}
             onClick={handleSubmit}
           >
             Create
@@ -578,7 +579,11 @@ const CreateSession: React.FC = () => {
               <Button
                 onClick={handleConfirmCancel}
                 variant="contained"
-                sx={{ marginBottom: "1rem", marginRight: "0.5rem", backgroundColor:"#dc362e" }}
+                sx={{
+                  marginBottom: "1rem",
+                  marginRight: "0.5rem",
+                  backgroundColor: "#dc362e",
+                }}
               >
                 Yes, sure
               </Button>

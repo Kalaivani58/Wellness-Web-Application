@@ -58,8 +58,8 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
           onClick: () => navigate("workout-library"),
         },
         {
-          label: "Completed Sessions",
-          onClick: () => setActiveContent(ActiveContent.COMPLETED_SESSIONS),
+          label: "Workout Plan",
+          onClick: () => navigate("workout-plans"),
         },
       ],
     },
