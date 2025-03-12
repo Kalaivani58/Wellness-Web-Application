@@ -8,19 +8,22 @@ import { ThemeProvider } from "@mui/material";
 import theme from "./Theme";
 import { UserProvider } from "./context/UserContext";
 import { WorkoutProvider } from "./context/WorkoutContext";
+import { MetricProvider } from "./context/MetricContext";
 
 const App: React.FC = () => {
   return (
     <DndProvider backend={HTML5Backend}>
-      <WorkoutProvider>
-        <UserProvider>
-          <ThemeProvider theme={theme}>
-            <BrowserRouter>
-              <AppRoutes />
-            </BrowserRouter>
-          </ThemeProvider>
-        </UserProvider>
-      </WorkoutProvider>
+      <MetricProvider>
+        <WorkoutProvider>
+          <UserProvider>
+            <ThemeProvider theme={theme}>
+              <BrowserRouter>
+                <AppRoutes />
+              </BrowserRouter>
+            </ThemeProvider>
+          </UserProvider>
+        </WorkoutProvider>
+      </MetricProvider>
     </DndProvider>
   );
 };

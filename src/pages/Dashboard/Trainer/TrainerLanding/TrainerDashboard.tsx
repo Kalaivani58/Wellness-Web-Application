@@ -61,6 +61,10 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
           label: "Workout Plan",
           onClick: () => navigate("workout-plans"),
         },
+        {
+          label: "Metrics",
+          onClick: () => navigate("metrics"),
+        },
       ],
     },
     {

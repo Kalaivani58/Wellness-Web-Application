@@ -46,8 +46,10 @@ export const UPDATE_WORKOUT_API = `${BASE_URL}/library/workouts/edit`;
 
 export const SEARCH_WORKOUT_API = `${BASE_URL}/library/workouts/search`;
 
-export const getClientsOfTrainer = (trainerId: number | null, categoryBoolean:number | null) => {
-  
+export const getClientsOfTrainer = (
+  trainerId: number | null,
+  categoryBoolean: number | null
+) => {
   return `${BASE_URL}/trainer/customers?trainerId=${trainerId}&personalTraining=${categoryBoolean}`;
 };
 
@@ -60,3 +62,19 @@ export const GET_WORKOUT_PLAN_INFO_API = `${BASE_URL}/trainer/workout-plan/detai
 export const GET_FILTERED_WORKOUT_PLAN = `${BASE_URL}/trainer/workout-plans`;
 
 export const DELETE_WORKOUT_PLAN_API = `${BASE_URL}/trainer/workout-plan`;
+
+export const CREATE_METRIC_API = `${BASE_URL}/metrics`;
+
+export const GET_METRIC_FEATURES_API = `${BASE_URL}/metric-fields`;
+
+export const GET_UNITS_API = `${BASE_URL}/metric-units`;
+
+export const UPDATE_METRIC_API = `${BASE_URL}/metrics`;
+
+export const GET_METRIC_INFO_API = `${BASE_URL}/metrics`;
+
+export const GET_ALL_METRICS_API = `${BASE_URL}/metrics`;
+
+export const DELETE_METRIC_API = `${BASE_URL}/metrics`;
+
+export const GET_SEARCHED_METRIC = `${BASE_URL}/metrics/search/by-name`;

@@ -6,5 +6,6 @@ export enum ActiveContent {
   RESOURCES = "resources",
   WORKOUT_LIBRARY = "workout library",
   WORKOUT_PLANS = "workout plans",
+  METRICS = "metrics",
   UPCOMING_SESSIONS = "upcoming sessions",
 }

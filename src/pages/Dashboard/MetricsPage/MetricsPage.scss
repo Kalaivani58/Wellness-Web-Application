@@ -1,0 +1,132 @@
+@use "../../../styles/mixins" as *;
+@use "../../../styles/variables" as *;
+
+.metrics-dashboard {
+  padding: 1.25rem;
+  position: relative;
+
+  .dashboard-header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+
+    .dashboard-title {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .dashboard-actions {
+      @include flexBox($gap: 0.6rem, $align-items: center);
+
+      .search-bar {
+        width: 17rem;
+
+        .search-icon {
+          width: 1.875rem;
+          height: 1.875rem;
+        }
+      }
+
+      .created-by-me {
+        border-color: $mui-secondary;
+        color: $mui-secondary;
+      }
+    }
+  }
+
+  .loading-container {
+    @include flexBox($align-items: center, $justify-content: center);
+    margin-top: 10rem;
+  }
+
+  .no-workout-container {
+    @include flexBox($align-items: center, $justify-content: center);
+    height: 10rem;
+  }
+
+  .metric-card {
+    margin-bottom: 0.9rem;
+    border-left: 0.35rem solid $mui-secondary;
+    position: relative;
+
+    .card-header {
+      @include flexBox($align-items: center, $justify-content: space-between);
+
+      .menu-icon {
+        color: $mui-ash-grey;
+      }
+    }
+
+    .metric-title {
+      font-weight: 500;
+      color: $mui-ash-grey;
+      font-size: 1.2rem;
+    }
+    .metric-features{
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.25rem;
+
+      .metric-value{
+        font-size: 0.8rem;
+        color: $mui-ash-grey;
+      }
+    }
+
+    .metric-badge {
+      display: inline-block;
+      padding: 0.313rem 0.625rem;
+      font-size: 0.75rem;
+      border-radius: 0.25rem;
+      margin: 0.313rem 0;
+
+      &.percentage {
+        background-color: $mui-light-purple;
+        color: $mui-purple;
+      }
+
+      &.score {
+        background-color: $mui-light-blue;
+        color: $mui-blue;
+      }
+    }
+  }
+
+  .add-metric-fab {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background-color: $mui-secondary;
+    color: $mui-white;
+    z-index: 1500;
+    &:hover {
+      background-color: $mui-secondary;
+      box-shadow: 0 0 0.625rem 0.313rem $mui-ash-grey;
+    }
+  }
+
+  .dialog-actions {
+    margin-bottom: 0.5rem;
+    margin-right: 0.5rem;
+
+    button {
+      text-transform: none;
+      border-radius: 0.5rem;
+    }
+
+    .delete-workout {
+      background-color: $mui-secondary;
+    }
+  }
+
+  .spinning-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    @include flexBox($justify-content: center, $align-items: center);
+    z-index: 2700;
+  }
+}
