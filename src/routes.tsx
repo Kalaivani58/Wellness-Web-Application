@@ -13,7 +13,9 @@ import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession
 import WorkoutLibrary from "./pages/Dashboard/Trainer/WorkoutLibrary/WorkoutLibrary";
 import WorkoutPlans from "./pages/Dashboard/Trainer/WorkoutPlans/WorkoutPlans";
 import MetricsDashboard from "./pages/Dashboard/MetricsPage/MetricsPage";
+import AdminDashboard from "./pages/Dashboard/Admin/AdminDashboard/AdminDashboard";
 import { storeUserData } from "./utils/AuthDataUtils";
+import PrepaymentManagement from "./pages/Dashboard/Admin/PrePaymentMembers/PrePaymentmMembers";
 import { useUserContext } from "./context/UserContext";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
@@ -24,13 +26,15 @@ const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
 };
 
 const AppRoutes: React.FC = () => {
-  const [userRole, setUserRole] = useState<string | undefined>(undefined);
+  // const [userRole, setUserRole] = useState<string | undefined>(undefined);
   const navigate = useNavigate();
   const location = useLocation();
   const {
     setUserId,
     setUsername,
     setRoleId,
+    setUserRole,
+    userRole,
     setIsAuthenticated,
     isAuthenticated,
     hasLoggedOut,
@@ -133,7 +137,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      {/* <Route path="/dashboard/trainer-dashboard/metrics" element={<MetricsDashboard />} /> */}
+      {/* <Route path="/pre-payment-management" element={<PrepaymentManagement />} /> */}
 
       <Route
         path="/dashboard"
@@ -144,24 +148,31 @@ const AppRoutes: React.FC = () => {
           />
         }
       >
-        <Route
-          path="trainer-dashboard/*"
-          element={
-            userRole === "trainer" ? (
-              <TrainerDashboard />
-            ) : (
-              <Navigate to="/login" />
-            )
-          }
-        >
-          <Route path="view-schedule" element={<CalendarPage />} />
-          <Route path="create-session" element={<CreateSession />} />
-          <Route path="workout-library" element={<WorkoutLibrary />} />
-          <Route path="workout-plans" element={<WorkoutPlans />} />
-          <Route path="metrics" element={<MetricsDashboard />} />
-          <Route path="" element={<Navigate to="view-schedule" replace />} />
-        </Route>
+        {userRole === "trainer" && (
+          <Route path="trainer-dashboard/*" element={<TrainerDashboard />}>
+            <Route path="view-schedule" element={<CalendarPage />} />
+            <Route path="create-session" element={<CreateSession />} />
+            <Route path="workout-library" element={<WorkoutLibrary />} />
+            <Route path="workout-plans" element={<WorkoutPlans />} />
+            <Route path="metrics" element={<MetricsDashboard />} />
+            <Route path="" element={<Navigate to="view-schedule" replace />} />
+          </Route>
+        )}
+
+        {userRole === "admin" && (
+          <Route path="admin-dashboard/*" element={<AdminDashboard />}>
+            <Route
+              path="pre-payment-management"
+              element={<PrepaymentManagement />}
+            />
+            {/* <Route path="manage-users" element={<ManageUsers />} />
+            <Route path="settings" element={<AdminSettings />} />
+            <Route path="reports" element={<AdminReports />} />
+            <Route path="" element={<Navigate to="manage-users" replace />} /> */}
+          </Route>
+        )}
       </Route>
+      <Route path="*" element={<Navigate to="/login" />} />
     </Routes>
   );
 };

@@ -1,0 +1,217 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.prepayment-management {
+  padding: 1rem;
+  overflow: hidden;
+
+  .header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1rem;
+
+    .actions {
+      @include flexBox($align-items: center, $gap: 0.5rem);
+
+      .search-bar {
+        width: 17rem;
+
+        .search-icon {
+          width: 1.875rem;
+          height: 1.875rem;
+        }
+      }
+    }
+  }
+
+  // .stats-options-container {
+  //   @include flexBox($align-items: center, $justify-content: space-between);
+  //   margin-bottom: 1rem;
+  //   .stats {
+  //     @include flexBox($gap:0.625rem);
+
+  //     .stat {
+  //       padding: 0.5rem 0.75rem;
+  //       border-radius: 1rem;
+  //       cursor: pointer;
+  //     }
+
+  //     .red {
+  //       background-color: #ffcccc;
+  //     }
+
+  //     .pink {
+  //       background-color: #ff99cc;
+  //     }
+
+  //     .green {
+  //       background-color: #ccffcc;
+  //     }
+  //   }
+
+  //   .options{
+  //     @include flexBox($align-items: center, $justify-content: space-around, $gap:1rem);
+  //     width: 55%;
+
+  //     .add-lead-button{
+  //       background-color: $mui-secondary;
+  //       padding: 0.4rem 0.7rem;
+  //     }
+  //   }
+  // }
+
+  .stats-options-container {
+    display: flex;
+    flex-wrap: wrap; // Makes it responsive
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .stat {
+      padding: 0.35rem 0.5rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      width: 150px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .percentage{
+      font-size: 1.3rem;
+    }
+
+    .red {
+      background-color: #ffcccc;
+    }
+
+    .pink {
+      background-color: #99e4ff;
+    }
+
+    .green {
+      background-color: #ccffcc;
+    }
+
+    .MuiAutocomplete-root {
+      flex: 1 1 200px;
+      min-width: 150px;
+    }
+
+    .add-lead-button {
+      background-color: $mui-secondary;
+      padding: 0.4rem 0.7rem;
+      flex-shrink: 0; // Prevents button from shrinking
+    }
+  }
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    max-width: 100%;
+    white-space: nowrap;
+
+    table {
+      width: max-content;
+    }
+  }
+
+  .MuiTable-root {
+    border-collapse: collapse;
+    min-width: 100%;
+  }
+
+  .MuiTableCell-root {
+    text-align: center;
+    font-weight: 500;
+    padding: 0.5rem;
+    border: 1px solid rgba(224, 224, 224, 1);
+    min-width: 6.25rem;
+    max-width: 6.25rem;
+  }
+
+  .stage {
+    border-radius: 0.25rem;
+    margin: 0.5rem;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .completed {
+    background-color: $mui-dark-grey;
+  }
+
+  .current {
+    background-color: $mui-light-green;
+  }
+
+  .lost {
+    background-color: $mui-light-red;
+  }
+
+  .stage-container {
+    position: relative;
+    text-align: center;
+
+    .add-icon {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+      color: $mui-secondary;
+    }
+
+    &:hover .add-icon {
+      opacity: 1;
+    }
+  }
+
+  .summary-row {
+    font-weight: bold;
+
+    .merged-cell {
+      text-align: right;
+      font-size: 1rem;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+    .score-cell {
+      text-align: center;
+      font-weight: bold;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+  }
+
+  .leadName {
+    &:hover {
+      text-decoration: underline;
+      color: $mui-secondary;
+      cursor: pointer;
+    }
+  }
+
+  .call-rec {
+    background-color: $mui-pastel-yellow;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    font-weight: bold;
+  }
+
+  .pagination {
+    margin-top: 17rem;
+    width: 100%;
+    text-align: center;
+  }
+}

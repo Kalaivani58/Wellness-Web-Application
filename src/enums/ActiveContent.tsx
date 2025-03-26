@@ -8,4 +8,7 @@ export enum ActiveContent {
   WORKOUT_PLANS = "workout plans",
   METRICS = "metrics",
   UPCOMING_SESSIONS = "upcoming sessions",
+  MEMBER_MANAGEMENT = "Member Management",
+  ADMIN_DASHBOARD = "Dashboard",
+  PRE_PAYMENT_MANAGEMENT = "Pre-Payment Management",
 }

@@ -1,4 +1,6 @@
-export const BASE_URL = "http://127.0.0.1:8000";
+export const BASE_URL = "https://lkw8xdxb-8000.inc1.devtunnels.ms";
+
+// export const BASE_URL = "http://127.0.0.1:8000";
 
 export const GENERATE_QR_API = `${BASE_URL}/generate-qr`;
 
@@ -78,3 +80,21 @@ export const GET_ALL_METRICS_API = `${BASE_URL}/metrics`;
 export const DELETE_METRIC_API = `${BASE_URL}/metrics`;
 
 export const GET_SEARCHED_METRIC = `${BASE_URL}/metrics/search/by-name`;
+
+export const GET_LEAD_SOURCES = `${BASE_URL}/lead-sources`;
+
+export const GET_BRANCHES_LIST = `${BASE_URL}/branches/list`;
+
+export const CREATE_NEW_LEAD = `${BASE_URL}/leads/create`;
+
+export const GET_LEAD_DETAILS = `${BASE_URL}/leads/details`;
+
+export const UPDATE_LEAD = `${BASE_URL}/leads`;
+
+export const GET_LEADS = `${BASE_URL}/leads`;
+
+export const GET_FUNNEL_STAGES = `${BASE_URL}/funnel-stages`;
+
+export const GET_ENTITIES = `${BASE_URL}/entities`;
+
+export const CREATE_FUNNEL_STAGE = `${BASE_URL}/funnel-stages/create`;

@@ -28,6 +28,7 @@
     "react-dropzone": "^14.3.5",
     "react-infinite-scroll-component": "^6.1.0",
     "react-router-dom": "^6.28.0",
+    "recharts": "^2.15.1",
     "styled-components": "^6.1.13",
     "use-debounce": "^10.0.4"
   },

@@ -1,0 +1,20 @@
+.popup-content {
+  padding: 20px;
+  text-align: center;
+
+  .chart-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+}
+
+.MuiDialogTitle-root {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  color: #666;
+}

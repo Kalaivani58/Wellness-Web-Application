@@ -1,0 +1,43 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.add-lead-popup {
+    .MuiDialogTitle-root {
+      @include flexBox($align-items: center, $justify-content: space-between);
+      font-weight: bold;
+    }
+  
+    .close-icon {
+      position: absolute;
+      right: 0.625rem;
+      top: 0.625rem;
+      color: $mui-primary;
+    }
+  
+    .MuiDialogContent-root {
+      @include flexBox($direction:column, $gap:0.725rem);
+    }
+
+    .MuiDialogTitle-root+.css-kw13he-MuiDialogContent-root{
+      padding-top: 1rem;
+    } 
+  
+    .MuiTextField-root {
+      width: 100%;
+    }
+  
+    .MuiFormControlLabel-root {
+      margin-top: -0.5rem;
+    }
+  
+    .MuiDialogActions-root {
+      @include flexBox($justify-content: flex-end, $gap:0.5rem);
+      padding: 1rem;
+    }
+  
+    .add-btn {
+      background-color: $mui-secondary;
+      color: $mui-white;
+    }
+  }
+  
