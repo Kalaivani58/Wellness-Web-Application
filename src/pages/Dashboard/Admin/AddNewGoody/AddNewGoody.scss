@@ -1,0 +1,37 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.goody-modal {
+  .MuiDialogTitle-root {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 20px;
+  }
+
+  .close-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #555;
+    &:hover {
+      color: #000;
+    }
+  }
+
+  .MuiDialogContent-root {
+    padding-top: 10px;
+    min-width: 400px;
+  }
+
+  .MuiDialogActions-root {
+    justify-content: flex-end;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+
+  .add-button {
+    background-color: $mui-secondary;
+  }
+}

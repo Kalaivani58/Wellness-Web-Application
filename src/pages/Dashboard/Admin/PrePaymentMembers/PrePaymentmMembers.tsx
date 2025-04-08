@@ -19,19 +19,29 @@ import {
   Autocomplete,
   Checkbox,
   ListItemText,
+  LinearProgress,
+  Chip,
 } from "@mui/material";
-import { Add, Phone, Analytics, WhatsApp, Close } from "@mui/icons-material";
+import {
+  Add,
+  Phone,
+  CheckBoxOutlined,
+  CheckBoxOutlineBlankOutlined,
+  Close,
+  EqualizerOutlined,
+} from "@mui/icons-material";
 import "./PrePaymentMembers.scss";
 import searchGif from "../../../../assets/media/gif/search.gif";
 import AddNewLead from "../AddNewLead/AddNewLead";
 import { apiGet, apiPost, apiPut } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-import AddNewFunnelStage from "../AddNewFunnelStage/AddNewFunnelStage";
+// import AddNewFunnelStage from "../AddNewFunnelStage/AddNewFunnelStage";
 import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
 import LeadDetails from "../LeadDetails/LeadDetails";
 import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytics";
+import OnCallDetails from "../OnCallDetails/OnCallDetails";
 
 interface Checklist {
   id: number;
@@ -101,6 +111,7 @@ const PrepaymentManagement = () => {
   const [selectedLeadId, setSelectedLeadId] = useState<number | null>(null);
   const [isLeadDetailsOpen, setIsLeadDetailsOpen] = useState(false);
   const [isAddNewLeadOpen, setIsAddNewLeadOpen] = useState(false);
+  const [isOnCallDetailsOpen, setIsOnCallDetailsOpen] = useState(false);
   const [isAddingNewStage, setIsAddingNewStage] = useState(false);
   const [isFunnelStagesAnalyticsOpen, setIsFunnelStagesAnalyticsOpen] =
     useState(false);
@@ -336,6 +347,12 @@ const PrepaymentManagement = () => {
     setSelectedLeadId(leadId);
   };
 
+  const metrics = [
+    { title: "Lead to sale conversion", value: 82, color: "red" },
+    { title: "Drop off score", value: 50, color: "pink" },
+    { title: "Call efficiency score", value: 12, color: "green" },
+  ];
+
   return (
     <Box className="prepayment-management">
       <CustomAlert
@@ -346,11 +363,147 @@ const PrepaymentManagement = () => {
       />
       <Box className="header">
         <Typography variant="h5">Pre-payment members</Typography>
-        <Box className="actions">
+
+        <Box className="branches-filter">
+          {userRole === "superadmin" && (
+            <Box sx={{ width: "17rem" }}>
+              <Autocomplete
+                size="small"
+                options={entities || []}
+                getOptionLabel={(option) => option.entity_name || ""}
+                value={
+                  entities.find(
+                    (entity) => entity.entity_id === selectedFilters.entity
+                  ) || null
+                }
+                onChange={(event, newValue) =>
+                  setSelectedFilters((prevFilters) => ({
+                    ...prevFilters,
+                    entity: newValue ? newValue.entity_id : undefined,
+                  }))
+                }
+                renderOption={(props, option) => (
+                  <MenuItem {...props} key={option.entity_id}>
+                    <ListItemText primary={option.entity_name} />
+                  </MenuItem>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} label="Select Entity" />
+                )}
+              />
+            </Box>
+          )}
+
+          {(userRole === "superadmin" || userRole === "admin") && (
+            <Box sx={{ width: "17rem" }}>
+              <Autocomplete
+                size="small"
+                fullWidth
+                multiple
+                options={branches || []}
+                getOptionLabel={(option) => option.name || ""}
+                value={branches.filter((branch) =>
+                  selectedFilters.branch.includes(branch.branch_id)
+                )}
+                onChange={(event, newValue) =>
+                  setSelectedFilters((prevFilters) => ({
+                    ...prevFilters,
+                    branch: newValue.map((branch) => branch.branch_id),
+                  }))
+                }
+                disableCloseOnSelect
+                renderOption={(props, option, { selected }) => (
+                  <MenuItem {...props} key={option.branch_id}>
+                    <Checkbox checked={selected} />
+                    <ListItemText primary={option.name} />
+                  </MenuItem>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} label="Branches" />
+                )}
+              />
+            </Box>
+          )}
+
+          <Tooltip title="Analytics" arrow placement="top">
+            <IconButton>
+              <EqualizerOutlined
+                sx={{
+                  cursor: "pointer",
+                  color: "white",
+                  backgroundColor: "#dc362e",
+                  padding: "0.3rem",
+                  borderRadius: "0.3rem",
+                  fontSize: "1.8rem",
+                }}
+              />
+            </IconButton>
+          </Tooltip>
+        </Box>
+      </Box>
+
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "1.5rem",
+          justifyContent: "space-between",
+          width: "100%",
+          marginBottom: "1.5rem",
+        }}
+      >
+        {metrics.map((metric, index) => (
+          <Box
+            sx={{
+              flex: "1 1 150px",
+              // maxWidth: "500px",
+              backgroundColor: "#f9f9f9",
+              padding: "1rem",
+              borderRadius: "0.5rem",
+              boxShadow: "0px 6px 10px rgba(0, 0, 0, 0.1)",
+              display: "flex",
+              flexDirection: "column",
+              textAlign: "center",
+              gap: "1.5rem",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <Typography variant="body1">{metric.title}</Typography>
+              <Typography
+                variant="h5"
+                sx={{ color: "#dc362e", fontWeight: "bold" }}
+              >
+                {metric.value}%
+              </Typography>
+            </Box>
+
+            <LinearProgress
+              variant="determinate"
+              value={metric.value}
+              sx={{
+                width: "100%",
+                height: "0.55rem",
+                borderRadius: "4px",
+                backgroundColor: "#f5bfbf",
+                "& .MuiLinearProgress-bar": { backgroundColor: "#dc362e" },
+              }}
+            />
+          </Box>
+        ))}
+      </Box>
+
+      <Box className="filter-container">
+        <Box className="filters">
           <TextField
             variant="outlined"
             size="small"
-            placeholder="Search member..."
+            placeholder="Search lead..."
             autoComplete="off"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -368,151 +521,66 @@ const PrepaymentManagement = () => {
                     </IconButton>
                   </InputAdornment>
                 ),
-                sx: { borderRadius: 2 },
+                sx: { borderRadius: 1 },
               },
             }}
             className="search-bar"
           />
 
-          <IconButton onClick={() => setIsFunnelStagesAnalyticsOpen(true)}>
-            <Analytics />
-          </IconButton>
+          <Box sx={{ width: "17rem" }}>
+            <Autocomplete
+              size="small"
+              multiple
+              fullWidth
+              options={funnelStages || []}
+              getOptionLabel={(option) => option.name || ""}
+              value={funnelStages.filter((stage) =>
+                selectedFilters.funnelStage.includes(stage.id)
+              )}
+              onChange={(event, newValue) =>
+                setSelectedFilters((prevFilters) => ({
+                  ...prevFilters,
+                  funnelStage: newValue.map((stage) => stage.id),
+                }))
+              }
+              disableCloseOnSelect
+              renderOption={(props, option, { selected }) => (
+                <MenuItem {...props} key={option.id}>
+                  <Checkbox checked={selected} />
+                  <ListItemText primary={option.name} />
+                </MenuItem>
+              )}
+              renderInput={(params) => (
+                <TextField {...params} label="Funnel Stages" />
+              )}
+            />
+          </Box>
         </Box>
-      </Box>
 
-      <Box className="stats-options-container">
-        {/* <Tooltip title="Lead to sale conversion">
-          <Typography className="stat red">
-            Lead to sale conversion % 
-          </Typography>
-        </Tooltip> */}
-        <Tooltip title="Lead to sale conversion">
-          <div className="stat red">
-            <Typography className="stat">
-              Lead to sale conversion 
-            </Typography>
-            <Typography className="percentage"> 22 %</Typography>
-          </div>
-        </Tooltip>
-
-        <Tooltip title="Stage wise drop off">
-          {/* <Typography className="stat pink">Stage wise drop off %</Typography> */}
-          <div className="stat pink">
-            <Typography className="stat">
-            Stage wise drop off
-            </Typography>
-            <Typography className="percentage"> 10 %</Typography>
-          </div>
-        </Tooltip>
-        <Tooltip title="Call efficiency score">
-          {/* <Typography className="stat green">
-            Call efficiency score %
-          </Typography> */}
-          <div className="stat green">
-            <Typography className="stat">
-            Call efficiency score
-            </Typography>
-            <Typography className="percentage"> 45 %</Typography>
-          </div>
-        </Tooltip>
-
-        {userRole === "superadmin" && (
-          <Autocomplete
-            size="small"
-            fullWidth
-            options={entities || []}
-            getOptionLabel={(option) => option.entity_name || ""}
-            value={
-              entities.find(
-                (entity) => entity.entity_id === selectedFilters.entity
-              ) || null
-            }
-            onChange={(event, newValue) =>
-              setSelectedFilters((prevFilters) => ({
-                ...prevFilters,
-                entity: newValue ? newValue.entity_id : undefined,
-              }))
-            }
-            renderOption={(props, option) => (
-              <MenuItem {...props} key={option.entity_id}>
-                <ListItemText primary={option.entity_name} />
-              </MenuItem>
-            )}
-            renderInput={(params) => (
-              <TextField {...params} label="Select Entity" />
-            )}
-          />
-        )}
-
-        {(userRole === "superadmin" || userRole === "admin") && (
-          <Autocomplete
-            size="small"
-            multiple
-            fullWidth
-            options={branches || []}
-            getOptionLabel={(option) => option.name || ""}
-            value={branches.filter((branch) =>
-              selectedFilters.branch.includes(branch.branch_id)
-            )}
-            onChange={(event, newValue) =>
-              setSelectedFilters((prevFilters) => ({
-                ...prevFilters,
-                branch: newValue.map((branch) => branch.branch_id),
-              }))
-            }
-            disableCloseOnSelect
-            renderOption={(props, option, { selected }) => (
-              <MenuItem {...props} key={option.branch_id}>
-                <Checkbox checked={selected} />
-                <ListItemText primary={option.name} />
-              </MenuItem>
-            )}
-            renderInput={(params) => <TextField {...params} label="Branches" />}
-          />
-        )}
-
-        <Autocomplete
-          size="small"
-          multiple
-          fullWidth
-          options={funnelStages || []}
-          getOptionLabel={(option) => option.name || ""}
-          value={funnelStages.filter((stage) =>
-            selectedFilters.funnelStage.includes(stage.id)
-          )}
-          onChange={(event, newValue) =>
-            setSelectedFilters((prevFilters) => ({
-              ...prevFilters,
-              funnelStage: newValue.map((stage) => stage.id),
-            }))
-          }
-          disableCloseOnSelect
-          renderOption={(props, option, { selected }) => (
-            <MenuItem {...props} key={option.id}>
-              <Checkbox checked={selected} />
-              <ListItemText primary={option.name} />
-            </MenuItem>
-          )}
-          renderInput={(params) => (
-            <TextField {...params} label="Funnel Stages" />
-          )}
-        />
-
-        <Button
-          variant="contained"
-          endIcon={<Add />}
-          onClick={handleOpenPopup}
-          className="add-lead-button"
-        >
-          Add
-        </Button>
+        <Box className="buttons-container">
+          <Button
+            variant="outlined"
+            onClick={handleOpenPopup}
+            className="lost-lead-button"
+          >
+            Lost Leads
+          </Button>
+          <Button
+            variant="contained"
+            endIcon={<Add />}
+            onClick={handleOpenPopup}
+            className="add-lead-button"
+          >
+            Add
+          </Button>
+        </Box>
       </Box>
 
       <TableContainer component={Paper} className="table-container">
         <Table>
           <TableHead>
             <TableRow className="summary-row">
-              <TableCell colSpan={5} className="merged-cell">
+              <TableCell colSpan={4} className="merged-cell">
                 Call Adherence %
               </TableCell>
               {/* {columns.map((col) => (
@@ -522,15 +590,15 @@ const PrepaymentManagement = () => {
               ))} */}
               <TableCell className="score-cell"></TableCell>
             </TableRow>
-            <TableRow>
-              <TableCell>Name</TableCell>
+            <TableRow className="headers-row">
               <TableCell>Source</TableCell>
               <TableCell>Center</TableCell>
-              <TableCell>App Stat</TableCell>
+              <TableCell>Lead</TableCell>
+              <TableCell>App Downloaded Status</TableCell>
 
               <TableCell className="stage-container">
                 <span>Contact</span>
-                <Tooltip
+                {/* <Tooltip
                   title="Add a column to the right"
                   arrow
                   placement="top"
@@ -541,13 +609,13 @@ const PrepaymentManagement = () => {
                   >
                     <Add fontSize="small" />
                   </IconButton>
-                </Tooltip>
+                </Tooltip> */}
               </TableCell>
 
               {funnelStages.map((stage) => (
                 <TableCell key={stage.id} className="stage-container">
                   <span>{stage.name}</span>
-                  <Tooltip
+                  {/* <Tooltip
                     title="Add a column to the right"
                     arrow
                     placement="top"
@@ -558,11 +626,9 @@ const PrepaymentManagement = () => {
                     >
                       <Add fontSize="small" />
                     </IconButton>
-                  </Tooltip>
+                  </Tooltip> */}
                 </TableCell>
               ))}
-
-              <TableCell>Call Rec</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -574,28 +640,28 @@ const PrepaymentManagement = () => {
 
               return (
                 <TableRow key={lead.id}>
-                  <TableCell
-                    className="leadName"
-                    onClick={() => handleLeadNameClick(lead.id)}
-                  >
-                    {lead.name}
-                  </TableCell>
                   <TableCell>{lead.source?.name}</TableCell>
                   <TableCell>
                     {branches.find(
                       (branch) => branch.branch_id === lead.branchId
                     )?.name || "N/A"}
                   </TableCell>
-
-                  <TableCell>
-                    {lead.appDownloaded ? "Downloaded" : "Not Downloaded"}
+                  <TableCell
+                    className="leadName"
+                    onClick={() => handleLeadNameClick(lead.id)}
+                  >
+                    {lead.name}
                   </TableCell>
                   <TableCell>
-                    <IconButton>
+                    {lead.appDownloaded ? (
+                      <CheckBoxOutlined className="checked" />
+                    ) : (
+                      <CheckBoxOutlineBlankOutlined className="unchecked" />
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    <IconButton onClick={() => setIsOnCallDetailsOpen(true)}>
                       <Phone />
-                    </IconButton>
-                    <IconButton>
-                      <WhatsApp />
                     </IconButton>
                   </TableCell>
 
@@ -611,16 +677,25 @@ const PrepaymentManagement = () => {
                     }
 
                     return (
-                      <TableCell
-                        key={stage.id}
-                        className={stageClass}
-                      ></TableCell>
+                      <TableCell key={stage.id}>
+                        {stageClass === "completed" ? (
+                          <Chip
+                            label="Completed"
+                            color="success"
+                            size="small"
+                            className="completed"
+                          />
+                        ) : stageClass === "current" ? (
+                          <Chip
+                            label="Current"
+                            color="primary"
+                            size="small"
+                            className="current"
+                          />
+                        ) : null}
+                      </TableCell>
                     );
                   })}
-
-                  <TableCell className="call-rec">
-                    {lead.recentCallId || "N/A"}
-                  </TableCell>
                 </TableRow>
               );
             })}
@@ -628,14 +703,32 @@ const PrepaymentManagement = () => {
         </Table>
       </TableContainer>
 
-      <Box className="pagination">
-        <Pagination
-          count={Math.ceil(totalLeads / pageSize)}
-          page={currentPage}
-          onChange={(_, newPage) => handlePageChange(newPage)}
-          color="primary"
-        />
-      </Box>
+      <Pagination
+        variant="outlined"
+        size="large"
+        count={Math.ceil(totalLeads / pageSize)}
+        page={currentPage}
+        onChange={(_, newPage) => handlePageChange(newPage)}
+        className="pagination"
+        sx={{
+          "& .MuiPaginationItem-page.Mui-selected": {
+            borderColor: "#dc362e",
+            color: "#dc362e",
+            backgroundColor: "white",
+
+            "&:hover": {
+              color: "white",
+              backgroundColor: "#dc362e",
+            },
+          },
+          "& .MuiPaginationItem-previousNext": {
+            borderColor: "white",
+            "&:hover": {
+              color: "#dc362e",
+            },
+          },
+        }}
+      />
 
       {isAddNewLeadOpen && (
         <AddNewLead
@@ -660,12 +753,19 @@ const PrepaymentManagement = () => {
         />
       )}
 
-      {isAddingNewStage && (
+      {/* {isAddingNewStage && (
         <AddNewFunnelStage
           open={isAddingNewStage}
           onClose={() => setIsAddingNewStage(false)}
-          position={newFunnelStagePosition}
+          // position={newFunnelStagePosition}
           onCreate={() => handleNewFunnelStageCreate()}
+        />
+      )} */}
+
+      {isOnCallDetailsOpen && (
+        <OnCallDetails
+          open={isOnCallDetailsOpen}
+          onClose={() => setIsOnCallDetailsOpen(false)}
         />
       )}
     </Box>

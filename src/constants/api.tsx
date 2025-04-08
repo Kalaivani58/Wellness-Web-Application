@@ -98,3 +98,11 @@ export const GET_FUNNEL_STAGES = `${BASE_URL}/funnel-stages`;
 export const GET_ENTITIES = `${BASE_URL}/entities`;
 
 export const CREATE_FUNNEL_STAGE = `${BASE_URL}/funnel-stages/create`;
+
+export const GET_FUNNEL_STAGE_INFO = `${BASE_URL}/funnel-stages/details`;
+
+export const UPDATE_FUNNEL_STAGE = `${BASE_URL}/funnel-stages/update`;
+
+export const GET_GOODIES_LIST = `${BASE_URL}/goodies/list`;
+
+export const CREATE_GOODY = `${BASE_URL}/goodies/create`;

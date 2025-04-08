@@ -1,0 +1,105 @@
+.prepayment-settings-container {
+    height: 89vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .prepayment-settings-content {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .card {
+    width: 33%;
+    border-radius: 10px;
+    box-shadow: 2px 8px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 60vh; 
+  
+    .card-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #dc362e;
+      margin-bottom: 0.5rem;
+      text-decoration: underline;
+    }
+  
+    .table {
+      flex-grow: 1; // Takes up available space
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      overflow: hidden; // Ensures no extra spacing
+  
+      .table-header {
+        display: flex;
+        background-color: #dc362e;
+        color: white;
+        padding: 0.75rem;
+        font-weight: bold;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+  
+      .table-body {
+        overflow-y: auto;
+        max-height: 37vh; // Controls scrollable area
+      }
+  
+      .table-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.45rem;
+        border-bottom: 1px solid #ddd;
+        align-items: center;
+      }
+    }
+  
+    .add-btn {
+      // width: 100px;
+      margin-top: 1rem;
+      background-color: #dc362e;
+      color: white;
+      // width:    100%;
+    }
+  }
+  
+  
+  .price-card {
+    width: fit-content;
+    border-radius: 10px;
+    box-shadow: 2px 8px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    // justify-content: center;
+    // margin-top: 0.rem; // Pushes it to the bottom
+  
+    .price-card-content{
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .price-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #dc362e;
+    }
+  
+    .price-inputs {
+      display: flex;
+      gap: 1rem;
+    }
+  
+    .price-field {
+      width: 100%;
+      min-width: 120px;
+    }
+  }
+  

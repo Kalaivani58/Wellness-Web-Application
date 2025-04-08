@@ -47,6 +47,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         },
       ],
     },
+    {
+      label: "Settings",
+      icon: <Settings />,
+      onClick: () => {setActiveContent(ActiveContent.ADMIN_PREPAYMENT_SETTINGS); navigate("admin-settings")},
+    },
   ];
 
   const currentPath = location.pathname;

@@ -1,0 +1,104 @@
+.popup-container {
+    .MuiDialog-paper {
+      border-radius: 10px;
+      margin: 1rem;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #d32f2f;
+      padding: 1rem;
+      color: white;
+      position: relative;
+
+      .title {
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .status {
+        background: #ade8af;
+        color: #006103;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 0.6rem;
+        text-transform: none;
+        margin-top: 1rem;
+        margin-right: 1rem;
+        text-align: center;
+      }
+
+      .closeBtn {
+        color: white !important;
+        position: absolute;
+        right: -0.2rem;
+        top: -0.2rem;
+      }
+    }
+
+    .content {
+      padding: 1rem;
+    }
+
+    .columns {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .checklist,
+    .pricing {
+      flex: 1;
+    }
+
+    .previousPrice {
+      font-weight: bold;
+      color: #666;
+    }
+
+    .specialPrice {
+      font-weight: bold;
+      color: #d32f2f;
+      border: 1px solid #d32f2f;
+      padding: 5px;
+      display: inline-block;
+      border-radius: 5px;
+    }
+
+    .followup {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .trial {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+
+      button {
+        min-width: 120px;
+      }
+    }
+
+    .acceptBtn {
+      background-color: #4caf50 !important;
+      color: white !important;
+    }
+
+    .saveBtn {
+      background-color: #d32f2f !important;
+      color: white !important;
+      width: 100%;
+    }
+}

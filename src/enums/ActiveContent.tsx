@@ -11,4 +11,5 @@ export enum ActiveContent {
   MEMBER_MANAGEMENT = "Member Management",
   ADMIN_DASHBOARD = "Dashboard",
   PRE_PAYMENT_MANAGEMENT = "Pre-Payment Management",
+  ADMIN_PREPAYMENT_SETTINGS = "Settings",
 }

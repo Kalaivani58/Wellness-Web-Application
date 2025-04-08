@@ -16,6 +16,7 @@ import MetricsDashboard from "./pages/Dashboard/MetricsPage/MetricsPage";
 import AdminDashboard from "./pages/Dashboard/Admin/AdminDashboard/AdminDashboard";
 import { storeUserData } from "./utils/AuthDataUtils";
 import PrepaymentManagement from "./pages/Dashboard/Admin/PrePaymentMembers/PrePaymentmMembers";
+import AdminSettings from "./pages/Dashboard/Admin/Settings/Settings";
 import { useUserContext } from "./context/UserContext";
 
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
@@ -165,10 +166,10 @@ const AppRoutes: React.FC = () => {
               path="pre-payment-management"
               element={<PrepaymentManagement />}
             />
-            {/* <Route path="manage-users" element={<ManageUsers />} />
-            <Route path="settings" element={<AdminSettings />} />
-            <Route path="reports" element={<AdminReports />} />
-            <Route path="" element={<Navigate to="manage-users" replace />} /> */}
+            <Route
+              path="admin-settings"
+              element={<AdminSettings />}
+            />
           </Route>
         )}
       </Route>

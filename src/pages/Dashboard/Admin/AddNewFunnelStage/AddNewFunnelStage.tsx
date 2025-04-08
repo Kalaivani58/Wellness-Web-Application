@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal,
   TextField,
@@ -7,32 +7,41 @@ import {
   Typography,
   Box,
   InputAdornment,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  FormHelperText,
+  Select,
 } from "@mui/material";
 import { Close, Send } from "@mui/icons-material";
 import "./AddNewFunnelStage.scss";
-import { apiPost } from "../../../../services/ApiServices";
+import { apiPost,apiGet, apiPut } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 
 interface AddNewFunnelStageProps {
   open: boolean;
   onClose: () => void;
-  position: number | null;
   onCreate: () => void;
+  totalStages: number;
+  stageId?: number;
 }
 
 const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
   open,
   onClose,
-  position,
   onCreate,
+  totalStages,
+  stageId,
 }) => {
   const [stageName, setStageName] = useState("");
+  const [position, setPosition] = useState("");
   const [checklistItem, setChecklistItem] = useState("");
   const [checklist, setChecklist] = useState<string[]>([]);
   const [errors, setErrors] = useState<{
     stageName?: string;
     checklist?: string;
+    position?: string;
   }>({});
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -51,18 +60,50 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
   };
 
   const validate = () => {
-    let tempErrors: { stageName?: string; checklist?: string } = {};
+    let tempErrors: {
+      stageName?: string;
+      checklist?: string;
+      position?: string;
+    } = {};
     if (!stageName.trim()) tempErrors.stageName = "Stage name is required";
+    if (!position) tempErrors.position = "Stage Postion is required";
     if (checklist.length === 0)
       tempErrors.checklist = "At least one checklist item is required";
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
 
+  useEffect(() => {
+    if (stageId) {
+      apiGet(`${API.GET_FUNNEL_STAGE_INFO}/${stageId}`)
+        .then((data) => {
+          if (data.status.code === 1000) {
+            const stage = data.data.stage;
+            setStageName(stage.name);
+            setPosition(String(stage.position));
+            setChecklist(stage.checklists.map((item: any) => item.itemName));
+          } else {
+            showAlert(
+              data.status.message ||
+                "Unexpected error occurred while fetching funnel stage",
+              "error"
+            );
+          }
+        })
+        .catch(() => {
+          showAlert("Failed to fetch funnel stage. Please try again.", "error");
+        });
+    }
+  }, [stageId]);
+
   const handleSave = () => {
     if (validate()) {
-      // console.log("Saving:", { stageName, checklist });
-      handleCreateFunnelStage();
+      if(stageId){
+        handleUpdateFunnelStage();
+      }
+      else{
+        handleCreateFunnelStage();
+      }
     }
   };
 
@@ -81,7 +122,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
   const handleCreateFunnelStage = () => {
     apiPost(API.CREATE_FUNNEL_STAGE, {
       name: stageName.trim(),
-      position,
+      position: Number(position),
       checklists: checklist.map((item) => item.trim()),
     })
       .then((data) => {
@@ -101,6 +142,31 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
         showAlert("Failed to create funnel stage. Please try again.", "error");
       });
   };
+
+  const handleUpdateFunnelStage = () => {
+    apiPut(`${API.UPDATE_FUNNEL_STAGE}/${stageId}`, {
+      name: stageName.trim(),
+      position: Number(position),
+      checklists: checklist.map((item) => item.trim()),
+    })
+      .then((data) => {
+        if (data.status.code === 1000) {
+          showAlert("Funnel stage updated successfully!", "success");
+          onClose();
+          onCreate();
+        } else {
+          showAlert(
+            data.status.message ||
+              "Unexpected error occurred while updating funnel stage",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Failed to update funnel stage. Please try again.", "error");
+      });
+  };
+
 
   return (
     <div>
@@ -132,46 +198,74 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
             helperText={errors.stageName}
           />
 
-          <Typography className="field-label">Checklist Items</Typography>
-          <TextField
-            fullWidth
-            placeholder="Type an item..."
-            value={checklistItem}
-            onChange={(e) => setChecklistItem(e.target.value)}
-            autoComplete="off"
-            error={!!errors.checklist}
-            helperText={errors.checklist}
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton color="secondary" onClick={handleAddChecklist}>
-                      <Send />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              },
-            }}
-          />
+          <FormControl fullWidth error={!!errors.position}>
+            <InputLabel>
+              Position <span>*</span>
+            </InputLabel>
+            <Select
+              value={position}
+              label="Position"
+              onChange={(e) => {
+                setPosition(e.target.value);
+                setErrors({ ...errors, position: "" });
+              }}
+              required
+            >
+              {[...Array(totalStages + 2).keys()].slice(1).map((num) => (
+                <MenuItem key={num} value={num}>
+                  {num}
+                </MenuItem>
+              ))}
+            </Select>
+            <FormHelperText>{errors.position}</FormHelperText>
+          </FormControl>
 
-          <Box className="checklist-container">
-            {checklist.length > 0 ? (
-              checklist.map((item, index) => (
-                <Box key={index} className="checklist-item">
-                  <Typography>{item}</Typography>
-                  <IconButton
-                    size="small"
-                    onClick={() => handleRemoveChecklist(index)}
-                  >
-                    <Close />
-                  </IconButton>
-                </Box>
-              ))
-            ) : (
-              <Typography className="no-checklist">
-                No checklist item added
-              </Typography>
-            )}
+          <Typography className="field-label">Checklist Items</Typography>
+          <Box className="checklist-items-container">
+            <TextField
+              size="small"
+              fullWidth
+              placeholder="Type an item..."
+              value={checklistItem}
+              onChange={(e) => setChecklistItem(e.target.value)}
+              autoComplete="off"
+              error={!!errors.checklist}
+              helperText={errors.checklist}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        color="secondary"
+                        onClick={handleAddChecklist}
+                      >
+                        <Send />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+
+            <Box className="checklist-container">
+              {checklist.length > 0 ? (
+                checklist.map((item, index) => (
+                  <Box key={index} className="checklist-item">
+                    <Typography>{item}</Typography>
+                    <IconButton
+                      size="small"
+                      onClick={() => handleRemoveChecklist(index)}
+                    >
+                      <Close />
+                    </IconButton>
+                  </Box>
+                ))
+              ) : (
+                <Typography className="no-checklist">
+                  No checklist item added
+                </Typography>
+              )}
+            </Box>
           </Box>
 
           <Box className="modal-actions">
@@ -183,7 +277,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
               className="save-button"
               onClick={handleSave}
             >
-              Add
+              {stageId ? "Update" : "Add"}
             </Button>
           </Box>
         </Box>

@@ -22,35 +22,51 @@
       font-size: 1rem;
     }
 
-
-    .checklist-container {
-      max-height: 10rem;
-      overflow-y: auto;
-      @include flexBox($align-items: center, $direction: column, $gap:0.5rem);
+    .checklist-items-container{
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border: 0.02rem solid $mui-muted-grey;
+      box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.1);
       padding: 0.5rem;
       border-radius: 0.25rem;
-      border: 1px solid $mui-muted-grey;
-      background:$mui-cloudy-white ;
-
-      .checklist-item {
-        @include flexBox($align-items: center, $justify-content: space-between);
-        background: $mui-white;
-        padding: 0.25rem;
+      background-color: transparent;
+  
+  
+      .checklist-container {
+        max-height: 10rem;
+        @include flexBox($align-items: center, $direction: column, $gap:0.5rem);
+        // padding: 0.5rem;
         border-radius: 0.25rem;
-        border: 1px solid $mui-light-grey;
-        transition: 0.2s;
-        width: 96%;
+        // margin-bottom: 1rem;
+        // border: 1px solid $mui-muted-grey;
+        background:transparent ;
+  
+        .checklist-item {
+          @include flexBox($align-items: center, $justify-content: space-between);
+          background: $mui-white;
+          padding: 0.25rem;
+          border-radius: 0.25rem;
+          box-shadow: 2px 4px 6px rgba(216, 0, 0, 0.2);
 
-        &:hover {
-          background: $mui-shadow-grey;
-        }
-
-        .no-checklist{
-           text-align: center; 
-           color: $mui-transparent-grey;
+          // border: 1px solid $mui-light-grey;
+          transition: 0.2s;
+          width: 97%;
+          position: relative;
+          z-index: 1000;
+  
+          &:hover {
+            background: $mui-shadow-grey;
+          }
+  
+          .no-checklist{
+             text-align: center; 
+             color: $mui-transparent-grey;
+          }
         }
       }
     }
+
 
     .modal-actions {
       @include flexBox($gap: 0.65rem, $justify-content: flex-end);
