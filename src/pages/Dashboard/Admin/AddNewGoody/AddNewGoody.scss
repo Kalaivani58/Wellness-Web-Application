@@ -21,8 +21,12 @@
   }
 
   .MuiDialogContent-root {
-    padding-top: 10px;
     min-width: 400px;
+  }
+
+  
+  .MuiDialogTitle-root+.css-kw13he-MuiDialogContent-root {
+    padding-top: 0.4rem;
   }
 
   .MuiDialogActions-root {

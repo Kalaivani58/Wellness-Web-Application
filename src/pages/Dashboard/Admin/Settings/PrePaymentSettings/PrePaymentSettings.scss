@@ -1,105 +1,260 @@
 .prepayment-settings-container {
-    height: 89vh;
+  height: 89vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.prepayment-settings-content {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  width: 33%;
+  border-radius: 10px;
+  // box-shadow: 2px 8px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 40vh;
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: bold;
+    // color: #dc362e;
+    margin-bottom: 0.5rem;
+    text-decoration: underline;
+  }
+
+  .table {
+    flex-grow: 1; // Takes up available space
     display: flex;
     flex-direction: column;
-  }
-  
-  .prepayment-settings-content {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .card {
-    width: 33%;
     border-radius: 10px;
-    box-shadow: 2px 8px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    height: 60vh; 
-  
-    .card-title {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #dc362e;
-      margin-bottom: 0.5rem;
-      text-decoration: underline;
-    }
-  
-    .table {
-      flex-grow: 1; // Takes up available space
+    border: 1px solid #ddd;
+    overflow: hidden; // Ensures no extra spacing
+
+    .table-header {
       display: flex;
-      flex-direction: column;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-      overflow: hidden; // Ensures no extra spacing
-  
-      .table-header {
-        display: flex;
-        background-color: #dc362e;
-        color: white;
-        padding: 0.75rem;
-        font-weight: bold;
-        justify-content: space-between;
-        position: sticky;
-        top: 0;
-        z-index: 10;
-      }
-  
-      .table-body {
-        overflow-y: auto;
-        max-height: 37vh; // Controls scrollable area
-      }
-  
-      .table-row {
-        display: flex;
-        justify-content: space-between;
-        padding: 0.45rem;
-        border-bottom: 1px solid #ddd;
-        align-items: center;
-      }
-    }
-  
-    .add-btn {
-      // width: 100px;
-      margin-top: 1rem;
       background-color: #dc362e;
       color: white;
-      // width:    100%;
-    }
-  }
-  
-  
-  .price-card {
-    width: fit-content;
-    border-radius: 10px;
-    box-shadow: 2px 8px 8px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    // justify-content: center;
-    // margin-top: 0.rem; // Pushes it to the bottom
-  
-    .price-card-content{
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .price-title {
-      font-size: 1.2rem;
+      padding: 0.75rem;
       font-weight: bold;
-      color: #dc362e;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      // z-index: 10;
     }
-  
-    .price-inputs {
+
+    .table-body {
+      overflow-y: auto;
+      max-height: 20vh; // Controls scrollable area
+    }
+
+    .table-row {
       display: flex;
-      gap: 1rem;
-    }
-  
-    .price-field {
-      width: 100%;
-      min-width: 120px;
+      justify-content: space-between;
+      padding: 0.45rem;
+      border-bottom: 1px solid #ddd;
+      align-items: center;
+
+      .table-cell{
+        &:hover{
+          color: #dc362e;
+          text-decoration: underline;
+          cursor: pointer;
+        }
+      }
     }
   }
+
+  .add-btn {
+    // width: 100px;
+    margin-top: 0.5rem;
+    background-color: #dc362e;
+    color: white;
+    // width:    100%;
+  }
+}
+
+// .price-card {
+//   width: fit-content;
+//   border-radius: 10px;
+//   box-shadow: 2px 8px 8px rgba(0, 0, 0, 0.1);
+//   display: flex;
+//   flex-direction: row;
+//   align-items: center;
+//   // justify-content: center;
+//   // margin-top: 0.rem; // Pushes it to the bottom
+
+//   .price-card-content{
+//     display: flex;
+//     align-items: center;
+//     gap: 1rem;
+//   }
+//   .price-title {
+//     font-size: 1.2rem;
+//     font-weight: bold;
+//     color: #dc362e;
+//   }
+
+//   .price-inputs {
+//     display: flex;
+//     gap: 1rem;
+//   }
+
+//   .price-field {
+//     width: 100%;
+//     min-width: 120px;
+//   }
+// }
+
+
+.plans-and-offer-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.plans-wrapper {
+  position: relative;
+
+  .plans-container {
+    display: flex;
+    gap: 1.2rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none; 
+    // padding-bottom: 1rem;
+    padding: 0.2rem 0.2rem 1rem;
   
+    &::-webkit-scrollbar {
+      display: none; 
+    }
+  
+
+    .plan-card {
+      min-width: 24%;
+      max-width: 24%;
+      // padding: 0.2rem;
+      border-radius: 0.25rem;
+      box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 0.0001rem solid #dc362e;
+
+      .plan-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+
+        .plan-title {
+          font-size: 1.2rem;
+          font-weight: bold;
+          color: #dc362e;
+        }
+
+        .duration-pill {
+          background-color: #f7d7d4;
+          color: #dc362e;
+          font-size: 0.75rem;
+          padding: 2px 8px;
+          border-radius: 20px;
+        }
+      }
+
+      .amount-section {
+        display: flex;
+        justify-content: space-between;
+
+        .label {
+          // color: gray;
+          font-size: 0.85rem;
+        }
+
+        .actual-amount {
+          font-weight: 500;
+          font-size: 0.9rem
+        }
+
+        .standard-amount{
+          font-weight: 400;
+          font-size: 0.75rem;
+        }
+      }
+
+      .discount-section {
+        background-color: #ffe5e5;
+        padding: 0.5rem;
+        border-radius: 6px;
+        margin-top: 0.3rem;
+
+        .discount-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 0.2rem;
+
+          .label {
+            // color: gray;
+            font-size: 0.8rem;
+          }
+
+          .amount-value {
+            font-size: 0.8rem;
+          }
+
+          .discount-badge {
+            background-color: #dc362e;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+          }
+        }
+      }
+    }
+  }
+
+  &:hover {
+    .scroll-arrow.left {
+      opacity: 1;
+    }
+
+    .scroll-arrow.right {
+      opacity: 1;
+    }
+  }
+
+  .scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.132);
+    color: white;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+
+    &.left {
+      left: 0;
+    }
+
+    &.right {
+      right: 0;
+    }
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.47);
+    }
+  }
+}

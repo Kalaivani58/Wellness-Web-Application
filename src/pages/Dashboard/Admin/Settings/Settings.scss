@@ -2,24 +2,36 @@
   height: 89vh;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.2rem;
+}
+
+.settings-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .settings-tabs {
   margin-bottom: 1.5rem;
 
   .tab {
+    font-size: 1rem;
     font-weight: bold;
-    color: #dc362e;
+    text-transform: capitalize;
+    // color: #;
 
     &.Mui-selected {
       color: #dc362e;
-      border-bottom: 2px solid #dc362e;
+      // border-bottom: 2px solid #dc362e;
     }
+  }
+
+  .MuiTabs-indicator {
+    background-color: #dc362e; // Red underline
   }
 }
 
-.settings-content {
+// .settings-content {
   // display: flex;
   // gap: 1rem;
   // padding: 0.2rem;
@@ -27,7 +39,7 @@
   // overflow: hidden;
   // margin-bottom: 1rem;
   // width: 100%;
-}
+// }
 
 
 

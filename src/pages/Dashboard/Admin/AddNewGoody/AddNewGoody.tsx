@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -9,7 +9,7 @@ import {
   Button,
   Box,
 } from "@mui/material";
-import { apiPost } from "../../../../services/ApiServices";
+import { apiPost, apiGet, apiPut } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import CloseIcon from "@mui/icons-material/Close";
 import * as API from "../../../../constants/api";
@@ -19,6 +19,7 @@ interface AddNewGoodyProps {
   open: boolean;
   onClose: () => void;
   onCreate: () => void;
+  branchId: number | null;
   goodyId?: number;
 }
 
@@ -26,6 +27,7 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
   open,
   onClose,
   onCreate,
+  branchId,
   goodyId,
 }) => {
   const [goodyName, setGoodyName] = useState<string>("");
@@ -51,12 +53,29 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
       setError("Goody name is required.");
       return;
     }
-    handleCreateGoody();
+    else{
+      if(goodyId){
+        handleUpdateGoody();
+      }
+      else{
+        handleCreateGoody();
+      }
+    }
   };
+
+  useEffect(() => {
+    if (goodyId) {
+      getGoodyData(goodyId);
+    } else {
+      setGoodyName("");
+    }
+  }, [goodyId]);
+
 
   const handleCreateGoody = () => {
     apiPost(API.CREATE_GOODY, {
       goodyName: goodyName.trim(),
+      branchId: branchId,
     })
       .then((data) => {
         if (data.status.code === 1000) {
@@ -75,6 +94,47 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
         showAlert("Failed to create goody. Please try again.", "error");
       });
   };
+
+  const handleUpdateGoody = () => {
+    apiPut(`${API.UPDATE_GOODY}/${goodyId}`, {
+      goodyName: goodyName.trim(),
+    })
+      .then((data) => {
+        if (data.status.code === 1000) {
+          showAlert("Goody updated successfully!", "success");
+          onClose();
+          onCreate();
+        } else {
+          showAlert(
+            data.status.message || "Unexpected error occurred while updating goody",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Failed to update goody. Please try again.", "error");
+      });
+  };
+  
+
+  const getGoodyData = (goodyId: number) => {
+    apiGet(`${API.GET_GOODY_BY_ID}/${goodyId}`)
+      .then((data) => {
+        if (data.status.code === 1000) {
+          const goody = data.data.goody;
+          setGoodyName(goody.goodyName);
+        } else {
+          showAlert(
+            data.status.message || "Unexpected error occurred while fetching goody",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Failed to fetch goody. Please try again.", "error");
+      });
+  };
+  
 
   return (
     <Box>
@@ -113,7 +173,7 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
             variant="contained"
             className="add-button"
           >
-            Add
+            {goodyId ? "Update" : "Add"}
           </Button>
         </DialogActions>
       </Dialog>

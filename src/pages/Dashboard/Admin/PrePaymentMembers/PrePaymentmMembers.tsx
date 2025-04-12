@@ -33,15 +33,13 @@ import {
 import "./PrePaymentMembers.scss";
 import searchGif from "../../../../assets/media/gif/search.gif";
 import AddNewLead from "../AddNewLead/AddNewLead";
-import { apiGet, apiPost, apiPut } from "../../../../services/ApiServices";
+import { apiGet, apiPost } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-// import AddNewFunnelStage from "../AddNewFunnelStage/AddNewFunnelStage";
 import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
-import LeadDetails from "../LeadDetails/LeadDetails";
 import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytics";
-import OnCallDetails from "../OnCallDetails/OnCallDetails";
+import ContactPopup from "../ContactPopup/ContactPopup";
 
 interface Checklist {
   id: number;
@@ -85,7 +83,8 @@ interface Lead {
   recentCallId?: number;
   branchId: number;
   assignedTo?: number;
-  followUpDate: string;
+  followUp: number;
+  trialClass: boolean;
 }
 
 interface LeadResponse {
@@ -93,6 +92,15 @@ interface LeadResponse {
   page: number;
   pageSize: number;
   leads: Lead[];
+  stageCounts: Record<number, number>;
+}
+
+interface StatsData {
+  lead_to_sale_conversion: number;
+  stage_drop_off: {
+    [stageId: string]: number;
+  };
+  overall_dropoff: number;
 }
 
 const PrepaymentManagement = () => {
@@ -105,14 +113,8 @@ const PrepaymentManagement = () => {
   const isFirstRender = useRef(true);
   const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
   const { userRole } = useUserContext();
-  const [newFunnelStagePosition, setNewFunnelStagePosition] = useState<
-    number | null
-  >(null);
   const [selectedLeadId, setSelectedLeadId] = useState<number | null>(null);
-  const [isLeadDetailsOpen, setIsLeadDetailsOpen] = useState(false);
   const [isAddNewLeadOpen, setIsAddNewLeadOpen] = useState(false);
-  const [isOnCallDetailsOpen, setIsOnCallDetailsOpen] = useState(false);
-  const [isAddingNewStage, setIsAddingNewStage] = useState(false);
   const [isFunnelStagesAnalyticsOpen, setIsFunnelStagesAnalyticsOpen] =
     useState(false);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
@@ -120,10 +122,11 @@ const PrepaymentManagement = () => {
     branch: [],
     funnelStage: [],
   });
-
+  const [stageCounts, setStageCounts] = useState<Record<number, number>>({});
+  const [statsData, setStatsData] = useState<StatsData | null>(null);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [entities, setEntities] = useState<Entity[]>([]);
-
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -175,16 +178,27 @@ const PrepaymentManagement = () => {
     } else {
       fetchFunnelStages();
     }
-
-    fetchLeads({});
+    fetchStatsData();
   }, []);
+
+  useEffect(() => {
+    if (userRole === "superadmin") {
+      if (selectedFilters.entity && selectedFilters.branch.length) {
+        fetchLeads({});
+      }
+    } else {
+      if (selectedFilters.branch.length) {
+        fetchLeads({});
+      }
+    }
+  }, [selectedFilters.entity, selectedFilters.branch, userRole]);
 
   const fetchLeads = ({
     page = 1,
     pageSize = 10,
     searchQuery,
-    branchId,
-    entityId,
+    branchId = selectedFilters.branch,
+    entityId = selectedFilters.entity,
     currentStageId,
   }: {
     page?: number;
@@ -203,6 +217,7 @@ const PrepaymentManagement = () => {
       ...(currentStageId && { currentStageId }),
     };
 
+
     apiPost(API.GET_LEADS, requestBody)
       .then((response) => {
         const statusCode: number = response?.status?.code;
@@ -212,6 +227,7 @@ const PrepaymentManagement = () => {
           const data: LeadResponse = response?.data;
           setLeads(data?.leads || []);
           setTotalLeads(data?.total || 0);
+          setStageCounts(data?.stageCounts || {});
         } else {
           setLeads([]);
           setTotalLeads(0);
@@ -278,6 +294,12 @@ const PrepaymentManagement = () => {
           const branchesList = response?.data.branches;
 
           setBranches(branchesList);
+          if (branchesList?.length) {
+            setSelectedFilters((prev) => ({
+              ...prev,
+              branch: [branchesList[0].branch_id],
+            }));
+          }
         } else {
           setBranches([]);
           showAlert(message, "error");
@@ -303,6 +325,12 @@ const PrepaymentManagement = () => {
         if (statusCode === 1000) {
           const entitiesList = response?.data.entities;
           setEntities(entitiesList);
+          if (entitiesList?.length) {
+            setSelectedFilters((prev) => ({
+              ...prev,
+              entity: entitiesList[0].entity_id,
+            }));
+          }
         } else {
           setEntities([]);
           showAlert(message, "error");
@@ -317,39 +345,54 @@ const PrepaymentManagement = () => {
       });
   };
 
-  const handleNewFunnelStageCreate = () => {
-    setNewFunnelStagePosition(null);
-    fetchFunnelStages();
-    setSelectedFilters({ entity: undefined, branch: [], funnelStage: [] });
-    setSearchQuery("");
-    fetchLeads({});
-  };
-
   const handleNewLeadCreate = () => {
     fetchFunnelStages();
-    setSelectedFilters({ entity: undefined, branch: [], funnelStage: [] });
+    fetchEntities();
+    fetchBranches();
     setSearchQuery("");
     fetchLeads({});
-  };
-
-  const handleAddStage = (position: number) => {
-    setIsAddingNewStage(true);
-    setNewFunnelStagePosition(position);
   };
 
   const handleOpenPopup = () => {
     setIsAddNewLeadOpen(true);
-    console.log("yes");
   };
 
-  const handleLeadNameClick = (leadId: number) => {
-    setIsLeadDetailsOpen(true);
-    setSelectedLeadId(leadId);
+  const fetchStatsData = () => {
+    const url = API.GET_CRM_STATS;
+
+    apiGet(url)
+      .then((response) => {
+        const statusCode = response?.status?.code;
+        const message = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const statsData = response?.data?.stats;
+          setStatsData(statsData);
+        } else {
+          setStatsData(null);
+          showAlert(message, "error");
+        }
+      })
+      .catch(() => {
+        setStatsData(null);
+        showAlert(
+          "Error occurred while fetching CRM stats. Please try again.",
+          "error"
+        );
+      });
   };
 
   const metrics = [
-    { title: "Lead to sale conversion", value: 82, color: "red" },
-    { title: "Drop off score", value: 50, color: "pink" },
+    {
+      title: "Lead to sale conversion",
+      value: statsData?.lead_to_sale_conversion,
+      color: "red",
+    },
+    {
+      title: "Drop off score",
+      value: statsData?.overall_dropoff,
+      color: "pink",
+    },
     { title: "Call efficiency score", value: 12, color: "green" },
   ];
 
@@ -396,7 +439,7 @@ const PrepaymentManagement = () => {
 
           {(userRole === "superadmin" || userRole === "admin") && (
             <Box sx={{ width: "17rem" }}>
-              <Autocomplete
+              {/* <Autocomplete
                 size="small"
                 fullWidth
                 multiple
@@ -421,12 +464,38 @@ const PrepaymentManagement = () => {
                 renderInput={(params) => (
                   <TextField {...params} label="Branches" />
                 )}
+              /> */}
+
+              <Autocomplete
+                size="small"
+                fullWidth
+                options={branches || []}
+                getOptionLabel={(option) => option.name || ""}
+                value={
+                  branches.find((branch) =>
+                    selectedFilters.branch.includes(branch.branch_id)
+                  ) || null
+                }
+                onChange={(event, newValue) =>
+                  setSelectedFilters((prevFilters) => ({
+                    ...prevFilters,
+                    branch: newValue ? [newValue.branch_id] : [],
+                  }))
+                }
+                renderOption={(props, option) => (
+                  <MenuItem {...props} key={option.branch_id}>
+                    <ListItemText primary={option.name} />
+                  </MenuItem>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} label="Branch" />
+                )}
               />
             </Box>
           )}
 
           <Tooltip title="Analytics" arrow placement="top">
-            <IconButton>
+            <IconButton onClick={() => setIsFunnelStagesAnalyticsOpen(true)}>
               <EqualizerOutlined
                 sx={{
                   cursor: "pointer",
@@ -580,55 +649,34 @@ const PrepaymentManagement = () => {
         <Table>
           <TableHead>
             <TableRow className="summary-row">
-              <TableCell colSpan={4} className="merged-cell">
-                Call Adherence %
+              <TableCell colSpan={2} className="merged-cell"></TableCell>
+              <TableCell className="merged-cell">
+                Active Leads: {totalLeads}
               </TableCell>
-              {/* {columns.map((col) => (
-                <TableCell key={col.key} className="score-cell">
-                  {Math.floor(Math.random() * 100)}%{" "}
-                </TableCell>
-              ))} */}
-              <TableCell className="score-cell"></TableCell>
+              <TableCell colSpan={3} className="merged-cell"></TableCell>
+              {funnelStages
+                .filter((stage) => stage.isActive)
+                .map((stage) => (
+                  <TableCell key={stage.id} className="score-cell">
+                    {stageCounts[stage.id] || 0}
+                  </TableCell>
+                ))}
             </TableRow>
             <TableRow className="headers-row">
               <TableCell>Source</TableCell>
               <TableCell>Center</TableCell>
               <TableCell>Lead</TableCell>
               <TableCell>App Downloaded Status</TableCell>
+              <TableCell>Follow-up</TableCell>
 
-              <TableCell className="stage-container">
-                <span>Contact</span>
-                {/* <Tooltip
-                  title="Add a column to the right"
-                  arrow
-                  placement="top"
-                >
-                  <IconButton
-                    className="add-icon"
-                    onClick={() => handleAddStage(1)}
-                  >
-                    <Add fontSize="small" />
-                  </IconButton>
-                </Tooltip> */}
-              </TableCell>
-
-              {funnelStages.map((stage) => (
-                <TableCell key={stage.id} className="stage-container">
-                  <span>{stage.name}</span>
-                  {/* <Tooltip
-                    title="Add a column to the right"
-                    arrow
-                    placement="top"
-                  >
-                    <IconButton
-                      className="add-icon"
-                      onClick={() => handleAddStage(stage.position + 1)}
-                    >
-                      <Add fontSize="small" />
-                    </IconButton>
-                  </Tooltip> */}
-                </TableCell>
-              ))}
+              <TableCell className="stage-container">Contact</TableCell>
+              {funnelStages
+                .filter((stage) => stage.isActive)
+                .map((stage) => (
+                  <TableCell key={stage.id} className="stage-container">
+                    {stage.name}
+                  </TableCell>
+                ))}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -646,12 +694,7 @@ const PrepaymentManagement = () => {
                       (branch) => branch.branch_id === lead.branchId
                     )?.name || "N/A"}
                   </TableCell>
-                  <TableCell
-                    className="leadName"
-                    onClick={() => handleLeadNameClick(lead.id)}
-                  >
-                    {lead.name}
-                  </TableCell>
+                  <TableCell className="leadName">{lead.name}</TableCell>
                   <TableCell>
                     {lead.appDownloaded ? (
                       <CheckBoxOutlined className="checked" />
@@ -659,13 +702,19 @@ const PrepaymentManagement = () => {
                       <CheckBoxOutlineBlankOutlined className="unchecked" />
                     )}
                   </TableCell>
+                  <TableCell>{lead.followUp}</TableCell>
                   <TableCell>
-                    <IconButton onClick={() => setIsOnCallDetailsOpen(true)}>
+                    <IconButton
+                      onClick={() => {
+                        setIsContactPopupOpen(true);
+                        setSelectedLeadId(lead.id);
+                      }}
+                    >
                       <Phone />
                     </IconButton>
                   </TableCell>
 
-                  {funnelStages.map((stage) => {
+                  {/* {funnelStages.map((stage) => {
                     let stageClass = "";
 
                     if (stage.position < currentPosition) {
@@ -695,7 +744,41 @@ const PrepaymentManagement = () => {
                         ) : null}
                       </TableCell>
                     );
-                  })}
+                  })} */}
+
+                  {funnelStages
+                    .filter((stage) => stage.isActive)
+                    .map((stage) => {
+                      let stageClass = "";
+
+                      if (stage.position < currentPosition) {
+                        stageClass = "completed";
+                      } else if (stage.position === currentPosition) {
+                        stageClass = "current";
+                      } else {
+                        stageClass = "";
+                      }
+
+                      return (
+                        <TableCell key={stage.id}>
+                          {stageClass === "completed" ? (
+                            <Chip
+                              label="Completed"
+                              color="success"
+                              size="small"
+                              className="completed"
+                            />
+                          ) : stageClass === "current" ? (
+                            <Chip
+                              label="Current"
+                              color="primary"
+                              size="small"
+                              className="current"
+                            />
+                          ) : null}
+                        </TableCell>
+                      );
+                    })}
                 </TableRow>
               );
             })}
@@ -738,14 +821,6 @@ const PrepaymentManagement = () => {
         />
       )}
 
-      {isLeadDetailsOpen && (
-        <LeadDetails
-          open={isLeadDetailsOpen}
-          onClose={() => setIsLeadDetailsOpen(false)}
-          leadId={selectedLeadId}
-        />
-      )}
-
       {isFunnelStagesAnalyticsOpen && (
         <FunnelStagesAnalytics
           open={isFunnelStagesAnalyticsOpen}
@@ -753,19 +828,15 @@ const PrepaymentManagement = () => {
         />
       )}
 
-      {/* {isAddingNewStage && (
-        <AddNewFunnelStage
-          open={isAddingNewStage}
-          onClose={() => setIsAddingNewStage(false)}
-          // position={newFunnelStagePosition}
-          onCreate={() => handleNewFunnelStageCreate()}
-        />
-      )} */}
-
-      {isOnCallDetailsOpen && (
-        <OnCallDetails
-          open={isOnCallDetailsOpen}
-          onClose={() => setIsOnCallDetailsOpen(false)}
+      {isContactPopupOpen && (
+        <ContactPopup
+          open={isContactPopupOpen}
+          onClose={() => {
+            setIsContactPopupOpen(false);
+            setSelectedLeadId(null);
+          }}
+          leadId={selectedLeadId}
+          onCreate={() => handleNewLeadCreate()}
         />
       )}
     </Box>

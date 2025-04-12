@@ -24,6 +24,7 @@ interface AddNewFunnelStageProps {
   onClose: () => void;
   onCreate: () => void;
   totalStages: number;
+  branchId: number | null;
   stageId?: number;
 }
 
@@ -33,6 +34,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
   onCreate,
   totalStages,
   stageId,
+  branchId,
 }) => {
   const [stageName, setStageName] = useState("");
   const [position, setPosition] = useState("");
@@ -124,6 +126,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
       name: stageName.trim(),
       position: Number(position),
       checklists: checklist.map((item) => item.trim()),
+      branchId: branchId,
     })
       .then((data) => {
         if (data.status.code === 1000) {

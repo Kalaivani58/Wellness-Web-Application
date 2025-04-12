@@ -103,6 +103,38 @@ export const GET_FUNNEL_STAGE_INFO = `${BASE_URL}/funnel-stages/details`;
 
 export const UPDATE_FUNNEL_STAGE = `${BASE_URL}/funnel-stages/update`;
 
+export const getChecklistItemsOfStage = (
+  stageId: number | null,
+) => {
+  return `${BASE_URL}/funnel-stages/${stageId}/checklists`;
+};
+
 export const GET_GOODIES_LIST = `${BASE_URL}/goodies/list`;
 
 export const CREATE_GOODY = `${BASE_URL}/goodies/create`;
+
+export const GET_GOODY_BY_ID = `${BASE_URL}/goodies`;
+
+export const UPDATE_GOODY = `${BASE_URL}/goodies/update`;
+
+export const GET_CRM_FEATURES = `${BASE_URL}/crm-features`;
+
+export const UPDATE_CRM_FEATURE = `${BASE_URL}/crm-features/update`;
+
+export const GET_PRICING_PLANS = `${BASE_URL}/offer-plans/list`;
+
+export const CREATE_PRICING_PLAN = `${BASE_URL}/offer-plan/create`;
+
+export const GET_PRICING_PLAN_INFO = `${BASE_URL}/offer-plan`;
+
+export const UPDATE_PRICING_PLAN = `${BASE_URL}/offer-plan/update`;
+
+export const DELETE_PRICING_PLAN = `${BASE_URL}/offer-plan/delete`;
+
+export const GET_CRM_STATS = `${BASE_URL}/crm-stats`;
+
+export const GET_OFFER_DISCUSSED = `${BASE_URL}/offer-discussed`;
+
+export const CREATE_OFFER_DISCUSSED = `${BASE_URL}/offer-discussed`;
+
+export const AUTO_GENERATE_OFFER = `${BASE_URL}/offer/auto-generate`;

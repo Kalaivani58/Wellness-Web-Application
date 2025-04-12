@@ -36,6 +36,8 @@ export const convertToTimestamp = (
   time: string
 ): number => {
   const parsedDate = dayjs(date);
+  console.log(date);
+  console.log(parsedDate);
 
   const parsedTime = dayjs(time, "h:mm A");
 

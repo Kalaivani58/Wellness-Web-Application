@@ -1,13 +1,108 @@
-import React, { useState } from "react";
-import { Box, Tabs, Tab } from "@mui/material";
+import React, { useState, useEffect } from "react";
+import {
+  Box,
+  Tabs,
+  Tab,
+  Autocomplete,
+  Typography,
+  TextField,
+} from "@mui/material";
 import "./Settings.scss";
 import PrePaymentSettings from "./PrePaymentSettings/PrePaymentSettings";
+import { apiGet } from "../../../../services/ApiServices";
+import * as API from "../../../../constants/api";
+import CustomAlert from "../../../../components/Alert/CustomAlert";
+
+interface Branch {
+  branch_id: number;
+  name: string;
+}
 
 const AdminSettings: React.FC = () => {
   const [tabValue, setTabValue] = useState(0);
+  const [branches, setBranches] = useState<Branch[]>([]);
+  const [selectedBranchId, setSelectedBranchId] = useState<number | null>(null);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  useEffect(() => {
+    fetchBranches();
+  }, []);
+
+  const fetchBranches = (searchQuery: string = "") => {
+    const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
+      searchQuery
+    )}`;
+
+    apiGet(url)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const branchesList = response?.data.branches;
+
+          setBranches(branchesList);
+          if (branchesList.length > 0) {
+            setSelectedBranchId(branchesList[0].branch_id);
+          }
+        } else {
+          setBranches([]);
+          showAlert(message, "error");
+        }
+      })
+      .catch(() => {
+        setBranches([]);
+        showAlert(
+          "Error occurred while fetching branches. Please try again.",
+          "error"
+        );
+      });
+  };
 
   return (
     <Box className="settings-container">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+
+      <Box className="settings-header">
+        <Typography variant="h5">Settings</Typography>
+        <Box sx={{ width: "17rem" }}>
+          <Autocomplete
+            size="small"
+            fullWidth
+            options={branches || []}
+            getOptionLabel={(option) => option.name || ""}
+            value={
+              branches.find(
+                (branch) => branch.branch_id === selectedBranchId
+              ) || null
+            }
+            onChange={(_, newValue) => {
+              if (newValue) {
+                setSelectedBranchId(newValue.branch_id);
+              }
+            }}
+            renderInput={(params) => <TextField {...params} label="Branches" />}
+          />
+        </Box>
+      </Box>
       {/* Tabs */}
       <Tabs
         value={tabValue}
@@ -19,7 +114,9 @@ const AdminSettings: React.FC = () => {
       </Tabs>
 
       <Box className="settings-content">
-        {tabValue === 0 && <PrePaymentSettings />}
+        {tabValue === 0 && selectedBranchId !== null && (
+          <PrePaymentSettings branchId={selectedBranchId} />
+        )}
       </Box>
     </Box>
   );

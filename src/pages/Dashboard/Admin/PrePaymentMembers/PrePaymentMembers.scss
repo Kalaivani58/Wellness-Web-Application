@@ -21,41 +21,6 @@ body {
     }
   }
 
-  // .stats-options-container {
-  //   @include flexBox($align-items: center, $justify-content: space-between);
-  //   margin-bottom: 1rem;
-  //   .stats {
-  //     @include flexBox($gap:0.625rem);
-
-  //     .stat {
-  //       padding: 0.5rem 0.75rem;
-  //       border-radius: 1rem;
-  //       cursor: pointer;
-  //     }
-
-  //     .red {
-  //       background-color: #ffcccc;
-  //     }
-
-  //     .pink {
-  //       background-color: #ff99cc;
-  //     }
-
-  //     .green {
-  //       background-color: #ccffcc;
-  //     }
-  //   }
-
-  //   .options{
-  //     @include flexBox($align-items: center, $justify-content: space-around, $gap:1rem);
-  //     width: 55%;
-
-  //     .add-lead-button{
-  //       background-color: $mui-secondary;
-  //       padding: 0.4rem 0.7rem;
-  //     }
-  //   }
-  // }
 
   .filter-container {
     display: flex;
@@ -174,11 +139,12 @@ body {
     font-weight: bold;
 
     .merged-cell {
-      text-align: right;
-      font-size: 1rem;
+      text-align: left;
+      font-size: 0.8rem;
       border-top: none;
       border-left: none;
       border-right: none;
+
     }
 
     .score-cell {
