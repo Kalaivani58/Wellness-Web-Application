@@ -32,14 +32,18 @@ export const formatTimeForTimer = (seconds: number) => {
 };
 
 export const convertToTimestamp = (
-  date: string | Dayjs,
+  date: string | Dayjs | null,
   time: string
 ): number => {
   const parsedDate = dayjs(date);
   console.log(date);
   console.log(parsedDate);
 
+
   const parsedTime = dayjs(time, "h:mm A");
+
+  console.log(time);
+  console.log(parsedTime);
 
   const combinedDateTime = parsedDate
     .set("hour", parsedTime.hour())

@@ -15,6 +15,7 @@ import {
   TextField,
   Typography,
   MenuItem,
+  Slider,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { apiGet, apiPost, apiPut } from "../../../../services/ApiServices";
@@ -24,11 +25,19 @@ import {
   parseAndFormatUTCDateTime,
   convertToTimestamp,
 } from "../../../../utils/TimeUtils";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import {
+  LocalizationProvider,
+  TimePicker,
+  DatePicker,
+} from "@mui/x-date-pickers";
+import dayjs, { Dayjs } from "dayjs";
+import { InputBaseComponentProps } from "@mui/material/InputBase";
 
 type OnCallDetailsProps = {
   open: boolean;
   onClose: () => void;
-  leadId: number | null;
+  leadId: 10;
   onCreate: () => void;
 };
 
@@ -119,8 +128,14 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [requestedOffer, setRequestedOffer] = useState<RequestedOffer | null>(
     null
   );
-  const [followUpDate, setFollowUpDate] = useState<string>("");
-  const [followUpTime, setFollowUpTime] = useState<string>("");
+  const [followUpDate, setFollowUpDate] = useState<Dayjs | null>(dayjs());
+  const [followUpTime, setFollowUpTime] = useState<Dayjs | null>(dayjs());
+
+  const [showReinstateOfferModal, setShowReinstateOfferModal] = useState(false);
+  const [sliderValue, setSliderValue] = useState(
+    selectedPlan?.minDiscountPercentage
+  );
+
   const [isOfferAccepted, setIsOfferAccepted] = useState(false);
   const [reinstatedOffer, setReinstatedOffer] = useState<number | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -136,6 +151,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
+  };
+
+  const handleSliderChange = (event, newValue) => {
+    setSliderValue(newValue);
+    // const offerPrice = selectedPlan?.standardAmount - (selectedPlan?.standardAmount * (newValue / 100));
+    const offerPrice = 100 * newValue;
+    setReinstatedOffer(offerPrice);
   };
 
   useEffect(() => {
@@ -180,13 +202,27 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
           fetchFunnelStages(Number(lead.branchId));
+          // const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
+
+          // const [day, month, year] = date.split("/");
+          // const formattedDate = `${year}-${month}-${day}`;
+
+          // setFollowUpDate(dayjs(formattedDate));
+          // setFollowUpTime(dayjs(time));
+          // console.log(dayjs(time));
+
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
           const [day, month, year] = date.split("/");
           const formattedDate = `${year}-${month}-${day}`;
 
-          setFollowUpDate(formattedDate);
-          setFollowUpTime(time);
+          const fullDateTime = `${formattedDate} ${time}`;
+          const followUp = dayjs(fullDateTime, "YYYY-MM-DD HH:mm");
+
+          setFollowUpDate(dayjs(formattedDate)); 
+          setFollowUpTime(followUp); 
+
+          console.log(followUp.format("HH:mm")); 
         } else {
           showAlert(message, "error");
           setLeadDetails(null);
@@ -331,7 +367,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleReinstateOffer = () => {
-    setReinstatedOffer(1000);
+    setShowReinstateOfferModal(true);
   };
 
   const handleOfferAccepted = () => {
@@ -387,11 +423,16 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
     const updatedLeadDetails: Lead = {
       ...leadDetails,
-      followUp: convertToTimestamp(followUpDate, followUpTime),
+      followUp: convertToTimestamp(
+        followUpDate,
+        followUpTime?.format("h:mm A")
+      ),
     };
 
     console.log(followUpDate, followUpTime);
-    console.log(convertToTimestamp(followUpDate, followUpTime));
+    console.log(
+      convertToTimestamp(followUpDate, followUpTime?.format("h:mm A"))
+    );
 
     setLeadDetails(updatedLeadDetails);
 
@@ -429,6 +470,27 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     onClose();
     onCreate();
   };
+
+  const CustomInputComponent = React.forwardRef<
+    HTMLInputElement,
+    InputBaseComponentProps
+  >((props, ref) => {
+    const { value, ...rest } = props;
+
+    const formatDate = (date: any): string => {
+      if (!date) return "";
+      const d = new Date(date);
+      if (isNaN(d.getTime())) return "";
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      return `${day}/${month}/${year}`;
+    };
+
+    const formattedValue = value ? formatDate(value) : "";
+
+    return <input ref={ref} {...rest} value={formattedValue} />;
+  });
 
   return (
     <Box>
@@ -687,7 +749,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   />
                 </Stack> */}
                 <Stack direction="row" spacing={2} mb={2}>
-                  <TextField
+                  {/* <TextField
                     label="Date"
                     type="date"
                     size="small"
@@ -699,8 +761,53 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     fullWidth
                     value={followUpDate}
                     onChange={(e) => setFollowUpDate(e.target.value)}
-                  />
-                  <TextField
+                  /> */}
+                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <DatePicker
+                      label="Date"
+                      value={followUpDate}
+                      onChange={(newValue) => {
+                        if (newValue) {
+                          setFollowUpDate(newValue);
+                        }
+                      }}
+                      slotProps={{
+                        textField: {
+                          size: "small",
+                          fullWidth: true,
+                          InputLabelProps: {
+                            shrink: true,
+                          },
+                          InputProps: {
+                            inputComponent: CustomInputComponent,
+                          },
+                        },
+                      }}
+                    />
+                  </LocalizationProvider>
+
+                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <TimePicker
+                      label="Follow Up Time"
+                      value={followUpTime}
+                      onChange={(newValue) => {
+                        if (newValue) {
+                          setFollowUpTime(newValue);
+                        }
+                      }}
+                      slotProps={{
+                        textField: {
+                          size: "small",
+                          fullWidth: true,
+                          InputLabelProps: {
+                            shrink: true,
+                          },
+                        },
+                      }}
+                    />
+                  </LocalizationProvider>
+
+                  {/* <TextField
                     label="Time"
                     type="time"
                     size="small"
@@ -712,7 +819,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     fullWidth
                     value={followUpTime}
                     onChange={(e) => setFollowUpTime(e.target.value)}
-                  />
+                  /> */}
                 </Stack>
               </Box>
 
@@ -983,7 +1090,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           <DialogActions sx={{ px: 3, py: 2 }}>
             <Button
               variant="contained"
-              onClick={() => {setShowPlanModal(false)}}
+              onClick={() => {
+                setShowPlanModal(false);
+              }}
               sx={{
                 textTransform: "none",
                 fontWeight: 600,
@@ -994,6 +1103,95 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               }}
             >
               Select Plan
+            </Button>
+          </DialogActions>
+        </Dialog>
+
+        <Dialog
+          open={showReinstateOfferModal}
+          onClose={() => setShowReinstateOfferModal(false)}
+          // maxWidth="sm"
+          fullWidth
+        >
+          <DialogTitle
+            sx={{
+              backgroundColor: "#dc362e",
+              color: "white",
+              py: 2,
+              px: 1,
+            }}
+          >
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="space-between"
+              sx={{ px: 1 }}
+            >
+              <Typography variant="h6" sx={{ color: "white" }}>
+                Reinstate offer
+              </Typography>
+            </Box>
+            <IconButton
+              onClick={() => {
+                setShowReinstateOfferModal(false);
+                setReinstatedOffer(null);
+              }}
+              sx={{ color: "white" }}
+            >
+              <CloseIcon />
+            </IconButton>
+          </DialogTitle>
+
+          <DialogContent>
+            <Box sx={{ padding: 2 }}>
+              <Typography variant="h6" fontWeight={400}>
+                Selected Plan: <strong>Basic</strong>
+                {/* {selectedPlan?.planName} */}
+              </Typography>
+              <Typography variant="h6" fontWeight={400} mt={1}>
+                Standard Amount: <strong> ₹ 3000</strong>
+                {/* {selectedPlan?.standardAmount} */}
+              </Typography>
+
+              <Box sx={{ mt: 2 }}>
+                <Typography variant="body1">Discount Range:</Typography>
+                <Slider
+                  value={sliderValue}
+                  // min={selectedPlan?.minDiscountPercentage}
+                  // max={selectedPlan?.maxDiscountPercentage}
+                  min={1}
+                  max={10}
+                  step={1}
+                  onChange={handleSliderChange}
+                  valueLabelDisplay="auto"
+                  valueLabelFormat={(value) => `${value}%`} // Format the value to show the percentage
+                />
+                <Typography variant="h6" sx={{ mt: 1 }} fontWeight={400}>
+                  Offer Price: <strong>₹{reinstatedOffer?.toFixed(2)}</strong>
+                </Typography>
+              </Box>
+            </Box>
+          </DialogContent>
+
+          <DialogActions>
+            <Button
+              onClick={() => {
+                setShowReinstateOfferModal(false);
+                setReinstatedOffer(null);
+              }}
+              color="primary"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                // Handle the reinstate action
+                setShowReinstateOfferModal(false);
+              }}
+              color="secondary"
+              variant="contained"
+            >
+              Reinstate
             </Button>
           </DialogActions>
         </Dialog>

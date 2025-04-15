@@ -40,6 +40,7 @@ import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
 import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytics";
 import ContactPopup from "../ContactPopup/ContactPopup";
+import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 
 interface Checklist {
   id: number;
@@ -216,7 +217,6 @@ const PrepaymentManagement = () => {
       ...(entityId && { entityId }),
       ...(currentStageId && { currentStageId }),
     };
-
 
     apiPost(API.GET_LEADS, requestBody)
       .then((response) => {
@@ -597,7 +597,7 @@ const PrepaymentManagement = () => {
           />
 
           <Box sx={{ width: "17rem" }}>
-            <Autocomplete
+            {/* <Autocomplete
               size="small"
               multiple
               fullWidth
@@ -607,11 +607,46 @@ const PrepaymentManagement = () => {
                 selectedFilters.funnelStage.includes(stage.id)
               )}
               onChange={(event, newValue) =>
+              {setSelectedFilters((prevFilters) => ({
+                ...prevFilters,
+                funnelStage: newValue.map((stage) => stage.id),
+              }));
+              fetchLeads({
+                currentStageId: newValue.map((stage) => stage.id),
+              });
+            }
+              }
+              disableCloseOnSelect
+              renderOption={(props, option, { selected }) => (
+                <MenuItem {...props} key={option.id}>
+                  <Checkbox checked={selected} />
+                  <ListItemText primary={option.name} />
+                </MenuItem>
+              )}
+              renderInput={(params) => (
+                <TextField {...params} label="Funnel Stages" />
+              )}
+            /> */}
+            <Autocomplete
+              size="small"
+              multiple
+              fullWidth
+              options={funnelStages.filter((stage) => stage.isActive)}
+              getOptionLabel={(option) => option.name || ""}
+              value={funnelStages.filter(
+                (stage) =>
+                  selectedFilters.funnelStage.includes(stage.id) &&
+                  stage.isActive
+              )}
+              onChange={(event, newValue) => {
                 setSelectedFilters((prevFilters) => ({
                   ...prevFilters,
                   funnelStage: newValue.map((stage) => stage.id),
-                }))
-              }
+                }));
+                fetchLeads({
+                  currentStageId: newValue.map((stage) => stage.id),
+                });
+              }}
               disableCloseOnSelect
               renderOption={(props, option, { selected }) => (
                 <MenuItem {...props} key={option.id}>
@@ -627,11 +662,7 @@ const PrepaymentManagement = () => {
         </Box>
 
         <Box className="buttons-container">
-          <Button
-            variant="outlined"
-            onClick={handleOpenPopup}
-            className="lost-lead-button"
-          >
+          <Button variant="outlined" className="lost-lead-button">
             Lost Leads
           </Button>
           <Button
@@ -702,7 +733,24 @@ const PrepaymentManagement = () => {
                       <CheckBoxOutlineBlankOutlined className="unchecked" />
                     )}
                   </TableCell>
-                  <TableCell>{lead.followUp}</TableCell>
+                  <TableCell>
+                    {lead.followUp && typeof lead.followUp === "number"
+                      ? (() => {
+                          const { date, time } = parseAndFormatUTCDateTime(
+                            lead.followUp
+                          );
+                          const [hourStr, minute] = time.split(":");
+                          let hour = parseInt(hourStr, 10);
+                          const ampm = hour >= 12 ? "PM" : "AM";
+                          hour = hour % 12;
+                          hour = hour === 0 ? 12 : hour;
+                          const formattedHour = String(hour).padStart(2, "0");
+
+                          return `${date} ${formattedHour}:${minute} ${ampm}`;
+                        })()
+                      : "N/A"}
+                  </TableCell>
+
                   <TableCell>
                     <IconButton
                       onClick={() => {

@@ -17,15 +17,19 @@ import "./AddNewLead.scss";
 import { apiGet, apiPost, apiPut } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
+import { convertDayjsToTimestamp } from "../../../../utils/TimeUtils";
+import dayjs from "dayjs";
 
 interface LeadFormData {
   name: string;
+  email: string;
   phone: string;
   whatsapp: string;
   sameAsPhone: boolean;
   center: { id: number; name: string } | null;
   source: { id: number; name: string } | null;
   otherSource: string;
+  followUp: number | null;
 }
 
 interface LeadSource {
@@ -45,15 +49,22 @@ interface AddNewLeadProps {
   onCreate: () => void;
 }
 
-const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate }) => {
+const AddNewLead: React.FC<AddNewLeadProps> = ({
+  open,
+  onClose,
+  leadId,
+  onCreate,
+}) => {
   const [formData, setFormData] = useState<LeadFormData>({
     name: "",
+    email: "",
     phone: "",
     whatsapp: "",
     sameAsPhone: false,
     center: null,
     source: null,
     otherSource: "",
+    followUp: null,
   });
   const [isLeadDetailsLoading, setIsLeadDetailsLoading] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -73,6 +84,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
 
   const [errors, setErrors] = useState<Record<string, string>>({
     name: "",
+    email: "",
     phone: "",
     whatsapp: "",
     center: "",
@@ -150,6 +162,10 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
       newErrors.name = "";
     }
 
+    if (name === "email") {
+      newErrors.email = "";
+    }
+
     if (name === "phone" || name === "whatsapp") {
       if (!/^\d*$/.test(value)) return;
       if (value.length > 10) {
@@ -181,10 +197,12 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
   const handleCreateLead = () => {
     const leadData = {
       name: formData.name,
+      email: formData.email,
       phoneNumber: formData.phone,
       whatsappNumber: formData.whatsapp,
       source: formData.source,
       branchId: formData.center?.id,
+      followUp: Math.floor(convertDayjsToTimestamp(dayjs().add(1, "day"))),
     };
     apiPost(API.CREATE_NEW_LEAD, leadData)
       .then((data) => {
@@ -213,6 +231,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
           const leadDetails = response?.data?.lead;
           setFormData({
             name: leadDetails.name,
+            email: leadDetails.email,
             phone: leadDetails.phoneNumber,
             whatsapp: leadDetails.whatsappNumber,
             sameAsPhone: leadDetails.phoneNumber === leadDetails.whatsappNumber,
@@ -231,6 +250,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
               return source ? { id: source.id, name: source.name } : null;
             })(),
             otherSource: "",
+            followUp: leadDetails.followUp,
           });
         } else {
           showAlert(message, "error");
@@ -250,10 +270,12 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
   const handleUpdateLead = () => {
     const leadData = {
       name: formData.name,
+      email: formData.email,
       phoneNumber: formData.phone,
       whatsappNumber: formData.whatsapp,
       source: formData.source?.id,
       branchId: formData.center?.id,
+      followUp: formData.followUp,
     };
     apiPut(`${API.UPDATE_LEAD}/${leadId}`, leadData)
       .then((data) => {
@@ -274,6 +296,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
     let newErrors = { ...errors };
 
     if (!formData.name) newErrors.name = "Name is required.";
+    if (!formData.email) newErrors.email = "Email is required.";
     if (!formData.phone) newErrors.phone = "Mobile number is required.";
     if (!formData.center) newErrors.center = "Center is required.";
     if (!formData.source) newErrors.source = "Source is required.";
@@ -292,8 +315,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
 
     if (leadId) {
       handleUpdateLead();
-    }
-    else{
+    } else {
       handleCreateLead();
     }
   };
@@ -329,6 +351,17 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
             onChange={handleChange}
             error={!!errors.name}
             helperText={errors.name}
+            required
+          />
+
+          <TextField
+            fullWidth
+            label="Email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            error={!!errors.email}
+            helperText={errors.email}
             required
           />
 
@@ -382,7 +415,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
                 ...formData,
                 center: newValue ? newValue.branch_id : null,
               })
-            }
+            
             renderInput={(params) => (
               <TextField
                 {...params}
@@ -424,14 +457,15 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
                 (branch) => branch.branch_id === formData.center?.id
               ) || null
             }
-            onChange={(event, newValue) =>
+            onChange={(event, newValue) => {
               setFormData({
                 ...formData,
                 center: newValue
                   ? { id: newValue.branch_id, name: newValue.name }
                   : null,
-              })
-            }
+              });
+              setErrors({ ...errors, center: "" });
+            }}
             renderInput={(params) => (
               <TextField
                 {...params}
@@ -459,6 +493,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({ open, onClose, leadId, onCreate
                   ? { id: selectedSource.id, name: selectedSource.name }
                   : null,
               });
+              setErrors({ ...errors, source: "" });
             }}
             error={!!errors.source}
             helperText={errors.source}
