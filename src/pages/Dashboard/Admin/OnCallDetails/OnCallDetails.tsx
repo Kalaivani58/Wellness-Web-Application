@@ -33,6 +33,7 @@ import {
 } from "@mui/x-date-pickers";
 import dayjs, { Dayjs } from "dayjs";
 import { InputBaseComponentProps } from "@mui/material/InputBase";
+import "./OnCallDetails.scss";
 
 type OnCallDetailsProps = {
   open: boolean;
@@ -155,8 +156,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
   const handleSliderChange = (event, newValue) => {
     setSliderValue(newValue);
-    // const offerPrice = selectedPlan?.standardAmount - (selectedPlan?.standardAmount * (newValue / 100));
-    const offerPrice = 100 * newValue;
+    const offerPrice =
+      selectedPlan?.standardAmount -
+      selectedPlan?.standardAmount * (newValue / 100);
     setReinstatedOffer(offerPrice);
   };
 
@@ -202,14 +204,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
           fetchFunnelStages(Number(lead.branchId));
-          // const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
-
-          // const [day, month, year] = date.split("/");
-          // const formattedDate = `${year}-${month}-${day}`;
-
-          // setFollowUpDate(dayjs(formattedDate));
-          // setFollowUpTime(dayjs(time));
-          // console.log(dayjs(time));
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -219,10 +213,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           const fullDateTime = `${formattedDate} ${time}`;
           const followUp = dayjs(fullDateTime, "YYYY-MM-DD HH:mm");
 
-          setFollowUpDate(dayjs(formattedDate)); 
-          setFollowUpTime(followUp); 
-
-          console.log(followUp.format("HH:mm")); 
+          setFollowUpDate(dayjs(formattedDate));
+          setFollowUpTime(followUp);
         } else {
           showAlert(message, "error");
           setLeadDetails(null);
@@ -408,7 +400,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       .then((data) => {
         if (data.status.code === 1000) {
           return;
-          // showAlert("Offer created successfully!", "success");
         } else {
           showAlert(data.status.message || "Failed to create offer.", "error");
         }
@@ -428,11 +419,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         followUpTime?.format("h:mm A")
       ),
     };
-
-    console.log(followUpDate, followUpTime);
-    console.log(
-      convertToTimestamp(followUpDate, followUpTime?.format("h:mm A"))
-    );
 
     setLeadDetails(updatedLeadDetails);
 
@@ -500,27 +486,25 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-        <DialogTitle sx={{ backgroundColor: "#dc362e", pb: 2 }}>
-          <Stack
-            direction="row"
-            justifyContent="space-between"
-            alignItems="center"
-            width="100%"
-          >
-            <Typography variant="h4" fontWeight="bold" color="white">
+      <Dialog
+        open={open}
+        onClose={onClose}
+        maxWidth="md"
+        fullWidth
+        className="on-call-details-dialog"
+      >
+        <DialogTitle>
+          <Stack className="on-call-details-header">
+            <Typography variant="h5" fontWeight="bold" color="white">
               {leadDetails?.name}
             </Typography>
 
-            <Stack direction="row" spacing={1} alignItems="center">
-              <Box
-                sx={{
-                  backgroundColor: "#d1fae5",
-                  px: 2,
-                  py: 0.5,
-                  borderRadius: "999px",
-                }}
-              >
+            <Stack
+              direction="row"
+              spacing={1}
+              className="on-call-details-header-content"
+            >
+              <Box className="on-call-details-header-stage">
                 <Typography variant="body2" color="#0e7e44">
                   {funnelStageDetails?.name}
                 </Typography>
@@ -532,97 +516,47 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           </Stack>
         </DialogTitle>
 
-        <DialogContent dividers>
+        <DialogContent>
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            spacing={4}
-            alignItems="flex-start"
-            sx={{ pt: 2 }}
+            spacing={2}
+            className="on-call-details-content"
           >
-            {/* Funnel Stage Checklist */}
-            {funnelStageDetails?.checklists?.length > 0 && (
-              <Box
-                flex={1}
-                sx={{
-                  p: 2,
-                  border: "1px solid #e0e0e0",
-                  borderRadius: 2,
-                  backgroundColor: "#fafafa",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                  Funnel Stage Checklist
-                </Typography>
+            {/* {funnelStageDetails?.checklists?.length > 0 && ( */}
+            <Box className="funnel-stage-checklists-container">
+              <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                Funnel Stage Checklist
+              </Typography>
 
-                <Box
-                  sx={{
-                    flexGrow: 1,
-                    minHeight: 170,
-                    maxHeight: 170,
-                    overflowY: "auto",
-                    pr: 1,
-                  }}
-                >
-                  <Stack spacing={1}>
-                    {funnelStageDetails?.checklists.map((item, index) => (
-                      <FormControlLabel
-                        key={index}
-                        control={<Checkbox color="error" size="small" />}
-                        label={
-                          <Typography
-                            sx={{ color: "grey.700", fontSize: "0.9rem" }}
-                          >
-                            {item.itemName}
-                          </Typography>
-                        }
-                      />
-                    ))}
-                  </Stack>
-                </Box>
+              <Box className="funnel-stage-checklists-items">
+                <Stack spacing={1}>
+                  {funnelStageDetails?.checklists.map((item, index) => (
+                    <FormControlLabel
+                      key={index}
+                      control={<Checkbox color="error" size="small" />}
+                      label={
+                        <Typography className="checklist-item-name">
+                          {item.itemName}
+                        </Typography>
+                      }
+                    />
+                  ))}
+                </Stack>
               </Box>
-            )}
+            </Box>
+            {/* )} */}
 
-            <Box
-              flex={1}
-              sx={{
-                p: 2,
-                border: "1px solid #e0e0e0",
-                borderRadius: 2,
-                backgroundColor: "#fdfdfd",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.04)",
-                minHeight: 202,
-                maxHeight: 202,
-                overflowY: "auto",
-              }}
-            >
+            <Box className="pricing-details-container">
               <Stack
                 direction="row"
-                justifyContent="space-between"
-                alignItems="center"
-                mb={2}
+                className="pricing-details-header"
               >
                 <Typography variant="subtitle1" fontWeight="bold">
                   Pricing Details
                 </Typography>
                 <Button
                   variant="outlined"
-                  color="primary"
-                  sx={{
-                    borderRadius: "20px",
-                    textTransform: "none",
-                    fontWeight: 500,
-                    px: 2,
-                    py: 0.5,
-                    fontSize: "0.85rem",
-                    borderColor: "#ff9999",
-                    color: "#d32f2f",
-                    "&:hover": {
-                      borderColor: "#d32f2f",
-                      backgroundColor: "#fff0f0",
-                    },
-                  }}
+                  className="select-plan-button"
                   onClick={() => setShowPlanModal(true)}
                 >
                   Select Plan
@@ -630,7 +564,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               </Stack>
 
               <Stack spacing={1.5}>
-                <Box display="flex" justifyContent="space-between">
+                <Box className="box-style">
                   <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
                     Discussed plan:{" "}
                     <strong>
@@ -648,7 +582,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   Plan Details
                 </Typography>
 
-                <Box display="flex" justifyContent="space-between">
+                <Box className="box-style">
                   <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
                     Plan name:{" "}
                     <strong>{selectedPlan?.planName ?? "Nil"}</strong>
@@ -658,110 +592,65 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     <strong>{selectedPlan?.planDuration ?? 0} months</strong>
                   </Typography>
                 </Box>
-                <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                  Actual amount:{" "}
-                  <strong>₹{selectedPlan?.actualAmount ?? 0}</strong>
-                </Typography>
-                <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                  Standard discount:{" "}
-                  <strong>
-                    {selectedPlan?.standardDiscountPercentage ?? 0} %
-                  </strong>
-                </Typography>
-                <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                  Standard amount:{" "}
-                  <strong>₹{selectedPlan?.standardAmount ?? 0}</strong>
-                </Typography>
 
-                <Box display="flex" alignItems="center" gap={3}>
-                  <Button
-                    variant="contained"
-                    color="error"
-                    sx={{
-                      textTransform: "none",
-                      fontWeight: 600,
-                      px: 2.5,
-                      py: 0.8,
-                      fontSize: "0.9rem",
-                      borderRadius: "6px",
-                      alignSelf: "flex-start",
-                    }}
-                    disabled={!!requestedOffer}
-                    onClick={handleRequestOffer}
-                  >
-                    Request Offer
-                  </Button>
-                  {requestedOffer && (
-                    <Typography
-                      sx={{
-                        fontSize: "1rem",
-                        fontWeight: 600,
-                      }}
+                <Box className="box-style">
+                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
+                    Actual amount:{" "}
+                    <strong>₹{selectedPlan?.actualAmount ?? 0}</strong>
+                  </Typography>
+                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
+                    Standard amount: -{selectedPlan?.standardDiscountPercentage}
+                    % <strong>₹{selectedPlan?.standardAmount ?? 0}</strong>
+                  </Typography>
+                </Box>
+
+                <Box className="box-style">
+                  <Box className="request-offer-box">
+                    <Button
+                      variant="contained"
+                      className="request-offer-button"
+                      disabled={!!requestedOffer}
+                      onClick={handleRequestOffer}
                     >
-                      {requestedOffer.discountPercentage}% off - ₹
-                      {requestedOffer.finalPrice}
-                    </Typography>
-                  )}
+                      Request Offer
+                    </Button>
+                    {requestedOffer && (
+                      <Typography
+                        className="request-offer-price"
+                      >
+                        {requestedOffer.discountPercentage}% off - ₹
+                        {requestedOffer.finalPrice}
+                      </Typography>
+                    )}
+                  </Box>
+                  <Button
+                    variant="outlined"
+                    onClick={handleOfferAccepted}
+                    className="offer-accepted-button"
+                  >
+                    Offer Accepted
+                  </Button>
                 </Box>
               </Stack>
             </Box>
           </Stack>
         </DialogContent>
 
-        <DialogContent dividers>
+        <DialogContent>
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            spacing={4}
+            spacing={2}
             alignItems="stretch"
           >
             <Box
-              flex={1}
-              sx={{
-                p: 2,
-                border: "1px solid #e0e0e0",
-                borderRadius: 2,
-                backgroundColor: "#fdfdfd",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.04)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
+              className="next-follow-up-details"
             >
               <Box>
                 <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                   Next Follow-up
                 </Typography>
 
-                {/* <Stack direction="row" spacing={2} mb={2}>
-                  <TextField
-                    label="Date"
-                    type="date"
-                    size="small"
-                    InputLabelProps={{ shrink: true }}
-                    fullWidth
-                  />
-                  <TextField
-                    label="Time"
-                    type="time"
-                    size="small"
-                    InputLabelProps={{ shrink: true }}
-                    fullWidth
-                  />
-                </Stack> */}
                 <Stack direction="row" spacing={2} mb={2}>
-                  {/* <TextField
-                    label="Date"
-                    type="date"
-                    size="small"
-                    slotProps={{
-                      inputLabel: {
-                        shrink: true,
-                      },
-                    }}
-                    fullWidth
-                    value={followUpDate}
-                    onChange={(e) => setFollowUpDate(e.target.value)}
-                  /> */}
                   <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
                       label="Date"
@@ -806,20 +695,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       }}
                     />
                   </LocalizationProvider>
-
-                  {/* <TextField
-                    label="Time"
-                    type="time"
-                    size="small"
-                    slotProps={{
-                      inputLabel: {
-                        shrink: true,
-                      },
-                    }}
-                    fullWidth
-                    value={followUpTime}
-                    onChange={(e) => setFollowUpTime(e.target.value)}
-                  /> */}
                 </Stack>
               </Box>
 
@@ -856,16 +731,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             </Box>
 
             <Box
-              flex={1}
-              sx={{
-                p: 2,
-                border: "1px solid #e0e0e0",
-                borderRadius: 2,
-                backgroundColor: "#fdfdfd",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.04)",
-                display: "flex",
-                flexDirection: "column",
-              }}
+              
+              className="goodies-container"
             >
               <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                 Included Goodies
@@ -900,19 +767,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               >
                 Mark as Lost
               </Button>
-              <Button
-                variant="outlined"
-                size="medium"
-                disabled={
-                  !leadDetails?.currentStageId ||
-                  !funnelStages.find((s) => s.id === leadDetails.currentStageId)
-                }
-              >
-                Move to
-              </Button>
               <TextField
                 select
-                label="Next Stage"
+                label="Move to"
                 variant="standard"
                 value={leadDetails?.currentStageId || ""}
                 onChange={(e) => {
@@ -939,14 +796,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     </MenuItem>
                   ))}
               </TextField>
-
-              <Button
-                variant="outlined"
-                color="error"
-                onClick={handleOfferAccepted}
-              >
-                Offer Accepted
-              </Button>
             </Stack>
           </Box>
         </DialogContent>
@@ -1110,7 +959,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         <Dialog
           open={showReinstateOfferModal}
           onClose={() => setShowReinstateOfferModal(false)}
-          // maxWidth="sm"
           fullWidth
         >
           <DialogTitle
@@ -1145,26 +993,23 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           <DialogContent>
             <Box sx={{ padding: 2 }}>
               <Typography variant="h6" fontWeight={400}>
-                Selected Plan: <strong>Basic</strong>
-                {/* {selectedPlan?.planName} */}
+                Selected Plan: <strong>{selectedPlan?.planName}</strong>
               </Typography>
               <Typography variant="h6" fontWeight={400} mt={1}>
-                Standard Amount: <strong> ₹ 3000</strong>
-                {/* {selectedPlan?.standardAmount} */}
+                Standard Amount:{" "}
+                <strong> ₹ {selectedPlan?.standardAmount}</strong>
               </Typography>
 
               <Box sx={{ mt: 2 }}>
                 <Typography variant="body1">Discount Range:</Typography>
                 <Slider
                   value={sliderValue}
-                  // min={selectedPlan?.minDiscountPercentage}
-                  // max={selectedPlan?.maxDiscountPercentage}
-                  min={1}
-                  max={10}
+                  min={selectedPlan?.minDiscountPercentage}
+                  max={selectedPlan?.maxDiscountPercentage}
                   step={1}
                   onChange={handleSliderChange}
                   valueLabelDisplay="auto"
-                  valueLabelFormat={(value) => `${value}%`} // Format the value to show the percentage
+                  valueLabelFormat={(value) => `${value}%`}
                 />
                 <Typography variant="h6" sx={{ mt: 1 }} fontWeight={400}>
                   Offer Price: <strong>₹{reinstatedOffer?.toFixed(2)}</strong>
@@ -1185,7 +1030,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             </Button>
             <Button
               onClick={() => {
-                // Handle the reinstate action
                 setShowReinstateOfferModal(false);
               }}
               color="secondary"

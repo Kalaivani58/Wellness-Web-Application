@@ -52,12 +52,10 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
     if (!goodyName.trim()) {
       setError("Goody name is required.");
       return;
-    }
-    else{
-      if(goodyId){
+    } else {
+      if (goodyId) {
         handleUpdateGoody();
-      }
-      else{
+      } else {
         handleCreateGoody();
       }
     }
@@ -70,7 +68,6 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
       setGoodyName("");
     }
   }, [goodyId]);
-
 
   const handleCreateGoody = () => {
     apiPost(API.CREATE_GOODY, {
@@ -106,7 +103,8 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
           onCreate();
         } else {
           showAlert(
-            data.status.message || "Unexpected error occurred while updating goody",
+            data.status.message ||
+              "Unexpected error occurred while updating goody",
             "error"
           );
         }
@@ -115,7 +113,6 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
         showAlert("Failed to update goody. Please try again.", "error");
       });
   };
-  
 
   const getGoodyData = (goodyId: number) => {
     apiGet(`${API.GET_GOODY_BY_ID}/${goodyId}`)
@@ -125,7 +122,8 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
           setGoodyName(goody.goodyName);
         } else {
           showAlert(
-            data.status.message || "Unexpected error occurred while fetching goody",
+            data.status.message ||
+              "Unexpected error occurred while fetching goody",
             "error"
           );
         }
@@ -134,7 +132,6 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
         showAlert("Failed to fetch goody. Please try again.", "error");
       });
   };
-  
 
   return (
     <Box>

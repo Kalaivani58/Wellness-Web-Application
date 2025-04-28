@@ -103,7 +103,7 @@ const AdminSettings: React.FC = () => {
           />
         </Box>
       </Box>
-      {/* Tabs */}
+
       <Tabs
         value={tabValue}
         onChange={(_, newValue) => setTabValue(newValue)}
@@ -113,7 +113,7 @@ const AdminSettings: React.FC = () => {
         <Tab label="Post-Payment" className="tab" />
       </Tabs>
 
-      <Box className="settings-content">
+      <Box>
         {tabValue === 0 && selectedBranchId !== null && (
           <PrePaymentSettings branchId={selectedBranchId} />
         )}

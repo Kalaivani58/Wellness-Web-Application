@@ -8,6 +8,7 @@ const SpinningLoader = () => {
           <div key={index} className="dot" />
         ))}
       </div>
+      
     </div>
   );
 }

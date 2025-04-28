@@ -116,9 +116,8 @@
   }
 
   .MuiDialogActions-root {
-    @include flexBox($align-items: center, $justify-content: center);
-    gap: 6rem;
-
+    @include flexBox($align-items: center, $justify-content: center, $gap: 6rem);
+    
     button {
       padding: 0.5rem 2rem;
     }

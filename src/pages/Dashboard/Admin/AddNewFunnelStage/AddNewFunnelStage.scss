@@ -9,7 +9,7 @@
     padding: 1rem;
     border-radius: 0.5rem;
     width: 25rem;
-    @include flexBox($direction:column , $gap: 1rem);
+    @include flexBox($direction: column, $gap: 1rem);
     position: relative;
 
     .modal-header {
@@ -22,51 +22,49 @@
       font-size: 1rem;
     }
 
-    .checklist-items-container{
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+    .checklist-items-container {
+      @include flexBox($direction: column, $gap: 0.5rem);
       border: 0.02rem solid $mui-muted-grey;
-      box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.1);
+      box-shadow: 0rem 0.375rem 0.625rem $mui-shadow-grey;
       padding: 0.5rem;
       border-radius: 0.25rem;
       background-color: transparent;
-  
-  
+
       .checklist-container {
         max-height: 10rem;
-        @include flexBox($align-items: center, $direction: column, $gap:0.5rem);
-        // padding: 0.5rem;
+        @include flexBox(
+          $align-items: center,
+          $direction: column,
+          $gap: 0.5rem
+        );
         border-radius: 0.25rem;
-        // margin-bottom: 1rem;
-        // border: 1px solid $mui-muted-grey;
-        background:transparent ;
-  
+        background: transparent;
+
         .checklist-item {
-          @include flexBox($align-items: center, $justify-content: space-between);
+          @include flexBox(
+            $align-items: center,
+            $justify-content: space-between
+          );
           background: $mui-white;
           padding: 0.25rem;
           border-radius: 0.25rem;
-          box-shadow: 2px 4px 6px rgba(216, 0, 0, 0.2);
-
-          // border: 1px solid $mui-light-grey;
+          box-shadow: 0.125rem 0.063rem 0.25rem $mui-secondary-light;
           transition: 0.2s;
           width: 97%;
           position: relative;
           z-index: 1000;
-  
+
           &:hover {
             background: $mui-shadow-grey;
           }
-  
-          .no-checklist{
-             text-align: center; 
-             color: $mui-transparent-grey;
+
+          .no-checklist {
+            text-align: center;
+            color: $mui-transparent-grey;
           }
         }
       }
     }
-
 
     .modal-actions {
       @include flexBox($gap: 0.65rem, $justify-content: flex-end);

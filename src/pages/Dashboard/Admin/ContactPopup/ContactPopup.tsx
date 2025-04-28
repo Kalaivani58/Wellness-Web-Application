@@ -17,28 +17,49 @@ import EmailIcon from "@mui/icons-material/Email";
 import ChatIcon from "@mui/icons-material/Chat";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import OnCallDetails from "../OnCallDetails/OnCallDetails";
+import CustomAlert from "../../../../components/Alert/CustomAlert";
+import "./ContactPopup.scss";
 
 interface ContactPopupProps {
   open: boolean;
   onClose: () => void;
   leadId: number | null;
+  leadName?: string;
   onCreate: () => void;
 }
 
-const ContactPopup: React.FC<ContactPopupProps> = ({ open, onClose, leadId, onCreate }) => {
+const ContactPopup: React.FC<ContactPopupProps> = ({
+  open,
+  onClose,
+  leadId,
+  onCreate,
+  leadName,
+}) => {
   const [tab, setTab] = useState(0);
   const [isPricingPopupOpen, setIsPricingPopupOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const handleCallClick = () => {
     setIsPricingPopupOpen(true);
-    // onClose();
   };
 
   const handleSaveUpdates = () => {
-    console.log("yessss");
     onClose();
     onCreate();
-  }
+  };
 
   const handleTabChange = (_: React.SyntheticEvent, newValue: number) => {
     setTab(newValue);
@@ -62,15 +83,22 @@ const ContactPopup: React.FC<ContactPopupProps> = ({ open, onClose, leadId, onCr
 
   return (
     <Box>
-      <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-        <DialogTitle
-          sx={{ bgcolor: "#e53935", color: "#fff", fontWeight: "bold" }}
-        >
-          Contact
-          <IconButton
-            onClick={onClose}
-            sx={{ position: "absolute", top: 8, right: 8, color: "#fff" }}
-          >
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+      <Dialog
+        open={open}
+        onClose={onClose}
+        fullWidth
+        maxWidth="sm"
+        className="contact-dialog"
+      >
+        <DialogTitle>
+          {leadName}
+          <IconButton onClick={onClose}>
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -79,76 +107,53 @@ const ContactPopup: React.FC<ContactPopupProps> = ({ open, onClose, leadId, onCr
           value={tab}
           onChange={handleTabChange}
           centered
-          TabIndicatorProps={{ style: { backgroundColor: "#999" } }} // grey line
+          TabIndicatorProps={{ style: { backgroundColor: "#999" } }}
           textColor="inherit"
-          sx={{
-            bgcolor: "#fff", // background white
-            "& .Mui-selected": {
-              color: "#e53935 !important",
-              fontWeight: "bold",
-            },
-            "& .MuiTab-root": {
-              textTransform: "none", // optional: keep labels normal case
-              fontWeight: 500,
-            },
-          }}
+          // sx={{
+          //   bgcolor: "#fff",
+          //   "& .Mui-selected": {
+          //     color: "#e53935 !important",
+          //     fontWeight: "bold",
+          //   },
+          //   "& .MuiTab-root": {
+          //     textTransform: "none",
+          //     fontWeight: 500,
+          //   },
+          // }}
         >
-          <Tab label="Contacts" />
+          <Tab label="Contact" />
           <Tab label="Call History" />
         </Tabs>
 
         <DialogContent sx={{ px: 3, py: 2 }}>
           {tab === 0 && (
-            <Stack
-              direction="row"
-              justifyContent="center"
-              alignItems="center"
-              spacing={4}
-              sx={{ py: 4 }}
-            >
-              <IconButton onClick={handleCallClick} sx={{ color: "red" }}>
+            <Stack className="contact-icons">
+              <IconButton onClick={handleCallClick} className="call">
                 <PhoneIcon fontSize="large" />
               </IconButton>
-              <IconButton sx={{ color: "green" }}>
+              <IconButton className="whatsapp">
                 <WhatsAppIcon fontSize="large" />
               </IconButton>
-              <IconButton sx={{ color: "#FFC107" }}>
+              <IconButton className="chat">
                 <ChatIcon fontSize="large" />
               </IconButton>
-              <IconButton sx={{ color: "#2196F3" }}>
+              <IconButton className="email">
                 <EmailIcon fontSize="large" />
               </IconButton>
             </Stack>
           )}
 
           {tab === 1 && (
-            <Box sx={{ pt: 1, maxHeight: "400px", overflowY: "auto" }}>
+            <Box className="call-history">
               {callHistory.map((call) => (
-                <Box
-                  key={call.id}
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    mb: 2,
-                    px: 2,
-                    py: 1.5,
-                    borderRadius: 2,
-                    boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-                    transition: "all 0.2s",
-                    "&:hover": {
-                      boxShadow: "0 3px 8px rgba(0,0,0,0.15)",
-                      backgroundColor: "#f9f9f9",
-                    },
-                  }}
-                >
+                <Box key={call.id} className="call-entry">
                   <Box>
                     <Typography fontWeight={600}>{call.name}</Typography>
                     <Typography variant="body2" color="text.secondary">
                       {call.date} • {call.time}
                     </Typography>
                   </Box>
-                  <IconButton sx={{ color: "#e53935" }}>
+                  <IconButton>
                     <PlayArrowIcon />
                   </IconButton>
                 </Box>

@@ -119,7 +119,7 @@ export const UPDATE_GOODY = `${BASE_URL}/goodies/update`;
 
 export const GET_CRM_FEATURES = `${BASE_URL}/crm-features`;
 
-export const UPDATE_CRM_FEATURE = `${BASE_URL}/crm-features/update`;
+export const UPDATE_CRM_FEATURE = `${BASE_URL}/crm-feature/update`;
 
 export const GET_PRICING_PLANS = `${BASE_URL}/offer-plans/list`;
 

@@ -1,104 +1,143 @@
-.popup-container {
-    .MuiDialog-paper {
-      border-radius: 10px;
-      margin: 1rem;
-    }
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
 
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #d32f2f;
-      padding: 1rem;
-      color: white;
-      position: relative;
+.on-call-details-dialog {
+  .MuiDialogTitle-root {
+    background-color: $mui-secondary;
+    padding-bottom: 0.5rem;
 
-      .title {
-        font-size: 1.5rem;
-        font-weight: bold;
-      }
-
-      .status {
-        background: #ade8af;
-        color: #006103;
-        border-radius: 20px;
-        padding: 5px 10px;
-        font-size: 0.6rem;
-        text-transform: none;
-        margin-top: 1rem;
-        margin-right: 1rem;
-        text-align: center;
-      }
-
-      .closeBtn {
-        color: white !important;
-        position: absolute;
-        right: -0.2rem;
-        top: -0.2rem;
-      }
-    }
-
-    .content {
-      padding: 1rem;
-    }
-
-    .columns {
-      display: flex;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    .checklist,
-    .pricing {
-      flex: 1;
-    }
-
-    .previousPrice {
-      font-weight: bold;
-      color: #666;
-    }
-
-    .specialPrice {
-      font-weight: bold;
-      color: #d32f2f;
-      border: 1px solid #d32f2f;
-      padding: 5px;
-      display: inline-block;
-      border-radius: 5px;
-    }
-
-    .followup {
-      display: flex;
-      gap: 1rem;
-      margin: 1rem 0;
-    }
-
-    .trial {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 1rem;
-    }
-
-    .actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 1rem;
-
-      button {
-        min-width: 120px;
-      }
-    }
-
-    .acceptBtn {
-      background-color: #4caf50 !important;
-      color: white !important;
-    }
-
-    .saveBtn {
-      background-color: #d32f2f !important;
-      color: white !important;
+    .on-call-details-header {
+      @include flexBox(
+        $align-items: center,
+        $justify-content: space-between,
+        $direction: row
+      );
       width: 100%;
     }
+
+    .on-call-details-header-content {
+      @include flexBox($align-items: center);
+
+      .on-call-details-header-stage {
+        background-color: $mui-pastel-green;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10rem;
+      }
+    }
+  }
+
+  .MuiDialogContent-root {
+    padding-top: 0;
+    padding-bottom: 0.5rem;
+    margin-top: 0.4rem;
+    .on-call-details-content {
+      @include flexBox($align-items: flex-start);
+      padding-top: 0.5rem;
+
+      .funnel-stage-checklists-container {
+        @include flexBox($direction: column);
+        flex: 1;
+        padding: 0.5rem;
+        border: 0.063rem solid $mui-shadow-grey;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem $mui-shadow-grey;
+
+        .funnel-stage-checklists-items {
+          flex-grow: 1;
+          min-height: 12rem;
+          max-height: 12rem;
+          overflow-y: "auto";
+          padding-right: 0.25rem;
+
+          .checklist-item-name {
+            font-size: 0.9rem;
+          }
+        }
+      }
+
+      .pricing-details-container {
+        flex: 1.5;
+        padding: 0.5rem 1rem;
+        border: 0.063rem solid $mui-shadow-grey;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem $mui-shadow-grey;
+        min-height: 14.06rem;
+        max-height: 14rem;
+        overflow-y: auto;
+
+        .pricing-details-header {
+          @include flexBox(
+            $align-items: center,
+            $justify-content: space-between
+          );
+          margin-bottom: 0.5rem;
+
+          .select-plan-button {
+            border-radius: 5rem;
+            text-transform: none;
+            font-weight: 500;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.8rem;
+            border-color: $mui-secondary;
+            color: $mui-secondary;
+            cursor: pointer;
+            &:hover {
+              background-color: $mui-secondary;
+              color: $mui-white;
+            }
+          }
+        }
+
+        .request-offer-box {
+          @include flexBox($align-items: center, $gap: 0.5rem);
+
+          .request-offer-button {
+            padding: 0.3rem 0.6rem;
+            background-color: $mui-secondary;
+            font-size: 0.8rem;
+            align-self: flex-start;
+          }
+
+          .request-offer-price {
+            font-size: 0.8rem;
+            font-weight: 600;
+          }
+        }
+
+        .offer-accepted-button {
+          padding: 0.3rem 0.6rem;
+          font-size: 0.8rem;
+          align-self: flex-start;
+          border-color: $mui-secondary;
+          color: $mui-secondary;
+        }
+      }
+    }
+
+    .next-follow-up-details {
+      @include flexBox($direction: column, $justify-content: space-between);
+      flex: 1;
+      padding: 0.5rem 1rem;
+      border: 0.063rem solid $mui-shadow-grey;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.125rem 0.25rem $mui-shadow-grey;
+    }
+
+    .goodies-container {
+      @include flexBox($direction: column);
+      flex: 1;
+      padding: 0.5rem 1rem;
+      border: 0.063rem solid $mui-shadow-grey;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.125rem 0.25rem $mui-shadow-grey;
+    }
+  }
+
+  button {
+    text-transform: none;
+  }
+}
+
+.box-style {
+  @include flexBox($justify-content: space-between);
 }

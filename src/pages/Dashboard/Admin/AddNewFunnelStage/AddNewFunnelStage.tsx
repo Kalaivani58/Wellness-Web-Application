@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import { Close, Send } from "@mui/icons-material";
 import "./AddNewFunnelStage.scss";
-import { apiPost,apiGet, apiPut } from "../../../../services/ApiServices";
+import { apiPost, apiGet, apiPut } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 
@@ -83,7 +83,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
             const stage = data.data.stage;
             setStageName(stage.name);
             setPosition(String(stage.position));
-            setChecklist(stage.checklists.map((item: any) => item.itemName));
+            setChecklist(stage.checklists);
           } else {
             showAlert(
               data.status.message ||
@@ -100,10 +100,9 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
 
   const handleSave = () => {
     if (validate()) {
-      if(stageId){
+      if (stageId) {
         handleUpdateFunnelStage();
-      }
-      else{
+      } else {
         handleCreateFunnelStage();
       }
     }
@@ -170,9 +169,8 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
       });
   };
 
-
   return (
-    <div>
+    <Box>
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -214,7 +212,10 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
               }}
               required
             >
-              {[...Array(totalStages + 2).keys()].slice(1).map((num) => (
+              {(stageId
+                ? [...Array(totalStages + 1).keys()].slice(1)
+                : [...Array(totalStages + 2).keys()].slice(1)
+              ).map((num) => (
                 <MenuItem key={num} value={num}>
                   {num}
                 </MenuItem>
@@ -285,7 +286,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
           </Box>
         </Box>
       </Modal>
-    </div>
+    </Box>
   );
 };
 

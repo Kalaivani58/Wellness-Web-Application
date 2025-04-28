@@ -147,8 +147,11 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         if (statusCode === 1000) {
           setFunnelStages(response?.data.stages || []);
           setTotalStages(response?.data.stages.length);
-          console.log(response?.data.stages.length);
-        } else {
+        } else if(statusCode === 4002) {
+          setFunnelStages([]);
+          setTotalStages(0);
+        }
+        else {
           setFunnelStages([]);
           setTotalStages(0);
           showAlert(message, "error");
@@ -255,6 +258,26 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         showAlert("Failed to update goody. Please try again.", "error");
       });
   };
+  
+  const handleUpdateFeature = (featureId: number, activeStatus: boolean) => {
+    apiPut(`${API.UPDATE_CRM_FEATURE}/${featureId}`, {
+      isActive: activeStatus,
+    })
+      .then((data) => {
+        if (data.status.code === 1000) {
+          fetchFeatures();
+        } else {
+          showAlert(
+            data.status.message ||
+              "Unexpected error occurred while updating feature",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Failed to update feature. Please try again.", "error");
+      });
+  };
 
   const handleUpdateFunnelStage = (stageId: number, activeStatus: boolean) => {
     apiPut(`${API.UPDATE_FUNNEL_STAGE}/${stageId}`, {
@@ -276,25 +299,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       });
   };
 
-  // const handleUpdateFeature = (featureId: number, activeStatus: boolean) => {
-  //   apiPut(`${API.UPDATE_GOODY}/${featureId}`, {
-  //     isActive: activeStatus,
-  //   })
-  //     .then((data) => {
-  //       if (data.status.code === 1000) {
-  //         fetchGoodies();
-  //       } else {
-  //         showAlert(
-  //           data.status.message ||
-  //             "Unexpected error occurred while updating goody",
-  //           "error"
-  //         );
-  //       }
-  //     })
-  //     .catch(() => {
-  //       showAlert("Failed to update goody. Please try again.", "error");
-  //     });
-  // };
 
   return (
     <Box className="prepayment-settings-container">
@@ -305,7 +309,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="prepayment-settings-content">
-        {/* Funnel Stages */}
         <Card className="card">
           <CardContent>
             <Typography className="card-title">Funnel Stages</Typography>
@@ -351,7 +354,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
           </CardContent>
         </Card>
 
-        {/* Goodies */}
         <Card className="card">
           <CardContent>
             <Typography className="card-title">Goodies</Typography>
@@ -402,7 +404,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
           </CardContent>
         </Card>
 
-        {/* Enabled Features */}
         <Card className="card">
           <CardContent>
             <Typography className="card-title">Enabled Features</Typography>
@@ -414,14 +415,14 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
               <Box className="table-body">
                 {features.map((feature, index) => (
                   <Box key={index} className="table-row">
-                    <Typography className="table-cell">
+                    <Typography >
                       {feature.featureName}
                     </Typography>
                     <Switch
                       checked={feature.isActive}
-                      // onChange={() =>
-                      //   handleUpdateFeature(feature.id, !feature.isActive)
-                      // }
+                      onChange={() =>
+                        handleUpdateFeature(feature.id, !feature.isActive)
+                      }
                       sx={{
                         "& .MuiSwitch-switchBase.Mui-checked": {
                           color: "#dc362e",
@@ -442,33 +443,13 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
 
       <Box className="plans-and-offer-header">
         <Typography
-          paddingLeft={2}
-          sx={{
-            fontSize: "1rem",
-            textDecoration: "underline",
-            // color: "#dc362e",
-            fontWeight: "bold",
-            marginBottom: "0.5rem",
-          }}
+          className="plans-title"
         >
           Plans & Offers
         </Typography>
 
-        <Typography
-          marginRight={2}
-          sx={{
-            fontSize: "0.9rem",
-            padding: "0.2rem 0.5rem",
-            // color: "#dc362e",
-            fontWeight: "400",
-            backgroundColor: "#dc362e",
-            color: "white",
-            borderRadius: "0.25rem",
-            border: "1px solid #dc362e",
-            "&:hover": {
-              cursor: "pointer",
-            },
-          }}
+        <Typography 
+          className="add-plan-button"
           onClick={() => setIsAddingNewPlan(true)}
         >
           Add plan +
@@ -481,15 +462,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
             <Card
               key={index}
               className="plan-card"
-              // onClick={() => {
-              //   setSelectedPlanId(plan.id);
-              //   setIsAddingNewPlan(true);
-              // }}
-              sx={{
-                "&:hover": {
-                  cursor: "pointer",
-                },
-              }}
             >
               <CardContent>
                 <Box className="plan-header">
@@ -498,10 +470,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                   </Typography>
 
                   <Box
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    gap={2}
+                    className="plan-duration-box"
                   >
                     <Box className="duration-pill">
                       {plan.planDuration} Months
@@ -532,7 +501,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                       </MenuItem>
                       <MenuItem
                         onClick={() => {
-                          // handleDeletePlan(plan.id);
                           setOpenDeleteDialog(true);
                           setAnchorEl(null);
                         }}
@@ -585,30 +553,32 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
             open={openDeleteDialog}
             onClose={() => setOpenDeleteDialog(false)}
             maxWidth="md"
+            className="delete-dialog"
           >
             <DialogTitle
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 1,
-              }}
+              // sx={{
+              //   display: "flex",
+              //   justifyContent: "space-between",
+              //   alignItems: "center",
+              //   gap: 1,
+              // }}
+
+              // className="delete-title"
             >
-              Are you sure?
+              {plans.find(plan => plan.id === selectedPlanId)?.planName} Plan
               <IconButton onClick={() => setOpenDeleteDialog(false)}>
-                <CloseIcon />
+                <CloseIcon className="close-icon"/>
               </IconButton>
             </DialogTitle>
 
             <DialogContent>
-              <Typography>Do you really want to delete this plan?</Typography>
+              <Typography>Do you really want to delete {plans.find(plan => plan.id === selectedPlanId)?.planName} plan?</Typography>
             </DialogContent>
 
-            <DialogActions sx={{ padding: "0 1.5rem 1rem" }}>
+            <DialogActions>
               <Button
                 onClick={() => setOpenDeleteDialog(false)}
                 variant="outlined"
-                sx={{ textTransform: "none" }}
               >
                 Cancel
               </Button>
@@ -621,7 +591,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                 }}
                 color="error"
                 variant="contained"
-                sx={{ textTransform: "none" }}
+                className="delete-button"
               >
                 Delete
               </Button>

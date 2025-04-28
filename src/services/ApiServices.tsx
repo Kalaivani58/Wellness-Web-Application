@@ -21,7 +21,7 @@ const handleError = (error: AxiosError): Promise<string> => {
 };
 
 const apiCall = async (
-  method: "get" | "post" | "put" | "delete",
+  method: "get" | "post" | "put" | "delete" | "patch",
   url: string,
   data?: any,
   headers?: Record<string, string | number | null | (string | number)[]>

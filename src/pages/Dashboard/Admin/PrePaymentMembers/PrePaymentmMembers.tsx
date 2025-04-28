@@ -22,14 +22,7 @@ import {
   LinearProgress,
   Chip,
 } from "@mui/material";
-import {
-  Add,
-  Phone,
-  CheckBoxOutlined,
-  CheckBoxOutlineBlankOutlined,
-  Close,
-  EqualizerOutlined,
-} from "@mui/icons-material";
+import { Add, Phone, Close, EqualizerOutlined } from "@mui/icons-material";
 import "./PrePaymentMembers.scss";
 import searchGif from "../../../../assets/media/gif/search.gif";
 import AddNewLead from "../AddNewLead/AddNewLead";
@@ -42,18 +35,13 @@ import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytic
 import ContactPopup from "../ContactPopup/ContactPopup";
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 
-interface Checklist {
-  id: number;
-  itemName: string;
-}
-
 interface FunnelStage {
   id: number;
   name: string;
   isActive: boolean;
   position: number;
   branchId: number;
-  checklists: Checklist[];
+  checklists: string[];
 }
 
 interface Branch {
@@ -172,12 +160,8 @@ const PrepaymentManagement = () => {
     if (userRole === "superadmin") {
       fetchEntities();
       fetchBranches();
-      fetchFunnelStages();
     } else if (userRole === "admin") {
       fetchBranches();
-      fetchFunnelStages();
-    } else {
-      fetchFunnelStages();
     }
     fetchStatsData();
   }, []);
@@ -185,10 +169,12 @@ const PrepaymentManagement = () => {
   useEffect(() => {
     if (userRole === "superadmin") {
       if (selectedFilters.entity && selectedFilters.branch.length) {
+        fetchFunnelStages();
         fetchLeads({});
       }
     } else {
       if (selectedFilters.branch.length) {
+        fetchFunnelStages();
         fetchLeads({});
       }
     }
@@ -246,7 +232,6 @@ const PrepaymentManagement = () => {
 
   const fetchFunnelStages = () => {
     const { entity, branch } = selectedFilters;
-
     const queryParams = new URLSearchParams();
 
     if (branch.length > 0) {
@@ -439,33 +424,6 @@ const PrepaymentManagement = () => {
 
           {(userRole === "superadmin" || userRole === "admin") && (
             <Box sx={{ width: "17rem" }}>
-              {/* <Autocomplete
-                size="small"
-                fullWidth
-                multiple
-                options={branches || []}
-                getOptionLabel={(option) => option.name || ""}
-                value={branches.filter((branch) =>
-                  selectedFilters.branch.includes(branch.branch_id)
-                )}
-                onChange={(event, newValue) =>
-                  setSelectedFilters((prevFilters) => ({
-                    ...prevFilters,
-                    branch: newValue.map((branch) => branch.branch_id),
-                  }))
-                }
-                disableCloseOnSelect
-                renderOption={(props, option, { selected }) => (
-                  <MenuItem {...props} key={option.branch_id}>
-                    <Checkbox checked={selected} />
-                    <ListItemText primary={option.name} />
-                  </MenuItem>
-                )}
-                renderInput={(params) => (
-                  <TextField {...params} label="Branches" />
-                )}
-              /> */}
-
               <Autocomplete
                 size="small"
                 fullWidth
@@ -496,58 +454,18 @@ const PrepaymentManagement = () => {
 
           <Tooltip title="Analytics" arrow placement="top">
             <IconButton onClick={() => setIsFunnelStagesAnalyticsOpen(true)}>
-              <EqualizerOutlined
-                sx={{
-                  cursor: "pointer",
-                  color: "white",
-                  backgroundColor: "#dc362e",
-                  padding: "0.3rem",
-                  borderRadius: "0.3rem",
-                  fontSize: "1.8rem",
-                }}
-              />
+              <EqualizerOutlined className="analytics-icon" />
             </IconButton>
           </Tooltip>
         </Box>
       </Box>
 
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "1.5rem",
-          justifyContent: "space-between",
-          width: "100%",
-          marginBottom: "1.5rem",
-        }}
-      >
+      <Box className="metrics-container">
         {metrics.map((metric, index) => (
-          <Box
-            sx={{
-              flex: "1 1 150px",
-              // maxWidth: "500px",
-              backgroundColor: "#f9f9f9",
-              padding: "1rem",
-              borderRadius: "0.5rem",
-              boxShadow: "0px 6px 10px rgba(0, 0, 0, 0.1)",
-              display: "flex",
-              flexDirection: "column",
-              textAlign: "center",
-              gap: "1.5rem",
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
+          <Box className="metric-card">
+            <Box className="metric-header">
               <Typography variant="body1">{metric.title}</Typography>
-              <Typography
-                variant="h5"
-                sx={{ color: "#dc362e", fontWeight: "bold" }}
-              >
+              <Typography variant="h5" className="metric-percentage">
                 {metric.value}%
               </Typography>
             </Box>
@@ -556,12 +474,9 @@ const PrepaymentManagement = () => {
               variant="determinate"
               value={metric.value}
               sx={{
-                width: "100%",
-                height: "0.55rem",
-                borderRadius: "4px",
-                backgroundColor: "#f5bfbf",
                 "& .MuiLinearProgress-bar": { backgroundColor: "#dc362e" },
               }}
+              className="metric-progress"
             />
           </Box>
         ))}
@@ -597,36 +512,6 @@ const PrepaymentManagement = () => {
           />
 
           <Box sx={{ width: "17rem" }}>
-            {/* <Autocomplete
-              size="small"
-              multiple
-              fullWidth
-              options={funnelStages || []}
-              getOptionLabel={(option) => option.name || ""}
-              value={funnelStages.filter((stage) =>
-                selectedFilters.funnelStage.includes(stage.id)
-              )}
-              onChange={(event, newValue) =>
-              {setSelectedFilters((prevFilters) => ({
-                ...prevFilters,
-                funnelStage: newValue.map((stage) => stage.id),
-              }));
-              fetchLeads({
-                currentStageId: newValue.map((stage) => stage.id),
-              });
-            }
-              }
-              disableCloseOnSelect
-              renderOption={(props, option, { selected }) => (
-                <MenuItem {...props} key={option.id}>
-                  <Checkbox checked={selected} />
-                  <ListItemText primary={option.name} />
-                </MenuItem>
-              )}
-              renderInput={(params) => (
-                <TextField {...params} label="Funnel Stages" />
-              )}
-            /> */}
             <Autocomplete
               size="small"
               multiple
@@ -662,16 +547,13 @@ const PrepaymentManagement = () => {
         </Box>
 
         <Box className="buttons-container">
-          <Button variant="outlined" className="lost-lead-button">
-            Lost Leads
-          </Button>
           <Button
             variant="contained"
             endIcon={<Add />}
             onClick={handleOpenPopup}
             className="add-lead-button"
           >
-            Add
+            Add Lead
           </Button>
         </Box>
       </Box>
@@ -684,7 +566,7 @@ const PrepaymentManagement = () => {
               <TableCell className="merged-cell">
                 Active Leads: {totalLeads}
               </TableCell>
-              <TableCell colSpan={3} className="merged-cell"></TableCell>
+              <TableCell colSpan={2} className="merged-cell"></TableCell>
               {funnelStages
                 .filter((stage) => stage.isActive)
                 .map((stage) => (
@@ -697,16 +579,20 @@ const PrepaymentManagement = () => {
               <TableCell>Source</TableCell>
               <TableCell>Center</TableCell>
               <TableCell>Lead</TableCell>
-              <TableCell>App Downloaded Status</TableCell>
-              <TableCell>Follow-up</TableCell>
+              <TableCell>Next Follow-up</TableCell>
 
-              <TableCell className="stage-container">Contact</TableCell>
+              <TableCell
+                onClick={() => {
+                  setIsContactPopupOpen(true);
+                  setSelectedLeadId(12);
+                }}
+              >
+                Contact
+              </TableCell>
               {funnelStages
                 .filter((stage) => stage.isActive)
                 .map((stage) => (
-                  <TableCell key={stage.id} className="stage-container">
-                    {stage.name}
-                  </TableCell>
+                  <TableCell key={stage.id}>{stage.name}</TableCell>
                 ))}
             </TableRow>
           </TableHead>
@@ -725,14 +611,33 @@ const PrepaymentManagement = () => {
                       (branch) => branch.branch_id === lead.branchId
                     )?.name || "N/A"}
                   </TableCell>
-                  <TableCell className="leadName">{lead.name}</TableCell>
                   <TableCell>
-                    {lead.appDownloaded ? (
-                      <CheckBoxOutlined className="checked" />
-                    ) : (
-                      <CheckBoxOutlineBlankOutlined className="unchecked" />
-                    )}
+                    <Box className="lead-name-cell">
+                      <Tooltip
+                        placement="top"
+                        title={
+                          lead.appDownloaded
+                            ? "App downloaded"
+                            : "App not downloaded"
+                        }
+                        arrow
+                      >
+                        <Box
+                          component="span"
+                          sx={{
+                            backgroundColor: lead.appDownloaded
+                              ? "green"
+                              : "red",
+                          }}
+                          className="app-status-indicator"
+                        />
+                      </Tooltip>
+                      <Box component="span" className="lead-name">
+                        {lead.name}
+                      </Box>
+                    </Box>
                   </TableCell>
+
                   <TableCell>
                     {lead.followUp && typeof lead.followUp === "number"
                       ? (() => {
@@ -746,7 +651,13 @@ const PrepaymentManagement = () => {
                           hour = hour === 0 ? 12 : hour;
                           const formattedHour = String(hour).padStart(2, "0");
 
-                          return `${date} ${formattedHour}:${minute} ${ampm}`;
+                          return (
+                            <>
+                              {date}
+                              <br />
+                              {formattedHour}:{minute} {ampm}
+                            </>
+                          );
                         })()
                       : "N/A"}
                   </TableCell>
@@ -761,38 +672,6 @@ const PrepaymentManagement = () => {
                       <Phone />
                     </IconButton>
                   </TableCell>
-
-                  {/* {funnelStages.map((stage) => {
-                    let stageClass = "";
-
-                    if (stage.position < currentPosition) {
-                      stageClass = "completed";
-                    } else if (stage.position === currentPosition) {
-                      stageClass = "current";
-                    } else {
-                      stageClass = "";
-                    }
-
-                    return (
-                      <TableCell key={stage.id}>
-                        {stageClass === "completed" ? (
-                          <Chip
-                            label="Completed"
-                            color="success"
-                            size="small"
-                            className="completed"
-                          />
-                        ) : stageClass === "current" ? (
-                          <Chip
-                            label="Current"
-                            color="primary"
-                            size="small"
-                            className="current"
-                          />
-                        ) : null}
-                      </TableCell>
-                    );
-                  })} */}
 
                   {funnelStages
                     .filter((stage) => stage.isActive)
@@ -884,6 +763,9 @@ const PrepaymentManagement = () => {
             setSelectedLeadId(null);
           }}
           leadId={selectedLeadId}
+          leadName={
+            leads.find((item) => item.id === selectedLeadId)?.name || ""
+          }
           onCreate={() => handleNewLeadCreate()}
         />
       )}

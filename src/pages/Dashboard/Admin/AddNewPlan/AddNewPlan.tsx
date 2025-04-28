@@ -129,21 +129,24 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
 
   const handleCreatePlan = () => {
     apiPost(API.CREATE_PRICING_PLAN, {
-        planName: formValues.planName.trim(),
-        planDuration: Number(formValues.planDuration),
-        actualAmount: Number(formValues.actualAmount),
-        ...(userRole === "md" && {
-          standardDiscountPercentage: Number(formValues.standardDiscountPercentage),
-          standardAmount: Number(formValues.standardAmount),
-          minDiscountPercentage: Number(formValues.minDiscountPercent),
-          maxDiscountPercentage: Number(formValues.maxDiscountPercent),
-        }),
-        branchId: branchId,
-      }).then((data) => {
+      planName: formValues.planName.trim(),
+      planDuration: Number(formValues.planDuration),
+      actualAmount: Number(formValues.actualAmount),
+      ...(userRole === "md" && {
+        standardDiscountPercentage: Number(
+          formValues.standardDiscountPercentage
+        ),
+        standardAmount: Number(formValues.standardAmount),
+        minDiscountPercentage: Number(formValues.minDiscountPercent),
+        maxDiscountPercentage: Number(formValues.maxDiscountPercent),
+      }),
+      branchId: branchId,
+    })
+      .then((data) => {
         if (data.status.code === 1000) {
           showAlert("Plan created successfully!", "success");
           onClose();
-          onCreate(); 
+          onCreate();
         } else {
           showAlert(
             data.status.message ||
@@ -159,35 +162,33 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
 
   const updatePricingPlan = () => {
     const planDetails = {
-        planName: formValues.planName.trim(),
-        planDuration: Number(formValues.planDuration),
-        actualAmount: Number(formValues.actualAmount),
-        ...(userRole === "admin" && {
-          standardDiscountPercentage: Number(formValues.standardDiscountPercentage),
-          standardAmount: Number(formValues.standardAmount),
-          minDiscountPercentage: Number(formValues.minDiscountPercent),
-          maxDiscountPercentage: Number(formValues.maxDiscountPercent),
-        }),
-        branchId: branchId,
-    }
+      planName: formValues.planName.trim(),
+      planDuration: Number(formValues.planDuration),
+      actualAmount: Number(formValues.actualAmount),
+      ...(userRole === "admin" && {
+        standardDiscountPercentage: Number(
+          formValues.standardDiscountPercentage
+        ),
+        standardAmount: Number(formValues.standardAmount),
+        minDiscountPercentage: Number(formValues.minDiscountPercent),
+        maxDiscountPercentage: Number(formValues.maxDiscountPercent),
+      }),
+      branchId: branchId,
+    };
     apiPut(`${API.UPDATE_PRICING_PLAN}/${planId}`, planDetails)
       .then((data) => {
         if (data.status.code === 1000) {
           showAlert("Plan updated successfully!", "success");
-          onClose(); 
-          onCreate(); 
+          onClose();
+          onCreate();
         } else {
-          showAlert(
-            data.status.message || "Failed to update plan.",
-            "error"
-          );
+          showAlert(data.status.message || "Failed to update plan.", "error");
         }
       })
       .catch(() => {
         showAlert("Something went wrong. Please try again.", "error");
       });
   };
-  
 
   const fetchPlanDetails = () => {
     apiGet(`${API.GET_PRICING_PLAN_INFO}/${planId}`)
@@ -215,7 +216,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
         showAlert("Something went wrong. Please try again.", "error");
       });
   };
-  
+
   return (
     <Box>
       <CustomAlert
@@ -262,7 +263,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
               slotProps={{
                 input: {
                   endAdornment: (
-                    <span style={{ marginRight: "4px" }}>months</span>
+                    <span style={{ marginRight: "0.25rem" }}>months</span>
                   ),
                 },
               }}
@@ -286,7 +287,9 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
               required
               slotProps={{
                 input: {
-                  startAdornment: <span style={{ marginRight: "4px" }}>₹</span>,
+                  startAdornment: (
+                    <span style={{ marginRight: "0.25rem" }}>₹</span>
+                  ),
                 },
               }}
             />
@@ -311,7 +314,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                   slotProps={{
                     input: {
                       endAdornment: (
-                        <span style={{ marginRight: "4px" }}>%</span>
+                        <span style={{ marginRight: "0.25rem" }}>%</span>
                       ),
                     },
                   }}
@@ -324,7 +327,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <span style={{ marginRight: "4px" }}>₹</span>
+                        <span style={{ marginRight: "0.25rem" }}>₹</span>
                       ),
                       readOnly: true,
                     },
@@ -351,7 +354,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                     slotProps={{
                       input: {
                         endAdornment: (
-                          <span style={{ marginRight: "4px" }}>%</span>
+                          <span style={{ marginRight: "0.25rem" }}>%</span>
                         ),
                       },
                     }}
@@ -373,7 +376,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                     slotProps={{
                       input: {
                         endAdornment: (
-                          <span style={{ marginRight: "4px" }}>%</span>
+                          <span style={{ marginRight: "0.25rem" }}>%</span>
                         ),
                       },
                     }}
