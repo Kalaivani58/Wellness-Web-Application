@@ -36,15 +36,7 @@ export const convertToTimestamp = (
   time: string
 ): number => {
   const parsedDate = dayjs(date);
-  console.log(date);
-  console.log(parsedDate);
-
-
   const parsedTime = dayjs(time, "h:mm A");
-
-  console.log(time);
-  console.log(parsedTime);
-
   const combinedDateTime = parsedDate
     .set("hour", parsedTime.hour())
     .set("minute", parsedTime.minute());
@@ -56,7 +48,7 @@ export const convertToTimestamp = (
   return timestamp;
 };
 
-export const getStartOfDayTimestamp  = (date: Dayjs): number => {
+export const getStartOfDayTimestamp = (date: Dayjs): number => {
   const startOfDayInUtc = date
     .add(date.utcOffset(), "minute")
     .utc()
@@ -78,16 +70,15 @@ export const parseTimeStamp = (timestamp: string) => {
 };
 
 export const parseAndFormatUTCDateTime = (timestamp: number) => {
-  const date = new Date(timestamp * 1000); 
+  const date = new Date(timestamp * 1000);
   const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0"); 
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   const year = date.getUTCFullYear();
   const hours = String(date.getUTCHours()).padStart(2, "0");
   const minutes = String(date.getUTCMinutes()).padStart(2, "0");
 
   return {
     date: `${day}/${month}/${year}`,
-    time: `${hours}:${minutes}`, 
+    time: `${hours}:${minutes}`,
   };
 };
-

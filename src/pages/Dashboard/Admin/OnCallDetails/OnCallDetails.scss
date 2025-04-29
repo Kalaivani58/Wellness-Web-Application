@@ -131,6 +131,24 @@
       border-radius: 0.5rem;
       box-shadow: 0 0.125rem 0.25rem $mui-shadow-grey;
     }
+
+    .reinstate-offer-button {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      border-color: $mui-secondary;
+      color: $mui-secondary;
+    }
+    .reinstated-button{
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      background-color: $mui-green;
+    }
+    .mark-as-lost-button {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      border-color: $mui-secondary;
+      color: $mui-secondary;
+    }
   }
 
   button {
@@ -140,4 +158,41 @@
 
 .box-style {
   @include flexBox($justify-content: space-between);
+}
+
+.plan-details-dialog{
+  .MuiDialogTitle-root {
+    background-color: $mui-secondary;
+    padding-bottom: 0.5rem;
+  }
+
+  .MuiDialogContent-root {
+    margin-top: 1rem;
+    padding: 0.4rem 1rem;
+
+    .plan-card{
+      padding: 0.5rem;
+      cursor: pointer;
+      border-radius: 0.5rem;
+
+      .plan-duration{
+        border: 0.125rem solid $mui-white;
+        background-color: $mui-secondary-light;
+        border-radius: 15rem;
+        padding: 0.2rem 0.5rem;
+        color: $mui-secondary;
+        font-weight: 500;
+        font-size: 0.8rem;
+        margin-left: 0.5rem;
+      }
+    }
+  }
+
+  .MuiDialogActions-root{
+    .select-plan-button{
+      text-transform: none;
+      font-weight: 500;
+      background-color: $mui-secondary;
+    }
+  }
 }

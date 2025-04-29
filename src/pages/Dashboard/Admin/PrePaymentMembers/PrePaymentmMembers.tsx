@@ -34,6 +34,7 @@ import { useDebounce } from "use-debounce";
 import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytics";
 import ContactPopup from "../ContactPopup/ContactPopup";
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
+import { useNavigate } from "react-router-dom";
 
 interface FunnelStage {
   id: number;
@@ -377,9 +378,13 @@ const PrepaymentManagement = () => {
       title: "Drop off score",
       value: statsData?.overall_dropoff,
       color: "pink",
+      route: "/dashboard/admin-dashboard/lost-leads",
     },
     { title: "Call efficiency score", value: 12, color: "green" },
   ];
+
+    
+  const navigate = useNavigate();
 
   return (
     <Box className="prepayment-management">
@@ -462,7 +467,7 @@ const PrepaymentManagement = () => {
 
       <Box className="metrics-container">
         {metrics.map((metric, index) => (
-          <Box className="metric-card">
+          <Box className="metric-card" onClick={() => navigate(metric.route)}>
             <Box className="metric-header">
               <Typography variant="body1">{metric.title}</Typography>
               <Typography variant="h5" className="metric-percentage">
@@ -582,10 +587,6 @@ const PrepaymentManagement = () => {
               <TableCell>Next Follow-up</TableCell>
 
               <TableCell
-                onClick={() => {
-                  setIsContactPopupOpen(true);
-                  setSelectedLeadId(12);
-                }}
               >
                 Contact
               </TableCell>

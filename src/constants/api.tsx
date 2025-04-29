@@ -138,3 +138,14 @@ export const GET_OFFER_DISCUSSED = `${BASE_URL}/offer-discussed`;
 export const CREATE_OFFER_DISCUSSED = `${BASE_URL}/offer-discussed`;
 
 export const AUTO_GENERATE_OFFER = `${BASE_URL}/offer/auto-generate`;
+
+export const GET_LOST_REASONS = `${BASE_URL}/lost-reasons`;
+
+export const GET_SUCCESS_RECOVERY_RATE = `${BASE_URL}/lost-leads/success-recovery`;
+
+export const GET_LOST_REASONS_COUNT = `${BASE_URL}/lost-reasons/count`;
+
+
+export const GET_STAGE_WISE_LOSS = (month, year) => {
+  return `${BASE_URL}/lost-leads/stage-wise?month=${month}&year=${year}`;
+};

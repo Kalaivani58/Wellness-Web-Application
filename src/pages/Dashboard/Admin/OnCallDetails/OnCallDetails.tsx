@@ -90,6 +90,7 @@ interface Lead {
   assignedTo?: number;
   followUp: number | undefined;
   trialClass: boolean;
+  lostReason: { id: number; reason: string } | null;
 }
 
 interface OfferDiscussed {
@@ -132,13 +133,16 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [followUpDate, setFollowUpDate] = useState<Dayjs | null>(dayjs());
   const [followUpTime, setFollowUpTime] = useState<Dayjs | null>(dayjs());
 
-  const [showReinstateOfferModal, setShowReinstateOfferModal] = useState(false);
-  const [sliderValue, setSliderValue] = useState(
-    selectedPlan?.minDiscountPercentage
-  );
-
   const [isOfferAccepted, setIsOfferAccepted] = useState(false);
   const [reinstatedOffer, setReinstatedOffer] = useState<number | null>(null);
+  const [lostReasons, setLostReasons] = useState<
+    { id: number; reason: string }[]
+  >([]);
+  const [selectedLostReasonId, setSelectedLostReasonId] = useState<
+    number | null
+  >(null);
+  const [otherReasonText, setOtherReasonText] = useState<string>("");
+
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -154,17 +158,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     setAlertSeverity(severity);
   };
 
-  const handleSliderChange = (event, newValue) => {
-    setSliderValue(newValue);
-    const offerPrice =
-      selectedPlan?.standardAmount -
-      selectedPlan?.standardAmount * (newValue / 100);
-    setReinstatedOffer(offerPrice);
-  };
-
   useEffect(() => {
     fetchLeadDetails(leadId);
     fetchDiscussedDetails(leadId);
+    fetchLostReasons();
   }, []);
 
   const fetchFunnelStages = (branchId: number) => {
@@ -359,7 +356,34 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleReinstateOffer = () => {
-    setShowReinstateOfferModal(true);
+    // setShowReinstateOfferModal(true);
+    if (reinstatedOffer === null) {
+      setReinstatedOffer(offerDiscussed.disscussedAmount);
+    } else {
+      setReinstatedOffer(null);
+    }
+  };
+
+  const fetchLostReasons = () => {
+    apiGet(API.GET_LOST_REASONS)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          setLostReasons(response?.data.lostReasons || []);
+        } else {
+          setLostReasons([]);
+          showAlert(message, "error");
+        }
+      })
+      .catch(() => {
+        setLostReasons([]);
+        showAlert(
+          "Error occurred while fetching lost reasons. Please try again.",
+          "error"
+        );
+      });
   };
 
   const handleOfferAccepted = () => {
@@ -418,6 +442,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         followUpDate,
         followUpTime?.format("h:mm A")
       ),
+      lostReason:
+        selectedLostReasonId === 6
+          ? { id: 6, reason: otherReasonText }
+          : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
+            null,
     };
 
     setLeadDetails(updatedLeadDetails);
@@ -437,17 +466,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       .catch(() => {
         showAlert("Failed to update lead. Please try again.", "error");
       });
-  };
-
-  const handleMarkAsLost = () => {
-    setLeadDetails((prev) => {
-      if (!prev) return prev;
-
-      return {
-        ...prev,
-        isSalesWon: true,
-      };
-    });
   };
 
   const handleSaveUpdates = () => {
@@ -547,10 +565,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             {/* )} */}
 
             <Box className="pricing-details-container">
-              <Stack
-                direction="row"
-                className="pricing-details-header"
-              >
+              <Stack direction="row" className="pricing-details-header">
                 <Typography variant="subtitle1" fontWeight="bold">
                   Pricing Details
                 </Typography>
@@ -615,9 +630,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       Request Offer
                     </Button>
                     {requestedOffer && (
-                      <Typography
-                        className="request-offer-price"
-                      >
+                      <Typography className="request-offer-price">
                         {requestedOffer.discountPercentage}% off - ₹
                         {requestedOffer.finalPrice}
                       </Typography>
@@ -642,9 +655,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             spacing={2}
             alignItems="stretch"
           >
-            <Box
-              className="next-follow-up-details"
-            >
+            <Box className="next-follow-up-details">
               <Box>
                 <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                   Next Follow-up
@@ -730,10 +741,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               </Box>
             </Box>
 
-            <Box
-              
-              className="goodies-container"
-            >
+            <Box className="goodies-container">
               <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
                 Included Goodies
               </Typography>
@@ -754,19 +762,48 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           <Box width="100%" mt={2}>
             <Stack direction="row" spacing={2} justifyContent="center">
               <Button
-                variant="outlined"
-                color="error"
+                variant={reinstatedOffer ? "contained" : "outlined"}
                 onClick={handleReinstateOffer}
+                className={
+                  reinstatedOffer
+                    ? "reinstated-button"
+                    : "reinstate-offer-button"
+                }
               >
-                Reinstate Offer
+                {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
               </Button>
-              <Button
-                variant="outlined"
-                color="error"
-                onClick={handleMarkAsLost}
+
+              <TextField
+                select
+                label="Lost Reason"
+                variant="standard"
+                value={selectedLostReasonId || ""}
+                onChange={(e) => {
+                  const newReasonId = Number(e.target.value);
+                  setSelectedLostReasonId(newReasonId);
+                  if (newReasonId !== 6) {
+                    setOtherReasonText("");
+                  }
+                }}
+                sx={{ minWidth: 200 }}
               >
-                Mark as Lost
-              </Button>
+                {lostReasons.map((reason) => (
+                  <MenuItem key={reason.id} value={reason.id}>
+                    {reason.reason}
+                  </MenuItem>
+                ))}
+              </TextField>
+
+              {selectedLostReasonId === 6 && (
+                <TextField
+                  label="Please specify"
+                  variant="standard"
+                  value={otherReasonText}
+                  onChange={(e) => setOtherReasonText(e.target.value)}
+                  sx={{ mt: 2 }}
+                />
+              )}
+
               <TextField
                 select
                 label="Move to"
@@ -811,34 +848,28 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           onClose={() => setShowPlanModal(false)}
           maxWidth="sm"
           fullWidth
+          className="plan-details-dialog"
         >
-          <DialogTitle
-            sx={{
-              backgroundColor: "#dc362e",
-              color: "white",
-              py: 2,
-              px: 0,
-            }}
-          >
+          <DialogTitle>
             <Box
               display="flex"
               alignItems="center"
               justifyContent="space-between"
-              sx={{ px: 2 }}
             >
               <Typography variant="h6" sx={{ color: "white" }}>
                 Available Plans
               </Typography>
+
+              <IconButton
+                onClick={() => setShowPlanModal(false)}
+                sx={{ color: "white" }}
+              >
+                <CloseIcon />
+              </IconButton>
             </Box>
-            <IconButton
-              onClick={() => setShowPlanModal(false)}
-              sx={{ color: "white" }}
-            >
-              <CloseIcon />
-            </IconButton>
           </DialogTitle>
 
-          <DialogContent dividers sx={{ px: 2.5, py: 2 }}>
+          <DialogContent sx={{ px: 2.5, py: 2 }}>
             <Stack spacing={2}>
               {plans.map((plan, idx) => {
                 const isSelected = plan.planName === selectedPlan?.planName;
@@ -847,15 +878,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     key={idx}
                     onClick={() => setSelectedPlan(plan)}
                     sx={{
-                      p: 2,
-                      cursor: "pointer",
-                      borderRadius: 2,
-                      border: `2px solid ${isSelected ? "red" : "#ddd"}`,
+                      border: `0.125rem solid ${isSelected ? "red" : "#ddd"}`,
                       backgroundColor: isSelected ? "#ffe5e5" : "white",
                       "&:hover": {
                         backgroundColor: "#fff0f0",
                       },
                     }}
+                    className="plan-card"
                   >
                     <Stack
                       direction="row"
@@ -879,17 +908,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
                           <Box
                             sx={{
-                              border: "2px solid white",
-                              backgroundColor: "#f7d7d4",
-                              borderRadius: "999px",
-                              px: 2,
-                              py: 0.5,
-                              color: "#dc362e",
-                              fontWeight: 600,
-                              fontSize: "0.875rem",
                               whiteSpace: "nowrap",
-                              ml: 2,
                             }}
+                            className="plan-duration"
                           >
                             {plan.planDuration} months
                           </Box>
@@ -904,27 +925,43 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             <Typography
                               sx={{ fontSize: "0.875rem", color: "grey.700" }}
                             >
-                              Actual: ₹{plan.actualAmount}
+                              Actual:{" "}
+                              <strong style={{ color: "black" }}>
+                                ₹{plan.actualAmount}
+                              </strong>
                             </Typography>
                             <Typography
                               sx={{ fontSize: "0.875rem", color: "grey.700" }}
                             >
-                              Standard: ₹{plan.standardAmount}
+                              Standard:{" "}
+                              <strong style={{ color: "black" }}>
+                                ₹{plan.standardAmount}
+                              </strong>
                             </Typography>
                           </Box>
                           <Box textAlign={"right"}>
                             <Typography
                               sx={{ fontSize: "0.875rem", color: "grey.700" }}
                             >
-                              Discount: {plan.standardDiscountPercentage} %
+                              Discount:{" "}
+                              <strong style={{ color: "black" }}>
+                                {plan.standardDiscountPercentage} %
+                              </strong>
                             </Typography>
                             <Typography
                               sx={{ fontSize: "0.875rem", color: "grey.700" }}
                             >
                               {plan.maxDiscountPercentage &&
-                              plan.minDiscountPercentage
-                                ? `Range: ${plan.minDiscountPercentage} % - ${plan.maxDiscountPercentage} %`
-                                : ""}
+                              plan.minDiscountPercentage ? (
+                                <>
+                                  Range{" "}
+                                  <strong style={{ color: "black" }}>{plan.minDiscountPercentage} %</strong>{" "}
+                                  -{" "}
+                                  <strong style={{ color: "black" }}>{plan.maxDiscountPercentage} %</strong>
+                                </>
+                              ) : (
+                                ""
+                              )}
                             </Typography>
                           </Box>
                         </Box>
@@ -942,100 +979,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               onClick={() => {
                 setShowPlanModal(false);
               }}
-              sx={{
-                textTransform: "none",
-                fontWeight: 600,
-                backgroundColor: "#dc362e",
-                "&:hover": {
-                  backgroundColor: "#cc0000",
-                },
-              }}
+              className="select-plan-button"
             >
               Select Plan
-            </Button>
-          </DialogActions>
-        </Dialog>
-
-        <Dialog
-          open={showReinstateOfferModal}
-          onClose={() => setShowReinstateOfferModal(false)}
-          fullWidth
-        >
-          <DialogTitle
-            sx={{
-              backgroundColor: "#dc362e",
-              color: "white",
-              py: 2,
-              px: 1,
-            }}
-          >
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="space-between"
-              sx={{ px: 1 }}
-            >
-              <Typography variant="h6" sx={{ color: "white" }}>
-                Reinstate offer
-              </Typography>
-            </Box>
-            <IconButton
-              onClick={() => {
-                setShowReinstateOfferModal(false);
-                setReinstatedOffer(null);
-              }}
-              sx={{ color: "white" }}
-            >
-              <CloseIcon />
-            </IconButton>
-          </DialogTitle>
-
-          <DialogContent>
-            <Box sx={{ padding: 2 }}>
-              <Typography variant="h6" fontWeight={400}>
-                Selected Plan: <strong>{selectedPlan?.planName}</strong>
-              </Typography>
-              <Typography variant="h6" fontWeight={400} mt={1}>
-                Standard Amount:{" "}
-                <strong> ₹ {selectedPlan?.standardAmount}</strong>
-              </Typography>
-
-              <Box sx={{ mt: 2 }}>
-                <Typography variant="body1">Discount Range:</Typography>
-                <Slider
-                  value={sliderValue}
-                  min={selectedPlan?.minDiscountPercentage}
-                  max={selectedPlan?.maxDiscountPercentage}
-                  step={1}
-                  onChange={handleSliderChange}
-                  valueLabelDisplay="auto"
-                  valueLabelFormat={(value) => `${value}%`}
-                />
-                <Typography variant="h6" sx={{ mt: 1 }} fontWeight={400}>
-                  Offer Price: <strong>₹{reinstatedOffer?.toFixed(2)}</strong>
-                </Typography>
-              </Box>
-            </Box>
-          </DialogContent>
-
-          <DialogActions>
-            <Button
-              onClick={() => {
-                setShowReinstateOfferModal(false);
-                setReinstatedOffer(null);
-              }}
-              color="primary"
-            >
-              Cancel
-            </Button>
-            <Button
-              onClick={() => {
-                setShowReinstateOfferModal(false);
-              }}
-              color="secondary"
-              variant="contained"
-            >
-              Reinstate
             </Button>
           </DialogActions>
         </Dialog>
