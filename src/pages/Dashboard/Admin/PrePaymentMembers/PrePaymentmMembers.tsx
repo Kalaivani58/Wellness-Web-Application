@@ -215,6 +215,9 @@ const PrepaymentManagement = () => {
           setLeads(data?.leads || []);
           setTotalLeads(data?.total || 0);
           setStageCounts(data?.stageCounts || {});
+        } else if (statusCode === 4002) {
+          setLeads([]);
+          setTotalLeads(0);
         } else {
           setLeads([]);
           setTotalLeads(0);
@@ -383,7 +386,6 @@ const PrepaymentManagement = () => {
     { title: "Call efficiency score", value: 12, color: "green" },
   ];
 
-    
   const navigate = useNavigate();
 
   return (
@@ -586,10 +588,7 @@ const PrepaymentManagement = () => {
               <TableCell>Lead</TableCell>
               <TableCell>Next Follow-up</TableCell>
 
-              <TableCell
-              >
-                Contact
-              </TableCell>
+              <TableCell>Contact</TableCell>
               {funnelStages
                 .filter((stage) => stage.isActive)
                 .map((stage) => (
@@ -598,118 +597,128 @@ const PrepaymentManagement = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {leads.map((lead) => {
-              const currentStage = funnelStages.find(
-                (stage) => stage.id === lead.currentStageId
-              );
-              const currentPosition = currentStage ? currentStage.position : 0;
+            {leads.length > 0 ? (
+              leads.map((lead) => {
+                const currentStage = funnelStages.find(
+                  (stage) => stage.id === lead.currentStageId
+                );
+                const currentPosition = currentStage
+                  ? currentStage.position
+                  : 0;
 
-              return (
-                <TableRow key={lead.id}>
-                  <TableCell>{lead.source?.name}</TableCell>
-                  <TableCell>
-                    {branches.find(
-                      (branch) => branch.branch_id === lead.branchId
-                    )?.name || "N/A"}
-                  </TableCell>
-                  <TableCell>
-                    <Box className="lead-name-cell">
-                      <Tooltip
-                        placement="top"
-                        title={
-                          lead.appDownloaded
-                            ? "App downloaded"
-                            : "App not downloaded"
-                        }
-                        arrow
-                      >
-                        <Box
-                          component="span"
-                          sx={{
-                            backgroundColor: lead.appDownloaded
-                              ? "green"
-                              : "red",
-                          }}
-                          className="app-status-indicator"
-                        />
-                      </Tooltip>
-                      <Box component="span" className="lead-name">
-                        {lead.name}
+                return (
+                  <TableRow key={lead.id}>
+                    <TableCell>{lead.source?.name}</TableCell>
+                    <TableCell>
+                      {branches.find(
+                        (branch) => branch.branch_id === lead.branchId
+                      )?.name || "N/A"}
+                    </TableCell>
+                    <TableCell>
+                      <Box className="lead-name-cell">
+                        <Tooltip
+                          placement="top"
+                          title={
+                            lead.appDownloaded
+                              ? "App downloaded"
+                              : "App not downloaded"
+                          }
+                          arrow
+                        >
+                          <Box
+                            component="span"
+                            sx={{
+                              backgroundColor: lead.appDownloaded
+                                ? "green"
+                                : "red",
+                            }}
+                            className="app-status-indicator"
+                          />
+                        </Tooltip>
+                        <Box component="span" className="lead-name">
+                          {lead.name}
+                        </Box>
                       </Box>
-                    </Box>
-                  </TableCell>
+                    </TableCell>
 
-                  <TableCell>
-                    {lead.followUp && typeof lead.followUp === "number"
-                      ? (() => {
-                          const { date, time } = parseAndFormatUTCDateTime(
-                            lead.followUp
-                          );
-                          const [hourStr, minute] = time.split(":");
-                          let hour = parseInt(hourStr, 10);
-                          const ampm = hour >= 12 ? "PM" : "AM";
-                          hour = hour % 12;
-                          hour = hour === 0 ? 12 : hour;
-                          const formattedHour = String(hour).padStart(2, "0");
+                    <TableCell>
+                      {lead.followUp && typeof lead.followUp === "number"
+                        ? (() => {
+                            const { date, time } = parseAndFormatUTCDateTime(
+                              lead.followUp
+                            );
+                            const [hourStr, minute] = time.split(":");
+                            let hour = parseInt(hourStr, 10);
+                            const ampm = hour >= 12 ? "PM" : "AM";
+                            hour = hour % 12;
+                            hour = hour === 0 ? 12 : hour;
+                            const formattedHour = String(hour).padStart(2, "0");
 
-                          return (
-                            <>
-                              {date}
-                              <br />
-                              {formattedHour}:{minute} {ampm}
-                            </>
-                          );
-                        })()
-                      : "N/A"}
-                  </TableCell>
+                            return (
+                              <>
+                                {date}
+                                <br />
+                                {formattedHour}:{minute} {ampm}
+                              </>
+                            );
+                          })()
+                        : "N/A"}
+                    </TableCell>
 
-                  <TableCell>
-                    <IconButton
-                      onClick={() => {
-                        setIsContactPopupOpen(true);
-                        setSelectedLeadId(lead.id);
-                      }}
-                    >
-                      <Phone />
-                    </IconButton>
-                  </TableCell>
+                    <TableCell>
+                      <IconButton
+                        onClick={() => {
+                          setIsContactPopupOpen(true);
+                          setSelectedLeadId(lead.id);
+                        }}
+                      >
+                        <Phone />
+                      </IconButton>
+                    </TableCell>
 
-                  {funnelStages
-                    .filter((stage) => stage.isActive)
-                    .map((stage) => {
-                      let stageClass = "";
+                    {funnelStages
+                      .filter((stage) => stage.isActive)
+                      .map((stage) => {
+                        let stageClass = "";
 
-                      if (stage.position < currentPosition) {
-                        stageClass = "completed";
-                      } else if (stage.position === currentPosition) {
-                        stageClass = "current";
-                      } else {
-                        stageClass = "";
-                      }
+                        if (stage.position < currentPosition) {
+                          stageClass = "completed";
+                        } else if (stage.position === currentPosition) {
+                          stageClass = "current";
+                        } else {
+                          stageClass = "";
+                        }
 
-                      return (
-                        <TableCell key={stage.id}>
-                          {stageClass === "completed" ? (
-                            <Chip
-                              label="Completed"
-                              color="success"
-                              size="small"
-                              className="completed"
-                            />
-                          ) : stageClass === "current" ? (
-                            <Chip
-                              label="Current"
-                              color="primary"
-                              size="small"
-                              className="current"
-                            />
-                          ) : null}
-                        </TableCell>
-                      );
-                    })}
-                </TableRow>
-              );
-            })}
+                        return (
+                          <TableCell key={stage.id}>
+                            {stageClass === "completed" ? (
+                              <Chip
+                                label="Completed"
+                                color="success"
+                                size="small"
+                                className="completed"
+                              />
+                            ) : stageClass === "current" ? (
+                              <Chip
+                                label="Current"
+                                color="primary"
+                                size="small"
+                                className="current"
+                              />
+                            ) : null}
+                          </TableCell>
+                        );
+                      })}
+                  </TableRow>
+                );
+              })
+            ) : (
+              <TableRow>
+                <TableCell colSpan={10} align="center">
+                  No leads found
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </TableContainer>
@@ -746,6 +755,9 @@ const PrepaymentManagement = () => {
           open={isAddNewLeadOpen}
           onClose={() => setIsAddNewLeadOpen(false)}
           onCreate={() => handleNewLeadCreate()}
+          funnelStageId={
+            funnelStages.find((stage) => stage.isActive)?.id || null
+          }
         />
       )}
 

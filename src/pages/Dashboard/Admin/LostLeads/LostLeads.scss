@@ -63,6 +63,26 @@ $lost-leads-table-border: $mui-shadow-grey;
     width: 100%;
   }
 
+  .lead-name-cell{
+    @include flexBox($align-items: center, $gap : 0.5rem);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .app-status-indicator{
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lead-name{
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
   .metrics-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

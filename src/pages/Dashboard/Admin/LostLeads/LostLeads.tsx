@@ -21,6 +21,8 @@ import {
   Pagination,
   Tooltip,
   CircularProgress,
+  Autocomplete,
+  ListItemText,
 } from "@mui/material";
 import {
   ArrowDropDown,
@@ -167,7 +169,7 @@ const CustomPieTooltip = ({ active, payload }) => {
 const COLORS = ["#f8a0a0", "#f57c7c", "#dc362e"];
 
 const LostLeadsManagement = () => {
-//   const [lostLeads, setLostLeads] = useState<LostLead[]>([]);
+  //   const [lostLeads, setLostLeads] = useState<LostLead[]>([]);
 
   const [leads, setLeads] = useState<Lead[]>([]);
   const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
@@ -179,7 +181,7 @@ const LostLeadsManagement = () => {
   const [debouncedSearch] = useDebounce(searchQuery, 500);
   const isFirstRender = useRef(true);
   const { userRole } = useUserContext();
-  const [statsData, setStatsData] = useState<StatsData | null>(null);
+  // const [statsData, setStatsData] = useState<StatsData | null>(null);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [entities, setEntities] = useState<Entity[]>([]);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
@@ -198,7 +200,7 @@ const LostLeadsManagement = () => {
     "error" | "warning" | "info" | "success"
   >("error");
 
-//   const navigate = useNavigate();
+  //   const navigate = useNavigate();
 
   const months = [
     "January",
@@ -250,7 +252,7 @@ const LostLeadsManagement = () => {
     } else if (userRole === "admin") {
       fetchBranches();
     }
-    fetchStatsData();
+    // fetchStatsData();
   }, [userRole]);
 
   useEffect(() => {
@@ -311,6 +313,9 @@ const LostLeadsManagement = () => {
           const data: LeadResponse = response?.data;
           setLeads(data?.leads || []);
           setTotalLeads(data?.total || 0);
+        } else if (statusCode === 4002) {
+          setLeads([]);
+          setTotalLeads(0);
         } else {
           setLeads([]);
           setTotalLeads(0);
@@ -362,51 +367,51 @@ const LostLeadsManagement = () => {
       });
   };
 
-//   const fetchLostLeads = ({
-//     page = 1,
-//     pageSize = 10,
-//     searchQuery,
-//     branchId = selectedFilters.branch,
-//     entityId = selectedFilters.entity,
-//   }: {
-//     page?: number;
-//     pageSize?: number;
-//     searchQuery?: string;
-//     branchId?: number[];
-//     entityId?: number;
-//   }) => {
-//     const requestBody = {
-//       page,
-//       pageSize,
-//       ...(searchQuery && { searchQuery }),
-//       ...(branchId && { branchId }),
-//       ...(entityId && { entityId }),
-//     };
+  //   const fetchLostLeads = ({
+  //     page = 1,
+  //     pageSize = 10,
+  //     searchQuery,
+  //     branchId = selectedFilters.branch,
+  //     entityId = selectedFilters.entity,
+  //   }: {
+  //     page?: number;
+  //     pageSize?: number;
+  //     searchQuery?: string;
+  //     branchId?: number[];
+  //     entityId?: number;
+  //   }) => {
+  //     const requestBody = {
+  //       page,
+  //       pageSize,
+  //       ...(searchQuery && { searchQuery }),
+  //       ...(branchId && { branchId }),
+  //       ...(entityId && { entityId }),
+  //     };
 
-//     apiPost(API.GET_LOST_LEADS, requestBody)
-//       .then((response) => {
-//         const statusCode: number = response?.status?.code;
-//         const message: string = response?.status?.message;
+  //     apiPost(API.GET_LOST_LEADS, requestBody)
+  //       .then((response) => {
+  //         const statusCode: number = response?.status?.code;
+  //         const message: string = response?.status?.message;
 
-//         if (statusCode === 1000) {
-//           const data: LostLeadResponse = response?.data;
-//           setLostLeads(data?.leads || []);
-//           setTotalLeads(data?.total || 0);
-//         } else {
-//           setLostLeads([]);
-//           setTotalLeads(0);
-//           showAlert(message, "error");
-//         }
-//       })
-//       .catch(() => {
-//         setLostLeads([]);
-//         setTotalLeads(0);
-//         showAlert(
-//           "Error occurred while fetching lost leads. Please try again.",
-//           "error"
-//         );
-//       });
-//   };
+  //         if (statusCode === 1000) {
+  //           const data: LostLeadResponse = response?.data;
+  //           setLostLeads(data?.leads || []);
+  //           setTotalLeads(data?.total || 0);
+  //         } else {
+  //           setLostLeads([]);
+  //           setTotalLeads(0);
+  //           showAlert(message, "error");
+  //         }
+  //       })
+  //       .catch(() => {
+  //         setLostLeads([]);
+  //         setTotalLeads(0);
+  //         showAlert(
+  //           "Error occurred while fetching lost leads. Please try again.",
+  //           "error"
+  //         );
+  //       });
+  //   };
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -473,48 +478,48 @@ const LostLeadsManagement = () => {
       });
   };
 
-  const fetchStatsData = () => {
-    const url = `${API.GET_LOST_LEADS_STATS}?month=${selectedMonth}&year=${selectedYear}`;
+  // const fetchStatsData = () => {
+  //   const url = `${API.GET_LOST_LEADS_STATS}?month=${selectedMonth}&year=${selectedYear}`;
 
-    apiGet(url)
-      .then((response) => {
-        const statusCode = response?.status?.code;
-        const message = response?.status?.message;
+  //   apiGet(url)
+  //     .then((response) => {
+  //       const statusCode = response?.status?.code;
+  //       const message = response?.status?.message;
 
-        if (statusCode === 1000) {
-          const data = response?.data?.stats;
-          setStatsData(data);
-        } else {
-          setStatsData(null);
-          showAlert(message, "error");
-        }
-      })
-      .catch(() => {
-        setStatsData(null);
-        showAlert(
-          "Error occurred while fetching lost leads stats. Please try again.",
-          "error"
-        );
-      });
-  };
+  //       if (statusCode === 1000) {
+  //         const data = response?.data?.stats;
+  //         setStatsData(data);
+  //       } else {
+  //         setStatsData(null);
+  //         showAlert(message, "error");
+  //       }
+  //     })
+  //     .catch(() => {
+  //       setStatsData(null);
+  //       showAlert(
+  //         "Error occurred while fetching lost leads stats. Please try again.",
+  //         "error"
+  //       );
+  //     });
+  // };
 
-  const handleEntityChange = (entityId: number) => {
-    setSelectedFilters((prev) => ({
-      ...prev,
-      entity: entityId,
-    }));
-  };
+  // const handleEntityChange = (entityId: number) => {
+  //   setSelectedFilters((prev) => ({
+  //     ...prev,
+  //     entity: entityId,
+  //   }));
+  // };
 
-  const handleBranchChange = (branchId: number) => {
-    setSelectedFilters((prev) => ({
-      ...prev,
-      branch: [branchId],
-    }));
-  };
+  // const handleBranchChange = (branchId: number) => {
+  //   setSelectedFilters((prev) => ({
+  //     ...prev,
+  //     branch: [branchId],
+  //   }));
+  // };
 
-//   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-//     setSearchQuery(event.target.value);
-//   };
+  //   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  //     setSearchQuery(event.target.value);
+  //   };
 
   const handleReengage = (leadId: number) => {
     console.log("Reengaging lead with ID:", leadId);
@@ -684,7 +689,7 @@ const LostLeadsManagement = () => {
           Lost Leads Management
         </Typography>
         <Box className="filters">
-          {userRole === "superadmin" && (
+          {/* {userRole === "superadmin" && (
             <FormControl className="filter-control">
               <Select
                 variant="outlined"
@@ -725,7 +730,66 @@ const LostLeadsManagement = () => {
                 </MenuItem>
               ))}
             </Select>
-          </FormControl>
+          </FormControl> */}
+
+          {userRole === "superadmin" && (
+            <Box sx={{ width: "17rem" }}>
+              <Autocomplete
+                size="small"
+                options={entities || []}
+                getOptionLabel={(option) => option.entity_name || ""}
+                value={
+                  entities.find(
+                    (entity) => entity.entity_id === selectedFilters.entity
+                  ) || null
+                }
+                onChange={(event, newValue) =>
+                  setSelectedFilters((prevFilters) => ({
+                    ...prevFilters,
+                    entity: newValue ? newValue.entity_id : undefined,
+                  }))
+                }
+                renderOption={(props, option) => (
+                  <MenuItem {...props} key={option.entity_id}>
+                    <ListItemText primary={option.entity_name} />
+                  </MenuItem>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} label="Select Entity" />
+                )}
+              />
+            </Box>
+          )}
+
+          {(userRole === "superadmin" || userRole === "admin") && (
+            <Box sx={{ width: "17rem" }}>
+              <Autocomplete
+                size="small"
+                fullWidth
+                options={branches || []}
+                getOptionLabel={(option) => option.name || ""}
+                value={
+                  branches.find((branch) =>
+                    selectedFilters.branch.includes(branch.branch_id)
+                  ) || null
+                }
+                onChange={(event, newValue) =>
+                  setSelectedFilters((prevFilters) => ({
+                    ...prevFilters,
+                    branch: newValue ? [newValue.branch_id] : [],
+                  }))
+                }
+                renderOption={(props, option) => (
+                  <MenuItem {...props} key={option.branch_id}>
+                    <ListItemText primary={option.name} />
+                  </MenuItem>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} label="Branch" />
+                )}
+              />
+            </Box>
+          )}
         </Box>
       </Box>
 
@@ -954,7 +1018,6 @@ const LostLeadsManagement = () => {
               <TableCell>Source</TableCell>
               <TableCell>Center</TableCell>
               <TableCell>Lead</TableCell>
-              <TableCell>App Download Status</TableCell>
               <TableCell>Contact</TableCell>
               <TableCell>Lost Stage</TableCell>
               <TableCell>Reason</TableCell>
@@ -971,15 +1034,41 @@ const LostLeadsManagement = () => {
                       (branch) => branch.branch_id === lead.branchId
                     )?.name || "N/A"}
                   </TableCell>
-                  <TableCell>{lead.name}</TableCell>
+                  {/* <TableCell>{lead.name}</TableCell> */}
                   <TableCell>
+                    <Box className="lead-name-cell">
+                      <Tooltip
+                        placement="top"
+                        title={
+                          lead.appDownloaded
+                            ? "App downloaded"
+                            : "App not downloaded"
+                        }
+                        arrow
+                      >
+                        <Box
+                          component="span"
+                          sx={{
+                            backgroundColor: lead.appDownloaded
+                              ? "green"
+                              : "red",
+                          }}
+                          className="app-status-indicator"
+                        />
+                      </Tooltip>
+                      <Box component="span" className="lead-name">
+                        {lead.name}
+                      </Box>
+                    </Box>
+                  </TableCell>
+                  {/* <TableCell>
                     <Box className="app-status">
                       <CheckCircleOutline
                         color={lead.appDownloaded ? "primary" : "disabled"}
                         fontSize="small"
                       />
                     </Box>
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell>
                     <Tooltip title={lead.phoneNumber}>
                       <IconButton size="small" className="contact-button">

@@ -62,10 +62,10 @@ interface Goody {
   createdBy: string;
 }
 
-interface Checklist {
-  id: number;
-  itemName: string;
-}
+// interface Checklist {
+//   id: number;
+//   itemName: string;
+// }
 
 interface FunnelStage {
   id: number;
@@ -73,7 +73,7 @@ interface FunnelStage {
   isActive: boolean;
   position: number;
   branchId: number;
-  checklists: Checklist[];
+  checklists: string[];
 }
 
 interface Lead {
@@ -554,7 +554,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       control={<Checkbox color="error" size="small" />}
                       label={
                         <Typography className="checklist-item-name">
-                          {item.itemName}
+                          {item}
                         </Typography>
                       }
                     />
