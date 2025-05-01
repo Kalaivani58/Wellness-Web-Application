@@ -438,6 +438,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
     const updatedLeadDetails: Lead = {
       ...leadDetails,
+      isSalesWon: false,
       followUp: convertToTimestamp(
         followUpDate,
         followUpTime?.format("h:mm A")

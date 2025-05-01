@@ -24,12 +24,7 @@ import {
   Autocomplete,
   ListItemText,
 } from "@mui/material";
-import {
-  ArrowDropDown,
-  Phone,
-  CheckCircleOutline,
-  Close,
-} from "@mui/icons-material";
+import { Phone, Close } from "@mui/icons-material";
 import {
   BarChart,
   Bar,
@@ -67,17 +62,17 @@ interface SelectedFilters {
   branch: number[];
 }
 
-interface LostLead {
-  id: number;
-  source: { id: number; name: string } | null;
-  center: string;
-  name: string;
-  appDownloaded: boolean;
-  phoneNumber: string;
-  lostStage: string;
-  reason: string;
-  branchId: number;
-}
+// interface LostLead {
+//   id: number;
+//   source: { id: number; name: string } | null;
+//   center: string;
+//   name: string;
+//   appDownloaded: boolean;
+//   phoneNumber: string;
+//   lostStage: string;
+//   reason: string;
+//   branchId: number;
+// }
 
 // interface LostLeadResponse {
 //   total: number;
@@ -87,22 +82,22 @@ interface LostLead {
 //   stageCounts: Record<string, number>;
 // }
 
-interface StatsData {
-  total_lost_customers: number;
-  recovery_success_rate: number;
-  stage_wise_loss: {
-    name: string;
-    value: number;
-  }[];
-  reason_breakdown: {
-    name: string;
-    value: number;
-  }[];
-  reengagement_attempts: {
-    name: string;
-    value: number;
-  }[];
-}
+// interface StatsData {
+//   total_lost_customers: number;
+//   recovery_success_rate: number;
+//   stage_wise_loss: {
+//     name: string;
+//     value: number;
+//   }[];
+//   reason_breakdown: {
+//     name: string;
+//     value: number;
+//   }[];
+//   reengagement_attempts: {
+//     name: string;
+//     value: number;
+//   }[];
+// }
 
 interface Lead {
   id: number;
@@ -119,7 +114,7 @@ interface Lead {
   followUp: number;
   trialClass: boolean;
   lostStage?: string;
-  reason?: string;
+  lostReason: { id: number; reason: string } | null;
 }
 
 interface LeadResponse {
@@ -1080,7 +1075,7 @@ const LostLeadsManagement = () => {
                     {getStageName(lead.currentStageId)}
                   </TableCell>
                   <TableCell className="reason">
-                    {lead.reason || "Not specified"}
+                    {lead.lostReason.reason || "Not specified"}
                   </TableCell>
                   <TableCell>
                     <Button
