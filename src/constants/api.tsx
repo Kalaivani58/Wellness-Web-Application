@@ -149,3 +149,5 @@ export const GET_LOST_REASONS_COUNT = `${BASE_URL}/lost-reasons/count`;
 export const GET_STAGE_WISE_LOSS = (month, year) => {
   return `${BASE_URL}/lost-leads/stage-wise?month=${month}&year=${year}`;
 };
+
+export const REPHRASE_TEXT = `${BASE_URL}/leads/paraphrase`;
