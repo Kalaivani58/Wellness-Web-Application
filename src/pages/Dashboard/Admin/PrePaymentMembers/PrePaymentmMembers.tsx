@@ -22,9 +22,16 @@ import {
   LinearProgress,
   Chip,
 } from "@mui/material";
-import { Add, Phone, Close, EqualizerOutlined } from "@mui/icons-material";
+import {
+  Add,
+  Phone,
+  Close,
+  EqualizerOutlined,
+  WhatsApp,
+} from "@mui/icons-material";
 import "./PrePaymentMembers.scss";
 import searchGif from "../../../../assets/media/gif/search.gif";
+import waveGif from "../../../../assets/media/gif/wave.gif";
 import AddNewLead from "../AddNewLead/AddNewLead";
 import { apiGet, apiPost } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
@@ -35,6 +42,11 @@ import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytic
 import ContactPopup from "../ContactPopup/ContactPopup";
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 import { useNavigate } from "react-router-dom";
+import PhoneIcon from "@mui/icons-material/Phone";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import MessageIcon from "@mui/icons-material/Message";
+import OnCallDetails from "../OnCallDetails/OnCallDetails";
 
 interface FunnelStage {
   id: number;
@@ -117,6 +129,10 @@ const PrepaymentManagement = () => {
   const [branches, setBranches] = useState<Branch[]>([]);
   const [entities, setEntities] = useState<Entity[]>([]);
   const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const [selectedLeadIdForActions, setSelectedLeadIdForActions] = useState<
+    number | null
+  >(null);
+
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -397,7 +413,9 @@ const PrepaymentManagement = () => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="header">
-        <Typography variant="h5">Pre-payment members</Typography>
+        <Typography variant="h5">
+          Pre-payment members
+        </Typography>
 
         <Box className="branches-filter">
           {userRole === "superadmin" && (
@@ -436,6 +454,7 @@ const PrepaymentManagement = () => {
                 fullWidth
                 options={branches || []}
                 getOptionLabel={(option) => option.name || ""}
+                sx={{ backgroundColor: "white" }}
                 value={
                   branches.find((branch) =>
                     selectedFilters.branch.includes(branch.branch_id)
@@ -464,6 +483,15 @@ const PrepaymentManagement = () => {
               <EqualizerOutlined className="analytics-icon" />
             </IconButton>
           </Tooltip>
+
+          <Button
+            variant="contained"
+            endIcon={<Add />}
+            onClick={handleOpenPopup}
+            className="add-lead-button"
+          >
+            Add Lead
+          </Button>
         </Box>
       </Box>
 
@@ -489,133 +517,122 @@ const PrepaymentManagement = () => {
         ))}
       </Box>
 
-      <Box className="filter-container">
-        <Box className="filters">
-          <TextField
-            variant="outlined"
-            size="small"
-            placeholder="Search lead..."
-            autoComplete="off"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <img src={searchGif} alt="search" className="search-icon" />
-                  </InputAdornment>
-                ),
-                endAdornment: searchQuery && (
-                  <InputAdornment position="end">
-                    <IconButton onClick={() => setSearchQuery("")}>
-                      <Close />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-                sx: { borderRadius: 1 },
-              },
-            }}
-            className="search-bar"
-          />
-
-          <Box sx={{ width: "17rem" }}>
-            <Autocomplete
+      <Box className="main-container">
+        <Box className="filter-container">
+          <Box className="filters">
+            <TextField
+              variant="outlined"
               size="small"
-              multiple
-              fullWidth
-              options={funnelStages.filter((stage) => stage.isActive)}
-              getOptionLabel={(option) => option.name || ""}
-              value={funnelStages.filter(
-                (stage) =>
-                  selectedFilters.funnelStage.includes(stage.id) &&
-                  stage.isActive
-              )}
-              onChange={(event, newValue) => {
-                setSelectedFilters((prevFilters) => ({
-                  ...prevFilters,
-                  funnelStage: newValue.map((stage) => stage.id),
-                }));
-                fetchLeads({
-                  currentStageId: newValue.map((stage) => stage.id),
-                });
+              placeholder="Search lead..."
+              autoComplete="off"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <img
+                        src={searchGif}
+                        alt="search"
+                        className="search-icon"
+                      />
+                    </InputAdornment>
+                  ),
+                  endAdornment: searchQuery && (
+                    <InputAdornment position="end">
+                      <IconButton onClick={() => setSearchQuery("")}>
+                        <Close />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                  sx: { borderRadius: 1 },
+                },
               }}
-              disableCloseOnSelect
-              renderOption={(props, option, { selected }) => (
-                <MenuItem {...props} key={option.id}>
-                  <Checkbox checked={selected} />
-                  <ListItemText primary={option.name} />
-                </MenuItem>
-              )}
-              renderInput={(params) => (
-                <TextField {...params} label="Funnel Stages" />
-              )}
+              className="search-bar"
             />
+
+            <Box sx={{ width: "14rem" }}>
+              <Autocomplete
+                size="small"
+                multiple
+                fullWidth
+                options={funnelStages.filter((stage) => stage.isActive)}
+                getOptionLabel={(option) => option.name || ""}
+                value={funnelStages.filter(
+                  (stage) =>
+                    selectedFilters.funnelStage.includes(stage.id) &&
+                    stage.isActive
+                )}
+                onChange={(event, newValue) => {
+                  setSelectedFilters((prevFilters) => ({
+                    ...prevFilters,
+                    funnelStage: newValue.map((stage) => stage.id),
+                  }));
+                  fetchLeads({
+                    currentStageId: newValue.map((stage) => stage.id),
+                  });
+                }}
+                disableCloseOnSelect
+                renderOption={(props, option, { selected }) => (
+                  <MenuItem {...props} key={option.id}>
+                    <Checkbox checked={selected} />
+                    <ListItemText primary={option.name} />
+                  </MenuItem>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} label="Funnel Stages" />
+                )}
+              />
+            </Box>
           </Box>
         </Box>
 
-        <Box className="buttons-container">
-          <Button
-            variant="contained"
-            endIcon={<Add />}
-            onClick={handleOpenPopup}
-            className="add-lead-button"
-          >
-            Add Lead
-          </Button>
-        </Box>
-      </Box>
-
-      <TableContainer component={Paper} className="table-container">
-        <Table>
-          <TableHead>
-            <TableRow className="summary-row">
-              <TableCell colSpan={2} className="merged-cell"></TableCell>
-              <TableCell className="merged-cell">
-                Active Leads: {totalLeads}
-              </TableCell>
-              <TableCell colSpan={2} className="merged-cell"></TableCell>
-              {funnelStages
-                .filter((stage) => stage.isActive)
-                .map((stage) => (
-                  <TableCell key={stage.id} className="score-cell">
-                    {stageCounts[stage.id] || 0}
-                  </TableCell>
-                ))}
-            </TableRow>
-            <TableRow className="headers-row">
-              <TableCell>Source</TableCell>
-              <TableCell>Center</TableCell>
-              <TableCell>Lead</TableCell>
-              <TableCell>Next Follow-up</TableCell>
-
-              <TableCell>Contact</TableCell>
-              {funnelStages
-                .filter((stage) => stage.isActive)
-                .map((stage) => (
-                  <TableCell key={stage.id}>{stage.name}</TableCell>
-                ))}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {leads.length > 0 ? (
-              leads.map((lead) => {
-                const currentStage = funnelStages.find(
-                  (stage) => stage.id === lead.currentStageId
-                );
-                const currentPosition = currentStage
-                  ? currentStage.position
-                  : 0;
-
-                return (
-                  <TableRow key={lead.id}>
-                    <TableCell>{lead.source?.name}</TableCell>
-                    <TableCell>
-                      {branches.find(
-                        (branch) => branch.branch_id === lead.branchId
-                      )?.name || "N/A"}
+        <TableContainer className="table-container">
+          <Table>
+            <TableHead>
+              <TableRow className="headers-row">
+                <TableCell className="indicator-cell" />
+                <TableCell className="indicator-cell" />
+                <TableCell>Source</TableCell>
+                <TableCell>Center</TableCell>
+                <TableCell>Lead</TableCell>
+                <TableCell>Follow-up</TableCell>
+                <TableCell className="contact-cell">Contact</TableCell>
+                {funnelStages
+                  .filter((stage) => stage.isActive)
+                  .map((stage) => (
+                    <TableCell key={stage.id}>
+                      <Box className="stage-cell-box">
+                        <Typography
+                          variant="body2"
+                          fontWeight={500}
+                          sx={{ mb: 0.5 }}
+                        >
+                          {stage.name}
+                        </Typography>
+                        <Typography variant="caption" fontWeight={500}>
+                          ({String(stageCounts[stage.id] || 0).padStart(2, "0")}
+                          )
+                        </Typography>
+                      </Box>
                     </TableCell>
-                    <TableCell>
-                      <Box className="lead-name-cell">
+                  ))}
+              </TableRow>
+            </TableHead>
+
+            <TableBody>
+              {leads.length > 0 ? (
+                leads.map((lead) => {
+                  const currentStage = funnelStages.find(
+                    (stage) => stage.id === lead.currentStageId
+                  );
+                  const currentPosition = currentStage
+                    ? currentStage.position
+                    : 0;
+
+                  return (
+                    <TableRow key={lead.id}>
+                      <TableCell className="indicator-cell">
                         <Tooltip
                           placement="top"
                           title={
@@ -625,130 +642,221 @@ const PrepaymentManagement = () => {
                           }
                           arrow
                         >
-                          <Box
-                            component="span"
-                            sx={{
-                              backgroundColor: lead.appDownloaded
-                                ? "green"
-                                : "red",
-                            }}
-                            className="app-status-indicator"
-                          />
+                          {lead.appDownloaded ? (
+                            <WhatsApp
+                              sx={{ color: "green", fontSize: "1rem" }}
+                            />
+                          ) : (
+                            <input type="radio" />
+                          )}
                         </Tooltip>
-                        <Box component="span" className="lead-name">
-                          {lead.name}
-                        </Box>
-                      </Box>
-                    </TableCell>
+                      </TableCell>
+                      <TableCell className="indicator-cell">
+                        <Tooltip
+                          placement="top"
+                          title={
+                            lead.appDownloaded
+                              ? "App downloaded"
+                              : "App not downloaded"
+                          }
+                          arrow
+                        >
+                          {lead.appDownloaded ? (
+                            <input type="radio" />
+                          ) : (
+                            <WhatsApp
+                              sx={{
+                                color: "green",
+                                fontSize: "0.9rem",
+                                margin: "3px 3px 0px 5px",
+                              }}
+                            />
+                          )}
+                        </Tooltip>
+                      </TableCell>
 
-                    <TableCell>
-                      {lead.followUp && typeof lead.followUp === "number"
-                        ? (() => {
-                            const { date, time } = parseAndFormatUTCDateTime(
-                              lead.followUp
-                            );
-                            const [hourStr, minute] = time.split(":");
-                            let hour = parseInt(hourStr, 10);
-                            const ampm = hour >= 12 ? "PM" : "AM";
-                            hour = hour % 12;
-                            hour = hour === 0 ? 12 : hour;
-                            const formattedHour = String(hour).padStart(2, "0");
+                      <TableCell>{lead.source?.name}</TableCell>
 
-                            return (
-                              <>
-                                {date}
-                                <br />
-                                {formattedHour}:{minute} {ampm}
-                              </>
-                            );
-                          })()
-                        : "N/A"}
-                    </TableCell>
+                      <TableCell>
+                        {branches.find(
+                          (branch) => branch.branch_id === lead.branchId
+                        )?.name || "N/A"}
+                      </TableCell>
 
-                    <TableCell>
-                      <IconButton
-                        onClick={() => {
-                          setIsContactPopupOpen(true);
-                          setSelectedLeadId(lead.id);
-                        }}
+                      <TableCell>{lead.name}</TableCell>
+
+                      <TableCell>
+                        {lead.followUp && typeof lead.followUp === "number"
+                          ? (() => {
+                              const { date, time } = parseAndFormatUTCDateTime(
+                                lead.followUp
+                              );
+                              const [hourStr, minute] = time.split(":");
+                              let hour = parseInt(hourStr, 10);
+                              const ampm = hour >= 12 ? "PM" : "AM";
+                              hour = hour % 12 || 12;
+                              const formattedHour = String(hour).padStart(
+                                2,
+                                "0"
+                              );
+                              return (
+                                <>
+                                  {date}
+                                  <br />
+                                  {formattedHour}:{minute} {ampm}
+                                </>
+                              );
+                            })()
+                          : "N/A"}
+                      </TableCell>
+
+                      <TableCell
+                        className="contact-cell"
+                        sx={{ position: "relative" }}
                       >
-                        <Phone />
-                      </IconButton>
-                    </TableCell>
+                        <Box className="contact-wrapper">
+                          <IconButton
+                            className="contact-button"
+                            onClick={() => {
+                              if (selectedLeadIdForActions === lead.id) {
+                                setSelectedLeadIdForActions(null);
+                              } else {
+                                setSelectedLeadIdForActions(lead.id);
+                              }
+                              setSelectedLeadId(lead.id);
+                            }}
+                            sx={{
+                              backgroundColor: "red",
+                              color: "#fff",
+                              "&:hover": {
+                                backgroundColor: "grey",
+                              },
+                            }}
+                          >
+                            <PhoneIcon className="contact-icon" />
+                          </IconButton>
 
-                    {funnelStages
-                      .filter((stage) => stage.isActive)
-                      .map((stage) => {
-                        let stageClass = "";
+                          <Box
+                            className="contact-actions"
+                            sx={{
+                              display:
+                                selectedLeadIdForActions === lead.id
+                                  ? "flex"
+                                  : "none",
+                            }}
+                          >
+                            <IconButton
+                              size="small"
+                              className="contact-action whatsapp"
+                            >
+                              <WhatsAppIcon className="action-icons" />
+                            </IconButton>
+                            <IconButton
+                              size="small"
+                              className="contact-action call"
+                              onClick={() => setIsContactPopupOpen(true)}
+                            >
+                              <PhoneIcon className="action-icons" />
+                            </IconButton>
+                            <IconButton
+                              size="small"
+                              className="contact-action email"
+                            >
+                              <MailOutlineIcon className="action-icons" />
+                            </IconButton>
+                            <IconButton
+                              size="small"
+                              className="contact-action message"
+                            >
+                              <MessageIcon className="action-icons" />
+                            </IconButton>
+                          </Box>
+                        </Box>
+                      </TableCell>
 
-                        if (stage.position < currentPosition) {
-                          stageClass = "completed";
-                        } else if (stage.position === currentPosition) {
-                          stageClass = "current";
-                        } else {
-                          stageClass = "";
-                        }
+                      {funnelStages
+                        .filter((stage) => stage.isActive)
+                        .map((stage, index, arr) => {
+                          const position = stage.position;
+                          const isCurrent = position === currentPosition;
+                          const isCompleted = position < currentPosition;
 
-                        return (
-                          <TableCell key={stage.id}>
-                            {stageClass === "completed" ? (
-                              <Chip
-                                label="Completed"
-                                color="success"
-                                size="small"
-                                className="completed"
-                              />
-                            ) : stageClass === "current" ? (
-                              <Chip
-                                label="Current"
-                                color="primary"
-                                size="small"
-                                className="current"
-                              />
-                            ) : null}
-                          </TableCell>
-                        );
-                      })}
-                  </TableRow>
-                );
-              })
-            ) : (
-              <TableRow>
-                <TableCell colSpan={10} align="center">
-                  No leads found
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer>
+                          return (
+                            <TableCell
+                              key={stage.id}
+                              className="funnel-stage-cell"
+                            >
+                              <Box className="progress-container">
+                                {index !== 0 && (
+                                  <Box
+                                    className={`progress-line left ${
+                                      isCompleted ? "active" : ""
+                                    }`}
+                                  />
+                                )}
 
-      <Pagination
-        variant="outlined"
-        size="large"
-        count={Math.ceil(totalLeads / pageSize)}
-        page={currentPage}
-        onChange={(_, newPage) => handlePageChange(newPage)}
-        className="pagination"
-        sx={{
-          "& .MuiPaginationItem-page.Mui-selected": {
-            borderColor: "#dc362e",
-            color: "#dc362e",
-            backgroundColor: "white",
+                                <Box
+                                  className={`progress-dot-outer ${
+                                    isCompleted || isCurrent ? "active" : ""
+                                  }`}
+                                >
+                                  {isCurrent && (
+                                    <Box className="progress-dot-inner" />
+                                  )}
+                                </Box>
 
-            "&:hover": {
-              color: "white",
-              backgroundColor: "#dc362e",
-            },
-          },
-          "& .MuiPaginationItem-previousNext": {
-            borderColor: "white",
-            "&:hover": {
+                                {index !== arr.length - 1 && (
+                                  <Box
+                                    className={`progress-line right ${
+                                      isCompleted || isCurrent ? "active" : ""
+                                    }`}
+                                  />
+                                )}
+                              </Box>
+                            </TableCell>
+                          );
+                        })}
+                    </TableRow>
+                  );
+                })
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={12} align="center">
+                    No leads found
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+
+        <Pagination
+          variant="outlined"
+          size="large"
+          count={Math.ceil(totalLeads / pageSize)}
+          page={currentPage}
+          onChange={(_, newPage) => handlePageChange(newPage)}
+          className="pagination"
+          sx={{
+            "& .MuiPaginationItem-page.Mui-selected": {
+              borderColor: "#dc362e",
               color: "#dc362e",
+              backgroundColor: "white",
+
+              "&:hover": {
+                color: "white",
+                backgroundColor: "#dc362e",
+              },
             },
-          },
-        }}
-      />
+            "& .MuiPaginationItem-previousNext": {
+              borderColor: "white",
+              "&:hover": {
+                color: "#dc362e",
+              },
+            },
+          }}
+        />
+      </Box>
 
       {isAddNewLeadOpen && (
         <AddNewLead
@@ -769,16 +877,13 @@ const PrepaymentManagement = () => {
       )}
 
       {isContactPopupOpen && (
-        <ContactPopup
+        <OnCallDetails
           open={isContactPopupOpen}
           onClose={() => {
             setIsContactPopupOpen(false);
             setSelectedLeadId(null);
           }}
           leadId={selectedLeadId}
-          leadName={
-            leads.find((item) => item.id === selectedLeadId)?.name || ""
-          }
           onCreate={() => handleNewLeadCreate()}
         />
       )}

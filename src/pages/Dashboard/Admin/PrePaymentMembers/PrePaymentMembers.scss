@@ -8,7 +8,9 @@ body {
 
 .prepayment-management {
   padding: 0 1rem 1rem;
-  overflow: hidden;
+  // overflow: hidden;
+  height: 100vh;
+  background-color: #f6f8fa;
 
   .header {
     @include flexBox($align-items: center, $justify-content: space-between);
@@ -23,10 +25,18 @@ body {
       .analytics-icon {
         cursor: pointer;
         color: $mui-white;
-        background-color: $mui-secondary;
+        background-color: $mui-white;
+        border: 0.063rem solid #2EAD84;
+        color: #2EAD84;
         padding: 0.3rem;
         font-size: 1.8rem;
         border-radius: 0.3rem;
+      }
+
+      .add-lead-button {
+        background-color: #2EAD84;
+        padding: 0.4rem 0.7rem;
+        text-transform: none;
       }
     }
   }
@@ -68,151 +78,284 @@ body {
     }
   }
 
-  .filter-container {
-    @include flexBox(
-      $align-items: center,
-      $justify-content: space-between,
-      $gap: 1rem
-    );
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
+  .main-container {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: 2px 2px 6px rgb(141, 141, 141);
+    height: 77vh;
 
-    .filters {
-      @include flexBox($align-items: center, $gap: 1rem);
-      flex: 3;
+    .filter-container {
+      @include flexBox(
+        $align-items: center,
+        $justify-content: space-between,
+        $gap: 1rem
+      );
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
 
-      .search-bar {
-        width: 25%;
+      .filters {
+        @include flexBox($align-items: center, $gap: 1rem);
+        flex: 3;
 
-        .search-icon {
-          width: 1.875rem;
-          height: 1.875rem;
+        .search-bar {
+          width: 25%;
+
+          .search-icon {
+            width: 1.875rem;
+            height: 1.875rem;
+          }
+        }
+      }
+
+    }
+
+    .MuiTable-root {
+      border-collapse: collapse;
+      min-width: 100%;
+    }
+    .MuiTable-root,
+    .MuiTableBody-root {
+      overflow: visible;
+    }
+
+    .MuiTableCell-root {
+      text-align: center;
+      padding: 0.5rem;
+      // border: 0.063rem solid $mui-transparent-grey;
+      min-width: 6.25rem;
+      max-width: 6.25rem;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+
+    .indicator-cell {
+      min-width: 0.5rem;
+      max-width: 0.5rem;
+    }
+    .table-container {
+      width: 100%;
+      overflow: visible;
+      max-width: 100%;
+      white-space: nowrap;
+
+      table {
+        width: max-content;
+      }
+
+      .headers-row {
+        font-weight: bold;
+      }
+
+      .stage-cell-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #ff5a5f;
+      }
+
+      .contact-cell {
+        border-right: 0.063rem solid $mui-transparent-grey;
+        overflow: visible;
+
+        .contact-wrapper {
+          position: relative;
+          display: inline-block;
+
+          .contact-button {
+            background-color: #e0ffe0;
+            color: green;
+            border-radius: 50%;
+            padding: 5px;
+            z-index: 5;
+
+            .contact-icon {
+              font-size: 1rem;
+            }
+
+            &:hover {
+              background-color: #ccffcc;
+            }
+          }
+
+          .contact-actions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            // background: white;
+            // display: none; /* Hide by default */
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+
+            .contact-action {
+              position: absolute;
+              background-color: white;
+              color: #1976d2;
+              width: 25px;
+              height: 25px;
+              z-index: 9999;
+            }
+
+            .action-icons{
+              font-size: 0.8rem;
+            }
+
+            .whatsapp {
+              top: 0;
+              left: 50%;
+              transform: translate(-50%, -50%);
+
+            }
+            .call {
+              right: 0;
+              top: 50%;
+              transform: translate(50%, -50%);
+            }
+            .email {
+              bottom: 0;
+              left: 50%;
+              transform: translate(-50%, 50%);
+            }
+            .message {
+              left: 0;
+              top: 50%;
+              transform: translate(-50%, -50%);
+            }
+          }
+        }
+      }
+
+      /* Position each icon nicely around the circle */
+
+      .funnel-stage-cell {
+        padding: 0;
+        position: relative;
+
+        .progress-container {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 50px;
+        }
+
+        .progress-line {
+          position: absolute;
+          top: 50%;
+          height: 2px;
+          background-color: lightgray;
+          z-index: 1;
+          transform: translateY(-50%);
+
+          &.left {
+            left: 0;
+            right: 50%;
+          }
+
+          &.right {
+            left: 50%;
+            right: 0;
+          }
+        }
+
+        .progress-dot-outer {
+          width: 16px;
+          height: 16px;
+          border: 2px solid lightgray;
+          border-radius: 50%;
+          background-color: white;
+          position: relative;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &.active {
+            border-color: #2196f3;
+          }
+        }
+
+        .progress-dot-inner {
+          width: 8px;
+          height: 8px;
+          background-color: #2196f3;
+          border-radius: 50%;
         }
       }
     }
 
-    .buttons-container {
-      @include flexBox(
-        $align-items: center,
-        $justify-content: flex-end,
-        $gap: 1rem
-      );
-      flex: 1;
-
-      .add-lead-button {
-        background-color: $mui-secondary;
-        padding: 0.4rem 0.7rem;
-        text-transform: none;
-      }
-
-      .lost-lead-button {
-        border-color: $mui-secondary;
-        color: $mui-secondary;
-        text-transform: none;
-        padding: 0.4rem 0.7rem;
-      }
-    }
-  }
-
-  .table-container {
-    width: 100%;
-    overflow-x: auto;
-    max-width: 100%;
-    white-space: nowrap;
-
-    table {
-      width: max-content;
-    }
-  }
-
-  .MuiTable-root {
-    border-collapse: collapse;
-    min-width: 100%;
-  }
-
-  .MuiTableCell-root {
-    text-align: center;
-    padding: 0.5rem;
-    border: 0.063rem solid $mui-transparent-grey;
-    min-width: 6.25rem;
-    max-width: 6.25rem;
-    word-wrap: break-word;
-    white-space: normal;
-  }
-
-  .summary-row {
-    font-weight: bold;
-
-    .merged-cell {
-      text-align: left;
-      font-size: 0.8rem;
-      border-top: none;
-      border-left: none;
-      border-right: none;
-    }
-
-    .score-cell {
+    .pagination {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
       text-align: center;
-      font-weight: bold;
-      border-top: none;
-      border-left: none;
-      border-right: none;
+      @include flexBox($align-items: center, $justify-content: center);
+      padding: 0 0 1rem;
     }
   }
 
-  .headers-row {
-    th {
-      color: $mui-secondary;
-      font-size: 500;
-      font-weight: bold;
-    }
-  }
-
-  .lead-name-cell{
-    @include flexBox($align-items: center, $gap : 0.5rem);
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    .app-status-indicator{
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .lead-name{
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-
-
-  // .stage {
-  //   border-radius: 0.25rem;
-  //   margin: 0.5rem;
+  // .summary-row {
   //   font-weight: bold;
-  //   text-align: center;
+
+  //   .merged-cell {
+  //     text-align: left;
+  //     font-size: 0.8rem;
+  //     border-top: none;
+  //     border-left: none;
+  //     border-right: none;
+  //   }
+
+  //   .score-cell {
+  //     text-align: center;
+  //     font-weight: bold;
+  //     border-top: none;
+  //     border-left: none;
+  //     border-right: none;
+  //   }
   // }
 
-  .completed {
-    background-color: $mui-ash-grey;
-    color: $mui-transparent-grey;
-  }
+  // .headers-row {
+  //   th {
+  //     color: $mui-secondary;
+  //     font-size: 500;
+  //     font-weight: bold;
+  //   }
+  // }
 
-  .current {
-    background-color: $mui-light-green;
-    color: $mui-dark-green;
-  }
+  // .lead-name-cell{
+  //   @include flexBox($align-items: center, $gap : 0.5rem);
+  //   min-width: 0;
+  //   overflow: hidden;
+  //   text-overflow: ellipsis;
+  //   white-space: nowrap;
 
-  .pagination {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    @include flexBox($align-items: center, $justify-content: center);
-    padding: 0 0 1rem;
-  }
+  //   .app-status-indicator{
+  //     width: 0.5rem;
+  //     height: 0.5rem;
+  //     border-radius: 50%;
+  //     flex-shrink: 0;
+  //   }
+
+  //   .lead-name{
+  //     overflow: hidden;
+  //     text-overflow: ellipsis;
+  //   }
+  // }
+
+  // .completed {
+  //   background-color: $mui-ash-grey;
+  //   color: $mui-transparent-grey;
+  // }
+
+  // .current {
+  //   background-color: $mui-light-green;
+  //   color: $mui-dark-green;
+  // }
 }
