@@ -47,6 +47,11 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import MessageIcon from "@mui/icons-material/Message";
 import OnCallDetails from "../OnCallDetails/OnCallDetails";
+import TotalLostCustomersCard from "./TotalCustomersCard";
+import TotalLeadsSummaryCard from "./TotalLeadsSummaryCard";
+import ConversionRateCard from "./ConversionRateCard";
+import CallMetricsCard from "./CallMetricsCard";
+import MonthlyTargetPerformanceCard from "./MonthlyTargetPerformanceCard";
 
 interface FunnelStage {
   id: number;
@@ -103,6 +108,16 @@ interface StatsData {
     [stageId: string]: number;
   };
   overall_dropoff: number;
+}
+
+interface LeadSummaryData {
+  previousMonthLeads: number;
+  currentMonth: {
+    newLeads: number;
+    lostLeads: number;
+    totalLeads: number;
+    dailySummary: Record<string, { new: number; lost: number }>;
+  };
 }
 
 const PrepaymentManagement = () => {
@@ -402,6 +417,37 @@ const PrepaymentManagement = () => {
     { title: "Call efficiency score", value: 12, color: "green" },
   ];
 
+  const [leadSummaryData, setLeadSummaryData] = useState(null);
+  const [lostCustomersData, setLostCustomersData] = useState(null);
+  const [callMetricsData, setCallMetricsData] = useState(null);
+  const [monthlyTargetData, setMonthlyTargetData] = useState(null);
+  const [conversionRateData, setConversionRateData] = useState(null);
+  const [isLoadingMetrics, setIsLoadingMetrics] = useState(true);
+
+  // Add this function to fetch all metrics data:
+  const fetchMetricsData = async () => {
+    setIsLoadingMetrics(true);
+
+    try {
+      // Fetch lead summary data
+      const leadSummaryResponse = await apiGet(API.GET_LEAD_SUMMARY_API);
+      if (leadSummaryResponse?.status?.code === 1000) {
+        setLeadSummaryData(leadSummaryResponse.data);
+      }
+
+      // Fetch conversion rate data
+      const conversionRateResponse = await apiGet(API.GET_CONVERSION_RATE_API);
+      if (conversionRateResponse?.status?.code === 1000) {
+        setConversionRateData(conversionRateResponse.data);
+      }
+    } catch (error) {
+      console.error("Error fetching metrics data:", error);
+      // You can set fallback data here if needed
+    } finally {
+      setIsLoadingMetrics(false);
+    }
+  };
+
   const navigate = useNavigate();
 
   return (
@@ -413,9 +459,7 @@ const PrepaymentManagement = () => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="header">
-        <Typography variant="h5">
-          Pre-payment members
-        </Typography>
+        <Typography variant="h5">Pre-payment members</Typography>
 
         <Box className="branches-filter">
           {userRole === "superadmin" && (
@@ -495,27 +539,95 @@ const PrepaymentManagement = () => {
         </Box>
       </Box>
 
-      <Box className="metrics-container">
-        {metrics.map((metric, index) => (
-          <Box className="metric-card" onClick={() => navigate(metric.route)}>
-            <Box className="metric-header">
-              <Typography variant="body1">{metric.title}</Typography>
-              <Typography variant="h5" className="metric-percentage">
-                {metric.value}%
-              </Typography>
-            </Box>
+      {/*Metrics Start*/}
 
-            <LinearProgress
-              variant="determinate"
-              value={metric.value}
-              sx={{
-                "& .MuiLinearProgress-bar": { backgroundColor: "#dc362e" },
-              }}
-              className="metric-progress"
-            />
-          </Box>
-        ))}
+      <Box className="metrics-charts-container">
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: 2,
+            width: "100%",
+            height: "230px",
+            marginBottom: 2,
+            "& > *": {
+              flex: "1 1 calc(33.333% - 16px)",
+              minWidth: 0,
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            },
+          }}
+        >
+          <TotalLostCustomersCard
+            totalLost={lostCustomersData?.total || 0}
+            isLoading={isLoadingMetrics}
+          />
+
+          <TotalLeadsSummaryCard
+            previousMonth={leadSummaryData?.previousMonthLeads || 0}
+            currentMonth={leadSummaryData?.currentMonth?.totalLeads || 0}
+            newLeads={leadSummaryData?.currentMonth?.newLeads || 0}
+            newLeadsPercentage={
+              leadSummaryData?.currentMonth?.newLeadsPercentage || 1
+            }
+            lostLeadsPercentage={
+              leadSummaryData?.currentMonth?.lostLeadsPercentage || 0
+            }
+            dailyData={leadSummaryData?.currentMonth?.dailyData || []}
+            isLoading={isLoadingMetrics}
+          />
+
+          <ConversionRateCard
+            totalTarget={conversionRateData?.conversionTarget || 0}
+            achievedAmount={conversionRateData?.conversionAchieved || 0}
+            dailyTarget={conversionRateData?.conversionDailyTarget || 0}
+            chartData={conversionRateData?.conversionChartData || []}
+            isLoading={isLoadingMetrics}
+          />
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            width: "100%",
+            height: "450px",
+            gap: 2,
+            mb: 4,
+            alignItems: "flex-start",
+            "& > *:first-of-type": {
+              flex: 1,
+              height: "100%",
+            },
+            "& > *:last-of-type": {
+              flexShrink: 0,
+              flexGrow: 0,
+              flexBasis: "550px",
+              height: "100%",
+            },
+          }}
+        >
+          <CallMetricsCard
+            title="Total calls per Month"
+            subtitle="Overall Call Adherence 60%"
+            chartData={callMetricsData?.chartData || []}
+            engagementMetrics={callMetricsData?.engagementMetrics || {}}
+            isLoading={isLoadingMetrics}
+          />
+
+          <MonthlyTargetPerformanceCard
+            totalTarget={monthlyTargetData?.totalTarget || "0"}
+            deadline={monthlyTargetData?.deadline || "N/A"}
+            balance={monthlyTargetData?.balance || "0%"}
+            achieved={monthlyTargetData?.achieved || "0%"}
+            isLoading={isLoadingMetrics}
+          />
+        </Box>
       </Box>
+
+      {/*Metrics End*/}
 
       <Box className="main-container">
         <Box className="filter-container">

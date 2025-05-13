@@ -2,10 +2,13 @@
 @use "../../styles/variables" as *;
 
 .navbar {
-  background-color: $mui-primary;
+  background-color: white !important;  // Changed to white for better contrast
+  //box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);  // Removed shadow
 
   .toolbar {
     @include flexBox($align-items: center, $justify-content: space-between);
+    padding: 0.5rem 1.5rem;
+    min-height: 46px;
   }
 
   .logo {
@@ -16,58 +19,61 @@
       $direction: row,
       $gap: 1rem
     );
-    @include text-styling(1.3rem, $mui-white);
+    @include text-styling(1.3rem, #000000);  // Changed to black text
     background-color: transparent;
 
     .icon {
-      .active-icon {
-        color: $mui-white;
-      }
+      color: #000000;  // Changed to black icons
 
-      .inactive-icon {
-        color: $mui-light-grey;
+      &.active {
+        color: #000000;  // Active icon color
       }
 
       &:hover {
-        color: $mui-white;
+        opacity: 0.8;
       }
     }
   }
 
   .search-container {
     @include flexBox($align-items: center, $justify-content: center);
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.2);  // Semi-transparent white background
     border-radius: 2rem;
-    padding: 0 3rem;
+    padding: 0.25rem 1rem;
+    margin: 0 1rem;
+    flex: 1;
+    max-width: 500px;
 
     .search-icon {
-      color: $mui-white;
+      color: #000000;  // Changed to black
+      margin-right: 0.5rem;
     }
 
     .search-input {
-      @include text-styling(1rem, $mui-white);
-      margin-left: 4rem;
+      @include text-styling(1rem, #000000);  // Changed to black text
       flex: 1;
       border: none;
       outline: none;
       background: transparent;
+
+      &::placeholder {
+        color: rgba(0, 0, 0, 0.8);  // Slightly transparent black for placeholder
+      }
     }
   }
 
   .icon-container {
-    @include flexBox($align-items: center, $justify-content: center);
+    @include flexBox($align-items: center, $justify-content: center, $gap: 0.5rem);
 
     .icon {
-      .active-icon {
-        color: $mui-white;
-      }
+      color: #000000;  // Changed to black icons
 
-      .inactive-icon {
-        color: $mui-light-grey;
+      &.active {
+        color: #000000;  // Active icon color
       }
 
       &:hover {
-        color: $mui-white;
+        opacity: 0.8;
       }
     }
   }

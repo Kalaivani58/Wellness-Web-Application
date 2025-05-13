@@ -11,8 +11,22 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  TextField,
+  InputAdornment,
+  Typography,
+  Box,
 } from "@mui/material";
-import { ExpandLess, ExpandMore, Logout } from "@mui/icons-material";
+import {
+  ExpandLess,
+  ExpandMore,
+  Logout,
+  Search,
+  Dashboard,
+  People,
+  Payment,
+  Message,
+  Settings,
+} from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
 import * as API from "../../constants/Api";
@@ -51,11 +65,13 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [activeItem, setActiveItem] = useState<string | null>(
     defaultActiveItem || null
   );
+  const [activeSubItem, setActiveSubItem] = useState<string | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const showAlert = (
     message: string,
@@ -74,8 +90,27 @@ const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-  const handleItemClick = (label: string, onClick: () => void) => {
-    setActiveItem(label);
+  const handleItemClick = (label: string, onClick: () => void, isSubItem: boolean = false) => {
+    if (isSubItem) {
+      // When a submenu item is clicked, activate both the submenu item and its parent
+      setActiveSubItem(label);
+      // Find the parent item and set it as active
+      const parentItem = items.find(item => 
+        item.subItems && item.subItems.some(subItem => subItem.label === label)
+      );
+      if (parentItem) {
+        setActiveItem(parentItem.label);
+        // Ensure the parent menu is expanded
+        setOpenItems(prev => ({
+          ...prev,
+          [parentItem.label]: true
+        }));
+      }
+    } else {
+      // For main menu items without submenus
+      setActiveItem(label);
+      setActiveSubItem(null);
+    }
     onClick();
   };
 
@@ -113,8 +148,25 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const handleCancelLogout = () => {
-    showAlert("Logout failed. Please try again.", "error");
     setOpenLogoutDialog(false);
+  };
+
+  // Helper function to get the appropriate icon for menu items
+  const getIconForMenuItem = (label: string) => {
+    switch (label.toLowerCase()) {
+      case "dashboard":
+        return <Dashboard />;
+      case "member management":
+        return <People />;
+      case "pre-payment management":
+        return <Payment />;
+      case "message":
+        return <Message />;
+      case "settings":
+        return <Settings />;
+      default:
+        return null;
+    }
   };
 
   return (
@@ -126,7 +178,36 @@ const Sidebar: React.FC<SidebarProps> = ({
         onClose={() => setIsAlertVisible(false)}
       />
       <div className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
-        <List>
+        <Box className="sidebar-header">
+          <Typography variant="h6" className="business-name">
+            SS BUSINESS ENTITY
+          </Typography>
+        </Box>
+
+        <div className="search-container">
+          <TextField
+            fullWidth
+            placeholder="Search"
+            variant="outlined"
+            size="small"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search fontSize="small" />
+                </InputAdornment>
+              ),
+              className: "search-input",
+            }}
+          />
+        </div>
+
+        <Typography variant="subtitle2" className="menu-category">
+          MAIN MENU
+        </Typography>
+
+        <List className="menu-list">
           {items.map((item) => (
             <div key={item.label}>
               <ListItem
@@ -135,23 +216,19 @@ const Sidebar: React.FC<SidebarProps> = ({
                   if (item.subItems) {
                     handleToggle(item.label);
                     e.stopPropagation();
-                  } else {
+                  } else if (item.onClick) {
                     handleItemClick(item.label, item.onClick);
                   }
                 }}
-                className="menu-item"
-                sx={{
-                  paddingTop: "0.25rem",
-                  paddingBottom: "0.25rem",
-                }}
+                className={`menu-item ${
+                  (activeItem === item.label || 
+                   (item.subItems && item.subItems.some(subItem => subItem.label === activeSubItem))) 
+                  ? "active" : ""
+                }`}
               >
-                {item.icon && (
-                  <ListItemIcon className="menu-item-icon">
-                    {React.cloneElement(item.icon as React.ReactElement, {
-                      sx: { width: "0.8em" },
-                    })}
-                  </ListItemIcon>
-                )}
+                <ListItemIcon className="menu-item-icon">
+                  {item.icon || getIconForMenuItem(item.label)}
+                </ListItemIcon>
                 <ListItemText primary={item.label} className="menu-item-text" />
                 {item.subItems && (
                   <IconButton
@@ -178,17 +255,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                         component="div"
                         key={subItem.label}
                         onClick={() =>
-                          handleItemClick(subItem.label, subItem.onClick)
+                          handleItemClick(subItem.label, subItem.onClick, true)
                         }
                         className={`submenu-item ${
-                          activeItem === subItem.label ? "active" : ""
+                          activeSubItem === subItem.label ? "active" : ""
                         }`}
-                        sx={{
-                          paddingLeft: "3rem",
-                          paddingTop: "0.25rem",
-                          paddingBottom: "0.25rem",
-                        }}
                       >
+                        <div className="submenu-indicator"></div>
                         <ListItemText
                           primary={subItem.label}
                           className="submenu-item-text"
@@ -201,11 +274,12 @@ const Sidebar: React.FC<SidebarProps> = ({
             </div>
           ))}
         </List>
+
         <Button
-          variant="contained"
+          variant="text"
           onClick={handleLogout}
           className="logout-button"
-          endIcon={<Logout />}
+          startIcon={<Logout />}
         >
           Logout
         </Button>

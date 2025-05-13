@@ -151,3 +151,14 @@ export const GET_STAGE_WISE_LOSS = (month, year) => {
 };
 
 export const REPHRASE_TEXT = `${BASE_URL}/leads/paraphrase`;
+
+export const GET_LEAD_SUMMARY_API = `${BASE_URL}/leads/metrics/lead-summary`;
+
+export const GET_CONVERSION_RATE_API = `${BASE_URL}/leads/metrics/conversion-rate`;
+
+export const GET_CALLS_SUMMARY_API = `${BASE_URL}/leads/metrics/calls-summary`;
+
+export const GET_ENGAGEMENT_SUMMARY_API = `${BASE_URL}/leads/metrics/engagement-summary`;
+
+
+export const GET_MONTHLY_TARGET_PERFORMANCE = `${BASE_URL}/leads/metrics/monthly-target-performance`;
