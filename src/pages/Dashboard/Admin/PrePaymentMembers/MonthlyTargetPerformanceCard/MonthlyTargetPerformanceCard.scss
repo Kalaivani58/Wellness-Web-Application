@@ -1,0 +1,237 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.chart-card {
+  position: relative;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(49, 226, 170, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  width: 21.875rem;
+  height: 22.5rem;
+
+  &.target-chart {
+    .card-content {
+      padding: 0.75rem;
+      height: 100%;
+    }
+  }
+}
+
+.loading-card {
+  width: 22.8125rem;
+  height: 22.5rem;
+  @include flexBox($justify-content: center, $align-items: center);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(46, 173, 132, 0.2);
+}
+
+.message-indicator {
+  @include positioned-element(
+    $position: absolute,
+    $top: 0,
+    $left: 0,
+    $transform: translate(0, 0),
+    $z-index: 5
+  );
+  width: 0.25rem;
+  height: 2.5rem;
+  background-color: $mui-blue;
+  border-top-left-radius: 0.5rem;
+  cursor: pointer;
+  @include flexBox($align-items: center, $justify-content: center);
+
+  .message-icon {
+    @include positioned-element($position: absolute, $left: 1.25rem);
+    color: $mui-white;
+    font-size: 1rem;
+    background-color: $mui-blue;
+    border-radius: 50%;
+    padding: 0.25rem;
+  }
+}
+
+.card-header {
+  @include flexBox($justify-content: space-between, $align-items: center);
+  margin-bottom: 0.5rem;
+
+  .title-container {
+    @include flexBox($align-items: center);
+
+    .icon-container {
+      @include flexBox($align-items: center, $justify-content: center);
+      background-color: #f8f8f8;
+      border-radius: 50%;
+      padding: 0.5rem;
+      margin-right: 0.5rem;
+
+      .target-icon {
+        font-size: 1.125rem;
+        color: #dc362e;
+      }
+    }
+
+    .card-title {
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+  }
+
+  .card-controls {
+    @include flexBox($align-items: center);
+
+    .toggle-group {
+      margin-right: 0.0625rem;
+      height: 1.1875rem;
+      border-radius: 0.75rem;
+      background-color: #f1f3f5;
+      padding: 0.125rem;
+
+      .MuiToggleButtonGroup-grouped {
+        border: none;
+        &:not(:first-of-type) {
+          margin-left: 0.125rem;
+        }
+      }
+
+      .MuiToggleButton-root {
+        font-size: 0.7rem;
+        min-width: 1.875rem;
+        height: 1.25rem;
+        border-radius: 0.625rem;
+        padding: 0 0.5rem;
+        color: #555;
+        background-color: transparent;
+
+        &.Mui-selected {
+          background-color: $mui-blue;
+          color: $mui-white;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .menu-button {
+      padding: 0.25rem;
+    }
+  }
+}
+
+.metric-container {
+  @include flexBox($justify-content: space-between);
+  margin-bottom: 0.75rem;
+
+  .target-metrics {
+    .metric-label {
+      font-size: 1rem;
+    }
+
+    .metric-value {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+  }
+
+  .deadline-metrics {
+    text-align: left;
+
+    .deadline-label {
+      color: red;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .balance-label {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+}
+
+.chart-container {
+  position: relative;
+  height: 15rem;
+  width: 100%;
+
+  .center-stats {
+    @include positioned-element(
+      $position: absolute,
+      $top: 50%,
+      $left: 50%,
+      $transform: translate(-50%, -50%)
+    );
+    @include flexBox($direction: column, $justify-content: center);
+    text-align: center;
+
+    .center-label {
+      font-size: 0.75rem;
+    }
+
+    .center-value {
+      color: green;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  }
+
+  .legend-container {
+    @include grid-layout(repeat(2, 1fr), auto);
+    gap: 0.375rem 0.5rem;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+    justify-content: center;
+    justify-items: center;
+
+    .legend-item {
+      @include flexBox($align-items: center);
+
+      .legend-color {
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 50%;
+        margin-right: 0.3125rem;
+      }
+
+      .legend-text {
+        font-size: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}
+
+.custom-tooltip {
+  @include box-styling(
+    $max-width: none,
+    $max-height: none,
+    $padding: 0.625rem,
+    $border-radius: 0.25rem,
+    $box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.25)
+  );
+  background-color: $mui-white;
+  border: 0.0625rem solid #ccc;
+  min-width: 7.5rem;
+
+  .tooltip-header {
+    @include flexBox($align-items: center);
+    margin-bottom: 0.3125rem;
+
+    .color-indicator {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+
+    .tooltip-title {
+      font-weight: bold;
+    }
+  }
+
+  .tooltip-value {
+    font-weight: 500;
+  }
+}

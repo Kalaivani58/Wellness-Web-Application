@@ -4,9 +4,8 @@
 .sidebar {
   background-color: #ffffff;
   height: 100vh;
-  //width: 400px;
   overflow-y: auto;
-  overflow-x: hidden; // Add this to prevent horizontal scrolling
+  overflow-x: hidden;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
   @include positioned-element(
     fixed,
@@ -18,7 +17,7 @@
     290px
   );
   @include flexBox($gap: 0, $direction: column);
-  box-sizing: border-box; // Add this to include padding in width calculation
+  box-sizing: border-box;
 
   &.visible {
     transform: translateX(0);
@@ -28,44 +27,9 @@
     transform: translateX(-100%);
   }
 
-  .sidebar-header {
-    padding: 1rem 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    position: relative;
-    margin-bottom: 0.5rem;
-    width: 100%; // Ensure header doesn't exceed sidebar width
-    box-sizing: border-box; // Include padding in width calculation
-
-    .business-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #000000;
-      position: relative;
-      padding-left: 1.5rem;
-      white-space: nowrap; // Optional: prevent text wrapping
-      overflow: hidden; // Optional: hide overflow text
-      text-overflow: ellipsis; // Optional: show ellipsis for overflow text
-
-      &:before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 1rem;
-        height: 1rem;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,2L4.5,20.29L5.21,21L18.79,21L19.5,20.29L12,2Z' fill='%23000000'/%3E%3C/svg%3E");
-        background-size: contain;
-        background-repeat: no-repeat;
-      }
-    }
-  }
-
   .search-container {
     padding: 0 1rem 1rem;
-    margin-top: 1rem;
+    margin-top: 5rem;
     width: 100%;
     box-sizing: border-box;
 
@@ -109,10 +73,10 @@
 
   .menu-item {
     padding: 0.75rem 1rem;
-    margin: 0 0.75rem 0.25rem; // Symmetric horizontal margins
-    border-radius: 8px; // Rounded corners
+    margin: 0 0.75rem 0.25rem;
+    border-radius: 8px;
     transition: background-color 0.2s ease;
-    width: calc(100% - 1.5rem); // Calculate width accounting for margins
+    width: calc(100% - 1.5rem);
     box-sizing: border-box;
 
     &:hover {
@@ -120,13 +84,11 @@
     }
 
     &.active {
-      background-color: #27ae60;
-      border-radius: 8px; // Ensures rounded corners for active state
+      background-color: #2ead84;
+      border-radius: 8px;
       padding-left: 1rem;
       padding-right: 1rem;
-
-      // Make sure the active item doesn't stretch beyond intended area
-      border-left: 4px solid #ffffff; // Creates the rectangular effect on the left
+      border-left: 4px solid #ffffff;
       border-right: none;
 
       .menu-item-icon,
@@ -139,6 +101,20 @@
       }
     }
 
+    &.has-active-submenu {
+      background-color: transparent;
+      border-left: none;
+
+      .menu-item-icon,
+      .menu-item-text {
+        color: inherit;
+      }
+
+      .menu-item-toggle {
+        color: #9e9e9e;
+      }
+    }
+
     .menu-item-icon {
       min-width: 36px;
       color: #757575;
@@ -146,8 +122,8 @@
 
     .menu-item-text {
       margin: 0;
-      overflow: hidden; // Prevent text overflow
-      text-overflow: ellipsis; // Show ellipsis for overflowing text
+      overflow: hidden;
+      text-overflow: ellipsis;
 
       .MuiTypography-root {
         font-size: 0.875rem;
@@ -158,6 +134,10 @@
 
     &.active .menu-item-text .MuiTypography-root {
       color: white;
+    }
+
+    &.has-active-submenu .menu-item-text .MuiTypography-root {
+      color: #616161;
     }
 
     .menu-item-toggle {
@@ -174,50 +154,55 @@
   }
 
   .submenu-item {
-    padding: 0.5rem 1rem 0.5rem 2rem; // Adjust padding to bring the arrow inside
+    padding: 0.5rem 1rem 0.5rem 2rem;
     position: relative;
-    margin: 0 1rem; // Maintains consistent horizontal margins
-    width: calc(100% - 2rem); // Calculate width accounting for margins
+    margin: 0 1rem;
+    width: calc(100% - 2rem);
     box-sizing: border-box;
+    border-radius: 8px;
 
     &:hover {
       background-color: rgba(0, 0, 0, 0.04);
     }
 
     &.active {
-      background-color: transparent;
+      background-color: #2ead84;
 
       .submenu-item-text {
-        color: #2ead84;
+        color: #ffffff;
         font-weight: 500;
       }
 
       .submenu-indicator {
         display: block;
+        background-color: #ffffff;
       }
     }
 
     .submenu-indicator {
       display: none;
       position: absolute;
-      left: 1rem; // Bring the arrow inside more
+      left: 1rem;
       top: 50%;
       transform: translateY(-50%);
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: #27ae60;
+      background-color: #2ead84;
     }
 
     .submenu-item-text {
       margin: 0;
-      overflow: hidden; // Prevent text overflow
-      text-overflow: ellipsis; // Show ellipsis for overflowing text
-
+      overflow: hidden;
+      text-overflow: ellipsis;
       .MuiTypography-root {
         font-size: 0.875rem;
         color: #757575;
       }
+    }
+
+    &.active .submenu-item-text .MuiTypography-root {
+      color: white;
     }
   }
 
@@ -232,7 +217,7 @@
     text-transform: none;
     font-weight: normal;
     font-size: 0.875rem;
-    width: calc(100% - 2rem); // Calculate width accounting for margins
+    width: calc(100% - 2rem);
     box-sizing: border-box;
 
     &:hover {

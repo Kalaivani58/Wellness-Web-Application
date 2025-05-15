@@ -1,0 +1,319 @@
+import React, { useState, useEffect } from "react";
+import {
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  IconButton,
+  Menu,
+  MenuItem,
+  Tooltip,
+  ToggleButtonGroup,
+  ToggleButton,
+  CircularProgress,
+} from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import ChatIcon from "@mui/icons-material/Chat";
+import MessageIcon from "@mui/icons-material/Message";
+import CountUp from "react-countup";
+import * as API from "../../../../../constants/api";
+import { apiGet, apiPost } from "../../../../../services/ApiServices";
+import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import "./TotalCustomersCard.scss";
+
+interface Stage {
+  id?: number;
+  name: string;
+  value: number;
+  color: string;
+}
+
+interface FunnelData {
+  total: number;
+  stages: Stage[];
+}
+
+interface StageResponse {
+  id: number;
+  name: string;
+}
+
+const TotalLostCustomersCard: React.FC = () => {
+  const [showPercentage, setShowPercentage] = useState<boolean>(false);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [funnelData, setFunnelData] = useState<FunnelData>({
+    total: 0,
+    stages: [],
+  });
+  const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
+  const [alertMessage, setAlertMessage] = useState<string>("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ): void => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  useEffect(() => {
+    fetchFunnelData();
+  }, []);
+
+  const getStageColor = (stageName: string): string => {
+    const colorMap: Record<string, string> = {
+      Awareness: "#00c853",
+      Interest: "#2979ff",
+      Consideration: "#00bcd4",
+      Intent: "#ffc107",
+      Evaluation: "#f44336",
+      Sales: "#4caf50",
+      Indent: "#ff9800",
+    };
+
+    return colorMap[stageName] || "#9e9e9e";
+  };
+
+  const fetchFunnelData = (): void => {
+    setLoading(true);
+
+    apiGet(API.GET_FUNNEL_STAGES)
+      .then((stagesResponse) => {
+        const statusCode: number = stagesResponse?.status?.code;
+        const message: string = stagesResponse?.status?.message;
+
+        if (statusCode === 1000 && stagesResponse?.data?.stages) {
+          const stages: StageResponse[] = stagesResponse.data.stages;
+
+          apiPost(API.GET_LEADS, {
+            page: 1,
+            pageSize: 1,
+          })
+            .then((leadsResponse) => {
+              const leadsStatusCode: number = leadsResponse?.status?.code;
+              const leadsMessage: string = leadsResponse?.status?.message;
+
+              if (leadsStatusCode === 1000) {
+                const { total, stageCounts } = leadsResponse.data;
+
+                const mappedStages: Stage[] = stages.map((stage) => {
+                  return {
+                    name: stage.name,
+                    value: stageCounts[stage.id] || 0,
+                    color: getStageColor(stage.name),
+                  };
+                });
+
+                setFunnelData({
+                  total: total || 0,
+                  stages: mappedStages,
+                });
+              } else {
+                const mappedStages: Stage[] = stages.map((stage) => {
+                  return {
+                    name: stage.name,
+                    value: 0,
+                    color: getStageColor(stage.name),
+                  };
+                });
+
+                setFunnelData({
+                  total: 0,
+                  stages: mappedStages,
+                });
+
+                if (leadsMessage) {
+                  showAlert(leadsMessage, "error");
+                }
+              }
+              setLoading(false);
+            })
+            .catch(() => {
+              setLoading(false);
+              showAlert(
+                "Error occurred while fetching leads data. Please try again.",
+                "error"
+              );
+            });
+        } else {
+          setLoading(false);
+          if (message) {
+            showAlert(message, "error");
+          }
+        }
+      })
+      .catch(() => {
+        setLoading(false);
+        showAlert(
+          "Error occurred while fetching funnel stages. Please try again.",
+          "error"
+        );
+      });
+  };
+
+  const handleMenuClick = (event: React.MouseEvent<HTMLElement>): void => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = (): void => {
+    setAnchorEl(null);
+  };
+
+  const handleToggleChange = (
+    event: React.MouseEvent<HTMLElement>,
+    newValue: string | null
+  ): void => {
+    if (newValue !== null) {
+      setShowPercentage(newValue === "%");
+    }
+  };
+
+  const handleMessageClick = (): void => {
+    showAlert("Message dialog would open here", "info");
+  };
+
+  if (loading) {
+    return (
+      <Card className="lost-customers-card loading">
+        <CircularProgress size={40} />
+      </Card>
+    );
+  }
+
+  return (
+    <Card className="lost-customers-card">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+
+      <Box
+        className="blue-line-indicator"
+        onMouseEnter={() => setShowMessageIcon(true)}
+        onMouseLeave={() => setShowMessageIcon(false)}
+        onClick={handleMessageClick}
+      >
+        {showMessageIcon && <MessageIcon className="message-icon" />}
+      </Box>
+
+      <CardContent className="card-content">
+        <Box className="card-header">
+          <Box className="title-container">
+            <ChatIcon className="chat-icon" />
+            <Typography variant="subtitle1" className="card-title">
+              Lead to Sale Journey
+            </Typography>
+          </Box>
+
+          <Box className="controls-container">
+            <ToggleButtonGroup
+              exclusive
+              size="small"
+              value={showPercentage ? "%" : "#"}
+              onChange={handleToggleChange}
+              className="toggle-group"
+            >
+              <ToggleButton value="#" aria-label="numbers">
+                #
+              </ToggleButton>
+              <ToggleButton value="%" aria-label="percentage">
+                %
+              </ToggleButton>
+            </ToggleButtonGroup>
+
+            <IconButton
+              size="small"
+              onClick={handleMenuClick}
+              className="menu-button"
+            >
+              <MoreVertIcon fontSize="small" />
+            </IconButton>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleMenuClose}
+            >
+              <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
+            </Menu>
+          </Box>
+        </Box>
+
+        <Typography variant="h4" className="total-value">
+          <CountUp end={funnelData.total} duration={1.5} />
+        </Typography>
+
+        <Box className="journey-progress">
+          {funnelData.stages.map((stage, index) => {
+            const percentValue: number =
+              funnelData.total > 0
+                ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
+                : 0;
+
+            return (
+              <Tooltip
+                key={index}
+                title={`${stage.name}: ${
+                  showPercentage ? `${percentValue}%` : stage.value
+                }`}
+                arrow
+              >
+                <Box
+                  className="progress-bar-segment"
+                  sx={{
+                    backgroundColor: stage.color,
+                    borderRadius:
+                      index === 0
+                        ? "0.1875rem 0 0 0.1875rem"
+                        : index === funnelData.stages.length - 1
+                        ? "0 0.1875rem 0.1875rem 0"
+                        : "none",
+                    flex: stage.value || 1,
+                    minWidth: "0.625rem",
+                  }}
+                />
+              </Tooltip>
+            );
+          })}
+        </Box>
+
+        <Box className="journey-details">
+          {funnelData.stages.map((stage, index) => {
+            const percentValue: number =
+              funnelData.total > 0
+                ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
+                : 0;
+            const valueToShow: string | number = showPercentage
+              ? `${percentValue}%`
+              : stage.value;
+
+            return (
+              <Box key={index} className="stage-item">
+                <Box
+                  className="stage-indicator"
+                  sx={{ backgroundColor: stage.color }}
+                />
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  className="stage-text"
+                >
+                  {valueToShow} {stage.name}
+                </Typography>
+              </Box>
+            );
+          })}
+        </Box>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default TotalLostCustomersCard;

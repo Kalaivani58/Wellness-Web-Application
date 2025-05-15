@@ -15,7 +15,6 @@ import {
   TextField,
   Typography,
   MenuItem,
-  Slider,
   Divider,
   Table,
   TableBody,
@@ -361,7 +360,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleReinstateOffer = () => {
-    // setShowReinstateOfferModal(true);
     if (reinstatedOffer === null) {
       setReinstatedOffer(offerDiscussed.disscussedAmount);
     } else {
@@ -510,344 +508,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      {/* <Dialog
-        open={open}
-        onClose={onClose}
-        maxWidth="md"
-        fullWidth
-        className="on-call-details-dialog"
-      >
-        <DialogTitle>
-          <Stack className="on-call-details-header">
-            <Typography variant="h5" fontWeight="bold" color="white">
-              {leadDetails?.name}
-            </Typography>
-
-            <Stack
-              direction="row"
-              spacing={1}
-              className="on-call-details-header-content"
-            >
-              <Box className="on-call-details-header-stage">
-                <Typography variant="body2" color="#0e7e44">
-                  {funnelStageDetails?.name}
-                </Typography>
-              </Box>
-              <IconButton onClick={onClose} sx={{ color: "white" }}>
-                <CloseIcon />
-              </IconButton>
-            </Stack>
-          </Stack>
-        </DialogTitle>
-
-        <DialogContent>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            className="on-call-details-content"
-          >
-            <Box className="funnel-stage-checklists-container">
-              <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                Funnel Stage Checklist
-              </Typography>
-
-              <Box className="funnel-stage-checklists-items">
-                <Stack spacing={1}>
-                  {funnelStageDetails?.checklists.map((item, index) => (
-                    <FormControlLabel
-                      key={index}
-                      control={<Checkbox color="error" size="small" />}
-                      label={
-                        <Typography className="checklist-item-name">
-                          {item}
-                        </Typography>
-                      }
-                    />
-                  ))}
-                </Stack>
-              </Box>
-            </Box>
-            
-
-            <Box className="pricing-details-container">
-              <Stack direction="row" className="pricing-details-header">
-                <Typography variant="subtitle1" fontWeight="bold">
-                  Pricing Details
-                </Typography>
-                <Button
-                  variant="outlined"
-                  className="select-plan-button"
-                  onClick={() => setShowPlanModal(true)}
-                >
-                  Select Plan
-                </Button>
-              </Stack>
-
-              <Stack spacing={1.5}>
-                <Box className="box-style">
-                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                    Discussed plan:{" "}
-                    <strong>
-                      {plans.find(
-                        (plan) => plan.id === offerDiscussed?.disscussedPlanId
-                      )?.planName ?? "Nil"}
-                    </strong>
-                  </Typography>
-                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                    Discussed amount:{" "}
-                    <strong>₹{offerDiscussed?.disscussedAmount ?? 0}</strong>
-                  </Typography>
-                </Box>
-                <Typography variant="subtitle1" fontWeight="bold">
-                  Plan Details
-                </Typography>
-
-                <Box className="box-style">
-                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                    Plan name:{" "}
-                    <strong>{selectedPlan?.planName ?? "Nil"}</strong>
-                  </Typography>
-                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                    Duration:{" "}
-                    <strong>{selectedPlan?.planDuration ?? 0} months</strong>
-                  </Typography>
-                </Box>
-
-                <Box className="box-style">
-                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                    Actual amount:{" "}
-                    <strong>₹{selectedPlan?.actualAmount ?? 0}</strong>
-                  </Typography>
-                  <Typography sx={{ color: "grey.800", fontSize: "0.95rem" }}>
-                    Standard amount: -{selectedPlan?.standardDiscountPercentage}
-                    % <strong>₹{selectedPlan?.standardAmount ?? 0}</strong>
-                  </Typography>
-                </Box>
-
-                <Box className="box-style">
-                  <Box className="request-offer-box">
-                    <Button
-                      variant="contained"
-                      className="request-offer-button"
-                      disabled={!!requestedOffer}
-                      onClick={handleRequestOffer}
-                    >
-                      Request Offer
-                    </Button>
-                    {requestedOffer && (
-                      <Typography className="request-offer-price">
-                        {requestedOffer.discountPercentage}% off - ₹
-                        {requestedOffer.finalPrice}
-                      </Typography>
-                    )}
-                  </Box>
-                  <Button
-                    variant="outlined"
-                    onClick={handleOfferAccepted}
-                    className="offer-accepted-button"
-                  >
-                    Offer Accepted
-                  </Button>
-                </Box>
-              </Stack>
-            </Box>
-          </Stack>
-        </DialogContent>
-
-        <DialogContent>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            alignItems="stretch"
-          >
-            <Box className="next-follow-up-details">
-              <Box>
-                <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                  Next Follow-up
-                </Typography>
-
-                <Stack direction="row" spacing={2} mb={2}>
-                  <LocalizationProvider dateAdapter={AdapterDayjs}>
-                    <DatePicker
-                      label="Date"
-                      value={followUpDate}
-                      onChange={(newValue) => {
-                        if (newValue) {
-                          setFollowUpDate(newValue);
-                        }
-                      }}
-                      slotProps={{
-                        textField: {
-                          size: "small",
-                          fullWidth: true,
-                          InputLabelProps: {
-                            shrink: true,
-                          },
-                          InputProps: {
-                            inputComponent: CustomInputComponent,
-                          },
-                        },
-                      }}
-                    />
-                  </LocalizationProvider>
-
-                  <LocalizationProvider dateAdapter={AdapterDayjs}>
-                    <TimePicker
-                      label="Follow Up Time"
-                      value={followUpTime}
-                      onChange={(newValue) => {
-                        if (newValue) {
-                          setFollowUpTime(newValue);
-                        }
-                      }}
-                      slotProps={{
-                        textField: {
-                          size: "small",
-                          fullWidth: true,
-                          InputLabelProps: {
-                            shrink: true,
-                          },
-                        },
-                      }}
-                    />
-                  </LocalizationProvider>
-                </Stack>
-              </Box>
-
-              <Box
-                display="flex"
-                alignItems="center"
-                justifyContent="space-between"
-              >
-                <Typography fontWeight="medium" fontSize="0.95rem">
-                  Trial Class
-                </Typography>
-                <Switch
-                  checked={leadDetails?.trialClass}
-                  onChange={() =>
-                    setLeadDetails((prev) => {
-                      if (!prev) return prev;
-
-                      return {
-                        ...prev,
-                        trialClass: !prev.trialClass,
-                      };
-                    })
-                  }
-                  sx={{
-                    "& .MuiSwitch-switchBase.Mui-checked": {
-                      color: "green",
-                    },
-                    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
-                      backgroundColor: "green",
-                    },
-                  }}
-                />
-              </Box>
-            </Box>
-
-            <Box className="goodies-container">
-              <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                Included Goodies
-              </Typography>
-
-              <Stack spacing={0.5} alignItems="flex-start" flex={1}>
-                {goodies.map((item, idx) => (
-                  <Typography
-                    key={idx}
-                    sx={{ fontSize: "0.9rem", color: "grey.800" }}
-                  >
-                    {item.goodyName}
-                  </Typography>
-                ))}
-              </Stack>
-            </Box>
-          </Stack>
-
-          <Box width="100%" mt={2}>
-            <Stack direction="row" spacing={2} justifyContent="center">
-              <Button
-                variant={reinstatedOffer ? "contained" : "outlined"}
-                onClick={handleReinstateOffer}
-                className={
-                  reinstatedOffer
-                    ? "reinstated-button"
-                    : "reinstate-offer-button"
-                }
-              >
-                {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
-              </Button>
-
-              <TextField
-                select
-                label="Lost Reason"
-                variant="standard"
-                value={selectedLostReasonId || ""}
-                onChange={(e) => {
-                  const newReasonId = Number(e.target.value);
-                  setSelectedLostReasonId(newReasonId);
-                  if (newReasonId !== 6) {
-                    setOtherReasonText("");
-                  }
-                }}
-                sx={{ minWidth: 200 }}
-              >
-                {lostReasons.map((reason) => (
-                  <MenuItem key={reason.id} value={reason.id}>
-                    {reason.reason}
-                  </MenuItem>
-                ))}
-              </TextField>
-
-              {selectedLostReasonId === 6 && (
-                <TextField
-                  label="Please specify"
-                  variant="standard"
-                  value={otherReasonText}
-                  onChange={(e) => setOtherReasonText(e.target.value)}
-                  sx={{ mt: 2 }}
-                />
-              )}
-
-              <TextField
-                select
-                label="Move to"
-                variant="standard"
-                value={leadDetails?.currentStageId || ""}
-                onChange={(e) => {
-                  const newStageId = Number(e.target.value);
-                  setLeadDetails((prev) =>
-                    prev ? { ...prev, currentStageId: newStageId } : prev
-                  );
-                }}
-                sx={{ minWidth: 200 }}
-              >
-                {funnelStages
-                  .filter((stage) => {
-                    const currentStage = funnelStages.find(
-                      (s) => s.id === leadDetails?.currentStageId
-                    );
-                    return (
-                      stage.isActive &&
-                      stage.position >= (currentStage?.position || 0)
-                    );
-                  })
-                  .map((stage) => (
-                    <MenuItem key={stage.id} value={stage.id}>
-                      {stage.name}
-                    </MenuItem>
-                  ))}
-              </TextField>
-            </Stack>
-          </Box>
-        </DialogContent>
-
-        <DialogActions>
-          <Button variant="contained" color="error" onClick={handleSaveUpdates}>
-            Save Updates
-          </Button>
-        </DialogActions> */}
-
       <Dialog
         open={open}
         onClose={onClose}
@@ -855,171 +515,34 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         fullWidth
         className="on-call-details-dialog"
       >
-        <DialogTitle display="flex" justifyContent="flex-end">
-          <IconButton onClick={onClose} sx={{ color: "black", mr: 1 }}>
+        <DialogTitle>
+          <IconButton onClick={onClose} className="close-icon">
             <CloseIcon />
           </IconButton>
         </DialogTitle>
         <DialogContent sx={{ px: "1.5rem" }}>
           <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
-            {/* <Box
-              flex={1}
-              p={3}
-              bgcolor="#2EAD841A"
-              borderRadius={3}
-            >
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-                mb={2}
-              >
-                <Typography variant="h5" fontWeight="bold">
-                  {leadDetails?.name}
-                </Typography>
-              </Box>
-
-              <Typography variant="subtitle1" fontWeight="medium" mb={3}>
-                {funnelStageDetails?.name}
-              </Typography>
-
-              <Box mb={3}>
-                <Typography variant="h6" fontWeight="bold" mb={1}>
-                  Pricing Details
-                </Typography>
-                <Typography variant="body2" mb={0.5}>
-                  Discussed Plan:{" "}
-                  <strong>
-                    {plans.find(
-                      (plan) => plan.id === offerDiscussed?.disscussedPlanId
-                    )?.planName ?? "Nil"}
-                  </strong>
-                </Typography>
-                <Typography variant="body2">
-                  Discussed Amount:{" "}
-                  <strong>₹{offerDiscussed?.disscussedAmount ?? 0}</strong>
-                </Typography>
-              </Box>
-
-
-              <Box mb={3}>
-                <Typography variant="h6" fontWeight="bold" mb={1}>
-                  Plan Details
-                </Typography>
-                <Typography variant="body2" mb={0.5}>
-                  Plan Name: <strong>{selectedPlan?.planName ?? "Nil"}</strong>
-                </Typography>
-                <Typography variant="body2" mb={0.5}>
-                  Duration:{" "}
-                  <strong>{selectedPlan?.planDuration ?? 0} months</strong>
-                </Typography>
-                <Typography variant="body2">
-                  Actual Amount:{" "}
-                  <strong>₹{selectedPlan?.actualAmount ?? 0}</strong>
-                </Typography>
-              </Box>
-
-              <Stack spacing={2} mt={3}>
-                <Button
-                  variant="contained"
-                  fullWidth
-                  sx={{
-                    backgroundColor: "#E9F5EE",
-                    color: "#0E7E44",
-                    fontWeight: "bold",
-                  }}
-                  onClick={() => setShowPlanModal(true)}
-                >
-                  Select Plan
-                </Button>
-
-                <Button
-                  variant="contained"
-                  fullWidth
-                  sx={{
-                    backgroundColor: requestedOffer ? "grey.400" : "#E9F5EE",
-                    color: "#0E7E44",
-                    fontWeight: "bold",
-                  }}
-                  onClick={handleRequestOffer}
-                  disabled={!!requestedOffer}
-                >
-                  {requestedOffer ? "Offer Requested" : "Request Offer"}
-                </Button>
-
-                <Button
-                  variant="contained"
-                  fullWidth
-                  sx={{
-                    backgroundColor: "#E9F5EE",
-                    color: "#0E7E44",
-                    fontWeight: "bold",
-                  }}
-                  onClick={handleOfferAccepted}
-                >
-                  Offer Accepted
-                </Button>
-
-                <Button
-                  variant="outlined"
-                  fullWidth
-                  sx={{ borderColor: "#E9F5EE", color: "#E9F5EE" }}
-                  onClick={handleReinstateOffer}
-                >
-                  {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
-                </Button>
-              </Stack>
-            </Box> */}
-
-            <Box flex={1} borderRadius={3}>
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                flexDirection="column"
-                mb={2}
-              >
-                {/* <Box
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                > */}
+            <Box className="left-container">
+              <Box className="lead-detail-container">
                 <Typography variant="h5" fontWeight="500" fontSize="2.1rem">
                   {leadDetails?.name}
                 </Typography>
-                {/* </Box> */}
 
                 <Typography variant="h6" fontWeight="400">
                   Stage - {funnelStageDetails?.name}
                 </Typography>
               </Box>
 
-              <Box
-                p={3}
-                bgcolor="#2EAD841A"
-                borderRadius={3}
-                sx={{ boxShadow: "4px 4px 6px 0px #00000040" }}
-              >
-                <Box mb={2}>
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    mb={1}
-                  >
+              <Box className="pricing-details-container">
+                <Box className="previously-discussed-plan">
+                  <Box className="previously-discussed-plan-header">
                     <Typography variant="body1" fontWeight="bold">
                       Pricing Details
                     </Typography>
                     <Button
                       variant="contained"
                       size="small"
-                      sx={{
-                        backgroundColor: "#2EAD84",
-                        color: "#fff",
-                        border: "none",
-                        fontWeight: "500",
-                        textTransform: "none",
-                        boxShadow: "1px 1px 4px 1px #b1b1b1",
-                      }}
+                      className="select-plan-button"
                       onClick={() => setShowPlanModal(true)}
                     >
                       Select Plan
@@ -1028,21 +551,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   <Table sx={{ width: "56%" }}>
                     <TableBody>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Discussed Plan
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Discussed Plan</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                           }}
                         >
                           {plans.find(
@@ -1052,21 +565,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Discussed Amount :
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Discussed Amount :</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                           }}
                         >
                           ₹{offerDiscussed?.disscussedAmount ?? 0}
@@ -1084,42 +587,22 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   <Table sx={{ width: "70%" }}>
                     <TableBody>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Plan Name
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Plan Name</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                           }}
                         >
                           {selectedPlan?.planName ?? "Nil"}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Duration
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Duration</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                           }}
                         >
                           {selectedPlan?.planDuration ?? 0}{" "}
@@ -1127,42 +610,22 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Actual Price
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Actual Price</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                           }}
                         >
                           ₹ {selectedPlan?.actualAmount ?? 0}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Standard Discount
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Standard Discount</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                             color: "red",
                           }}
                         >
@@ -1170,21 +633,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          Standard Price
-                        </TableCell>
-                        <TableCell
-                          sx={{ borderBottom: "none", padding: "0.2rem" }}
-                        >
-                          :
-                        </TableCell>
+                        <TableCell>Standard Price</TableCell>
+                        <TableCell>:</TableCell>
                         <TableCell
                           sx={{
-                            borderBottom: "none",
                             fontWeight: "bold",
-                            padding: "0.2rem",
                           }}
                         >
                           ₹ {selectedPlan?.standardAmount ?? 0}
@@ -1194,18 +647,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   </Table>
                 </Box>
 
-                <Stack direction="row" mb={4} justifyContent="space-between">
+                <Stack className="action-buttons-container">
                   <Button
                     variant="outlined"
                     size="small"
-                    sx={{
-                      backgroundColor: "#FFFFFF",
-                      color: "#2EAD84",
-                      borderColor: "#2EAD84",
-                      fontWeight: "500",
-                      textTransform: "none",
-                      boxShadow: "1px 1px 4px #2EAD84",
-                    }}
                     onClick={handleRequestOffer}
                     disabled={!!requestedOffer}
                   >
@@ -1215,14 +660,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   <Button
                     variant="contained"
                     size="small"
-                    sx={{
-                      backgroundColor: "#2EAD84",
-                      color: "#fff",
-                      border: "none",
-                      fontWeight: "500",
-                      textTransform: "none",
-                      boxShadow: "1px 1px 4px 1px #b1b1b1",
-                    }}
                     onClick={handleOfferAccepted}
                   >
                     Accept Offer
@@ -1232,81 +669,25 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                 <Divider
                   orientation="horizontal"
                   flexItem
+                  className="divider"
                   sx={{
-                    borderWidth: "1px",
-                    borderColor: "transparent",
-                    alignSelf: "center",
+                    height: "0.063rem",
+                    width: "100%",
+                    mb: "1.25rem",
                     background:
                       "linear-gradient(to right, transparent, #ccc, transparent)",
-                    height: "1px",
-                    width: "100%",
-                    mb: 2.4,
                   }}
                 />
 
-                <Stack direction="row" spacing={1}>
+                <Stack className="action-stack">
                   <Button
                     variant="outlined"
                     size="small"
-                    sx={{
-                      backgroundColor: "#2EAD84",
-                      color: "#fff",
-                      border: "none",
-                      fontWeight: "500",
-                      textTransform: "none",
-                      fontSize: "0.7rem",
-                      boxShadow: "1px 1px 4px 1px #b1b1b1",
-                    }}
+                    className="reinstate-button"
                     onClick={handleReinstateOffer}
                   >
                     {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
                   </Button>
-
-                  {/* <TextField
-                    select
-                    label="Lost Reason"
-                    value={selectedLostReasonId || ""}
-                    onChange={(e) => {
-                      const newReasonId = Number(e.target.value);
-                      setSelectedLostReasonId(newReasonId);
-                      if (newReasonId !== 6) {
-                        setOtherReasonText("");
-                      }
-                    }}
-                    size="small"
-                    sx={{
-                      minWidth: 110,
-                      maxWidth: 110,
-                      "& .MuiOutlinedInput-root": {
-                        boxShadow: "1px 1px 4px 1px #b1b1b1",
-                        "& fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                        "&:hover fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                        "&.Mui-focused fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                      },
-                    }}
-                  >
-                    {lostReasons.map((reason) => (
-                      <MenuItem key={reason.id} value={reason.id}>
-                        {reason.reason}
-                      </MenuItem>
-                    ))}
-                  </TextField>
-
-                  {selectedLostReasonId === 6 && (
-                    <TextField
-                      label="Please specify"
-                      variant="standard"
-                      value={otherReasonText}
-                      onChange={(e) => setOtherReasonText(e.target.value)}
-                      sx={{ mt: 2 }}
-                    />
-                  )} */}
 
                   <TextField
                     select
@@ -1320,25 +701,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       }
                     }}
                     size="small"
-                    sx={{
-                      minWidth: 110,
-                      maxWidth: 110,
-                      "& .MuiOutlinedInput-root": {
-                        boxShadow: "1px 1px 4px 1px #b1b1b1",
-                        "& fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                        "&:hover fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                        "&.Mui-focused fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                      },
-                    }}
+                    className="lost-reason-select"
                   >
                     {lostReasons.map((reason) =>
-                      reason.id === 6 ? (
+                      reason.reason === "Other" ? (
                         <MenuItem
                           key={reason.id}
                           value={reason.id}
@@ -1353,11 +719,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                               onChange={(e) =>
                                 setOtherReasonText(e.target.value)
                               }
-                              sx={{
-                                width: 100,
-                                "& input": { fontSize: "0.8rem" },
-                              }}
-                              onClick={(e) => e.stopPropagation()} 
+                              className="other-reason-input"
+                              onClick={(e) => e.stopPropagation()}
                             />
                           </Box>
                         </MenuItem>
@@ -1380,22 +743,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       );
                     }}
                     size="small"
-                    sx={{
-                      minWidth: 110,
-                      maxWidth: 110,
-                      "& .MuiOutlinedInput-root": {
-                        boxShadow: "1px 1px 4px 1px #b1b1b1",
-                        "& fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                        "&:hover fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                        "&.Mui-focused fieldset": {
-                          borderColor: "#2EAD84",
-                        },
-                      },
-                    }}
+                    className="move-to-select"
                   >
                     {funnelStages
                       .filter((stage) => {
@@ -1419,118 +767,52 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             <Divider
               orientation="vertical"
               flexItem
+              className="divider"
               sx={{
-                borderWidth: "1px",
-                borderColor: "transparent",
-                alignSelf: "center",
+                height: "30rem",
+                width: "0.125rem",
                 background:
                   "linear-gradient(to bottom, transparent, #ccc, transparent)",
-                width: "2px",
-                height: "30rem",
               }}
             />
 
-            <Box flex={1}>
-              <Box
-                mb={2}
-                p={2}
-                bgcolor="#2EAD841A"
-                borderRadius={3}
-                sx={{
-                  boxShadow: "4px 4px 6px 0px #00000040",
-                }}
-              >
-                <Box display="flex" alignItems="center">
-                  <IconButton sx={{ color: "black", padding: 0 }}>
-                    <CheckBoxOutlinedIcon
-                      sx={{ fontSize: "1rem", fontWeight: "300" }}
-                    />
+            <Box className="right-container">
+              <Box className="checklist-container">
+                <Box className="checklist-header">
+                  <IconButton className="checklist-icon">
+                    <CheckBoxOutlinedIcon />
                   </IconButton>
-                  <Typography variant="body1" fontWeight="500" ml={1}>
+                  <Typography variant="body1" className="checklist-title">
                     Funnel Stage Checklist
                   </Typography>
                 </Box>
-                <Stack
-                  spacing={1}
-                  pl={2}
-                  mt={1}
-                  sx={{ height: 90, overflowY: "auto", overflowX: "hidden" }}
-                >
+                <Stack spacing={1} className="checklist-stack">
                   {funnelStageDetails?.checklists.map((item, idx) => (
                     <FormControlLabel
                       key={idx}
-                      control={
-                        <Checkbox
-                          size="small"
-                          sx={{
-                            padding: "2px",
-                            "& .MuiSvgIcon-root": { fontSize: 14 },
-                            "&.Mui-checked": {
-                              color: "#2EAD84",
-                            },
-                          }}
-                        />
-                      }
-                      label={
-                        <Typography
-                          variant="body2"
-                          sx={{ fontSize: "0.85rem", ml: 0.5 }}
-                        >
-                          {item}
-                        </Typography>
-                      }
-                      sx={{ alignItems: "center" }}
+                      control={<Checkbox size="small" />}
+                      label={<Typography variant="body2">{item}</Typography>}
                     />
                   ))}
                 </Stack>
               </Box>
 
-              <Box
-                mb={2}
-                p={2}
-                bgcolor="#2EAD841A"
-                borderRadius={3}
-                sx={{ boxShadow: "4px 4px 6px 0px #00000040" }}
-              >
-                <Box display="flex" alignItems="center">
-                  <img
-                    src={ReEngageIcon}
-                    style={{
-                      width: "1.2rem",
-                      height: "1.2rem",
-                      marginBottom: "1rem",
-                    }}
-                  />
-                  <Typography variant="body1" fontWeight="500" mb={2} ml={1}>
+              <Box className="engagement-container">
+                <Box className="engagement-header">
+                  <img src={ReEngageIcon} />
+                  <Typography variant="body1" className="engagement-title">
                     Engagement
                   </Typography>
                 </Box>
 
-                <Stack direction="row" spacing={2}>
-                  <Box flex={1}>
+                <Stack className="engagement-stack">
+                  <Box className="comments-section">
                     <TextField
                       multiline
                       placeholder="comments..."
                       minRows={5}
                       fullWidth
                       size="small"
-                      sx={{
-                        backgroundColor: "white",
-                        boxShadow: "1px 1px 6px 2px #00000040",
-                        borderColor: "none",
-                        borderRadius: "0.5rem",
-                        "& .MuiOutlinedInput-root": {
-                          "& fieldset": {
-                            borderColor: "transparent",
-                          },
-                          "&:hover fieldset": {
-                            borderColor: "transparent",
-                          },
-                          "&.Mui-focused fieldset": {
-                            borderColor: "transparent",
-                          },
-                        },
-                      }}
                       onClick={() => setOpenCommentsPopup(true)}
                     />
                   </Box>
@@ -1539,17 +821,15 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     orientation="vertical"
                     flexItem
                     sx={{
-                      borderWidth: "1px",
-                      borderColor: "transparent",
-                      alignSelf: "center",
-                      background:
-                        "linear-gradient(to bottom, transparent, #ccc, transparent)",
                       width: "1px",
                       height: "8.5rem",
+                      background:
+                        "linear-gradient(to bottom, transparent, #ccc, transparent)",
                     }}
+                    className="divider"
                   />
 
-                  <Stack direction="column" spacing={1.5} flex={1}>
+                  <Stack className="details-section-stack">
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <DatePicker
                         label="Date"
@@ -1568,20 +848,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             },
                             InputProps: {
                               inputComponent: CustomInputComponent,
-                            },
-                            sx: {
-                              "& .MuiOutlinedInput-root": {
-                                boxShadow: "1px 1px 4px 1px #b1b1b1",
-                                "& fieldset": {
-                                  borderColor: "#2EAD84",
-                                },
-                                "&:hover fieldset": {
-                                  borderColor: "#2EAD84",
-                                },
-                                "&.Mui-focused fieldset": {
-                                  borderColor: "#2EAD84",
-                                },
-                              },
                             },
                           },
                         }}
@@ -1604,33 +870,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             InputLabelProps: {
                               shrink: true,
                             },
-                            sx: {
-                              "& .MuiOutlinedInput-root": {
-                                boxShadow: "1px 1px 4px 1px #b1b1b1",
-                                "& fieldset": {
-                                  borderColor: "#2EAD84",
-                                },
-                                "&:hover fieldset": {
-                                  borderColor: "#2EAD84",
-                                },
-                                "&.Mui-focused fieldset": {
-                                  borderColor: "#2EAD84",
-                                },
-                              },
-                            },
                           },
                         }}
                       />
                     </LocalizationProvider>
 
-                    <Box
-                      display="flex"
-                      alignItems="center"
-                      justifyContent="space-between"
-                    >
-                      <Typography fontWeight="400" fontSize="1rem" ml={0.5}>
-                        Trial Class
-                      </Typography>
+                    <Box className="trial-class-toggle">
+                      <Typography className="label">Trial Class</Typography>
                       <Switch
                         checked={leadDetails?.trialClass}
                         onChange={() =>
@@ -1643,64 +889,28 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             };
                           })
                         }
-                        sx={{
-                          "& .MuiSwitch-switchBase.Mui-checked": {
-                            color: "#2EAD84",
-                          },
-                          "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
-                            {
-                              backgroundColor: "#2EAD84",
-                            },
-                        }}
                       />
                     </Box>
                   </Stack>
                 </Stack>
               </Box>
 
-              <Box
-                mb={2}
-                p={2}
-                bgcolor="#2EAD841A"
-                borderRadius={3}
-                sx={{
-                  boxShadow: "4px 4px 6px 0px #00000040",
-                }}
-              >
-                <Box display="flex" alignItems="center" mb={1}>
-                  <img
-                    src={GoodiesIcon}
-                    style={{
-                      width: "1.2rem",
-                      height: "1.2rem",
-                    }}
-                  />
-                  <Typography variant="body1" fontWeight="500" ml={1}>
+              <Box className="goodies-container">
+                <Box
+                  display="flex"
+                  alignItems="center"
+                  mb={1}
+                  className="goodies-header"
+                >
+                  <img src={GoodiesIcon} />
+                  <Typography variant="body1" className="title">
                     Available Goodies
                   </Typography>
                 </Box>
 
-                <Stack
-                  spacing={0.5}
-                  component="ul"
-                  sx={{
-                    paddingLeft: 5,
-                    margin: 0,
-                    height: 87,
-                    overflowY: "auto",
-                    overflowX: "hidden",
-                  }}
-                >
+                <Stack spacing={0.5} component="ul" className="goody-list">
                   {goodies.map((item, idx) => (
-                    <Typography
-                      key={idx}
-                      component="li"
-                      sx={{
-                        fontSize: "0.9rem",
-                        color: "grey.800",
-                        listStyleType: "disc",
-                      }}
-                    >
+                    <Typography key={idx} component="li">
                       {item.goodyName}
                     </Typography>
                   ))}
@@ -1710,19 +920,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           </Stack>
         </DialogContent>
 
-        <DialogActions sx={{ justifyContent: "right" }}>
-          <Button
-            variant="contained"
-            sx={{
-              backgroundColor: "#2EAD84",
-              color: "#fff",
-              border: "none",
-              fontWeight: "500",
-              textTransform: "none",
-              boxShadow: "1px 1px 4px 1px #b1b1b1",
-            }}
-            onClick={handleSaveUpdates}
-          >
+        <DialogActions>
+          <Button variant="contained" onClick={handleSaveUpdates}>
             Save Updates
           </Button>
         </DialogActions>
@@ -1735,16 +934,12 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fullWidth
         >
           <DialogTitle>
-            <Box
-              display="flex"
-              alignItems="center"
-              justifyContent="space-between"
-            >
+            <Box className="dialog-title-container">
               <Typography variant="h6">Available Plans</Typography>
 
               <IconButton
                 onClick={() => setShowPlanModal(false)}
-                sx={{ color: "black" }}
+                className="close-button"
               >
                 <CloseIcon />
               </IconButton>
@@ -1756,195 +951,42 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               {plans.map((plan, idx) => {
                 const isSelected = plan.planName === selectedPlan?.planName;
                 return (
-                  // <Card
-                  //   key={idx}
-                  //   onClick={() => setSelectedPlan(plan)}
-                  //   sx={{
-                  //     border: `0.125rem solid ${isSelected ? "#2EAD84" : "#ddd"}`,
-                  //     backgroundColor: "white",
-                  //     "&:hover": {
-                  //       // border: "0.125rem solid #2EAD84",
-                  //       boxShadow: "1px 1px 6px #2EAD84",
-                  //     },
-                  //   }}
-                  //   className="plan-card"
-                  // >
-                  //   <Stack
-                  //     direction="row"
-                  //     justifyContent="space-between"
-                  //     alignItems="flex-start"
-                  //   >
-                  //     <Box flex={1}>
-                  //       <Box
-                  //         display={"flex"}
-                  //         alignItems="center"
-                  //         justifyContent={"space-between"}
-                  //         mb={1}
-                  //       >
-                  //         <Typography
-                  //           variant="subtitle1"
-                  //           fontWeight="bold"
-                  //           mb={1}
-                  //         >
-                  //           {plan.planName}
-                  //         </Typography>
-
-                  //         <Box
-                  //           sx={{
-                  //             whiteSpace: "nowrap",
-                  //           }}
-                  //           className="plan-duration"
-                  //         >
-                  //           {plan.planDuration} months
-                  //         </Box>
-                  //       </Box>
-
-                  //       <Box
-                  //         display="flex"
-                  //         justifyContent="space-between"
-                  //         alignItems="center"
-                  //       >
-                  //         <Box>
-                  //           <Typography
-                  //             sx={{ fontSize: "0.875rem", color: "grey.700" }}
-                  //           >
-                  //             Actual:{" "}
-                  //             <strong style={{ color: "black" }}>
-                  //               ₹{plan.actualAmount}
-                  //             </strong>
-                  //           </Typography>
-                  //           <Typography
-                  //             sx={{ fontSize: "0.875rem", color: "grey.700" }}
-                  //           >
-                  //             Standard:{" "}
-                  //             <strong style={{ color: "black" }}>
-                  //               ₹{plan.standardAmount}
-                  //             </strong>
-                  //           </Typography>
-                  //         </Box>
-                  //         <Box textAlign={"right"}>
-                  //           <Typography
-                  //             sx={{ fontSize: "0.875rem", color: "grey.700" }}
-                  //           >
-                  //             Discount:{" "}
-                  //             <strong style={{ color: "black" }}>
-                  //               {plan.standardDiscountPercentage} %
-                  //             </strong>
-                  //           </Typography>
-                  //           <Typography
-                  //             sx={{ fontSize: "0.875rem", color: "grey.700" }}
-                  //           >
-                  //             {plan.maxDiscountPercentage &&
-                  //             plan.minDiscountPercentage ? (
-                  //               <>
-                  //                 Range{" "}
-                  //                 <strong style={{ color: "black" }}>{plan.minDiscountPercentage} %</strong>{" "}
-                  //                 -{" "}
-                  //                 <strong style={{ color: "black" }}>{plan.maxDiscountPercentage} %</strong>
-                  //               </>
-                  //             ) : (
-                  //               ""
-                  //             )}
-                  //           </Typography>
-                  //         </Box>
-                  //       </Box>
-                  //     </Box>
-                  //   </Stack>
-                  // </Card>
-
                   <Card
                     key={idx}
                     onClick={() => setSelectedPlan(plan)}
-                    sx={{
-                      border: `2px solid ${isSelected ? "#2EAD84" : "#ddd"}`,
-                      borderRadius: "12px",
-                      backgroundColor: "white",
-                      boxShadow: isSelected
-                        ? "0px 0px 6pxrgb(201, 201, 201)"
-                        : "none",
-                      // transition: "box-shadow 0.3s ease, border 0.3s ease",
-                      "&:hover": {
-                        boxShadow: "0px 0px 6px #2EAD84",
-                        border: "1px solid #2ead84",
-                      },
-                      px: 2,
-                      py: 1,
-                      cursor: "pointer",
-                    }}
+                    className={`plan-card ${isSelected ? "selected" : ""}`}
                   >
-                    <Stack spacing={1}>
-                      {/* Top: Plan Name */}
-                      <Typography
-                        variant="subtitle1"
-                        fontWeight="bold"
-                        // textAlign="center"
-                      >
+                    <Stack spacing={1} className="plan-details">
+                      <Typography variant="subtitle1">
                         {plan.planName}
                       </Typography>
 
-                      {/* First Row: Price label & Duration */}
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                      >
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "grey.900", fontWeight: "500" }}
-                        >
-                          Price
-                        </Typography>
+                      <Stack>
+                        <Typography variant="body2">Price</Typography>
                         <Typography variant="body2">
-                          <span
-                            style={{ color: "grey.800", fontWeight: "400" }}
-                          >
-                            Duration:{" "}
-                          </span>
-                          <span
-                            style={{ color: "grey.900", fontWeight: "500" }}
-                          >
+                          <span className="light-label">Duration: </span>
+                          <span className="strong-label">
                             {plan.planDuration} Month
                             {plan.planDuration > 1 ? "s" : ""}
                           </span>
                         </Typography>
                       </Stack>
 
-                      {/* Second Row: Prices & Range */}
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                      >
+                      <Stack>
                         <Box>
-                          <Typography
-                            variant="body2"
-                            sx={{ color: "grey.700" }}
-                          >
-                            <span
-                              style={{
-                                textDecoration: "line-through",
-                                color: "#aaa",
-                              }}
-                            >
+                          <Typography variant="body2">
+                            <span className="strikethrough">
                               ₹{plan.actualAmount}
                             </span>{" "}
-                            <span
-                              style={{ color: "grey.900", fontWeight: "500" }}
-                            >
+                            <span className="strong-label">
                               ₹{plan.standardAmount}
                             </span>
                           </Typography>
                         </Box>
                         <Box>
                           <Typography variant="body2">
-                            <span
-                              style={{ color: "grey.800", fontWeight: "400" }}
-                            >
-                              Range:{" "}
-                            </span>
-                            <span
-                              style={{ color: "grey.900", fontWeight: "500" }}
-                            >
+                            <span className="light-label">Range: </span>
+                            <span className="strong-label">
                               {plan.minDiscountPercentage}% -{" "}
                               {plan.maxDiscountPercentage}%
                             </span>

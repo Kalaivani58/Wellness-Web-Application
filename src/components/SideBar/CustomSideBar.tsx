@@ -90,24 +90,27 @@ const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-  const handleItemClick = (label: string, onClick: () => void, isSubItem: boolean = false) => {
+  const handleItemClick = (
+    label: string,
+    onClick: () => void,
+    isSubItem: boolean = false
+  ) => {
     if (isSubItem) {
-      // When a submenu item is clicked, activate both the submenu item and its parent
       setActiveSubItem(label);
-      // Find the parent item and set it as active
-      const parentItem = items.find(item => 
-        item.subItems && item.subItems.some(subItem => subItem.label === label)
+      setActiveItem(null);
+
+      const parentItem = items.find(
+        (item) =>
+          item.subItems &&
+          item.subItems.some((subItem) => subItem.label === label)
       );
       if (parentItem) {
-        setActiveItem(parentItem.label);
-        // Ensure the parent menu is expanded
-        setOpenItems(prev => ({
+        setOpenItems((prev) => ({
           ...prev,
-          [parentItem.label]: true
+          [parentItem.label]: true,
         }));
       }
     } else {
-      // For main menu items without submenus
       setActiveItem(label);
       setActiveSubItem(null);
     }
@@ -151,7 +154,6 @@ const Sidebar: React.FC<SidebarProps> = ({
     setOpenLogoutDialog(false);
   };
 
-  // Helper function to get the appropriate icon for menu items
   const getIconForMenuItem = (label: string) => {
     switch (label.toLowerCase()) {
       case "dashboard":
@@ -169,22 +171,24 @@ const Sidebar: React.FC<SidebarProps> = ({
     }
   };
 
+  const hasActiveSubmenu = (item: MainItem): boolean => {
+    return !!(
+      item.subItems &&
+      activeSubItem &&
+      item.subItems.some((subItem) => subItem.label === activeSubItem)
+    );
+  };
+
   return (
-    <div>
+    <Box>
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <div className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
-        <Box className="sidebar-header">
-          <Typography variant="h6" className="business-name">
-            SS BUSINESS ENTITY
-          </Typography>
-        </Box>
-
-        <div className="search-container">
+      <Box className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
+        <Box className="search-container">
           <TextField
             fullWidth
             placeholder="Search"
@@ -192,87 +196,102 @@ const Sidebar: React.FC<SidebarProps> = ({
             size="small"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search fontSize="small" />
-                </InputAdornment>
-              ),
-              className: "search-input",
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search fontSize="small" />
+                  </InputAdornment>
+                ),
+                className: "search-input",
+              },
             }}
           />
-        </div>
+        </Box>
 
         <Typography variant="subtitle2" className="menu-category">
           MAIN MENU
         </Typography>
 
         <List className="menu-list">
-          {items.map((item) => (
-            <div key={item.label}>
-              <ListItem
-                component="div"
-                onClick={(e) => {
-                  if (item.subItems) {
-                    handleToggle(item.label);
-                    e.stopPropagation();
-                  } else if (item.onClick) {
-                    handleItemClick(item.label, item.onClick);
-                  }
-                }}
-                className={`menu-item ${
-                  (activeItem === item.label || 
-                   (item.subItems && item.subItems.some(subItem => subItem.label === activeSubItem))) 
-                  ? "active" : ""
-                }`}
-              >
-                <ListItemIcon className="menu-item-icon">
-                  {item.icon || getIconForMenuItem(item.label)}
-                </ListItemIcon>
-                <ListItemText primary={item.label} className="menu-item-text" />
-                {item.subItems && (
-                  <IconButton
-                    edge="end"
-                    onClick={(e) => {
+          {items.map((item) => {
+            const isParentOfActiveSubmenu = hasActiveSubmenu(item);
+
+            return (
+              <Box key={item.label}>
+                <ListItem
+                  component={Box}
+                  onClick={(e) => {
+                    if (item.subItems) {
                       handleToggle(item.label);
                       e.stopPropagation();
-                    }}
-                    className="menu-item-toggle"
-                  >
-                    {openItems[item.label] ? <ExpandLess /> : <ExpandMore />}
-                  </IconButton>
-                )}
-              </ListItem>
-              {item.subItems && (
-                <Collapse
-                  in={openItems[item.label]}
-                  timeout="auto"
-                  unmountOnExit
+                    } else if (item.onClick) {
+                      handleItemClick(item.label, item.onClick);
+                    }
+                  }}
+                  className={`menu-item ${
+                    activeItem === item.label
+                      ? "active"
+                      : isParentOfActiveSubmenu
+                      ? "has-active-submenu"
+                      : ""
+                  }`}
                 >
-                  <List component="div" className="submenu-item-list">
-                    {item.subItems.map((subItem) => (
-                      <ListItem
-                        component="div"
-                        key={subItem.label}
-                        onClick={() =>
-                          handleItemClick(subItem.label, subItem.onClick, true)
-                        }
-                        className={`submenu-item ${
-                          activeSubItem === subItem.label ? "active" : ""
-                        }`}
-                      >
-                        <div className="submenu-indicator"></div>
-                        <ListItemText
-                          primary={subItem.label}
-                          className="submenu-item-text"
-                        />
-                      </ListItem>
-                    ))}
-                  </List>
-                </Collapse>
-              )}
-            </div>
-          ))}
+                  <ListItemIcon className="menu-item-icon">
+                    {item.icon || getIconForMenuItem(item.label)}
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={item.label}
+                    className="menu-item-text"
+                  />
+                  {item.subItems && (
+                    <IconButton
+                      edge="end"
+                      onClick={(e) => {
+                        handleToggle(item.label);
+                        e.stopPropagation();
+                      }}
+                      className="menu-item-toggle"
+                    >
+                      {openItems[item.label] ? <ExpandLess /> : <ExpandMore />}
+                    </IconButton>
+                  )}
+                </ListItem>
+                {item.subItems && (
+                  <Collapse
+                    in={openItems[item.label]}
+                    timeout="auto"
+                    unmountOnExit
+                  >
+                    <List component={Box} className="submenu-item-list">
+                      {item.subItems.map((subItem) => (
+                        <ListItem
+                          component={Box}
+                          key={subItem.label}
+                          onClick={() =>
+                            handleItemClick(
+                              subItem.label,
+                              subItem.onClick,
+                              true
+                            )
+                          }
+                          className={`submenu-item ${
+                            activeSubItem === subItem.label ? "active" : ""
+                          }`}
+                        >
+                          <Box className="submenu-indicator" />
+                          <ListItemText
+                            primary={subItem.label}
+                            className="submenu-item-text"
+                          />
+                        </ListItem>
+                      ))}
+                    </List>
+                  </Collapse>
+                )}
+              </Box>
+            );
+          })}
         </List>
 
         <Button
@@ -283,7 +302,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         >
           Logout
         </Button>
-      </div>
+      </Box>
 
       <Dialog
         open={openLogoutDialog}
@@ -306,14 +325,14 @@ const Sidebar: React.FC<SidebarProps> = ({
           </Button>
           <Button
             onClick={handleConfirmLogout}
-            sx={{backgroundColor:"#dc362e"}}
+            sx={{ backgroundColor: "#dc362e" }}
             variant="contained"
           >
             Logout
           </Button>
         </DialogActions>
       </Dialog>
-    </div>
+    </Box>
   );
 };
 
