@@ -34,7 +34,7 @@ import PhoneIcon from "@mui/icons-material/Phone";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import MessageIcon from "@mui/icons-material/Message";
-import OnCallDetails from "../OnCallDetails/OnCallDetails";
+import OnCallDetails from "./OnCallDetails/OnCallDetails";
 import TotalLostCustomersCard from "./TotalCustomersCard/TotalCustomersCard";
 import TotalLeadsSummaryCard from "./TotalLeadsSummaryCard/TotalLeadsSummaryCard";
 import ConversionRateCard from "./ConversionRateCard/ConversionRateCard";
@@ -435,9 +435,7 @@ const PrepaymentManagement = () => {
       </Box>
 
       <Box className="metrics-container">
-        <Box
-          className="metrics-row-one"
-        >
+        <Box className="metrics-row-one">
           <TotalLostCustomersCard />
 
           <TotalLeadsSummaryCard />
@@ -445,9 +443,7 @@ const PrepaymentManagement = () => {
           <ConversionRateCard />
         </Box>
 
-        <Box
-          className="metrics-row-two"
-        >
+        <Box className="metrics-row-two">
           <CallMetricsCard />
 
           <MonthlyTargetPerformanceCard />

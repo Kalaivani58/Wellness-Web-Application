@@ -12,7 +12,6 @@ import {
   TableCell,
   TableBody,
   TableContainer,
-  Paper,
   IconButton,
   InputAdornment,
   TextField,
@@ -24,7 +23,8 @@ import {
   Autocomplete,
   ListItemText,
 } from "@mui/material";
-import { Phone, Close } from "@mui/icons-material";
+import { WhatsApp, Close } from "@mui/icons-material";
+import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 import {
   BarChart,
   Bar,
@@ -36,6 +36,10 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import PhoneIcon from "@mui/icons-material/Phone";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import MessageIcon from "@mui/icons-material/Message";
 import CountUp from "react-countup";
 import "./LostLeads.scss";
 import { apiGet, apiPost } from "../../../../services/ApiServices";
@@ -43,9 +47,8 @@ import * as API from "../../../../constants/api";
 import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-// import { useNavigate } from "react-router-dom";
 import searchGif from "../../../../assets/media/gif/search.gif";
-// import { convertToTimestamp } from "../../../../utils/timeutils";
+import OnCallDetails from "./OnCallDetails/LostOnCallDetails";
 
 interface Branch {
   branch_id: number;
@@ -61,43 +64,6 @@ interface SelectedFilters {
   entity: number | undefined;
   branch: number[];
 }
-
-// interface LostLead {
-//   id: number;
-//   source: { id: number; name: string } | null;
-//   center: string;
-//   name: string;
-//   appDownloaded: boolean;
-//   phoneNumber: string;
-//   lostStage: string;
-//   reason: string;
-//   branchId: number;
-// }
-
-// interface LostLeadResponse {
-//   total: number;
-//   page: number;
-//   pageSize: number;
-//   leads: LostLead[];
-//   stageCounts: Record<string, number>;
-// }
-
-// interface StatsData {
-//   total_lost_customers: number;
-//   recovery_success_rate: number;
-//   stage_wise_loss: {
-//     name: string;
-//     value: number;
-//   }[];
-//   reason_breakdown: {
-//     name: string;
-//     value: number;
-//   }[];
-//   reengagement_attempts: {
-//     name: string;
-//     value: number;
-//   }[];
-// }
 
 interface Lead {
   id: number;
@@ -164,11 +130,13 @@ const CustomPieTooltip = ({ active, payload }) => {
 const COLORS = ["#f8a0a0", "#f57c7c", "#dc362e"];
 
 const LostLeadsManagement = () => {
-  //   const [lostLeads, setLostLeads] = useState<LostLead[]>([]);
-
   const [leads, setLeads] = useState<Lead[]>([]);
   const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
-
+  const [selectedLeadIdForActions, setSelectedLeadIdForActions] = useState<
+    number | null
+  >(null);
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+  const [selectedLeadId, setSelectedLeadId] = useState<number | null>(null);
   const [totalLeads, setTotalLeads] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(10);
@@ -176,7 +144,6 @@ const LostLeadsManagement = () => {
   const [debouncedSearch] = useDebounce(searchQuery, 500);
   const isFirstRender = useRef(true);
   const { userRole } = useUserContext();
-  // const [statsData, setStatsData] = useState<StatsData | null>(null);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [entities, setEntities] = useState<Entity[]>([]);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
@@ -194,8 +161,6 @@ const LostLeadsManagement = () => {
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-
-  //   const navigate = useNavigate();
 
   const months = [
     "January",
@@ -264,13 +229,10 @@ const LostLeadsManagement = () => {
     }
   }, [selectedFilters.entity, selectedFilters.branch, userRole]);
 
-  const handlePageChange = (
-    event: React.ChangeEvent<unknown>,
-    value: number
-  ) => {
-    setCurrentPage(value);
+  const handlePageChange = (newPage: number) => {
+    setCurrentPage(newPage);
     fetchLeads({
-      page: value,
+      page: newPage,
       searchQuery: debouncedSearch,
       branchId: selectedFilters.branch,
       entityId: selectedFilters.entity,
@@ -362,52 +324,6 @@ const LostLeadsManagement = () => {
       });
   };
 
-  //   const fetchLostLeads = ({
-  //     page = 1,
-  //     pageSize = 10,
-  //     searchQuery,
-  //     branchId = selectedFilters.branch,
-  //     entityId = selectedFilters.entity,
-  //   }: {
-  //     page?: number;
-  //     pageSize?: number;
-  //     searchQuery?: string;
-  //     branchId?: number[];
-  //     entityId?: number;
-  //   }) => {
-  //     const requestBody = {
-  //       page,
-  //       pageSize,
-  //       ...(searchQuery && { searchQuery }),
-  //       ...(branchId && { branchId }),
-  //       ...(entityId && { entityId }),
-  //     };
-
-  //     apiPost(API.GET_LOST_LEADS, requestBody)
-  //       .then((response) => {
-  //         const statusCode: number = response?.status?.code;
-  //         const message: string = response?.status?.message;
-
-  //         if (statusCode === 1000) {
-  //           const data: LostLeadResponse = response?.data;
-  //           setLostLeads(data?.leads || []);
-  //           setTotalLeads(data?.total || 0);
-  //         } else {
-  //           setLostLeads([]);
-  //           setTotalLeads(0);
-  //           showAlert(message, "error");
-  //         }
-  //       })
-  //       .catch(() => {
-  //         setLostLeads([]);
-  //         setTotalLeads(0);
-  //         showAlert(
-  //           "Error occurred while fetching lost leads. Please try again.",
-  //           "error"
-  //         );
-  //       });
-  //   };
-
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
       searchQuery
@@ -473,48 +389,13 @@ const LostLeadsManagement = () => {
       });
   };
 
-  // const fetchStatsData = () => {
-  //   const url = `${API.GET_LOST_LEADS_STATS}?month=${selectedMonth}&year=${selectedYear}`;
-
-  //   apiGet(url)
-  //     .then((response) => {
-  //       const statusCode = response?.status?.code;
-  //       const message = response?.status?.message;
-
-  //       if (statusCode === 1000) {
-  //         const data = response?.data?.stats;
-  //         setStatsData(data);
-  //       } else {
-  //         setStatsData(null);
-  //         showAlert(message, "error");
-  //       }
-  //     })
-  //     .catch(() => {
-  //       setStatsData(null);
-  //       showAlert(
-  //         "Error occurred while fetching lost leads stats. Please try again.",
-  //         "error"
-  //       );
-  //     });
-  // };
-
-  // const handleEntityChange = (entityId: number) => {
-  //   setSelectedFilters((prev) => ({
-  //     ...prev,
-  //     entity: entityId,
-  //   }));
-  // };
-
-  // const handleBranchChange = (branchId: number) => {
-  //   setSelectedFilters((prev) => ({
-  //     ...prev,
-  //     branch: [branchId],
-  //   }));
-  // };
-
-  //   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-  //     setSearchQuery(event.target.value);
-  //   };
+  const handleNewLeadCreate = () => {
+    fetchFunnelStages();
+    fetchEntities();
+    fetchBranches();
+    setSearchQuery("");
+    fetchLeads({});
+  };
 
   const handleReengage = (leadId: number) => {
     console.log("Reengaging lead with ID:", leadId);
@@ -613,12 +494,6 @@ const LostLeadsManagement = () => {
     const selectedMonthNumber = getMonthNumber(selectedMonth);
 
     const url = API.GET_STAGE_WISE_LOSS(selectedMonthNumber, selectedYear);
-
-    console.log("Fetching Stage-Wise Loss Data...");
-    console.log("Selected Month Number:", selectedMonthNumber);
-    console.log("Selected Year:", selectedYear);
-    console.log("API URL:", url);
-
     apiGet(url)
       .then((response) => {
         console.log("Stage-wise loss API full response:", response);
@@ -684,49 +559,6 @@ const LostLeadsManagement = () => {
           Lost Leads Management
         </Typography>
         <Box className="filters">
-          {/* {userRole === "superadmin" && (
-            <FormControl className="filter-control">
-              <Select
-                variant="outlined"
-                className="filter-dropdown"
-                IconComponent={ArrowDropDown}
-                value={selectedFilters.entity || ""}
-                displayEmpty
-                onChange={(e) => handleEntityChange(e.target.value as number)}
-              >
-                <MenuItem value="" disabled>
-                  Entity
-                </MenuItem>
-                {entities.map((entity) => (
-                  <MenuItem key={entity.entity_id} value={entity.entity_id}>
-                    {entity.entity_name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          )}
-          <FormControl className="filter-control">
-            <Select
-              variant="outlined"
-              className="filter-dropdown"
-              IconComponent={ArrowDropDown}
-              value={
-                selectedFilters.branch.length ? selectedFilters.branch[0] : ""
-              }
-              displayEmpty
-              onChange={(e) => handleBranchChange(e.target.value as number)}
-            >
-              <MenuItem value="" disabled>
-                Branch
-              </MenuItem>
-              {branches.map((branch) => (
-                <MenuItem key={branch.branch_id} value={branch.branch_id}>
-                  {branch.name}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl> */}
-
           {userRole === "superadmin" && (
             <Box sx={{ width: "17rem" }}>
               <Autocomplete
@@ -975,7 +807,7 @@ const LostLeadsManagement = () => {
         </Box>
       </Box>
 
-      <Box mt={4} />
+      {/* <Box mt={4} />
 
       <Box className="filters">
         <TextField
@@ -1029,7 +861,6 @@ const LostLeadsManagement = () => {
                       (branch) => branch.branch_id === lead.branchId
                     )?.name || "N/A"}
                   </TableCell>
-                  {/* <TableCell>{lead.name}</TableCell> */}
                   <TableCell>
                     <Box className="lead-name-cell">
                       <Tooltip
@@ -1056,14 +887,6 @@ const LostLeadsManagement = () => {
                       </Box>
                     </Box>
                   </TableCell>
-                  {/* <TableCell>
-                    <Box className="app-status">
-                      <CheckCircleOutline
-                        color={lead.appDownloaded ? "primary" : "disabled"}
-                        fontSize="small"
-                      />
-                    </Box>
-                  </TableCell> */}
                   <TableCell>
                     <Tooltip title={lead.phoneNumber}>
                       <IconButton size="small" className="contact-button">
@@ -1096,17 +919,259 @@ const LostLeadsManagement = () => {
             )}
           </TableBody>
         </Table>
-      </TableContainer>
+      </TableContainer> */}
 
-      {totalLeads > 0 && (
-        <Box display="flex" justifyContent="center" mt={3}>
-          <Pagination
-            count={Math.ceil(totalLeads / pageSize)}
-            page={currentPage}
-            onChange={handlePageChange}
-            color="primary"
-          />
+      <Box className="main-container">
+        <Box className="filter-container">
+          <Box className="filters">
+            <TextField
+              variant="outlined"
+              size="small"
+              placeholder="Search lead..."
+              autoComplete="off"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <img
+                        src={searchGif}
+                        alt="search"
+                        className="search-icon"
+                      />
+                    </InputAdornment>
+                  ),
+                  endAdornment: searchQuery && (
+                    <InputAdornment position="end">
+                      <IconButton onClick={() => setSearchQuery("")}>
+                        <Close />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                  sx: { borderRadius: 1 },
+                },
+              }}
+              className="search-bar"
+            />
+          </Box>
         </Box>
+
+        <TableContainer className="table-container">
+          <Table>
+            <TableHead>
+              <TableRow className="headers-row">
+                <TableCell className="indicator-cell" />
+                <TableCell className="indicator-cell" />
+                <TableCell>Source</TableCell>
+                <TableCell>Center</TableCell>
+                <TableCell>Lead</TableCell>
+                <TableCell>Follow-up</TableCell>
+                <TableCell className="contact-cell">Contact</TableCell>
+                <TableCell>Lost Stage</TableCell>
+                <TableCell>Lost Reason</TableCell>
+              </TableRow>
+            </TableHead>
+
+            <TableBody>
+              {leads.length > 0 ? (
+                leads.map((lead) => (
+                  <TableRow key={lead.id}>
+                    <TableCell className="indicator-cell">
+                      <Tooltip
+                        placement="top"
+                        title={
+                          lead.appDownloaded
+                            ? "App downloaded"
+                            : "App not downloaded"
+                        }
+                        arrow
+                      >
+                        {lead.appDownloaded ? (
+                          <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
+                        ) : (
+                          <input type="radio" />
+                        )}
+                      </Tooltip>
+                    </TableCell>
+                    <TableCell className="indicator-cell">
+                      <Tooltip
+                        placement="top"
+                        title={
+                          lead.appDownloaded
+                            ? "App downloaded"
+                            : "App not downloaded"
+                        }
+                        arrow
+                      >
+                        {lead.appDownloaded ? (
+                          <input type="radio" />
+                        ) : (
+                          <WhatsApp
+                            sx={{
+                              color: "green",
+                              fontSize: "0.9rem",
+                              margin: "3px 3px 0px 5px",
+                            }}
+                          />
+                        )}
+                      </Tooltip>
+                    </TableCell>
+
+                    <TableCell>{lead.source?.name}</TableCell>
+
+                    <TableCell>
+                      {branches.find(
+                        (branch) => branch.branch_id === lead.branchId
+                      )?.name || "N/A"}
+                    </TableCell>
+
+                    <TableCell>{lead.name}</TableCell>
+
+                    <TableCell>
+                      {lead.followUp && typeof lead.followUp === "number"
+                        ? (() => {
+                            const { date, time } = parseAndFormatUTCDateTime(
+                              lead.followUp
+                            );
+                            const [hourStr, minute] = time.split(":");
+                            let hour = parseInt(hourStr, 10);
+                            const ampm = hour >= 12 ? "PM" : "AM";
+                            hour = hour % 12 || 12;
+                            const formattedHour = String(hour).padStart(2, "0");
+                            return (
+                              <>
+                                {date}
+                                <br />
+                                {formattedHour}:{minute} {ampm}
+                              </>
+                            );
+                          })()
+                        : "N/A"}
+                    </TableCell>
+
+                    <TableCell
+                      className="contact-cell"
+                      sx={{ position: "relative" }}
+                    >
+                      <Box className="contact-wrapper">
+                        <IconButton
+                          className="contact-button"
+                          onClick={() => {
+                            if (selectedLeadIdForActions === lead.id) {
+                              setSelectedLeadIdForActions(null);
+                            } else {
+                              setSelectedLeadIdForActions(lead.id);
+                            }
+                            setSelectedLeadId(lead.id);
+                          }}
+                          sx={{
+                            backgroundColor: "red",
+                            color: "#fff",
+                            "&:hover": {
+                              backgroundColor: "grey",
+                            },
+                          }}
+                        >
+                          <PhoneIcon className="contact-icon" />
+                        </IconButton>
+
+                        <Box
+                          className="contact-actions"
+                          sx={{
+                            display:
+                              selectedLeadIdForActions === lead.id
+                                ? "flex"
+                                : "none",
+                          }}
+                        >
+                          <IconButton
+                            size="small"
+                            className="contact-action whatsapp"
+                          >
+                            <WhatsAppIcon className="action-icons" />
+                          </IconButton>
+                          <IconButton
+                            size="small"
+                            className="contact-action call"
+                            onClick={() => setIsContactPopupOpen(true)}
+                          >
+                            <PhoneIcon className="action-icons" />
+                          </IconButton>
+                          <IconButton
+                            size="small"
+                            className="contact-action email"
+                          >
+                            <MailOutlineIcon className="action-icons" />
+                          </IconButton>
+                          <IconButton
+                            size="small"
+                            className="contact-action message"
+                          >
+                            <MessageIcon className="action-icons" />
+                          </IconButton>
+                        </Box>
+                      </Box>
+                    </TableCell>
+
+                    <TableCell className="lost-stage">
+                      {getStageName(lead.currentStageId)}
+                    </TableCell>
+
+                    <TableCell className="reason">
+                      {lead.lostReason.reason || "Not specified"}
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={8} align="center">
+                    No leads found
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+
+        <Pagination
+          variant="outlined"
+          size="large"
+          count={Math.ceil(totalLeads / pageSize)}
+          page={currentPage}
+          onChange={(_, newPage) => handlePageChange(newPage)}
+          className="pagination"
+          sx={{
+            "& .MuiPaginationItem-page.Mui-selected": {
+              borderColor: "#dc362e",
+              color: "#dc362e",
+              backgroundColor: "white",
+
+              "&:hover": {
+                color: "white",
+                backgroundColor: "#dc362e",
+              },
+            },
+            "& .MuiPaginationItem-previousNext": {
+              borderColor: "white",
+              "&:hover": {
+                color: "#dc362e",
+              },
+            },
+          }}
+        />
+      </Box>
+
+      {isContactPopupOpen && (
+        <OnCallDetails
+          open={isContactPopupOpen}
+          onClose={() => {
+            setIsContactPopupOpen(false);
+            setSelectedLeadId(null);
+          }}
+          leadId={selectedLeadId}
+          onCreate={() => handleNewLeadCreate()}
+        />
       )}
     </Box>
   );

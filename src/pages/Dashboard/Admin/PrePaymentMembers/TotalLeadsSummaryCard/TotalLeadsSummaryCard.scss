@@ -133,6 +133,7 @@
       .new-leads, .lost-leads {
         @include flexBox($align-items: center);
         color: #666;
+        cursor: pointer;
 
         .leads-data {
           text-align: center;

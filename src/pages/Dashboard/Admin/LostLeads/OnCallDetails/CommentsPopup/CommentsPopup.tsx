@@ -11,9 +11,9 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import "./CommentsPopup.scss";
-import { apiPost } from "../../../../../services/ApiServices";
-import * as API from "../../../../../constants/api";
-import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import { apiPost } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 
 interface CommentsPopupProps {
   open: boolean;
@@ -102,7 +102,11 @@ const CommentsPopup: React.FC<CommentsPopupProps> = ({ open, onClose }) => {
                   setInputErrorMessage("");
                 }}
               />
-              {inputError && <Typography fontSize={12} ml={1} color="error">{inputErrorMessage}*</Typography>}
+              {inputError && (
+                <Typography fontSize={12} ml={1} color="error">
+                  {inputErrorMessage}*
+                </Typography>
+              )}
 
               <Button
                 variant="contained"

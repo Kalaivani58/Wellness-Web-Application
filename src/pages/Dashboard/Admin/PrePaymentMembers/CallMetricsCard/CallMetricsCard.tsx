@@ -372,7 +372,7 @@ const CallMetricsCard: React.FC = () => {
           </Box>
 
           <Box className="metric-container">
-            <Box className="metrics-box">
+            <Box className="metric-box">
               <Typography variant="subtitle1" className="metrics-title">
                 Engagement Metrics
               </Typography>

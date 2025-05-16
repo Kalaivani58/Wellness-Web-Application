@@ -157,15 +157,15 @@
         flex: 0 0 40%;
         position: relative;
 
-        .metrics-box {
+        .metric-box {
           border: 0.063rem solid #f0f0f0;
           border-radius: 0.625rem;
           padding: 1.25rem;
-          height: calc(100% - 2.5rem);
+          // height: calc(100% - 5rem);
           box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.05);
           background-color: #fafbfc;
           position: absolute;
-          width: calc(100% - 2.5rem);
+          width: calc(100% - 3rem);
           top: -0.625rem;
 
           .metrics-title {

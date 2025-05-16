@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Card,
   CardContent,
@@ -19,7 +20,6 @@ import {
 } from "@mui/icons-material";
 import CountUp from "react-countup";
 import GroupsIcon from "@mui/icons-material/Groups";
-
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -56,6 +56,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const navigate = useNavigate();
   const [leadData, setLeadData] = useState<LeadSummaryResponse | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
@@ -324,7 +325,10 @@ const TotalLeadsSummaryCard: React.FC = () => {
             <ArrowUpwardIcon className="arrow-up" />
           </Box>
 
-          <Box className="lost-leads">
+          <Box
+            className="lost-leads"
+            onClick={() => navigate("/dashboard/admin-dashboard/lost-leads")}
+          >
             <ArrowDownwardIcon className="arrow-down" />
             <Box className="leads-data">
               <Typography variant="body2" className="leads-label">
