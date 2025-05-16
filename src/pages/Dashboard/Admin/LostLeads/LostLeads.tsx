@@ -46,6 +46,10 @@ import CustomAlert from "../../../../components/Alert/CustomAlert";
 // import { useNavigate } from "react-router-dom";
 import searchGif from "../../../../assets/media/gif/search.gif";
 // import { convertToTimestamp } from "../../../../utils/timeutils";
+import LostReasonCard from "./LostReasonCard/LostReasonCard";
+import WinBackRateCard from "./WinBackRateCard/WinBackRateCard";
+import LostCustomerCard from "./LostCustomerCard/LostCustomerCard";
+import ReengagementCard from "./ReengagementCard/ReengagementCard"
 
 interface Branch {
   branch_id: number;
@@ -62,42 +66,7 @@ interface SelectedFilters {
   branch: number[];
 }
 
-// interface LostLead {
-//   id: number;
-//   source: { id: number; name: string } | null;
-//   center: string;
-//   name: string;
-//   appDownloaded: boolean;
-//   phoneNumber: string;
-//   lostStage: string;
-//   reason: string;
-//   branchId: number;
-// }
 
-// interface LostLeadResponse {
-//   total: number;
-//   page: number;
-//   pageSize: number;
-//   leads: LostLead[];
-//   stageCounts: Record<string, number>;
-// }
-
-// interface StatsData {
-//   total_lost_customers: number;
-//   recovery_success_rate: number;
-//   stage_wise_loss: {
-//     name: string;
-//     value: number;
-//   }[];
-//   reason_breakdown: {
-//     name: string;
-//     value: number;
-//   }[];
-//   reengagement_attempts: {
-//     name: string;
-//     value: number;
-//   }[];
-// }
 
 interface Lead {
   id: number;
@@ -362,51 +331,6 @@ const LostLeadsManagement = () => {
       });
   };
 
-  //   const fetchLostLeads = ({
-  //     page = 1,
-  //     pageSize = 10,
-  //     searchQuery,
-  //     branchId = selectedFilters.branch,
-  //     entityId = selectedFilters.entity,
-  //   }: {
-  //     page?: number;
-  //     pageSize?: number;
-  //     searchQuery?: string;
-  //     branchId?: number[];
-  //     entityId?: number;
-  //   }) => {
-  //     const requestBody = {
-  //       page,
-  //       pageSize,
-  //       ...(searchQuery && { searchQuery }),
-  //       ...(branchId && { branchId }),
-  //       ...(entityId && { entityId }),
-  //     };
-
-  //     apiPost(API.GET_LOST_LEADS, requestBody)
-  //       .then((response) => {
-  //         const statusCode: number = response?.status?.code;
-  //         const message: string = response?.status?.message;
-
-  //         if (statusCode === 1000) {
-  //           const data: LostLeadResponse = response?.data;
-  //           setLostLeads(data?.leads || []);
-  //           setTotalLeads(data?.total || 0);
-  //         } else {
-  //           setLostLeads([]);
-  //           setTotalLeads(0);
-  //           showAlert(message, "error");
-  //         }
-  //       })
-  //       .catch(() => {
-  //         setLostLeads([]);
-  //         setTotalLeads(0);
-  //         showAlert(
-  //           "Error occurred while fetching lost leads. Please try again.",
-  //           "error"
-  //         );
-  //       });
-  //   };
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -473,48 +397,6 @@ const LostLeadsManagement = () => {
       });
   };
 
-  // const fetchStatsData = () => {
-  //   const url = `${API.GET_LOST_LEADS_STATS}?month=${selectedMonth}&year=${selectedYear}`;
-
-  //   apiGet(url)
-  //     .then((response) => {
-  //       const statusCode = response?.status?.code;
-  //       const message = response?.status?.message;
-
-  //       if (statusCode === 1000) {
-  //         const data = response?.data?.stats;
-  //         setStatsData(data);
-  //       } else {
-  //         setStatsData(null);
-  //         showAlert(message, "error");
-  //       }
-  //     })
-  //     .catch(() => {
-  //       setStatsData(null);
-  //       showAlert(
-  //         "Error occurred while fetching lost leads stats. Please try again.",
-  //         "error"
-  //       );
-  //     });
-  // };
-
-  // const handleEntityChange = (entityId: number) => {
-  //   setSelectedFilters((prev) => ({
-  //     ...prev,
-  //     entity: entityId,
-  //   }));
-  // };
-
-  // const handleBranchChange = (branchId: number) => {
-  //   setSelectedFilters((prev) => ({
-  //     ...prev,
-  //     branch: [branchId],
-  //   }));
-  // };
-
-  //   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-  //     setSearchQuery(event.target.value);
-  //   };
 
   const handleReengage = (leadId: number) => {
     console.log("Reengaging lead with ID:", leadId);
@@ -684,48 +566,7 @@ const LostLeadsManagement = () => {
           Lost Leads Management
         </Typography>
         <Box className="filters">
-          {/* {userRole === "superadmin" && (
-            <FormControl className="filter-control">
-              <Select
-                variant="outlined"
-                className="filter-dropdown"
-                IconComponent={ArrowDropDown}
-                value={selectedFilters.entity || ""}
-                displayEmpty
-                onChange={(e) => handleEntityChange(e.target.value as number)}
-              >
-                <MenuItem value="" disabled>
-                  Entity
-                </MenuItem>
-                {entities.map((entity) => (
-                  <MenuItem key={entity.entity_id} value={entity.entity_id}>
-                    {entity.entity_name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          )}
-          <FormControl className="filter-control">
-            <Select
-              variant="outlined"
-              className="filter-dropdown"
-              IconComponent={ArrowDropDown}
-              value={
-                selectedFilters.branch.length ? selectedFilters.branch[0] : ""
-              }
-              displayEmpty
-              onChange={(e) => handleBranchChange(e.target.value as number)}
-            >
-              <MenuItem value="" disabled>
-                Branch
-              </MenuItem>
-              {branches.map((branch) => (
-                <MenuItem key={branch.branch_id} value={branch.branch_id}>
-                  {branch.name}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl> */}
+   
 
           {userRole === "superadmin" && (
             <Box sx={{ width: "17rem" }}>
@@ -788,190 +629,26 @@ const LostLeadsManagement = () => {
         </Box>
       </Box>
 
-      <Box className="metrics-charts-container">
-        <Box className="metrics-section">
-          <Card className="metric-card">
-            <CardContent className="centered-content">
-              <Typography variant="h2" className="metric-value">
-                <CountUp end={recoveryData?.totalLost} duration={2} />
-              </Typography>
-              <Typography variant="subtitle2" className="metric-title">
-                Total Lost Customers
-              </Typography>
-            </CardContent>
-          </Card>
+      <Box className="metrics-container">
+        <Box
+          className="metrics-row-one"
+        >
+          <LostCustomerCard />
 
-          <Card className="metric-card">
-            <CardContent className="centered-content">
-              <Typography variant="h2" className="metric-value">
-                <CountUp
-                  end={recoveryData?.recoveryRatePercentage}
-                  duration={2}
-                  suffix="%"
-                />
-              </Typography>
-              <Typography variant="subtitle2" className="metric-title">
-                Recovery Success Rate
-              </Typography>
-            </CardContent>
-          </Card>
+          <LostCustomerCard />
 
-          <Card className="metric-card">
-            <CardContent>
-              <Typography
-                variant="subtitle2"
-                className="metric-title"
-                sx={{ marginBottom: 2 }}
-              >
-                Reengagement Attempts
-              </Typography>
-              <Box
-                className="engagement-container"
-                sx={{ display: "flex", justifyContent: "center", gap: 2 }}
-              >
-                {mockReengagementAttempts.map((item, index) => (
-                  <Box
-                    key={index}
-                    className="engagement-item"
-                    sx={{ textAlign: "center" }}
-                  >
-                    <Box
-                      className="engagement-bar"
-                      sx={{
-                        width: 30,
-                        height: `${item.value * 5}px`,
-                        backgroundColor: "#dc362e",
-                        borderRadius: 1,
-                        marginBottom: 1,
-                      }}
-                    />
-                    <Typography variant="caption" sx={{ fontSize: "10px" }}>
-                      {item.name}
-                    </Typography>
-                  </Box>
-                ))}
-              </Box>
-            </CardContent>
-          </Card>
+
+          <ReengagementCard />
+
         </Box>
 
-        <Box className="charts-section">
-          <Card className="chart-card stage-wise">
-            <CardContent>
-              <Box className="chart-header">
-                <Typography variant="subtitle2" className="chart-title">
-                  Stagewise Loss Customers
-                </Typography>
-                <Box className="time-selects">
-                  <FormControl size="small" className="time-select">
-                    <Select
-                      value={selectedMonth}
-                      onChange={(e) =>
-                        setSelectedMonth(e.target.value as string)
-                      }
-                    >
-                      {months.map((month) => (
-                        <MenuItem key={month} value={month}>
-                          {month}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                  <FormControl size="small" className="time-select">
-                    <Select
-                      value={selectedYear}
-                      onChange={(e) =>
-                        setSelectedYear(e.target.value as number)
-                      }
-                    >
-                      {years.map((year) => (
-                        <MenuItem key={year} value={year}>
-                          {year}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </Box>
-              </Box>
-              {isLoadingStageData ? (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    height: "180px",
-                  }}
-                >
-                  <CircularProgress size={24} />
-                </Box>
-              ) : (
-                <ResponsiveContainer width="100%" height={180}>
-                  <BarChart
-                    data={stageWiseLossData}
-                    margin={{ top: 20, bottom: 5, left: 0, right: 0 }}
-                  >
-                    <XAxis dataKey="stage" axisLine={false} tickLine={false} />
-                    <YAxis hide />
-                    <RechartsTooltip />
-                    <Bar
-                      dataKey="lost"
-                      fill="#e63946"
-                      radius={[4, 4, 0, 0]}
-                      barSize={40}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
 
-          <Card className="chart-card reason-chart">
-            <CardContent>
-              <Typography
-                variant="subtitle2"
-                className="chart-title text-center"
-              >
-                Reason Analysis Breakdown
-              </Typography>
-              {isLoading ? (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    height: "160px",
-                  }}
-                >
-                  <CircularProgress size={24} />
-                </Box>
-              ) : (
-                <ResponsiveContainer width="100%" height={160}>
-                  <PieChart>
-                    <Pie
-                      data={chartData.map((item) => ({
-                        ...item,
-                        total: total,
-                      }))}
-                      dataKey="value"
-                      cx="50%"
-                      cy="50%"
-                      outerRadius={70}
-                      fill="#dc362e"
-                      label={false}
-                    >
-                      {chartData.map((entry, index) => (
-                        <Cell
-                          key={`cell-${index}`}
-                          fill={COLORS[index % COLORS.length]}
-                        />
-                      ))}
-                    </Pie>
-                    <RechartsTooltip content={<CustomPieTooltip />} />
-                  </PieChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
+        <Box
+          className="metrics-row-two"
+        >
+          <WinBackRateCard />
+
+          <LostReasonCard />
         </Box>
       </Box>
 
