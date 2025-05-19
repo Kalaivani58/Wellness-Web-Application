@@ -83,75 +83,37 @@ $lost-leads-table-border: $mui-shadow-grey;
     }
   }
 
-  .metrics-section {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    width: 100%;
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
+  .metrics-container {
+    @include flexBox($align-items: center, $direction: column);
+    .metrics-row-one {
+      @include flexBox($justify-content: space-between, $gap: 1rem);
+      flex-wrap: wrap;
+      width: 100%;
+      height: 230px;
+      margin-bottom: 1rem;
+      & > * {
+        flex: 1 1 calc(33.333% - 16px);
+        min-width: 0;
+        height: 100%;
+      }
     }
 
-    .metric-card {
-      background-color: $lost-leads-bg;
-      border-radius: 8px;
-      padding: 0.75rem;
-      text-align: center;
-      box-shadow: 0 1px 3px $mui-shadow-grey;
-      min-height: 100px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .metrics-row-two {
+      @include flexBox($align-items: flex-start, $gap: 1rem);
+      width: 100%;
+      height: 450px;
+      margin-bottom: 2rem;
 
-      .centered-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+      & > *:first-of-type {
+        flex: 1;
         height: 100%;
       }
 
-      .metric-value {
-        color: $lost-leads-primary;
-        font-size: 2.25rem;
-        font-weight: bold;
-        margin-bottom: 0.25rem;
-        line-height: 1;
-      }
-
-      .metric-title {
-        color: $mui-ash-grey;
-        font-size: 0.875rem;
-        margin-top: 0.25rem;
-      }
-
-      .engagement-container {
-        display: flex;
-        justify-content: space-around;
-        align-items: flex-end;
-        width: 100%;
-        margin-top: 0.5rem;
-        height: 60px;
-
-        .engagement-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 0.5rem;
-
-          .engagement-box {
-            width: 30px;
-            min-height: 20px;
-            background-color: $lost-leads-primary;
-            border-radius: 4px;
-          }
-
-          .engagement-label {
-            font-size: 0.75rem;
-            color: $mui-ash-grey;
-          }
-        }
+      & > *:last-of-type {
+        flex-shrink: 0;
+        flex-grow: 0;
+        flex-basis: 550px;
+        height: 100%;
       }
     }
   }
@@ -402,59 +364,39 @@ $lost-leads-table-border: $mui-shadow-grey;
         }
       }
 
-      .funnel-stage-cell {
-        padding: 0;
-        position: relative;
+      .lost-stage-cell {
+        border-radius: 10rem;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
 
-        .progress-container {
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          height: 50px;
+        &.awareness {
+          background-color: #ebe5f9;
+          color: #913bfa;
         }
 
-        .progress-line {
-          position: absolute;
-          top: 50%;
-          height: 2px;
-          background-color: lightgray;
-          z-index: 1;
-          transform: translateY(-50%);
-
-          &.left {
-            left: 0;
-            right: 50%;
-          }
-
-          &.right {
-            left: 50%;
-            right: 0;
-          }
+        &.interest {
+          background-color: #dde3ff;
+          color: #2c4bda;
         }
 
-        .progress-dot-outer {
-          width: 16px;
-          height: 16px;
-          border: 2px solid lightgray;
-          border-radius: 50%;
-          background-color: white;
-          position: relative;
-          z-index: 2;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          &.active {
-            border-color: #2196f3;
-          }
+        &.indent {
+          background-color: #e0f8fb;
+          color: #04a0b5;
         }
 
-        .progress-dot-inner {
-          width: 8px;
-          height: 8px;
-          background-color: #2196f3;
-          border-radius: 50%;
+        &.consideration {
+          background-color: #ffe7c2;
+          color: #d98a00;
+        }
+
+        &.evaluation {
+          background-color: #dff6e8;
+          color: #149450;
+        }
+
+        &.sales {
+          background-color: #f6dff0;
+          color: #f149c4;
         }
       }
     }

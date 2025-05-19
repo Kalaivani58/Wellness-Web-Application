@@ -1,0 +1,467 @@
+import React, { useState, useEffect } from "react";
+import { Info } from "lucide-react";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  CircularProgress,
+  IconButton,
+  Menu,
+  MenuItem,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { Message as MessageIcon } from "@mui/icons-material";
+import {
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Area,
+  Tooltip as RechartsTooltip,
+  ResponsiveContainer,
+  ComposedChart,
+} from "recharts";
+import * as API from "../../../../../constants/api";
+import { apiGet } from "../../../../../services/ApiServices";
+import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import "./LostCustomerRepeatRateCard.scss";
+
+interface BucketData {
+  label: string;
+  retained: number;
+  lost_again: number;
+}
+
+interface LostCustomerRepeatRateResponse {
+  repeatRate: number;
+  retained: number;
+  lostAgain: number;
+  buckets: BucketData[];
+}
+
+interface ChartDataPoint {
+  day: string;
+  repeatRate: number;
+  retained: number;
+  lostAgain: number;
+  repeatRatePercent: number;
+  retainedPercent: number;
+  lostAgainPercent: number;
+  backgroundBase: number;
+}
+
+const CustomDot = (props: any) => {
+  const { cx, cy, dataKey } = props;
+  const isLostAgain = dataKey.includes("lostAgain");
+  const outerFillColor = isLostAgain ? "#FF8787" : "#9FE2BF";
+  const innerColor = isLostAgain ? "#FF5A5F" : "#6FD195";
+
+  return (
+    <g>
+      <circle
+        cx={cx}
+        cy={cy}
+        r={5}
+        stroke={outerFillColor}
+        strokeWidth={2}
+        fill="transparent"
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={3}
+        fill={innerColor}
+        stroke={outerFillColor}
+        strokeWidth={1}
+      />
+    </g>
+  );
+};
+
+const CustomActiveDot = (props: any) => {
+  const { cx, cy, dataKey } = props;
+  const isLostAgain = dataKey.includes("lostAgain");
+  const outerFillColor = isLostAgain ? "#FF8787" : "#9FE2BF";
+  const innerColor = isLostAgain ? "#FF5A5F" : "#6FD195";
+
+  return (
+    <g>
+      <circle
+        cx={cx}
+        cy={cy}
+        r={7}
+        stroke={outerFillColor}
+        strokeWidth={2}
+        fill="transparent"
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={4}
+        fill={innerColor}
+        stroke={outerFillColor}
+        strokeWidth={1}
+      />
+    </g>
+  );
+};
+
+const LostCustomerRepeatRateCard: React.FC = () => {
+  const [showPercentage, setShowPercentage] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [repeatRateData, setRepeatRateData] =
+    useState<LostCustomerRepeatRateResponse | null>(null);
+  const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
+  const [chartData, setChartData] = useState<ChartDataPoint[]>([]);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
+  const [alertMessage, setAlertMessage] = useState<string>("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+  const ticks = chartData.map((item) => item.day);
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ): void => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const handleToggleChange = (
+    event: React.MouseEvent<HTMLElement>,
+    newValue: string | null
+  ): void => {
+    if (newValue !== null) {
+      setShowPercentage(newValue === "%");
+    }
+  };
+
+  const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>): void => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = (): void => {
+    setAnchorEl(null);
+  };
+
+  const handleSettingsClick = (): void => {
+    handleMenuClose();
+  };
+
+  const handleMessageClick = (): void => {
+    showAlert("Message dialog would open here", "info");
+  };
+
+  const processChartData = (data: LostCustomerRepeatRateResponse): void => {
+    if (!data || !data.buckets) {
+      setChartData([]);
+      return;
+    }
+
+    const processedData: ChartDataPoint[] = data.buckets.map((bucket) => {
+      const total = bucket.retained + bucket.lost_again;
+      const repeatRate = calculateRepeatRate(bucket);
+      const retainedPercent = total > 0 ? (bucket.retained / total) * 100 : 0;
+      const lostAgainPercent =
+        total > 0 ? (bucket.lost_again / total) * 100 : 0;
+
+      return {
+        day: bucket.label,
+        repeatRate: repeatRate,
+        retained: bucket.retained,
+        lostAgain: bucket.lost_again,
+        repeatRatePercent: repeatRate,
+        retainedPercent: retainedPercent,
+        lostAgainPercent: lostAgainPercent,
+        backgroundBase: 100,
+      };
+    });
+
+    setChartData(processedData);
+  };
+
+  const calculateRepeatRate = (bucket: BucketData): number => {
+    const total = bucket.retained + bucket.lost_again;
+    if (total === 0) return 0;
+    return (bucket.retained / total) * 100;
+  };
+
+  const resetData = (): void => {
+    setRepeatRateData(null);
+    setChartData([]);
+  };
+
+  useEffect(() => {
+    fetchLostCustomerRepeatRate();
+  }, []);
+
+  const fetchLostCustomerRepeatRate = (): void => {
+    setLoading(true);
+    apiGet(API.GET_LOST_CUSTOMER_REPEAT_RATE)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const lostCustomerData = response.data;
+          setRepeatRateData({
+            repeatRate: lostCustomerData.repeatRate,
+            retained: lostCustomerData.retained,
+            lostAgain: lostCustomerData.lostAgain,
+            buckets: lostCustomerData.buckets,
+          });
+          processChartData(lostCustomerData);
+        } else {
+          showAlert(
+            message || "Failed to fetch lost customer repeat rate data",
+            "error"
+          );
+          resetData();
+        }
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("API error:", error);
+        showAlert(
+          "Error occurred while fetching lost customer repeat rate data. Please try again.",
+          "error"
+        );
+        resetData();
+        setLoading(false);
+      });
+  };
+
+  const getDataKey = (baseKey: string): string => {
+    return showPercentage ? `${baseKey}Percent` : baseKey;
+  };
+  if (loading) {
+    return (
+      <Card className="lost-customer-repeat-rate-card loading">
+        <CircularProgress size={40} />
+      </Card>
+    );
+  }
+  return (
+    <Card className="lost-customer-repeat-rate-card">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+      <Box
+        className="message-indicator"
+        onMouseEnter={() => setShowMessageIcon(true)}
+        onMouseLeave={() => setShowMessageIcon(false)}
+        onClick={handleMessageClick}
+      >
+        {showMessageIcon && <MessageIcon className="message-icon" />}
+      </Box>
+      <CardContent className="card-content">
+        <Box className="card-header">
+          <Box className="title-container">
+            <Box className="title-icon-wrapper">
+              <Info size={18} className="title-icon" />
+            </Box>
+            <Typography variant="subtitle1" className="card-title">
+              Lost Customer Repeat Rate
+            </Typography>
+          </Box>
+          <Box className="card-controls">
+            <ToggleButtonGroup
+              exclusive
+              size="small"
+              value={showPercentage ? "%" : "#"}
+              onChange={handleToggleChange}
+              className="toggle-group"
+            >
+              <ToggleButton value="#" aria-label="numbers">
+                #
+              </ToggleButton>
+              <ToggleButton value="%" aria-label="percentage">
+                %
+              </ToggleButton>
+            </ToggleButtonGroup>
+            <IconButton
+              size="small"
+              onClick={handleMenuOpen}
+              className="menu-button"
+            >
+              <MoreVertIcon fontSize="small" />
+            </IconButton>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleMenuClose}
+            >
+              <MenuItem onClick={handleSettingsClick}>
+                <Typography variant="body2">Settings</Typography>
+              </MenuItem>
+            </Menu>
+          </Box>
+        </Box>
+        <Box className="metrics-summary">
+          <Box className="metric-item repeat-rate">
+            <Typography variant="body2" className="metric-label">
+              Repeat Rate (%) -
+            </Typography>
+            <Typography variant="body2" className="metric-value positive">
+              {repeatRateData?.repeatRate || 0}
+            </Typography>
+          </Box>
+          <Box className="metric-item retained">
+            <Typography variant="body2" className="metric-label">
+              Retained -
+            </Typography>
+            <Typography variant="body2" className="metric-value positive">
+              {showPercentage
+                ? `${(
+                    ((repeatRateData?.retained ?? 0) /
+                      ((repeatRateData?.retained ?? 0) +
+                        (repeatRateData?.lostAgain ?? 0))) *
+                      100 || 0
+                  ).toFixed(1)}%`
+                : repeatRateData?.retained || 0}
+            </Typography>
+          </Box>
+          <Box className="metric-item lost-again">
+            <Typography variant="body2" className="metric-label">
+              Lost Again -
+            </Typography>
+            <Typography variant="body2" className="metric-value negative">
+              {showPercentage
+                ? `${(
+                    ((repeatRateData?.lostAgain ?? 0) /
+                      ((repeatRateData?.retained ?? 0) +
+                        (repeatRateData?.lostAgain ?? 0))) *
+                      100 || 0
+                  ).toFixed(1)}%`
+                : repeatRateData?.lostAgain ?? 0}
+            </Typography>
+          </Box>
+        </Box>
+        <Box className="chart-container">
+          <>
+            <ResponsiveContainer width="100%" height={135}>
+              <ComposedChart
+                data={chartData.map((item) => ({
+                  ...item,
+                  backgroundBase: 100,
+                }))}
+                margin={{ top: 10, right: 10, left: 10, bottom: 10 }}
+              >
+                <defs>
+                  <linearGradient
+                    id="colorRetained"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#6FD195" stopOpacity={0.4} />
+                    <stop offset="100%" stopColor="#6FD195" stopOpacity={0.1} />
+                  </linearGradient>
+                  <linearGradient
+                    id="colorLostAgain"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#FF5A5F" stopOpacity={0.4} />
+                    <stop offset="100%" stopColor="#FF5A5F" stopOpacity={0.1} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="#ccc"
+                  strokeOpacity={1}
+                />
+
+                <XAxis
+                  dataKey="day"
+                  axisLine={true}
+                  tick={{ fontSize: 10 }}
+                  dy={5}
+                  label={{
+                    value: "Days",
+                    position: "insideBottom",
+                    offset: -5,
+                    fontSize: 10,
+                    style: { margintop: 0 },
+                  }}
+                  ticks={ticks}
+                  allowDuplicatedCategory={false}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 10 }}
+                  domain={[0, 100]}
+                  dx={-5}
+                  interval={0}
+                  width={50}
+                  ticks={[0, 20, 40, 60, 80, 100]}
+                  padding={{ top: 0, bottom: 0 }}
+                  label={{
+                    value: showPercentage ? "No. of Leads" : "No. of Leads",
+                    angle: -90,
+                    position: "insideLeft",
+                    offset: -5,
+                    style: { textAnchor: "middle", fontSize: 10 },
+                  }}
+                  tickFormatter={(value: number) =>
+                    showPercentage ? `${value}%` : `${value}`
+                  }
+                />
+                <RechartsTooltip />
+                <Area
+                  type="linear"
+                  dataKey={getDataKey("retained")}
+                  fill="url(#colorRetained)"
+                  stroke="none"
+                  fillOpacity={1}
+                  isAnimationActive={true}
+                />
+                <Area
+                  type="linear"
+                  dataKey={getDataKey("lostAgain")}
+                  stroke="none"
+                  fillOpacity={0.5}
+                  fill="url(#colorLostAgain)"
+                  isAnimationActive={true}
+                />
+                <Line
+                  type="linear"
+                  dataKey={getDataKey("lostAgain")}
+                  stroke={"#FF5A5F"}
+                  strokeWidth={2}
+                  dot={<CustomDot />}
+                  activeDot={<CustomActiveDot />}
+                  isAnimationActive={true}
+                />
+                <Line
+                  type="linear"
+                  dataKey={getDataKey("retained")}
+                  stroke={"#6FD195"}
+                  strokeWidth={2}
+                  dot={<CustomDot />}
+                  activeDot={<CustomActiveDot />}
+                  isAnimationActive={true}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </>
+        </Box>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default LostCustomerRepeatRateCard;

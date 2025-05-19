@@ -1,11 +1,8 @@
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   Box,
   Typography,
-  Select,
   MenuItem,
-  Card,
-  CardContent,
   Table,
   TableHead,
   TableRow,
@@ -15,32 +12,17 @@ import {
   IconButton,
   InputAdornment,
   TextField,
-  Button,
-  FormControl,
   Pagination,
   Tooltip,
-  CircularProgress,
   Autocomplete,
   ListItemText,
 } from "@mui/material";
 import { WhatsApp, Close } from "@mui/icons-material";
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip as RechartsTooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-} from "recharts";
 import PhoneIcon from "@mui/icons-material/Phone";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import MessageIcon from "@mui/icons-material/Message";
-import CountUp from "react-countup";
 import "./LostLeads.scss";
 import { apiGet, apiPost } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
@@ -49,6 +31,11 @@ import { useDebounce } from "use-debounce";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import searchGif from "../../../../assets/media/gif/search.gif";
 import OnCallDetails from "./OnCallDetails/LostOnCallDetails";
+import LostReasonCard from "./LostReasonCard/LostReasonCard";
+import WinBackRateCard from "./WinBackRateCard/WinBackRateCard";
+import LostCustomerCard from "./LostCustomerCard/LostCustomerCard";
+import ReengagementCard from "./ReengagementCard/ReengagementCard";
+import LostCustomerRepeatRateCard from "./LostCustomerRepeatRateCard/LostCustomerRepeatRateCard";
 
 interface Branch {
   branch_id: number;
@@ -100,35 +87,6 @@ interface FunnelStage {
   checklists: string[];
 }
 
-interface LostReason {
-  id: number;
-  reason: string;
-  count: number;
-}
-
-interface ChartData {
-  name: string;
-  value: number;
-  id: number;
-}
-
-const CustomPieTooltip = ({ active, payload }) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="custom-tooltip">
-        <p className="tooltip-name">{payload[0].name}</p>
-        <p className="tooltip-value">{`${payload[0].value} (${(
-          (payload[0].value / payload[0].payload.total) *
-          100
-        ).toFixed(0)}%)`}</p>
-      </div>
-    );
-  }
-  return null;
-};
-
-const COLORS = ["#f8a0a0", "#f57c7c", "#dc362e"];
-
 const LostLeadsManagement = () => {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
@@ -150,38 +108,11 @@ const LostLeadsManagement = () => {
     entity: undefined,
     branch: [],
   });
-  const [selectedMonth, setSelectedMonth] = useState<string>(
-    new Date().toLocaleString("default", { month: "long" })
-  );
-  const [selectedYear, setSelectedYear] = useState<number>(
-    new Date().getFullYear()
-  );
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-
-  const currentYear = new Date().getFullYear();
-  const years = Array.from(
-    { length: currentYear - 2020 + 1 },
-    (_, i) => 2020 + i
-  );
 
   const showAlert = (
     message: string,
@@ -212,7 +143,6 @@ const LostLeadsManagement = () => {
     } else if (userRole === "admin") {
       fetchBranches();
     }
-    // fetchStatsData();
   }, [userRole]);
 
   useEffect(() => {
@@ -397,151 +327,10 @@ const LostLeadsManagement = () => {
     fetchLeads({});
   };
 
-  const handleReengage = (leadId: number) => {
-    console.log("Reengaging lead with ID:", leadId);
-  };
-
-  const [recoveryData, setRecoveryData] = useState({
-    totalConverted: 0,
-    totalLost: 0,
-    recoveryRatePercentage: 0,
-  });
-
-  const fetchRecoveryRate = () => {
-    apiGet(API.GET_SUCCESS_RECOVERY_RATE)
-      .then((response) => {
-        const statusCode = response?.status?.code;
-
-        if (statusCode === 1000) {
-          setRecoveryData(response.data);
-        } else {
-          console.error("API error:", response?.status?.message);
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching recovery rate:", error);
-      });
-  };
-
-  useEffect(() => {
-    fetchRecoveryRate();
-  }, []);
-
-  const [chartData, setChartData] = useState<ChartData[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
-  const fetchLostReasons = () => {
-    setIsLoading(true);
-
-    apiGet(API.GET_LOST_REASONS_COUNT)
-      .then((response) => {
-        console.log("Lost Reasons API response:", response);
-
-        const statusCode = response?.status?.code;
-
-        if (statusCode === 1000) {
-          const data = response.data.map((item: LostReason) => ({
-            name: item.reason,
-            value: item.count,
-            id: item.id,
-          }));
-
-          setChartData(data);
-        } else {
-          console.error("API error:", response?.status?.message);
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching lost reasons:", error);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  };
-
-  useEffect(() => {
-    fetchLostReasons();
-  }, []);
-
-  const total = useMemo(() => {
-    return chartData.reduce((sum, item) => sum + item.value, 0);
-  }, [chartData]);
-
-  const [stageWiseLossData, setStageWiseLossData] = useState<any[]>([]);
-  const [isLoadingStageData, setIsLoadingStageData] = useState<boolean>(false);
-
-  const getMonthNumber = (monthName: string): number => {
-    const monthNameToNumber: { [key: string]: number } = {
-      January: 1,
-      February: 2,
-      March: 3,
-      April: 4,
-      May: 5,
-      June: 6,
-      July: 7,
-      August: 8,
-      September: 9,
-      October: 10,
-      November: 11,
-      December: 12,
-    };
-    return monthNameToNumber[monthName] || 1;
-  };
-
-  const fetchStageWiseLossData = () => {
-    setIsLoadingStageData(true);
-
-    const selectedMonthNumber = getMonthNumber(selectedMonth);
-
-    const url = API.GET_STAGE_WISE_LOSS(selectedMonthNumber, selectedYear);
-    apiGet(url)
-      .then((response) => {
-        console.log("Stage-wise loss API full response:", response);
-
-        const statusCode = response?.status?.code;
-        console.log("API Status Code:", statusCode);
-
-        if (statusCode === 1000) {
-          const rawData = response.data.stage_wise_loss || [];
-          console.log("Raw Stage-Wise Loss Data:", rawData);
-
-          const transformedData = rawData.map((item: any) => ({
-            stage: item.stage_name,
-            lost: item.lost,
-            total: item.total,
-            percentage:
-              item.total > 0 ? Math.round((item.lost / item.total) * 100) : 0,
-          }));
-
-          console.log("Transformed Stage-Wise Loss Data:", transformedData);
-
-          setStageWiseLossData(transformedData);
-        } else {
-          console.error("API error:", response?.status?.message);
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching stage-wise loss data:", error);
-      })
-      .finally(() => {
-        setIsLoadingStageData(false);
-      });
-  };
-
-  useEffect(() => {
-    fetchStageWiseLossData();
-  }, [selectedMonth, selectedYear]);
-
   const getStageName = (stageId: number): string => {
     const stage = funnelStages.find((stage) => stage.id === stageId);
     return stage ? stage.name : "Unknown Stage";
   };
-
-  const mockReengagementAttempts = [
-    { name: "WhatsApp", value: 7 },
-    { name: "Email", value: 2 },
-    { name: "Call", value: 5 },
-  ];
 
   return (
     <Box className="lost-leads-management">
@@ -620,306 +409,21 @@ const LostLeadsManagement = () => {
         </Box>
       </Box>
 
-      <Box className="metrics-charts-container">
-        <Box className="metrics-section">
-          <Card className="metric-card">
-            <CardContent className="centered-content">
-              <Typography variant="h2" className="metric-value">
-                <CountUp end={recoveryData?.totalLost} duration={2} />
-              </Typography>
-              <Typography variant="subtitle2" className="metric-title">
-                Total Lost Customers
-              </Typography>
-            </CardContent>
-          </Card>
+      <Box className="metrics-container">
+        <Box className="metrics-row-one">
+          <LostCustomerCard />
 
-          <Card className="metric-card">
-            <CardContent className="centered-content">
-              <Typography variant="h2" className="metric-value">
-                <CountUp
-                  end={recoveryData?.recoveryRatePercentage}
-                  duration={2}
-                  suffix="%"
-                />
-              </Typography>
-              <Typography variant="subtitle2" className="metric-title">
-                Recovery Success Rate
-              </Typography>
-            </CardContent>
-          </Card>
+          <LostCustomerRepeatRateCard />
 
-          <Card className="metric-card">
-            <CardContent>
-              <Typography
-                variant="subtitle2"
-                className="metric-title"
-                sx={{ marginBottom: 2 }}
-              >
-                Reengagement Attempts
-              </Typography>
-              <Box
-                className="engagement-container"
-                sx={{ display: "flex", justifyContent: "center", gap: 2 }}
-              >
-                {mockReengagementAttempts.map((item, index) => (
-                  <Box
-                    key={index}
-                    className="engagement-item"
-                    sx={{ textAlign: "center" }}
-                  >
-                    <Box
-                      className="engagement-bar"
-                      sx={{
-                        width: 30,
-                        height: `${item.value * 5}px`,
-                        backgroundColor: "#dc362e",
-                        borderRadius: 1,
-                        marginBottom: 1,
-                      }}
-                    />
-                    <Typography variant="caption" sx={{ fontSize: "10px" }}>
-                      {item.name}
-                    </Typography>
-                  </Box>
-                ))}
-              </Box>
-            </CardContent>
-          </Card>
+          <ReengagementCard />
         </Box>
 
-        <Box className="charts-section">
-          <Card className="chart-card stage-wise">
-            <CardContent>
-              <Box className="chart-header">
-                <Typography variant="subtitle2" className="chart-title">
-                  Stagewise Loss Customers
-                </Typography>
-                <Box className="time-selects">
-                  <FormControl size="small" className="time-select">
-                    <Select
-                      value={selectedMonth}
-                      onChange={(e) =>
-                        setSelectedMonth(e.target.value as string)
-                      }
-                    >
-                      {months.map((month) => (
-                        <MenuItem key={month} value={month}>
-                          {month}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                  <FormControl size="small" className="time-select">
-                    <Select
-                      value={selectedYear}
-                      onChange={(e) =>
-                        setSelectedYear(e.target.value as number)
-                      }
-                    >
-                      {years.map((year) => (
-                        <MenuItem key={year} value={year}>
-                          {year}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </Box>
-              </Box>
-              {isLoadingStageData ? (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    height: "180px",
-                  }}
-                >
-                  <CircularProgress size={24} />
-                </Box>
-              ) : (
-                <ResponsiveContainer width="100%" height={180}>
-                  <BarChart
-                    data={stageWiseLossData}
-                    margin={{ top: 20, bottom: 5, left: 0, right: 0 }}
-                  >
-                    <XAxis dataKey="stage" axisLine={false} tickLine={false} />
-                    <YAxis hide />
-                    <RechartsTooltip />
-                    <Bar
-                      dataKey="lost"
-                      fill="#e63946"
-                      radius={[4, 4, 0, 0]}
-                      barSize={40}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
+        <Box className="metrics-row-two">
+          <WinBackRateCard />
 
-          <Card className="chart-card reason-chart">
-            <CardContent>
-              <Typography
-                variant="subtitle2"
-                className="chart-title text-center"
-              >
-                Reason Analysis Breakdown
-              </Typography>
-              {isLoading ? (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    height: "160px",
-                  }}
-                >
-                  <CircularProgress size={24} />
-                </Box>
-              ) : (
-                <ResponsiveContainer width="100%" height={160}>
-                  <PieChart>
-                    <Pie
-                      data={chartData.map((item) => ({
-                        ...item,
-                        total: total,
-                      }))}
-                      dataKey="value"
-                      cx="50%"
-                      cy="50%"
-                      outerRadius={70}
-                      fill="#dc362e"
-                      label={false}
-                    >
-                      {chartData.map((entry, index) => (
-                        <Cell
-                          key={`cell-${index}`}
-                          fill={COLORS[index % COLORS.length]}
-                        />
-                      ))}
-                    </Pie>
-                    <RechartsTooltip content={<CustomPieTooltip />} />
-                  </PieChart>
-                </ResponsiveContainer>
-              )}
-            </CardContent>
-          </Card>
+          <LostReasonCard />
         </Box>
       </Box>
-
-      {/* <Box mt={4} />
-
-      <Box className="filters">
-        <TextField
-          variant="outlined"
-          size="small"
-          placeholder="Search lead..."
-          autoComplete="off"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <img src={searchGif} alt="search" className="search-icon" />
-                </InputAdornment>
-              ),
-              endAdornment: searchQuery && (
-                <InputAdornment position="end">
-                  <IconButton onClick={() => setSearchQuery("")}>
-                    <Close />
-                  </IconButton>
-                </InputAdornment>
-              ),
-              sx: { borderRadius: 1 },
-            },
-          }}
-          className="search-bar"
-        />
-      </Box>
-
-      <TableContainer component={Paper} className="table-container">
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Source</TableCell>
-              <TableCell>Center</TableCell>
-              <TableCell>Lead</TableCell>
-              <TableCell>Contact</TableCell>
-              <TableCell>Lost Stage</TableCell>
-              <TableCell>Reason</TableCell>
-              <TableCell>Action</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {leads.length > 0 ? (
-              leads.map((lead) => (
-                <TableRow key={lead.id}>
-                  <TableCell>{lead.source?.name || "N/A"}</TableCell>
-                  <TableCell>
-                    {branches.find(
-                      (branch) => branch.branch_id === lead.branchId
-                    )?.name || "N/A"}
-                  </TableCell>
-                  <TableCell>
-                    <Box className="lead-name-cell">
-                      <Tooltip
-                        placement="top"
-                        title={
-                          lead.appDownloaded
-                            ? "App downloaded"
-                            : "App not downloaded"
-                        }
-                        arrow
-                      >
-                        <Box
-                          component="span"
-                          sx={{
-                            backgroundColor: lead.appDownloaded
-                              ? "green"
-                              : "red",
-                          }}
-                          className="app-status-indicator"
-                        />
-                      </Tooltip>
-                      <Box component="span" className="lead-name">
-                        {lead.name}
-                      </Box>
-                    </Box>
-                  </TableCell>
-                  <TableCell>
-                    <Tooltip title={lead.phoneNumber}>
-                      <IconButton size="small" className="contact-button">
-                        <Phone fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  </TableCell>
-                  <TableCell className="lost-stage">
-                    {getStageName(lead.currentStageId)}
-                  </TableCell>
-                  <TableCell className="reason">
-                    {lead.lostReason.reason || "Not specified"}
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      className="reengage-button"
-                      onClick={() => handleReengage(lead.id)}
-                    >
-                      ReEngage
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell colSpan={8} align="center">
-                  No lost leads found
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer> */}
 
       <Box className="main-container">
         <Box className="filter-container">
@@ -1114,8 +618,14 @@ const LostLeadsManagement = () => {
                       </Box>
                     </TableCell>
 
-                    <TableCell className="lost-stage">
-                      {getStageName(lead.currentStageId)}
+                    <TableCell>
+                      <span
+                        className={`lost-stage-cell ${getStageName(
+                          lead.currentStageId
+                        ).toLowerCase()}`}
+                      >
+                        {getStageName(lead.currentStageId)}
+                      </span>
                     </TableCell>
 
                     <TableCell className="reason">
@@ -1125,7 +635,7 @@ const LostLeadsManagement = () => {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={8} align="center">
+                  <TableCell colSpan={9} align="center">
                     No leads found
                   </TableCell>
                 </TableRow>

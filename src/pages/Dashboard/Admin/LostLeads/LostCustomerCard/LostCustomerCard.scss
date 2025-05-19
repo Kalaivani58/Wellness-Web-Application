@@ -1,0 +1,231 @@
+.lost-customer-card {
+  position: relative;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 100, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  width: 22.8125rem;
+  height: 13.125rem;
+
+  .loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .message-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.25rem;
+    height: 2.5rem;
+    background-color: #1976d2; // Blue color
+    border-top-left-radius: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .message-icon {
+      position: absolute;
+      left: 1.25rem;
+      transform: translateX(0);
+      color: #fff;
+      font-size: 1rem;
+      background-color: #1976d2; // Blue color
+      border-radius: 50%;
+      padding: 0.25rem;
+    }
+  }
+
+  .card-content {
+    padding: 0.75rem;
+    height: 100%;
+    padding-top: 1rem;
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+
+      .title-container {
+        display: flex;
+        align-items: center;
+
+        .icon-container {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background-color: #f8f8f8;
+          border-radius: 50%;
+          padding: 0.05rem;
+          margin-right: 0.0625rem;
+
+          .person-off-icon {
+            font-size: 1.125rem;
+            color: #000000; 
+          }
+        }
+
+        .title {
+          font-weight: 500;
+          font-size: 1rem;
+          line-height: 1.2;
+        }
+
+        .black-title {
+          color: #000000;
+        }
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+
+        .toggle-button-group {
+          margin-right: 0.0625rem;
+          height: 1.1875rem;
+          border-radius: 0.75rem;
+          background-color: #f1f3f5;
+          padding: 0.125rem;
+
+          .MuiToggleButtonGroup-grouped {
+            border: none;
+            &:not(:first-of-type) {
+              margin-left: 0.125rem;
+            }
+          }
+
+          .MuiToggleButton-root {
+            font-size: 0.7rem;
+            min-width: 1.875rem;
+            height: 1.25rem;
+            border-radius: 0.625rem;
+            padding: 0 0.5rem;
+            color: #555;
+            background-color: transparent;
+
+            &.Mui-selected {
+              background-color: #1976d2; // Blue color
+              color: #fff;
+              font-weight: 600;
+            }
+          }
+        }
+
+        .menu-button {
+          padding: 0.25rem;
+        }
+      }
+    }
+
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+
+      .stats-item {
+        display: flex;
+        flex-direction: column;
+
+        .stats-label {
+          color: #666;
+          font-size: 0.925rem;
+        }
+
+        .stats-value {
+          font-weight: 600;
+          font-size: 1rem;
+        }
+      }
+
+      .stats-item-right {
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+        align-items: flex-end;
+
+        .stats-label {
+          color: #000000;
+          font-size: 0.75rem;
+        }
+
+        .stats-value-green {
+          font-weight: 600;
+          font-size: 1rem;
+          color: #4caf50;
+        }
+      }
+    }
+
+    .visualization-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+
+      .bar-chart {
+        display: flex;
+        width: 75%;
+        height: 5rem;
+        align-items: flex-end;
+
+        .bar-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          flex: 1;
+          cursor: pointer;
+          opacity: 1;
+          transition: opacity 0.3s ease;
+
+          &.faded {
+            opacity: 0.6;
+          }
+
+          .bar-value {
+            font-size: 0.625rem;
+            margin-bottom: 0.25rem;
+            font-weight: 400;
+
+            &.selected {
+              font-weight: 600;
+            }
+          }
+
+          .bar {
+            width: 1.5rem;
+            background-color: #4caf50;
+            border-radius: 0.25rem 0.25rem 0 0;
+            transition: height 0.3s ease, opacity 0.3s ease;
+            min-height: 0.5rem;
+          }
+
+          .bar-label {
+            font-size: 0.625rem;
+            margin-top: 0.25rem;
+          }
+        }
+      }
+
+      .revenue-text {
+        width: 25%;
+        text-align: right;
+        padding-right: 0.5rem;
+
+        .revenue-label {
+          font-size: 0.925rem;
+          color: #000000;
+          margin-bottom: 0.125rem;
+        }
+
+        .revenue-value {
+          font-size: 1rem;
+          font-weight: 700;
+          color: #1976d2; // Blue color
+        }
+      }
+    }
+  }
+}

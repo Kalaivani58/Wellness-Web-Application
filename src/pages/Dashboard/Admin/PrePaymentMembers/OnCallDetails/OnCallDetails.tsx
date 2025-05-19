@@ -87,13 +87,14 @@ interface Lead {
   appDownloaded: boolean;
   source: { id: number; name: string } | null;
   currentStageId: number;
-  isSalesWon: boolean;
+  isSalesWon: boolean | null;
   recentCallId?: number;
   branchId: number;
   assignedTo?: number;
   followUp: number | undefined;
   trialClass: boolean;
   lostReason: { id: number; reason: string } | null;
+  lostCategory: number | null;
 }
 
 interface OfferDiscussed {
@@ -441,7 +442,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
     const updatedLeadDetails: Lead = {
       ...leadDetails,
-      isSalesWon: false,
+      isSalesWon: selectedLostReasonId !== null ? false : null,
       followUp: convertToTimestamp(
         followUpDate,
         followUpTime?.format("h:mm A")
@@ -451,6 +452,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           ? { id: 6, reason: otherReasonText }
           : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
             null,
+      lostCategory: selectedLostReasonId !== null ? 1 : null,
     };
 
     setLeadDetails(updatedLeadDetails);
@@ -516,7 +518,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         className="on-call-details-dialog"
       >
         <DialogTitle>
-          <IconButton onClick={onClose} className="close-icon">
+          <IconButton
+            onClick={onClose}
+            className="close-icon"
+          >
             <CloseIcon />
           </IconButton>
         </DialogTitle>

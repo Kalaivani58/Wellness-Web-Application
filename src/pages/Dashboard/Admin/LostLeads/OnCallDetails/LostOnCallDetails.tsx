@@ -14,7 +14,6 @@ import {
   Switch,
   TextField,
   Typography,
-  MenuItem,
   Divider,
   Table,
   TableBody,
@@ -87,13 +86,14 @@ interface Lead {
   appDownloaded: boolean;
   source: { id: number; name: string } | null;
   currentStageId: number;
-  isSalesWon: boolean;
+  isSalesWon: boolean |null;
   recentCallId?: number;
   branchId: number;
   assignedTo?: number;
   followUp: number | undefined;
   trialClass: boolean;
   lostReason: { id: number; reason: string } | null;
+  lostCategory: number | null;
 }
 
 interface OfferDiscussed {
@@ -107,11 +107,6 @@ interface OfferDiscussed {
   offerType: string;
 }
 
-interface RequestedOffer {
-  discountPercentage: number;
-  finalPrice: number;
-}
-
 const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   open,
   onClose,
@@ -120,7 +115,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 }) => {
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [plans, setPlans] = useState<PlanDetails[]>([]);
-  const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<PlanDetails | null>(null);
   const [funnelStageDetails, setFunnelStageDetails] =
     useState<FunnelStage | null>(null);
@@ -129,22 +123,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [offerDiscussed, setOfferDiscussed] = useState<OfferDiscussed | null>(
     null
   );
-
-  const [requestedOffer, setRequestedOffer] = useState<RequestedOffer | null>(
-    null
-  );
   const [followUpDate, setFollowUpDate] = useState<Dayjs | null>(dayjs());
   const [followUpTime, setFollowUpTime] = useState<Dayjs | null>(dayjs());
 
+  const specialDiscount = 5;
+
   const [isOfferAccepted, setIsOfferAccepted] = useState(false);
-  const [reinstatedOffer, setReinstatedOffer] = useState<number | null>(null);
-  const [lostReasons, setLostReasons] = useState<
-    { id: number; reason: string }[]
-  >([]);
-  const [selectedLostReasonId, setSelectedLostReasonId] = useState<
-    number | null
-  >(null);
-  const [otherReasonText, setOtherReasonText] = useState<string>("");
+  const [isReEngaged, setIsReEngaged] = useState(false);
   const [openCommentsPopup, setOpenCommentsPopup] = useState(false);
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -165,32 +150,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   useEffect(() => {
     fetchLeadDetails(leadId);
     fetchDiscussedDetails(leadId);
-    fetchLostReasons();
   }, []);
-
-  const fetchFunnelStages = (branchId: number) => {
-    const url = `${API.GET_FUNNEL_STAGES}?branchId=${branchId}`;
-
-    apiGet(url)
-      .then((response) => {
-        const statusCode: number = response?.status?.code;
-        const message: string = response?.status?.message;
-
-        if (statusCode === 1000) {
-          setFunnelStages(response?.data.stages || []);
-        } else {
-          setFunnelStages([]);
-          showAlert(message, "error");
-        }
-      })
-      .catch(() => {
-        setFunnelStages([]);
-        showAlert(
-          "Error occurred while fetching funnel stages. Please try again.",
-          "error"
-        );
-      });
-  };
 
   const fetchLeadDetails = (leadId: number | null) => {
     apiGet(`${API.GET_LEAD_DETAILS}/${leadId}`)
@@ -204,7 +164,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchPlans(Number(lead.branchId));
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
-          fetchFunnelStages(Number(lead.branchId));
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -328,67 +287,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       });
   };
 
-  const handleRequestOffer = () => {
-    apiGet(
-      `${API.AUTO_GENERATE_OFFER}?leadId=${leadId}&offerPlanId=${selectedPlan?.id}`
-    )
-      .then((response) => {
-        const statusCode = response?.status?.code;
-        const message = response?.status?.message;
-
-        if (statusCode === 1000) {
-          const discount = response.data.discountPercentage;
-          const finalPrice = response.data.finalPrice;
-          setRequestedOffer({
-            discountPercentage: discount,
-            finalPrice: finalPrice,
-          });
-          showAlert(
-            `Offer generated successfully! Final price: ₹${finalPrice} (${discount}% off)`,
-            "success"
-          );
-        } else {
-          showAlert(
-            message || "Failed to generate offer. Please try again.",
-            "error"
-          );
-        }
-      })
-      .catch(() => {
-        showAlert("Something went wrong while generating offer.", "error");
-      });
-  };
-
-  const handleReinstateOffer = () => {
-    if (reinstatedOffer === null) {
-      setReinstatedOffer(offerDiscussed.disscussedAmount);
-    } else {
-      setReinstatedOffer(null);
-    }
-  };
-
-  const fetchLostReasons = () => {
-    apiGet(API.GET_LOST_REASONS)
-      .then((response) => {
-        const statusCode: number = response?.status?.code;
-        const message: string = response?.status?.message;
-
-        if (statusCode === 1000) {
-          setLostReasons(response?.data.lostReasons || []);
-        } else {
-          setLostReasons([]);
-          showAlert(message, "error");
-        }
-      })
-      .catch(() => {
-        setLostReasons([]);
-        showAlert(
-          "Error occurred while fetching lost reasons. Please try again.",
-          "error"
-        );
-      });
-  };
-
   const handleOfferAccepted = () => {
     setIsOfferAccepted(true);
     setLeadDetails((prev) => {
@@ -408,20 +306,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       disscussedPlanId: selectedPlan?.id,
       actualAmount: selectedPlan?.actualAmount,
       standardAmount: selectedPlan?.standardAmount,
-      disscussedAmount:
-        reinstatedOffer ??
-        requestedOffer?.finalPrice ??
-        selectedPlan?.standardAmount,
-      offerStatus: reinstatedOffer
-        ? "Reinstated"
-        : isOfferAccepted
+      disscussedAmount:selectedPlan?.standardAmount - (selectedPlan?.standardAmount * (specialDiscount/100)),
+      offerStatus: isOfferAccepted
         ? "Accepted"
         : "Discussed",
-      offerType: reinstatedOffer
-        ? "Negotiated"
-        : requestedOffer
-        ? "AI"
-        : "Standard",
+      offerType: "Special",
     };
     apiPost(API.CREATE_OFFER_DISCUSSED, payload)
       .then((data) => {
@@ -436,21 +325,17 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       });
   };
 
-  const handleUpdateLead = () => {
+  const handleUpdateLead = (lostCategory?: number) => {
     if (!leadDetails) return;
 
     const updatedLeadDetails: Lead = {
       ...leadDetails,
-      isSalesWon: false,
+      isSalesWon: isReEngaged ? null : false,
       followUp: convertToTimestamp(
         followUpDate,
         followUpTime?.format("h:mm A")
       ),
-      lostReason:
-        selectedLostReasonId === 6
-          ? { id: 6, reason: otherReasonText }
-          : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
-            null,
+      lostCategory: lostCategory? lostCategory : null,
     };
 
     setLeadDetails(updatedLeadDetails);
@@ -516,7 +401,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         className="on-call-details-dialog"
       >
         <DialogTitle>
-          <IconButton onClick={onClose} className="close-icon">
+          <IconButton
+            onClick={onClose}
+            className="close-icon"
+          >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -529,7 +417,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                 </Typography>
 
                 <Typography variant="h6" fontWeight="400">
-                  Stage - {funnelStageDetails?.name}
+                  Lost Stage - {funnelStageDetails?.name}
                 </Typography>
               </Box>
 
@@ -548,7 +436,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       Select Plan
                     </Button>
                   </Box>
-                  <Table sx={{ width: "56%" }}>
+                  <Table sx={{ width: "65%" }}>
                     <TableBody>
                       <TableRow>
                         <TableCell>Discussed Plan</TableCell>
@@ -565,7 +453,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Discussed Amount :</TableCell>
+                        <TableCell>Discussed Amount</TableCell>
                         <TableCell>:</TableCell>
                         <TableCell
                           sx={{
@@ -579,7 +467,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   </Table>
                 </Box>
 
-                <Box mb={2}>
+                <Box mb={3}>
                   <Typography variant="body1" fontWeight="bold" mb={1}>
                     Plan Details
                   </Typography>
@@ -643,28 +531,31 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           ₹ {selectedPlan?.standardAmount ?? 0}
                         </TableCell>
                       </TableRow>
+                      <TableRow>
+                        <TableCell>Special discount</TableCell>
+                        <TableCell>:</TableCell>
+                        <TableCell
+                          sx={{
+                            fontWeight: "bold",
+                          }}
+                        >
+                          {specialDiscount ?? "0"} %
+                        </TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell>Special Price</TableCell>
+                        <TableCell>:</TableCell>
+                        <TableCell
+                          sx={{
+                            fontWeight: "bold",
+                          }}
+                        >
+                          ₹ {(selectedPlan?.standardAmount - (selectedPlan?.standardAmount * (specialDiscount/100))) ?? 0}
+                        </TableCell>
+                      </TableRow>
                     </TableBody>
                   </Table>
                 </Box>
-
-                <Stack className="action-buttons-container">
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={handleRequestOffer}
-                    disabled={!!requestedOffer}
-                  >
-                    {requestedOffer ? "Offer Requested" : "Request Offer"}
-                  </Button>
-
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={handleOfferAccepted}
-                  >
-                    Accept Offer
-                  </Button>
-                </Stack>
 
                 <Divider
                   orientation="horizontal"
@@ -673,94 +564,24 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   sx={{
                     height: "0.063rem",
                     width: "100%",
-                    mb: "1.25rem",
+                    mb: "1.6rem",
                     background:
                       "linear-gradient(to right, transparent, #ccc, transparent)",
                   }}
                 />
 
                 <Stack className="action-stack">
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    className="reinstate-button"
-                    onClick={handleReinstateOffer}
-                  >
-                    {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
+                  <Button variant="outlined" onClick={() => setIsReEngaged(true)}>
+                    Re-Engage
                   </Button>
 
-                  <TextField
-                    select
-                    label="Lost Reason"
-                    value={selectedLostReasonId || ""}
-                    onChange={(e) => {
-                      const newReasonId = Number(e.target.value);
-                      setSelectedLostReasonId(newReasonId);
-                      if (newReasonId !== 6) {
-                        setOtherReasonText("");
-                      }
-                    }}
-                    size="small"
-                    className="lost-reason-select"
-                  >
-                    {lostReasons.map((reason) =>
-                      reason.reason === "Other" ? (
-                        <MenuItem
-                          key={reason.id}
-                          value={reason.id}
-                          disableRipple
-                        >
-                          <Box display="flex" alignItems="center" gap={1}>
-                            <Typography>Other:</Typography>
-                            <TextField
-                              variant="standard"
-                              placeholder="Specify..."
-                              value={otherReasonText}
-                              onChange={(e) =>
-                                setOtherReasonText(e.target.value)
-                              }
-                              className="other-reason-input"
-                              onClick={(e) => e.stopPropagation()}
-                            />
-                          </Box>
-                        </MenuItem>
-                      ) : (
-                        <MenuItem key={reason.id} value={reason.id}>
-                          {reason.reason}
-                        </MenuItem>
-                      )
-                    )}
-                  </TextField>
+                  <Button variant="outlined" onClick={() => handleUpdateLead(4)}>
+                    Lost Forever
+                  </Button>
 
-                  <TextField
-                    select
-                    label="Move to"
-                    value={leadDetails?.currentStageId || ""}
-                    onChange={(e) => {
-                      const newStageId = Number(e.target.value);
-                      setLeadDetails((prev) =>
-                        prev ? { ...prev, currentStageId: newStageId } : prev
-                      );
-                    }}
-                    size="small"
-                    className="move-to-select"
-                  >
-                    {funnelStages
-                      .filter((stage) => {
-                        const currentStage = funnelStages.find(
-                          (s) => s.id === leadDetails?.currentStageId
-                        );
-                        return (
-                          stage.isActive &&
-                          stage.position >= (currentStage?.position || 0)
-                        );
-                      })
-                      .map((stage) => (
-                        <MenuItem key={stage.id} value={stage.id}>
-                          {stage.name}
-                        </MenuItem>
-                      ))}
-                  </TextField>
+                  <Button variant="contained" onClick={handleOfferAccepted}>
+                    Accept Offer
+                  </Button>
                 </Stack>
               </Box>
             </Box>
@@ -783,7 +604,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     <CheckBoxOutlinedIcon />
                   </IconButton>
                   <Typography variant="body1" className="checklist-title">
-                    Funnel Stage Checklist
+                    Re-Engagement Checklist
                   </Typography>
                 </Box>
                 <Stack spacing={1} className="checklist-stack">

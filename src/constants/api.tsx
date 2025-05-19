@@ -143,7 +143,7 @@ export const GET_LOST_REASONS = `${BASE_URL}/lost-reasons`;
 
 export const GET_SUCCESS_RECOVERY_RATE = `${BASE_URL}/lost-leads/success-recovery`;
 
-export const GET_LOST_REASONS_COUNT = `${BASE_URL}/lost-reasons/count`;
+
 
 
 export const GET_STAGE_WISE_LOSS = (month, year) => {
@@ -162,3 +162,13 @@ export const GET_ENGAGEMENT_SUMMARY_API = `${BASE_URL}/leads/metrics/engagement-
 
 
 export const GET_MONTHLY_TARGET_PERFORMANCE = `${BASE_URL}/leads/metrics/monthly-target-performance`;
+
+export const GET_WINBACK_RATE_API = `${BASE_URL}/lost-leads/winback-rate`;
+
+export const GET_LOST_REASONS_COUNT = `${BASE_URL}/lost-reasons/count/1`;
+
+export const LOST_LEADS_SUMMARY = `${BASE_URL}/lost-leads/lost-summary/1`;
+
+export const GET_ENGAGEMENT_METRICS_API = `${BASE_URL}/engagement-metrics/re-engagement-items`;
+
+export const GET_LOST_CUSTOMER_REPEAT_RATE = `${BASE_URL}/lost-leads/lost-repeat-metrics/1`;

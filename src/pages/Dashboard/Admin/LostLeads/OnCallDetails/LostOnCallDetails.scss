@@ -65,8 +65,8 @@
           }
         }
 
-        .action-buttons-container {
-          @include flexBox($direction: row, $justify-content: space-between);
+        .accept-button-container {
+          @include flexBox($direction: row, $justify-content: flex-end);
           margin-bottom: 2rem;
 
           button {
@@ -81,47 +81,18 @@
         }
 
         .action-stack {
-          @include flexBox($direction: row, $gap: 0.5rem);
+          @include flexBox($direction: row, $justify-content:space-between);
 
-          .reinstate-button {
+          button {
             background-color: #2ead84;
             color: #fff;
             border: none;
             font-weight: 500;
             text-transform: none;
-            font-size: 0.7rem;
             box-shadow: 1px 1px 4px 1px #b1b1b1;
+            font-size: 0.85rem;
           }
 
-          .lost-reason-select,
-          .move-to-select {
-            min-width: 110px;
-            max-width: 110px;
-
-            .MuiOutlinedInput-root {
-              box-shadow: 1px 1px 4px 1px #b1b1b1;
-
-              fieldset {
-                border-color: #2ead84;
-              }
-
-              &:hover fieldset {
-                border-color: #2ead84;
-              }
-
-              &.Mui-focused fieldset {
-                border-color: #2ead84;
-              }
-            }
-          }
-
-          .other-reason-input {
-            width: 100px;
-
-            input {
-              font-size: 0.8rem;
-            }
-          }
         }
       }
     }
