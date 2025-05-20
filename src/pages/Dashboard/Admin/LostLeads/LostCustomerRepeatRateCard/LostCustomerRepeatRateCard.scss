@@ -79,36 +79,35 @@
       @include flexBox($align-items: center);
 
       .toggle-group {
-        margin-right: 0.0625rem;
-        height: 1.1875rem;
-        border-radius: 0.75rem;
-        background-color: #f1f3f5;
-        padding: 0.125rem;
+          margin-right: 0.0625rem;
+          height: 1.11rem;
+          border-radius: 0.75rem;
+          background-color: #f1f3f5;
+          padding: 0.12rem;
 
-        .MuiToggleButtonGroup-grouped {
-          border: none;
+          .MuiToggleButtonGroup-grouped {
+            border: none;
+            &:not(:first-of-type) {
+              margin-left: 0.125rem;
+            }
+          }
 
-          &:not(:first-of-type) {
-            margin-left: 0.125rem;
+          .MuiToggleButton-root {
+            font-size: 0.7rem;
+            min-width: 1.875rem;
+            height: 1.1rem;
+            border-radius: 0.625rem;
+            padding: 0 0.5rem;
+            color: #555;
+            background-color: transparent;
+
+            &.Mui-selected {
+              background-color: $mui-blue;
+              color: $mui-white;
+              font-weight: 600;
+            }
           }
         }
-
-        .MuiToggleButton-root {
-          font-size: 0.7rem;
-          min-width: 1.875rem;
-          height: 1.25rem;
-          border-radius: 0.625rem;
-          padding: 0 0.5rem;
-          color: #555;
-          background-color: transparent;
-
-          &.Mui-selected {
-            background-color: $mui-blue;
-            color: $mui-white;
-            font-weight: 600;
-          }
-        }
-      }
 
       .menu-button {
         padding: 0.25rem;

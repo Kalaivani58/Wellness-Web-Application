@@ -252,6 +252,8 @@ const TotalLostCustomersCard: React.FC = () => {
 
         <Box className="journey-progress">
           {funnelData.stages.map((stage, index) => {
+            if (stage.value === 0) return null;
+
             const percentValue: number =
               funnelData.total > 0
                 ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
@@ -275,7 +277,7 @@ const TotalLostCustomersCard: React.FC = () => {
                         : index === funnelData.stages.length - 1
                         ? "0 0.1875rem 0.1875rem 0"
                         : "none",
-                    flex: stage.value || 1,
+                    flex: stage.value,
                     minWidth: "0.625rem",
                   }}
                 />

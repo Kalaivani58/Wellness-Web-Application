@@ -14,7 +14,6 @@ import {
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
 import PersonOffIcon from "@mui/icons-material/PersonOff";
-import CountUp from "react-countup";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -46,6 +45,7 @@ const LostCustomerCard: React.FC = () => {
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedTimeBucket, setSelectedTimeBucket] = useState<string | null>(null);
+  const [hoveredBucket, setHoveredBucket] = useState<string | null>(null);
   const [lostData, setLostData] = useState<LostData>({
     totalLost: 0,
     averageAgeing: 0,
@@ -68,29 +68,29 @@ const LostCustomerCard: React.FC = () => {
   };
 
   useEffect(() => {
-    const fetchLostData = () => {
-      setLoading(true);
-      
-      apiGet(API.LOST_LEADS_SUMMARY)
-        .then((response: ApiResponse) => {
-          const statusCode = response?.status?.code;
-          const message = response?.status?.message;
-          
-          if (statusCode === 1000) {
-            setLostData(response?.data);
-          } else {
-            showAlert(message || "Failed to fetch data", "error");
-          }
-          setLoading(false);
-        })
-        .catch(() => {
-          showAlert("Error fetching lost customer data. Please try again.", "error");
-          setLoading(false);
-        });
-    };
-
     fetchLostData();
   }, []);
+
+  const fetchLostData = () => {
+    setLoading(true);
+    
+    apiGet(API.LOST_LEADS_SUMMARY)
+      .then((response: ApiResponse) => {
+        const statusCode = response?.status?.code;
+        const message = response?.status?.message;
+        
+        if (statusCode === 1000) {
+          setLostData(response?.data);
+        } else {
+          showAlert(message || "Failed to fetch data", "error");
+        }
+        setLoading(false);
+      })
+      .catch(() => {
+        showAlert("Error fetching lost customer data. Please try again.", "error");
+        setLoading(false);
+      });
+  };
 
   const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -115,16 +115,56 @@ const LostCustomerCard: React.FC = () => {
   };
 
   const calculateBarHeight = (count: number) => {
-    const maxCount = Math.max(...Object.values(lostData.timeBuckets));
-    return maxCount > 0 ? (count / maxCount) * 100 : 0;
+    // Calculate height relative to a max value of 80 instead of 100
+    const maxValue = 80;
+    return count > 0 ? (count / maxValue) * 100 : 0;
+  };
+
+  const renderBars = () => {
+    const buckets = ["30", "60", "90", ">90"];
+    
+    return buckets.map((bucket) => {
+      const count = lostData.timeBuckets[bucket as keyof typeof lostData.timeBuckets];
+      const height = calculateBarHeight(count);
+      const isHovered = hoveredBucket === bucket;
+      
+      return (
+        <Box
+          key={bucket}
+          onClick={() => handleBarClick(bucket)}
+          onMouseEnter={() => setHoveredBucket(bucket)}
+          onMouseLeave={() => setHoveredBucket(null)}
+          className={`bar-container ${selectedTimeBucket && selectedTimeBucket !== bucket ? 'faded' : ''}`}
+        >
+          {(isHovered || selectedTimeBucket === bucket) && (
+            <Typography
+              variant="caption"
+              className={`bar-value ${selectedTimeBucket === bucket ? 'selected' : ''}`}
+            >
+              {showPercentage 
+                ? `${Math.round((count / lostData.totalLost) * 100)}%` 
+                : count}
+            </Typography>
+          )}
+          <Box
+            className={`bar ${count === 0 ? 'empty-bar' : ''}`}
+            style={{ height: `${Math.max(5, height)}%` }}
+          ></Box>
+          <Typography
+            variant="caption"
+            className="bar-label"
+          >
+            {bucket} {bucket !== ">90" ? "Days" : ""}
+          </Typography>
+        </Box>
+      );
+    });
   };
 
   if (loading) {
     return (
-      <Card className="lost-customer-card">
-        <Box className="loading-container">
-          <CircularProgress size={40} />
-        </Box>
+      <Card className="lost-customer-card loading">
+        <CircularProgress size={40} />
       </Card>
     );
   }
@@ -150,23 +190,23 @@ const LostCustomerCard: React.FC = () => {
       </Box>
 
       <CardContent className="card-content">
-        <Box className="header">
+        <Box className="card-header">
           <Box className="title-container">
-            <Box className="icon-container">
-              <PersonOffIcon className="person-off-icon" />
+            <Box className="title-icon-wrapper">
+              <PersonOffIcon className="title-icon" />
             </Box>
-            <Typography variant="subtitle1" className="title black-title">
+            <Typography variant="subtitle1" className="card-title">
               Total Lost Customer
             </Typography>
           </Box>
 
-          <Box className="controls">
+          <Box className="card-controls">
             <ToggleButtonGroup
               exclusive
               size="small"
               value={showPercentage ? "%" : "#"}
               onChange={handleToggleChange}
-              className="toggle-button-group"
+              className="toggle-group"
             >
               <ToggleButton value="#" aria-label="numbers">
                 #
@@ -193,85 +233,59 @@ const LostCustomerCard: React.FC = () => {
           </Box>
         </Box>
 
-        <Box className="stats-summary">
-          <Box className="stats-item">
-            <Typography
-              variant="body2"
-              className="stats-label"
-            >
-              Total Lost:
-            </Typography>
-            <Typography
-              variant="body1"
-              className="stats-value"
-            >
-              <CountUp
-                end={lostData.totalLost}
-                duration={1.5}
-                separator=","
-              />
-            </Typography>
-          </Box>
-          
-          <Box className="stats-item-right">
-            <Typography
-              variant="body2"
-              className="stats-label"
-            >
-              Average Ageing
-            </Typography>
-            <Typography
-              variant="body1"
-              className="stats-value-green"
-            >
-              {lostData.averageAgeing}
-            </Typography>
-          </Box>
+        <Box className="main-metrics">
+          <Typography variant="body2" className="total-label">
+            Total Lost : 
+            <span className="total-value">
+              {lostData.totalLost}
+            </span>
+          </Typography>
         </Box>
 
-        <Box className="visualization-container">
-          <Box className="bar-chart">
-            {Object.entries(lostData.timeBuckets).map(([bucket, count]) => (
-              <Box
-                key={bucket}
-                onClick={() => handleBarClick(bucket)}
-                className={`bar-container ${selectedTimeBucket && selectedTimeBucket !== bucket ? 'faded' : ''}`}
-              >
-                <Typography
-                  variant="caption"
-                  className={`bar-value ${selectedTimeBucket === bucket ? 'selected' : ''}`}
-                >
-                  {showPercentage 
-                    ? `${Math.round((count / lostData.totalLost) * 100)}%` 
-                    : count}
+        <Box className="data-visualization">
+          <Box className="graph-container">
+            <Box className="graph-scale">
+              <Typography variant="caption" className="scale-label">60</Typography>
+              <Typography variant="caption" className="scale-label">40</Typography>
+              <Typography variant="caption" className="scale-label">20</Typography>
+              <Typography variant="caption" className="scale-label">0</Typography>
+              <Typography variant="caption" className="scale-label"></Typography>
+            </Box>
+            <Box className="graph-content">
+              <Box className="y-axis-label">No. of Leads</Box>
+              <Box className="graph-lines">
+                <Box className="graph-line"></Box>
+                <Box className="graph-line"></Box>
+                <Box className="graph-line"></Box>
+                <Box className="graph-line"></Box>
+                <Box className="graph-line bottom-line"></Box>
+              </Box>
+              <Box className="bar-chart">
+                {renderBars()}
+              </Box>
+              <Typography variant="caption" className="x-axis-label">Days</Typography>
+            </Box>
+          </Box>
+          
+          <Box className="metrics-card">
+            <CardContent className="metrics-content">
+              <Box className="metric-item">
+                <Typography variant="body2" className="metric-label">
+                  Average Ageing
                 </Typography>
-                <Box
-                  className="bar"
-                  style={{ height: `${Math.max(10, calculateBarHeight(count))}%` }}
-                ></Box>
-                <Typography
-                  variant="caption"
-                  className="bar-label"
-                >
-                  {bucket} Days
+                <Typography variant="h6" className="metric-value ageing-value">
+                  {lostData.averageAgeing}
                 </Typography>
               </Box>
-            ))}
-          </Box>
-
-          <Box className="revenue-text">
-            <Typography 
-              variant="body2" 
-              className="revenue-label"
-            >
-              Revenue Lost Total
-            </Typography>
-            <Typography 
-              variant="h6" 
-              className="revenue-value"
-            >
-              ₹{lostData.totalRevenueLost}
-            </Typography>
+              <Box className="metric-item">
+                <Typography variant="body2" className="metric-label">
+                  Revenue Lost Total
+                </Typography>
+                <Typography variant="h6" className="metric-value revenue-value">
+                  ₹{lostData.totalRevenueLost.toLocaleString()}
+                </Typography>
+              </Box>
+            </CardContent>
           </Box>
         </Box>
       </CardContent>

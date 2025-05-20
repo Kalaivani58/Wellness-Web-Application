@@ -107,7 +107,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
   const getColorForReason = (reasonName: string): string => {
     const colorMap: Record<string, string> = {
       "Price too high": "#6470f3",
-      "Pricing": "#6470f3",
+      "Pricing": "#7086FD",
       "Poor Customer Service": "#4caf91",
       "Better Competitor Offer": "#ffc658",
       "Product/Service Issues": "#00C8E0",
@@ -375,9 +375,11 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
                   color="text.secondary"
                   className="legend-text"
                 >
-                  {item.name}
-                  <br />
-                  {item.value}
+
+                  
+                  {item.name}-
+                  
+                  {item.value}{showPercentage ? '%' : ''}
                 </Typography>
               </Box>
             ))}

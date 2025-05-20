@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import {
   Phone,
@@ -6,7 +5,6 @@ import {
   Check,
   Clock,
   Users,
-  ArrowRightCircle,
   DollarSign,
   MoreVertical,
   Settings,
@@ -30,7 +28,6 @@ import {
   CartesianGrid,
   Tooltip as RechartsTooltip,
   ResponsiveContainer,
-  Legend,
 } from "recharts";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
@@ -78,10 +75,16 @@ const WinBackRateCard: React.FC = () => {
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const [selectedBucketIndex, setSelectedBucketIndex] = useState<number | null>(null);
-  const [settingsAnchorEl, setSettingsAnchorEl] = useState<HTMLElement | null>(null);
+  const [selectedBucketIndex, setSelectedBucketIndex] = useState<number | null>(
+    null
+  );
+  const [settingsAnchorEl, setSettingsAnchorEl] = useState<HTMLElement | null>(
+    null
+  );
 
-  const [metricsTitle, setMetricsTitle] = useState<string>("Key Metrics - Overall");
+  const [metricsTitle, setMetricsTitle] = useState<string>(
+    "Key Metrics - Overall"
+  );
   const [currentMetrics, setCurrentMetrics] = useState<{
     attempts: number;
     avgTimeTaken: string;
@@ -123,22 +126,23 @@ const WinBackRateCard: React.FC = () => {
           const data: WinBackData = response.data;
           setWinBackData(data);
 
-          const formattedChartData: ChartDataPoint[] = data.timeBuckets.map((bucket) => {
-            // Calculate win back rate: (successfully reached / attempts) * 100
-            const winBackRateValue = (bucket.successfullyReached / bucket.attempts) * 100;
-            
-            return {
-              day: bucket.days,
-              attempts: bucket.attempts,
-              winBackRate: winBackRateValue.toFixed(0), // Convert to percentage, no decimals
-            };
-          });
-          
+          const formattedChartData: ChartDataPoint[] = data.timeBuckets.map(
+            (bucket) => {
+              const winBackRateValue =
+                (bucket.successfullyReached / bucket.attempts) * 100;
+
+              return {
+                day: bucket.days,
+                attempts: bucket.attempts,
+                winBackRate: winBackRateValue.toFixed(0),
+              };
+            }
+          );
+
           setChartData(formattedChartData);
-          
-          // Calculate summary metrics (overall)
+
           calculateOverallMetrics(data.timeBuckets);
-          
+
           setLoading(false);
         } else {
           showAlert(message, "error");
@@ -157,21 +161,34 @@ const WinBackRateCard: React.FC = () => {
   };
 
   const calculateOverallMetrics = (timeBuckets: TimeSlotData[]): void => {
-    // Calculate overall metrics (sum or weighted average)
-    const totalAttempts = timeBuckets.reduce((sum, bucket) => sum + bucket.attempts, 0);
-    
-    // Calculate weighted average time
+    const totalAttempts = timeBuckets.reduce(
+      (sum, bucket) => sum + bucket.attempts,
+      0
+    );
+
     const weightedTime = timeBuckets.reduce((sum, bucket) => {
       const minutes = parseInt(bucket.avgTimeTaken.split(" ")[0]);
-      return sum + (minutes * bucket.attempts);
+      return sum + minutes * bucket.attempts;
     }, 0);
     const avgTime = Math.round(weightedTime / totalAttempts);
-    
-    const totalReached = timeBuckets.reduce((sum, bucket) => sum + bucket.successfullyReached, 0);
-    const totalEngaged = timeBuckets.reduce((sum, bucket) => sum + bucket.engaged, 0);
-    const avgScore = Math.round(timeBuckets.reduce((sum, bucket) => sum + bucket.winBackScore, 0) / timeBuckets.length);
-    const totalRevenue = timeBuckets.reduce((sum, bucket) => sum + bucket.potentialRevenue, 0);
-    
+
+    const totalReached = timeBuckets.reduce(
+      (sum, bucket) => sum + bucket.successfullyReached,
+      0
+    );
+    const totalEngaged = timeBuckets.reduce(
+      (sum, bucket) => sum + bucket.engaged,
+      0
+    );
+    const avgScore = Math.round(
+      timeBuckets.reduce((sum, bucket) => sum + bucket.winBackScore, 0) /
+        timeBuckets.length
+    );
+    const totalRevenue = timeBuckets.reduce(
+      (sum, bucket) => sum + bucket.potentialRevenue,
+      0
+    );
+
     setCurrentMetrics({
       attempts: totalAttempts,
       avgTimeTaken: `${avgTime} min`,
@@ -180,7 +197,7 @@ const WinBackRateCard: React.FC = () => {
       winBackScore: avgScore,
       potentialRevenue: totalRevenue,
     });
-    
+
     setMetricsTitle("Key Metrics - Overall");
     setSelectedBucketIndex(null);
   };
@@ -224,26 +241,38 @@ const WinBackRateCard: React.FC = () => {
   };
 
   const formatIndianCurrency = (amount: number): string => {
-    return `₹${(amount).toLocaleString('en-IN')}`;
+    return `₹${amount.toLocaleString("en-IN")}`;
   };
 
-  // Custom tooltip for the chart
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="custom-tooltip" style={{ backgroundColor: 'white', padding: '10px', border: '1px solid #ccc' }}>
+        <div
+          className="custom-tooltip"
+          style={{
+            backgroundColor: "white",
+            padding: "10px",
+            border: "1px solid #ccc",
+          }}
+        >
           <p className="label">{`${label} Days`}</p>
-          <p style={{ color: '#6366f1' }}>{`Attempts: ${payload[0].value}`}</p>
-          <p style={{ color: '#10b981' }}>{`Win Back Rate: ${payload[1].value}%`}</p>
+          <p style={{ color: "#6366f1" }}>{`Attempts: ${payload[0].value}`}</p>
+          <p
+            style={{ color: "#10b981" }}
+          >{`Win Back Rate: ${payload[1].value}%`}</p>
         </div>
       );
     }
     return null;
   };
 
-  // Format metric values based on viewMode
   const formatMetricValue = (key: string, value: number): string | number => {
-    if (viewMode === "percent" && (key === "successfullyReached" || key === "engaged" || key === "winBackScore")) {
+    if (
+      viewMode === "percent" &&
+      (key === "successfullyReached" ||
+        key === "engaged" ||
+        key === "winBackScore")
+    ) {
       if (key === "successfullyReached") {
         return `${Math.round((value / currentMetrics.attempts) * 100)}%`;
       } else if (key === "engaged") {
@@ -264,16 +293,13 @@ const WinBackRateCard: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
 
-      <Box 
+      <Box
         className="message-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
       >
         {showMessageIcon && (
-          <MessageCircle
-            size={16}
-            className="message-icon"
-          />
+          <MessageCircle size={16} className="message-icon" />
         )}
       </Box>
 
@@ -291,7 +317,9 @@ const WinBackRateCard: React.FC = () => {
               <Box className="toggle-wrapper">
                 <Box
                   onClick={() => setViewMode("number")}
-                  className={`toggle-option ${viewMode === "number" ? "active" : ""}`}
+                  className={`toggle-option ${
+                    viewMode === "number" ? "active" : ""
+                  }`}
                 >
                   <Typography variant="caption" className="toggle-text">
                     #
@@ -299,7 +327,9 @@ const WinBackRateCard: React.FC = () => {
                 </Box>
                 <Box
                   onClick={() => setViewMode("percent")}
-                  className={`toggle-option ${viewMode === "percent" ? "active" : ""}`}
+                  className={`toggle-option ${
+                    viewMode === "percent" ? "active" : ""
+                  }`}
                 >
                   <Typography variant="caption" className="toggle-text">
                     %
@@ -307,22 +337,24 @@ const WinBackRateCard: React.FC = () => {
                 </Box>
               </Box>
             </Box>
-            
-            <IconButton 
-              size="small" 
+
+            <IconButton
+              size="small"
               onClick={handleOpenSettings}
               className="settings-button"
             >
               <MoreVertical size={18} />
             </IconButton>
-            
+
             <Menu
               anchorEl={settingsAnchorEl}
               open={Boolean(settingsAnchorEl)}
               onClose={handleCloseSettings}
-              PaperProps={{
-                elevation: 3,
-                sx: { minWidth: 150 }
+              slotProps={{
+                paper: {
+                  elevation: 3,
+                  sx: { minWidth: 150 },
+                },
               }}
             >
               <MenuItem onClick={handleCloseSettings}>
@@ -383,7 +415,7 @@ const WinBackRateCard: React.FC = () => {
                         axisLine={false}
                         tickLine={false}
                         tick={{ fontSize: 10 }}
-                        domain={[0, 500]} // Set fixed domain to match reference
+                        domain={[0, 500]}
                       />
                       <RechartsTooltip content={<CustomTooltip />} />
                       <Bar
@@ -422,7 +454,7 @@ const WinBackRateCard: React.FC = () => {
                 />
 
                 <MetricRow
-                  icon={<Clock size={14} color="#10b981" />}
+                  icon={<Clock size={14} color="#FFA500" />}
                   label="Avg. time taken"
                   value={currentMetrics.avgTimeTaken}
                 />
@@ -430,9 +462,12 @@ const WinBackRateCard: React.FC = () => {
                 <MetricRow
                   icon={<Check size={14} color="#10b981" />}
                   label="Successfully Reached"
-                  value={formatMetricValue("successfullyReached", currentMetrics.successfullyReached)}
+                  value={formatMetricValue(
+                    "successfullyReached",
+                    currentMetrics.successfullyReached
+                  )}
                 />
-{/* 
+                {/* 
                 <MetricRow
                   icon={<ArrowRightCircle size={14} color="#f59e0b" />}
                   label="Engaged"
@@ -440,9 +475,12 @@ const WinBackRateCard: React.FC = () => {
                 /> */}
 
                 <MetricRow
-                  icon={<Users size={14} color="#10b981" />}
+                  icon={<Users size={14} color="#2E6F40" />}
                   label="Win Back Probability Score"
-                  value={formatMetricValue("winBackScore", currentMetrics.winBackScore)}
+                  value={formatMetricValue(
+                    "winBackScore",
+                    currentMetrics.winBackScore
+                  )}
                 />
 
                 <MetricRow

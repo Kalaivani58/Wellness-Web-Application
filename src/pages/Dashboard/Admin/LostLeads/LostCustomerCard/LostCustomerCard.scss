@@ -1,16 +1,17 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
 .lost-customer-card {
   position: relative;
   border-radius: 0.5rem;
-  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 100, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
   overflow: hidden;
   width: 22.8125rem;
   height: 13.125rem;
-
-  .loading-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
+  
+  &.loading {
+    @include flexBox($align-items: center, $justify-content: center);
   }
 
   .message-indicator {
@@ -19,211 +20,305 @@
     left: 0;
     width: 0.25rem;
     height: 2.5rem;
-    background-color: #1976d2; // Blue color
+    background-color: $mui-blue;
     border-top-left-radius: 0.5rem;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include flexBox($align-items: center, $justify-content: center);
 
     .message-icon {
-      position: absolute;
-      left: 1.25rem;
-      transform: translateX(0);
-      color: #fff;
+      @include positioned-element(
+        $position: absolute,
+        $left: 1.25rem,
+        $transform: translateX(0)
+      );
+      color: $mui-white;
       font-size: 1rem;
-      background-color: #1976d2; // Blue color
+      background-color: $mui-blue;
       border-radius: 50%;
       padding: 0.25rem;
     }
   }
 
   .card-content {
-    padding: 0.75rem;
+    padding: 1rem;
     height: 100%;
-    padding-top: 1rem;
+  }
 
-    .header {
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.0625rem;
+
+    .title-container {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.75rem;
 
-      .title-container {
+      .title-icon-wrapper {
         display: flex;
         align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        background-color: #f0f4ff;
+        border-radius: 0.375rem;
+        margin-right: 0.5rem;
 
-        .icon-container {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          background-color: #f8f8f8;
-          border-radius: 50%;
-          padding: 0.05rem;
-          margin-right: 0.0625rem;
+        .title-icon {
+          color: #dc2626;
+          font-size: 1.125rem;
+        }
+      }
 
-          .person-off-icon {
+      .card-title {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #333;
+      }
+    }
+
+    .card-controls {
+      @include flexBox($align-items: center);
+
+      .toggle-group {
+        margin-right: 0.0625rem;
+        height: 1.11rem;
+        border-radius: 0.75rem;
+        background-color: #f1f3f5;
+        padding: 0.12rem;
+
+        .MuiToggleButtonGroup-grouped {
+          border: none;
+          &:not(:first-of-type) {
+            margin-left: 0.125rem;
+          }
+        }
+
+        .MuiToggleButton-root {
+          font-size: 0.7rem;
+          min-width: 1.875rem;
+          height: 1.1rem;
+          border-radius: 0.625rem;
+          padding: 0 0.5rem;
+          color: #555;
+          background-color: transparent;
+
+          &.Mui-selected {
+            background-color: $mui-blue;
+            color: $mui-white;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .menu-button {
+        padding: 0.25rem;
+      }
+    }
+  }
+
+  .main-metrics {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+
+    .total-label {
+      font-size: 0.875rem;
+      color: #666;
+      font-weight: 400;
+      
+      .total-value {
+        font-weight: 600;
+        color: #333;
+        margin-left: 0.25rem;
+      }
+    }
+  }
+
+  .data-visualization {
+    height: calc(100% - 5rem);
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    gap: 1rem; 
+
+    .metrics-card {
+      width: 8rem;
+      height: fit-content;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+      border-radius: 0.375rem;
+      overflow: hidden;
+      z-index: 3;
+      margin-left: auto; 
+      .metrics-content {
+        padding: 0.75rem !important;
+        text-align: center;
+
+        .metric-item {
+          margin-bottom: 0.5rem;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          .metric-label {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 0.125rem;
+            text-align: center;
+          }
+
+          .metric-value {
             font-size: 1.125rem;
-            color: #000000; 
-          }
-        }
-
-        .title {
-          font-weight: 500;
-          font-size: 1rem;
-          line-height: 1.2;
-        }
-
-        .black-title {
-          color: #000000;
-        }
-      }
-
-      .controls {
-        display: flex;
-        align-items: center;
-
-        .toggle-button-group {
-          margin-right: 0.0625rem;
-          height: 1.1875rem;
-          border-radius: 0.75rem;
-          background-color: #f1f3f5;
-          padding: 0.125rem;
-
-          .MuiToggleButtonGroup-grouped {
-            border: none;
-            &:not(:first-of-type) {
-              margin-left: 0.125rem;
-            }
+            font-weight: 600;
+            color: #333;
+            text-align: center;
           }
 
-          .MuiToggleButton-root {
-            font-size: 0.7rem;
-            min-width: 1.875rem;
-            height: 1.25rem;
-            border-radius: 0.625rem;
-            padding: 0 0.5rem;
-            color: #555;
-            background-color: transparent;
-
-            &.Mui-selected {
-              background-color: #1976d2; // Blue color
-              color: #fff;
-              font-weight: 600;
-            }
+          .ageing-value {
+            color: #39e75f; 
           }
-        }
 
-        .menu-button {
-          padding: 0.25rem;
+          .revenue-value {
+            color: #f00;
+          }
         }
       }
     }
 
-    .stats-summary {
+    .graph-container {
       display: flex;
+      flex: 1;
+      height: 100%;
+      position: relative;
+    }
+
+    .graph-scale {
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
+      width: 1.75rem;
+      padding-right: 0.25rem;
+      text-align: right;
+      font-size: 0.625rem;
 
-      .stats-item {
-        display: flex;
-        flex-direction: column;
-
-        .stats-label {
-          color: #666;
-          font-size: 0.925rem;
-        }
-
-        .stats-value {
-          font-weight: 600;
-          font-size: 1rem;
-        }
+      .scale-label {
+        font-size: 0.625rem;
+        color: #666;
+        line-height: 1;
       }
+    }
 
-      .stats-item-right {
-        display: flex;
-        flex-direction: column;
-        text-align: right;
-        align-items: flex-end;
+    .graph-content {
+      flex: 1;
+      position: relative;
+      padding-bottom: 1.25rem;
 
-        .stats-label {
-          color: #000000;
-          font-size: 0.75rem;
-        }
+      .y-axis-label {
+        position: absolute;
+        top: 50%;
+        left: -1.75rem;
+        transform: rotate(-90deg) translateX(50%);
+        transform-origin: 0 0;
+        font-size: 0.625rem;
+        color: #666;
+        white-space: nowrap;
+      }
+    }
 
-        .stats-value-green {
-          font-weight: 600;
-          font-size: 1rem;
-          color: #4caf50;
+    .graph-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      z-index: 1;
+
+      .graph-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background-color: #e0e0e0;
+        
+        &:nth-child(1) { top: 0%; }
+        &:nth-child(2) { top: 20%; }
+        &:nth-child(3) { top: 40%; }
+        &:nth-child(4) { top: 60%; }
+        &:nth-child(5) { top: 80%; }
+        &.base-line { 
+          top: 100%; 
+          height: 1px;
+          background-color: #999;
         }
       }
     }
 
-    .visualization-container {
+    .x-axis-label {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.625rem;
+      color: #666;
+    }
+
+    .bar-chart {
       display: flex;
-      justify-content: space-between;
       align-items: flex-end;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 1rem;
+      justify-content: space-between; 
 
-      .bar-chart {
+      .bar-container {
         display: flex;
-        width: 75%;
-        height: 5rem;
-        align-items: flex-end;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        height: 100%;
+        cursor: pointer;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        padding: 0 0.25rem;
 
-        .bar-container {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          flex: 1;
-          cursor: pointer;
-          opacity: 1;
-          transition: opacity 0.3s ease;
-
-          &.faded {
-            opacity: 0.6;
-          }
-
-          .bar-value {
-            font-size: 0.625rem;
-            margin-bottom: 0.25rem;
-            font-weight: 400;
-
-            &.selected {
-              font-weight: 600;
-            }
-          }
-
-          .bar {
-            width: 1.5rem;
-            background-color: #4caf50;
-            border-radius: 0.25rem 0.25rem 0 0;
-            transition: height 0.3s ease, opacity 0.3s ease;
-            min-height: 0.5rem;
-          }
-
-          .bar-label {
-            font-size: 0.625rem;
-            margin-top: 0.25rem;
-          }
+        &.faded {
+          opacity: 0.4;
         }
-      }
 
-      .revenue-text {
-        width: 25%;
-        text-align: right;
-        padding-right: 0.5rem;
-
-        .revenue-label {
-          font-size: 0.925rem;
-          color: #000000;
+        .bar-value {
+          font-size: 0.625rem;
           margin-bottom: 0.125rem;
+          color: #333;
+          font-weight: 500;
+
+          &.selected {
+            font-weight: 600;
+          }
         }
 
-        .revenue-value {
-          font-size: 1rem;
-          font-weight: 700;
-          color: #1976d2; // Blue color
+        .bar {
+          width: 1.5rem;
+          background-color: #39e75f; 
+          border-radius: 0.25rem 0.25rem 0 0;
+          transition: height 0.3s ease, opacity 0.3s ease;
+          min-height: 0; 
+          position: absolute;
+          bottom: 1.5rem; 
+          
+          &.empty-bar {
+            opacity: 0.3;
+            height: 0.25rem !important;
+          }
+        }
+
+        .bar-label {
+          font-size: 0.625rem;
+          margin-top: 0.25rem;
+          color: #666;
+          position: absolute;
+          bottom: 0;
         }
       }
     }

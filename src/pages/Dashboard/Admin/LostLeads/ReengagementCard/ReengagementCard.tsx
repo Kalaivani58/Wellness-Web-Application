@@ -213,7 +213,7 @@ const ReEngagementItemsCard = () => {
               color="text.secondary"
               className="metric-label"
             >
-              Total Re-engagement Attempts:
+              Total Re-engagement Attempts
             </Typography>
             <Typography
               variant="body1"
@@ -233,7 +233,7 @@ const ReEngagementItemsCard = () => {
               color="text.secondary"
               className="metric-label"
             >
-              Target:
+              Target
             </Typography>
             <Typography
               variant="body1"
