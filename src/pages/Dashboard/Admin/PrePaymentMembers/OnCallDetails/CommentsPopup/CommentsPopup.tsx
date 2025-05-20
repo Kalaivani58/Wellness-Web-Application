@@ -18,9 +18,14 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 interface CommentsPopupProps {
   open: boolean;
   onClose: () => void;
+  setComment: React.Dispatch<React.SetStateAction<string>>;
 }
 
-const CommentsPopup: React.FC<CommentsPopupProps> = ({ open, onClose }) => {
+const CommentsPopup: React.FC<CommentsPopupProps> = ({
+  open,
+  onClose,
+  setComment,
+}) => {
   const [inputText, setInputText] = useState("");
   const [inputError, setInputError] = useState(false);
   const [inputErrorMessage, setInputErrorMessage] = useState("");
@@ -137,7 +142,11 @@ const CommentsPopup: React.FC<CommentsPopupProps> = ({ open, onClose }) => {
                   },
                 }}
               />
-              <Button variant="contained" className="action-button">
+              <Button
+                variant="contained"
+                className="action-button"
+                onClick={() => setComment(paraphrasedText)}
+              >
                 Keep It
               </Button>
             </Box>

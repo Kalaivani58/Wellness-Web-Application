@@ -95,6 +95,7 @@ interface Lead {
   trialClass: boolean;
   lostReason: { id: number; reason: string } | null;
   lostCategory: number | null;
+  comments: string;
 }
 
 interface OfferDiscussed {
@@ -146,6 +147,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     number | null
   >(null);
   const [otherReasonText, setOtherReasonText] = useState<string>("");
+  const [comments, setComments] = useState("");
   const [openCommentsPopup, setOpenCommentsPopup] = useState(false);
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -206,6 +208,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
           fetchFunnelStages(Number(lead.branchId));
+          setComments(leadDetails.comments);
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -518,10 +521,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         className="on-call-details-dialog"
       >
         <DialogTitle>
-          <IconButton
-            onClick={onClose}
-            className="close-icon"
-          >
+          <IconButton onClick={onClose} className="close-icon">
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -818,6 +818,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       minRows={5}
                       fullWidth
                       size="small"
+                      value={comments}
                       onClick={() => setOpenCommentsPopup(true)}
                     />
                   </Box>
@@ -1022,6 +1023,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       <CommentsPopup
         open={openCommentsPopup}
         onClose={() => setOpenCommentsPopup(false)}
+        setComment={setComments}
       />
     </Box>
   );

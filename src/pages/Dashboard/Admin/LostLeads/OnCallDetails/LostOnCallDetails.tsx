@@ -86,7 +86,7 @@ interface Lead {
   appDownloaded: boolean;
   source: { id: number; name: string } | null;
   currentStageId: number;
-  isSalesWon: boolean |null;
+  isSalesWon: boolean | null;
   recentCallId?: number;
   branchId: number;
   assignedTo?: number;
@@ -94,6 +94,7 @@ interface Lead {
   trialClass: boolean;
   lostReason: { id: number; reason: string } | null;
   lostCategory: number | null;
+  comments: string;
 }
 
 interface OfferDiscussed {
@@ -130,7 +131,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
   const [isOfferAccepted, setIsOfferAccepted] = useState(false);
   const [isReEngaged, setIsReEngaged] = useState(false);
+  const [comments, setComments] = useState("");
   const [openCommentsPopup, setOpenCommentsPopup] = useState(false);
+
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
@@ -164,6 +167,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchPlans(Number(lead.branchId));
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
+          setComments(leadDetails.comments);
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -306,10 +310,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       disscussedPlanId: selectedPlan?.id,
       actualAmount: selectedPlan?.actualAmount,
       standardAmount: selectedPlan?.standardAmount,
-      disscussedAmount:selectedPlan?.standardAmount - (selectedPlan?.standardAmount * (specialDiscount/100)),
-      offerStatus: isOfferAccepted
-        ? "Accepted"
-        : "Discussed",
+      disscussedAmount:
+        selectedPlan?.standardAmount -
+        selectedPlan?.standardAmount * (specialDiscount / 100),
+      offerStatus: isOfferAccepted ? "Accepted" : "Discussed",
       offerType: "Special",
     };
     apiPost(API.CREATE_OFFER_DISCUSSED, payload)
@@ -335,7 +339,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         followUpDate,
         followUpTime?.format("h:mm A")
       ),
-      lostCategory: lostCategory? lostCategory : null,
+      lostCategory: lostCategory ? lostCategory : null,
     };
 
     setLeadDetails(updatedLeadDetails);
@@ -401,10 +405,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         className="on-call-details-dialog"
       >
         <DialogTitle>
-          <IconButton
-            onClick={onClose}
-            className="close-icon"
-          >
+          <IconButton onClick={onClose} className="close-icon">
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -550,7 +551,12 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             fontWeight: "bold",
                           }}
                         >
-                          ₹ {(selectedPlan?.standardAmount - (selectedPlan?.standardAmount * (specialDiscount/100))) ?? 0}
+                          {[
+                            "₹ ",
+                            (selectedPlan?.standardAmount ?? 0) -
+                              (selectedPlan?.standardAmount ?? 0) *
+                                (specialDiscount / 100),
+                          ]}
                         </TableCell>
                       </TableRow>
                     </TableBody>
@@ -571,11 +577,17 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                 />
 
                 <Stack className="action-stack">
-                  <Button variant="outlined" onClick={() => setIsReEngaged(true)}>
+                  <Button
+                    variant="outlined"
+                    onClick={() => setIsReEngaged(true)}
+                  >
                     Re-Engage
                   </Button>
 
-                  <Button variant="outlined" onClick={() => handleUpdateLead(4)}>
+                  <Button
+                    variant="outlined"
+                    onClick={() => handleUpdateLead(4)}
+                  >
                     Lost Forever
                   </Button>
 
@@ -634,6 +646,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       minRows={5}
                       fullWidth
                       size="small"
+                      value={comments}
                       onClick={() => setOpenCommentsPopup(true)}
                     />
                   </Box>
@@ -838,6 +851,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       <CommentsPopup
         open={openCommentsPopup}
         onClose={() => setOpenCommentsPopup(false)}
+        setComment = {setComments}
       />
     </Box>
   );
