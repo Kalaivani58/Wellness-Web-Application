@@ -129,15 +129,16 @@
           font-size: 1rem;
 
           &.metric-value-achieved {
-            color: #4caf50;
+            color: #00fc0d;
           }
         }
       }
     }
 
     .chart-container {
-      height: 5.625rem;
+      height: 7.5rem;
       margin-top: 0.75rem;
+      width: 31.25rem;
     }
   }
 }

@@ -69,7 +69,6 @@ interface Features {
   createdBy: number;
 }
 
-
 const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   branchId,
 }) => {
@@ -147,11 +146,10 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         if (statusCode === 1000) {
           setFunnelStages(response?.data.stages || []);
           setTotalStages(response?.data.stages.length);
-        } else if(statusCode === 4002) {
+        } else if (statusCode === 4002) {
           setFunnelStages([]);
           setTotalStages(0);
-        }
-        else {
+        } else {
           setFunnelStages([]);
           setTotalStages(0);
           showAlert(message, "error");
@@ -184,7 +182,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         showAlert("Failed to fetch goodies. Please try again.", "error");
       });
   };
-  
+
   const fetchFeatures = () => {
     apiGet(`${API.GET_CRM_FEATURES}?branchId=${Number(branchId)}`)
       .then((data) => {
@@ -258,7 +256,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         showAlert("Failed to update goody. Please try again.", "error");
       });
   };
-  
+
   const handleUpdateFeature = (featureId: number, activeStatus: boolean) => {
     apiPut(`${API.UPDATE_CRM_FEATURE}/${featureId}`, {
       isActive: activeStatus,
@@ -299,7 +297,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       });
   };
 
-
   return (
     <Box className="prepayment-settings-container">
       <CustomAlert
@@ -333,11 +330,11 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                       }
                       sx={{
                         "& .MuiSwitch-switchBase.Mui-checked": {
-                          color: "#dc362e",
+                          color: "#2ead84",
                         },
                         "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
                           {
-                            backgroundColor: "#dc362e",
+                            backgroundColor: "#2ead84",
                           },
                       }}
                     />
@@ -383,11 +380,11 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                       }
                       sx={{
                         "& .MuiSwitch-switchBase.Mui-checked": {
-                          color: "#dc362e",
+                          color: "#2ead84",
                         },
                         "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
                           {
-                            backgroundColor: "#dc362e",
+                            backgroundColor: "#2ead84",
                           },
                       }}
                     />
@@ -415,9 +412,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
               <Box className="table-body">
                 {features.map((feature, index) => (
                   <Box key={index} className="table-row">
-                    <Typography >
-                      {feature.featureName}
-                    </Typography>
+                    <Typography>{feature.featureName}</Typography>
                     <Switch
                       checked={feature.isActive}
                       onChange={() =>
@@ -425,11 +420,11 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                       }
                       sx={{
                         "& .MuiSwitch-switchBase.Mui-checked": {
-                          color: "#dc362e",
+                          color: "#2ead84",
                         },
                         "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
                           {
-                            backgroundColor: "#dc362e",
+                            backgroundColor: "#2ead84",
                           },
                       }}
                     />
@@ -442,13 +437,9 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       </Box>
 
       <Box className="plans-and-offer-header">
-        <Typography
-          className="plans-title"
-        >
-          Plans & Offers
-        </Typography>
+        <Typography className="plans-title">Plans & Offers</Typography>
 
-        <Typography 
+        <Typography
           className="add-plan-button"
           onClick={() => setIsAddingNewPlan(true)}
         >
@@ -459,19 +450,14 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       <Box className="plans-wrapper">
         <Box className="plans-container" ref={scrollRef}>
           {plans.map((plan, index) => (
-            <Card
-              key={index}
-              className="plan-card"
-            >
+            <Card key={index} className="plan-card">
               <CardContent>
                 <Box className="plan-header">
                   <Typography className="plan-title">
                     {plan.planName}
                   </Typography>
 
-                  <Box
-                    className="plan-duration-box"
-                  >
+                  <Box className="plan-duration-box">
                     <Box className="duration-pill">
                       {plan.planDuration} Months
                     </Box>
@@ -556,23 +542,27 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
             className="delete-dialog"
           >
             <DialogTitle
-              // sx={{
-              //   display: "flex",
-              //   justifyContent: "space-between",
-              //   alignItems: "center",
-              //   gap: 1,
-              // }}
+            // sx={{
+            //   display: "flex",
+            //   justifyContent: "space-between",
+            //   alignItems: "center",
+            //   gap: 1,
+            // }}
 
-              // className="delete-title"
+            // className="delete-title"
             >
-              {plans.find(plan => plan.id === selectedPlanId)?.planName} Plan
+              {plans.find((plan) => plan.id === selectedPlanId)?.planName} Plan
               <IconButton onClick={() => setOpenDeleteDialog(false)}>
-                <CloseIcon className="close-icon"/>
+                <CloseIcon className="close-icon" />
               </IconButton>
             </DialogTitle>
 
             <DialogContent>
-              <Typography>Do you really want to delete {plans.find(plan => plan.id === selectedPlanId)?.planName} plan?</Typography>
+              <Typography>
+                Do you really want to delete{" "}
+                {plans.find((plan) => plan.id === selectedPlanId)?.planName}{" "}
+                plan?
+              </Typography>
             </DialogContent>
 
             <DialogActions>

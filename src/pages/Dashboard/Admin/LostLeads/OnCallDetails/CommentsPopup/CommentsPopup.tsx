@@ -1,4 +1,4 @@
-import React, {  useState } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -18,10 +18,14 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 interface CommentsPopupProps {
   open: boolean;
   onClose: () => void;
-  setComment:   React.Dispatch<React.SetStateAction<string>>;
+  setComment: React.Dispatch<React.SetStateAction<string>>;
 }
 
-const CommentsPopup: React.FC<CommentsPopupProps> = ({ open, onClose, setComment }) => {
+const CommentsPopup: React.FC<CommentsPopupProps> = ({
+  open,
+  onClose,
+  setComment,
+}) => {
   const [inputText, setInputText] = useState("");
   const [inputError, setInputError] = useState(false);
   const [inputErrorMessage, setInputErrorMessage] = useState("");
@@ -138,7 +142,14 @@ const CommentsPopup: React.FC<CommentsPopupProps> = ({ open, onClose, setComment
                   },
                 }}
               />
-              <Button variant="contained" className="action-button" onClick={()=> setComment(paraphrasedText)}>
+              <Button
+                variant="contained"
+                className="action-button"
+                onClick={() => {
+                  setComment(paraphrasedText);
+                  onClose();
+                }}
+              >
                 Keep It
               </Button>
             </Box>

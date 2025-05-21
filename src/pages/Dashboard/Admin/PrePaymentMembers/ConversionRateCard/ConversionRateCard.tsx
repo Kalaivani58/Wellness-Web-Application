@@ -16,7 +16,6 @@ import MessageIcon from "@mui/icons-material/Message";
 import FilterListIcon from "@mui/icons-material/FilterList";
 import CountUp from "react-countup";
 import {
-  LineChart,
   Line,
   XAxis,
   YAxis,
@@ -24,6 +23,7 @@ import {
   ReferenceLine,
   Tooltip as RechartsTooltip,
   Area,
+  ComposedChart,
 } from "recharts";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
@@ -79,12 +79,12 @@ const ConversionRateCard: React.FC = () => {
   useEffect(() => {
     const fetchConversionData = (): void => {
       setLoading(true);
-      
+
       apiGet(API.GET_CONVERSION_RATE_API)
         .then((response) => {
           const statusCode: number = response?.status?.code;
           const message: string = response?.status?.message;
-          
+
           if (statusCode === 1000) {
             setConversionData(response?.data);
           } else {
@@ -93,7 +93,10 @@ const ConversionRateCard: React.FC = () => {
           setLoading(false);
         })
         .catch(() => {
-          showAlert("Error fetching conversion rate data. Please try again.", "error");
+          showAlert(
+            "Error fetching conversion rate data. Please try again.",
+            "error"
+          );
           setLoading(false);
         });
     };
@@ -108,7 +111,9 @@ const ConversionRateCard: React.FC = () => {
       : item.achieved,
   }));
 
-  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
+  const handleMenuClick = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ): void => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -149,16 +154,14 @@ const ConversionRateCard: React.FC = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      
-      <Box 
+
+      <Box
         className="message-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
       >
-        {showMessageIcon && (
-          <MessageIcon className="message-icon" />
-        )}
+        {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
       <CardContent className="card-content">
@@ -238,10 +241,7 @@ const ConversionRateCard: React.FC = () => {
             >
               Total Target
             </Typography>
-            <Typography
-              variant="body1"
-              className="metric-value"
-            >
+            <Typography variant="body1" className="metric-value">
               <CountUp
                 end={conversionData.totalTarget}
                 duration={1.5}
@@ -253,7 +253,7 @@ const ConversionRateCard: React.FC = () => {
 
         <Box className="chart-container">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart
+            <ComposedChart
               data={chartData}
               margin={{ top: 5, right: 30, left: -20, bottom: 5 }}
             >
@@ -282,11 +282,7 @@ const ConversionRateCard: React.FC = () => {
                 }}
               />
 
-              <Area
-                type="monotone"
-                dataKey="value"
-                fill="url(#colorBlue)"
-              />
+              <Area type="monotone" dataKey="value" fill="url(#colorBlue)" />
 
               <ReferenceLine
                 y={showPercentage ? 100 : conversionData.dailyTarget}
@@ -297,14 +293,15 @@ const ConversionRateCard: React.FC = () => {
                   return (
                     <text
                       x={x + width}
-                      y={y - 5}
-                      fill="#f44336"
+                      y={y + 15}
+                      fill="black"
                       fontSize="10px"
                       textAnchor="end"
                     >
-                      {showPercentage
-                        ? "100%"
-                        : `DailyTarget: ${formattedDailyTarget}`}
+                      Daily Target:{" "}
+                      <tspan fill="#f44336">
+                        {showPercentage ? "100%" : formattedDailyTarget}
+                      </tspan>
                     </text>
                   );
                 }}
@@ -318,7 +315,7 @@ const ConversionRateCard: React.FC = () => {
                 dot={false}
                 activeDot={{ r: 4, fill: "#1565C0" }}
               />
-            </LineChart>
+            </ComposedChart>
           </ResponsiveContainer>
         </Box>
       </CardContent>

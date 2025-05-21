@@ -145,7 +145,10 @@ const CommentsPopup: React.FC<CommentsPopupProps> = ({
               <Button
                 variant="contained"
                 className="action-button"
-                onClick={() => setComment(paraphrasedText)}
+                onClick={() => {
+                  setComment(paraphrasedText);
+                  onClose();
+                }}
               >
                 Keep It
               </Button>

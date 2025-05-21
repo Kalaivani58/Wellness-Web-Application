@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Info } from "lucide-react";
+import { Info, Settings } from "lucide-react";
 import {
   Box,
   Card,
@@ -300,6 +300,7 @@ const LostCustomerRepeatRateCard: React.FC = () => {
               onClose={handleMenuClose}
             >
               <MenuItem onClick={handleSettingsClick}>
+                <Settings size={14} style={{ marginRight: 8 }} />
                 <Typography variant="body2">Settings</Typography>
               </MenuItem>
             </Menu>
@@ -420,7 +421,70 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                     showPercentage ? `${value}%` : `${value}`
                   }
                 />
-                <RechartsTooltip />
+                <RechartsTooltip
+                  content={({ active, payload, label }) => {
+                    if (active && payload && payload.length) {
+                      const uniquePayload = payload.filter(
+                        (entry, index, self) =>
+                          index ===
+                          self.findIndex((e) => e.dataKey === entry.dataKey)
+                      );
+
+                      return (
+                        <div
+                          style={{
+                            backgroundColor: "rgba(255, 255, 255, 0.9)",
+                            border: "1px solid #ccc",
+                            borderRadius: "4px",
+                            padding: "8px",
+                            fontSize: "12px",
+                            boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)",
+                          }}
+                        >
+                          <p
+                            style={{ margin: 0, fontWeight: "bold" }}
+                          >{`Day: ${label}`}</p>
+                          {uniquePayload.map((entry, index) => (
+                            <div
+                              key={`item-${index}`}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                marginTop: "4px",
+                              }}
+                            >
+                              <span
+                                style={{
+                                  display: "inline-block",
+                                  width: "10px",
+                                  height: "10px",
+                                  backgroundColor: entry.color,
+                                  borderRadius: "50%",
+                                  marginRight: "8px",
+                                }}
+                              ></span>
+                              <span
+                                style={{
+                                  color:
+                                    entry.dataKey === getDataKey("retained")
+                                      ? "#6FD195"
+                                      : "#FF5A5F",
+                                }}
+                              >
+                                {`${entry.name}: ${
+                                  showPercentage
+                                    ? `${entry.value}%`
+                                    : entry.value
+                                }`}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    }
+                    return null;
+                  }}
+                />
                 <Area
                   type="linear"
                   dataKey={getDataKey("retained")}

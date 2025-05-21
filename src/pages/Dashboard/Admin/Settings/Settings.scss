@@ -20,13 +20,11 @@
     text-transform: capitalize;
 
     &.Mui-selected {
-      color: $mui-secondary;
+      color: #2ead84;
     }
   }
 
   .MuiTabs-indicator {
-    background-color: $mui-secondary;
+    background-color: #2ead84;
   }
 }
-
-

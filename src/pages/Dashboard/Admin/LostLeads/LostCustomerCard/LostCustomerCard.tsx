@@ -17,6 +17,16 @@ import PersonOffIcon from "@mui/icons-material/PersonOff";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Legend,
+} from "recharts";
 import "./LostCustomerCard.scss";
 
 interface LostData {
@@ -44,8 +54,9 @@ const LostCustomerCard: React.FC = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
-  const [selectedTimeBucket, setSelectedTimeBucket] = useState<string | null>(null);
-  const [hoveredBucket, setHoveredBucket] = useState<string | null>(null);
+  const [selectedTimeBucket, setSelectedTimeBucket] = useState<string | null>(
+    null
+  );
   const [lostData, setLostData] = useState<LostData>({
     totalLost: 0,
     averageAgeing: 0,
@@ -54,14 +65,19 @@ const LostCustomerCard: React.FC = () => {
       "30": 0,
       "60": 0,
       "90": 0,
-      ">90": 0
-    }
+      ">90": 0,
+    },
   });
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
-  const [alertSeverity, setAlertSeverity] = useState<"error" | "info" | "success" | "warning">("error");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "info" | "success" | "warning"
+  >("error");
 
-  const showAlert = (message: string, severity: "error" | "info" | "success" | "warning") => {
+  const showAlert = (
+    message: string,
+    severity: "error" | "info" | "success" | "warning"
+  ) => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
@@ -73,12 +89,12 @@ const LostCustomerCard: React.FC = () => {
 
   const fetchLostData = () => {
     setLoading(true);
-    
+
     apiGet(API.LOST_LEADS_SUMMARY)
       .then((response: ApiResponse) => {
         const statusCode = response?.status?.code;
         const message = response?.status?.message;
-        
+
         if (statusCode === 1000) {
           setLostData(response?.data);
         } else {
@@ -87,7 +103,10 @@ const LostCustomerCard: React.FC = () => {
         setLoading(false);
       })
       .catch(() => {
-        showAlert("Error fetching lost customer data. Please try again.", "error");
+        showAlert(
+          "Error fetching lost customer data. Please try again.",
+          "error"
+        );
         setLoading(false);
       });
   };
@@ -100,7 +119,10 @@ const LostCustomerCard: React.FC = () => {
     setAnchorEl(null);
   };
 
-  const handleToggleChange = (_event: React.MouseEvent<HTMLElement>, newValue: string | null) => {
+  const handleToggleChange = (
+    _event: React.MouseEvent<HTMLElement>,
+    newValue: string | null
+  ) => {
     if (newValue !== null) {
       setShowPercentage(newValue === "%");
     }
@@ -110,55 +132,52 @@ const LostCustomerCard: React.FC = () => {
     showAlert("Message functionality is not implemented yet", "info");
   };
 
-  const handleBarClick = (bucket: string) => {
+  const handleBarClick = (data: any, index: number) => {
+    const buckets = ["30", "60", "90", ">90"];
+    const bucket = buckets[index];
     setSelectedTimeBucket(bucket === selectedTimeBucket ? null : bucket);
   };
 
-  const calculateBarHeight = (count: number) => {
-    // Calculate height relative to a max value of 80 instead of 100
-    const maxValue = 80;
-    return count > 0 ? (count / maxValue) * 100 : 0;
+  const prepareChartData = () => {
+    const buckets = ["30", "60", "90", ">90"];
+    return buckets.map((bucket) => {
+      const count =
+        lostData.timeBuckets[bucket as keyof typeof lostData.timeBuckets];
+      const percentValue =
+        lostData.totalLost > 0
+          ? Math.round((count / lostData.totalLost) * 100)
+          : 0;
+
+      return {
+        name: bucket === ">90" ? bucket : `${bucket} Days`,
+        value: count,
+        percentValue: percentValue,
+        isSelected: selectedTimeBucket === bucket,
+      };
+    });
   };
 
-  const renderBars = () => {
-    const buckets = ["30", "60", "90", ">90"];
-    
-    return buckets.map((bucket) => {
-      const count = lostData.timeBuckets[bucket as keyof typeof lostData.timeBuckets];
-      const height = calculateBarHeight(count);
-      const isHovered = hoveredBucket === bucket;
-      
+  const CustomTooltip = ({
+    active,
+    payload,
+    label,
+  }: {
+    active?: boolean;
+    payload?: any[];
+    label?: string | number;
+  }) => {
+    if (active && payload && payload.length) {
       return (
-        <Box
-          key={bucket}
-          onClick={() => handleBarClick(bucket)}
-          onMouseEnter={() => setHoveredBucket(bucket)}
-          onMouseLeave={() => setHoveredBucket(null)}
-          className={`bar-container ${selectedTimeBucket && selectedTimeBucket !== bucket ? 'faded' : ''}`}
-        >
-          {(isHovered || selectedTimeBucket === bucket) && (
-            <Typography
-              variant="caption"
-              className={`bar-value ${selectedTimeBucket === bucket ? 'selected' : ''}`}
-            >
-              {showPercentage 
-                ? `${Math.round((count / lostData.totalLost) * 100)}%` 
-                : count}
-            </Typography>
-          )}
-          <Box
-            className={`bar ${count === 0 ? 'empty-bar' : ''}`}
-            style={{ height: `${Math.max(5, height)}%` }}
-          ></Box>
-          <Typography
-            variant="caption"
-            className="bar-label"
-          >
-            {bucket} {bucket !== ">90" ? "Days" : ""}
-          </Typography>
-        </Box>
+        <div className="custom-tooltip">
+          <p className="label">{`${label}: ${
+            showPercentage
+              ? `${payload[0].payload.percentValue}%`
+              : payload[0].value
+          }`}</p>
+        </div>
       );
-    });
+    }
+    return null;
   };
 
   if (loading) {
@@ -177,16 +196,14 @@ const LostCustomerCard: React.FC = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      
-      <Box 
+
+      <Box
         className="message-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
       >
-        {showMessageIcon && (
-          <MessageIcon className="message-icon" />
-        )}
+        {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
       <CardContent className="card-content">
@@ -235,38 +252,65 @@ const LostCustomerCard: React.FC = () => {
 
         <Box className="main-metrics">
           <Typography variant="body2" className="total-label">
-            Total Lost : 
-            <span className="total-value">
-              {lostData.totalLost}
-            </span>
+            Total Lost :
+            <span className="total-value">{lostData.totalLost}</span>
           </Typography>
         </Box>
 
         <Box className="data-visualization">
-          <Box className="graph-container">
-            <Box className="graph-scale">
-              <Typography variant="caption" className="scale-label">60</Typography>
-              <Typography variant="caption" className="scale-label">40</Typography>
-              <Typography variant="caption" className="scale-label">20</Typography>
-              <Typography variant="caption" className="scale-label">0</Typography>
-              <Typography variant="caption" className="scale-label"></Typography>
-            </Box>
-            <Box className="graph-content">
-              <Box className="y-axis-label">No. of Leads</Box>
-              <Box className="graph-lines">
-                <Box className="graph-line"></Box>
-                <Box className="graph-line"></Box>
-                <Box className="graph-line"></Box>
-                <Box className="graph-line"></Box>
-                <Box className="graph-line bottom-line"></Box>
-              </Box>
-              <Box className="bar-chart">
-                {renderBars()}
-              </Box>
-              <Typography variant="caption" className="x-axis-label">Days</Typography>
-            </Box>
+          <Box className="recharts-graph-container">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={prepareChartData()}
+                barSize={24}
+                onClick={handleBarClick}
+                margin={{ top: 5, right: 5, left: 5, bottom: 20 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis
+                  dataKey="name"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 10 }}
+                  dy={5}
+                  label={{
+                    value: "Days",
+                    position: "insideBottom",
+                    offset: 10,
+                    style: { fontSize: 10, textAnchor: "middle" },
+                    dy: 8,
+                  }}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 10 }}
+                  ticks={[0, 20, 40, 60]}
+                  label={{
+                    value: "No. of Leads",
+                    angle: -90,
+                    position: "insideLeft",
+                    style: { fontSize: 10, textAnchor: "middle" },
+                    dx: -5,
+                  }}
+                />
+                <Tooltip
+                  content={<CustomTooltip />}
+                  cursor={{ fill: "rgba(0, 0, 0, 0.05)" }}
+                />
+                <Bar
+                  dataKey={showPercentage ? "percentValue" : "value"}
+                  fill="#39e75f"
+                  radius={[4, 4, 0, 0]}
+                  animationDuration={300}
+                  fillOpacity={1}
+                  isAnimationActive={true}
+                  name="Customers"
+                />
+              </BarChart>
+            </ResponsiveContainer>
           </Box>
-          
+
           <Box className="metrics-card">
             <CardContent className="metrics-content">
               <Box className="metric-item">
