@@ -680,7 +680,7 @@ const PrepaymentManagement = () => {
                             }}
                           >
                             <IconButton
-                              size="small"
+                              size="large"
                               className="contact-action whatsapp"
                             >
                               <WhatsAppIcon className="action-icons" />
@@ -693,7 +693,7 @@ const PrepaymentManagement = () => {
                               <PhoneIcon className="action-icons" />
                             </IconButton>
                             <IconButton
-                              size="small"
+                              size="large"
                               className="contact-action email"
                             >
                               <MailOutlineIcon className="action-icons" />
