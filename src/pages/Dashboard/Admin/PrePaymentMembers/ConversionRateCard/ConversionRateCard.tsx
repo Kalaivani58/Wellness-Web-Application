@@ -168,7 +168,7 @@ const ConversionRateCard: React.FC = () => {
         <Box className="card-header">
           <Box className="card-title">
             <Box className="icon-container">
-              <img src={filterIcon} alt="search" className="filter-icon" />
+              <img src={filterIcon} alt="Filter Icon" className="filter-icon" />
             </Box>
             <Typography variant="subtitle1" className="title-text">
               Conversion Rate Per Month
@@ -272,13 +272,14 @@ const ConversionRateCard: React.FC = () => {
                   showPercentage ? `${value}%` : value.toLocaleString(),
                   showPercentage ? "Achieved %" : "Achieved",
                 ]}
-                labelFormatter={(label: string) => `Day ${label}`}
+                labelFormatter={(label: string) => `Day ${label}` }
                 contentStyle={{
                   backgroundColor: "rgba(255, 255, 255, 0.8)",
                   border: "none",
                   borderRadius: 4,
                   boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
                   fontSize: "12px",
+                  fontWeight: 600,
                 }}
               />
 
