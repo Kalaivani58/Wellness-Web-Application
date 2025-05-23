@@ -40,15 +40,15 @@
       box-sizing: border-box;
 
       .MuiOutlinedInput-notchedOutline {
-        border: none;
+        border: 1px solid #b7b5b5;
       }
 
       &:hover .MuiOutlinedInput-notchedOutline {
-        border: none;
+        border: 1px solid #000000;
       }
 
       &.Mui-focused .MuiOutlinedInput-notchedOutline {
-        border: 1px solid #e0e0e0;
+        border: 1px solid #000000;
         box-shadow: none;
       }
     }
@@ -78,9 +78,11 @@
     transition: background-color 0.2s ease;
     width: calc(100% - 1.5rem);
     box-sizing: border-box;
+    cursor: pointer; 
 
     &:hover {
       background-color: rgba(0, 0, 0, 0.04);
+      cursor: pointer; 
     }
 
     &.active {
@@ -90,6 +92,7 @@
       padding-right: 1rem;
       border-left: 4px solid #ffffff;
       border-right: none;
+      cursor: pointer; 
 
       .menu-item-icon,
       .menu-item-text {
@@ -104,6 +107,7 @@
     &.has-active-submenu {
       background-color: transparent;
       border-left: none;
+      cursor: pointer; 
 
       .menu-item-icon,
       .menu-item-text {
@@ -127,7 +131,7 @@
 
       .MuiTypography-root {
         font-size: 0.875rem;
-        font-weight: 500;
+        font-weight: 550;
         color: #616161;
       }
     }
@@ -143,6 +147,11 @@
     .menu-item-toggle {
       padding: 4px;
       color: #9e9e9e;
+      cursor: pointer; 
+
+      &:hover {
+        cursor: pointer; 
+      }
     }
   }
 
@@ -160,13 +169,16 @@
     width: calc(100% - 2rem);
     box-sizing: border-box;
     border-radius: 8px;
+    cursor: pointer; 
 
     &:hover {
       background-color: rgba(0, 0, 0, 0.04);
+      cursor: pointer; 
     }
 
     &.active {
       background-color: #2ead84;
+      cursor: pointer; 
 
       .submenu-item-text {
         color: #ffffff;
@@ -198,6 +210,7 @@
       .MuiTypography-root {
         font-size: 0.875rem;
         color: #757575;
+        font-weight: 550;
       }
     }
 
@@ -219,9 +232,10 @@
     font-size: 0.875rem;
     width: calc(100% - 2rem);
     box-sizing: border-box;
-
+    cursor: pointer; 
     &:hover {
       background-color: rgba(0, 0, 0, 0.04);
+      cursor: pointer; 
     }
   }
 }

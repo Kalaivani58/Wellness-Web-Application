@@ -19,7 +19,7 @@ import {
   ArrowDownward as ArrowDownwardIcon,
 } from "@mui/icons-material";
 import CountUp from "react-countup";
-import GroupsIcon from "@mui/icons-material/Groups";
+import totalLeadsSummaryIcon from "../../../../../assets/media/gif/total_leads_summary.gif";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -247,7 +247,11 @@ const TotalLeadsSummaryCard: React.FC = () => {
         <Box className="card-header">
           <Box className="card-title">
             <Box className="icon-container">
-              <GroupsIcon className="leads-icon" />
+              <img
+                src={totalLeadsSummaryIcon}
+                alt="search"
+                className="filter-icon"
+              />
             </Box>
             <Typography variant="subtitle1" className="title-text">
               Total Leads Summary
@@ -291,7 +295,11 @@ const TotalLeadsSummaryCard: React.FC = () => {
 
         <Box className="metric-container">
           <Box className="metric-box">
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              className="metric-label"
+            >
               Previous Month
             </Typography>
             <Typography variant="body1" className="metric-value">
@@ -299,7 +307,11 @@ const TotalLeadsSummaryCard: React.FC = () => {
             </Typography>
           </Box>
           <Box className="metric-box">
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              className="metric-label"
+            >
               Current Month
             </Typography>
             <Typography variant="body1" className="metric-value">
@@ -312,7 +324,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
           <Box className="new-leads">
             <Box className="leads-data">
               <Typography variant="body2" className="leads-label">
-                New Leads
+                New
               </Typography>
               <Typography className="leads-value">
                 {showPercentage ? (
@@ -332,7 +344,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
             <ArrowDownwardIcon className="arrow-down" />
             <Box className="leads-data">
               <Typography variant="body2" className="leads-label">
-                Lost Leads
+                Lost
               </Typography>
               <Typography className="leads-value">
                 {showPercentage ? (
@@ -361,7 +373,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
                       className="sales-bar"
                       style={{ height: `${Math.min(100, value.sales * 2)}%` }}
                     >
-                      {value.sales >= 5 && (
+                      {(showPercentage ? value.sales >= 5 : value.sales > 0) && (
                         <Typography variant="caption" className="sales-label">
                           {value.sales}
                           {showPercentage ? "%" : ""}
@@ -375,7 +387,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
                       className="lost-bar"
                       style={{ height: `${Math.min(100, value.lost * 2)}%` }}
                     >
-                      {value.lost >= 5 && (
+                      {(showPercentage ? value.lost >= 5 : value.lost > 0) && (
                         <Typography variant="caption" className="lost-label">
                           {value.lost}
                           {showPercentage ? "%" : ""}

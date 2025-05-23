@@ -39,47 +39,52 @@
   }
 
   .card-content {
-    padding: 0.75rem;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
     height: 100%;
     padding-top: 1rem;
 
     .card-header {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 0.75rem;
+      padding: 0;
 
       .card-title {
         @include flexBox($align-items: center);
+        padding-left: 0;
 
         .icon-container {
           @include flexBox($align-items: center, $justify-content: center);
           display: inline-flex;
-          background-color: #f8f8f8;
-          border-radius: 50%;
+          background-color: #ffffff;
+          border-radius: 20%;
           padding: 0.05rem;
           margin-right: 0.0625rem;
-
-          .leads-icon {
-            font-size: 1.125rem;
-            color: #dc362e;
+          border: 0.0313rem solid #000;
+          
+          .filter-icon {
+            width: 1.25rem;
+            height: 1.25rem;
           }
         }
 
         .title-text {
-          font-weight: 500;
-          font-size: 1rem;
+          font-weight: 600;
+          font-size: 1.125rem;
           line-height: 1.2;
+          padding-left: 0.4375rem;
         }
       }
 
       .card-controls {
         @include flexBox($align-items: center);
+        padding-right: 0;
 
         .toggle-group {
           margin-right: 0.0625rem;
-          height: 1.11rem;
-          border-radius: 0.75rem;
-          background-color: #f1f3f5;
-          padding: 0.125rem;
+          height: 1.4375rem;
+          border-radius: 1.4375rem;
+          background-color: #D9D9D9;
+          padding: 0.2rem;
 
           .MuiToggleButtonGroup-grouped {
             border: none;
@@ -89,18 +94,18 @@
           }
 
           .MuiToggleButton-root {
-            font-size: 0.7rem;
-            min-width: 1.875rem;
-            height: 1.1rem;
-            border-radius: 0.625rem;
-            padding: 0 0.5rem;
-            color: #555;
+            font-size: 0.9375rem;
+            min-width: 1.4375rem; 
+            height: 1.4375rem;
+            border-radius: 50%;
+            padding: 0;
+            color: black;
             background-color: transparent;
 
             &.Mui-selected {
-              background-color: $mui-blue;
+              background-color: #2A25FF;
               color: $mui-white;
-              font-weight: 600;
+              font-weight: 1500;
             }
           }
         }
@@ -112,23 +117,34 @@
     }
 
     .metric-container {
-      @include flexBox($justify-content: space-between, $align-items: center);
-      margin-bottom: 0.75rem;
-      margin-top: 0.5rem;
+  @include flexBox($justify-content: space-between, $align-items: center);
+  margin-bottom: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  padding-left: 0.25rem;
+  padding-right: 0.5rem;
 
-      .metric-box {
-        @include flexBox($direction: column, $align-items: center);
+  .metric-box {
+    @include flexBox($direction: column, $align-items: center);
 
-        .metric-value {
-          font-weight: 600;
-        }
-      }
+    .metric-value {
+      font-weight: 700;
     }
+
+    .metric-label {
+      font-weight: 600; 
+    }
+  }
+}
+
 
     .leads-metrics {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 0.75rem;
       margin-top: 0.5rem;
+      padding: 0;
+      padding-left: 0.25rem;
+      padding-right: 0.5rem;
 
       .new-leads, .lost-leads {
         @include flexBox($align-items: center);
@@ -136,27 +152,38 @@
         cursor: pointer;
 
         .leads-data {
-          text-align: center;
-
           .leads-label {
             color: #666;
+            font-weight: 600;
           }
 
           .leads-value {
             font-weight: 600;
             color: #000;
-            font-size: 1.1rem;
+            font-size: 1.125rem;
           }
         }
 
         .arrow-up {
-          margin-left: 0.0937rem;
+          margin-right: 0.0937rem;
           color: green;
         }
 
         .arrow-down {
-          margin-right: 0.0937rem;
+          margin-left: 0.0937rem;
           color: red;
+        }
+      }
+
+      .new-leads {
+        .leads-data {
+          text-align: left;
+        }
+      }
+
+      .lost-leads {
+        .leads-data {
+          text-align: right;
         }
       }
     }
@@ -165,6 +192,9 @@
       @include flexBox($align-items: flex-end);
       margin-top: 0.75rem;
       height: 2.5rem;
+      padding: 0;
+      padding-right: 0.5rem;
+      padding-left: 0.20rem;
 
       .day-column {
         position: relative;

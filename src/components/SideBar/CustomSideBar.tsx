@@ -26,6 +26,8 @@ import {
   Payment,
   Message,
   Settings,
+  Window,
+  PersonAdd,
 } from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
@@ -155,11 +157,12 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const getIconForMenuItem = (label: string) => {
+    console.log("Getting icon for:", label);
     switch (label.toLowerCase()) {
       case "dashboard":
-        return <Dashboard />;
+        return <Window />;
       case "member management":
-        return <People />;
+        return <PersonAdd />;
       case "pre-payment management":
         return <Payment />;
       case "message":

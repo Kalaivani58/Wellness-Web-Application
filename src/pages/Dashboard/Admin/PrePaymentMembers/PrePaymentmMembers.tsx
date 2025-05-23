@@ -354,8 +354,9 @@ const PrepaymentManagement = () => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="header">
-        <Typography variant="h5">Pre-payment members</Typography>
 
+        <Typography variant="h5" className="page-title">Pre-Payment Management</Typography>
+        
         <Box className="branches-filter">
           {userRole === "superadmin" && (
             <Box sx={{ width: "17rem" }}>

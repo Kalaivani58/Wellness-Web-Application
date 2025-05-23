@@ -13,8 +13,8 @@ import {
   CircularProgress,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import ChatIcon from "@mui/icons-material/Chat";
 import MessageIcon from "@mui/icons-material/Message";
+import leadToSaleIcon from "../../../../../assets/media/gif/lead_to_sale_icon.gif";
 import CountUp from "react-countup";
 import * as API from "../../../../../constants/api";
 import { apiGet, apiPost } from "../../../../../services/ApiServices";
@@ -207,7 +207,9 @@ const TotalLostCustomersCard: React.FC = () => {
       <CardContent className="card-content">
         <Box className="card-header">
           <Box className="title-container">
-            <ChatIcon className="chat-icon" />
+            <Box className="icon-container">
+              <img src={leadToSaleIcon} alt="lead to sale" className="title-icon" />
+            </Box>
             <Typography variant="subtitle1" className="card-title">
               Lead to Sale Journey
             </Typography>
@@ -271,12 +273,6 @@ const TotalLostCustomersCard: React.FC = () => {
                   className="progress-bar-segment"
                   sx={{
                     backgroundColor: stage.color,
-                    borderRadius:
-                      index === 0
-                        ? "0.1875rem 0 0 0.1875rem"
-                        : index === funnelData.stages.length - 1
-                        ? "0 0.1875rem 0.1875rem 0"
-                        : "none",
                     flex: stage.value,
                     minWidth: "0.625rem",
                   }}

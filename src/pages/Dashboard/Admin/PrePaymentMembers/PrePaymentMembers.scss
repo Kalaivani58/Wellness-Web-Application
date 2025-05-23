@@ -15,6 +15,11 @@ body {
     margin-bottom: 0.5rem;
     margin-top: 0.5rem;
 
+    .page-title {
+    font-weight: 600;
+    font-size: 1.3125rem; 
+  }
+
     .branches-filter {
       display: flex;
       align-items: center;
@@ -68,8 +73,8 @@ body {
       }
 
       & > *:last-of-type {
-        flex: 0 1 calc(35% - 1rem);
-        width: 90%;
+        flex: 0 1 calc(34% - 1rem);
+        width: 80%;
         height: 100%;
       }
     }

@@ -28,7 +28,7 @@
       @include positioned-element(
         $position: absolute,
         $left: 1.25rem,
-        $z-index: 10
+        $transform: translateX(0)
       );
       color: $mui-white;
       font-size: 1rem;
@@ -39,39 +39,52 @@
   }
   
   .card-content {
-    padding: 0.75rem;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
     height: 100%;
     padding-top: 1rem;
     
     .card-header {
-      @include flexBox($align-items: center, $justify-content: space-between);
+      @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 0.75rem;
+      padding: 0;
       
       .title-container {
         @include flexBox($align-items: center);
+        padding-left: 0;
         
-        .chat-icon {
-          color: #4caf50;
-          margin-right: 0.5rem;
-          font-size: 1.25rem;
+        .icon-container {
+          @include flexBox($align-items: center, $justify-content: center);
+          display: inline-flex;
+          background-color: #ffffff;
+          border-radius: 20%;
+          padding: 0.05rem;
+          margin-right: 0.0625rem;
+          border: 0.0313rem solid #000;
+          
+          .title-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+          }
         }
         
         .card-title {
-          font-weight: 500;
-          font-size: 1rem;
+          font-weight: 600;
+          font-size: 1.125rem;
           line-height: 1.2;
+          padding-left: 0.4375rem;
         }
       }
       
       .controls-container {
-         @include flexBox($align-items: center);
+        @include flexBox($align-items: center);
+        padding-right: 0;
 
         .toggle-group {
           margin-right: 0.0625rem;
-          height: 1.11rem;
-          border-radius: 0.75rem;
-          background-color: #f1f3f5;
-          padding: 0.12rem;
+          height: 1.4375rem;
+          border-radius: 1.4375rem;
+          background-color: #D9D9D9;
+          padding: 0.2rem;
 
           .MuiToggleButtonGroup-grouped {
             border: none;
@@ -81,18 +94,18 @@
           }
 
           .MuiToggleButton-root {
-            font-size: 0.7rem;
-            min-width: 1.875rem;
-            height: 1.1rem;
-            border-radius: 0.625rem;
-            padding: 0 0.5rem;
-            color: #555;
+            font-size: 0.9375rem;
+            min-width: 1.4375rem; 
+            height: 1.4375rem;
+            border-radius: 50%;
+            padding: 0;
+            color: black;
             background-color: transparent;
 
             &.Mui-selected {
-              background-color: $mui-blue;
+              background-color: #2A25FF;
               color: $mui-white;
-              font-weight: 600;
+              font-weight: 1500;
             }
           }
         }
@@ -107,30 +120,51 @@
       font-weight: bold;
       margin-bottom: 0.75rem;
       margin-top: 0.5rem;
+      padding: 0;
+      padding-left: 0.25rem;
+      padding-right: 0.5rem;
     }
     
     .journey-progress {
-      @include flexBox;
-      margin-bottom: 0.75rem;
-      height: 0.375rem;
-      margin-top: 0.5rem;
-      
-      .progress-bar-segment {
-        height: 0.375rem;
-      }
+  @include flexBox;
+  margin-bottom: 0.75rem;
+  height: 0.375rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  padding-left: 0.25rem;
+  padding-right: 0.5rem;
+  border-radius: 0.1875rem;
+  overflow: hidden;
+
+  .progress-bar-segment {
+    height: 0.375rem;
+
+    &:first-child {
+      border-top-left-radius: 1rem;
+      border-bottom-left-radius: 1rem;
     }
-    
+
+    &:last-child {
+      border-top-right-radius: 1rem;
+      border-bottom-right-radius: 1rem;
+    }
+  }
+}
+
     .journey-details {
       @include grid-layout(repeat(3, 1fr), repeat(2, auto));
       gap: 0.375rem 0.5rem;
-      margin-top: 0.75rem;
+      margin-top: 1.5rem;
+      padding: 0;
+      padding-left: 0.25rem;
+      padding-right: 0.5rem;
       
       .stage-item {
         @include flexBox($align-items: center);
         
         .stage-indicator {
-          width: 0.375rem;
-          height: 0.375rem;
+          width: 0.625rem;
+          height: 0.625rem;
           border-radius: 50%;
           margin-right: 0.25rem;
         }

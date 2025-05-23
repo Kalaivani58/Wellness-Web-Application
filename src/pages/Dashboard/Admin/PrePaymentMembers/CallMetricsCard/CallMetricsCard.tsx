@@ -13,7 +13,15 @@ import {
   CardContent,
   Typography,
   CircularProgress,
+  IconButton,
+  Menu,
+  MenuItem,
+  ToggleButtonGroup,
+  ToggleButton,
 } from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import MessageIcon from "@mui/icons-material/Message";
+import totalCallsIcon from "../../../../../assets/media/gif/total_calls.gif";
 import {
   ComposedChart,
   Line,
@@ -65,6 +73,7 @@ const CallMetricsCard: React.FC = () => {
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [messageDialogOpen, setMessageDialogOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [callsData, setCallsData] = useState<CallsData>({
     chartData: [],
     totalAttempts: 0,
@@ -93,6 +102,25 @@ const CallMetricsCard: React.FC = () => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
+  };
+
+  const handleMenuClick = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ): void => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = (): void => {
+    setAnchorEl(null);
+  };
+
+  const handleToggleChange = (
+    _event: React.MouseEvent<HTMLElement>,
+    newValue: string | null
+  ): void => {
+    if (newValue !== null) {
+      setViewMode(newValue === "%" ? "percent" : "number");
+    }
   };
 
   useEffect(() => {
@@ -220,6 +248,9 @@ const CallMetricsCard: React.FC = () => {
     setMessageDialogOpen(true);
   };
 
+  const handleMessageClick = (): void => {
+    showAlert("Message functionality is not implemented yet", "info");
+  };
 
   return (
     <Card className="call-metrics-card">
@@ -230,48 +261,56 @@ const CallMetricsCard: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
 
-      <Box 
+      <Box
         className="message-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
-        onClick={handleOpenMessageDialog}
+        onClick={handleMessageClick}
       >
-        {showMessageIcon && (
-          <MessageCircle
-            size={16}
-            className="message-icon"
-          />
-        )}
+        {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
       <CardContent className="card-content">
         <Box className="card-header">
-          <Box className="title-container">
-            <Phone size={20} color="#4383ff" className="title-icon" />
-            <Typography variant="subtitle1" className="card-title">
+          <Box className="card-title">
+            <Box className="icon-container">
+              <img src={totalCallsIcon} alt="total calls" className="filter-icon" />
+            </Box>
+            <Typography variant="subtitle1" className="title-text">
               Total Calls Per Month
             </Typography>
           </Box>
 
-          <Box className="toggle-container">
-            <Box className="toggle-wrapper">
-              <Box
-                onClick={() => setViewMode("number")}
-                className={`toggle-option ${viewMode === "number" ? "active" : ""}`}
-              >
-                <Typography variant="caption" className="toggle-text">
-                  #
-                </Typography>
-              </Box>
-              <Box
-                onClick={() => setViewMode("percent")}
-                className={`toggle-option ${viewMode === "percent" ? "active" : ""}`}
-              >
-                <Typography variant="caption" className="toggle-text">
-                  %
-                </Typography>
-              </Box>
-            </Box>
+          <Box className="card-controls">
+            <ToggleButtonGroup
+              exclusive
+              size="small"
+              value={viewMode === "percent" ? "%" : "#"}
+              onChange={handleToggleChange}
+              className="toggle-group"
+            >
+              <ToggleButton value="#" aria-label="numbers">
+                #
+              </ToggleButton>
+              <ToggleButton value="%" aria-label="percentage">
+                %
+              </ToggleButton>
+            </ToggleButtonGroup>
+
+            <IconButton
+              size="small"
+              onClick={handleMenuClick}
+              className="menu-button"
+            >
+              <MoreVertIcon fontSize="small" />
+            </IconButton>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleMenuClose}
+            >
+              <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
+            </Menu>
           </Box>
         </Box>
 
@@ -292,19 +331,25 @@ const CallMetricsCard: React.FC = () => {
               <>
                 <Box className="legend-container">
                   <Box className="legend-item">
-                    <Box className="legend-dot calls-dot" />
+                    <Box className="legend-dot-wrapper calls-wrapper">
+                      <Box className="legend-dot calls-dot" />
+                    </Box>
                     <Typography variant="caption" className="legend-text">
                       No. of Calls
                     </Typography>
                   </Box>
                   <Box className="legend-item">
-                    <Box className="legend-dot adherence-dot" />
+                    <Box className="legend-dot-wrapper adherence-wrapper">
+                      <Box className="legend-dot adherence-dot" />
+                    </Box>
                     <Typography variant="caption" className="legend-text">
                       Call Adherence
                     </Typography>
                   </Box>
                   <Box className="legend-item">
-                    <Box className="legend-dot completion-dot" />
+                    <Box className="legend-dot-wrapper completion-wrapper">
+                      <Box className="legend-dot completion-dot" />
+                    </Box>
                     <Typography variant="caption" className="legend-text">
                       Call Completion
                     </Typography>
@@ -318,9 +363,10 @@ const CallMetricsCard: React.FC = () => {
                       margin={{ top: 5, right: 10, bottom: 20, left: 0 }}
                     >
                       <CartesianGrid
-                        strokeDasharray="3 3"
+                        strokeDasharray="5 5"
+                        strokeWidth={2}
                         vertical={false}
-                        stroke="#f0f0f0"
+                        stroke="#e0e0e0"
                       />
                       <XAxis
                         dataKey="day"
@@ -332,7 +378,9 @@ const CallMetricsCard: React.FC = () => {
                         axisLine={false}
                         tickLine={false}
                         tick={{ fontSize: 10 }}
-                        domain={[0, "dataMax + 10"]}
+                        domain={[0, 'dataMax + 20']}
+                        tickCount={6}
+                        allowDecimals={false}
                       />
                       <RechartsTooltip
                         formatter={(value: number, name: string) => {
@@ -343,26 +391,38 @@ const CallMetricsCard: React.FC = () => {
                             return [`${value.toFixed(1)}%`, "Completion"];
                           return [value, name];
                         }}
+                        labelFormatter={(label: string) => (
+                          <span style={{ fontSize: '10px', color: '#666' }}>{label}</span>
+                        )}
+                        contentStyle={{
+                          backgroundColor: "rgba(255, 255, 255, 0.95)",
+                          border: "none",
+                          borderRadius: 8,
+                          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+                          fontSize: "12px",
+                        }}
                       />
                       <Bar
                         dataKey="calls"
                         fill="#6366f1"
                         radius={[4, 4, 0, 0]}
-                        barSize={18}
+                        barSize={24}
                       />
                       <Line
                         type="monotone"
                         dataKey="adherence"
                         stroke="#10b981"
                         strokeWidth={2}
-                        dot={{ r: 4, stroke: "#10b981", fill: "#10b981" }}
+                        dot={{ r: 4, stroke: "#10b981", fill: "white", strokeWidth: 2 }}
+                        activeDot={{ r: 6, stroke: "#10b981", fill: "white", strokeWidth: 2 }}
                       />
                       <Line
                         type="monotone"
                         dataKey="completion"
                         stroke="#f59e0b"
                         strokeWidth={2}
-                        dot={{ r: 4, stroke: "#f59e0b", fill: "#f59e0b" }}
+                        dot={{ r: 4, stroke: "#f59e0b", fill: "white", strokeWidth: 2 }}
+                        activeDot={{ r: 6, stroke: "#f59e0b", fill: "white", strokeWidth: 2 }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>

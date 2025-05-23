@@ -1,8 +1,9 @@
 @use "../../../../../styles/mixins" as *;
 @use "../../../../../styles/variables" as *;
+
 .conversion-rate-card {
   position: relative;
-  border-radius: 0.5rem;
+  border-radius: 0.5rem !important;
   box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
     0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
   overflow: hidden;
@@ -35,46 +36,51 @@
     }
   }
   .card-content {
-    padding: 0.75rem;
+    padding: 0.95rem 1.25rem 0.75rem 0.75rem;
     height: 100%;
     padding-top: 1rem;
     .card-header {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 0.75rem;
+      padding: 0;
 
       .card-title {
         @include flexBox($align-items: center);
+        padding-left: 0;
 
         .icon-container {
           @include flexBox($align-items: center, $justify-content: center);
           display: inline-flex;
-          background-color: #f8f8f8;
-          border-radius: 50%;
+          background-color: #ffffff;
+          border-radius: 20%;
           padding: 0.05rem;
           margin-right: 0.0625rem;
-
+          border: 0.0313rem solid #000;
+          
           .filter-icon {
-            font-size: 1.125rem;
-            color: #4caf50;
+            width: 1.25rem;
+            height: 1.25rem;
           }
         }
 
         .title-text {
-          font-weight: 500;
-          font-size: 1rem;
+          font-weight: 600;
+          font-size: 1.125rem;
           line-height: 1.2;
+          padding-left: 0.4375rem;
         }
       }
 
       .card-controls {
         @include flexBox($align-items: center);
+        padding-right: 0;
 
         .toggle-group {
           margin-right: 0.0625rem;
-          height: 1.11rem;
-          border-radius: 0.75rem;
-          background-color: #f1f3f5;
-          padding: 0.125rem;
+          height: 1.4375rem; //1.125rem
+          border-radius: 1.4375rem;
+          background-color: #D9D9D9;
+          padding: 0.2rem;
 
           .MuiToggleButtonGroup-grouped {
             border: none;
@@ -84,18 +90,18 @@
           }
 
           .MuiToggleButton-root {
-            font-size: 0.7rem;
-            min-width: 1.875rem;
-            height: 1.1rem;
-            border-radius: 0.625rem;
-            padding: 0 0.5rem;
-            color: #555;
+            font-size: 0.9375rem;
+            min-width: 1.4375rem; 
+            height: 1.4375rem;
+            border-radius: 50%;
+            padding: 0 ;
+            color: black;
             background-color: transparent;
 
             &.Mui-selected {
-              background-color: $mui-blue;
+              background-color: #2A25FF;
               color: $mui-white;
-              font-weight: 600;
+              font-weight: 1500;
             }
           }
         }
@@ -110,22 +116,27 @@
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 0.75rem;
       margin-top: 0.5rem;
-
+      padding: 0;
+      padding-left: 0.25rem;
+      padding-right: 0.5rem;
       .metric-box {
         @include flexBox($direction: column);
 
         &.metric-box-right {
-          text-align: right;
-          align-items: flex-end;
+          text-align: center;
+          align-items: center;
         }
 
         .metric-label {
           color: #666;
-          font-size: 0.75rem;
+          font-size: 0.675rem;
+          font-weight: 700;
+          text-align: center;
         }
 
         .metric-value {
           font-weight: 600;
+          text-align: center;
           font-size: 1rem;
 
           &.metric-value-achieved {
@@ -136,9 +147,11 @@
     }
 
     .chart-container {
-      height: 7.5rem;
+      height: 6.875rem;
       margin-top: 0.75rem;
-      width: 31.25rem;
+      padding:0;
+      padding-right: 0.25rem;
+      padding-left: 0.5rem;
     }
   }
 }

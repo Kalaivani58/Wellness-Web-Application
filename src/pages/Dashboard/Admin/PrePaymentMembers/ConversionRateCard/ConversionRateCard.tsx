@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
+import filterIcon from "../../../../../assets/media/gif/conversion_rate_icon.gif"
 import FilterListIcon from "@mui/icons-material/FilterList";
 import CountUp from "react-countup";
 import {
@@ -29,6 +30,7 @@ import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./ConversionRateCard.scss";
+import { Bold } from "lucide-react";
 
 interface ChartDataItem {
   day: string;
@@ -168,10 +170,11 @@ const ConversionRateCard: React.FC = () => {
         <Box className="card-header">
           <Box className="card-title">
             <Box className="icon-container">
-              <FilterListIcon className="filter-icon" />
+              {/* <FilterListIcon className="filter-icon" /> */}
+              <img src= {filterIcon} alt="search" className="filter-icon" />
             </Box>
             <Typography variant="subtitle1" className="title-text">
-              Conversion Rate
+              Conversion Rate Per Month
             </Typography>
           </Box>
 
@@ -255,7 +258,7 @@ const ConversionRateCard: React.FC = () => {
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={chartData}
-              margin={{ top: 5, right: 30, left: -20, bottom: 5 }}
+              margin={{ top: 5, right: 20, left: -20, bottom: 5 }}
             >
               <defs>
                 <linearGradient id="colorBlue" x1="0" y1="0" x2="0" y2="1">
@@ -282,29 +285,12 @@ const ConversionRateCard: React.FC = () => {
                 }}
               />
 
-              <Area type="monotone" dataKey="value" fill="url(#colorBlue)" />
-
-              <ReferenceLine
-                y={showPercentage ? 100 : conversionData.dailyTarget}
-                stroke="#f44336"
-                strokeDasharray="3 3"
-                label={({ viewBox }) => {
-                  const { x, y, width } = viewBox;
-                  return (
-                    <text
-                      x={x + width}
-                      y={y + 15}
-                      fill="black"
-                      fontSize="10px"
-                      textAnchor="end"
-                    >
-                      Daily Target:{" "}
-                      <tspan fill="#f44336">
-                        {showPercentage ? "100%" : formattedDailyTarget}
-                      </tspan>
-                    </text>
-                  );
-                }}
+              <Area
+                type="monotone"
+                dataKey="value"
+                fill="url(#colorBlue)"
+                activeDot={false}
+                tooltipType="none"
               />
 
               <Line
@@ -314,6 +300,48 @@ const ConversionRateCard: React.FC = () => {
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4, fill: "#1565C0" }}
+              />
+              <ReferenceLine
+                y={showPercentage ? 100 : conversionData.dailyTarget}
+                stroke="#f44336"
+                strokeDasharray="3 3"
+                strokeWidth={2}
+                label={({ viewBox }) => {
+                  const { x, y, width } = viewBox;
+                  const labelText = `Daily Target: ${
+                    showPercentage ? "100%" : formattedDailyTarget
+                  }`;
+                  const textWidth = labelText.length * 6;
+                  const textHeight = 14;
+
+                  return (
+                    <g>
+                      <rect
+                        x={x + width - textWidth - 2}
+                        y={y + 10}
+                        width={textWidth - 10}
+                        height={textHeight + 6}
+                        fill="rgba(255, 255, 255, 0.8)"
+                        stroke="#1565C0"
+                        strokeWidth={1}
+                        rx={4}
+                      />
+
+                      <text
+                        x={x + width - 25}
+                        y={y + 22}
+                        fill="black"
+                        fontSize="10px"
+                        textAnchor="end"
+                      >
+                        Daily Target:{" "}
+                        <tspan fill="#f44336" fontWeight = "bold">
+                          {showPercentage ? "100%" : formattedDailyTarget}
+                        </tspan>
+                      </text>
+                    </g>
+                  );
+                }}
               />
             </ComposedChart>
           </ResponsiveContainer>
