@@ -20,6 +20,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import { Add, Close, EqualizerOutlined, WhatsApp } from "@mui/icons-material";
+import dayjs from "dayjs";
 import "./PrePaymentMembers.scss";
 import searchGif from "../../../../assets/media/gif/search.gif";
 import AddNewLead from "../AddNewLead/AddNewLead";
@@ -359,8 +360,12 @@ const PrepaymentManagement = () => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="header">
-
-        <Typography variant="h5" className="page-title">Pre-Payment Management</Typography>
+        <Box>
+          <Typography variant="h5" className="page-title">Pre-Payment Management</Typography>
+          <Typography variant="body2" className="date-display">
+            {dayjs().format('MMMM, D')}
+          </Typography>
+        </Box>
         
         <Box className="branches-filter">
           {userRole === "superadmin" && (

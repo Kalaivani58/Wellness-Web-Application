@@ -252,6 +252,14 @@ const CallMetricsCard: React.FC = () => {
     showAlert("Message functionality is not implemented yet", "info");
   };
 
+  if (loading) {
+    return (
+      <Card className="call-metrics-card loading">
+        <CircularProgress size={40} />
+      </Card>
+    );
+  }
+
   return (
     <Card className="call-metrics-card">
       <CustomAlert
@@ -323,112 +331,106 @@ const CallMetricsCard: React.FC = () => {
 
         <Box className="main-content">
           <Box className="chart-container">
-            {loading ? (
-              <Box className="loading-container">
-                <CircularProgress size={36} />
+            <Box className="legend-container">
+              <Box className="legend-item">
+                <Box className="legend-dot-wrapper calls-wrapper">
+                  <Box className="legend-dot calls-dot" />
+                </Box>
+                <Typography variant="caption" className="legend-text">
+                  No. of Calls
+                </Typography>
               </Box>
-            ) : (
-              <>
-                <Box className="legend-container">
-                  <Box className="legend-item">
-                    <Box className="legend-dot-wrapper calls-wrapper">
-                      <Box className="legend-dot calls-dot" />
-                    </Box>
-                    <Typography variant="caption" className="legend-text">
-                      No. of Calls
-                    </Typography>
-                  </Box>
-                  <Box className="legend-item">
-                    <Box className="legend-dot-wrapper adherence-wrapper">
-                      <Box className="legend-dot adherence-dot" />
-                    </Box>
-                    <Typography variant="caption" className="legend-text">
-                      Call Adherence
-                    </Typography>
-                  </Box>
-                  <Box className="legend-item">
-                    <Box className="legend-dot-wrapper completion-wrapper">
-                      <Box className="legend-dot completion-dot" />
-                    </Box>
-                    <Typography variant="caption" className="legend-text">
-                      Call Completion
-                    </Typography>
-                  </Box>
+              <Box className="legend-item">
+                <Box className="legend-dot-wrapper adherence-wrapper">
+                  <Box className="legend-dot adherence-dot" />
                 </Box>
+                <Typography variant="caption" className="legend-text">
+                  Call Adherence
+                </Typography>
+              </Box>
+              <Box className="legend-item">
+                <Box className="legend-dot-wrapper completion-wrapper">
+                  <Box className="legend-dot completion-dot" />
+                </Box>
+                <Typography variant="caption" className="legend-text">
+                  Call Completion
+                </Typography>
+              </Box>
+            </Box>
 
-                <Box className="chart-wrapper">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart
-                      data={callsData.chartData}
-                      margin={{ top: 5, right: 10, bottom: 20, left: 0 }}
-                    >
-                      <CartesianGrid
-                        strokeDasharray="5 5"
-                        strokeWidth={2}
-                        vertical={false}
-                        stroke="#e0e0e0"
-                      />
-                      <XAxis
-                        dataKey="day"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 10 }}
-                      />
-                      <YAxis
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 10 }}
-                        domain={[0, 'dataMax + 20']}
-                        tickCount={6}
-                        allowDecimals={false}
-                      />
-                      <RechartsTooltip
-                        formatter={(value: number, name: string) => {
-                          if (name === "calls") return [`${value}`, "Calls"];
-                          if (name === "adherence")
-                            return [`${value.toFixed(1)}%`, "Adherence"];
-                          if (name === "completion")
-                            return [`${value.toFixed(1)}%`, "Completion"];
-                          return [value, name];
-                        }}
-                        labelFormatter={(label: string) => (
-                          <span style={{ fontSize: '10px', color: '#666' }}>{label}</span>
-                        )}
-                        contentStyle={{
-                          backgroundColor: "rgba(255, 255, 255, 0.95)",
-                          border: "none",
-                          borderRadius: 8,
-                          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-                          fontSize: "12px",
-                        }}
-                      />
-                      <Bar
-                        dataKey="calls"
-                        fill="#6366f1"
-                        radius={[4, 4, 0, 0]}
-                        barSize={24}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="adherence"
-                        stroke="#10b981"
-                        strokeWidth={2}
-                        dot={{ r: 4, stroke: "#10b981", fill: "white", strokeWidth: 2 }}
-                        activeDot={{ r: 6, stroke: "#10b981", fill: "white", strokeWidth: 2 }}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="completion"
-                        stroke="#f59e0b"
-                        strokeWidth={2}
-                        dot={{ r: 4, stroke: "#f59e0b", fill: "white", strokeWidth: 2 }}
-                        activeDot={{ r: 6, stroke: "#f59e0b", fill: "white", strokeWidth: 2 }}
-                      />
-                    </ComposedChart>
-                  </ResponsiveContainer>
-                </Box>
-              </>
-            )}
+            <Box className="chart-wrapper">
+              <Box className="scrollable-chart-container">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart
+                    data={callsData.chartData}
+                    margin={{ top: 5, right: 10, bottom: 20, left: 0 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="5 5"
+                      strokeWidth={2}
+                      vertical={false}
+                      stroke="#e0e0e0"
+                    />
+                    <XAxis
+                      dataKey="day"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 10 }}
+                    />
+                    <YAxis
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 10 }}
+                      domain={[0, 'dataMax + 20']}
+                      tickCount={6}
+                      allowDecimals={false}
+                    />
+                    <RechartsTooltip
+                      formatter={(value: number, name: string) => {
+                        if (name === "calls") return [`${value}`, "Calls"];
+                        if (name === "adherence")
+                          return [`${value.toFixed(1)}%`, "Adherence"];
+                        if (name === "completion")
+                          return [`${value.toFixed(1)}%`, "Completion"];
+                        return [value, name];
+                      }}
+                      labelFormatter={(label: string) => (
+                        <span style={{ fontSize: '10px', color: '#666' }}>{label}</span>
+                      )}
+                      contentStyle={{
+                        backgroundColor: "rgba(255, 255, 255, 0.95)",
+                        border: "none",
+                        borderRadius: 8,
+                        boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+                        fontSize: "12px",
+                      }}
+                    />
+                    <Bar
+                      dataKey="calls"
+                      fill="#6366f1"
+                      radius={[4, 4, 0, 0]}
+                      barSize={24}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="adherence"
+                      stroke="#10b981"
+                      strokeWidth={2}
+                      dot={{ r: 4, stroke: "#10b981", fill: "white", strokeWidth: 2 }}
+                      activeDot={{ r: 6, stroke: "#10b981", fill: "white", strokeWidth: 2 }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="completion"
+                      stroke="#f59e0b"
+                      strokeWidth={2}
+                      dot={{ r: 4, stroke: "#f59e0b", fill: "white", strokeWidth: 2 }}
+                      activeDot={{ r: 6, stroke: "#f59e0b", fill: "white", strokeWidth: 2 }}
+                    />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </Box>
+            </Box>
           </Box>
 
           <Box className="metric-container">

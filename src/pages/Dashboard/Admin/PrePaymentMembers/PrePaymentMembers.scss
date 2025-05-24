@@ -7,7 +7,7 @@ body {
 }
 
 .prepayment-management {
-  padding: 0 1rem 1rem;
+  padding: 1rem 1rem 1rem;
   background-color: #f6f8fa;
 
   .header {
@@ -16,9 +16,16 @@ body {
     margin-top: 0.5rem;
 
     .page-title {
-    font-weight: 600;
-    font-size: 1.3125rem; 
-  }
+      font-weight: 600;
+      font-size: 1.3125rem;
+    }
+
+    .date-display {
+      color: #666;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
 
     .branches-filter {
       display: flex;
@@ -48,33 +55,34 @@ body {
     @include flexBox($align-items: center, $direction: column);
 
     .metrics-row-one {
-      @include flexBox($justify-content: space-between, $gap: 1rem);
-      flex-wrap: wrap;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
       width: 100%;
       height: 230px;
       margin-bottom: 1rem;
 
       & > * {
-        flex: 1 1 calc(33.333% - 16px);
-        min-width: 0;
+        width: calc((100% - 2rem) / 3);
         height: 100%;
       }
     }
 
     .metrics-row-two {
-      @include flexBox($align-items: flex-start, $gap: 1rem);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
       width: 100%;
       height: 450px;
       margin-bottom: 2rem;
 
       & > *:first-of-type {
-        flex: 1;
+        width: calc(((100% - 2rem) / 3) * 2 + 1rem);
         height: 100%;
       }
 
       & > *:last-of-type {
-        flex: 0 1 calc(34% - 1rem);
-        width: 80%;
+        width: calc((100% - 2rem) / 3);
         height: 100%;
       }
     }
@@ -161,14 +169,13 @@ body {
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        color: #FF5A5F;
+        color: #ff5a5f;
       }
 
-
-      .column-value{
+      .column-value {
         font-weight: 400;
         font-size: 0.875rem;
-        color:#171E2E;
+        color: #171e2e;
       }
 
       .contact-cell {

@@ -13,12 +13,12 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
-import RecycleIcon from "@mui/icons-material/Recycling";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import CallIcon from "@mui/icons-material/Call";
 import EmailIcon from "@mui/icons-material/Email";
 import ChatIcon from "@mui/icons-material/Chat";
 import CountUp from "react-countup";
+import reengagementCardIcon from "../../../../../assets/media/gif/reengagement_card.gif";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -26,28 +26,54 @@ import "./ReEngagementCard.scss";
 
 const channelColors = {
   whatsapp: "#25D366",
-  call: "#2979ff",
-  email: "#FF5252",
-  message: "#9C27B0"
+  call: "#25D366",
+  email: "#25D366",
+  message: "#25D366",
 };
 
-const ReEngagementItemsCard = () => {
-  const [showPercentage, setShowPercentage] = useState(false);
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [showMessageIcon, setShowMessageIcon] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [selectedChannel, setSelectedChannel] = useState(null);
-  const [engagementData, setEngagementData] = useState({
+interface EngagementData {
+  target: number;
+  totalAttempts: number;
+  overallERR: number;
+  channels: ChannelData[];
+}
+
+interface ChannelData {
+  channel: string;
+  attempts: number;
+  err: number;
+}
+
+interface ApiResponse {
+  data: EngagementData;
+  status: {
+    code: number;
+    message: string;
+  };
+}
+
+const ReEngagementItemsCard: React.FC = () => {
+  const [showPercentage, setShowPercentage] = useState<boolean>(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [selectedChannel, setSelectedChannel] = useState<string | null>(null);
+  const [engagementData, setEngagementData] = useState<EngagementData>({
     target: 0,
     totalAttempts: 0,
     overallERR: 0,
-    channels: []
+    channels: [],
   });
-  const [isAlertVisible, setIsAlertVisible] = useState(false);
-  const [alertMessage, setAlertMessage] = useState("");
-  const [alertSeverity, setAlertSeverity] = useState("error");
+  const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
+  const [alertMessage, setAlertMessage] = useState<string>("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "info" | "success" | "warning"
+  >("error");
 
-  const showAlert = (message, severity) => {
+  const showAlert = (
+    message: string,
+    severity: "error" | "info" | "success" | "warning"
+  ) => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
@@ -56,12 +82,12 @@ const ReEngagementItemsCard = () => {
   useEffect(() => {
     const fetchEngagementData = () => {
       setLoading(true);
-      
+
       apiGet(API.GET_ENGAGEMENT_METRICS_API)
-        .then((response) => {
+        .then((response: ApiResponse) => {
           const statusCode = response?.status?.code;
           const message = response?.status?.message;
-          
+
           if (statusCode === 1000) {
             setEngagementData(response?.data);
           } else {
@@ -70,7 +96,10 @@ const ReEngagementItemsCard = () => {
           setLoading(false);
         })
         .catch(() => {
-          showAlert("Error fetching engagement metrics data. Please try again.", "error");
+          showAlert(
+            "Error fetching engagement metrics data. Please try again.",
+            "error"
+          );
           setLoading(false);
         });
     };
@@ -78,7 +107,7 @@ const ReEngagementItemsCard = () => {
     fetchEngagementData();
   }, []);
 
-  const handleMenuClick = (event) => {
+  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -86,7 +115,10 @@ const ReEngagementItemsCard = () => {
     setAnchorEl(null);
   };
 
-  const handleToggleChange = (_event, newValue) => {
+  const handleToggleChange = (
+    _event: React.MouseEvent<HTMLElement>,
+    newValue: string | null
+  ) => {
     if (newValue !== null) {
       setShowPercentage(newValue === "%");
     }
@@ -96,42 +128,88 @@ const ReEngagementItemsCard = () => {
     showAlert("Message functionality is not implemented yet", "info");
   };
 
-  const handleBarClick = (channel) => {
+  const handleBarClick = (channel: string) => {
     setSelectedChannel(channel === selectedChannel ? null : channel);
   };
 
-  const getChannelIcon = (channel) => {
+  const getChannelIcon = (channel: string) => {
     switch (channel) {
       case "whatsapp":
-        return <WhatsAppIcon fontSize="small" style={{ color: channelColors[channel] }} />;
+        return (
+          <WhatsAppIcon
+            fontSize="small"
+            style={{ color: channelColors[channel] }}
+          />
+        );
       case "call":
-        return <CallIcon fontSize="small" style={{ color: channelColors[channel] }} />;
+        return (
+          <CallIcon
+            fontSize="small"
+            style={{ color: channelColors[channel] }}
+          />
+        );
       case "email":
-        return <EmailIcon fontSize="small" style={{ color: channelColors[channel] }} />;
+        return (
+          <EmailIcon
+            fontSize="small"
+            style={{ color: channelColors[channel] }}
+          />
+        );
       case "message":
-        return <ChatIcon fontSize="small" style={{ color: channelColors[channel] }} />;
+        return (
+          <ChatIcon
+            fontSize="small"
+            style={{ color: channelColors[channel] }}
+          />
+        );
       default:
         return null;
     }
   };
 
-  const calculateBarWidth = (attempts) => {
-    const maxAttempts = Math.max(...engagementData.channels.map(c => c.attempts));
+  const calculateBarWidth = (attempts: number) => {
+    const maxAttempts = Math.max(
+      ...engagementData.channels.map((c) => c.attempts)
+    );
     return (attempts / maxAttempts) * 100;
   };
 
   const getDisplayedERR = () => {
     if (selectedChannel) {
-      const channelData = engagementData.channels.find(c => c.channel === selectedChannel);
+      const channelData = engagementData.channels.find(
+        (c) => c.channel === selectedChannel
+      );
       return channelData ? channelData.err : engagementData.overallERR;
     }
     return engagementData.overallERR;
   };
 
-  // Get the raw ERR value without percentage symbol
   const getFormattedERR = () => {
     const errValue = getDisplayedERR();
     return showPercentage ? `${errValue}%` : errValue.toString();
+  };
+
+  const getBarColor = (attempts: number) => {
+    if (attempts >= 300) {
+      return "#39D2ff";
+    } else {
+      return "red";
+    }
+  };
+
+  const calculateAveragePosition = () => {
+    if (engagementData.channels.length === 0) return 0;
+    
+    const totalAttempts = engagementData.channels.reduce((sum, channel) => sum + channel.attempts, 0);
+    const average = totalAttempts / engagementData.channels.length;
+    const unit = 20;
+    const averageBlocks = average / unit;
+    const maxAttempts = Math.max(...engagementData.channels.map((c) => c.attempts));
+    const maxBlocks = Math.floor(maxAttempts / unit);
+    const maxBlockWidth = maxBlocks * (0.75 + 0.1);
+    const averageWidth = averageBlocks * (0.75 + 0.1);
+    
+    return Math.min((averageWidth / maxBlockWidth) * 100, 100);
   };
 
   if (loading) {
@@ -150,25 +228,27 @@ const ReEngagementItemsCard = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      
-      <Box 
+
+      <Box
         className="message-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
       >
-        {showMessageIcon && (
-          <MessageIcon className="message-icon" />
-        )}
+        {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
       <CardContent className="card-content">
         <Box className="card-header">
-          <Box className="card-title">
-            <Box className="icon-container">
-              <RecycleIcon className="recycle-icon" />
+          <Box className="title-container">
+            <Box className="title-icon-wrapper">
+              <img
+                src={reengagementCardIcon}
+                alt="Re-Engagement Items"
+                className="title-icon"
+              />
             </Box>
-            <Typography variant="subtitle1" className="title-text">
+            <Typography variant="subtitle1" className="card-title">
               Re-Engagement Items
             </Typography>
           </Box>
@@ -215,10 +295,7 @@ const ReEngagementItemsCard = () => {
             >
               Total Re-engagement Attempts
             </Typography>
-            <Typography
-              variant="body1"
-              className="metric-value"
-            >
+            <Typography variant="body1" className="metric-value">
               <CountUp
                 end={engagementData.totalAttempts}
                 duration={1.5}
@@ -235,10 +312,7 @@ const ReEngagementItemsCard = () => {
             >
               Target
             </Typography>
-            <Typography
-              variant="body1"
-              className="metric-value"
-            >
+            <Typography variant="body1" className="metric-value">
               <CountUp
                 end={engagementData.target}
                 duration={1.5}
@@ -249,38 +323,45 @@ const ReEngagementItemsCard = () => {
         </Box>
 
         <Box className="channel-bars-container">
-          {engagementData.channels.map((channel) => (
-            <Box 
-              key={channel.channel} 
-              className="channel-bar-row"
-              onClick={() => handleBarClick(channel.channel)}
-              sx={{ cursor: 'pointer' }}
-            >
-              <Box className="channel-info">
-                {getChannelIcon(channel.channel)}
-              </Box>
-              <Box className="bar-container">
-                <Box 
-                  className="bar"
-                  sx={{ 
-                    width: `${calculateBarWidth(channel.attempts)}%`,
-                    backgroundColor: channelColors[channel.channel],
-                    opacity: selectedChannel && selectedChannel !== channel.channel ? 0.4 : 1
-                  }}
-                />
-                <Box 
-                  className="bar-value"
-                  sx={{
-                    color: channelColors[channel.channel]
-                  }}
-                >
-                  {showPercentage ? 
-                    `${Math.round((channel.attempts / engagementData.totalAttempts) * 100)}%` : 
-                    `${channel.attempts}`}
+          <Box 
+            className="average-line"
+            sx={{
+              left: `${calculateAveragePosition()}%`
+            }}
+          />
+          {engagementData.channels.map((channel) => {
+            const unit = 20;
+            const numBlocks = Math.floor(channel.attempts / unit);
+
+            return (
+              <Box
+                key={channel.channel}
+                className="channel-block-row"
+                onClick={() => handleBarClick(channel.channel)}
+                sx={{ cursor: "pointer" }}
+              >
+                <Box className="channel-info">
+                  {getChannelIcon(channel.channel)}
+                </Box>
+                <Box className="block-bar">
+                  {Array.from({ length: numBlocks }).map((_, idx) => (
+                    <Box
+                      key={idx}
+                      className="block"
+                      sx={{
+                        backgroundColor: getBarColor(channel.attempts),
+                        opacity:
+                          selectedChannel && selectedChannel !== channel.channel
+                            ? 0.4
+                            : 1,
+                      }}
+                    />
+                  ))}
+                  <Box className="block-value">{channel.attempts}</Box>
                 </Box>
               </Box>
-            </Box>
-          ))}
+            );
+          })}
         </Box>
 
         <Box className="err-indicator">

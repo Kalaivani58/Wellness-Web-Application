@@ -18,6 +18,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import { WhatsApp, Close } from "@mui/icons-material";
+import dayjs from "dayjs";
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 import PhoneIcon from "@mui/icons-material/Phone";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
@@ -344,9 +345,14 @@ const LostLeadsManagement = () => {
       )}
 
       <Box className="header">
-        <Typography variant="h5" className="title">
-          Lost Leads Management
-        </Typography>
+        <Box>
+          <Typography variant="h5" className="title">
+            Lost Leads Management
+          </Typography>
+          <Typography variant="body2" className="date-display">
+            {dayjs().format("MMMM, D")}
+          </Typography>
+        </Box>
         <Box className="filters">
           {userRole === "superadmin" && (
             <Box sx={{ width: "17rem" }}>
@@ -522,7 +528,9 @@ const LostLeadsManagement = () => {
                       </Tooltip>
                     </TableCell>
 
-                    <TableCell className="column-value">{lead.source?.name}</TableCell>
+                    <TableCell className="column-value">
+                      {lead.source?.name}
+                    </TableCell>
 
                     <TableCell className="column-value">
                       {branches.find(

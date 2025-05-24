@@ -3,8 +3,9 @@
 
 .leads-summary-card {
   position: relative;
-  border-radius: 0.5rem;
-  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
   overflow: hidden;
   width: 22.8125rem;
   height: 13.125rem;
@@ -26,8 +27,8 @@
 
     .message-icon {
       @include positioned-element(
-        $position: absolute, 
-        $left: 1.25rem, 
+        $position: absolute,
+        $left: 1.25rem,
         $transform: translateX(0)
       );
       color: $mui-white;
@@ -56,14 +57,16 @@
           @include flexBox($align-items: center, $justify-content: center);
           display: inline-flex;
           background-color: #ffffff;
+          width: 1.5rem;
+          height: 1.5rem;
           border-radius: 20%;
           padding: 0.05rem;
           margin-right: 0.0625rem;
-          border: 0.0313rem solid #000;
-          
+          border: 0.001rem solid #bfbfbf;
+          box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
           .filter-icon {
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 100%;
+            height: 100%;
           }
         }
 
@@ -83,7 +86,7 @@
           margin-right: 0.0625rem;
           height: 1.4375rem;
           border-radius: 1.4375rem;
-          background-color: #D9D9D9;
+          background-color: #d9d9d9;
           padding: 0.2rem;
 
           .MuiToggleButtonGroup-grouped {
@@ -95,7 +98,7 @@
 
           .MuiToggleButton-root {
             font-size: 0.9375rem;
-            min-width: 1.4375rem; 
+            min-width: 1.4375rem;
             height: 1.4375rem;
             border-radius: 50%;
             padding: 0;
@@ -103,7 +106,7 @@
             background-color: transparent;
 
             &.Mui-selected {
-              background-color: #2A25FF;
+              background-color: #2a25ff;
               color: $mui-white;
               font-weight: 1500;
             }
@@ -117,26 +120,25 @@
     }
 
     .metric-container {
-  @include flexBox($justify-content: space-between, $align-items: center);
-  margin-bottom: 0.75rem;
-  margin-top: 0.5rem;
-  padding: 0;
-  padding-left: 0.25rem;
-  padding-right: 0.5rem;
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 0.75rem;
+      margin-top: 0.5rem;
+      padding: 0;
+      padding-left: 0.25rem;
+      padding-right: 0.5rem;
 
-  .metric-box {
-    @include flexBox($direction: column, $align-items: center);
+      .metric-box {
+        @include flexBox($direction: column, $align-items: center);
 
-    .metric-value {
-      font-weight: 700;
+        .metric-value {
+          font-weight: 700;
+        }
+
+        .metric-label {
+          font-weight: 600;
+        }
+      }
     }
-
-    .metric-label {
-      font-weight: 600; 
-    }
-  }
-}
-
 
     .leads-metrics {
       @include flexBox($justify-content: space-between, $align-items: center);
@@ -146,7 +148,8 @@
       padding-left: 0.25rem;
       padding-right: 0.5rem;
 
-      .new-leads, .lost-leads {
+      .new-leads,
+      .lost-leads {
         @include flexBox($align-items: center);
         color: #666;
         cursor: pointer;
@@ -167,11 +170,15 @@
         .arrow-up {
           margin-right: 0.0937rem;
           color: green;
+          //transform: rotate(20deg);
+          //display: inline-block;
         }
 
         .arrow-down {
           margin-left: 0.0937rem;
           color: red;
+          //transform: rotate(-20deg); 
+          //display: inline-block; 
         }
       }
 
@@ -194,19 +201,23 @@
       height: 2.5rem;
       padding: 0;
       padding-right: 0.5rem;
-      padding-left: 0.20rem;
+      padding-left: 0.2rem;
 
       .day-column {
         position: relative;
         flex: 1;
         height: 100%;
-        @include flexBox($direction: column, $justify-content: flex-end, $align-items: center);
+        @include flexBox(
+          $direction: column,
+          $justify-content: flex-end,
+          $align-items: center
+        );
         min-width: 0.3125rem;
 
         .day-bar {
           width: 90%;
           height: 85%;
-          background-color: #F5F5F5;
+          background-color: #f5f5f5;
           border-radius: 0.0625rem;
           position: relative;
           overflow: visible;
@@ -216,7 +227,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            background-color: #22C55E;
+            background-color: #22c55e;
             border-radius: 0.0625rem;
 
             .sales-label {
@@ -226,7 +237,7 @@
               transform: translateX(-50%);
               font-size: 0.4375rem;
               font-weight: bold;
-              color: #22C55E;
+              color: #22c55e;
               white-space: nowrap;
             }
           }
@@ -236,7 +247,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            background-color: #EF4444;
+            background-color: #ef4444;
             border-radius: 0.0625rem;
 
             .lost-label {
@@ -246,7 +257,7 @@
               transform: translateX(-50%);
               font-size: 0.4375rem;
               font-weight: bold;
-              color: #EF4444;
+              color: #ef4444;
               white-space: nowrap;
             }
           }

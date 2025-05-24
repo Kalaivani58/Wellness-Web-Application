@@ -18,6 +18,8 @@ import {
   Menu,
   MenuItem,
   IconButton,
+  ToggleButtonGroup,
+  ToggleButton,
 } from "@mui/material";
 import {
   ComposedChart,
@@ -32,6 +34,7 @@ import {
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import winbackRateIcon from "../../../../../assets/media/gif/winback_rate.gif";
 import "./WinBackRateCard.scss";
 
 interface ChartDataPoint {
@@ -284,6 +287,15 @@ const WinBackRateCard: React.FC = () => {
     return value;
   };
 
+  const handleToggleChange = (
+    _event: React.MouseEvent<HTMLElement>,
+    newValue: string | null
+  ): void => {
+    if (newValue !== null) {
+      setViewMode(newValue === "%" ? "percent" : "number");
+    }
+  };
+
   return (
     <Card className="call-metrics-card">
       <CustomAlert
@@ -305,43 +317,39 @@ const WinBackRateCard: React.FC = () => {
 
       <CardContent className="card-content">
         <Box className="card-header">
-          <Box className="title-container">
-            <Phone size={20} color="#4383ff" className="title-icon" />
-            <Typography variant="subtitle1" className="card-title">
+          <Box className="card-title">
+            <Box className="icon-container">
+              <img
+                src={winbackRateIcon}
+                alt="Win Back Rate Icon"
+                className="filter-icon"
+              />
+            </Box>
+            <Typography variant="subtitle1" className="title-text">
               Win Back Rate
             </Typography>
           </Box>
 
-          <Box className="header-actions">
-            <Box className="toggle-container">
-              <Box className="toggle-wrapper">
-                <Box
-                  onClick={() => setViewMode("number")}
-                  className={`toggle-option ${
-                    viewMode === "number" ? "active" : ""
-                  }`}
-                >
-                  <Typography variant="caption" className="toggle-text">
-                    #
-                  </Typography>
-                </Box>
-                <Box
-                  onClick={() => setViewMode("percent")}
-                  className={`toggle-option ${
-                    viewMode === "percent" ? "active" : ""
-                  }`}
-                >
-                  <Typography variant="caption" className="toggle-text">
-                    %
-                  </Typography>
-                </Box>
-              </Box>
-            </Box>
+          <Box className="card-controls">
+            <ToggleButtonGroup
+              exclusive
+              size="small"
+              value={viewMode === "percent" ? "%" : "#"}
+              onChange={handleToggleChange}
+              className="toggle-group"
+            >
+              <ToggleButton value="#" aria-label="numbers">
+                #
+              </ToggleButton>
+              <ToggleButton value="%" aria-label="percentage">
+                %
+              </ToggleButton>
+            </ToggleButtonGroup>
 
             <IconButton
               size="small"
               onClick={handleOpenSettings}
-              className="settings-button"
+              className="menu-button"
             >
               <MoreVertical size={18} />
             </IconButton>
@@ -381,29 +389,35 @@ const WinBackRateCard: React.FC = () => {
               <>
                 <Box className="legend-container">
                   <Box className="legend-item">
-                    <Box className="legend-dot calls-dot" />
+                    <Box className="legend-dot-wrapper calls-wrapper">
+                      <Box className="legend-dot calls-dot" />
+                    </Box>
                     <Typography variant="caption" className="legend-text">
                       Attempts
                     </Typography>
                   </Box>
+
                   <Box className="legend-item">
-                    <Box className="legend-dot adherence-dot" />
+                    <Box className="legend-dot-wrapper adherence-wrapper">
+                      <Box className="legend-dot adherence-dot" />
+                    </Box>
                     <Typography variant="caption" className="legend-text">
                       Win Back Rate
                     </Typography>
                   </Box>
                 </Box>
 
-                <Box className="chart-wrapper">
+                <Box className="chart-wrapper no-scroll">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart
                       data={chartData}
                       margin={{ top: 5, right: 10, bottom: 20, left: 0 }}
                     >
                       <CartesianGrid
-                        strokeDasharray="3 3"
+                        strokeDasharray="5 5"
+                        strokeWidth={2}
                         vertical={false}
-                        stroke="#f0f0f0"
+                        stroke="#e0e0e0"
                       />
                       <XAxis
                         dataKey="day"
@@ -415,14 +429,41 @@ const WinBackRateCard: React.FC = () => {
                         axisLine={false}
                         tickLine={false}
                         tick={{ fontSize: 10 }}
-                        domain={[0, 500]}
+                        domain={[0, "dataMax + 20"]}
+                        tickCount={6}
+                        allowDecimals={false}
                       />
-                      <RechartsTooltip content={<CustomTooltip />} />
+                      <RechartsTooltip
+                        formatter={(value: number | string, name: string) => {
+                          if (
+                            name === "winBackRate" &&
+                            typeof value === "number"
+                          ) {
+                            return [`${value.toFixed(1)}%`, "Win Back Rate"];
+                          }
+                          if (name === "attempts") {
+                            return [`${value}`, "Attempts"];
+                          }
+                          return [value, name];
+                        }}
+                        labelFormatter={(label) => (
+                          <span style={{ fontSize: "10px", color: "#666" }}>
+                            {label}
+                          </span>
+                        )}
+                        contentStyle={{
+                          backgroundColor: "rgba(255, 255, 255, 0.95)",
+                          border: "none",
+                          borderRadius: 8,
+                          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+                          fontSize: "12px",
+                        }}
+                      />
                       <Bar
                         dataKey="attempts"
                         fill="#6366f1"
                         radius={[4, 4, 0, 0]}
-                        barSize={18}
+                        barSize={32}
                         onClick={(data, index) => handleBarClick(data, index)}
                         cursor="pointer"
                       />
@@ -431,7 +472,18 @@ const WinBackRateCard: React.FC = () => {
                         dataKey="winBackRate"
                         stroke="#10b981"
                         strokeWidth={2}
-                        dot={{ r: 4, stroke: "#10b981", fill: "#10b981" }}
+                        dot={{
+                          r: 4,
+                          stroke: "#10b981",
+                          fill: "white",
+                          strokeWidth: 2,
+                        }}
+                        activeDot={{
+                          r: 6,
+                          stroke: "#10b981",
+                          fill: "white",
+                          strokeWidth: 2,
+                        }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
@@ -467,12 +519,6 @@ const WinBackRateCard: React.FC = () => {
                     currentMetrics.successfullyReached
                   )}
                 />
-                {/* 
-                <MetricRow
-                  icon={<ArrowRightCircle size={14} color="#f59e0b" />}
-                  label="Engaged"
-                  value={formatMetricValue("engaged", currentMetrics.engaged)}
-                /> */}
 
                 <MetricRow
                   icon={<Users size={14} color="#2E6F40" />}

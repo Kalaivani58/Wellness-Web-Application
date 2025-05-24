@@ -7,53 +7,67 @@ $lost-leads-border: $mui-light-grey;
 $lost-leads-table-border: $mui-shadow-grey;
 
 .lost-leads-management {
-  padding: 1.5rem;
+  padding: 1rem 1rem 1rem;
   width: 100%;
   height: 100%;
   min-height: 100vh;
-  background-color: $mui-white;
+  background-color: #f6f8fa;
   overflow-y: auto;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
 
   .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    width: 100%;
+  @include flexBox($align-items: center, $justify-content: space-between);
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
+  width: 100%;
 
-    .title {
-      font-size: 1.5rem;
-      font-weight: 500;
-    }
-
-    .filters {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-
-      .filter-control {
-        min-width: 120px;
-      }
-
-      .filter-dropdown {
-        background-color: $mui-white;
-        border-radius: 4px;
-        font-size: 0.875rem;
-        height: 40px;
-
-        .MuiOutlinedInput-notchedOutline {
-          border-color: $lost-leads-border;
-        }
-
-        .MuiSelect-select {
-          padding: 0.5rem 1rem;
-        }
-      }
-    }
+  .title {
+    font-weight: 600;
+    font-size: 1.3125rem;
   }
+
+  .date-display {
+    color: #666;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    background-color: $mui-white;
+
+
+    .filter-control {
+      min-width: 120px;
+    }
+
+    .filter-dropdown {
+      background-color: $mui-white;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      height: 40px;
+
+      .MuiOutlinedInput-notchedOutline {
+        border-color: $lost-leads-border;
+      }
+
+      .MuiSelect-select {
+        padding: 0.5rem 1rem;
+      }
+    }
+
+
+
+
+  }
+}
+
 
   .metrics-charts-container {
     display: flex;
@@ -86,33 +100,34 @@ $lost-leads-table-border: $mui-shadow-grey;
     @include flexBox($align-items: center, $direction: column);
 
     .metrics-row-one {
-      @include flexBox($justify-content: space-between, $gap: 1rem);
-      flex-wrap: wrap;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
       width: 100%;
       height: 230px;
       margin-bottom: 1rem;
 
       & > * {
-        flex: 1 1 calc(33.333% - 16px);
-        min-width: 0;
+        width: calc((100% - 2rem) / 3);
         height: 100%;
       }
     }
 
     .metrics-row-two {
-      @include flexBox($align-items: flex-start, $gap: 1rem);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
       width: 100%;
       height: 450px;
       margin-bottom: 2rem;
 
       & > *:first-of-type {
-        flex: 1;
+        width: calc(((100% - 2rem) / 3) * 2 + 1rem);
         height: 100%;
       }
 
       & > *:last-of-type {
-        flex: 0 1 calc(35% - 1rem);
-        width: 90%;
+        width: calc((100% - 2rem) / 3);
         height: 100%;
       }
     }
