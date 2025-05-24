@@ -13,12 +13,8 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
-<<<<<<< HEAD
-import filterIcon from "../../../../../assets/media/gif/conversion_rate_icon.gif"
-import FilterListIcon from "@mui/icons-material/FilterList";
-=======
 import filterIcon from "../../../../../assets/media/gif/conversion_rate_icon.gif";
->>>>>>> d8d96c0ed79c05e6c57c16665ee6c49467c340d0
+import FilterListIcon from "@mui/icons-material/FilterList";
 import CountUp from "react-countup";
 import {
   Line,
@@ -174,12 +170,7 @@ const ConversionRateCard: React.FC = () => {
         <Box className="card-header">
           <Box className="card-title">
             <Box className="icon-container">
-<<<<<<< HEAD
-              {/* <FilterListIcon className="filter-icon" /> */}
-              <img src= {filterIcon} alt="search" className="filter-icon" />
-=======
               <img src={filterIcon} alt="Filter Icon" className="filter-icon" />
->>>>>>> d8d96c0ed79c05e6c57c16665ee6c49467c340d0
             </Box>
             <Typography variant="subtitle1" className="title-text">
               Conversion Rate Per Month
@@ -344,11 +335,7 @@ const ConversionRateCard: React.FC = () => {
                         textAnchor="end"
                       >
                         Daily Target:{" "}
-<<<<<<< HEAD
-                        <tspan fill="#f44336" fontWeight = "bold">
-=======
                         <tspan fill="#f44336" fontWeight="bold">
->>>>>>> d8d96c0ed79c05e6c57c16665ee6c49467c340d0
                           {showPercentage ? "100%" : formattedDailyTarget}
                         </tspan>
                       </text>
