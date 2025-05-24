@@ -835,7 +835,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   <Box className="comments-section">
                     <TextField
                       multiline
-                      placeholder="comments..."
+                      placeholder="Comments..."
                       minRows={5}
                       fullWidth
                       size="small"
@@ -861,6 +861,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       <DatePicker
                         label="Date"
                         value={followUpDate}
+                        sx={{ backgroundColor: "white" }}
                         onChange={(newValue) => {
                           if (newValue) {
                             setFollowUpDate(newValue);
@@ -884,6 +885,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <TimePicker
                         label="Follow Up Time"
+                        sx={{ backgroundColor: "white" }}
                         value={followUpTime}
                         onChange={(newValue) => {
                           if (newValue) {
