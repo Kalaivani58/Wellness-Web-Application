@@ -24,6 +24,7 @@ import {
   ResponsiveContainer,
   ComposedChart,
 } from "recharts";
+import lostCustomerRepeatRateIcon from "../../../../../assets/media/gif/lost_customer_repeat_rate_icon.gif"
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -266,7 +267,10 @@ const LostCustomerRepeatRateCard: React.FC = () => {
         <Box className="card-header">
           <Box className="title-container">
             <Box className="title-icon-wrapper">
-              <Info size={18} className="title-icon" />
+              <img
+                src={lostCustomerRepeatRateIcon}
+                alt="Lost Customer Repeat Rate Icon"
+                className="title-icon" />
             </Box>
             <Typography variant="subtitle1" className="card-title">
               Lost Customer Repeat Rate
@@ -322,11 +326,11 @@ const LostCustomerRepeatRateCard: React.FC = () => {
             <Typography variant="body2" className="metric-value positive">
               {showPercentage
                 ? `${(
-                    ((repeatRateData?.retained ?? 0) /
-                      ((repeatRateData?.retained ?? 0) +
-                        (repeatRateData?.lostAgain ?? 0))) *
-                      100 || 0
-                  ).toFixed(1)}%`
+                  ((repeatRateData?.retained ?? 0) /
+                    ((repeatRateData?.retained ?? 0) +
+                      (repeatRateData?.lostAgain ?? 0))) *
+                  100 || 0
+                ).toFixed(1)}%`
                 : repeatRateData?.retained || 0}
             </Typography>
           </Box>
@@ -337,18 +341,18 @@ const LostCustomerRepeatRateCard: React.FC = () => {
             <Typography variant="body2" className="metric-value negative">
               {showPercentage
                 ? `${(
-                    ((repeatRateData?.lostAgain ?? 0) /
-                      ((repeatRateData?.retained ?? 0) +
-                        (repeatRateData?.lostAgain ?? 0))) *
-                      100 || 0
-                  ).toFixed(1)}%`
+                  ((repeatRateData?.lostAgain ?? 0) /
+                    ((repeatRateData?.retained ?? 0) +
+                      (repeatRateData?.lostAgain ?? 0))) *
+                  100 || 0
+                ).toFixed(1)}%`
                 : repeatRateData?.lostAgain ?? 0}
             </Typography>
           </Box>
         </Box>
         <Box className="chart-container">
           <>
-            <ResponsiveContainer width="100%" height={135}>
+            <ResponsiveContainer width="90%" height={135}>
               <ComposedChart
                 data={chartData.map((item) => ({
                   ...item,
@@ -387,17 +391,34 @@ const LostCustomerRepeatRateCard: React.FC = () => {
 
                 <XAxis
                   dataKey="day"
-                  axisLine={true}
-                  tick={{ fontSize: 10 }}
+                  axisLine={{
+                    stroke: '#ccc',
+                    strokeWidth: 1
+                  }}
+                  tick={(props) => {
+                    const { x, y, payload } = props;
+                    return (
+                      <text
+                        x={x}
+                        y={y + 10}
+                        textAnchor="middle"
+                        fill="#666"
+                        fontSize={10}
+                      >
+                        {payload.value}
+                      </text>
+                    );
+                  }}
                   dy={5}
                   label={{
                     value: "Days",
                     position: "insideBottom",
-                    offset: -5,
+                    offset: 0,
                     fontSize: 10,
-                    style: { margintop: 0 },
+                    style: { marginTop: 10 },
                   }}
-                  ticks={ticks}
+                  ticks={["30", "60", "90", ">90"]}
+                  padding={{ left: 5 }} 
                   allowDuplicatedCategory={false}
                 />
                 <YAxis
@@ -411,10 +432,11 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                   ticks={[0, 20, 40, 60, 80, 100]}
                   padding={{ top: 0, bottom: 0 }}
                   label={{
+                    fontSize: 8,
                     value: showPercentage ? "No. of Leads" : "No. of Leads",
                     angle: -90,
                     position: "insideLeft",
-                    offset: -5,
+                    offset: -3,
                     style: { textAnchor: "middle", fontSize: 10 },
                   }}
                   tickFormatter={(value: number) =>
@@ -426,14 +448,13 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                     if (active && payload && payload.length) {
                       const uniquePayload = payload.filter(
                         (entry, index, self) =>
-                          index ===
-                          self.findIndex((e) => e.dataKey === entry.dataKey)
+                          index === self.findIndex((e) => e.dataKey === entry.dataKey)
                       );
 
                       return (
                         <div
                           style={{
-                            backgroundColor: "rgba(255, 255, 255, 0.9)",
+                            backgroundColor: "rgba(255, 255, 255, 0.89)",
                             border: "1px solid #ccc",
                             borderRadius: "4px",
                             padding: "8px",
@@ -441,44 +462,49 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                             boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)",
                           }}
                         >
-                          <p
-                            style={{ margin: 0, fontWeight: "bold" }}
-                          >{`Day: ${label}`}</p>
-                          {uniquePayload.map((entry, index) => (
-                            <div
-                              key={`item-${index}`}
-                              style={{
-                                display: "flex",
-                                alignItems: "center",
-                                marginTop: "4px",
-                              }}
-                            >
-                              <span
+                          <p style={{ margin: 0, fontWeight: "bold" }}>{`Day Range: ${label}`}</p>
+                          {uniquePayload.map((entry, index) => {
+
+                            let labelText = "";
+                            if (entry.dataKey === getDataKey("retained")) {
+                              labelText = "Retained Customers";
+                            } else if (entry.dataKey === getDataKey("lostAgain")) {
+                              labelText = "Lost Again";
+                            } else {
+                              labelText = entry.name || "";
+                            }
+
+                            return (
+                              <div
+                                key={`item-${index}`}
                                 style={{
-                                  display: "inline-block",
-                                  width: "10px",
-                                  height: "10px",
-                                  backgroundColor: entry.color,
-                                  borderRadius: "50%",
-                                  marginRight: "8px",
-                                }}
-                              ></span>
-                              <span
-                                style={{
-                                  color:
-                                    entry.dataKey === getDataKey("retained")
-                                      ? "#6FD195"
-                                      : "#FF5A5F",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  marginTop: "4px",
                                 }}
                               >
-                                {`${entry.name}: ${
-                                  showPercentage
-                                    ? `${entry.value}%`
-                                    : entry.value
-                                }`}
-                              </span>
-                            </div>
-                          ))}
+                                <span
+                                  style={{
+                                    display: "inline-block",
+                                    width: "10px",
+                                    height: "10px",
+                                    backgroundColor: entry.color,
+                                    borderRadius: "50%",
+                                    marginRight: "8px",
+                                  }}
+                                ></span>
+                                <span
+                                  style={{
+                                    color: entry.dataKey === getDataKey("retained")
+                                      ? "#6FD195"
+                                      : "#FF5A5F",
+                                  }}
+                                >
+                                  {`${labelText}: ${showPercentage ? `${entry.value}%` : entry.value}`}
+                                </span>
+                              </div>
+                            );
+                          })}
                         </div>
                       );
                     }

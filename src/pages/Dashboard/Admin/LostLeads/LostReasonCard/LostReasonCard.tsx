@@ -15,7 +15,6 @@ import {
   MoreVert as MoreVertIcon,
   Message as MessageIcon,
 } from "@mui/icons-material";
-import BarChart from "@mui/icons-material/BarChart";
 import {
   PieChart,
   Pie,
@@ -23,6 +22,7 @@ import {
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
 } from "recharts";
+import lostReasonIcon from "../../../../../assets/media/gif/reason_for_lost_card.gif"
 import CountUp from "react-countup";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
@@ -57,7 +57,7 @@ interface LostReasonCardProps {
 }
 
 const LostReasonCard: React.FC<LostReasonCardProps> = ({
-  onSettingsClick = () => {},
+  onSettingsClick = () => { },
 }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(true);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -83,35 +83,61 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     setAlertSeverity(severity);
   };
 
+
   const getChartData = (): ChartDataItem[] => {
-    if (!lostReasonData.reasons || lostReasonData.reasons.length === 0) return [];
+    const defaultReasons = [
+      "Price too high",
+      "Poor Customer Service",
+      "Better Competitor Offer",
+      "No Longer Needed",
+      "Not Reachable",
+      "Product/Service Issues",
+      "Other"
+    ];
+
+    if (!lostReasonData.reasons || lostReasonData.reasons.length === 0) {
+
+      return defaultReasons.map(reason => ({
+        name: reason,
+        value: 0,
+        color: getColorForReason(reason)
+      }));
+    }
 
     const totalFeedbackCount = lostReasonData.reasons.reduce(
       (sum, reason) => sum + reason.count,
       0
     );
 
-    return lostReasonData.reasons.map((reason) => {
+
+    const reasonMap: Record<string, number> = {};
+    lostReasonData.reasons.forEach(reason => {
+      reasonMap[reason.reason] = reason.count;
+    });
+
+    return defaultReasons.map(reason => {
+      const count = reasonMap[reason] || 0;
       const percentage = totalFeedbackCount > 0
-        ? (reason.count / totalFeedbackCount) * 100
+        ? (count / totalFeedbackCount) * 100
         : 0;
-      
+
       return {
-        name: reason.reason,
-        value: showPercentage ? Number(percentage.toFixed(0)) : reason.count,
-        color: getColorForReason(reason.reason),
+        name: reason,
+        value: showPercentage ? Number(percentage.toFixed(0)) : count,
+        color: getColorForReason(reason),
       };
     });
   };
 
   const getColorForReason = (reasonName: string): string => {
     const colorMap: Record<string, string> = {
-      "Price too high": "#6470f3",
-      "Pricing": "#7086FD",
-      "Poor Customer Service": "#4caf91",
-      "Better Competitor Offer": "#ffc658",
-      "Product/Service Issues": "#00C8E0",
-      "Other": "#B39DDB",
+      "Price too high": "#7086FD",
+      "Poor Customer Service": "#6FD195",
+      "Better Competitor Offer": "#FFAE4C",
+      "No Longer Needed": "#FF4C4C",
+      "Not Reachable": "#ff4cf6",
+      "Product/Service Issues": "#07DBFA",
+      "Other": "#988AFC",
     };
 
     return colorMap[reasonName] || "#9e9e9e";
@@ -156,7 +182,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
 
     fetchLostReasonData();
   }, []);
-
+ 
   const handleToggleChange = (
     event: React.MouseEvent<HTMLElement>,
     newValue: string | null
@@ -193,22 +219,52 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
   const getTotalFeedbackCount = (): number => {
     return lostReasonData.reasons.reduce((sum, reason) => sum + reason.count, 0);
   };
+  const getLongestLabelWidth = () => {
+    const longestLabel = getChartData().reduce((longest, item) =>
+      item.name.length > longest.length ? item.name : longest, "");
+    return Math.min(Math.max(longestLabel.length * 0.4, 4), 7) + 'rem';
+  };
 
   const CustomTooltip: React.FC<TooltipProps> = ({ active, payload }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
+
+      let tooltipStyle = {};
+      if (data.name === "Poor Customer Service") {
+        tooltipStyle = {
+          transform: 'translateX(-90%)'
+        };
+      } else if (data.name === "Better Competitor Offer") {
+        tooltipStyle = {
+          transform: 'translateX(-80%)'
+        };
+      } else if (data.name === "No Longer Needed") {
+        tooltipStyle = {
+          transform: 'translateX(-85%)'
+        };
+      }
+
       return (
-        <Box className="custom-tooltip">
+        <Box
+          className="custom-tooltip"
+          style={tooltipStyle}
+        >
           <Box className="tooltip-header">
             <Box
               className="color-indicator"
               sx={{ backgroundColor: data.color }}
             />
-            <Typography variant="caption" className="tooltip-title">
+            <Typography
+              variant="caption"
+              className="tooltip-title"
+            >
               {data.name}
             </Typography>
           </Box>
-          <Typography variant="body2" className="tooltip-value">
+          <Typography
+            variant="body2"
+            className="tooltip-value"
+          >
             {showPercentage ? `${data.value}%` : data.value}
           </Typography>
         </Box>
@@ -216,7 +272,6 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     }
     return null;
   };
-
   if (loading) {
     return (
       <Card className="loading-card">
@@ -247,7 +302,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
         <Box className="card-header">
           <Box className="title-container">
             <Box className="icon-container">
-              <BarChart className="lost-reason-icon" />
+              <img src={lostReasonIcon} alt="Lost Reason Icon" className="lost-reason-icon" />
             </Box>
             <Typography variant="subtitle1" className="card-title">
               Reason for Loss
@@ -325,7 +380,6 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
             </Typography>
           </Box>
         </Box>
-
         <Box className="chart-container">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -336,7 +390,10 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
                 cy="50%"
                 innerRadius={60}
                 outerRadius={115}
-                paddingAngle={2}
+                paddingAngle={0}
+                stroke="none"
+                strokeWidth={0}
+                isAnimationActive={true}
               >
                 {getChartData().map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
@@ -346,6 +403,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
                 content={<CustomTooltip />}
                 wrapperStyle={{ zIndex: 1000 }}
                 cursor={{ fill: "transparent" }}
+                allowEscapeViewBox={{ x: true, y: true }}
               />
             </PieChart>
           </ResponsiveContainer>
@@ -356,7 +414,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
               color="text.secondary"
               className="center-label"
             >
-              Gave Feedback
+              Total Reasons
             </Typography>
             <Typography className="center-value">
               {getTotalFeedbackCount()}
@@ -364,25 +422,218 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
           </Box>
 
           <Box className="legend-container">
-            {getChartData().map((item, index) => (
-              <Box key={index} className="legend-item">
-                <Box
-                  className="legend-color"
-                  sx={{ backgroundColor: item.color }}
-                />
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  className="legend-text"
-                >
 
-                  
-                  {item.name}-
-                  
-                  {item.value}{showPercentage ? '%' : ''}
-                </Typography>
+            <Box className="legend-row">
+              {getChartData().slice(0, 2).map((item) => (
+                <Box key={item.name} className="legend-item">
+                  <Box
+                    className="legend-color"
+                    sx={{
+                      backgroundColor: item.color,
+                      width: '0.5rem',
+                      height: '0.5rem',
+                      borderRadius: '50%',
+                      marginTop: '0.25rem',
+                      minWidth: '0.5rem',
+                      minHeight: '0.5rem',
+                      display: 'block'
+                    }}
+                  />
+                  <Box className="legend-content" style={{
+                    gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
+                  }}>
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      className="legend-name"
+                    >
+                      {item.name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className="legend-colon"
+                    >
+                      :
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className="legend-value"
+                      style={{
+                        color: item.color,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {showPercentage ? `${item.value}%` : item.value}
+                    </Typography>
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+
+            <Box className="legend-row">
+              {getChartData().slice(2, 4).map((item) => (
+                <Box key={item.name} className="legend-item">
+                  <Box
+                    className="legend-color"
+                    sx={{
+                      backgroundColor: item.color,
+                      width: '0.5rem',
+                      height: '0.5rem',
+                      borderRadius: '50%',
+                      marginTop: '0.25rem',
+                      minWidth: '0.5rem',
+                      minHeight: '0.5rem',
+                      display: 'block'
+                    }}
+                  />
+                  <Box className="legend-content" style={{
+                    gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
+                  }}>
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      className="legend-name"
+                    >
+                      {item.name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className="legend-colon"
+                    >
+                      :
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className="legend-value"
+                      style={{
+                        color: item.color,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {showPercentage ? `${item.value}%` : item.value}
+                    </Typography>
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+
+            <Box className="legend-row">
+              {getChartData().slice(4, 6).map((item) => (
+                <Box key={item.name} className="legend-item">
+                  <Box
+                    className="legend-color"
+                    sx={{
+                      backgroundColor: item.color,
+                      width: '0.5rem',
+                      height: '0.5rem',
+                      borderRadius: '50%',
+                      marginTop: '0.25rem',
+                      minWidth: '0.5rem',
+                      minHeight: '0.5rem',
+                      display: 'block'
+                    }}
+                  />
+                  <Box className="legend-content" style={{
+                    gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
+                  }}>
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      className="legend-name"
+                    >
+                      {item.name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className="legend-colon"
+                    >
+                      :
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className="legend-value"
+                      style={{
+                        color: item.color,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {showPercentage ? `${item.value}%` : item.value}
+                    </Typography>
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+
+
+            {getChartData()[6] && (
+              <Box className="legend-row" sx={{ justifyContent: 'center', paddingLeft: '5rem' }}>
+                <Box
+                  key={getChartData()[6].name}
+                  className="legend-item"
+                  sx={{
+                    width: '10rem',
+                    marginLeft: '0.5rem',
+                    marginRight: '0.5rem',
+                  }}
+                >
+                  <Box
+                    className="legend-color"
+                    sx={{
+                      backgroundColor: getChartData()[6].color,
+                      width: '0.5rem',
+                      height: '0.5rem',
+                      borderRadius: '50%',
+                      marginTop: '0.25rem',
+                      minWidth: '0.5rem',
+                      minHeight: '0.5rem',
+                      display: 'block'
+                    }}
+                  />
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 1,
+                      flexWrap: 'nowrap'
+                    }}
+                  >
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        maxWidth: getLongestLabelWidth(),
+                        marginLeft: '0.2rem',
+                        marginRight: 0
+                      }}
+                    >
+                      {getChartData()[6].name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        margin: '0 0.05rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      :
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        color: getChartData()[6].color,
+                        fontWeight: 700,
+                        marginLeft: '0.05rem'
+                      }}
+                    >
+                      {showPercentage ? `${getChartData()[6].value}%` : getChartData()[6].value}
+                    </Typography>
+                  </Box>
+                </Box>
               </Box>
-            ))}
+            )}
           </Box>
         </Box>
       </CardContent>
