@@ -139,6 +139,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
+  const [selectedAction, setSelectedAction] = useState<'reEngage' | 'lostForever' | 'acceptOffer' | null>(null);
 
   const showAlert = (
     message: string,
@@ -220,7 +221,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching goodies",
+            "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -301,7 +302,18 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       };
     });
   };
+  const handleOfferAcceptedClick = () => {
+    handleOfferAccepted();
+    setSelectedAction('acceptOffer');
+  };
+  const handleReEngageClick = () => {
+    setIsReEngaged(true);
+    setSelectedAction('reEngage');
+  };
 
+  const handleLostForeverClick = () => {
+    setSelectedAction('lostForever');
+  };
   const handleCreateDiscussedDetails = () => {
     const payload = {
       leadId: leadId,
@@ -350,7 +362,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating lead",
+            "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -361,8 +373,20 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleSaveUpdates = () => {
-    handleUpdateLead();
-    handleCreateDiscussedDetails();
+    if (selectedAction === 'lostForever') {
+      handleUpdateLead(4);
+    } else if (selectedAction === 'reEngage') {
+      handleUpdateLead();
+    } else if (selectedAction === 'acceptOffer') {
+      handleUpdateLead();
+      handleCreateDiscussedDetails();
+    } else {
+      handleUpdateLead();
+      if (selectedPlan) {
+        handleCreateDiscussedDetails();
+      }
+    }
+
     onClose();
     onCreate();
   };
@@ -420,21 +444,22 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   Lost Stage - {funnelStageDetails?.name}
                 </Typography>
               </Box>
-
               <Box className="pricing-details-container">
                 <Box className="previously-discussed-plan">
                   <Box className="previously-discussed-plan-header">
                     <Typography variant="body1" fontWeight="bold">
                       Pricing Details
                     </Typography>
-                    <Button
-                      variant="contained"
-                      size="small"
-                      className="select-plan-button"
-                      onClick={() => setShowPlanModal(true)}
-                    >
-                      Select Plan
-                    </Button>
+                    {selectedAction === null && (
+                      <Button
+                        variant="contained"
+                        size="small"
+                        className="select-plan-button"
+                        onClick={() => setShowPlanModal(true)}
+                      >
+                        Select Plan
+                      </Button>
+                    )}
                   </Box>
                   <Table sx={{ width: "80%" }}>
                     <TableBody>
@@ -542,8 +567,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           {[
                             "₹ ",
                             (selectedPlan?.standardAmount ?? 0) -
-                              (selectedPlan?.standardAmount ?? 0) *
-                                (specialDiscount / 100),
+                            (selectedPlan?.standardAmount ?? 0) *
+                            (specialDiscount / 100),
                           ]}
                         </TableCell>
                       </TableRow>
@@ -563,25 +588,67 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       "linear-gradient(to right, transparent, #ccc, transparent)",
                   }}
                 />
-
                 <Stack className="action-stack">
-                  <Button
-                    variant="outlined"
-                    onClick={() => setIsReEngaged(true)}
-                  >
-                    Re-Engage
-                  </Button>
+                  {selectedAction !== 'acceptOffer' ? (
 
-                  <Button
-                    variant="outlined"
-                    onClick={() => handleUpdateLead(4)}
-                  >
-                    Lost Forever
-                  </Button>
+                    <>
 
-                  <Button variant="contained" onClick={handleOfferAccepted}>
-                    Accept Offer
-                  </Button>
+                      {selectedAction !== 'lostForever' && selectedAction !== 'acceptOffer' && (
+                        <Button
+                          variant="outlined"
+                          onClick={handleReEngageClick}
+                          disabled={selectedAction === 'reEngage'}
+                        >
+                          Re-Engage
+                        </Button>
+                      )}
+
+
+                      {selectedAction !== 'reEngage' && selectedAction !== 'acceptOffer' && (
+                        <Button
+                          variant="outlined"
+                          onClick={handleLostForeverClick}
+                          disabled={selectedAction === 'lostForever'}
+                        >
+                          Lost Forever
+                        </Button>
+                      )}
+
+
+                      {selectedAction !== 'lostForever' && selectedAction !== 'reEngage' && (
+                        <Button
+                          variant="contained"
+                          onClick={handleOfferAcceptedClick}
+                          disabled={selectedAction === 'acceptOffer'}
+                        >
+                          Accept Offer
+                        </Button>
+                      )}
+                    </>
+                  ) : (
+                    <Box
+                      sx={{
+                        textAlign: 'center',
+                        py: 2,
+                        px: 1.5,
+                        backgroundColor: '#e8f5e8',
+                        borderRadius: 1.5,
+                        border: '1px solid',
+                        borderColor: '#4caf50',
+                        maxWidth: '300px',
+                        margin: '0 auto'
+                      }}
+                    >
+                      <Typography
+                        variant="body1"
+                        fontWeight="600"
+                        fontSize="1rem"
+                        sx={{ color: '#2e7d32' }}
+                      >
+                        🎉 Congratulations! You Gets A Lead  🎉
+                      </Typography>
+                    </Box>
+                  )}
                 </Stack>
               </Box>
             </Box>
@@ -630,12 +697,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   <Box className="comments-section">
                     <TextField
                       multiline
-                      placeholder="comments..."
+                      placeholder="Comments..."
                       minRows={5}
                       fullWidth
                       size="small"
                       value={comments}
                       onClick={() => setOpenCommentsPopup(true)}
+                      sx={{ fontWeight: 600, fontSize: "0.75rem" }}
                     />
                   </Box>
 
@@ -653,7 +721,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
                   <Stack className="details-section-stack">
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <DatePicker
+                      <DatePicker className="date-picker"
+                        sx={{ backgroundColor: "#fff" }}
                         label="Date"
                         value={followUpDate}
                         onChange={(newValue) => {
@@ -678,6 +747,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <TimePicker
+                        className="time-picker"
+                        sx={{ backgroundColor: "#fff" }}
                         label="Follow Up Time"
                         value={followUpTime}
                         onChange={(newValue) => {
