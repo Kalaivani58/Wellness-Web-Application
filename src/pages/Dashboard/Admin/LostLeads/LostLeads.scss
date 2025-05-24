@@ -27,7 +27,6 @@ $lost-leads-table-border: $mui-shadow-grey;
     .title {
       font-size: 1.5rem;
       font-weight: 500;
-      
     }
 
     .filters {
@@ -232,7 +231,7 @@ $lost-leads-table-border: $mui-shadow-grey;
         flex: 3;
 
         .search-bar {
-          width: 25%;
+          width: 20%;
 
           .search-icon {
             width: 1.875rem;
@@ -280,18 +279,23 @@ $lost-leads-table-border: $mui-shadow-grey;
       }
 
       .headers-row {
-        font-weight: bold;
+        .column-header {
+          font-weight: 600;
+          font-size: 0.875rem;
+          color: #00000080;
+        }
       }
 
-      .stage-cell-box {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: #ff5a5f;
+      .column-value {
+        font-weight: 400;
+        font-size: 0.875rem;
+        color: #171e2e;
       }
 
       .contact-cell {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #00000080;
         border-right: 0.063rem solid $mui-transparent-grey;
         position: relative;
         overflow: visible;
@@ -308,7 +312,7 @@ $lost-leads-table-border: $mui-shadow-grey;
             z-index: 5;
 
             .contact-icon {
-              font-size: 1rem;
+              font-size: 1.2rem;
             }
 
             &:hover {
@@ -338,7 +342,7 @@ $lost-leads-table-border: $mui-shadow-grey;
             }
 
             .action-icons {
-              font-size: 0.8rem;
+              font-size: 1rem;
             }
 
             .whatsapp {
