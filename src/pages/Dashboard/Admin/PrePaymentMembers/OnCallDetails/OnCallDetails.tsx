@@ -717,8 +717,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         variant="body2"
                         alignSelf="center"
                         fontWeight="600"
-                        fontSize="1rem" 
-                        sx={{ lineHeight: '32px' }} 
+                        fontSize="1rem"
+                        sx={{ lineHeight: '32px' }}
                       >
                         Final Offer Price: ₹{requestedOffer.finalPrice}
                       </Typography>
@@ -743,7 +743,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             fontSize="1rem"
                             sx={{
                               color: '#000',
-                              lineHeight: '32px' 
+                              lineHeight: '32px'
                             }}
                           >
                             Final Offer Price: ₹{requestedOffer.finalPrice}
@@ -808,7 +808,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           disableHoverListener={dropdownOpen}
                           disableFocusListener={dropdownOpen}
                           disableTouchListener={dropdownOpen}
-                          componentsProps={{
+                          slotProps={{
                             tooltip: {
                               sx: {
                                 backgroundColor: 'rgba(255, 255, 255, 0.50)',
@@ -878,8 +878,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                     }
                                   }
                                 },
-                                onEntering: () => setDropdownOpen(true),
-                                onExited: () => setDropdownOpen(false),
+                                TransitionProps: {
+                                  onEntering: () => setDropdownOpen(true),
+                                  onExited: () => setDropdownOpen(false),
+                                }
                               }
                             }}
                           >
