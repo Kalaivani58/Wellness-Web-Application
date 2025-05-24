@@ -134,7 +134,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [comments, setComments] = useState("");
   const [openCommentsPopup, setOpenCommentsPopup] = useState(false);
 
-
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -167,7 +166,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchPlans(Number(lead.branchId));
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
-          setComments(leadDetails.comments);
+          setComments(lead.comments);
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -413,11 +412,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
             <Box className="left-container">
               <Box className="lead-detail-container">
-                <Typography variant="h5" fontWeight="500" fontSize="2.1rem">
+                <Typography variant="h5" fontWeight="700" fontSize="1.625rem">
                   {leadDetails?.name}
                 </Typography>
 
-                <Typography variant="h6" fontWeight="400">
+                <Typography variant="h6" fontWeight="600" fontSize="1.5rem">
                   Lost Stage - {funnelStageDetails?.name}
                 </Typography>
               </Box>
@@ -437,16 +436,14 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       Select Plan
                     </Button>
                   </Box>
-                  <Table sx={{ width: "65%" }}>
+                  <Table sx={{ width: "80%" }}>
                     <TableBody>
                       <TableRow>
-                        <TableCell>Discussed Plan</TableCell>
+                        <TableCell className="row-label">
+                          Discussed Plan
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           {plans.find(
                             (plan) =>
                               plan.id === offerDiscussed?.disscussedPlanId
@@ -454,102 +451,93 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Discussed Amount</TableCell>
+                        <TableCell className="row-label">
+                          Discussed Amount
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           ₹{offerDiscussed?.disscussedAmount ?? 0}
                         </TableCell>
                       </TableRow>
-                    </TableBody>
-                  </Table>
-                </Box>
-
-                <Box mb={3}>
-                  <Typography variant="body1" fontWeight="bold" mb={1}>
-                    Plan Details
-                  </Typography>
-
-                  <Table sx={{ width: "70%" }}>
-                    <TableBody>
                       <TableRow>
-                        <TableCell>Plan Name</TableCell>
-                        <TableCell>:</TableCell>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
                         <TableCell
+                          colSpan={3}
                           sx={{
-                            fontWeight: "bold",
+                            fontWeight: "700",
+                            fontSize: "1rem",
                           }}
                         >
+                          Plan Details
+                        </TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="row-label">Plan Name</TableCell>
+                        <TableCell>:</TableCell>
+                        <TableCell className="row-value">
                           {selectedPlan?.planName ?? "Nil"}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Duration</TableCell>
+                        <TableCell className="row-label">Duration</TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           {selectedPlan?.planDuration ?? 0}{" "}
                           {selectedPlan?.planDuration > 1 ? "Months" : "Month"}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Actual Price</TableCell>
+                        <TableCell className="row-label">
+                          Actual Price
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           ₹ {selectedPlan?.actualAmount ?? 0}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Standard Discount</TableCell>
+                        <TableCell className="row-label">
+                          Standard Discount
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                            color: "red",
-                          }}
-                        >
+                        <TableCell className="row-value" sx={{ color: "red" }}>
                           {selectedPlan?.standardDiscountPercentage ?? "0"} %
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Standard Price</TableCell>
+                        <TableCell className="row-label">
+                          Standard Price
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           ₹ {selectedPlan?.standardAmount ?? 0}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Special discount</TableCell>
+                        <TableCell className="row-label">Special discount</TableCell>
                         <TableCell>:</TableCell>
                         <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
+                          className="row-value"
                         >
                           {specialDiscount ?? "0"} %
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Special Price</TableCell>
+                        <TableCell className="row-label">Special Price</TableCell>
                         <TableCell>:</TableCell>
                         <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
+                          className="row-value"
                         >
                           {[
                             "₹ ",
@@ -851,7 +839,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       <CommentsPopup
         open={openCommentsPopup}
         onClose={() => setOpenCommentsPopup(false)}
-        setComment = {setComments}
+        setComment={setComments}
       />
     </Box>
   );

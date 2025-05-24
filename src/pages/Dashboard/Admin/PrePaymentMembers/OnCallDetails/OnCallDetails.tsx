@@ -208,7 +208,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
           fetchFunnelStages(Number(lead.branchId));
-          setComments(leadDetails.comments);
+          setComments(lead.comments);
+
+          console.log("you gotchaa");
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -480,8 +482,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const handleSaveUpdates = () => {
     handleUpdateLead();
     handleCreateDiscussedDetails();
-    onClose();
-    onCreate();
+    // onClose();
+    // onCreate();
   };
 
   const CustomInputComponent = React.forwardRef<
@@ -521,7 +523,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         className="on-call-details-dialog"
       >
         <DialogTitle>
-          <IconButton onClick={onClose} className="close-icon">
+          <IconButton
+            onClick={() => {
+              onClose();
+              onCreate();
+            }}
+            className="close-icon"
+          >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -529,11 +537,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
             <Box className="left-container">
               <Box className="lead-detail-container">
-                <Typography variant="h5" fontWeight="500" fontSize="2.1rem">
+                <Typography variant="h5" fontWeight="700" fontSize="1.625rem">
                   {leadDetails?.name}
                 </Typography>
 
-                <Typography variant="h6" fontWeight="400">
+                <Typography variant="h6" fontWeight="600" fontSize="1.5rem">
                   Stage - {funnelStageDetails?.name}
                 </Typography>
               </Box>
@@ -541,7 +549,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
               <Box className="pricing-details-container">
                 <Box className="previously-discussed-plan">
                   <Box className="previously-discussed-plan-header">
-                    <Typography variant="body1" fontWeight="bold">
+                    <Typography
+                      variant="body1"
+                      fontWeight="700"
+                      fontSize="1rem"
+                    >
                       Pricing Details
                     </Typography>
                     <Button
@@ -553,16 +565,15 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       Select Plan
                     </Button>
                   </Box>
-                  <Table sx={{ width: "56%" }}>
+
+                  <Table sx={{ width: "80%" }}>
                     <TableBody>
                       <TableRow>
-                        <TableCell>Discussed Plan</TableCell>
+                        <TableCell className="row-label">
+                          Discussed Plan
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           {plans.find(
                             (plan) =>
                               plan.id === offerDiscussed?.disscussedPlanId
@@ -570,82 +581,77 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Discussed Amount :</TableCell>
+                        <TableCell className="row-label">
+                          Discussed Amount
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           ₹{offerDiscussed?.disscussedAmount ?? 0}
                         </TableCell>
                       </TableRow>
-                    </TableBody>
-                  </Table>
-                </Box>
-
-                <Box mb={2}>
-                  <Typography variant="body1" fontWeight="bold" mb={1}>
-                    Plan Details
-                  </Typography>
-
-                  <Table sx={{ width: "70%" }}>
-                    <TableBody>
                       <TableRow>
-                        <TableCell>Plan Name</TableCell>
-                        <TableCell>:</TableCell>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
                         <TableCell
+                          colSpan={3}
                           sx={{
-                            fontWeight: "bold",
+                            fontWeight: "700",
+                            fontSize: "1rem",
                           }}
                         >
+                          Plan Details
+                        </TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell colSpan={3}></TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="row-label">Plan Name</TableCell>
+                        <TableCell>:</TableCell>
+                        <TableCell className="row-value">
                           {selectedPlan?.planName ?? "Nil"}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Duration</TableCell>
+                        <TableCell className="row-label">Duration</TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
+                        <TableCell className="row-value">
                           {selectedPlan?.planDuration ?? 0}{" "}
                           {selectedPlan?.planDuration > 1 ? "Months" : "Month"}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Actual Price</TableCell>
+                        <TableCell className="row-label">
+                          Actual Price
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
-                          ₹ {selectedPlan?.actualAmount ?? 0}
+                        <TableCell className="row-value">
+                          ₹{selectedPlan?.actualAmount ?? 0}
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Standard Discount</TableCell>
+                        <TableCell className="row-label">
+                          Standard Discount
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                            color: "red",
-                          }}
-                        >
+                        <TableCell className="row-value" sx={{ color: "red" }}>
                           {selectedPlan?.standardDiscountPercentage ?? "0"} %
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell>Standard Price</TableCell>
+                        <TableCell className="row-label">
+                          Standard Price
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          sx={{
-                            fontWeight: "bold",
-                          }}
-                        >
-                          ₹ {selectedPlan?.standardAmount ?? 0}
+                        <TableCell className="row-value">
+                          ₹{selectedPlan?.standardAmount ?? 0}
                         </TableCell>
                       </TableRow>
                     </TableBody>
@@ -653,21 +659,36 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                 </Box>
 
                 <Stack className="action-buttons-container">
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={handleRequestOffer}
-                    disabled={!!requestedOffer}
-                  >
-                    {requestedOffer ? "Offer Requested" : "Request Offer"}
-                  </Button>
+                  <Box display={"flex"} flexDirection={"row"} alignItems={"center"} gap={1}>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={handleRequestOffer}
+                      disabled={!!requestedOffer}
+                      className={requestedOffer ? "action-button disable" : "action-button"}
+                    >
+                      {requestedOffer ? "Offer Requested" : "Request Offer"}
+                    </Button>
+
+                    {requestedOffer && (
+                      <Typography
+                        variant="body2"
+                        alignSelf="center"
+                        fontWeight="600"
+                        fontSize="1rem"
+                      >
+                        ₹{requestedOffer.finalPrice}
+                      </Typography>
+                    )}
+                  </Box>
 
                   <Button
                     variant="contained"
                     size="small"
                     onClick={handleOfferAccepted}
+                    className={isOfferAccepted ? "action-button disable" : "action-button"}
                   >
-                    Accept Offer
+                    {isOfferAccepted? "Offer accepted" : "Accept Offer"}
                   </Button>
                 </Stack>
 
@@ -688,7 +709,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   <Button
                     variant="outlined"
                     size="small"
-                    className="reinstate-button"
+                    className={reinstatedOffer?"reinstate-button disable":"reinstate-button"}
                     onClick={handleReinstateOffer}
                   >
                     {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}

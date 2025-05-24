@@ -467,13 +467,13 @@ const LostLeadsManagement = () => {
               <TableRow className="headers-row">
                 <TableCell className="indicator-cell" />
                 <TableCell className="indicator-cell" />
-                <TableCell>Source</TableCell>
-                <TableCell>Center</TableCell>
-                <TableCell>Lead</TableCell>
-                <TableCell>Follow-up</TableCell>
+                <TableCell className="column-header">Source</TableCell>
+                <TableCell className="column-header">Center</TableCell>
+                <TableCell className="column-header">Lead</TableCell>
+                <TableCell className="column-header">Follow-up</TableCell>
                 <TableCell className="contact-cell">Contact</TableCell>
-                <TableCell>Lost Stage</TableCell>
-                <TableCell>Lost Reason</TableCell>
+                <TableCell className="column-header">Lost Stage</TableCell>
+                <TableCell className="column-header">Lost Reason</TableCell>
               </TableRow>
             </TableHead>
 
@@ -522,17 +522,17 @@ const LostLeadsManagement = () => {
                       </Tooltip>
                     </TableCell>
 
-                    <TableCell>{lead.source?.name}</TableCell>
+                    <TableCell className="column-value">{lead.source?.name}</TableCell>
 
-                    <TableCell>
+                    <TableCell className="column-value">
                       {branches.find(
                         (branch) => branch.branch_id === lead.branchId
                       )?.name || "N/A"}
                     </TableCell>
 
-                    <TableCell>{lead.name}</TableCell>
+                    <TableCell className="column-value">{lead.name}</TableCell>
 
-                    <TableCell>
+                    <TableCell className="column-value">
                       {lead.followUp && typeof lead.followUp === "number"
                         ? (() => {
                             const { date, time } = parseAndFormatUTCDateTime(
@@ -628,7 +628,7 @@ const LostLeadsManagement = () => {
                       </span>
                     </TableCell>
 
-                    <TableCell className="reason">
+                    <TableCell className="column-value">
                       {lead.lostReason.reason || "Not specified"}
                     </TableCell>
                   </TableRow>
@@ -677,6 +677,7 @@ const LostLeadsManagement = () => {
           open={isContactPopupOpen}
           onClose={() => {
             setIsContactPopupOpen(false);
+            setSelectedLeadIdForActions(null);
             setSelectedLeadId(null);
           }}
           leadId={selectedLeadId}

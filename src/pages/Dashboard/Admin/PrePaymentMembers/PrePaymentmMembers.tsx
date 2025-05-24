@@ -144,6 +144,7 @@ const PrepaymentManagement = () => {
       entityId: selectedFilters.entity,
       currentStageId: selectedFilters.funnelStage,
     });
+    console.log("1");
   }, [debouncedSearch]);
 
   const handlePageChange = (newPage: number) => {
@@ -155,6 +156,7 @@ const PrepaymentManagement = () => {
       entityId: selectedFilters.entity,
       currentStageId: selectedFilters.funnelStage,
     });
+    console.log("2");
   };
 
   useEffect(() => {
@@ -171,11 +173,13 @@ const PrepaymentManagement = () => {
       if (selectedFilters.entity && selectedFilters.branch.length) {
         fetchFunnelStages();
         fetchLeads({});
+        console.log("3");
       }
     } else {
       if (selectedFilters.branch.length) {
         fetchFunnelStages();
         fetchLeads({});
+        console.log("4");
       }
     }
   }, [selectedFilters.entity, selectedFilters.branch, userRole]);
@@ -339,6 +343,7 @@ const PrepaymentManagement = () => {
     fetchBranches();
     setSearchQuery("");
     fetchLeads({});
+    console.log("5");
   };
 
   const handleOpenPopup = () => {
@@ -479,7 +484,7 @@ const PrepaymentManagement = () => {
                       </IconButton>
                     </InputAdornment>
                   ),
-                  sx: { borderRadius: 1 },
+                  sx: { borderRadius: 2 },
                 },
               }}
               className="search-bar"
@@ -505,6 +510,7 @@ const PrepaymentManagement = () => {
                   fetchLeads({
                     currentStageId: newValue.map((stage) => stage.id),
                   });
+                  console.log("6");
                 }}
                 disableCloseOnSelect
                 renderOption={(props, option, { selected }) => (
@@ -514,7 +520,15 @@ const PrepaymentManagement = () => {
                   </MenuItem>
                 )}
                 renderInput={(params) => (
-                  <TextField {...params} label="Funnel Stages" />
+                  <TextField
+                    {...params}
+                    label="Funnel Stages"
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "0.5rem",
+                      },
+                    }}
+                  />
                 )}
               />
             </Box>
@@ -527,10 +541,10 @@ const PrepaymentManagement = () => {
               <TableRow className="headers-row">
                 <TableCell className="indicator-cell" />
                 <TableCell className="indicator-cell" />
-                <TableCell>Source</TableCell>
-                <TableCell>Center</TableCell>
-                <TableCell>Lead</TableCell>
-                <TableCell>Follow-up</TableCell>
+                <TableCell className="column-header">Source</TableCell>
+                <TableCell className="column-header">Center</TableCell>
+                <TableCell className="column-header">Lead</TableCell>
+                <TableCell className="column-header">Follow-up</TableCell>
                 <TableCell className="contact-cell">Contact</TableCell>
                 {funnelStages
                   .filter((stage) => stage.isActive)
@@ -539,12 +553,17 @@ const PrepaymentManagement = () => {
                       <Box className="stage-cell-box">
                         <Typography
                           variant="body2"
-                          fontWeight={500}
+                          fontWeight={600}
+                          fontSize="0.875rem"
                           sx={{ mb: 0.5 }}
                         >
                           {stage.name}
                         </Typography>
-                        <Typography variant="caption" fontWeight={500}>
+                        <Typography
+                          variant="caption"
+                          fontWeight={600}
+                          fontSize="0.75rem"
+                        >
                           ({String(stageCounts[stage.id] || 0).padStart(2, "0")}
                           )
                         </Typography>
@@ -609,17 +628,21 @@ const PrepaymentManagement = () => {
                         </Tooltip>
                       </TableCell>
 
-                      <TableCell>{lead.source?.name}</TableCell>
+                      <TableCell className="column-value">
+                        {lead.source?.name}
+                      </TableCell>
 
-                      <TableCell>
+                      <TableCell className="column-value">
                         {branches.find(
                           (branch) => branch.branch_id === lead.branchId
                         )?.name || "N/A"}
                       </TableCell>
 
-                      <TableCell>{lead.name}</TableCell>
+                      <TableCell className="column-value">
+                        {lead.name}
+                      </TableCell>
 
-                      <TableCell>
+                      <TableCell className="column-value">
                         {lead.followUp && typeof lead.followUp === "number"
                           ? (() => {
                               const { date, time } = parseAndFormatUTCDateTime(
@@ -815,6 +838,7 @@ const PrepaymentManagement = () => {
           open={isContactPopupOpen}
           onClose={() => {
             setIsContactPopupOpen(false);
+            setSelectedLeadIdForActions(null);
             setSelectedLeadId(null);
           }}
           leadId={selectedLeadId}

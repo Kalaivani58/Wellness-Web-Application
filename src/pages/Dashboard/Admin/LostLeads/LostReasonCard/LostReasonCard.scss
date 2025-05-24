@@ -16,6 +16,189 @@
       height: 100%;
     }
   }
+  .message-indicator {
+    @include positioned-element(
+      $position: absolute,
+      $top: 0,
+      $left: 0,
+      $transform: translate(0, 0),
+      $z-index: 5
+    );
+    width: 0.25rem;
+    height: 2.5rem;
+    background-color: $mui-blue;
+    border-top-left-radius: 0.5rem;
+    cursor: pointer;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .message-icon {
+      @include positioned-element($position: absolute, $left: 1.25rem);
+      color: $mui-white;
+      font-size: 1rem;
+      background-color: $mui-blue;
+      border-radius: 50%;
+      padding: 0.25rem;
+    }
+  }
+  .card-content {
+    .chart-container {
+      position: relative;
+      height: 15rem;
+      width: 100%;
+      margin-top: -0.9rem;
+
+      .center-stats {
+        @include positioned-element(
+          $position: absolute,
+          $top: 50%,
+          $left: 50%,
+          $transform: translate(-50%, -50%)
+        );
+        @include flexBox($direction: column, $justify-content: center);
+        text-align: center;
+
+        .center-label {
+          font-size: 0.75rem;
+          font-weight: 700;
+        }
+
+        .center-value {
+          color: #00fc0d;
+          font-weight: 600;
+          font-size: 1.1rem;
+        }
+      }
+
+      .legend-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 0.7rem;
+        width: 100%;
+        .legend-row {
+          display: flex;
+          justify-content: center;
+          width: 100%;
+          margin-bottom: 0.2rem;
+
+          .legend-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 0 0.5rem;
+            width: 12rem;
+            padding-left: 1rem;
+
+            .legend-color {
+              width: 0.5rem;
+              height: 0.5rem;
+              border-radius: 50%;
+              margin-right: 0.09rem;
+              margin-top: 0.33rem;
+            }
+
+            .legend-content {
+              display: grid;
+              grid-template-columns: 5rem auto 1.5rem;
+              column-gap: 0.0625rem;
+
+              .legend-name {
+                grid-column: 1;
+                text-align: left;
+                font-size: 0.75rem;
+                white-space: nowrap;
+                padding: 0 0.2rem;
+              }
+
+              .legend-colon {
+                grid-column: 2;
+                text-align: center;
+                padding: 0 1rem;
+                font-size: 0.75rem;
+                font-weight: 700;
+              }
+
+              .legend-value {
+                grid-column: 3;
+                text-align: left;
+                font-size: 0.75rem;
+                font-weight: 900;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .card-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 0.5rem;
+
+    .title-container {
+      @include flexBox($align-items: center);
+      padding-left: 0.5rem;
+      .icon-container {
+        @include flexBox($align-items: center, $justify-content: center);
+        width: 1.9rem;
+        height: 1.9rem;
+        background-color: #ffffff;
+        border-radius: 0.375rem;
+        margin-right: 0.5rem;
+        border: 0.001rem solid #bfbfbf;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+        .lost-reason-icon {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .card-title {
+        font-size: 1.125em;
+        font-weight: 600;
+        line-height: 1.2;
+        color: #333;
+        padding-left: 0.4375rem;
+      }
+    }
+
+    .card-controls {
+      @include flexBox($align-items: center);
+
+      .toggle-group {
+        margin-right: 0.0625rem;
+        height: 1.4375rem;
+        border-radius: 1.4375rem;
+        background-color: #d9d9d9;
+        padding: 0.2rem;
+
+        .MuiToggleButtonGroup-grouped {
+          border: none;
+          &:not(:first-of-type) {
+            margin-left: 0.125rem;
+          }
+        }
+
+        .MuiToggleButton-root {
+          font-size: 0.9375rem;
+          min-width: 1.4375rem;
+          height: 1.4375rem;
+          border-radius: 50%;
+          padding: 0;
+          color: black;
+          background-color: transparent;
+
+          &.Mui-selected {
+            background-color: #2a25ff;
+            color: $mui-white;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .menu-button {
+        padding: 0.25rem;
+      }
+    }
+  }
 }
 
 .loading-card {
@@ -26,188 +209,111 @@
   box-shadow: 0 0.25rem 0.75rem rgba(46, 173, 132, 0.2);
 }
 
-.message-indicator {
-  @include positioned-element(
-    $position: absolute,
-    $top: 0,
-    $left: 0,
-    $transform: translate(0, 0),
-    $z-index: 5
-  );
-  width: 0.25rem;
-  height: 2.5rem;
-  background-color: $mui-blue;
-  border-top-left-radius: 0.5rem;
-  cursor: pointer;
-  @include flexBox($align-items: center, $justify-content: center);
-
-  .message-icon {
-    @include positioned-element($position: absolute, $left: 1.25rem);
-    color: $mui-white;
-    font-size: 1rem;
-    background-color: $mui-blue;
-    border-radius: 50%;
-    padding: 0.25rem;
-  }
-}
-
-.card-header {
-  @include flexBox($justify-content: space-between, $align-items: center);
-  margin-bottom: 0.5rem;
-
-  .title-container {
-    @include flexBox($align-items: center);
-
-    .icon-container {
-      @include flexBox($align-items: center, $justify-content: center);
-      background-color: #f8f8f8;
-      border-radius: 50%;
-      padding: 0.5rem;
-      margin-right: 0.5rem;
-
-      .lost-reason-icon {
-        font-size: 1.125rem;
-        color: #2979ff;
-      }
-    }
-
-    .card-title {
-      font-weight: 500;
-      font-size: 1rem;
-      line-height: 1.2;
-    }
-  }
-
-  .card-controls {
-    @include flexBox($align-items: center);
-
-    .toggle-group {
-      margin-right: 0.0625rem;
-      height: 1.11rem;
-      border-radius: 0.75rem;
-      background-color: #f1f3f5;
-      padding: 0.125rem;
-
-      .MuiToggleButtonGroup-grouped {
-        border: none;
-        &:not(:first-of-type) {
-          margin-left: 0.125rem;
-        }
-      }
-
-      .MuiToggleButton-root {
-        font-size: 0.7rem;
-        min-width: 1.875rem;
-        height: 1.1rem;
-        border-radius: 0.625rem;
-        padding: 0 0.5rem;
-        color: #555;
-        background-color: transparent;
-
-        &.Mui-selected {
-          background-color: $mui-blue;
-          color: $mui-white;
-          font-weight: 600;
-        }
-      }
-    }
-
-    .menu-button {
-      padding: 0.25rem;
-    }
-  }
-}
-
 .metric-container {
   @include flexBox($justify-content: space-between);
   margin-bottom: 0.75rem;
 
-  .lost-metrics,
   .feedback-metrics {
     .metric-label {
       font-size: 0.875rem;
       color: #757575;
+      font-weight: 600;
     }
 
     .metric-value {
-  font-weight: bold;
-  font-size: 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
+      @include flexBox($align-items: center, $justify-content: center);
+      font-weight: 500;
+      font-size: 1.5rem;
+      align-items: center;
+      text-align: center;
+    }
+  }
+  .lost-metrics {
+    padding-left: 0.9375rem;
+    .metric-label {
+      font-size: 0.875rem;
+      color: #757575;
+      font-weight: 600;
+    }
 
+    .metric-value {
+      @include flexBox($align-items: center, $justify-content: center);
+      font-weight: 500;
+      font-size: 1.5rem;
+      align-items: center;
+      text-align: center;
+    }
   }
 
   .lost-metrics {
     .metric-value {
-      color: #f44336;
+      color: #dc2626;
     }
   }
 
   .feedback-metrics {
+    padding-right: 0.9375rem;
     text-align: right;
-    
+
     .feedback-value {
-      color: $mui-blue;
+      color: #3f8cff;
     }
   }
 }
 
-.chart-container {
-  position: relative;
-  height: 15rem;
-  width: 100%;
+// .chart-container {
+//   position: relative;
+//   height: 15rem;
+//   width: 100%;
 
-  .center-stats {
-    @include positioned-element(
-      $position: absolute,
-      $top: 50%,
-      $left: 50%,
-      $transform: translate(-50%, -50%)
-    );
-    @include flexBox($direction: column, $justify-content: center);
-    text-align: center;
+//   .center-stats {
+//     @include positioned-element(
+//       $position: absolute,
+//       $top: 50%,
+//       $left: 50%,
+//       $transform: translate(-50%, -50%)
+//     );
+//     @include flexBox($direction: column, $justify-content: center);
+//     text-align: center;
 
-    .center-label {
-      font-size: 0.875rem;
-      color: #757575;
-    }
+//     .center-label {
+//       font-size: 0.875rem;
+//       color: #757575;
+//     }
 
-    .center-value {
-      color: #4caf50;
-      font-weight: bold;
-      font-size: 1.25rem;
-    }
-  }
+//     .center-value {
+//       color: #4caf50;
+//       font-weight: bold;
+//       font-size: 1.25rem;
+//     }
+//   }
 
-  .legend-container {
-    @include grid-layout(repeat(2, 1fr), auto);
-    gap: 0.5rem;
-    margin-top: 1rem;
-    padding: 0 0.5rem;
+//   .legend-container {
+//     @include grid-layout(repeat(2, 1fr), auto);
+//     gap: 0.5rem;
+//     margin-top: 1rem;
+//     padding: 0 0.5rem;
 
-    .legend-item {
-      @include flexBox($align-items: center);
+//     .legend-item {
+//       @include flexBox($align-items: center);
 
-      .legend-color {
-        width: 0.375rem;
-        height: 0.375rem;
-        border-radius: 50%;
-        margin-right: 0.3125rem;
-        flex-shrink: 0;
-      }
+//       .legend-color {
+//         width: 0.375rem;
+//         height: 0.375rem;
+//         border-radius: 50%;
+//         margin-right: 0.3125rem;
+//         flex-shrink: 0;
+//       }
 
-      .legend-text {
-        font-size: 0.75rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-    }
-  }
-}
+//       .legend-text {
+//         font-size: 0.75rem;
+//         white-space: nowrap;
+//         overflow: hidden;
+//         text-overflow: ellipsis;
+//       }
+//     }
+//   }
+// }
 
 .custom-tooltip {
   @include box-styling(

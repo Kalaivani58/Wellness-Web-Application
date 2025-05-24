@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
-import PersonOffIcon from "@mui/icons-material/PersonOff";
+import totalLostCustomerIcon from "../../../../../assets/media/gif/total_lost_customer_icon.gif";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -169,11 +169,10 @@ const LostCustomerCard: React.FC = () => {
     if (active && payload && payload.length) {
       return (
         <div className="custom-tooltip">
-          <p className="label">{`${label}: ${
-            showPercentage
-              ? `${payload[0].payload.percentValue}%`
-              : payload[0].value
-          }`}</p>
+          <p className="label">{`${label}: ${showPercentage
+            ? `${payload[0].payload.percentValue}%`
+            : payload[0].value
+            }`}</p>
         </div>
       );
     }
@@ -210,7 +209,10 @@ const LostCustomerCard: React.FC = () => {
         <Box className="card-header">
           <Box className="title-container">
             <Box className="title-icon-wrapper">
-              <PersonOffIcon className="title-icon" />
+              <img
+                src={totalLostCustomerIcon}
+                alt="Total Lost Customer"
+                className="title-icon"></img>
             </Box>
             <Typography variant="subtitle1" className="card-title">
               Total Lost Customer
@@ -264,48 +266,77 @@ const LostCustomerCard: React.FC = () => {
                 data={prepareChartData()}
                 barSize={24}
                 onClick={handleBarClick}
-                margin={{ top: 5, right: 5, left: 5, bottom: 20 }}
+                margin={{ top: 20, right: 5, left: 10, bottom: 20 }}
               >
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  horizontal={true}
+                />
                 <XAxis
                   dataKey="name"
-                  axisLine={false}
+                  axisLine={true}
                   tickLine={false}
                   tick={{ fontSize: 10 }}
                   dy={5}
+                  tickFormatter={(value) => {
+                    return value.replace(' Days', '');
+                  }}
                   label={{
                     value: "Days",
                     position: "insideBottom",
-                    offset: 10,
+                    offset: 4,
                     style: { fontSize: 10, textAnchor: "middle" },
-                    dy: 8,
+                    dy: 15,
                   }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
                   tick={{ fontSize: 10 }}
-                  ticks={[0, 20, 40, 60]}
+                  ticks={[0, 20, 40, 60, 80, 100]}
+                  interval={0}
+                  domain={[0, 100]}
                   label={{
-                    value: "No. of Leads",
+                    value: showPercentage ? "No. of Leads" : "No. of Leads",
                     angle: -90,
                     position: "insideLeft",
                     style: { fontSize: 10, textAnchor: "middle" },
-                    dx: -5,
+                    dx: -10,
+                    offset: 15,
                   }}
+                  width={45}
                 />
                 <Tooltip
                   content={<CustomTooltip />}
                   cursor={{ fill: "rgba(0, 0, 0, 0.05)" }}
                 />
+
                 <Bar
                   dataKey={showPercentage ? "percentValue" : "value"}
-                  fill="#39e75f"
+                  fill="#00B109"
                   radius={[4, 4, 0, 0]}
                   animationDuration={300}
                   fillOpacity={1}
                   isAnimationActive={true}
                   name="Customers"
+                  label={{
+                    position: "top",
+                    content: (props: any) => {
+                      const { x, y, width, value } = props;
+                      return (
+                        <text
+                          x={x + width / 2}
+                          y={Math.max(y - 10, 15)}
+                          fill="#666"
+                          textAnchor="middle"
+                          fontSize={9}
+                        >
+                          {showPercentage ? `${value}%` : value}
+                        </text>
+                      );
+                    }
+                  }}
                 />
               </BarChart>
             </ResponsiveContainer>
