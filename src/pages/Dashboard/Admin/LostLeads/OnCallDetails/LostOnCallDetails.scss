@@ -26,11 +26,20 @@
   .MuiDialogContent-root {
     .MuiTableCell-root {
       border-bottom: none;
-      padding: 0.2rem;
+      padding: 0.1rem;
     }
 
     padding: 0.2rem 2rem;
 
+    .row-label {
+      font-weight: 400;
+      font-size: 1rem;
+    }
+
+    .row-value {
+      font-weight: 600;
+      font-size: 1rem;
+    }
     .left-container {
       flex: 1;
 
@@ -81,7 +90,7 @@
         }
 
         .action-stack {
-          @include flexBox($direction: row, $justify-content:space-between);
+          @include flexBox($direction: row, $justify-content: space-between);
 
           button {
             background-color: #2ead84;
@@ -92,7 +101,6 @@
             box-shadow: 1px 1px 4px 1px #b1b1b1;
             font-size: 0.85rem;
           }
-
         }
       }
     }

@@ -96,7 +96,7 @@ body {
         flex: 3;
 
         .search-bar {
-          width: 25%;
+          width: 20%;
 
           .search-icon {
             width: 1.875rem;
@@ -144,7 +144,11 @@ body {
       }
 
       .headers-row {
-        font-weight: bold;
+        .column-header {
+          font-weight: 600;
+          font-size: 0.875rem;
+          color: #00000080;
+        }
       }
 
       .stage-cell-box {
@@ -152,10 +156,20 @@ body {
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        color: #ff5a5f;
+        color: #FF5A5F;
+      }
+
+
+      .column-value{
+        font-weight: 400;
+        font-size: 0.875rem;
+        color:#171E2E;
       }
 
       .contact-cell {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #00000080;
         border-right: 0.063rem solid $mui-transparent-grey;
         position: relative;
         overflow: visible;
@@ -172,7 +186,7 @@ body {
             z-index: 5;
 
             .contact-icon {
-              font-size: 1rem;
+              font-size: 1.2rem;
             }
 
             &:hover {
@@ -202,7 +216,7 @@ body {
             }
 
             .action-icons {
-              font-size: 0.8rem;
+              font-size: 1rem;
             }
 
             .whatsapp {
