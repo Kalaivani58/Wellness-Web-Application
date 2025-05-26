@@ -94,6 +94,7 @@
         align-items: center;
         margin-top: 0.7rem;
         width: 100%;
+
         .legend-row {
           display: flex;
           justify-content: center;
@@ -103,22 +104,21 @@
           .legend-item {
             display: flex;
             align-items: flex-start;
-            margin: 0 0.5rem;
-            width: 12rem;
-            padding-left: 1rem;
+            min-width: 8rem;
+            max-width: 12rem;
+            padding-left: 0.5rem;
 
             .legend-color {
               width: 0.5rem;
               height: 0.5rem;
               border-radius: 50%;
-              margin-right: 0.09rem;
               margin-top: 0.33rem;
             }
 
             .legend-content {
               display: grid;
-              grid-template-columns: 5rem auto 1.5rem;
-              column-gap: 0.0625rem;
+              grid-template-columns: auto auto auto;
+              column-gap: 0.1rem;
 
               .legend-name {
                 grid-column: 1;
@@ -130,7 +130,7 @@
 
               .legend-colon {
                 grid-column: 2;
-                text-align: center;
+                text-align: right;
                 padding: 0 1rem;
                 font-size: 0.75rem;
                 font-weight: 700;

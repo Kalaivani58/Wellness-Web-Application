@@ -448,7 +448,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             <Box className="left-container">
               <Box className="lead-detail-container">
                 <Typography variant="h5" fontWeight="700" fontSize="1.625rem">
-                  {leadDetails?.name}
+                  -{leadDetails?.name}
                 </Typography>
 
                 <Typography variant="h6" fontWeight="600" fontSize="1.5rem">
@@ -594,7 +594,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   sx={{
                     height: "0.063rem",
                     width: "100%",
-                    mb: "1.6rem",
+                    mt:"2rem",
+                    mb: "2rem",
                     background:
                       "linear-gradient(to right, transparent, #ccc, transparent)",
                   }}
@@ -655,7 +656,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   ) : (
                     <Box className="congratulations-box">
                       <Typography className="congratulations-text">
-                        🎉 Congratulations! You Gets A Lead 🎉
+                        🎉 Congratulations! You Got A Lead 🎉
                       </Typography>
                     </Box>
                   )}

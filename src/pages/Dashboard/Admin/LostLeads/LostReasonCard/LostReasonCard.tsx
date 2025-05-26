@@ -59,7 +59,7 @@ interface LostReasonCardProps {
 const LostReasonCard: React.FC<LostReasonCardProps> = ({
   onSettingsClick = () => { },
 }) => {
-  const [showPercentage, setShowPercentage] = useState<boolean>(true);
+  const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
   Phone,
-  MessageCircle,
   Check,
   Clock,
   Users,
@@ -105,6 +104,22 @@ const WinBackRateCard: React.FC = () => {
     potentialRevenue: 0,
   });
 
+  const [totalMetrics, setTotalMetrics] = useState<{
+    attempts: number;
+    avgTimeTaken: string;
+    successfullyReached: number;
+    engaged: number;
+    winBackScore: number;
+    potentialRevenue: number;
+  }>({
+    attempts: 0,
+    avgTimeTaken: "0 min",
+    successfullyReached: 0,
+    engaged: 0,
+    winBackScore: 0,
+    potentialRevenue: 0,
+  });
+
   const showAlert = (
     message: string,
     severity: "error" | "warning" | "info" | "success"
@@ -138,7 +153,7 @@ const WinBackRateCard: React.FC = () => {
               return {
                 day: bucket.days,
                 attempts: bucket.attempts,
-                winBackRate: winBackRateValue.toFixed(0),
+                winBackRate: Number(winBackRateValue.toFixed(0)),
               };
             }
           );
@@ -193,6 +208,14 @@ const WinBackRateCard: React.FC = () => {
       0
     );
 
+    setTotalMetrics({
+      attempts: totalAttempts,
+      avgTimeTaken: `${avgTime} min`,
+      successfullyReached: totalReached,
+      engaged: totalEngaged,
+      winBackScore: avgScore,
+      potentialRevenue: totalRevenue,
+    });
     setCurrentMetrics({
       attempts: totalAttempts,
       avgTimeTaken: `${avgTime} min`,
@@ -231,7 +254,14 @@ const WinBackRateCard: React.FC = () => {
   };
 
   const handleBarClick = (data: any, index: number): void => {
+    if (selectedBucketIndex === index) {
+      setSelectedBucketIndex(null);
+      setMetricsTitle("Key Metrics - Overall");
+      setCurrentMetrics(totalMetrics);
+      return;
+    }
     const selectedBucket = winBackData.timeBuckets[index];
+    setSelectedBucketIndex(index);
     setMetricsTitle(`Key Metrics - (${selectedBucket.days} Days)`);
     setCurrentMetrics({
       attempts: selectedBucket.attempts,
@@ -241,33 +271,10 @@ const WinBackRateCard: React.FC = () => {
       winBackScore: selectedBucket.winBackScore,
       potentialRevenue: selectedBucket.potentialRevenue,
     });
-    setSelectedBucketIndex(index);
   };
 
   const formatIndianCurrency = (amount: number): string => {
     return `₹${amount.toLocaleString("en-IN")}`;
-  };
-
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div
-          className="custom-tooltip"
-          style={{
-            backgroundColor: "white",
-            padding: "10px",
-            border: "1px solid #ccc",
-          }}
-        >
-          <p className="label">{`${label} Days`}</p>
-          <p style={{ color: "#6366f1" }}>{`Attempts: ${payload[0].value}`}</p>
-          <p
-            style={{ color: "#10b981" }}
-          >{`Win Back Rate: ${payload[1].value}%`}</p>
-        </div>
-      );
-    }
-    return null;
   };
 
   const formatMetricValue = (key: string, value: number): string | number => {
@@ -471,7 +478,32 @@ const WinBackRateCard: React.FC = () => {
                           barSize={32}
                           onClick={(data, index) => handleBarClick(data, index)}
                           cursor="pointer"
+                          shape={(props) => {
+                            const { x, y, width, height, index } = props;
+                            const isSelected =
+                              selectedBucketIndex === null ||
+                              selectedBucketIndex === index;
+                            return (
+                              <g>
+                                <rect
+                                  x={x}
+                                  y={y}
+                                  width={width}
+                                  height={height}
+                                  fill="#6366f1"
+                                  rx={4}
+                                  ry={4}
+                                  opacity={isSelected ? 1 : 0.3}
+                                  style={{
+                                    filter: isSelected ? "none" : "blur(1px)",
+                                    transition: "all 0.3s ease",
+                                  }}
+                                />
+                              </g>
+                            );
+                          }}
                         />
+
                         <Line
                           type="monotone"
                           dataKey="winBackRate"
@@ -537,7 +569,9 @@ const WinBackRateCard: React.FC = () => {
                   <MetricRow
                     icon={<DollarSign size={14} color="#4383ff" />}
                     label="Potential Revenue Gain"
-                    value={formatIndianCurrency(currentMetrics.potentialRevenue)}
+                    value={formatIndianCurrency(
+                      currentMetrics.potentialRevenue
+                    )}
                   />
                 </Box>
               </Box>

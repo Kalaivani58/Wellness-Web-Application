@@ -66,18 +66,76 @@ const TotalLostCustomersCard: React.FC = () => {
     fetchFunnelData();
   }, []);
 
-  const getStageColor = (stageName: string): string => {
-    const colorMap: Record<string, string> = {
-      Awareness: "#00c853",
-      Interest: "#2979ff",
-      Consideration: "#00bcd4",
-      Intent: "#ffc107",
-      Evaluation: "#f44336",
-      Sales: "#4caf50",
-      Indent: "#ff9800",
+  const existingColors = new Set([
+    "#00c853",
+    "#2979ff",
+    "#00bcd4",
+    "#ffc107",
+    "#f44336",
+    "#4caf50",
+    "#ff9800",
+    "#9e9e9e",
+  ]);
+
+  const colorMap: Record<string, string> = {
+    Awareness: "#00c853",
+    Interest: "#2979ff",
+    Consideration: "#00bcd4",
+    Intent: "#ffc107",
+    Evaluation: "#f44336",
+    Sales: "#4caf50",
+    Indent: "#ff9800",
+  };
+
+  const dynamicColorMap = new Map<string, string>();
+
+  const getRandomDistinctColor = (): string => {
+    const getHue = (hex: string): number => {
+      const r = parseInt(hex.slice(1, 3), 16) / 255;
+      const g = parseInt(hex.slice(3, 5), 16) / 255;
+      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const delta = max - min;
+
+      if (delta === 0) return 0;
+      if (max === r) return ((g - b) / delta) % 6;
+      if (max === g) return (b - r) / delta + 2;
+      return (r - g) / delta + 4;
     };
 
-    return colorMap[stageName] || "#9e9e9e";
+    let tries = 0;
+    while (tries < 1000) {
+      const color = `#${Math.floor(Math.random() * 16777215)
+        .toString(16)
+        .padStart(6, "0")}`;
+      const hue = getHue(color);
+      const isSimilar = [...existingColors].some((c) => {
+        const h = getHue(c);
+        return Math.abs(hue - h) < 0.5;
+      });
+      if (!isSimilar && !existingColors.has(color)) {
+        existingColors.add(color);
+        return color;
+      }
+      tries++;
+    }
+
+    return "#000000";
+  };
+
+  const getStageColor = (stageName: string): string => {
+    if (colorMap[stageName]) {
+      return colorMap[stageName];
+    }
+
+    if (dynamicColorMap.has(stageName)) {
+      return dynamicColorMap.get(stageName)!;
+    }
+
+    const newColor = getRandomDistinctColor();
+    dynamicColorMap.set(stageName, newColor);
+    return newColor;
   };
 
   const fetchFunnelData = (): void => {
@@ -89,7 +147,9 @@ const TotalLostCustomersCard: React.FC = () => {
         const message: string = stagesResponse?.status?.message;
 
         if (statusCode === 1000 && stagesResponse?.data?.stages) {
-          const stages: StageResponse[] = stagesResponse.data.stages;
+          const stages: StageResponse[] = stagesResponse.data.stages.filter(
+            (stage) => stage.isActive
+          );
 
           apiPost(API.GET_LEADS, {
             page: 1,
@@ -211,7 +271,11 @@ const TotalLostCustomersCard: React.FC = () => {
           <Box className="card-header">
             <Box className="title-container">
               <Box className="icon-container">
-                <img src={leadToSaleIcon} alt="lead to sale" className="title-icon" />
+                <img
+                  src={leadToSaleIcon}
+                  alt="lead to sale"
+                  className="title-icon"
+                />
               </Box>
               <Typography variant="subtitle1" className="card-title">
                 Lead to Sale Journey
