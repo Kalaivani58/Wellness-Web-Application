@@ -212,9 +212,11 @@ const TotalLeadsSummaryCard: React.FC = () => {
 
   if (isLoading || !processedData) {
     return (
-      <Card className={`leads-summary-card loading`}>
-        <CircularProgress size={40} />
-      </Card>
+      <Box className="leads-summary-wrapper">
+        <Card className={`leads-summary-card loading`}>
+          <CircularProgress size={40} />
+        </Card>
+      </Box>
     );
   }
 
@@ -226,7 +228,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
   } = processedData;
 
   return (
-    <Card className={`leads-summary-card`}>
+    <Box className="leads-summary-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -235,7 +237,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
       />
 
       <Box
-        className="message-indicator"
+        className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
@@ -243,172 +245,174 @@ const TotalLeadsSummaryCard: React.FC = () => {
         {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="card-title">
-            <Box className="icon-container">
-              <img
-                src={totalLeadsSummaryIcon}
-                alt="search"
-                className="filter-icon"
-              />
-            </Box>
-            <Typography variant="subtitle1" className="title-text">
-              Total Leads Summary
-            </Typography>
-          </Box>
-
-          <Box className="card-controls">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={showPercentage ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
-
-            <IconButton
-              size="small"
-              onClick={handleMenuOpen}
-              className="menu-button"
-            >
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-            >
-              <MenuItem onClick={handleSettingsClick}>
-                <Typography variant="body2">Settings</Typography>
-              </MenuItem>
-            </Menu>
-          </Box>
-        </Box>
-
-        <Box className="metric-container">
-          <Box className="metric-box">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="metric-label"
-            >
-              Previous Month
-            </Typography>
-            <Typography variant="body1" className="metric-value">
-              <CountUp end={previousMonthLeads} duration={1} />
-            </Typography>
-          </Box>
-          <Box className="metric-box">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="metric-label"
-            >
-              Current Month
-            </Typography>
-            <Typography variant="body1" className="metric-value">
-              <CountUp end={currentMonth.totalLeads} duration={1} />
-            </Typography>
-          </Box>
-        </Box>
-
-        <Box className="leads-metrics">
-          <Box className="new-leads">
-            <Box className="leads-data">
-              <Typography variant="body2" className="leads-label">
-                New
-              </Typography>
-              <Typography className="leads-value">
-                {showPercentage ? (
-                  `${newLeadsPercentage}%`
-                ) : (
-                  <CountUp end={currentMonth.newLeads} duration={1} />
-                )}
-              </Typography>
-            </Box>
-            <ArrowUpwardIcon className="arrow-up" />
-          </Box>
-
-          <Box
-            className="lost-leads"
-            onClick={() => navigate("/dashboard/admin-dashboard/lost-leads")}
-          >
-            <ArrowDownwardIcon className="arrow-down" />
-            <Box className="leads-data">
-              <Typography variant="body2" className="leads-label">
-                Lost
-              </Typography>
-              <Typography className="leads-value">
-                {showPercentage ? (
-                  `${lostLeadsPercentage}%`
-                ) : (
-                  <CountUp end={currentMonth.lostLeads} duration={1} />
-                )}
-              </Typography>
-            </Box>
-          </Box>
-        </Box>
-
-        <Box className="chart-container">
-          {prepareDailyData.map((day, index) => {
-            const value = showPercentage
-              ? { sales: day.salesPercent, lost: day.lostPercent }
-              : { sales: day.sales, lost: day.lost };
-
-            const hasData: boolean = value.sales > 0 || value.lost > 0;
-
-            return (
-              <Box key={index} className="day-column">
-                <Box className="day-bar">
-                  {value.sales > 0 && (
-                    <Box
-                      className="sales-bar"
-                      style={{ height: `${Math.min(100, value.sales * 2)}%` }}
-                    >
-                      {(showPercentage ? value.sales >= 5 : value.sales > 0) && (
-                        <Typography variant="caption" className="sales-label">
-                          {value.sales}
-                          {showPercentage ? "%" : ""}
-                        </Typography>
-                      )}
-                    </Box>
-                  )}
-
-                  {value.lost > 0 && (
-                    <Box
-                      className="lost-bar"
-                      style={{ height: `${Math.min(100, value.lost * 2)}%` }}
-                    >
-                      {(showPercentage ? value.lost >= 5 : value.lost > 0) && (
-                        <Typography variant="caption" className="lost-label">
-                          {value.lost}
-                          {showPercentage ? "%" : ""}
-                        </Typography>
-                      )}
-                    </Box>
-                  )}
-
-                  <Typography
-                    variant="caption"
-                    className={`day-number ${hasData ? "active" : ""}`}
-                  >
-                    {day.day}
-                  </Typography>
-                </Box>
+      <Card className={`leads-summary-card`}>
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="card-title">
+              <Box className="icon-container">
+                <img
+                  src={totalLeadsSummaryIcon}
+                  alt="search"
+                  className="filter-icon"
+                />
               </Box>
-            );
-          })}
-        </Box>
-      </CardContent>
-    </Card>
+              <Typography variant="subtitle1" className="title-text">
+                Total Leads Summary
+              </Typography>
+            </Box>
+
+            <Box className="card-controls">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={showPercentage ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
+              >
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+              <IconButton
+                size="small"
+                onClick={handleMenuOpen}
+                className="menu-button"
+              >
+                <MoreVertIcon fontSize="small" />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+              >
+                <MenuItem onClick={handleSettingsClick}>
+                  <Typography variant="body2">Settings</Typography>
+                </MenuItem>
+              </Menu>
+            </Box>
+          </Box>
+
+          <Box className="metric-container">
+            <Box className="metric-box">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="metric-label"
+              >
+                Previous Month
+              </Typography>
+              <Typography variant="body1" className="metric-value">
+                <CountUp end={previousMonthLeads} duration={1} />
+              </Typography>
+            </Box>
+            <Box className="metric-box">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="metric-label"
+              >
+                Current Month
+              </Typography>
+              <Typography variant="body1" className="metric-value">
+                <CountUp end={currentMonth.totalLeads} duration={1} />
+              </Typography>
+            </Box>
+          </Box>
+
+          <Box className="leads-metrics">
+            <Box className="new-leads">
+              <Box className="leads-data">
+                <Typography variant="body2" className="leads-label">
+                  New
+                </Typography>
+                <Typography className="leads-value">
+                  {showPercentage ? (
+                    `${newLeadsPercentage}%`
+                  ) : (
+                    <CountUp end={currentMonth.newLeads} duration={1} />
+                  )}
+                </Typography>
+              </Box>
+              <ArrowUpwardIcon className="arrow-up" />
+            </Box>
+
+            <Box
+              className="lost-leads"
+              onClick={() => navigate("/dashboard/admin-dashboard/lost-leads")}
+            >
+              <ArrowDownwardIcon className="arrow-down" />
+              <Box className="leads-data">
+                <Typography variant="body2" className="leads-label">
+                  Lost
+                </Typography>
+                <Typography className="leads-value">
+                  {showPercentage ? (
+                    `${lostLeadsPercentage}%`
+                  ) : (
+                    <CountUp end={currentMonth.lostLeads} duration={1} />
+                  )}
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
+
+          <Box className="chart-container">
+            {prepareDailyData.map((day, index) => {
+              const value = showPercentage
+                ? { sales: day.salesPercent, lost: day.lostPercent }
+                : { sales: day.sales, lost: day.lost };
+
+              const hasData: boolean = value.sales > 0 || value.lost > 0;
+
+              return (
+                <Box key={index} className="day-column">
+                  <Box className="day-bar">
+                    {value.sales > 0 && (
+                      <Box
+                        className="sales-bar"
+                        style={{ height: `${Math.min(100, value.sales * 2)}%` }}
+                      >
+                        {(showPercentage ? value.sales >= 5 : value.sales > 0) && (
+                          <Typography variant="caption" className="sales-label">
+                            {value.sales}
+                            {showPercentage ? "%" : ""}
+                          </Typography>
+                        )}
+                      </Box>
+                    )}
+
+                    {value.lost > 0 && (
+                      <Box
+                        className="lost-bar"
+                        style={{ height: `${Math.min(100, value.lost * 2)}%` }}
+                      >
+                        {(showPercentage ? value.lost >= 5 : value.lost > 0) && (
+                          <Typography variant="caption" className="lost-label">
+                            {value.lost}
+                            {showPercentage ? "%" : ""}
+                          </Typography>
+                        )}
+                      </Box>
+                    )}
+
+                    <Typography
+                      variant="caption"
+                      className={`day-number ${hasData ? "active" : ""}`}
+                    >
+                      {day.day}
+                    </Typography>
+                  </Box>
+                </Box>
+              );
+            })}
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 

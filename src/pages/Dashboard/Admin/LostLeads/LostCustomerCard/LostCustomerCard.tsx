@@ -181,23 +181,25 @@ const LostCustomerCard: React.FC = () => {
 
   if (loading) {
     return (
-      <Card className="lost-customer-card loading">
-        <CircularProgress size={40} />
-      </Card>
+      <Box className="lost-customer-wrapper">
+        <Card className="lost-customer-card loading">
+          <CircularProgress size={40} />
+        </Card>
+      </Box>
     );
   }
 
   return (
-    <Card className="lost-customer-card">
+    <Box className="lost-customer-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-
+      
       <Box
-        className="message-indicator"
+        className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
@@ -205,166 +207,168 @@ const LostCustomerCard: React.FC = () => {
         {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="title-container">
-            <Box className="title-icon-wrapper">
-              <img
-                src={totalLostCustomerIcon}
-                alt="Total Lost Customer"
-                className="title-icon"></img>
+      <Card className="lost-customer-card">
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="title-container">
+              <Box className="title-icon-wrapper">
+                <img
+                  src={totalLostCustomerIcon}
+                  alt="Total Lost Customer"
+                  className="title-icon"></img>
+              </Box>
+              <Typography variant="subtitle1" className="card-title">
+                Total Lost Customer
+              </Typography>
             </Box>
-            <Typography variant="subtitle1" className="card-title">
-              Total Lost Customer
+
+            <Box className="card-controls">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={showPercentage ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
+              >
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+              <IconButton
+                size="small"
+                onClick={handleMenuClick}
+                className="menu-button"
+              >
+                <MoreVertIcon fontSize="small" />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+              >
+                <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
+              </Menu>
+            </Box>
+          </Box>
+
+          <Box className="main-metrics">
+            <Typography variant="body2" className="total-label">
+              Total Lost :
+              <span className="total-value">{lostData.totalLost}</span>
             </Typography>
           </Box>
 
-          <Box className="card-controls">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={showPercentage ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
+          <Box className="data-visualization">
+            <Box className="recharts-graph-container">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={prepareChartData()}
+                  barSize={24}
+                  onClick={handleBarClick}
+                  margin={{ top: 20, right: 5, left: 10, bottom: 20 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    horizontal={true}
+                  />
+                  <XAxis
+                    dataKey="name"
+                    axisLine={true}
+                    tickLine={false}
+                    tick={{ fontSize: 10 }}
+                    dy={5}
+                    tickFormatter={(value) => {
+                      return value.replace(' Days', '');
+                    }}
+                    label={{
+                      value: "Days",
+                      position: "insideBottom",
+                      offset: 4,
+                      style: { fontSize: 10, textAnchor: "middle" },
+                      dy: 15,
+                    }}
+                  />
+                  <YAxis
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 10 }}
+                    ticks={[0, 20, 40, 60, 80, 100]}
+                    interval={0}
+                    domain={[0, 100]}
+                    label={{
+                      value: showPercentage ? "No. of Leads" : "No. of Leads",
+                      angle: -90,
+                      position: "insideLeft",
+                      style: { fontSize: 10, textAnchor: "middle" },
+                      dx: -10,
+                      offset: 15,
+                    }}
+                    width={45}
+                  />
+                  <Tooltip
+                    content={<CustomTooltip />}
+                    cursor={{ fill: "rgba(0, 0, 0, 0.05)" }}
+                  />
 
-            <IconButton
-              size="small"
-              onClick={handleMenuClick}
-              className="menu-button"
-            >
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-            >
-              <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
-            </Menu>
+                  <Bar
+                    dataKey={showPercentage ? "percentValue" : "value"}
+                    fill="#00B109"
+                    radius={[4, 4, 0, 0]}
+                    animationDuration={300}
+                    fillOpacity={1}
+                    isAnimationActive={true}
+                    name="Customers"
+                    label={{
+                      position: "top",
+                      content: (props: any) => {
+                        const { x, y, width, value } = props;
+                        return (
+                          <text
+                            x={x + width / 2}
+                            y={Math.max(y - 10, 15)}
+                            fill="#666"
+                            textAnchor="middle"
+                            fontSize={9}
+                          >
+                            {showPercentage ? `${value}%` : value}
+                          </text>
+                        );
+                      }
+                    }}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </Box>
+
+            <Box className="metrics-card">
+              <CardContent className="metrics-content">
+                <Box className="metric-item">
+                  <Typography variant="body2" className="metric-label">
+                    Average Ageing
+                  </Typography>
+                  <Typography variant="h6" className="metric-value ageing-value">
+                    {lostData.averageAgeing}
+                  </Typography>
+                </Box>
+                <Box className="metric-item">
+                  <Typography variant="body2" className="metric-label">
+                    Revenue Lost Total
+                  </Typography>
+                  <Typography variant="h6" className="metric-value revenue-value">
+                    ₹{lostData.totalRevenueLost.toLocaleString()}
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Box>
           </Box>
-        </Box>
-
-        <Box className="main-metrics">
-          <Typography variant="body2" className="total-label">
-            Total Lost :
-            <span className="total-value">{lostData.totalLost}</span>
-          </Typography>
-        </Box>
-
-        <Box className="data-visualization">
-          <Box className="recharts-graph-container">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={prepareChartData()}
-                barSize={24}
-                onClick={handleBarClick}
-                margin={{ top: 20, right: 5, left: 10, bottom: 20 }}
-              >
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  horizontal={true}
-                />
-                <XAxis
-                  dataKey="name"
-                  axisLine={true}
-                  tickLine={false}
-                  tick={{ fontSize: 10 }}
-                  dy={5}
-                  tickFormatter={(value) => {
-                    return value.replace(' Days', '');
-                  }}
-                  label={{
-                    value: "Days",
-                    position: "insideBottom",
-                    offset: 4,
-                    style: { fontSize: 10, textAnchor: "middle" },
-                    dy: 15,
-                  }}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 10 }}
-                  ticks={[0, 20, 40, 60, 80, 100]}
-                  interval={0}
-                  domain={[0, 100]}
-                  label={{
-                    value: showPercentage ? "No. of Leads" : "No. of Leads",
-                    angle: -90,
-                    position: "insideLeft",
-                    style: { fontSize: 10, textAnchor: "middle" },
-                    dx: -10,
-                    offset: 15,
-                  }}
-                  width={45}
-                />
-                <Tooltip
-                  content={<CustomTooltip />}
-                  cursor={{ fill: "rgba(0, 0, 0, 0.05)" }}
-                />
-
-                <Bar
-                  dataKey={showPercentage ? "percentValue" : "value"}
-                  fill="#00B109"
-                  radius={[4, 4, 0, 0]}
-                  animationDuration={300}
-                  fillOpacity={1}
-                  isAnimationActive={true}
-                  name="Customers"
-                  label={{
-                    position: "top",
-                    content: (props: any) => {
-                      const { x, y, width, value } = props;
-                      return (
-                        <text
-                          x={x + width / 2}
-                          y={Math.max(y - 10, 15)}
-                          fill="#666"
-                          textAnchor="middle"
-                          fontSize={9}
-                        >
-                          {showPercentage ? `${value}%` : value}
-                        </text>
-                      );
-                    }
-                  }}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </Box>
-
-          <Box className="metrics-card">
-            <CardContent className="metrics-content">
-              <Box className="metric-item">
-                <Typography variant="body2" className="metric-label">
-                  Average Ageing
-                </Typography>
-                <Typography variant="h6" className="metric-value ageing-value">
-                  {lostData.averageAgeing}
-                </Typography>
-              </Box>
-              <Box className="metric-item">
-                <Typography variant="body2" className="metric-label">
-                  Revenue Lost Total
-                </Typography>
-                <Typography variant="h6" className="metric-value revenue-value">
-                  ₹{lostData.totalRevenueLost.toLocaleString()}
-                </Typography>
-              </Box>
-            </CardContent>
-          </Box>
-        </Box>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 

@@ -192,7 +192,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     }
   };
 
-  const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>): void => {
+  const handleMenuOpen = (event: React.MouseEvent<HTMLButtonButton>): void => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -274,14 +274,16 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
   };
   if (loading) {
     return (
-      <Card className="loading-card">
-        <CircularProgress size={40} />
-      </Card>
+      <Box className="lost-reason-wrapper">
+        <Card className="loading-card">
+          <CircularProgress size={40} />
+        </Card>
+      </Box>
     );
   }
 
   return (
-    <Card className="chart-card lost-reason-chart">
+    <Box className="lost-reason-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -290,7 +292,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
       />
 
       <Box
-        className="message-indicator"
+        className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
@@ -298,346 +300,348 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
         {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="title-container">
-            <Box className="icon-container">
-              <img src={lostReasonIcon} alt="Lost Reason Icon" className="lost-reason-icon" />
+      <Card className="chart-card lost-reason-chart">
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="title-container">
+              <Box className="icon-container">
+                <img src={lostReasonIcon} alt="Lost Reason Icon" className="lost-reason-icon" />
+              </Box>
+              <Typography variant="subtitle1" className="card-title">
+                Reason for Loss
+              </Typography>
             </Box>
-            <Typography variant="subtitle1" className="card-title">
-              Reason for Loss
-            </Typography>
-          </Box>
 
-          <Box className="card-controls">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={showPercentage ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
-
-            <IconButton
-              size="small"
-              onClick={handleMenuOpen}
-              className="menu-button"
-            >
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-            >
-              <MenuItem onClick={handleSettingsClick}>
-                <Typography variant="body2">Settings</Typography>
-              </MenuItem>
-            </Menu>
-          </Box>
-        </Box>
-
-        <Box className="metric-container">
-          <Box className="lost-metrics">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="metric-label"
-            >
-              Total Lost Customer
-            </Typography>
-            <Typography variant="h6" className="metric-value">
-              <CountUp
-                end={lostReasonData.totalLostCustomers}
-                duration={1.5}
-                separator=","
-                prefix=""
-              />
-            </Typography>
-          </Box>
-          <Box className="feedback-metrics">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="metric-label"
-            >
-              Reached for Feedback
-            </Typography>
-            <Typography variant="h6" className="metric-value feedback-value">
-              <CountUp
-                end={lostReasonData.reachedForFeedback}
-                duration={1.5}
-                separator=","
-                prefix=""
-              />
-            </Typography>
-          </Box>
-        </Box>
-        <Box className="chart-container">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={getChartData()}
-                dataKey="value"
-                cx="50%"
-                cy="50%"
-                innerRadius={60}
-                outerRadius={115}
-                paddingAngle={0}
-                stroke="none"
-                strokeWidth={0}
-                isAnimationActive={true}
+            <Box className="card-controls">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={showPercentage ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
               >
-                {getChartData().map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-              <RechartsTooltip
-                content={<CustomTooltip />}
-                wrapperStyle={{ zIndex: 1000 }}
-                cursor={{ fill: "transparent" }}
-                allowEscapeViewBox={{ x: true, y: true }}
-              />
-            </PieChart>
-          </ResponsiveContainer>
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
 
-          <Box className="center-stats">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="center-label"
-            >
-              Total Reasons
-            </Typography>
-            <Typography className="center-value">
-              {getTotalFeedbackCount()}
-            </Typography>
+              <IconButton
+                size="small"
+                onClick={handleMenuOpen}
+                className="menu-button"
+              >
+                <MoreVertIcon fontSize="small" />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+              >
+                <MenuItem onClick={handleSettingsClick}>
+                  <Typography variant="body2">Settings</Typography>
+                </MenuItem>
+              </Menu>
+            </Box>
           </Box>
 
-          <Box className="legend-container">
-
-            <Box className="legend-row">
-              {getChartData().slice(0, 2).map((item) => (
-                <Box key={item.name} className="legend-item">
-                  <Box
-                    className="legend-color"
-                    sx={{
-                      backgroundColor: item.color,
-                      width: '0.5rem',
-                      height: '0.5rem',
-                      borderRadius: '50%',
-                      marginTop: '0.25rem',
-                      minWidth: '0.5rem',
-                      minHeight: '0.5rem',
-                      display: 'block'
-                    }}
-                  />
-                  <Box className="legend-content" style={{
-                    gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
-                  }}>
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      className="legend-name"
-                    >
-                      {item.name}
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      className="legend-colon"
-                    >
-                      :
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      className="legend-value"
-                      style={{
-                        color: item.color,
-                        fontWeight: 700,
-                      }}
-                    >
-                      {showPercentage ? `${item.value}%` : item.value}
-                    </Typography>
-                  </Box>
-                </Box>
-              ))}
+          <Box className="metric-container">
+            <Box className="lost-metrics">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="metric-label"
+              >
+                Total Lost Customer
+              </Typography>
+              <Typography variant="h6" className="metric-value">
+                <CountUp
+                  end={lostReasonData.totalLostCustomers}
+                  duration={1.5}
+                  separator=","
+                  prefix=""
+                />
+              </Typography>
             </Box>
-
-            <Box className="legend-row">
-              {getChartData().slice(2, 4).map((item) => (
-                <Box key={item.name} className="legend-item">
-                  <Box
-                    className="legend-color"
-                    sx={{
-                      backgroundColor: item.color,
-                      width: '0.5rem',
-                      height: '0.5rem',
-                      borderRadius: '50%',
-                      marginTop: '0.25rem',
-                      minWidth: '0.5rem',
-                      minHeight: '0.5rem',
-                      display: 'block'
-                    }}
-                  />
-                  <Box className="legend-content" style={{
-                    gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
-                  }}>
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      className="legend-name"
-                    >
-                      {item.name}
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      className="legend-colon"
-                    >
-                      :
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      className="legend-value"
-                      style={{
-                        color: item.color,
-                        fontWeight: 700,
-                      }}
-                    >
-                      {showPercentage ? `${item.value}%` : item.value}
-                    </Typography>
-                  </Box>
-                </Box>
-              ))}
+            <Box className="feedback-metrics">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="metric-label"
+              >
+                Reached for Feedback
+              </Typography>
+              <Typography variant="h6" className="metric-value feedback-value">
+                <CountUp
+                  end={lostReasonData.reachedForFeedback}
+                  duration={1.5}
+                  separator=","
+                  prefix=""
+                />
+              </Typography>
             </Box>
-
-            <Box className="legend-row">
-              {getChartData().slice(4, 6).map((item) => (
-                <Box key={item.name} className="legend-item">
-                  <Box
-                    className="legend-color"
-                    sx={{
-                      backgroundColor: item.color,
-                      width: '0.5rem',
-                      height: '0.5rem',
-                      borderRadius: '50%',
-                      marginTop: '0.25rem',
-                      minWidth: '0.5rem',
-                      minHeight: '0.5rem',
-                      display: 'block'
-                    }}
-                  />
-                  <Box className="legend-content" style={{
-                    gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
-                  }}>
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      className="legend-name"
-                    >
-                      {item.name}
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      className="legend-colon"
-                    >
-                      :
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      className="legend-value"
-                      style={{
-                        color: item.color,
-                        fontWeight: 700,
-                      }}
-                    >
-                      {showPercentage ? `${item.value}%` : item.value}
-                    </Typography>
-                  </Box>
-                </Box>
-              ))}
-            </Box>
-
-
-            {getChartData()[6] && (
-              <Box className="legend-row" sx={{ justifyContent: 'center', paddingLeft: '5rem' }}>
-                <Box
-                  key={getChartData()[6].name}
-                  className="legend-item"
-                  sx={{
-                    width: '10rem',
-                    marginLeft: '0.5rem',
-                    marginRight: '0.5rem',
-                  }}
+          </Box>
+          <Box className="chart-container">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={getChartData()}
+                  dataKey="value"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={115}
+                  paddingAngle={0}
+                  stroke="none"
+                  strokeWidth={0}
+                  isAnimationActive={true}
                 >
+                  {getChartData().map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <RechartsTooltip
+                  content={<CustomTooltip />}
+                  wrapperStyle={{ zIndex: 1000 }}
+                  cursor={{ fill: "transparent" }}
+                  allowEscapeViewBox={{ x: true, y: true }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+
+            <Box className="center-stats">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="center-label"
+              >
+                Total Reasons
+              </Typography>
+              <Typography className="center-value">
+                {getTotalFeedbackCount()}
+              </Typography>
+            </Box>
+
+            <Box className="legend-container">
+
+              <Box className="legend-row">
+                {getChartData().slice(0, 2).map((item) => (
+                  <Box key={item.name} className="legend-item">
+                    <Box
+                      className="legend-color"
+                      sx={{
+                        backgroundColor: item.color,
+                        width: '0.5rem',
+                        height: '0.5rem',
+                        borderRadius: '50%',
+                        marginTop: '0.25rem',
+                        minWidth: '0.5rem',
+                        minHeight: '0.5rem',
+                        display: 'block'
+                      }}
+                    />
+                    <Box className="legend-content" style={{
+                      gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
+                    }}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        className="legend-name"
+                      >
+                        {item.name}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-colon"
+                      >
+                        :
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-value"
+                        style={{
+                          color: item.color,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {showPercentage ? `${item.value}%` : item.value}
+                      </Typography>
+                    </Box>
+                  </Box>
+                ))}
+              </Box>
+
+              <Box className="legend-row">
+                {getChartData().slice(2, 4).map((item) => (
+                  <Box key={item.name} className="legend-item">
+                    <Box
+                      className="legend-color"
+                      sx={{
+                        backgroundColor: item.color,
+                        width: '0.5rem',
+                        height: '0.5rem',
+                        borderRadius: '50%',
+                        marginTop: '0.25rem',
+                        minWidth: '0.5rem',
+                        minHeight: '0.5rem',
+                        display: 'block'
+                      }}
+                    />
+                    <Box className="legend-content" style={{
+                      gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
+                    }}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        className="legend-name"
+                      >
+                        {item.name}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-colon"
+                      >
+                        :
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-value"
+                        style={{
+                          color: item.color,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {showPercentage ? `${item.value}%` : item.value}
+                      </Typography>
+                    </Box>
+                  </Box>
+                ))}
+              </Box>
+
+              <Box className="legend-row">
+                {getChartData().slice(4, 6).map((item) => (
+                  <Box key={item.name} className="legend-item">
+                    <Box
+                      className="legend-color"
+                      sx={{
+                        backgroundColor: item.color,
+                        width: '0.5rem',
+                        height: '0.5rem',
+                        borderRadius: '50%',
+                        marginTop: '0.25rem',
+                        minWidth: '0.5rem',
+                        minHeight: '0.5rem',
+                        display: 'block'
+                      }}
+                    />
+                    <Box className="legend-content" style={{
+                      gridTemplateColumns: `${getLongestLabelWidth()} auto minmax(1.5rem, auto)`
+                    }}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        className="legend-name"
+                      >
+                        {item.name}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-colon"
+                      >
+                        :
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-value"
+                        style={{
+                          color: item.color,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {showPercentage ? `${item.value}%` : item.value}
+                      </Typography>
+                    </Box>
+                  </Box>
+                ))}
+              </Box>
+
+
+              {getChartData()[6] && (
+                <Box className="legend-row" sx={{ justifyContent: 'center', paddingLeft: '5rem' }}>
                   <Box
-                    className="legend-color"
+                    key={getChartData()[6].name}
+                    className="legend-item"
                     sx={{
-                      backgroundColor: getChartData()[6].color,
-                      width: '0.5rem',
-                      height: '0.5rem',
-                      borderRadius: '50%',
-                      marginTop: '0.25rem',
-                      minWidth: '0.5rem',
-                      minHeight: '0.5rem',
-                      display: 'block'
-                    }}
-                  />
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 1,
-                      flexWrap: 'nowrap'
+                      width: '10rem',
+                      marginLeft: '0.5rem',
+                      marginRight: '0.5rem',
                     }}
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
+                    <Box
+                      className="legend-color"
                       sx={{
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        maxWidth: getLongestLabelWidth(),
-                        marginLeft: '0.2rem',
-                        marginRight: 0
+                        backgroundColor: getChartData()[6].color,
+                        width: '0.5rem',
+                        height: '0.5rem',
+                        borderRadius: '50%',
+                        marginTop: '0.25rem',
+                        minWidth: '0.5rem',
+                        minHeight: '0.5rem',
+                        display: 'block'
+                      }}
+                    />
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1,
+                        flexWrap: 'nowrap'
                       }}
                     >
-                      {getChartData()[6].name}
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        margin: '0 0.05rem',
-                        fontWeight: 700,
-                      }}
-                    >
-                      :
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        color: getChartData()[6].color,
-                        fontWeight: 700,
-                        marginLeft: '0.05rem'
-                      }}
-                    >
-                      {showPercentage ? `${getChartData()[6].value}%` : getChartData()[6].value}
-                    </Typography>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          maxWidth: getLongestLabelWidth(),
+                          marginLeft: '0.2rem',
+                          marginRight: 0
+                        }}
+                      >
+                        {getChartData()[6].name}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          margin: '0 0.05rem',
+                          fontWeight: 700,
+                        }}
+                      >
+                        :
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: getChartData()[6].color,
+                          fontWeight: 700,
+                          marginLeft: '0.05rem'
+                        }}
+                      >
+                        {showPercentage ? `${getChartData()[6].value}%` : getChartData()[6].value}
+                      </Typography>
+                    </Box>
                   </Box>
                 </Box>
-              </Box>
-            )}
+              )}
+            </Box>
           </Box>
-        </Box>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 

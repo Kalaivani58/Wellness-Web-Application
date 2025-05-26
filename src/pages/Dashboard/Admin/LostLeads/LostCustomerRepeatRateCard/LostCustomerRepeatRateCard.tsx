@@ -13,7 +13,7 @@ import {
   ToggleButtonGroup,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Message as MessageIcon } from "@mui/icons-material";
+import MessageIcon from "@mui/icons-material/Message";
 import {
   Line,
   XAxis,
@@ -242,13 +242,15 @@ const LostCustomerRepeatRateCard: React.FC = () => {
   };
   if (loading) {
     return (
-      <Card className="lost-customer-repeat-rate-card loading">
-        <CircularProgress size={40} />
-      </Card>
+      <Box className="lost-customer-repeat-rate-wrapper">
+        <Card className="lost-customer-repeat-rate-card loading">
+          <CircularProgress size={40} />
+        </Card>
+      </Box>
     );
   }
   return (
-    <Card className="lost-customer-repeat-rate-card">
+    <Box className="lost-customer-repeat-rate-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -256,301 +258,303 @@ const LostCustomerRepeatRateCard: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Box
-        className="message-indicator"
+        className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
       >
         {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="title-container">
-            <Box className="title-icon-wrapper">
-              <img
-                src={lostCustomerRepeatRateIcon}
-                alt="Lost Customer Repeat Rate Icon"
-                className="title-icon" />
+      <Card className="lost-customer-repeat-rate-card">
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="title-container">
+              <Box className="title-icon-wrapper">
+                <img
+                  src={lostCustomerRepeatRateIcon}
+                  alt="Lost Customer Repeat Rate Icon"
+                  className="title-icon" />
+              </Box>
+              <Typography variant="subtitle1" className="card-title">
+                Lost Customer Repeat Rate
+              </Typography>
             </Box>
-            <Typography variant="subtitle1" className="card-title">
-              Lost Customer Repeat Rate
-            </Typography>
-          </Box>
-          <Box className="card-controls">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={showPercentage ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
-            <IconButton
-              size="small"
-              onClick={handleMenuOpen}
-              className="menu-button"
-            >
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-            >
-              <MenuItem onClick={handleSettingsClick}>
-                <Settings size={14} style={{ marginRight: 8 }} />
-                <Typography variant="body2">Settings</Typography>
-              </MenuItem>
-            </Menu>
-          </Box>
-        </Box>
-        <Box className="metrics-summary">
-          <Box className="metric-item repeat-rate">
-            <Typography variant="body2" className="metric-label">
-              Repeat Rate (%) -
-            </Typography>
-            <Typography variant="body2" className="metric-value positive">
-              {repeatRateData?.repeatRate || 0}
-            </Typography>
-          </Box>
-          <Box className="metric-item retained">
-            <Typography variant="body2" className="metric-label">
-              Retained -
-            </Typography>
-            <Typography variant="body2" className="metric-value positive">
-              {showPercentage
-                ? `${(
-                  ((repeatRateData?.retained ?? 0) /
-                    ((repeatRateData?.retained ?? 0) +
-                      (repeatRateData?.lostAgain ?? 0))) *
-                  100 || 0
-                ).toFixed(1)}%`
-                : repeatRateData?.retained || 0}
-            </Typography>
-          </Box>
-          <Box className="metric-item lost-again">
-            <Typography variant="body2" className="metric-label">
-              Lost Again -
-            </Typography>
-            <Typography variant="body2" className="metric-value negative">
-              {showPercentage
-                ? `${(
-                  ((repeatRateData?.lostAgain ?? 0) /
-                    ((repeatRateData?.retained ?? 0) +
-                      (repeatRateData?.lostAgain ?? 0))) *
-                  100 || 0
-                ).toFixed(1)}%`
-                : repeatRateData?.lostAgain ?? 0}
-            </Typography>
-          </Box>
-        </Box>
-        <Box className="chart-container">
-          <>
-            <ResponsiveContainer width="90%" height={135}>
-              <ComposedChart
-                data={chartData.map((item) => ({
-                  ...item,
-                  backgroundBase: 100,
-                }))}
-                margin={{ top: 10, right: 10, left: 10, bottom: 10 }}
+            <Box className="card-controls">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={showPercentage ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
               >
-                <defs>
-                  <linearGradient
-                    id="colorRetained"
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="1"
-                  >
-                    <stop offset="0%" stopColor="#6FD195" stopOpacity={0.4} />
-                    <stop offset="100%" stopColor="#6FD195" stopOpacity={0.1} />
-                  </linearGradient>
-                  <linearGradient
-                    id="colorLostAgain"
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="1"
-                  >
-                    <stop offset="0%" stopColor="#FF5A5F" stopOpacity={0.4} />
-                    <stop offset="100%" stopColor="#FF5A5F" stopOpacity={0.1} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  stroke="#ccc"
-                  strokeOpacity={1}
-                />
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
+              <IconButton
+                size="small"
+                onClick={handleMenuOpen}
+                className="menu-button"
+              >
+                <MoreVertIcon fontSize="small" />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+              >
+                <MenuItem onClick={handleSettingsClick}>
+                  <Settings size={14} style={{ marginRight: 8 }} />
+                  <Typography variant="body2">Settings</Typography>
+                </MenuItem>
+              </Menu>
+            </Box>
+          </Box>
+          <Box className="metrics-summary">
+            <Box className="metric-item repeat-rate">
+              <Typography variant="body2" className="metric-label">
+                Repeat Rate (%) -
+              </Typography>
+              <Typography variant="body2" className="metric-value positive">
+                {repeatRateData?.repeatRate || 0}
+              </Typography>
+            </Box>
+            <Box className="metric-item retained">
+              <Typography variant="body2" className="metric-label">
+                Retained -
+              </Typography>
+              <Typography variant="body2" className="metric-value positive">
+                {showPercentage
+                  ? `${(
+                    ((repeatRateData?.retained ?? 0) /
+                      ((repeatRateData?.retained ?? 0) +
+                        (repeatRateData?.lostAgain ?? 0))) *
+                    100 || 0
+                  ).toFixed(1)}%`
+                  : repeatRateData?.retained || 0}
+              </Typography>
+            </Box>
+            <Box className="metric-item lost-again">
+              <Typography variant="body2" className="metric-label">
+                Lost Again -
+              </Typography>
+              <Typography variant="body2" className="metric-value negative">
+                {showPercentage
+                  ? `${(
+                    ((repeatRateData?.lostAgain ?? 0) /
+                      ((repeatRateData?.retained ?? 0) +
+                        (repeatRateData?.lostAgain ?? 0))) *
+                    100 || 0
+                  ).toFixed(1)}%`
+                  : repeatRateData?.lostAgain ?? 0}
+              </Typography>
+            </Box>
+          </Box>
+          <Box className="chart-container">
+            <>
+              <ResponsiveContainer width="90%" height={135}>
+                <ComposedChart
+                  data={chartData.map((item) => ({
+                    ...item,
+                    backgroundBase: 100,
+                  }))}
+                  margin={{ top: 10, right: 10, left: 10, bottom: 10 }}
+                >
+                  <defs>
+                    <linearGradient
+                      id="colorRetained"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop offset="0%" stopColor="#6FD195" stopOpacity={0.4} />
+                      <stop offset="100%" stopColor="#6FD195" stopOpacity={0.1} />
+                    </linearGradient>
+                    <linearGradient
+                      id="colorLostAgain"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop offset="0%" stopColor="#FF5A5F" stopOpacity={0.4} />
+                      <stop offset="100%" stopColor="#FF5A5F" stopOpacity={0.1} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="#ccc"
+                    strokeOpacity={1}
+                  />
 
-                <XAxis
-                  dataKey="day"
-                  axisLine={{
-                    stroke: '#ccc',
-                    strokeWidth: 1
-                  }}
-                  tick={(props) => {
-                    const { x, y, payload } = props;
-                    return (
-                      <text
-                        x={x}
-                        y={y + 10}
-                        textAnchor="middle"
-                        fill="#666"
-                        fontSize={10}
-                      >
-                        {payload.value}
-                      </text>
-                    );
-                  }}
-                  dy={5}
-                  label={{
-                    value: "Days",
-                    position: "insideBottom",
-                    offset: 0,
-                    fontSize: 10,
-                    style: { marginTop: 10 },
-                  }}
-                  ticks={["30", "60", "90", ">90"]}
-                  padding={{ left: 5 }} 
-                  allowDuplicatedCategory={false}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 10 }}
-                  domain={[0, 100]}
-                  dx={-5}
-                  interval={0}
-                  width={50}
-                  ticks={[0, 20, 40, 60, 80, 100]}
-                  padding={{ top: 0, bottom: 0 }}
-                  label={{
-                    fontSize: 8,
-                    value: showPercentage ? "No. of Leads" : "No. of Leads",
-                    angle: -90,
-                    position: "insideLeft",
-                    offset: -3,
-                    style: { textAnchor: "middle", fontSize: 10 },
-                  }}
-                  tickFormatter={(value: number) =>
-                    showPercentage ? `${value}%` : `${value}`
-                  }
-                />
-                <RechartsTooltip
-                  content={({ active, payload, label }) => {
-                    if (active && payload && payload.length) {
-                      const uniquePayload = payload.filter(
-                        (entry, index, self) =>
-                          index === self.findIndex((e) => e.dataKey === entry.dataKey)
-                      );
-
+                  <XAxis
+                    dataKey="day"
+                    axisLine={{
+                      stroke: '#ccc',
+                      strokeWidth: 1
+                    }}
+                    tick={(props) => {
+                      const { x, y, payload } = props;
                       return (
-                        <div
-                          style={{
-                            backgroundColor: "rgba(255, 255, 255, 0.89)",
-                            border: "1px solid #ccc",
-                            borderRadius: "4px",
-                            padding: "8px",
-                            fontSize: "12px",
-                            boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)",
-                          }}
+                        <text
+                          x={x}
+                          y={y + 10}
+                          textAnchor="middle"
+                          fill="#666"
+                          fontSize={10}
                         >
-                          <p style={{ margin: 0, fontWeight: "bold" }}>{`Day Range: ${label}`}</p>
-                          {uniquePayload.map((entry, index) => {
+                          {payload.value}
+                        </text>
+                      );
+                    }}
+                    dy={5}
+                    label={{
+                      value: "Days",
+                      position: "insideBottom",
+                      offset: 0,
+                      fontSize: 10,
+                      style: { marginTop: 10 },
+                    }}
+                    ticks={["30", "60", "90", ">90"]}
+                    padding={{ left: 5 }} 
+                    allowDuplicatedCategory={false}
+                  />
+                  <YAxis
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 10 }}
+                    domain={[0, 100]}
+                    dx={-5}
+                    interval={0}
+                    width={50}
+                    ticks={[0, 20, 40, 60, 80, 100]}
+                    padding={{ top: 0, bottom: 0 }}
+                    label={{
+                      fontSize: 8,
+                      value: showPercentage ? "No. of Leads" : "No. of Leads",
+                      angle: -90,
+                      position: "insideLeft",
+                      offset: -3,
+                      style: { textAnchor: "middle", fontSize: 10 },
+                    }}
+                    tickFormatter={(value: number) =>
+                      showPercentage ? `${value}%` : `${value}`
+                    }
+                  />
+                  <RechartsTooltip
+                    content={({ active, payload, label }) => {
+                      if (active && payload && payload.length) {
+                        const uniquePayload = payload.filter(
+                          (entry, index, self) =>
+                            index === self.findIndex((e) => e.dataKey === entry.dataKey)
+                        );
 
-                            let labelText = "";
-                            if (entry.dataKey === getDataKey("retained")) {
-                              labelText = "Retained Customers";
-                            } else if (entry.dataKey === getDataKey("lostAgain")) {
-                              labelText = "Lost Again";
-                            } else {
-                              labelText = entry.name || "";
-                            }
+                        return (
+                          <div
+                            style={{
+                              backgroundColor: "rgba(255, 255, 255, 0.89)",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                              padding: "8px",
+                              fontSize: "12px",
+                              boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)",
+                            }}
+                          >
+                            <p style={{ margin: 0, fontWeight: "bold" }}>{`Day Range: ${label}`}</p>
+                            {uniquePayload.map((entry, index) => {
 
-                            return (
-                              <div
-                                key={`item-${index}`}
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  marginTop: "4px",
-                                }}
-                              >
-                                <span
+                              let labelText = "";
+                              if (entry.dataKey === getDataKey("retained")) {
+                                labelText = "Retained Customers";
+                              } else if (entry.dataKey === getDataKey("lostAgain")) {
+                                labelText = "Lost Again";
+                              } else {
+                                labelText = entry.name || "";
+                              }
+
+                              return (
+                                <div
+                                  key={`item-${index}`}
                                   style={{
-                                    display: "inline-block",
-                                    width: "10px",
-                                    height: "10px",
-                                    backgroundColor: entry.color,
-                                    borderRadius: "50%",
-                                    marginRight: "8px",
-                                  }}
-                                ></span>
-                                <span
-                                  style={{
-                                    color: entry.dataKey === getDataKey("retained")
-                                      ? "#6FD195"
-                                      : "#FF5A5F",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    marginTop: "4px",
                                   }}
                                 >
-                                  {`${labelText}: ${showPercentage ? `${entry.value}%` : entry.value}`}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Area
-                  type="linear"
-                  dataKey={getDataKey("retained")}
-                  fill="url(#colorRetained)"
-                  stroke="none"
-                  fillOpacity={1}
-                  isAnimationActive={true}
-                />
-                <Area
-                  type="linear"
-                  dataKey={getDataKey("lostAgain")}
-                  stroke="none"
-                  fillOpacity={0.5}
-                  fill="url(#colorLostAgain)"
-                  isAnimationActive={true}
-                />
-                <Line
-                  type="linear"
-                  dataKey={getDataKey("lostAgain")}
-                  stroke={"#FF5A5F"}
-                  strokeWidth={2}
-                  dot={<CustomDot />}
-                  activeDot={<CustomActiveDot />}
-                  isAnimationActive={true}
-                />
-                <Line
-                  type="linear"
-                  dataKey={getDataKey("retained")}
-                  stroke={"#6FD195"}
-                  strokeWidth={2}
-                  dot={<CustomDot />}
-                  activeDot={<CustomActiveDot />}
-                  isAnimationActive={true}
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </>
-        </Box>
-      </CardContent>
-    </Card>
+                                  <span
+                                    style={{
+                                      display: "inline-block",
+                                      width: "10px",
+                                      height: "10px",
+                                      backgroundColor: entry.color,
+                                      borderRadius: "50%",
+                                      marginRight: "8px",
+                                    }}
+                                  ></span>
+                                  <span
+                                    style={{
+                                      color: entry.dataKey === getDataKey("retained")
+                                        ? "#6FD195"
+                                        : "#FF5A5F",
+                                    }}
+                                  >
+                                    {`${labelText}: ${showPercentage ? `${entry.value}%` : entry.value}`}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  <Area
+                    type="linear"
+                    dataKey={getDataKey("retained")}
+                    fill="url(#colorRetained)"
+                    stroke="none"
+                    fillOpacity={1}
+                    isAnimationActive={true}
+                  />
+                  <Area
+                    type="linear"
+                    dataKey={getDataKey("lostAgain")}
+                    stroke="none"
+                    fillOpacity={0.5}
+                    fill="url(#colorLostAgain)"
+                    isAnimationActive={true}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey={getDataKey("lostAgain")}
+                    stroke={"#FF5A5F"}
+                    strokeWidth={2}
+                    dot={<CustomDot />}
+                    activeDot={<CustomActiveDot />}
+                    isAnimationActive={true}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey={getDataKey("retained")}
+                    stroke={"#6FD195"}
+                    strokeWidth={2}
+                    dot={<CustomDot />}
+                    activeDot={<CustomActiveDot />}
+                    isAnimationActive={true}
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </>
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 

@@ -122,12 +122,12 @@ $lost-leads-table-border: $mui-shadow-grey;
       margin-bottom: 2rem;
 
       & > *:first-of-type {
-        width: calc(((100% - 2rem) / 3) * 2 + 1rem);
+        width: calc(((100% - 2rem) / 3) * 2 + 1rem) !important;
         height: 100%;
       }
 
       & > *:last-of-type {
-        width: calc((100% - 2rem) / 3);
+        width: calc((100% - 2rem) / 3) !important;
         height: 100%;
       }
     }
