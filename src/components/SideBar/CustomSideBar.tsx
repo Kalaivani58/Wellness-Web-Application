@@ -157,7 +157,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const getIconForMenuItem = (label: string) => {
-    console.log("Getting icon for:", label);
     switch (label.toLowerCase()) {
       case "dashboard":
         return <Window />;

@@ -145,7 +145,6 @@ const PrepaymentManagement = () => {
       entityId: selectedFilters.entity,
       currentStageId: selectedFilters.funnelStage,
     });
-    console.log("1");
   }, [debouncedSearch]);
 
   const handlePageChange = (newPage: number) => {
@@ -157,7 +156,6 @@ const PrepaymentManagement = () => {
       entityId: selectedFilters.entity,
       currentStageId: selectedFilters.funnelStage,
     });
-    console.log("2");
   };
 
   useEffect(() => {
@@ -174,13 +172,11 @@ const PrepaymentManagement = () => {
       if (selectedFilters.entity && selectedFilters.branch.length) {
         fetchFunnelStages();
         fetchLeads({});
-        console.log("3");
       }
     } else {
       if (selectedFilters.branch.length) {
         fetchFunnelStages();
         fetchLeads({});
-        console.log("4");
       }
     }
   }, [selectedFilters.entity, selectedFilters.branch, userRole]);
@@ -344,7 +340,6 @@ const PrepaymentManagement = () => {
     fetchBranches();
     setSearchQuery("");
     fetchLeads({});
-    console.log("5");
   };
 
   const handleOpenPopup = () => {
@@ -515,7 +510,6 @@ const PrepaymentManagement = () => {
                   fetchLeads({
                     currentStageId: newValue.map((stage) => stage.id),
                   });
-                  console.log("6");
                 }}
                 disableCloseOnSelect
                 renderOption={(props, option, { selected }) => (

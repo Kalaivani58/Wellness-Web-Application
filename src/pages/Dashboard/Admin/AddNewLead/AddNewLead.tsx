@@ -314,8 +314,6 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({
 
     if (Object.values(newErrors).some((error) => error)) return;
 
-    console.log("Form Submitted: ", formData);
-
     if (leadId) {
       handleUpdateLead();
     } else {
@@ -403,53 +401,6 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({
               "& .MuiTypography-root": { fontSize: "14px" },
             }}
           />
-
-          {/* <Autocomplete
-            fullWidth
-            options={branches || []}
-            getOptionLabel={(option) => option.name || ""}
-            value={
-              branches?.find(
-                (branch) => branch.branch_id === formData.center
-              ) || null
-            }
-            onChange={(event, newValue) =>
-              setFormData({
-                ...formData,
-                center: newValue ? newValue.branch_id : null,
-              })
-            
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Select Center"
-                error={!!errors.center}
-                helperText={errors.center}
-                required
-              />
-            )}
-          />
-
-          <TextField
-            select
-            fullWidth
-            label="Source"
-            name="source"
-            value={formData.source}
-            onChange={(e) =>
-              setFormData({ ...formData, source: Number(e.target.value) })
-            }
-            error={!!errors.source}
-            helperText={errors.source}
-            required
-          >
-            {leadSources.map((option) => (
-              <MenuItem key={option.id} value={option.id}>
-                {" "}
-                {option.name}
-              </MenuItem>
-            ))}
-          </TextField> */}
 
           <Autocomplete
             fullWidth

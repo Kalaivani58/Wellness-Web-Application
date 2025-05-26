@@ -227,7 +227,6 @@ const LostCustomerRepeatRateCard: React.FC = () => {
         setLoading(false);
       })
       .catch((error) => {
-        console.error("API error:", error);
         showAlert(
           "Error occurred while fetching lost customer repeat rate data. Please try again.",
           "error"

@@ -542,14 +542,6 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
             className="delete-dialog"
           >
             <DialogTitle
-            // sx={{
-            //   display: "flex",
-            //   justifyContent: "space-between",
-            //   alignItems: "center",
-            //   gap: 1,
-            // }}
-
-            // className="delete-title"
             >
               {plans.find((plan) => plan.id === selectedPlanId)?.planName} Plan
               <IconButton onClick={() => setOpenDeleteDialog(false)}>
