@@ -100,6 +100,48 @@
             text-transform: none;
             box-shadow: 1px 1px 4px 1px #b1b1b1;
             font-size: 0.85rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+
+            &.selected-button {
+              background: #fff !important;
+              color: #2ead84 !important;
+              border: 2px solid #2ead84 !important;
+              box-shadow: 1px 1px 4px 1px #b1b1b1 !important;
+              cursor: pointer !important;
+
+              .tick-icon {
+                margin-right: 0.5rem;
+                font-weight: bold;
+                color: #2ead84;
+              }
+            }
+          }
+
+          &:has(.selected-button) {
+            button:not(.selected-button) {
+              opacity: 0.6;
+              filter: blur(0.1875rem);
+              transform: scale(0.98);
+              pointer-events: none;
+              cursor: not-allowed;
+            }
+          }
+
+          .congratulations-box {
+            text-align: center;
+            padding: 1rem 1.5rem;
+            background-color: #e8f5e8;
+            border-radius: 1.5rem;
+            border: 1px solid #4caf50;
+            max-width: 300px;
+            margin: 0 auto;
+
+            .congratulations-text {
+              font-weight: 600;
+              font-size: 0.9rem;
+              color: #2e7d32;
+            }
           }
         }
       }

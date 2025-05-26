@@ -139,7 +139,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const [selectedAction, setSelectedAction] = useState<'reEngage' | 'lostForever' | 'acceptOffer' | null>(null);
+  const [selectedAction, setSelectedAction] = useState<
+    "reEngage" | "lostForever" | "acceptOffer" | null
+  >(null);
 
   const showAlert = (
     message: string,
@@ -221,7 +223,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while fetching goodies",
+              "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -304,15 +306,24 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
   const handleOfferAcceptedClick = () => {
     handleOfferAccepted();
-    setSelectedAction('acceptOffer');
+    setSelectedAction("acceptOffer");
   };
   const handleReEngageClick = () => {
-    setIsReEngaged(true);
-    setSelectedAction('reEngage');
+    if (selectedAction === "reEngage") {
+      setSelectedAction(null);
+      setIsReEngaged(false);
+    } else {
+      setSelectedAction("reEngage");
+      setIsReEngaged(true);
+    }
   };
 
   const handleLostForeverClick = () => {
-    setSelectedAction('lostForever');
+    if (selectedAction === "lostForever") {
+      setSelectedAction(null);
+    } else {
+      setSelectedAction("lostForever");
+    }
   };
   const handleCreateDiscussedDetails = () => {
     const payload = {
@@ -362,7 +373,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while updating lead",
+              "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -373,11 +384,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleSaveUpdates = () => {
-    if (selectedAction === 'lostForever') {
+    if (selectedAction === "lostForever") {
       handleUpdateLead(4);
-    } else if (selectedAction === 'reEngage') {
+    } else if (selectedAction === "reEngage") {
       handleUpdateLead();
-    } else if (selectedAction === 'acceptOffer') {
+    } else if (selectedAction === "acceptOffer") {
       handleUpdateLead();
       handleCreateDiscussedDetails();
     } else {
@@ -550,25 +561,25 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell className="row-label">Special discount</TableCell>
+                        <TableCell className="row-label">
+                          Special discount
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          className="row-value"
-                        >
+                        <TableCell className="row-value">
                           {specialDiscount ?? "0"} %
                         </TableCell>
                       </TableRow>
                       <TableRow>
-                        <TableCell className="row-label">Special Price</TableCell>
+                        <TableCell className="row-label">
+                          Special Price
+                        </TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell
-                          className="row-value"
-                        >
+                        <TableCell className="row-value">
                           {[
                             "₹ ",
                             (selectedPlan?.standardAmount ?? 0) -
-                            (selectedPlan?.standardAmount ?? 0) *
-                            (specialDiscount / 100),
+                              (selectedPlan?.standardAmount ?? 0) *
+                                (specialDiscount / 100),
                           ]}
                         </TableCell>
                       </TableRow>
@@ -588,64 +599,63 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       "linear-gradient(to right, transparent, #ccc, transparent)",
                   }}
                 />
+
                 <Stack className="action-stack">
-                  {selectedAction !== 'acceptOffer' ? (
-
+                  {selectedAction !== "acceptOffer" ? (
                     <>
+                      <Button
+                        variant="outlined"
+                        onClick={handleReEngageClick}
+                        className={
+                          selectedAction === "reEngage" ? "selected-button" : ""
+                        }
+                        disabled={
+                          selectedAction !== null &&
+                          selectedAction !== "reEngage"
+                        }
+                      >
+                        {selectedAction === "reEngage" && (
+                          <span className="tick-icon">✓</span>
+                        )}
+                        {selectedAction === "reEngage"
+                          ? "Re-Engaged"
+                          : "Re-Engage"}
+                      </Button>
 
-                      {selectedAction !== 'lostForever' && selectedAction !== 'acceptOffer' && (
-                        <Button
-                          variant="outlined"
-                          onClick={handleReEngageClick}
-                          disabled={selectedAction === 'reEngage'}
-                        >
-                          Re-Engage
-                        </Button>
-                      )}
+                      <Button
+                        variant="outlined"
+                        onClick={handleLostForeverClick}
+                        className={
+                          selectedAction === "lostForever"
+                            ? "selected-button"
+                            : ""
+                        }
+                        disabled={
+                          selectedAction !== null &&
+                          selectedAction !== "lostForever"
+                        }
+                      >
+                        {selectedAction === "lostForever" && (
+                          <span className="tick-icon">✓</span>
+                        )}
+                        Lost Forever
+                      </Button>
 
-
-                      {selectedAction !== 'reEngage' && selectedAction !== 'acceptOffer' && (
-                        <Button
-                          variant="outlined"
-                          onClick={handleLostForeverClick}
-                          disabled={selectedAction === 'lostForever'}
-                        >
-                          Lost Forever
-                        </Button>
-                      )}
-
-
-                      {selectedAction !== 'lostForever' && selectedAction !== 'reEngage' && (
-                        <Button
-                          variant="contained"
-                          onClick={handleOfferAcceptedClick}
-                          disabled={selectedAction === 'acceptOffer'}
-                        >
-                          Accept Offer
-                        </Button>
-                      )}
+                      <Button
+                        variant="contained"
+                        onClick={handleOfferAcceptedClick}
+                        disabled={
+                          selectedAction !== null &&
+                          selectedAction !== "acceptOffer"
+                        }
+                      >
+                        Accept Offer
+                      </Button>
                     </>
                   ) : (
-                    <Box
-                      sx={{
-                        textAlign: 'center',
-                        py: 2,
-                        px: 1.5,
-                        backgroundColor: '#e8f5e8',
-                        borderRadius: 1.5,
-                        border: '1px solid',
-                        borderColor: '#4caf50',
-                        maxWidth: '300px',
-                        margin: '0 auto'
-                      }}
-                    >
-                      <Typography
-                        variant="body1"
-                        fontWeight="600"
-                        fontSize="1rem"
-                        sx={{ color: '#2e7d32' }}
-                      >
-                        🎉 Congratulations! You Gets A Lead  🎉
+                    <Box className="congratulations-box">
+                      <Typography className="congratulations-text">
+                        🎉 Congratulations! You Gets A Lead 🎉
                       </Typography>
                     </Box>
                   )}
@@ -721,7 +731,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
                   <Stack className="details-section-stack">
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <DatePicker className="date-picker"
+                      <DatePicker
+                        className="date-picker"
                         sx={{ backgroundColor: "#fff" }}
                         label="Date"
                         value={followUpDate}
