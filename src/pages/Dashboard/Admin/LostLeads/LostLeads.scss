@@ -18,56 +18,50 @@ $lost-leads-table-border: $mui-shadow-grey;
   flex-direction: column;
 
   .header {
-  @include flexBox($align-items: center, $justify-content: space-between);
-  margin-bottom: 0.5rem;
-  margin-top: 0.5rem;
-  width: 100%;
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+    width: 100%;
 
-  .title {
-    font-weight: 600;
-    font-size: 1.3125rem;
-  }
-
-  .date-display {
-    color: #666;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-top: 0.25rem;
-  }
-
-  .filters {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    background-color: $mui-white;
-
-
-    .filter-control {
-      min-width: 120px;
+    .title {
+      font-weight: 600;
+      font-size: 1.3125rem;
     }
 
-    .filter-dropdown {
+    .date-display {
+      color: #666;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       background-color: $mui-white;
-      border-radius: 4px;
-      font-size: 0.875rem;
-      height: 40px;
 
-      .MuiOutlinedInput-notchedOutline {
-        border-color: $lost-leads-border;
+      .filter-control {
+        min-width: 120px;
       }
 
-      .MuiSelect-select {
-        padding: 0.5rem 1rem;
+      .filter-dropdown {
+        background-color: $mui-white;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        height: 40px;
+
+        .MuiOutlinedInput-notchedOutline {
+          border-color: $lost-leads-border;
+        }
+
+        .MuiSelect-select {
+          padding: 0.5rem 1rem;
+        }
       }
     }
-
-
-
-
   }
-}
-
 
   .metrics-charts-container {
     display: flex;
@@ -388,36 +382,8 @@ $lost-leads-table-border: $mui-shadow-grey;
         border-radius: 10rem;
         padding: 0.5rem 1rem;
         font-weight: 500;
-
-        &.awareness {
-          background-color: #ebe5f9;
-          color: #913bfa;
-        }
-
-        &.interest {
-          background-color: #dde3ff;
-          color: #2c4bda;
-        }
-
-        &.indent {
-          background-color: #e0f8fb;
-          color: #04a0b5;
-        }
-
-        &.consideration {
-          background-color: #ffe7c2;
-          color: #d98a00;
-        }
-
-        &.evaluation {
-          background-color: #dff6e8;
-          color: #149450;
-        }
-
-        &.sales {
-          background-color: #f6dff0;
-          color: #f149c4;
-        }
+        background-color: #ebe5f9;
+        color: #913bfa;
       }
     }
 

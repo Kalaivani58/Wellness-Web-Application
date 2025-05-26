@@ -628,9 +628,7 @@ const LostLeadsManagement = () => {
 
                     <TableCell>
                       <span
-                        className={`lost-stage-cell ${getStageName(
-                          lead.currentStageId
-                        ).toLowerCase()}`}
+                        className="lost-stage-cell"
                       >
                         {getStageName(lead.currentStageId)}
                       </span>

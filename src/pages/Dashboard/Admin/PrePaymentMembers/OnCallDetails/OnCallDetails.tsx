@@ -150,7 +150,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [otherReasonText, setOtherReasonText] = useState<string>("");
   const [comments, setComments] = useState("");
   const [openCommentsPopup, setOpenCommentsPopup] = useState(false);
-  const [initialStageId, setInitialStageId] = useState<number | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
@@ -206,7 +205,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         if (statusCode === 1000) {
           const lead = response?.data?.lead;
           setLeadDetails(lead);
-          setInitialStageId(lead.currentStageId);
           fetchPlans(Number(lead.branchId));
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
@@ -453,17 +451,16 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         followUpTime?.format("h:mm A")
       ),
       lostReason:
-        selectedLostReasonId === 7
-          ? { id: 7, reason: otherReasonText }
-          : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
-            null,
+        selectedLostReasonId ===
+        lostReasons.find((r) => r.reason === "Other")?.id
+          ? { id: selectedLostReasonId, reason: otherReasonText }
+          : lostReasons.find((r) => r.id === selectedLostReasonId) || null,
       isSalesWon:
         selectedLostReasonId === null ||
         selectedLostReasonId === undefined ||
         selectedLostReasonId === 0
           ? null
           : false,
-
       lostCategory:
         selectedLostReasonId === null ||
         selectedLostReasonId === undefined ||
@@ -781,7 +778,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         <Tooltip
                           title={
                             selectedLostReasonId
-                              ? `Selected: ${
+                              ? `${
                                   lostReasons.find(
                                     (reason) =>
                                       reason.id === selectedLostReasonId
@@ -796,9 +793,20 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           }
                           placement="top"
                           arrow
-                          disableHoverListener={dropdownOpen}
-                          disableFocusListener={dropdownOpen}
-                          disableTouchListener={dropdownOpen}
+                          PopperProps={{
+                            modifiers: [
+                              {
+                                name: "zIndex",
+                                enabled: true,
+                                phase: "beforeWrite",
+                                fn: ({ state }) => {
+                                  state.styles.popper.zIndex = dropdownOpen
+                                    ? "-1"
+                                    : "1500";
+                                },
+                              },
+                            ],
+                          }}
                         >
                           <TextField
                             select
@@ -823,35 +831,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             }}
                             size="small"
                             className="lost-reason-select"
-                            SelectProps={{
-                              onOpen: () => {
-                                setDropdownOpen(true);
-                              },
-                              onClose: () => {
-                                setDropdownOpen(false);
-                              },
-                              MenuProps: {
-                                PaperProps: {
-                                  sx: {
-                                    zIndex: 9999,
-                                    "& .MuiMenuItem-root": {
-                                      "&.Mui-selected": {
-                                        position: "relative",
-                                        "&::after": {
-                                          content: '"✓"',
-                                          position: "absolute",
-                                          right: 8,
-                                          color: "primary.main",
-                                          fontWeight: "bold",
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                                TransitionProps: {
-                                  onEntering: () => setDropdownOpen(true),
-                                  onExited: () => setDropdownOpen(false),
-                                },
+                            slotProps={{
+                              select: {
+                                onOpen: () => setDropdownOpen(true),
+                                onClose: () => setDropdownOpen(false),
                               },
                             }}
                           >
@@ -860,7 +843,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                 <MenuItem
                                   key={reason.id}
                                   value={reason.id}
-                                  disableRipple
                                   selected={selectedLostReasonId === reason.id}
                                   onClick={(e) => {
                                     if (selectedLostReasonId === reason.id) {
@@ -869,15 +851,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                       setSelectedLostReasonId(null);
                                       setOtherReasonText("");
                                     }
-                                  }}
-                                  sx={{
-                                    backgroundColor:
-                                      selectedLostReasonId === reason.id
-                                        ? "action.selected"
-                                        : "transparent",
-                                    "&:hover": {
-                                      backgroundColor: "action.hover",
-                                    },
                                   }}
                                 >
                                   <Box
@@ -915,15 +888,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                       setOtherReasonText("");
                                     }
                                   }}
-                                  sx={{
-                                    backgroundColor:
-                                      selectedLostReasonId === reason.id
-                                        ? "action.selected"
-                                        : "transparent",
-                                    "&:hover": {
-                                      backgroundColor: "action.hover",
-                                    },
-                                  }}
                                 >
                                   {reason.reason}
                                 </MenuItem>
@@ -960,6 +924,20 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         }
                         placement="top"
                         arrow
+                        PopperProps={{
+                          modifiers: [
+                            {
+                              name: "zIndex",
+                              enabled: true,
+                              phase: "beforeWrite",
+                              fn: ({ state }) => {
+                                state.styles.popper.zIndex = dropdownOpen
+                                  ? "-1"
+                                  : "1500";
+                              },
+                            },
+                          ],
+                        }}
                       >
                         <TextField
                           select
@@ -975,6 +953,12 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           }}
                           size="small"
                           className="move-to-select"
+                          slotProps={{
+                            select: {
+                              onOpen: () => setDropdownOpen(true),
+                              onClose: () => setDropdownOpen(false),
+                            },
+                          }}
                         >
                           {funnelStages
                             .filter((stage) => stage.isActive)
