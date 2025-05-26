@@ -214,14 +214,16 @@ const ReEngagementItemsCard: React.FC = () => {
 
   if (loading) {
     return (
-      <Card className="re-engagement-card loading">
-        <CircularProgress size={40} />
-      </Card>
+      <Box className="re-engagement-wrapper">
+        <Card className="re-engagement-card loading">
+          <CircularProgress size={40} />
+        </Card>
+      </Box>
     );
   }
 
   return (
-    <Card className="re-engagement-card">
+    <Box className="re-engagement-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -230,7 +232,7 @@ const ReEngagementItemsCard: React.FC = () => {
       />
 
       <Box
-        className="message-indicator"
+        className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
         onClick={handleMessageClick}
@@ -238,144 +240,146 @@ const ReEngagementItemsCard: React.FC = () => {
         {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="title-container">
-            <Box className="title-icon-wrapper">
-              <img
-                src={reengagementCardIcon}
-                alt="Re-Engagement Items"
-                className="title-icon"
-              />
-            </Box>
-            <Typography variant="subtitle1" className="card-title">
-              Re-Engagement Items
-            </Typography>
-          </Box>
-
-          <Box className="card-controls">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={showPercentage ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
-
-            <IconButton
-              size="small"
-              onClick={handleMenuClick}
-              className="menu-button"
-            >
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-            >
-              <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
-            </Menu>
-          </Box>
-        </Box>
-
-        <Box className="metric-container">
-          <Box className="metric-box">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="metric-label"
-            >
-              Total Re-engagement Attempts
-            </Typography>
-            <Typography variant="body1" className="metric-value">
-              <CountUp
-                end={engagementData.totalAttempts}
-                duration={1.5}
-                separator=","
-              />
-            </Typography>
-          </Box>
-
-          <Box className="metric-box metric-box-right">
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              className="metric-label"
-            >
-              Target
-            </Typography>
-            <Typography variant="body1" className="metric-value">
-              <CountUp
-                end={engagementData.target}
-                duration={1.5}
-                separator=","
-              />
-            </Typography>
-          </Box>
-        </Box>
-
-        <Box className="channel-bars-container">
-          <Box 
-            className="average-line"
-            sx={{
-              left: `${calculateAveragePosition()}%`
-            }}
-          />
-          {engagementData.channels.map((channel) => {
-            const unit = 20;
-            const numBlocks = Math.floor(channel.attempts / unit);
-
-            return (
-              <Box
-                key={channel.channel}
-                className="channel-block-row"
-                onClick={() => handleBarClick(channel.channel)}
-                sx={{ cursor: "pointer" }}
-              >
-                <Box className="channel-info">
-                  {getChannelIcon(channel.channel)}
-                </Box>
-                <Box className="block-bar">
-                  {Array.from({ length: numBlocks }).map((_, idx) => (
-                    <Box
-                      key={idx}
-                      className="block"
-                      sx={{
-                        backgroundColor: getBarColor(channel.attempts),
-                        opacity:
-                          selectedChannel && selectedChannel !== channel.channel
-                            ? 0.4
-                            : 1,
-                      }}
-                    />
-                  ))}
-                  <Box className="block-value">{channel.attempts}</Box>
-                </Box>
+      <Card className="re-engagement-card">
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="title-container">
+              <Box className="title-icon-wrapper">
+                <img
+                  src={reengagementCardIcon}
+                  alt="Re-Engagement Items"
+                  className="title-icon"
+                />
               </Box>
-            );
-          })}
-        </Box>
+              <Typography variant="subtitle1" className="card-title">
+                Re-Engagement Items
+              </Typography>
+            </Box>
 
-        <Box className="err-indicator">
-          <Box className="err-content">
-            <Typography variant="body2" className="err-label">
-              ERR {selectedChannel ? `(${selectedChannel})` : "Overall"}
-            </Typography>
-            <Typography variant="h4" className="err-value">
-              {getFormattedERR()}
-            </Typography>
+            <Box className="card-controls">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={showPercentage ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
+              >
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+              <IconButton
+                size="small"
+                onClick={handleMenuClick}
+                className="menu-button"
+              >
+                <MoreVertIcon fontSize="small" />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+              >
+                <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
+              </Menu>
+            </Box>
           </Box>
-        </Box>
-      </CardContent>
-    </Card>
+
+          <Box className="metric-container">
+            <Box className="metric-box">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="metric-label"
+              >
+                Total Re-engagement Attempts
+              </Typography>
+              <Typography variant="body1" className="metric-value">
+                <CountUp
+                  end={engagementData.totalAttempts}
+                  duration={1.5}
+                  separator=","
+                />
+              </Typography>
+            </Box>
+
+            <Box className="metric-box metric-box-right">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                className="metric-label"
+              >
+                Target
+              </Typography>
+              <Typography variant="body1" className="metric-value">
+                <CountUp
+                  end={engagementData.target}
+                  duration={1.5}
+                  separator=","
+                />
+              </Typography>
+            </Box>
+          </Box>
+
+          <Box className="channel-bars-container">
+            <Box 
+              className="average-line"
+              sx={{
+                left: `${calculateAveragePosition()}%`
+              }}
+            />
+            {engagementData.channels.map((channel) => {
+              const unit = 20;
+              const numBlocks = Math.floor(channel.attempts / unit);
+
+              return (
+                <Box
+                  key={channel.channel}
+                  className="channel-block-row"
+                  onClick={() => handleBarClick(channel.channel)}
+                  sx={{ cursor: "pointer" }}
+                >
+                  <Box className="channel-info">
+                    {getChannelIcon(channel.channel)}
+                  </Box>
+                  <Box className="block-bar">
+                    {Array.from({ length: numBlocks }).map((_, idx) => (
+                      <Box
+                        key={idx}
+                        className="block"
+                        sx={{
+                          backgroundColor: getBarColor(channel.attempts),
+                          opacity:
+                            selectedChannel && selectedChannel !== channel.channel
+                              ? 0.4
+                              : 1,
+                        }}
+                      />
+                    ))}
+                    <Box className="block-value">{channel.attempts}</Box>
+                  </Box>
+                </Box>
+              );
+            })}
+          </Box>
+
+          <Box className="err-indicator">
+            <Box className="err-content">
+              <Typography variant="body2" className="err-label">
+                ERR {selectedChannel ? `(${selectedChannel})` : "Overall"}
+              </Typography>
+              <Typography variant="h4" className="err-value">
+                {getFormattedERR()}
+              </Typography>
+            </Box>
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 

@@ -21,6 +21,7 @@ import {
   ToggleButtonGroup,
   ToggleButton,
 } from "@mui/material";
+import MessageIcon from "@mui/icons-material/Message";
 import {
   ComposedChart,
   Line,
@@ -296,8 +297,12 @@ const WinBackRateCard: React.FC = () => {
     }
   };
 
+  const handleMessageClick = (): void => {
+    showAlert("Message dialog would open here", "info");
+  };
+
   return (
-    <Card className="call-metrics-card">
+    <Box className="winback-metrics-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -306,240 +311,241 @@ const WinBackRateCard: React.FC = () => {
       />
 
       <Box
-        className="message-indicator"
+        className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
         onMouseLeave={() => setShowMessageIcon(false)}
+        onClick={handleMessageClick}
       >
-        {showMessageIcon && (
-          <MessageCircle size={16} className="message-icon" />
-        )}
+        {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="card-title">
-            <Box className="icon-container">
-              <img
-                src={winbackRateIcon}
-                alt="Win Back Rate Icon"
-                className="filter-icon"
-              />
+      <Card className="call-metrics-card">
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="card-title">
+              <Box className="icon-container">
+                <img
+                  src={winbackRateIcon}
+                  alt="Win Back Rate Icon"
+                  className="filter-icon"
+                />
+              </Box>
+              <Typography variant="subtitle1" className="title-text">
+                Win Back Rate
+              </Typography>
             </Box>
-            <Typography variant="subtitle1" className="title-text">
-              Win Back Rate
+
+            <Box className="card-controls">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={viewMode === "percent" ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
+              >
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+              <IconButton
+                size="small"
+                onClick={handleOpenSettings}
+                className="menu-button"
+              >
+                <MoreVertical size={18} />
+              </IconButton>
+
+              <Menu
+                anchorEl={settingsAnchorEl}
+                open={Boolean(settingsAnchorEl)}
+                onClose={handleCloseSettings}
+                slotProps={{
+                  paper: {
+                    elevation: 3,
+                    sx: { minWidth: 150 },
+                  },
+                }}
+              >
+                <MenuItem onClick={handleCloseSettings}>
+                  <Settings size={14} style={{ marginRight: 8 }} />
+                  Settings
+                </MenuItem>
+              </Menu>
+            </Box>
+          </Box>
+
+          <Box className="subtitle-container">
+            <Typography variant="body1" className="subtitle-text">
+              Total Lost Customer {winBackData.totalLostCustomers}
             </Typography>
           </Box>
 
-          <Box className="card-controls">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={viewMode === "percent" ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
-
-            <IconButton
-              size="small"
-              onClick={handleOpenSettings}
-              className="menu-button"
-            >
-              <MoreVertical size={18} />
-            </IconButton>
-
-            <Menu
-              anchorEl={settingsAnchorEl}
-              open={Boolean(settingsAnchorEl)}
-              onClose={handleCloseSettings}
-              slotProps={{
-                paper: {
-                  elevation: 3,
-                  sx: { minWidth: 150 },
-                },
-              }}
-            >
-              <MenuItem onClick={handleCloseSettings}>
-                <Settings size={14} style={{ marginRight: 8 }} />
-                Settings
-              </MenuItem>
-            </Menu>
-          </Box>
-        </Box>
-
-        <Box className="subtitle-container">
-          <Typography variant="body1" className="subtitle-text">
-            Total Lost Customer {winBackData.totalLostCustomers}
-          </Typography>
-        </Box>
-
-        <Box className="main-content">
-          <Box className="chart-container">
-            {loading ? (
-              <Box className="loading-container">
-                <CircularProgress size={36} />
-              </Box>
-            ) : (
-              <>
-                <Box className="legend-container">
-                  <Box className="legend-item">
-                    <Box className="legend-dot-wrapper calls-wrapper">
-                      <Box className="legend-dot calls-dot" />
+          <Box className="main-content">
+            <Box className="chart-container">
+              {loading ? (
+                <Box className="loading-container">
+                  <CircularProgress size={36} />
+                </Box>
+              ) : (
+                <>
+                  <Box className="legend-container">
+                    <Box className="legend-item">
+                      <Box className="legend-dot-wrapper calls-wrapper">
+                        <Box className="legend-dot calls-dot" />
+                      </Box>
+                      <Typography variant="caption" className="legend-text">
+                        Attempts
+                      </Typography>
                     </Box>
-                    <Typography variant="caption" className="legend-text">
-                      Attempts
-                    </Typography>
+
+                    <Box className="legend-item">
+                      <Box className="legend-dot-wrapper adherence-wrapper">
+                        <Box className="legend-dot adherence-dot" />
+                      </Box>
+                      <Typography variant="caption" className="legend-text">
+                        Win Back Rate
+                      </Typography>
+                    </Box>
                   </Box>
 
-                  <Box className="legend-item">
-                    <Box className="legend-dot-wrapper adherence-wrapper">
-                      <Box className="legend-dot adherence-dot" />
-                    </Box>
-                    <Typography variant="caption" className="legend-text">
-                      Win Back Rate
-                    </Typography>
+                  <Box className="chart-wrapper no-scroll">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <ComposedChart
+                        data={chartData}
+                        margin={{ top: 5, right: 10, bottom: 20, left: 0 }}
+                      >
+                        <CartesianGrid
+                          strokeDasharray="5 5"
+                          strokeWidth={2}
+                          vertical={false}
+                          stroke="#e0e0e0"
+                        />
+                        <XAxis
+                          dataKey="day"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fontSize: 10 }}
+                        />
+                        <YAxis
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fontSize: 10 }}
+                          domain={[0, "dataMax + 20"]}
+                          tickCount={6}
+                          allowDecimals={false}
+                        />
+                        <RechartsTooltip
+                          formatter={(value: number | string, name: string) => {
+                            if (
+                              name === "winBackRate" &&
+                              typeof value === "number"
+                            ) {
+                              return [`${value.toFixed(1)}%`, "Win Back Rate"];
+                            }
+                            if (name === "attempts") {
+                              return [`${value}`, "Attempts"];
+                            }
+                            return [value, name];
+                          }}
+                          labelFormatter={(label) => (
+                            <span style={{ fontSize: "10px", color: "#666" }}>
+                              {label}
+                            </span>
+                          )}
+                          contentStyle={{
+                            backgroundColor: "rgba(255, 255, 255, 0.95)",
+                            border: "none",
+                            borderRadius: 8,
+                            boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+                            fontSize: "12px",
+                          }}
+                        />
+                        <Bar
+                          dataKey="attempts"
+                          fill="#6366f1"
+                          radius={[4, 4, 0, 0]}
+                          barSize={32}
+                          onClick={(data, index) => handleBarClick(data, index)}
+                          cursor="pointer"
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="winBackRate"
+                          stroke="#10b981"
+                          strokeWidth={2}
+                          dot={{
+                            r: 4,
+                            stroke: "#10b981",
+                            fill: "white",
+                            strokeWidth: 2,
+                          }}
+                          activeDot={{
+                            r: 6,
+                            stroke: "#10b981",
+                            fill: "white",
+                            strokeWidth: 2,
+                          }}
+                        />
+                      </ComposedChart>
+                    </ResponsiveContainer>
                   </Box>
+                </>
+              )}
+            </Box>
+
+            <Box className="metric-container">
+              <Box className="metrics-box">
+                <Typography variant="subtitle1" className="metrics-title">
+                  {metricsTitle}
+                </Typography>
+
+                <Box className="metrics-rows">
+                  <MetricRow
+                    icon={<Phone size={14} color="#4383ff" />}
+                    label="Number of Attempts"
+                    value={currentMetrics.attempts}
+                  />
+
+                  <MetricRow
+                    icon={<Clock size={14} color="#FFA500" />}
+                    label="Avg. time taken"
+                    value={currentMetrics.avgTimeTaken}
+                  />
+
+                  <MetricRow
+                    icon={<Check size={14} color="#10b981" />}
+                    label="Successfully Reached"
+                    value={formatMetricValue(
+                      "successfullyReached",
+                      currentMetrics.successfullyReached
+                    )}
+                  />
+
+                  <MetricRow
+                    icon={<Users size={14} color="#2E6F40" />}
+                    label="Win Back Probability Score"
+                    value={formatMetricValue(
+                      "winBackScore",
+                      currentMetrics.winBackScore
+                    )}
+                  />
+
+                  <MetricRow
+                    icon={<DollarSign size={14} color="#4383ff" />}
+                    label="Potential Revenue Gain"
+                    value={formatIndianCurrency(currentMetrics.potentialRevenue)}
+                  />
                 </Box>
-
-                <Box className="chart-wrapper no-scroll">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart
-                      data={chartData}
-                      margin={{ top: 5, right: 10, bottom: 20, left: 0 }}
-                    >
-                      <CartesianGrid
-                        strokeDasharray="5 5"
-                        strokeWidth={2}
-                        vertical={false}
-                        stroke="#e0e0e0"
-                      />
-                      <XAxis
-                        dataKey="day"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 10 }}
-                      />
-                      <YAxis
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 10 }}
-                        domain={[0, "dataMax + 20"]}
-                        tickCount={6}
-                        allowDecimals={false}
-                      />
-                      <RechartsTooltip
-                        formatter={(value: number | string, name: string) => {
-                          if (
-                            name === "winBackRate" &&
-                            typeof value === "number"
-                          ) {
-                            return [`${value.toFixed(1)}%`, "Win Back Rate"];
-                          }
-                          if (name === "attempts") {
-                            return [`${value}`, "Attempts"];
-                          }
-                          return [value, name];
-                        }}
-                        labelFormatter={(label) => (
-                          <span style={{ fontSize: "10px", color: "#666" }}>
-                            {label}
-                          </span>
-                        )}
-                        contentStyle={{
-                          backgroundColor: "rgba(255, 255, 255, 0.95)",
-                          border: "none",
-                          borderRadius: 8,
-                          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-                          fontSize: "12px",
-                        }}
-                      />
-                      <Bar
-                        dataKey="attempts"
-                        fill="#6366f1"
-                        radius={[4, 4, 0, 0]}
-                        barSize={32}
-                        onClick={(data, index) => handleBarClick(data, index)}
-                        cursor="pointer"
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="winBackRate"
-                        stroke="#10b981"
-                        strokeWidth={2}
-                        dot={{
-                          r: 4,
-                          stroke: "#10b981",
-                          fill: "white",
-                          strokeWidth: 2,
-                        }}
-                        activeDot={{
-                          r: 6,
-                          stroke: "#10b981",
-                          fill: "white",
-                          strokeWidth: 2,
-                        }}
-                      />
-                    </ComposedChart>
-                  </ResponsiveContainer>
-                </Box>
-              </>
-            )}
-          </Box>
-
-          <Box className="metric-container">
-            <Box className="metrics-box">
-              <Typography variant="subtitle1" className="metrics-title">
-                {metricsTitle}
-              </Typography>
-
-              <Box className="metrics-rows">
-                <MetricRow
-                  icon={<Phone size={14} color="#4383ff" />}
-                  label="Number of Attempts"
-                  value={currentMetrics.attempts}
-                />
-
-                <MetricRow
-                  icon={<Clock size={14} color="#FFA500" />}
-                  label="Avg. time taken"
-                  value={currentMetrics.avgTimeTaken}
-                />
-
-                <MetricRow
-                  icon={<Check size={14} color="#10b981" />}
-                  label="Successfully Reached"
-                  value={formatMetricValue(
-                    "successfullyReached",
-                    currentMetrics.successfullyReached
-                  )}
-                />
-
-                <MetricRow
-                  icon={<Users size={14} color="#2E6F40" />}
-                  label="Win Back Probability Score"
-                  value={formatMetricValue(
-                    "winBackScore",
-                    currentMetrics.winBackScore
-                  )}
-                />
-
-                <MetricRow
-                  icon={<DollarSign size={14} color="#4383ff" />}
-                  label="Potential Revenue Gain"
-                  value={formatIndianCurrency(currentMetrics.potentialRevenue)}
-                />
               </Box>
             </Box>
           </Box>
-        </Box>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 

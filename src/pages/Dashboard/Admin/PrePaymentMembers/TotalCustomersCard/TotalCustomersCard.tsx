@@ -180,14 +180,16 @@ const TotalLostCustomersCard: React.FC = () => {
 
   if (loading) {
     return (
-      <Card className="lost-customers-card loading">
-        <CircularProgress size={40} />
-      </Card>
+      <Box className="lost-customers-wrapper">
+        <Card className="lost-customers-card loading">
+          <CircularProgress size={40} />
+        </Card>
+      </Box>
     );
   }
 
   return (
-    <Card className="lost-customers-card">
+    <Box className="lost-customers-wrapper">
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -204,113 +206,115 @@ const TotalLostCustomersCard: React.FC = () => {
         {showMessageIcon && <MessageIcon className="message-icon" />}
       </Box>
 
-      <CardContent className="card-content">
-        <Box className="card-header">
-          <Box className="title-container">
-            <Box className="icon-container">
-              <img src={leadToSaleIcon} alt="lead to sale" className="title-icon" />
-            </Box>
-            <Typography variant="subtitle1" className="card-title">
-              Lead to Sale Journey
-            </Typography>
-          </Box>
-
-          <Box className="controls-container">
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              value={showPercentage ? "%" : "#"}
-              onChange={handleToggleChange}
-              className="toggle-group"
-            >
-              <ToggleButton value="#" aria-label="numbers">
-                #
-              </ToggleButton>
-              <ToggleButton value="%" aria-label="percentage">
-                %
-              </ToggleButton>
-            </ToggleButtonGroup>
-
-            <IconButton
-              size="small"
-              onClick={handleMenuClick}
-              className="menu-button"
-            >
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuClose}
-            >
-              <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
-            </Menu>
-          </Box>
-        </Box>
-
-        <Typography variant="h4" className="total-value">
-          <CountUp end={funnelData.total} duration={1.5} />
-        </Typography>
-
-        <Box className="journey-progress">
-          {funnelData.stages.map((stage, index) => {
-            if (stage.value === 0) return null;
-
-            const percentValue: number =
-              funnelData.total > 0
-                ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
-                : 0;
-
-            return (
-              <Tooltip
-                key={index}
-                title={`${stage.name}: ${
-                  showPercentage ? `${percentValue}%` : stage.value
-                }`}
-                arrow
-              >
-                <Box
-                  className="progress-bar-segment"
-                  sx={{
-                    backgroundColor: stage.color,
-                    flex: stage.value,
-                    minWidth: "0.625rem",
-                  }}
-                />
-              </Tooltip>
-            );
-          })}
-        </Box>
-
-        <Box className="journey-details">
-          {funnelData.stages.map((stage, index) => {
-            const percentValue: number =
-              funnelData.total > 0
-                ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
-                : 0;
-            const valueToShow: string | number = showPercentage
-              ? `${percentValue}%`
-              : stage.value;
-
-            return (
-              <Box key={index} className="stage-item">
-                <Box
-                  className="stage-indicator"
-                  sx={{ backgroundColor: stage.color }}
-                />
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  className="stage-text"
-                >
-                  {valueToShow} {stage.name}
-                </Typography>
+      <Card className="lost-customers-card">
+        <CardContent className="card-content">
+          <Box className="card-header">
+            <Box className="title-container">
+              <Box className="icon-container">
+                <img src={leadToSaleIcon} alt="lead to sale" className="title-icon" />
               </Box>
-            );
-          })}
-        </Box>
-      </CardContent>
-    </Card>
+              <Typography variant="subtitle1" className="card-title">
+                Lead to Sale Journey
+              </Typography>
+            </Box>
+
+            <Box className="controls-container">
+              <ToggleButtonGroup
+                exclusive
+                size="small"
+                value={showPercentage ? "%" : "#"}
+                onChange={handleToggleChange}
+                className="toggle-group"
+              >
+                <ToggleButton value="#" aria-label="numbers">
+                  #
+                </ToggleButton>
+                <ToggleButton value="%" aria-label="percentage">
+                  %
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+              <IconButton
+                size="small"
+                onClick={handleMenuClick}
+                className="menu-button"
+              >
+                <MoreVertIcon fontSize="small" />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+              >
+                <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
+              </Menu>
+            </Box>
+          </Box>
+
+          <Typography variant="h4" className="total-value">
+            <CountUp end={funnelData.total} duration={1.5} />
+          </Typography>
+
+          <Box className="journey-progress">
+            {funnelData.stages.map((stage, index) => {
+              if (stage.value === 0) return null;
+
+              const percentValue: number =
+                funnelData.total > 0
+                  ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
+                  : 0;
+
+              return (
+                <Tooltip
+                  key={index}
+                  title={`${stage.name}: ${
+                    showPercentage ? `${percentValue}%` : stage.value
+                  }`}
+                  arrow
+                >
+                  <Box
+                    className="progress-bar-segment"
+                    sx={{
+                      backgroundColor: stage.color,
+                      flex: stage.value,
+                      minWidth: "0.625rem",
+                    }}
+                  />
+                </Tooltip>
+              );
+            })}
+          </Box>
+
+          <Box className="journey-details">
+            {funnelData.stages.map((stage, index) => {
+              const percentValue: number =
+                funnelData.total > 0
+                  ? Number(((stage.value / funnelData.total) * 100).toFixed(0))
+                  : 0;
+              const valueToShow: string | number = showPercentage
+                ? `${percentValue}%`
+                : stage.value;
+
+              return (
+                <Box key={index} className="stage-item">
+                  <Box
+                    className="stage-indicator"
+                    sx={{ backgroundColor: stage.color }}
+                  />
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    className="stage-text"
+                  >
+                    {valueToShow} {stage.name}
+                  </Typography>
+                </Box>
+              );
+            })}
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 };
 
