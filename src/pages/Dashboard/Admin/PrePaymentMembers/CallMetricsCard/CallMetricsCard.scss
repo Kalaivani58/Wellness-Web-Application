@@ -12,16 +12,12 @@
     left: -0.25rem;
     width: 0.25rem;
     height: 1.75rem;
-<<<<<<< HEAD
     background: linear-gradient(
       180deg,
       $mui-blue 0%,
       $mui-blue 50%,
       $mui-blue 100%
     );
-=======
-    background: linear-gradient(180deg, $mui-blue 0%, $mui-blue 50%, $mui-blue 100%);
->>>>>>> 49aed89bb03b12350d281b3b4b71f8974cd14b72
     border-radius: 0.125rem;
     border-top-left-radius: 0.5rem;
     border-bottom-left-radius: 0.5rem;
@@ -233,41 +229,8 @@
           overflow-x: auto;
           padding-bottom: 0.3125rem;
 
-          .chart-with-fixed-axis {
-            display: flex;
-            position: relative;
-            width: 100%;
-            height: 100%;
-          }
-
-          .fixed-y-axis {
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 2.5rem;
-            z-index: 10;
-            background: white;
-            border-right: 0.063rem solid #e0e0e0;
-          }
-
-          .y-axis-container {
-            @include flexBox(
-              $direction: column,
-              $justify-content: space-between
-            );
-            height: calc(100% - 1.25rem);
-            padding: 0.3125rem 0 0.9375rem 0.3125rem;
-          }
-
-          .y-axis-tick {
-            @include flexBox($align-items: center, $justify-content: flex-end);
-            padding-right: 0.5rem;
-          }
-
           .scrollable-chart-container {
-            margin-left: 2.5rem;
-            width: calc(100% - 2.5rem);
+            width: 100%;
             height: 100%;
             overflow-x: auto;
             overflow-y: hidden;
@@ -301,7 +264,7 @@
       }
 
       .metric-container {
-        flex: 0 0 40% !important;
+        flex: 0 0 40%;
         height: 100%;
 
         .metric-box {
@@ -311,7 +274,7 @@
           box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.05);
           background-color: #fafbfc;
           width: calc(100% - 4.5rem);
-          height: calc(100% - 1.3rem) !important;
+          height: calc(100% - 2.3rem);
           @include flexBox($direction: column);
 
           .metrics-title {

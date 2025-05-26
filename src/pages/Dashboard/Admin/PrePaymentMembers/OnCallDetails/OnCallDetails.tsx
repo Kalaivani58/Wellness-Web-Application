@@ -447,17 +447,29 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
     const updatedLeadDetails: Lead = {
       ...leadDetails,
-      isSalesWon: selectedLostReasonId !== null ? false : null,
+
       followUp: convertToTimestamp(
         followUpDate,
         followUpTime?.format("h:mm A")
       ),
       lostReason:
-        selectedLostReasonId === 6
-          ? { id: 6, reason: otherReasonText }
+        selectedLostReasonId === 7
+          ? { id: 7, reason: otherReasonText }
           : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
             null,
-      lostCategory: selectedLostReasonId !== null ? 1 : null,
+      isSalesWon:
+        selectedLostReasonId === null ||
+        selectedLostReasonId === undefined ||
+        selectedLostReasonId === 0
+          ? null
+          : false,
+
+      lostCategory:
+        selectedLostReasonId === null ||
+        selectedLostReasonId === undefined ||
+        selectedLostReasonId === 0
+          ? null
+          : 1,
     };
 
     setLeadDetails(updatedLeadDetails);
@@ -965,18 +977,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           className="move-to-select"
                         >
                           {funnelStages
-                            .filter((stage) => {
-                              const initialStage = funnelStages.find(
-                                (s) => s.id === initialStageId
-                              );
-                              const initialPosition =
-                                initialStage?.position || 0;
-
-                              return (
-                                stage.isActive &&
-                                stage.position >= initialPosition
-                              );
-                            })
+                            .filter((stage) => stage.isActive)
                             .sort((a, b) => a.position - b.position)
                             .map((stage) => (
                               <MenuItem key={stage.id} value={stage.id}>
