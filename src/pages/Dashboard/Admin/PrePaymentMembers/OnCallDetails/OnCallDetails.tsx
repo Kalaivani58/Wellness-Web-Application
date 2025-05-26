@@ -197,43 +197,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       });
   };
 
-  // const fetchLeadDetails = (leadId: number | null) => {
-  //   apiGet(`${API.GET_LEAD_DETAILS}/${leadId}`)
-  //     .then((response) => {
-  //       const statusCode = response?.status?.code;
-  //       const message = response?.status?.message;
-
-  //       if (statusCode === 1000) {
-  //         const lead = response?.data?.lead;
-  //         setLeadDetails(lead);
-  //         fetchPlans(Number(lead.branchId));
-  //         fetchGoodies(Number(lead.branchId));
-  //         fetchFunnelStageDetails(Number(lead.currentStageId));
-  //         fetchFunnelStages(Number(lead.branchId));
-  //         setComments(lead.comments);
-
-  //         console.log("you gotchaa");
-
-  //         const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
-
-  //         const [day, month, year] = date.split("/");
-  //         const formattedDate = `${year}-${month}-${day}`;
-
-  //         const fullDateTime = `${formattedDate} ${time}`;
-  //         const followUp = dayjs(fullDateTime, "YYYY-MM-DD HH:mm");
-
-  //         setFollowUpDate(dayjs(formattedDate));
-  //         setFollowUpTime(followUp);
-  //       } else {
-  //         showAlert(message, "error");
-  //         setLeadDetails(null);
-  //       }
-  //     })
-  //     .catch(() => {
-  //       showAlert("Failed to fetch lead details. Please try again.", "error");
-  //       setLeadDetails(null);
-  //     });
-  // };
   const fetchLeadDetails = (leadId: number | null) => {
     apiGet(`${API.GET_LEAD_DETAILS}/${leadId}`)
       .then((response) => {
@@ -243,14 +206,12 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         if (statusCode === 1000) {
           const lead = response?.data?.lead;
           setLeadDetails(lead);
-          setInitialStageId(lead.currentStageId); // Store initial stage ID
+          setInitialStageId(lead.currentStageId);
           fetchPlans(Number(lead.branchId));
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
           fetchFunnelStages(Number(lead.branchId));
           setComments(lead.comments);
-
-          console.log("you gotchaa");
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
 
@@ -303,7 +264,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while fetching goodies",
+              "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -460,13 +421,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       offerStatus: reinstatedOffer
         ? "Reinstated"
         : isOfferAccepted
-          ? "Accepted"
-          : "Discussed",
+        ? "Accepted"
+        : "Discussed",
       offerType: reinstatedOffer
         ? "Negotiated"
         : requestedOffer
-          ? "AI"
-          : "Standard",
+        ? "AI"
+        : "Standard",
     };
     apiPost(API.CREATE_OFFER_DISCUSSED, payload)
       .then((data) => {
@@ -495,7 +456,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         selectedLostReasonId === 6
           ? { id: 6, reason: otherReasonText }
           : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
-          null,
+            null,
       lostCategory: selectedLostReasonId !== null ? 1 : null,
     };
 
@@ -508,7 +469,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while updating lead",
+              "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -699,14 +660,20 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                 </Box>
 
                 <Stack className="action-buttons-container">
-                  <Box display={"flex"} flexDirection={"row"} alignItems={"center"} gap={1} minHeight="32px">
+                  <Box
+                    display={"flex"}
+                    flexDirection={"row"}
+                    alignItems={"center"}
+                    gap={1}
+                    minHeight="32px"
+                  >
                     {!requestedOffer && !isOfferAccepted && (
                       <Button
                         variant="outlined"
                         size="small"
                         onClick={handleRequestOffer}
                         className="action-button"
-                        sx={{ height: '32px' }}
+                        sx={{ height: "32px" }}
                       >
                         Request Offer
                       </Button>
@@ -718,7 +685,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         alignSelf="center"
                         fontWeight="600"
                         fontSize="1rem"
-                        sx={{ lineHeight: '32px' }}
+                        sx={{ lineHeight: "32px" }}
                       >
                         Final Offer Price: ₹{requestedOffer.finalPrice}
                       </Typography>
@@ -731,25 +698,26 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         fontWeight="600"
                         fontSize="1rem"
                         sx={{
-                          color: 'success.main',
-                          lineHeight: '32px'
+                          color: "success.main",
+                          lineHeight: "32px",
                         }}
                       >
-                        {requestedOffer
-                          ? <Typography
+                        {requestedOffer ? (
+                          <Typography
                             variant="body2"
                             alignSelf="center"
                             fontWeight="600"
                             fontSize="1rem"
                             sx={{
-                              color: '#000',
-                              lineHeight: '32px'
+                              color: "#000",
+                              lineHeight: "32px",
                             }}
                           >
                             Final Offer Price: ₹{requestedOffer.finalPrice}
                           </Typography>
-                          : "Offer Accepted Successfully! 🎉"
-                        }
+                        ) : (
+                          "Offer Accepted Successfully! 🎉"
+                        )}
                       </Typography>
                     )}
                   </Box>
@@ -760,7 +728,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       size="small"
                       onClick={handleOfferAccepted}
                       className="action-button"
-                      sx={{ height: '32px' }}
+                      sx={{ height: "32px" }}
                     >
                       Accept Offer
                     </Button>
@@ -786,21 +754,32 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       <Button
                         variant="outlined"
                         size="small"
-                        className={reinstatedOffer ? "reinstate-button disable" : "reinstate-button"}
+                        className={
+                          reinstatedOffer
+                            ? "reinstate-button disable"
+                            : "reinstate-button"
+                        }
                         onClick={handleReinstateOffer}
                         disabled={reinstatedOffer !== null}
                       >
                         {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
                       </Button>
 
-                      <Box sx={{ position: 'relative' }}>
+                      <Box sx={{ position: "relative" }}>
                         <Tooltip
                           title={
                             selectedLostReasonId
-                              ? `Selected: ${lostReasons.find(reason => reason.id === selectedLostReasonId)?.reason === "Other"
-                                ? `Other: ${otherReasonText}`
-                                : lostReasons.find(reason => reason.id === selectedLostReasonId)?.reason || ''
-                              }`
+                              ? `Selected: ${
+                                  lostReasons.find(
+                                    (reason) =>
+                                      reason.id === selectedLostReasonId
+                                  )?.reason === "Other"
+                                    ? `Other: ${otherReasonText}`
+                                    : lostReasons.find(
+                                        (reason) =>
+                                          reason.id === selectedLostReasonId
+                                      )?.reason || ""
+                                }`
                               : "No reason selected"
                           }
                           placement="top"
@@ -808,29 +787,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           disableHoverListener={dropdownOpen}
                           disableFocusListener={dropdownOpen}
                           disableTouchListener={dropdownOpen}
-                          slotProps={{
-                            tooltip: {
-                              sx: {
-                                backgroundColor: 'rgba(255, 255, 255, 0.50)',
-                                color: 'rgba(0, 0, 0, 0.87)',
-                                border: '1px solid rgba(0, 0, 0, 0.12)',
-                                borderRadius: '4px',
-                                fontSize: '0.75rem',
-                                fontWeight: 400,
-                                padding: '6px 12px',
-                                minHeight: '24px',
-                                maxWidth: '250px',
-                                lineHeight: 1.2,
-                                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-                                '& .MuiTooltip-arrow': {
-                                  color: 'rgba(255, 255, 255, 0.95)',
-                                  '&::before': {
-                                    border: '1px solid rgba(0, 0, 0, 0.12)',
-                                  }
-                                }
-                              }
-                            }
-                          }}
                         >
                           <TextField
                             select
@@ -844,7 +800,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                 setOtherReasonText("");
                               } else {
                                 setSelectedLostReasonId(newReasonId);
-                                const selectedReason = lostReasons.find(reason => reason.id === newReasonId);
+                                const selectedReason = lostReasons.find(
+                                  (reason) => reason.id === newReasonId
+                                );
                                 if (selectedReason?.reason !== "Other") {
                                   setOtherReasonText("");
                                 }
@@ -864,25 +822,25 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                 PaperProps: {
                                   sx: {
                                     zIndex: 9999,
-                                    '& .MuiMenuItem-root': {
-                                      '&.Mui-selected': {
-                                        position: 'relative',
-                                        '&::after': {
+                                    "& .MuiMenuItem-root": {
+                                      "&.Mui-selected": {
+                                        position: "relative",
+                                        "&::after": {
                                           content: '"✓"',
-                                          position: 'absolute',
+                                          position: "absolute",
                                           right: 8,
-                                          color: 'primary.main',
-                                          fontWeight: 'bold'
-                                        }
-                                      }
-                                    }
-                                  }
+                                          color: "primary.main",
+                                          fontWeight: "bold",
+                                        },
+                                      },
+                                    },
+                                  },
                                 },
                                 TransitionProps: {
                                   onEntering: () => setDropdownOpen(true),
                                   onExited: () => setDropdownOpen(false),
-                                }
-                              }
+                                },
+                              },
                             }}
                           >
                             {lostReasons.map((reason) =>
@@ -901,13 +859,21 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                     }
                                   }}
                                   sx={{
-                                    backgroundColor: selectedLostReasonId === reason.id ? 'action.selected' : 'transparent',
-                                    '&:hover': {
-                                      backgroundColor: 'action.hover'
-                                    }
+                                    backgroundColor:
+                                      selectedLostReasonId === reason.id
+                                        ? "action.selected"
+                                        : "transparent",
+                                    "&:hover": {
+                                      backgroundColor: "action.hover",
+                                    },
                                   }}
                                 >
-                                  <Box display="flex" alignItems="center" gap={1} width="100%">
+                                  <Box
+                                    display="flex"
+                                    alignItems="center"
+                                    gap={1}
+                                    width="100%"
+                                  >
                                     <Typography>Other:</Typography>
                                     <TextField
                                       variant="standard"
@@ -938,10 +904,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                     }
                                   }}
                                   sx={{
-                                    backgroundColor: selectedLostReasonId === reason.id ? 'action.selected' : 'transparent',
-                                    '&:hover': {
-                                      backgroundColor: 'action.hover'
-                                    }
+                                    backgroundColor:
+                                      selectedLostReasonId === reason.id
+                                        ? "action.selected"
+                                        : "transparent",
+                                    "&:hover": {
+                                      backgroundColor: "action.hover",
+                                    },
                                   }}
                                 >
                                   {reason.reason}
@@ -957,11 +926,11 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                   setOtherReasonText("");
                                 }}
                                 sx={{
-                                  color: 'error.main',
-                                  fontStyle: 'italic',
-                                  borderTop: '1px solid',
-                                  borderColor: 'divider',
-                                  mt: 1
+                                  color: "error.main",
+                                  fontStyle: "italic",
+                                  borderTop: "1px solid",
+                                  borderColor: "divider",
+                                  mt: 1,
                                 }}
                               >
                                 Clear Selection
@@ -971,59 +940,71 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         </Tooltip>
                       </Box>
 
-                      <TextField
-                        select
-                        label="Move to"
-                        value={leadDetails?.currentStageId || ""}
-                        onChange={(e) => {
-                          const newStageId = Number(e.target.value);
-                          setLeadDetails((prev) =>
-                            prev ? { ...prev, currentStageId: newStageId } : prev
-                          );
-                          fetchFunnelStageDetails(newStageId);
-                        }}
-                        size="small"
-                        className="move-to-select"
+                      <Tooltip
+                        title={
+                          funnelStages.find(
+                            (stage) => stage.id === leadDetails?.currentStageId
+                          )?.name || ""
+                        }
+                        placement="top"
+                        arrow
                       >
-                        {funnelStages
-                          .filter((stage) => {
-                            const initialStage = funnelStages.find(
-                              (s) => s.id === initialStageId
+                        <TextField
+                          select
+                          label="Move to"
+                          value={leadDetails?.currentStageId || ""}
+                          onChange={(e) => {
+                            const newStageId = Number(e.target.value);
+                            setLeadDetails((prev) =>
+                              prev
+                                ? { ...prev, currentStageId: newStageId }
+                                : prev
                             );
-                            const initialPosition = initialStage?.position || 0;
+                          }}
+                          size="small"
+                          className="move-to-select"
+                        >
+                          {funnelStages
+                            .filter((stage) => {
+                              const initialStage = funnelStages.find(
+                                (s) => s.id === initialStageId
+                              );
+                              const initialPosition =
+                                initialStage?.position || 0;
 
-                            return (
-                              stage.isActive &&
-                              stage.position >= initialPosition
-                            );
-                          })
-                          .sort((a, b) => a.position - b.position)
-                          .map((stage) => (
-                            <MenuItem key={stage.id} value={stage.id}>
-                              {stage.name}
-                            </MenuItem>
-                          ))}
-                      </TextField>
+                              return (
+                                stage.isActive &&
+                                stage.position >= initialPosition
+                              );
+                            })
+                            .sort((a, b) => a.position - b.position)
+                            .map((stage) => (
+                              <MenuItem key={stage.id} value={stage.id}>
+                                {stage.name}
+                              </MenuItem>
+                            ))}
+                        </TextField>
+                      </Tooltip>
                     </>
                   ) : (
                     <Box
                       sx={{
-                        textAlign: 'center',
+                        textAlign: "center",
                         py: 2,
                         px: 1.5,
-                        backgroundColor: '#e8f5e8',
+                        backgroundColor: "#e8f5e8",
                         borderRadius: 1.5,
-                        border: '1px solid',
-                        borderColor: '#4caf50',
-                        maxWidth: '300px',
-                        margin: '0 auto'
+                        border: "1px solid",
+                        borderColor: "#4caf50",
+                        maxWidth: "300px",
+                        margin: "0 auto",
                       }}
                     >
                       <Typography
                         variant="body1"
                         fontWeight="600"
                         fontSize="0.9rem"
-                        sx={{ color: '#2e7d32' }}
+                        sx={{ color: "#2e7d32" }}
                       >
                         🎉Congratulations! On Getting a Lead🎉
                       </Typography>

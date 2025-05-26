@@ -1,6 +1,6 @@
-export const BASE_URL = "https://lkw8xdxb-8000.inc1.devtunnels.ms";
+//export const BASE_URL = "https://lkw8xdxb-8000.inc1.devtunnels.ms";
 
-// export const BASE_URL = "http://127.0.0.1:8000";
+export const BASE_URL = "http://127.0.0.1:8000";
 
 export const GENERATE_QR_API = `${BASE_URL}/generate-qr`;
 
@@ -103,9 +103,7 @@ export const GET_FUNNEL_STAGE_INFO = `${BASE_URL}/funnel-stages/details`;
 
 export const UPDATE_FUNNEL_STAGE = `${BASE_URL}/funnel-stages/update`;
 
-export const getChecklistItemsOfStage = (
-  stageId: number | null,
-) => {
+export const getChecklistItemsOfStage = (stageId: number | null) => {
   return `${BASE_URL}/funnel-stages/${stageId}/checklists`;
 };
 
@@ -143,9 +141,6 @@ export const GET_LOST_REASONS = `${BASE_URL}/lost-reasons`;
 
 export const GET_SUCCESS_RECOVERY_RATE = `${BASE_URL}/lost-leads/success-recovery`;
 
-
-
-
 export const GET_STAGE_WISE_LOSS = (month, year) => {
   return `${BASE_URL}/lost-leads/stage-wise?month=${month}&year=${year}`;
 };
@@ -159,7 +154,6 @@ export const GET_CONVERSION_RATE_API = `${BASE_URL}/leads/metrics/conversion-rat
 export const GET_CALLS_SUMMARY_API = `${BASE_URL}/leads/metrics/calls-summary`;
 
 export const GET_ENGAGEMENT_SUMMARY_API = `${BASE_URL}/leads/metrics/engagement-summary`;
-
 
 export const GET_MONTHLY_TARGET_PERFORMANCE = `${BASE_URL}/leads/metrics/monthly-target-performance`;
 

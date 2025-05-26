@@ -376,114 +376,91 @@ const MonthlyTargetPerformanceCard: React.FC<
           </Box>
 
           <Box className="legend-container">
-            {[
-              "Miscellaneous",
-              "3 Months Plan",
-              "6 Months Plan",
-              "12 Months Plan",
-            ].map((name) => {
-              const item = getChartData().find(
-                (dataItem) => dataItem.name === name
-              );
+            <Box className="legend-row">
+              {["Miscellaneous", "3 Months Plan"].map((name) => {
+                const item = getChartData().find(
+                  (dataItem) => dataItem.name === name
+                );
 
-              if (!item) return null;
+                if (!item) return null;
 
-              return (
-                <Box className="legend-container">
-                  <Box className="legend-row">
-                    {["Miscellaneous", "3 Months Plan"].map((name) => {
-                      const item = getChartData().find(
-                        (dataItem) => dataItem.name === name
-                      );
-
-                      if (!item) return null;
-
-                      return (
-                        <Box key={name} className="legend-item">
-                          <Box
-                            className="legend-color"
-                            sx={{ backgroundColor: item.color }}
-                          />
-                          <Box className="legend-content">
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              className="legend-name"
-                            >
-                              {item.name}
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              className="legend-colon"
-                            >
-                              :
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              className="legend-value"
-                              style={{
-                                color: item.color,
-                                fontWeight: 700,
-                              }}
-                            >
-                              {showPercentage
-                                ? `${item.value}%`
-                                : formatCurrency(item.value)}
-                            </Typography>
-                          </Box>
-                        </Box>
-                      );
-                    })}
+                return (
+                  <Box key={name} className="legend-item">
+                    <Box
+                      className="legend-color"
+                      sx={{ backgroundColor: item.color }}
+                    />
+                    <Box className="legend-content">
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        className="legend-name"
+                      >
+                        {item.name}
+                      </Typography>
+                      <Typography variant="caption" className="legend-colon">
+                        :
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-value"
+                        style={{
+                          color: item.color,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {showPercentage
+                          ? `${item.value}%`
+                          : formatCurrency(item.value)}
+                      </Typography>
+                    </Box>
                   </Box>
+                );
+              })}
+            </Box>
 
-                  <Box className="legend-row">
-                    {["6 Months Plan", "12 Months Plan"].map((name) => {
-                      const item = getChartData().find(
-                        (dataItem) => dataItem.name === name
-                      );
+            <Box className="legend-row">
+              {["6 Months Plan", "12 Months Plan"].map((name) => {
+                const item = getChartData().find(
+                  (dataItem) => dataItem.name === name
+                );
 
-                      if (!item) return null;
+                if (!item) return null;
 
-                      return (
-                        <Box key={name} className="legend-item">
-                          <Box
-                            className="legend-color"
-                            sx={{ backgroundColor: item.color }}
-                          />
-                          <Box className="legend-content">
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                              className="legend-name"
-                            >
-                              {item.name}
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              className="legend-colon"
-                            >
-                              :
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              className="legend-value"
-                              style={{
-                                color: item.color,
-                                fontWeight: 700,
-                              }}
-                            >
-                              {showPercentage
-                                ? `${item.value}%`
-                                : formatCurrency(item.value)}
-                            </Typography>
-                          </Box>
-                        </Box>
-                      );
-                    })}
+                return (
+                  <Box key={name} className="legend-item">
+                    <Box
+                      className="legend-color"
+                      sx={{ backgroundColor: item.color }}
+                    />
+                    <Box className="legend-content">
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        className="legend-name"
+                      >
+                        {item.name}
+                      </Typography>
+                      <Typography variant="caption" className="legend-colon">
+                        :
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        className="legend-value"
+                        style={{
+                          color: item.color,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {showPercentage
+                          ? `${item.value}%`
+                          : formatCurrency(item.value)}
+                      </Typography>
+                    </Box>
                   </Box>
-                </Box>
-              );
-            })}
+                );
+              })}
+            </Box>
           </Box>
         </Box>
       </CardContent>
