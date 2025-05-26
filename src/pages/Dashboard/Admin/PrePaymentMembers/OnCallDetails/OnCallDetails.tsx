@@ -113,6 +113,7 @@ interface OfferDiscussed {
 interface RequestedOffer {
   discountPercentage: number;
   finalPrice: number;
+  planId: number;
 }
 
 const OnCallDetails: React.FC<OnCallDetailsProps> = ({
@@ -153,6 +154,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [isSelectingLostReason, setIsSelectingLostReason] = useState(false);
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
@@ -262,7 +264,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching goodies",
+            "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -346,6 +348,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           setRequestedOffer({
             discountPercentage: discount,
             finalPrice: finalPrice,
+            planId: selectedPlan?.id || 0,
           });
           showAlert(
             `Offer generated successfully! Final price: ₹${finalPrice} (${discount}% off)`,
@@ -419,13 +422,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       offerStatus: reinstatedOffer
         ? "Reinstated"
         : isOfferAccepted
-        ? "Accepted"
-        : "Discussed",
+          ? "Accepted"
+          : "Discussed",
       offerType: reinstatedOffer
         ? "Negotiated"
         : requestedOffer
-        ? "AI"
-        : "Standard",
+          ? "AI"
+          : "Standard",
     };
     apiPost(API.CREATE_OFFER_DISCUSSED, payload)
       .then((data) => {
@@ -451,20 +454,20 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         followUpTime?.format("h:mm A")
       ),
       lostReason:
-        selectedLostReasonId ===
-        lostReasons.find((r) => r.reason === "Other")?.id
-          ? { id: selectedLostReasonId, reason: otherReasonText }
-          : lostReasons.find((r) => r.id === selectedLostReasonId) || null,
+        selectedLostReasonId === 7
+          ? { id: 7, reason: otherReasonText }
+          : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
+          null,
       isSalesWon:
         selectedLostReasonId === null ||
-        selectedLostReasonId === undefined ||
-        selectedLostReasonId === 0
+          selectedLostReasonId === undefined ||
+          selectedLostReasonId === 0
           ? null
           : false,
       lostCategory:
         selectedLostReasonId === null ||
-        selectedLostReasonId === undefined ||
-        selectedLostReasonId === 0
+          selectedLostReasonId === undefined ||
+          selectedLostReasonId === 0
           ? null
           : 1,
     };
@@ -478,7 +481,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating lead",
+            "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -564,12 +567,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     >
                       Pricing Details
                     </Typography>
-                    {!requestedOffer && !isOfferAccepted && (
+                    {!isOfferAccepted && (
                       <Button
                         variant="contained"
                         size="small"
                         className="select-plan-button"
                         onClick={() => setShowPlanModal(true)}
+                        disabled={selectedLostReasonId !== null}
                       >
                         Select Plan
                       </Button>
@@ -683,6 +687,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         onClick={handleRequestOffer}
                         className="action-button"
                         sx={{ height: "32px" }}
+                        disabled={selectedLostReasonId !== null}
                       >
                         Request Offer
                       </Button>
@@ -690,13 +695,24 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
                     {requestedOffer && !isOfferAccepted && (
                       <Typography
-                        variant="body2"
+                        variant="body1"
                         alignSelf="center"
-                        fontWeight="600"
+                        fontWeight="500"
                         fontSize="1rem"
                         sx={{ lineHeight: "32px" }}
                       >
-                        Final Offer Price: ₹{requestedOffer.finalPrice}
+                        {(!requestedOffer || requestedOffer?.planId !== selectedPlan?.id) && !isOfferAccepted && (
+                          <Button
+                            variant="outlined"
+                            size="small"
+                            onClick={handleRequestOffer}
+                            className="action-button"
+                            sx={{ height: "32px" }}
+                            disabled={selectedLostReasonId !== null}
+                          >
+                            {requestedOffer ? "Request Offer" : "Request Offer"}
+                          </Button>
+                        )} Final Price : <Typography variant="caption" fontWeight= "600" fontSize="1rem">₹{requestedOffer.finalPrice}</Typography>
                       </Typography>
                     )}
 
@@ -738,6 +754,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       onClick={handleOfferAccepted}
                       className="action-button"
                       sx={{ height: "32px" }}
+                      disabled={selectedLostReasonId !== null}
                     >
                       Accept Offer
                     </Button>
@@ -769,7 +786,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             : "reinstate-button"
                         }
                         onClick={handleReinstateOffer}
-                        disabled={reinstatedOffer !== null}
+                        disabled={reinstatedOffer !== null || selectedLostReasonId !== null}
                       >
                         {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
                       </Button>
@@ -818,6 +835,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                               if (newReasonId === selectedLostReasonId) {
                                 setSelectedLostReasonId(null);
                                 setOtherReasonText("");
+                                //setIsSelectingLostReason(false);
                               } else {
                                 setSelectedLostReasonId(newReasonId);
                                 const selectedReason = lostReasons.find(
@@ -826,11 +844,47 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                                 if (selectedReason?.reason !== "Other") {
                                   setOtherReasonText("");
                                 }
+
                               }
+                              setIsSelectingLostReason(false);
                               setDropdownOpen(false);
+
                             }}
                             size="small"
                             className="lost-reason-select"
+                            slotProps={{
+                              select: {
+                                onOpen: () => {
+                                  setDropdownOpen(true);
+                                  setIsSelectingLostReason(true);
+                                },
+                                onClose: () => {
+                                  setDropdownOpen(false);
+                                },
+
+                                MenuProps: {
+                                  PaperProps: {
+                                    sx: {
+                                      zIndex: 9999,
+                                      "& .MuiMenuItem-root": {
+                                        "&.Mui-selected": {
+                                          position: "relative",
+                                          "&::after": {
+                                            content: '"✓"',
+                                            position: "absolute",
+                                            right: 8,
+                                            color: "primary.main",
+                                            fontWeight: "bold",
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                  TransitionProps: {
+                                    onEntering: () => setDropdownOpen(true),
+                                    onExited: () => setDropdownOpen(false),
+                                  },
+                                },
                             slotProps={{
                               select: {
                                 onOpen: () => setDropdownOpen(true),
@@ -897,9 +951,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             {selectedLostReasonId && (
                               <MenuItem
                                 value=""
-                                onClick={() => {
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
                                   setSelectedLostReasonId(null);
                                   setOtherReasonText("");
+                                  setIsSelectingLostReason(false)
+                                  setDropdownOpen(false);
                                 }}
                                 sx={{
                                   color: "error.main",
@@ -924,20 +982,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         }
                         placement="top"
                         arrow
-                        PopperProps={{
-                          modifiers: [
-                            {
-                              name: "zIndex",
-                              enabled: true,
-                              phase: "beforeWrite",
-                              fn: ({ state }) => {
-                                state.styles.popper.zIndex = dropdownOpen
-                                  ? "-1"
-                                  : "1500";
-                              },
-                            },
-                          ],
-                        }}
                       >
                         <TextField
                           select
@@ -953,12 +997,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           }}
                           size="small"
                           className="move-to-select"
-                          slotProps={{
-                            select: {
-                              onOpen: () => setDropdownOpen(true),
-                              onClose: () => setDropdownOpen(false),
-                            },
-                          }}
                         >
                           {funnelStages
                             .filter((stage) => stage.isActive)

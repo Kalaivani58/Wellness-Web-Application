@@ -71,6 +71,18 @@
               text-transform: none;
               box-shadow: 1px 1px 4px 1px #b1b1b1;
               width: fit-content;
+              transition: all 0.3s ease;
+
+              &:disabled {
+                background: #2ead84 !important;
+                color: #fff !important;
+                border: 1px solid #e0e0e0 !important;
+                box-shadow: none !important;
+                opacity: 0.6 !important;
+                filter: blur(0.1875rem) !important;
+                cursor: not-allowed !important;
+                transform: scale(0.98) !important;
+              }
             }
           }
         }
@@ -88,14 +100,28 @@
             box-shadow: 1px 1px 4px 1px #b1b1b1;
             width: fit-content;
             cursor: pointer;
+            transition: all 0.3s ease;
+
+            &:disabled {
+              background: #2ead84 !important;
+              color: #fff !important;
+              border: 1px solid #e0e0e0 !important;
+              box-shadow: none !important;
+              opacity: 0.6 !important;
+              filter: blur(0.1875rem) !important;
+              cursor: not-allowed !important;
+              transform: scale(0.98) !important;
+            }
           }
 
-          .action-button.disable {
-            background: #b0b0b0;
-            color: #ffffff;
-            cursor: not-allowed;
-            box-shadow: none;
-            opacity: 0.8;
+          &:has(.action-button:disabled),
+          &:has(.action-button.disable),
+          &:has(.MuiOutlinedInput-root.Mui-disabled) {
+            .action-button:not(:disabled):not(.disable),
+            .lost-reason-select:not(:has(.Mui-disabled)),
+            .move-to-select:not(:has(.Mui-disabled)) {
+              opacity: 0.9;
+            }
           }
         }
 
@@ -110,24 +136,26 @@
             text-transform: none;
             font-size: 0.7rem;
             box-shadow: 1px 1px 4px 1px #b1b1b1;
-          }
+            transition: all 0.3s ease;
 
-          .reinstate-button.disable {
-            background: white !important;
-            color: #4caf50 !important;
-            border: 1px solid #4caf50 !important;
-            &:hover {
-              cursor: crosshair !important;
+            &.disable,
+            &:disabled {
+              background: #2ead84 !important;
+              color: #fff !important;
+              border: 1px solid #e0e0e0 !important;
+              box-shadow: none !important;
+              opacity: 0.6 !important;
+              filter: blur(0.1875rem) !important;
+              cursor: not-allowed !important;
+              transform: scale(0.98) !important;
             }
-
-            box-shadow: none;
-            opacity: 1 !important;
           }
 
           .lost-reason-select,
           .move-to-select {
             min-width: 110px;
             max-width: 110px;
+            transition: all 0.3s ease;
 
             .MuiOutlinedInput-root {
               box-shadow: 1px 1px 1px #b1b1b1;
@@ -143,14 +171,42 @@
               &.Mui-focused fieldset {
                 border-color: #2ead84;
               }
+
+              &.Mui-disabled {
+                background-color: #2ead841a !important;
+                opacity: 0.6 !important;
+                filter: blur(0.1875rem) !important;
+                transform: scale(0.98) !important;
+
+                fieldset {
+                  border-color: #2ead84 !important;
+                }
+
+                .MuiInputBase-input {
+                  color: #9e9e9e !important;
+                  -webkit-text-fill-color: #9e9e9e !important;
+                }
+
+                .MuiSelect-icon {
+                  color: #e0e0e0 !important;
+                }
+              }
+            }
+
+            .MuiInputLabel-root.Mui-disabled {
+              color: #9e9e9e !important;
+              filter: blur(0.1875rem) !important;
             }
           }
 
-          .other-reason-input {
-            width: 100px;
-
-            input {
-              font-size: 0.8rem;
+          &:has(.action-button:disabled),
+          &:has(.reinstate-button.disable),
+          &:has(.MuiOutlinedInput-root.Mui-disabled) {
+            .action-button:not(:disabled),
+            .reinstate-button:not(.disable),
+            .lost-reason-select:not(:has(.Mui-disabled)),
+            .move-to-select:not(:has(.Mui-disabled)) {
+              opacity: 0.9;
             }
           }
         }

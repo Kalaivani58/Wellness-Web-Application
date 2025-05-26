@@ -1,6 +1,10 @@
 export const BASE_URL = "https://lkw8xdxb-8000.inc1.devtunnels.ms";
 
+<<<<<<< HEAD
 // export const BASE_URL = "http://127.0.0.1:8000";
+=======
+//export const BASE_URL = "http://127.0.0.1:8000";
+>>>>>>> baa95c9b32518994bf68130a2bac70fe5bf01d86
 
 export const GENERATE_QR_API = `${BASE_URL}/generate-qr`;
 
