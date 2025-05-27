@@ -52,7 +52,7 @@ interface DailyDataItem {
 }
 
 const TotalLeadsSummaryCard: React.FC = () => {
-  const [showPercentage, setShowPercentage] = useState<boolean>(true);
+  const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);

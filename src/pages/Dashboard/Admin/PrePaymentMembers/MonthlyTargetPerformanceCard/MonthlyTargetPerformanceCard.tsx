@@ -59,7 +59,7 @@ interface MonthlyTargetPerformanceCardProps {
 const MonthlyTargetPerformanceCard: React.FC<
   MonthlyTargetPerformanceCardProps
 > = ({ onSettingsClick = () => {} }) => {
-  const [showPercentage, setShowPercentage] = useState<boolean>(true);
+  const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
@@ -332,7 +332,12 @@ const MonthlyTargetPerformanceCard: React.FC<
               <Typography className="label balance-label">Balance</Typography>
               <Typography className="colon balance-colon">:</Typography>
               <Typography className="value balance-value">
-                {performanceData.balancePercent}%
+                {showPercentage
+                  ? `${performanceData.balancePercent.toFixed(0)}%`
+                  : (
+                      (performanceData.balancePercent / 100) *
+                      performanceData.total_target
+                    ).toFixed(0)}
               </Typography>
             </Box>
           </Box>
