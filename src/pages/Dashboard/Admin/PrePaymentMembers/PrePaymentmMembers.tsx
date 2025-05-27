@@ -95,6 +95,7 @@ const PrepaymentManagement = () => {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [totalLeads, setTotalLeads] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [refreshData, setRefreshData] = useState<boolean>(false);
   const [pageSize, setPageSize] = useState<number>(10);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearch] = useDebounce(searchQuery, 500);
@@ -340,6 +341,7 @@ const PrepaymentManagement = () => {
     fetchBranches();
     setSearchQuery("");
     fetchLeads({});
+    setRefreshData(true);
   };
 
   const handleOpenPopup = () => {
@@ -356,12 +358,14 @@ const PrepaymentManagement = () => {
       />
       <Box className="header">
         <Box>
-          <Typography variant="h5" className="page-title">Pre-Payment Management</Typography>
+          <Typography variant="h5" className="page-title">
+            Pre-Payment Management
+          </Typography>
           <Typography variant="body2" className="date-display">
-            {dayjs().format('MMMM, D')}
+            {dayjs().format("MMMM, D")}
           </Typography>
         </Box>
-        
+
         <Box className="branches-filter">
           {userRole === "superadmin" && (
             <Box sx={{ width: "17rem" }}>
@@ -442,9 +446,15 @@ const PrepaymentManagement = () => {
 
       <Box className="metrics-container">
         <Box className="metrics-row-one">
-          <TotalLostCustomersCard />
+          <TotalLostCustomersCard
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
 
-          <TotalLeadsSummaryCard />
+          <TotalLeadsSummaryCard
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
 
           <ConversionRateCard />
         </Box>

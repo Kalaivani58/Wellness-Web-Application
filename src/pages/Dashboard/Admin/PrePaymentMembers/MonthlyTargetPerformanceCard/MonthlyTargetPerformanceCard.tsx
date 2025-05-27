@@ -58,7 +58,7 @@ interface MonthlyTargetPerformanceCardProps {
 
 const MonthlyTargetPerformanceCard: React.FC<
   MonthlyTargetPerformanceCardProps
-> = ({ onSettingsClick = () => {} }) => {
+> = ({ onSettingsClick = () => { } }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -118,11 +118,12 @@ const MonthlyTargetPerformanceCard: React.FC<
   };
 
   const calculateDaysLeft = (deadlineDate: string): string => {
-    const today = moment();
-    const deadline = moment(deadlineDate);
+    const today = moment().startOf("day");
+    const deadline = moment(deadlineDate).startOf("day");
     const daysLeft = deadline.diff(today, "days");
 
-    if (daysLeft <= 0) return "Overdue";
+    if (daysLeft < 0) return "Overdue";
+    if (daysLeft === 0) return "Today";
     if (daysLeft === 1) return "1 day left";
     return `${daysLeft} days left`;
   };
@@ -335,9 +336,9 @@ const MonthlyTargetPerformanceCard: React.FC<
                 {showPercentage
                   ? `${performanceData.balancePercent.toFixed(0)}%`
                   : (
-                      (performanceData.balancePercent / 100) *
-                      performanceData.total_target
-                    ).toFixed(0)}
+                    (performanceData.balancePercent / 100) *
+                    performanceData.total_target
+                  ).toFixed(0)}
               </Typography>
             </Box>
           </Box>
@@ -380,10 +381,10 @@ const MonthlyTargetPerformanceCard: React.FC<
               <Typography className="center-value">
                 {showPercentage
                   ? `${(
-                      (performanceData.achieved /
-                        performanceData.total_target) *
-                      100
-                    ).toFixed(0)}%`
+                    (performanceData.achieved /
+                      performanceData.total_target) *
+                    100
+                  ).toFixed(0)}%`
                   : formatCurrency(performanceData.achieved)}
               </Typography>
             </Box>

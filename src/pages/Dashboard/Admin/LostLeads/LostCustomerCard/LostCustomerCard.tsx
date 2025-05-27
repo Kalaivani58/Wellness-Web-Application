@@ -25,9 +25,13 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  Legend,
 } from "recharts";
 import "./LostCustomerCard.scss";
+
+type LostCustomerCardProps = {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+};
 
 interface LostData {
   totalLost: number;
@@ -49,7 +53,26 @@ interface ApiResponse {
   };
 }
 
-const LostCustomerCard: React.FC = () => {
+const formatDayRange = (raw: string | number): string => {
+  const key = String(raw).replace(" Days", "");
+  switch (key) {
+    case "30":
+      return "0-30";
+    case "60":
+      return "31-60";
+    case "90":
+      return "61-90";
+    case ">90":
+      return ">90";
+    default:
+      return key;
+  }
+};
+
+const LostCustomerCard: React.FC<LostCustomerCardProps> = ({
+  refreshData,
+  setRefreshData,
+}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -86,6 +109,13 @@ const LostCustomerCard: React.FC = () => {
   useEffect(() => {
     fetchLostData();
   }, []);
+
+  useEffect(() => {
+    if (refreshData) {
+      fetchLostData();
+      setRefreshData(false);
+    }
+  }, [refreshData]);
 
   const fetchLostData = () => {
     setLoading(true);
@@ -167,17 +197,38 @@ const LostCustomerCard: React.FC = () => {
     label?: string | number;
   }) => {
     if (active && payload && payload.length) {
+      const rangeLabel = formatDayRange(label!);
+      const value = showPercentage
+        ? `${payload[0].payload.percentValue}%`
+        : payload[0].value;
       return (
         <div className="custom-tooltip">
-          <p className="label">{`${label}: ${showPercentage
-            ? `${payload[0].payload.percentValue}%`
-            : payload[0].value
-            }`}</p>
+          <Typography className="label" component="p">
+            Day Range: {rangeLabel}
+          </Typography>
+          <Typography className="value-label" component="p">
+            Total Lost Leads: {value}
+          </Typography>
         </div>
       );
     }
     return null;
   };
+
+  const data = prepareChartData();
+
+  const [yMax, yTicks] = React.useMemo(() => {
+    // pick the right value field
+    const vals = data.map((d) => (showPercentage ? d.percentValue : d.value));
+    const rawMax = Math.max(0, ...vals);
+    const maxBound = showPercentage ? 100 : Math.max(rawMax, 100);
+    const step = 20;
+    const count = Math.ceil(maxBound / step);
+    return [
+      maxBound,
+      Array.from({ length: count + 1 }, (_, i) => i * step),
+    ] as const;
+  }, [data, showPercentage]);
 
   if (loading) {
     return (
@@ -197,7 +248,7 @@ const LostCustomerCard: React.FC = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      
+
       <Box
         className="blue-line-indicator"
         onMouseEnter={() => setShowMessageIcon(true)}
@@ -215,7 +266,8 @@ const LostCustomerCard: React.FC = () => {
                 <img
                   src={totalLostCustomerIcon}
                   alt="Total Lost Customer"
-                  className="title-icon"></img>
+                  className="title-icon"
+                ></img>
               </Box>
               <Typography variant="subtitle1" className="card-title">
                 Total Lost Customer
@@ -283,7 +335,7 @@ const LostCustomerCard: React.FC = () => {
                     tick={{ fontSize: 10 }}
                     dy={5}
                     tickFormatter={(value) => {
-                      return value.replace(' Days', '');
+                      return value.replace(" Days", "");
                     }}
                     label={{
                       value: "Days",
@@ -297,9 +349,9 @@ const LostCustomerCard: React.FC = () => {
                     axisLine={false}
                     tickLine={false}
                     tick={{ fontSize: 10 }}
-                    ticks={[0, 20, 40, 60, 80, 100]}
                     interval={0}
-                    domain={[0, 100]}
+                    domain={[0, yMax]}
+                    ticks={yTicks}
                     label={{
                       value: showPercentage ? "No. of Leads" : "No. of Leads",
                       angle: -90,
@@ -338,7 +390,7 @@ const LostCustomerCard: React.FC = () => {
                             {showPercentage ? `${value}%` : value}
                           </text>
                         );
-                      }
+                      },
                     }}
                   />
                 </BarChart>
@@ -351,7 +403,10 @@ const LostCustomerCard: React.FC = () => {
                   <Typography variant="body2" className="metric-label">
                     Average Ageing
                   </Typography>
-                  <Typography variant="h6" className="metric-value ageing-value">
+                  <Typography
+                    variant="h6"
+                    className="metric-value ageing-value"
+                  >
                     {lostData.averageAgeing}
                   </Typography>
                 </Box>
@@ -359,7 +414,10 @@ const LostCustomerCard: React.FC = () => {
                   <Typography variant="body2" className="metric-label">
                     Revenue Lost Total
                   </Typography>
-                  <Typography variant="h6" className="metric-value revenue-value">
+                  <Typography
+                    variant="h6"
+                    className="metric-value revenue-value"
+                  >
                     ₹{lostData.totalRevenueLost.toLocaleString()}
                   </Typography>
                 </Box>

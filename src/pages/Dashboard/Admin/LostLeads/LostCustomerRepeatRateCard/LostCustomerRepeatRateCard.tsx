@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Info, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import {
   Box,
   Card,
@@ -29,6 +29,11 @@ import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./LostCustomerRepeatRateCard.scss";
+
+type LostCustomerRepeatRateCardProps = {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+};
 
 interface BucketData {
   label: string;
@@ -110,7 +115,22 @@ const CustomActiveDot = (props: any) => {
   );
 };
 
-const LostCustomerRepeatRateCard: React.FC = () => {
+const formatDayRange = (label: string): string => {
+  switch (label) {
+    case "30":
+      return "0-30";
+    case "60":
+      return "31-60";
+    case "90":
+      return "61-90";
+    case ">90":
+      return ">90";
+    default:
+      return label;
+  }
+};
+
+const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({refreshData, setRefreshData}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [repeatRateData, setRepeatRateData] =
@@ -201,6 +221,13 @@ const LostCustomerRepeatRateCard: React.FC = () => {
     fetchLostCustomerRepeatRate();
   }, []);
 
+    useEffect(() => {
+      if (refreshData){
+        fetchLostCustomerRepeatRate();
+        setRefreshData(false);
+      }
+    }, [refreshData]);
+
   const fetchLostCustomerRepeatRate = (): void => {
     setLoading(true);
     apiGet(API.GET_LOST_CUSTOMER_REPEAT_RATE)
@@ -236,9 +263,25 @@ const LostCustomerRepeatRateCard: React.FC = () => {
       });
   };
 
-  const getDataKey = (baseKey: string): string => {
-    return showPercentage ? `${baseKey}Percent` : baseKey;
-  };
+  const getDataKey = (baseKey: "retained" | "lostAgain"):
+    "retained" | "lostAgain" | "retainedPercent" | "lostAgainPercent" =>
+    showPercentage ? (`${baseKey}Percent` as any) : baseKey;
+
+  const yMax = React.useMemo<number>(() => {
+    const values = chartData.flatMap(item => [
+      item[getDataKey("retained")] as number,
+      item[getDataKey("lostAgain")] as number,
+    ]);
+
+    const rawMax = Math.max(0, ...values);
+    return showPercentage ? 100 : Math.max(rawMax, 100);
+  }, [chartData, getDataKey, showPercentage]);
+  const yTicks = React.useMemo<number[]>(() => {
+    const step = 20;
+    const count = Math.ceil(yMax / step);
+    return Array.from({ length: count + 1 }, (_, i) => i * step);
+  }, [yMax]);
+
   if (loading) {
     return (
       <Box className="lost-customer-repeat-rate-wrapper">
@@ -420,18 +463,18 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                       style: { marginTop: 10 },
                     }}
                     ticks={["30", "60", "90", ">90"]}
-                    padding={{ left: 5 }} 
+                    padding={{ left: 5 }}
                     allowDuplicatedCategory={false}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
                     tick={{ fontSize: 10 }}
-                    domain={[0, 100]}
+                    domain={[0, yMax]}
                     dx={-5}
                     interval={0}
                     width={50}
-                    ticks={[0, 20, 40, 60, 80, 100]}
+                    ticks={yTicks}
                     padding={{ top: 0, bottom: 0 }}
                     label={{
                       fontSize: 8,
@@ -442,7 +485,7 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                       style: { textAnchor: "middle", fontSize: 10 },
                     }}
                     tickFormatter={(value: number) =>
-                      showPercentage ? `${value}%` : `${value}`
+                      showPercentage ? `${value}` : `${value}`
                     }
                   />
                   <RechartsTooltip
@@ -464,7 +507,7 @@ const LostCustomerRepeatRateCard: React.FC = () => {
                               boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)",
                             }}
                           >
-                            <p style={{ margin: 0, fontWeight: "bold" }}>{`Day Range: ${label}`}</p>
+                            <p style={{ margin: 0, fontWeight: 100 }}>{`Day Range: ${formatDayRange(String(label))}`}</p>
                             {uniquePayload.map((entry, index) => {
 
                               let labelText = "";
