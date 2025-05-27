@@ -223,7 +223,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching goodies",
+            "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -373,7 +373,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating lead",
+            "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -448,7 +448,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             <Box className="left-container">
               <Box className="lead-detail-container">
                 <Typography variant="h5" fontWeight="700" fontSize="1.625rem">
-                  -{leadDetails?.name}
+                  {leadDetails?.name}
                 </Typography>
 
                 <Typography variant="h6" fontWeight="600" fontSize="1.5rem">
@@ -578,8 +578,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           {[
                             "₹ ",
                             (selectedPlan?.standardAmount ?? 0) -
-                              (selectedPlan?.standardAmount ?? 0) *
-                                (specialDiscount / 100),
+                            (selectedPlan?.standardAmount ?? 0) *
+                            (specialDiscount / 100),
                           ]}
                         </TableCell>
                       </TableRow>
@@ -594,72 +594,81 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   sx={{
                     height: "0.063rem",
                     width: "100%",
-                    mt:"2rem",
+                    mt: "2rem",
                     mb: "2rem",
                     background:
                       "linear-gradient(to right, transparent, #ccc, transparent)",
                   }}
                 />
-
                 <Stack className="action-stack">
-                  {selectedAction !== "acceptOffer" ? (
-                    <>
-                      <Button
-                        variant="outlined"
-                        onClick={handleReEngageClick}
-                        className={
-                          selectedAction === "reEngage" ? "selected-button" : ""
-                        }
-                        disabled={
-                          selectedAction !== null &&
-                          selectedAction !== "reEngage"
-                        }
-                      >
-                        {selectedAction === "reEngage" && (
-                          <span className="tick-icon">✓</span>
-                        )}
-                        {selectedAction === "reEngage"
-                          ? "Re-Engaged"
-                          : "Re-Engage"}
-                      </Button>
+                  <>
+                    <Button
+                      variant="outlined"
+                      onClick={handleReEngageClick}
+                      className={
+                        selectedAction === "reEngage" ? "selected-button" : ""
+                      }
+                      disabled={
+                        selectedAction !== null &&
+                        selectedAction !== "reEngage"
+                      }
+                    >
+                      {selectedAction === "reEngage" && (
+                        <span className="tick-icon">✓</span>
+                      )}
+                      {selectedAction === "reEngage"
+                        ? "Re-Engaged"
+                        : "Re-Engage"}
+                    </Button>
 
-                      <Button
-                        variant="outlined"
-                        onClick={handleLostForeverClick}
-                        className={
-                          selectedAction === "lostForever"
-                            ? "selected-button"
-                            : ""
-                        }
-                        disabled={
-                          selectedAction !== null &&
-                          selectedAction !== "lostForever"
-                        }
-                      >
-                        {selectedAction === "lostForever" && (
-                          <span className="tick-icon">✓</span>
-                        )}
-                        Lost Forever
-                      </Button>
+                    <Button
+                      variant="outlined"
+                      onClick={handleLostForeverClick}
+                      className={
+                        selectedAction === "lostForever"
+                          ? "selected-button"
+                          : ""
+                      }
+                      disabled={
+                        selectedAction !== null &&
+                        selectedAction !== "lostForever"
+                      }
+                    >
+                      {selectedAction === "lostForever" && (
+                        <span className="tick-icon">✓</span>
+                      )}
+                      Lost Forever
+                    </Button>
 
-                      <Button
-                        variant="contained"
-                        onClick={handleOfferAcceptedClick}
-                        disabled={
-                          selectedAction !== null &&
-                          selectedAction !== "acceptOffer"
+                    <Button
+                      variant="contained"
+                      onClick={() => {
+                        if (selectedAction === "acceptOffer") {
+                          setSelectedAction(null);
+                          setIsOfferAccepted(false);
+                          setLeadDetails((prev) => {
+                            if (!prev) return prev;
+                            return {
+                              ...prev,
+                              isSalesWon: null,
+                            };
+                          });
+                        } else {
+                          handleOfferAcceptedClick();
                         }
-                      >
-                        Accept Offer
-                      </Button>
-                    </>
-                  ) : (
-                    <Box className="congratulations-box">
-                      <Typography className="congratulations-text">
-                        🎉 Congratulations! You Got A Lead 🎉
-                      </Typography>
-                    </Box>
-                  )}
+                      }}
+                      className={selectedAction === "acceptOffer" ? "selected-button" : ""}
+                      disabled={
+                        selectedAction !== null && selectedAction !== "acceptOffer"
+                      }
+                    >
+                      {selectedAction === "acceptOffer" && (
+                        <span className="tick-icon">✓</span>
+                      )}
+                      {selectedAction === "acceptOffer" ? "Offer Accepted" : "Accept Offer"}
+                    </Button>
+                  </>
+
                 </Stack>
               </Box>
             </Box>
