@@ -164,79 +164,78 @@
   }
 
   .channel-bars-container {
-  width: 70%;
-  height: 50%;
-  margin-top: 0.75rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.8rem;
-  padding-right: 0.25rem;
-  padding-left: 0.5rem;
-  position: relative;
-
-  .average-line {
-    position: absolute;
-    top: 0;
-    bottom: 0.8rem;
-    width: 2px;
-    background: repeating-linear-gradient(
-      to bottom,
-      #999 0px,
-      #999 3px,
-      transparent 3px,
-      transparent 6px
-    );
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  .channel-block-row {
-  display: flex;
-  align-items: center; 
-  margin-bottom: 0.4rem;
-  position: relative;
-  z-index: 1;
-
-  .channel-info {
-    width: 1.5rem;
-    margin-right: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    .channel-icon {
-      font-size: 1rem;
-      line-height: 1; 
-    }
-  }
-
-  .block-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap; 
-    max-width: 100%;
+    width: 70%;
+    height: 45%;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    padding-right: 0.25rem;
+    padding-left: 0.5rem;
     position: relative;
 
-    .block {
-      width: 0.75rem;
-      height: 0.85rem;
-      margin-right: 0.1rem;
-      border-radius: 0.125rem;
-      display: inline-block;
+    .target-line {
+      position: absolute;
+      top: 0;
+      bottom: 0.8rem;
+      width: 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #999 0px,
+        #999 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      z-index: 10;
+      pointer-events: none;
+      transition: left 0.3s ease;
     }
 
-    .block-value {
-      margin-left: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: bold;
-      color: #666;
-      white-space: nowrap;
-      display: inline-block;
+    .channel-block-row {
+      display: flex;
+      align-items: center; 
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+
+      .channel-info {
+        width: 1.5rem;
+        margin-right: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .channel-icon {
+          font-size: 1rem;
+          line-height: 1; 
+        }
+      }
+
+      .block-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap; 
+        max-width: 100%;
+        position: relative;
+
+        .block {
+          width: 0.75rem;
+          height: 0.85rem;
+          margin-right: 0.1rem;
+          border-radius: 0.125rem;
+          display: inline-block;
+        }
+
+        .block-value {
+          margin-left: 0.5rem;
+          font-size: 0.75rem;
+          font-weight: bold;
+          color: #666;
+          white-space: nowrap;
+          display: inline-block;
+        }
+      }
     }
   }
-}
-
-}
-
 
   .err-indicator {
     position: absolute;

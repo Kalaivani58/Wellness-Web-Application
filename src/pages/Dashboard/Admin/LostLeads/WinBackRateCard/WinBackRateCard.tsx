@@ -39,8 +39,10 @@ import "./WinBackRateCard.scss";
 
 interface ChartDataPoint {
   day: string;
+  displayDay: string;
   attempts: number;
   winBackRate: number;
+  successfullyReached: number;
 }
 
 interface TimeSlotData {
@@ -129,6 +131,21 @@ const WinBackRateCard: React.FC = () => {
     setAlertSeverity(severity);
   };
 
+  const getDayRangeDisplay = (days: string): string => {
+    switch (days) {
+      case "30":
+        return "0-30";
+      case "60":
+        return "31-60";
+      case "90":
+        return "61-90";
+      case ">90":
+        return ">90";
+      default:
+        return days;
+    }
+  };
+
   useEffect(() => {
     fetchData();
   }, []);
@@ -148,12 +165,14 @@ const WinBackRateCard: React.FC = () => {
           const formattedChartData: ChartDataPoint[] = data.timeBuckets.map(
             (bucket) => {
               const winBackRateValue =
-                (bucket.successfullyReached / bucket.attempts) * 100;
+                (bucket.successfullyReached / data.totalLostCustomers) * 100;
 
               return {
                 day: bucket.days,
+                displayDay: getDayRangeDisplay(bucket.days),
                 attempts: bucket.attempts,
-                winBackRate: Number(winBackRateValue.toFixed(0)),
+                winBackRate: Number(winBackRateValue.toFixed(1)),
+                successfullyReached: bucket.successfullyReached,
               };
             }
           );
@@ -262,7 +281,7 @@ const WinBackRateCard: React.FC = () => {
     }
     const selectedBucket = winBackData.timeBuckets[index];
     setSelectedBucketIndex(index);
-    setMetricsTitle(`Key Metrics - (${selectedBucket.days} Days)`);
+    setMetricsTitle(`Key Metrics - (${getDayRangeDisplay(selectedBucket.days)} Days)`);
     setCurrentMetrics({
       attempts: selectedBucket.attempts,
       avgTimeTaken: selectedBucket.avgTimeTaken,
@@ -432,7 +451,7 @@ const WinBackRateCard: React.FC = () => {
                           stroke="#e0e0e0"
                         />
                         <XAxis
-                          dataKey="day"
+                          dataKey="displayDay"
                           axisLine={false}
                           tickLine={false}
                           tick={{ fontSize: 10 }}
@@ -441,17 +460,20 @@ const WinBackRateCard: React.FC = () => {
                           axisLine={false}
                           tickLine={false}
                           tick={{ fontSize: 10 }}
-                          domain={[0, "dataMax + 20"]}
+                          domain={[0, "dataMax + 10"]}
                           tickCount={6}
                           allowDecimals={false}
                         />
                         <RechartsTooltip
                           formatter={(value: number | string, name: string) => {
-                            if (
-                              name === "winBackRate" &&
-                              typeof value === "number"
-                            ) {
-                              return [`${value.toFixed(1)}%`, "Win Back Rate"];
+                            if (name === "winBackRate" && typeof value === "number") {
+                              if (viewMode === "percent") {
+                                return [`${value.toFixed(1)}%`, "Win Back Rate"];
+                              } else {
+                                const chartPoint = chartData.find(point => point.winBackRate === value);
+                                const numericValue = chartPoint ? chartPoint.successfullyReached : 0;
+                                return [`${numericValue}`, "Win Back Rate"];
+                              }
                             }
                             if (name === "attempts") {
                               return [`${value}`, "Attempts"];

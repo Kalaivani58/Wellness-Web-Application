@@ -41,6 +41,7 @@ interface EngagementData {
 interface ChannelData {
   channel: string;
   attempts: number;
+  responses: number;
   err: number;
 }
 
@@ -179,37 +180,43 @@ const ReEngagementItemsCard: React.FC = () => {
       const channelData = engagementData.channels.find(
         (c) => c.channel === selectedChannel
       );
-      return channelData ? channelData.err : engagementData.overallERR;
+      if (channelData) {
+        return showPercentage ? (channelData.responses / channelData.attempts) * 100 : channelData.err;
+      }
     }
-    return engagementData.overallERR;
+    return showPercentage ? (engagementData.overallERR / engagementData.totalAttempts) * 100 : engagementData.overallERR;
   };
 
   const getFormattedERR = () => {
     const errValue = getDisplayedERR();
-    return showPercentage ? `${errValue}%` : errValue.toString();
+    return showPercentage ? `${errValue.toFixed(2)}%` : errValue.toFixed(1);
   };
 
   const getBarColor = (attempts: number) => {
-    if (attempts >= 300) {
+    if (attempts >= engagementData.target) {
       return "#39D2ff";
     } else {
       return "red";
     }
   };
 
-  const calculateAveragePosition = () => {
-    if (engagementData.channels.length === 0) return 0;
+  const calculateTargetPosition = () => {
+    if (engagementData.channels.length === 0 || engagementData.target === 0) return 0;
     
-    const totalAttempts = engagementData.channels.reduce((sum, channel) => sum + channel.attempts, 0);
-    const average = totalAttempts / engagementData.channels.length;
     const unit = 20;
-    const averageBlocks = average / unit;
+    const targetBlocks = Math.floor(engagementData.target / unit);
     const maxAttempts = Math.max(...engagementData.channels.map((c) => c.attempts));
     const maxBlocks = Math.floor(maxAttempts / unit);
-    const maxBlockWidth = maxBlocks * (0.75 + 0.1);
-    const averageWidth = averageBlocks * (0.75 + 0.1);
     
-    return Math.min((averageWidth / maxBlockWidth) * 100, 100);
+    if (maxBlocks === 0) return 0;
+    
+    const blockWidth = 0.75;
+    const blockMargin = 0.1;
+    
+    const targetPositionInRem = targetBlocks * (blockWidth + blockMargin);
+    const iconAreaInRem = 2.0;
+    
+    return `${iconAreaInRem + targetPositionInRem}rem`;
   };
 
   if (loading) {
@@ -327,9 +334,9 @@ const ReEngagementItemsCard: React.FC = () => {
 
           <Box className="channel-bars-container">
             <Box 
-              className="average-line"
+              className="target-line"
               sx={{
-                left: `${calculateAveragePosition()}%`
+                left: calculateTargetPosition()
               }}
             />
             {engagementData.channels.map((channel) => {
