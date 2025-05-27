@@ -21,6 +21,11 @@ import { apiGet, apiPost } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./TotalCustomersCard.scss";
 
+type TotalLostCustomersCardProps = {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+};
+
 interface Stage {
   id?: number;
   name: string;
@@ -38,7 +43,9 @@ interface StageResponse {
   name: string;
 }
 
-const TotalLostCustomersCard: React.FC = () => {
+const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
+  {refreshData, setRefreshData}
+) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -65,6 +72,13 @@ const TotalLostCustomersCard: React.FC = () => {
   useEffect(() => {
     fetchFunnelData();
   }, []);
+
+  useEffect(() => {
+    if (refreshData) {
+      fetchFunnelData();
+      setRefreshData(false);
+    }
+  }, [refreshData]);
 
   const existingColors = new Set([
     "#00c853",

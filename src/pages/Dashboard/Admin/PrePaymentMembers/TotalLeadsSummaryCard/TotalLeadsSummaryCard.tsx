@@ -25,6 +25,11 @@ import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./TotalLeadsSummaryCard.scss";
 
+type TotalLeadsSummaryCardProps = {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+};
+
 interface DailySummary {
   new: number;
   lost: number;
@@ -51,7 +56,9 @@ interface DailyDataItem {
   lostPercent: number;
 }
 
-const TotalLeadsSummaryCard: React.FC = () => {
+const TotalLeadsSummaryCard: React.FC<TotalLeadsSummaryCardProps> = (
+  {refreshData, setRefreshData}
+) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -83,36 +90,43 @@ const TotalLeadsSummaryCard: React.FC = () => {
   };
 
   useEffect(() => {
-    const fetchLeadSummary = (): void => {
-      setIsLoading(true);
-
-      apiGet(API.GET_LEAD_SUMMARY_API)
-        .then((response) => {
-          const statusCode: number = response?.status?.code;
-          const message: string = response?.status?.message;
-
-          if (statusCode === 1000) {
-            const fetchedData: LeadSummaryResponse = JSON.parse(
-              JSON.stringify(response.data)
-            );
-            setLeadData(fetchedData);
-          } else {
-            showAlert(message || "Failed to fetch lead summary data", "error");
-            setLeadData(null);
-          }
-          setIsLoading(false);
-        })
-        .catch(() => {
-          showAlert(
-            "Error occurred while fetching lead summary. Please try again.",
-            "error"
-          );
-          setIsLoading(false);
-        });
-    };
-
     fetchLeadSummary();
   }, []);
+
+  useEffect(() => {
+    if (refreshData){
+      fetchLeadSummary();
+      setRefreshData(false);
+    }
+  }, [refreshData]);
+
+  const fetchLeadSummary = (): void => {
+    setIsLoading(true);
+
+    apiGet(API.GET_LEAD_SUMMARY_API)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const fetchedData: LeadSummaryResponse = JSON.parse(
+            JSON.stringify(response.data)
+          );
+          setLeadData(fetchedData);
+        } else {
+          showAlert(message || "Failed to fetch lead summary data", "error");
+          setLeadData(null);
+        }
+        setIsLoading(false);
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while fetching lead summary. Please try again.",
+          "error"
+        );
+        setIsLoading(false);
+      });
+  };
 
   const prepareDailyData = useMemo((): DailyDataItem[] => {
     if (!leadData) return [];
@@ -376,7 +390,9 @@ const TotalLeadsSummaryCard: React.FC = () => {
                         className="sales-bar"
                         style={{ height: `${Math.min(100, value.sales * 2)}%` }}
                       >
-                        {(showPercentage ? value.sales >= 5 : value.sales > 0) && (
+                        {(showPercentage
+                          ? value.sales >= 5
+                          : value.sales > 0) && (
                           <Typography variant="caption" className="sales-label">
                             {value.sales}
                             {showPercentage ? "%" : ""}
@@ -390,7 +406,9 @@ const TotalLeadsSummaryCard: React.FC = () => {
                         className="lost-bar"
                         style={{ height: `${Math.min(100, value.lost * 2)}%` }}
                       >
-                        {(showPercentage ? value.lost >= 5 : value.lost > 0) && (
+                        {(showPercentage
+                          ? value.lost >= 5
+                          : value.lost > 0) && (
                           <Typography variant="caption" className="lost-label">
                             {value.lost}
                             {showPercentage ? "%" : ""}
