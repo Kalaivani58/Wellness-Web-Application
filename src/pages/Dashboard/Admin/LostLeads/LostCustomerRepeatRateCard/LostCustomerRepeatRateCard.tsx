@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Info, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import {
   Box,
   Card,
@@ -29,6 +29,11 @@ import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./LostCustomerRepeatRateCard.scss";
+
+type LostCustomerRepeatRateCardProps = {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+};
 
 interface BucketData {
   label: string;
@@ -125,7 +130,7 @@ const formatDayRange = (label: string): string => {
   }
 };
 
-const LostCustomerRepeatRateCard: React.FC = () => {
+const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({refreshData, setRefreshData}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [repeatRateData, setRepeatRateData] =
@@ -215,6 +220,13 @@ const LostCustomerRepeatRateCard: React.FC = () => {
   useEffect(() => {
     fetchLostCustomerRepeatRate();
   }, []);
+
+    useEffect(() => {
+      if (refreshData){
+        fetchLostCustomerRepeatRate();
+        setRefreshData(false);
+      }
+    }, [refreshData]);
 
   const fetchLostCustomerRepeatRate = (): void => {
     setLoading(true);

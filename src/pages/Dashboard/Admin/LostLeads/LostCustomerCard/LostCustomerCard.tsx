@@ -10,7 +10,6 @@ import {
   ToggleButtonGroup,
   ToggleButton,
   CircularProgress,
-  colors,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
@@ -26,9 +25,13 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  Legend,
 } from "recharts";
 import "./LostCustomerCard.scss";
+
+type LostCustomerCardProps = {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+};
 
 interface LostData {
   totalLost: number;
@@ -66,7 +69,10 @@ const formatDayRange = (raw: string | number): string => {
   }
 };
 
-const LostCustomerCard: React.FC = () => {
+const LostCustomerCard: React.FC<LostCustomerCardProps> = ({
+  refreshData,
+  setRefreshData,
+}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -103,6 +109,13 @@ const LostCustomerCard: React.FC = () => {
   useEffect(() => {
     fetchLostData();
   }, []);
+
+  useEffect(() => {
+    if (refreshData) {
+      fetchLostData();
+      setRefreshData(false);
+    }
+  }, [refreshData]);
 
   const fetchLostData = () => {
     setLoading(true);
@@ -173,7 +186,7 @@ const LostCustomerCard: React.FC = () => {
       };
     });
   };
-  
+
   const CustomTooltip = ({
     active,
     payload,
@@ -190,13 +203,13 @@ const LostCustomerCard: React.FC = () => {
         : payload[0].value;
       return (
         <div className="custom-tooltip">
-      <Typography className="label" component="p">
-        Day Range: {rangeLabel}
-      </Typography>
-      <Typography className="value-label" component="p">
-        Total Lost Leads: {value}
-      </Typography>
-    </div>
+          <Typography className="label" component="p">
+            Day Range: {rangeLabel}
+          </Typography>
+          <Typography className="value-label" component="p">
+            Total Lost Leads: {value}
+          </Typography>
+        </div>
       );
     }
     return null;
@@ -206,14 +219,14 @@ const LostCustomerCard: React.FC = () => {
 
   const [yMax, yTicks] = React.useMemo(() => {
     // pick the right value field
-    const vals = data.map(d => showPercentage ? d.percentValue : d.value);
+    const vals = data.map((d) => (showPercentage ? d.percentValue : d.value));
     const rawMax = Math.max(0, ...vals);
     const maxBound = showPercentage ? 100 : Math.max(rawMax, 100);
     const step = 20;
     const count = Math.ceil(maxBound / step);
     return [
       maxBound,
-      Array.from({ length: count + 1 }, (_, i) => i * step)
+      Array.from({ length: count + 1 }, (_, i) => i * step),
     ] as const;
   }, [data, showPercentage]);
 
@@ -253,7 +266,8 @@ const LostCustomerCard: React.FC = () => {
                 <img
                   src={totalLostCustomerIcon}
                   alt="Total Lost Customer"
-                  className="title-icon"></img>
+                  className="title-icon"
+                ></img>
               </Box>
               <Typography variant="subtitle1" className="card-title">
                 Total Lost Customer
@@ -321,7 +335,7 @@ const LostCustomerCard: React.FC = () => {
                     tick={{ fontSize: 10 }}
                     dy={5}
                     tickFormatter={(value) => {
-                      return value.replace(' Days', '');
+                      return value.replace(" Days", "");
                     }}
                     label={{
                       value: "Days",
@@ -376,7 +390,7 @@ const LostCustomerCard: React.FC = () => {
                             {showPercentage ? `${value}%` : value}
                           </text>
                         );
-                      }
+                      },
                     }}
                   />
                 </BarChart>
@@ -389,7 +403,10 @@ const LostCustomerCard: React.FC = () => {
                   <Typography variant="body2" className="metric-label">
                     Average Ageing
                   </Typography>
-                  <Typography variant="h6" className="metric-value ageing-value">
+                  <Typography
+                    variant="h6"
+                    className="metric-value ageing-value"
+                  >
                     {lostData.averageAgeing}
                   </Typography>
                 </Box>
@@ -397,7 +414,10 @@ const LostCustomerCard: React.FC = () => {
                   <Typography variant="body2" className="metric-label">
                     Revenue Lost Total
                   </Typography>
-                  <Typography variant="h6" className="metric-value revenue-value">
+                  <Typography
+                    variant="h6"
+                    className="metric-value revenue-value"
+                  >
                     ₹{lostData.totalRevenueLost.toLocaleString()}
                   </Typography>
                 </Box>

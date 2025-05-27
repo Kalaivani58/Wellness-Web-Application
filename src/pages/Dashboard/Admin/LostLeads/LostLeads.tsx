@@ -98,6 +98,7 @@ const LostLeadsManagement = () => {
   const [selectedLeadId, setSelectedLeadId] = useState<number | null>(null);
   const [totalLeads, setTotalLeads] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [refreshData, setRefreshData] = useState<boolean>(false);
   const [pageSize, setPageSize] = useState<number>(10);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearch] = useDebounce(searchQuery, 500);
@@ -326,6 +327,7 @@ const LostLeadsManagement = () => {
     fetchBranches();
     setSearchQuery("");
     fetchLeads({});
+    setRefreshData(true);
   };
 
   const getStageName = (stageId: number): string => {
@@ -417,9 +419,15 @@ const LostLeadsManagement = () => {
 
       <Box className="metrics-container">
         <Box className="metrics-row-one">
-          <LostCustomerCard />
+          <LostCustomerCard
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
 
-          <LostCustomerRepeatRateCard />
+          <LostCustomerRepeatRateCard
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
 
           <ReengagementCard />
         </Box>
@@ -427,7 +435,10 @@ const LostLeadsManagement = () => {
         <Box className="metrics-row-two">
           <WinBackRateCard />
 
-          <LostReasonCard />
+          <LostReasonCard
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
         </Box>
       </Box>
 
@@ -627,9 +638,7 @@ const LostLeadsManagement = () => {
                     </TableCell>
 
                     <TableCell>
-                      <span
-                        className="lost-stage-cell"
-                      >
+                      <span className="lost-stage-cell">
                         {getStageName(lead.currentStageId)}
                       </span>
                     </TableCell>
