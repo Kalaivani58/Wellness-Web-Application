@@ -313,7 +313,7 @@ const ReEngagementItemsCard: React.FC = () => {
                 color="text.secondary"
                 className="metric-label"
               >
-                Target
+                Attempt Target
               </Typography>
               <Typography variant="body1" className="metric-value">
                 <CountUp
