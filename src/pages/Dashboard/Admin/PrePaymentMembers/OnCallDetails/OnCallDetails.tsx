@@ -693,19 +693,24 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     gap={1}
                     minHeight="32px"
                   >
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      onClick={handleRequestOffer}
-                      className="action-button"
-                      sx={{ height: "32px" }}
-                      disabled={selectedLostReasonId !== null || selectedAction === "acceptOffer" || requestedOffer.find((offer) => offer.planId === selectedPlan?.id)?.finalPrice}
-                    >
-                      Request Offer
-                    </Button>
-                    {requestedOffer.find(
-                      (offer) => offer.planId === selectedPlan?.id
-                    )?.finalPrice && (
+                    {selectedAction !== "acceptOffer" && !requestedOffer.find(o => o.planId === selectedPlan?.id)?.finalPrice && (
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        onClick={handleRequestOffer}
+                        className="action-button"
+                        sx={{ height: "32px", textTransform: "none" }}
+                        disabled={
+                          selectedLostReasonId !== null ||
+                          requestedOffer.find(
+                            (offer) => offer.planId === selectedPlan?.id
+                          )?.finalPrice != null
+                        }
+                      >
+                        Request Offer
+                      </Button>
+                    )}
+                   {requestedOffer.find(o => o.planId === selectedPlan?.id)?.finalPrice && (
                         <Typography
                           variant="body1"
                           alignSelf="center"
