@@ -155,6 +155,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
+  const [selectedAction, setSelectedAction] = useState<"acceptOffer" | null>(null);
 
   const showAlert = (
     message: string,
@@ -261,7 +262,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching goodies",
+            "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -357,10 +358,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             prevOffers.map((offer) =>
               offer.planId === selectedPlan?.id
                 ? {
-                    ...offer,
-                    discountPercentage: discount,
-                    finalPrice: finalPrice,
-                  }
+                  ...offer,
+                  discountPercentage: discount,
+                  finalPrice: finalPrice,
+                }
                 : offer
             )
           );
@@ -433,14 +434,14 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       offerStatus: reinstatedOffer
         ? "Reinstated"
         : isOfferAccepted
-        ? "Accepted"
-        : "Discussed",
+          ? "Accepted"
+          : "Discussed",
       offerType: reinstatedOffer
         ? "Negotiated"
         : requestedOffer.find((offer) => offer.planId === selectedPlan?.id)
-            ?.finalPrice
-        ? "AI"
-        : "Standard",
+          ?.finalPrice
+          ? "AI"
+          : "Standard",
     };
     apiPost(API.CREATE_OFFER_DISCUSSED, payload)
       .then((data) => {
@@ -469,17 +470,17 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         selectedLostReasonId === 7
           ? { id: 7, reason: otherReasonText }
           : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
-            null,
+          null,
       isSalesWon:
         selectedLostReasonId === null ||
-        selectedLostReasonId === undefined ||
-        selectedLostReasonId === 0
+          selectedLostReasonId === undefined ||
+          selectedLostReasonId === 0
           ? null
           : false,
       lostCategory:
         selectedLostReasonId === null ||
-        selectedLostReasonId === undefined ||
-        selectedLostReasonId === 0
+          selectedLostReasonId === undefined ||
+          selectedLostReasonId === 0
           ? null
           : 1,
     };
@@ -493,7 +494,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating lead",
+            "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -585,7 +586,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         size="small"
                         className="select-plan-button"
                         onClick={() => setShowPlanModal(true)}
-                        disabled={selectedLostReasonId !== null}
+                        disabled={selectedLostReasonId !== null || selectedAction === "acceptOffer"}
                       >
                         Select Plan
                       </Button>
@@ -692,58 +693,70 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     gap={1}
                     minHeight="32px"
                   >
-                    {!requestedOffer.find(
-                      (offer) => offer.planId === selectedPlan?.id
-                    )?.finalPrice &&
-                      !isOfferAccepted && (
-                        <Button
-                          variant="outlined"
-                          size="small"
-                          onClick={handleRequestOffer}
-                          className="action-button"
-                          sx={{ height: "32px" }}
-                          disabled={selectedLostReasonId !== null}
-                        >
-                          Request Offer
-                        </Button>
-                      )}
-
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={handleRequestOffer}
+                      className="action-button"
+                      sx={{ height: "32px" }}
+                      disabled={selectedLostReasonId !== null || selectedAction === "acceptOffer" || requestedOffer.find((offer) => offer.planId === selectedPlan?.id)?.finalPrice}
+                    >
+                      Request Offer
+                    </Button>
                     {requestedOffer.find(
                       (offer) => offer.planId === selectedPlan?.id
                     )?.finalPrice && (
-                      <Typography
-                        variant="body1"
-                        alignSelf="center"
-                        fontWeight="500"
-                        fontSize="1rem"
-                        sx={{ lineHeight: "32px" }}
-                      >
-                        Final Price :{" "}
                         <Typography
-                          variant="caption"
-                          fontWeight="600"
+                          variant="body1"
+                          alignSelf="center"
+                          fontWeight="500"
                           fontSize="1rem"
+                          sx={{ lineHeight: "32px" }}
                         >
-                          ₹
-                          {
-                            requestedOffer.find(
-                              (offer) => offer.planId === selectedPlan?.id
-                            )?.finalPrice
-                          }
+                          Final Price :{" "}
+                          <Typography
+                            variant="caption"
+                            fontWeight="600"
+                            fontSize="1rem"
+                          >
+                            ₹
+                            {
+                              requestedOffer.find(
+                                (offer) => offer.planId === selectedPlan?.id
+                              )?.finalPrice
+                            }
+                          </Typography>
                         </Typography>
-                      </Typography>
-                    )}
+                      )}
                   </Box>
 
                   <Button
                     variant="contained"
                     size="small"
-                    onClick={handleOfferAccepted}
-                    className="action-button"
+                    onClick={() => {
+                      if (selectedAction === "acceptOffer") {
+                        setSelectedAction(null);
+                        setIsOfferAccepted(false);
+                        setLeadDetails((prev) => {
+                          if (!prev) return prev;
+                          return {
+                            ...prev,
+                            isSalesWon: null,
+                          };
+                        });
+                      } else {
+                        setSelectedAction("acceptOffer");
+                        handleOfferAccepted();
+                      }
+                    }}
+                    className={selectedAction === "acceptOffer" ? "selected-button" : "action-button"}
                     sx={{ height: "32px" }}
-                    disabled={isOfferAccepted || selectedLostReasonId !== null}
+                    disabled={selectedLostReasonId !== null}
                   >
-                    {isOfferAccepted ? "Offer Accepted" : "Accept Offer"}
+                    {selectedAction === "acceptOffer" && (
+                      <span className="tick-icon">✓</span>
+                    )}
+                    {selectedAction === "acceptOffer" ? "Offer Accepted" : "Accept Offer"}
                   </Button>
                 </Stack>
 
@@ -755,185 +768,52 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     height: "0.063rem",
                     width: "100%",
                     mb: "1.25rem",
+                    marginBottom: "2rem",
                     background:
                       "linear-gradient(to right, transparent, #ccc, transparent)",
                   }}
                 />
 
                 <Stack className="action-stack">
-                  {!isOfferAccepted ? (
-                    <>
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        className={
-                          reinstatedOffer
-                            ? "reinstate-button disable"
-                            : "reinstate-button"
-                        }
-                        onClick={handleReinstateOffer}
-                        disabled={
-                          reinstatedOffer !== null ||
-                          selectedLostReasonId !== null
-                        }
-                      >
-                        {reinstatedOffer ? "Reinstated" : "Reinstate Offer"}
-                      </Button>
 
-                      <Box sx={{ position: "relative" }}>
-                        <Tooltip
-                          title={
-                            selectedLostReasonId
-                              ? `${
-                                  lostReasons.find(
-                                    (reason) =>
-                                      reason.id === selectedLostReasonId
-                                  )?.reason === "Other"
-                                    ? `Other: ${otherReasonText}`
-                                    : lostReasons.find(
-                                        (reason) =>
-                                          reason.id === selectedLostReasonId
-                                      )?.reason || ""
-                                }`
-                              : "No reason selected"
-                          }
-                          placement="top"
-                          arrow
-                          PopperProps={{
-                            modifiers: [
-                              {
-                                name: "zIndex",
-                                enabled: true,
-                                phase: "beforeWrite",
-                                fn: ({ state }) => {
-                                  state.styles.popper.zIndex = dropdownOpen
-                                    ? "-1"
-                                    : "1500";
-                                },
-                              },
-                            ],
-                          }}
-                        >
-                          <TextField
-                            select
-                            label="Lost Reason"
-                            value={selectedLostReasonId || ""}
-                            onChange={(e) => {
-                              const newReasonId = Number(e.target.value);
+                  <>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      className={
+                        reinstatedOffer
+                          ? "reinstate-button disable"
+                          : "reinstate-button"
+                      }
+                      onClick={handleReinstateOffer}
+                      disabled={
+                        reinstatedOffer !== null ||
+                        selectedLostReasonId !== null ||
+                        selectedAction === "acceptOffer"
+                      }
+                    >
+                      {reinstatedOffer ? "Reinstated Offer" : "Reinstate Offer"}
+                    </Button>
 
-                              if (newReasonId === selectedLostReasonId) {
-                                setSelectedLostReasonId(null);
-                                setOtherReasonText("");
-                              } else {
-                                setSelectedLostReasonId(newReasonId);
-                                const selectedReason = lostReasons.find(
-                                  (reason) => reason.id === newReasonId
-                                );
-                                if (selectedReason?.reason !== "Other") {
-                                  setOtherReasonText("");
-                                }
-                              }
-                              setDropdownOpen(false);
-                            }}
-                            size="small"
-                            className="lost-reason-select"
-                            slotProps={{
-                              select: {
-                                onOpen: () => setDropdownOpen(true),
-                                onClose: () => setDropdownOpen(false),
-                              },
-                            }}
-                          >
-                            {lostReasons.map((reason) =>
-                              reason.reason === "Other" ? (
-                                <MenuItem
-                                  key={reason.id}
-                                  value={reason.id}
-                                  selected={selectedLostReasonId === reason.id}
-                                  onClick={(e) => {
-                                    if (selectedLostReasonId === reason.id) {
-                                      e.preventDefault();
-                                      e.stopPropagation();
-                                      setSelectedLostReasonId(null);
-                                      setOtherReasonText("");
-                                    }
-                                  }}
-                                >
-                                  <Box
-                                    display="flex"
-                                    alignItems="center"
-                                    gap={1}
-                                    width="100%"
-                                  >
-                                    <Typography>Other:</Typography>
-                                    <TextField
-                                      variant="standard"
-                                      placeholder="Specify..."
-                                      value={otherReasonText}
-                                      onChange={(e) => {
-                                        e.stopPropagation();
-                                        setOtherReasonText(e.target.value);
-                                      }}
-                                      className="other-reason-input"
-                                      onClick={(e) => e.stopPropagation()}
-                                      onFocus={(e) => e.stopPropagation()}
-                                      sx={{ flex: 1 }}
-                                    />
-                                  </Box>
-                                </MenuItem>
-                              ) : (
-                                <MenuItem
-                                  key={reason.id}
-                                  value={reason.id}
-                                  selected={selectedLostReasonId === reason.id}
-                                  onClick={(e) => {
-                                    if (selectedLostReasonId === reason.id) {
-                                      e.preventDefault();
-                                      e.stopPropagation();
-                                      setSelectedLostReasonId(null);
-                                      setOtherReasonText("");
-                                    }
-                                  }}
-                                >
-                                  {reason.reason}
-                                </MenuItem>
-                              )
-                            )}
-
-                            {selectedLostReasonId && (
-                              <MenuItem
-                                value=""
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                  setSelectedLostReasonId(null);
-                                  setOtherReasonText("");
-                                  setDropdownOpen(false);
-                                }}
-                                sx={{
-                                  color: "error.main",
-                                  fontStyle: "italic",
-                                  borderTop: "1px solid",
-                                  borderColor: "divider",
-                                  mt: 1,
-                                }}
-                              >
-                                Clear Selection
-                              </MenuItem>
-                            )}
-                          </TextField>
-                        </Tooltip>
-                      </Box>
-
+                    <Box sx={{ position: "relative" }}>
                       <Tooltip
                         title={
-                          funnelStages.find(
-                            (stage) => stage.id === leadDetails?.currentStageId
-                          )?.name || ""
+                          selectedLostReasonId
+                            ? `${lostReasons.find(
+                              (reason) =>
+                                reason.id === selectedLostReasonId
+                            )?.reason === "Other"
+                              ? `Other: ${otherReasonText}`
+                              : lostReasons.find(
+                                (reason) =>
+                                  reason.id === selectedLostReasonId
+                              )?.reason || ""
+                            }`
+                            : "No reason selected"
                         }
                         placement="top"
                         arrow
-                        disableHoverListener={selectedLostReasonId !== null}
+                        disableHoverListener={selectedAction === "acceptOffer"}
                         PopperProps={{
                           modifiers: [
                             {
@@ -951,19 +831,35 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       >
                         <TextField
                           select
-                          label="Move to"
-                          value={leadDetails?.currentStageId || ""}
+                          label="Lost Reason"
+                          value={selectedLostReasonId || ""}
+
                           onChange={(e) => {
-                            const newStageId = Number(e.target.value);
-                            setLeadDetails((prev) =>
-                              prev
-                                ? { ...prev, currentStageId: newStageId }
-                                : prev
-                            );
+                            const v = e.target.value;
+
+                            if (v === "") {
+                              setDropdownOpen(false);
+                              return;
+                            }
+                            const newReasonId = Number(e.target.value);
+
+                            if (newReasonId === selectedLostReasonId) {
+                              setSelectedLostReasonId(null);
+                              setOtherReasonText("");
+                            } else {
+                              setSelectedLostReasonId(newReasonId);
+                              const selectedReason = lostReasons.find(
+                                (reason) => reason.id === newReasonId
+                              );
+                              if (selectedReason?.reason !== "Other") {
+                                setOtherReasonText("");
+                              }
+                            }
+                            setDropdownOpen(false);
                           }}
                           size="small"
-                          className="move-to-select"
-                          disabled={selectedLostReasonId !== null}
+                          className="lost-reason-select"
+                          disabled={selectedAction === "acceptOffer"}
                           slotProps={{
                             select: {
                               onOpen: () => setDropdownOpen(true),
@@ -971,41 +867,144 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                             },
                           }}
                         >
-                          {funnelStages
-                            .filter((stage) => stage.isActive)
-                            .sort((a, b) => a.position - b.position)
-                            .map((stage) => (
-                              <MenuItem key={stage.id} value={stage.id}>
-                                {stage.name}
+                          {lostReasons.map((reason) =>
+                            reason.reason === "Other" ? (
+                              <MenuItem
+                                key={reason.id}
+                                value={reason.id}
+                                selected={selectedLostReasonId === reason.id}
+                                onClick={(e) => {
+                                  if (selectedLostReasonId === reason.id) {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setSelectedLostReasonId(null);
+                                    setOtherReasonText("");
+                                  }
+                                }}
+                              >
+                                <Box
+                                  display="flex"
+                                  alignItems="center"
+                                  gap={1}
+                                  width="100%"
+                                >
+                                  <Typography>Other:</Typography>
+                                  <TextField
+                                    variant="standard"
+                                    placeholder="Specify..."
+                                    value={otherReasonText}
+                                    onChange={(e) => {
+                                      e.stopPropagation();
+                                      setOtherReasonText(e.target.value);
+                                    }}
+                                    className="other-reason-input"
+                                    onClick={(e) => e.stopPropagation()}
+                                    onFocus={(e) => e.stopPropagation()}
+                                    sx={{ flex: 1 }}
+                                  />
+                                </Box>
                               </MenuItem>
-                            ))}
+                            ) : (
+                              <MenuItem
+                                key={reason.id}
+                                value={reason.id}
+                                selected={selectedLostReasonId === reason.id}
+                                onClick={(e) => {
+                                  if (selectedLostReasonId === reason.id) {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setSelectedLostReasonId(null);
+                                    setOtherReasonText("");
+                                  }
+                                }}
+                              >
+                                {reason.reason}
+                              </MenuItem>
+                            )
+                          )}
+
+                          {selectedLostReasonId && (
+                            <MenuItem
+                              value=""
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setSelectedLostReasonId(null);
+                                setOtherReasonText("");
+                                setDropdownOpen(false);
+                              }}
+                              sx={{
+                                color: "error.main",
+                                fontStyle: "italic",
+                                borderTop: "1px solid",
+                                borderColor: "divider",
+                                mt: 1,
+                              }}
+                            >
+                              Clear Selection
+                            </MenuItem>
+                          )}
                         </TextField>
                       </Tooltip>
-                    </>
-                  ) : (
-                    <Box
-                      sx={{
-                        textAlign: "center",
-                        py: 2,
-                        px: 1.5,
-                        backgroundColor: "#e8f5e8",
-                        borderRadius: 1.5,
-                        border: "1px solid",
-                        borderColor: "#4caf50",
-                        maxWidth: "300px",
-                        margin: "0 auto",
+                    </Box>
+
+                    <Tooltip
+                      title={
+                        funnelStages.find(
+                          (stage) => stage.id === leadDetails?.currentStageId
+                        )?.name || ""
+                      }
+                      placement="top"
+                      arrow
+                      disableHoverListener={selectedLostReasonId !== null || selectedAction === "acceptOffer"}
+                      PopperProps={{
+                        modifiers: [
+                          {
+                            name: "zIndex",
+                            enabled: true,
+                            phase: "beforeWrite",
+                            fn: ({ state }) => {
+                              state.styles.popper.zIndex = dropdownOpen
+                                ? "-1"
+                                : "1500";
+                            },
+                          },
+                        ],
                       }}
                     >
-                      <Typography
-                        variant="body1"
-                        fontWeight="600"
-                        fontSize="0.9rem"
-                        sx={{ color: "#2e7d32" }}
+                      <TextField
+                        select
+                        label="Move to"
+                        value={leadDetails?.currentStageId || ""}
+                        onChange={(e) => {
+                          const newStageId = Number(e.target.value);
+                          setLeadDetails((prev) =>
+                            prev
+                              ? { ...prev, currentStageId: newStageId }
+                              : prev
+                          );
+                        }}
+                        size="small"
+                        className="move-to-select"
+                        disabled={selectedLostReasonId !== null || selectedAction === "acceptOffer"}
+                        slotProps={{
+                          select: {
+                            onOpen: () => setDropdownOpen(true),
+                            onClose: () => setDropdownOpen(false),
+                          },
+                        }}
                       >
-                        🎉Congratulations! On Getting a Lead🎉
-                      </Typography>
-                    </Box>
-                  )}
+                        {funnelStages
+                          .filter((stage) => stage.isActive)
+                          .sort((a, b) => a.position - b.position)
+                          .map((stage) => (
+                            <MenuItem key={stage.id} value={stage.id}>
+                              {stage.name}
+                            </MenuItem>
+                          ))}
+                      </TextField>
+                    </Tooltip>
+                  </>
                 </Stack>
               </Box>
             </Box>
