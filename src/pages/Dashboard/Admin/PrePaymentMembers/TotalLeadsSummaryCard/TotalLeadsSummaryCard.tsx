@@ -303,7 +303,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
                 color="text.secondary"
                 className="metric-label"
               >
-                Previous Month
+                Previous Leads
               </Typography>
               <Typography variant="body1" className="metric-value">
                 <CountUp end={previousMonthLeads} duration={1} />
@@ -315,7 +315,7 @@ const TotalLeadsSummaryCard: React.FC = () => {
                 color="text.secondary"
                 className="metric-label"
               >
-                Current Month
+                Current Leads
               </Typography>
               <Typography variant="body1" className="metric-value">
                 <CountUp end={currentMonth.totalLeads} duration={1} />
