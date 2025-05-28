@@ -92,7 +92,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
       "Price too high",
       "Poor Customer Service",
       "Better Competitor Offer",
-      "No Longer Needed",
+      "No Longer Interested",
       "Not Reachable",
       "Product/Service Issues",
       "Other",
@@ -251,7 +251,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
         tooltipStyle = {
           transform: "translateX(-80%)",
         };
-      } else if (data.name === "No Longer Needed") {
+      } else if (data.name === "No Longer Interested") {
         tooltipStyle = {
           transform: "translateX(-85%)",
         };
