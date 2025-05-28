@@ -270,7 +270,7 @@ const getColorForReason = (reasonName: string): string => {
         tooltipStyle = {
           transform: "translateX(-80%)",
         };
-      } else if (data.name === "No Longer Needed") {
+      } else if (data.name === "No Longer Interested") {
         tooltipStyle = {
           transform: "translateX(-85%)",
         };
