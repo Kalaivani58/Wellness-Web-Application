@@ -231,6 +231,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         setLeadDetails(null);
       });
   };
+  
   const fetchFunnelStageDetails = (stageId: number) => {
     apiGet(`${API.GET_FUNNEL_STAGE_INFO}/${stageId}`)
       .then((response) => {
