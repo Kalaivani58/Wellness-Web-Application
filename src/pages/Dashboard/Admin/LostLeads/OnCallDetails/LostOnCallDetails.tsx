@@ -108,6 +108,15 @@ interface OfferDiscussed {
   offerType: string;
 }
 
+interface FunnelStage {
+  id: number;
+  name: string;
+  isActive: boolean;
+  position: number;
+  branchId: number;
+  checklists: string[];
+}
+
 const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   open,
   onClose,
@@ -117,6 +126,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [plans, setPlans] = useState<PlanDetails[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<PlanDetails | null>(null);
+  const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
   const [funnelStageDetails, setFunnelStageDetails] =
     useState<FunnelStage | null>(null);
   const [goodies, setGoodies] = useState<Goody[]>([]);
@@ -157,6 +167,30 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     fetchDiscussedDetails(leadId);
   }, []);
 
+  const fetchFunnelStages = (branchId: number) => {
+    const url = `${API.GET_FUNNEL_STAGES}?branchId=${branchId}`;
+
+    apiGet(url)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          setFunnelStages(response?.data.stages || []);
+        } else {
+          setFunnelStages([]);
+          showAlert(message, "error");
+        }
+      })
+      .catch(() => {
+        setFunnelStages([]);
+        showAlert(
+          "Error occurred while fetching funnel stages. Please try again.",
+          "error"
+        );
+      });
+  };
+
   const fetchLeadDetails = (leadId: number | null) => {
     apiGet(`${API.GET_LEAD_DETAILS}/${leadId}`)
       .then((response) => {
@@ -169,6 +203,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
           fetchPlans(Number(lead.branchId));
           fetchGoodies(Number(lead.branchId));
           fetchFunnelStageDetails(Number(lead.currentStageId));
+          fetchFunnelStages(Number(lead.branchId));
           setComments(lead.comments);
 
           const { date, time } = parseAndFormatUTCDateTime(lead.followUp);
@@ -223,7 +258,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while fetching goodies",
+              "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -308,6 +343,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     handleOfferAccepted();
     setSelectedAction("acceptOffer");
   };
+
   const handleReEngageClick = () => {
     if (selectedAction === "reEngage") {
       setSelectedAction(null);
@@ -325,6 +361,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       setSelectedAction("lostForever");
     }
   };
+
   const handleCreateDiscussedDetails = () => {
     const payload = {
       leadId: leadId,
@@ -354,6 +391,28 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const handleUpdateLead = (lostCategory?: number) => {
     if (!leadDetails) return;
 
+    const considerationIndex = funnelStages.findIndex(
+      (stage) => stage.name.toLowerCase() === "consideration"
+    );
+
+    let currentStageId = leadDetails.currentStageId;
+
+    if (isReEngaged && considerationIndex !== -1) {
+      const considerationStage = funnelStages[considerationIndex];
+
+      if (considerationStage.isActive) {
+        currentStageId = considerationStage.id;
+      } else {
+        const nextActiveStage = funnelStages
+          .slice(considerationIndex + 1)
+          .find((stage) => stage.isActive);
+
+        if (nextActiveStage) {
+          currentStageId = nextActiveStage.id;
+        }
+      }
+    }
+
     const updatedLeadDetails: Lead = {
       ...leadDetails,
       isSalesWon: isReEngaged ? null : false,
@@ -361,7 +420,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         followUpDate,
         followUpTime?.format("h:mm A")
       ),
-      lostCategory: lostCategory ? lostCategory : null,
+      lostCategory: lostCategory || null,
+      currentStageId: isReEngaged ? currentStageId : leadDetails.currentStageId,
     };
 
     setLeadDetails(updatedLeadDetails);
@@ -373,7 +433,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while updating lead",
+              "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -578,8 +638,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           {[
                             "₹ ",
                             (selectedPlan?.standardAmount ?? 0) -
-                            (selectedPlan?.standardAmount ?? 0) *
-                            (specialDiscount / 100),
+                              (selectedPlan?.standardAmount ?? 0) *
+                                (specialDiscount / 100),
                           ]}
                         </TableCell>
                       </TableRow>
@@ -609,8 +669,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         selectedAction === "reEngage" ? "selected-button" : ""
                       }
                       disabled={
-                        selectedAction !== null &&
-                        selectedAction !== "reEngage"
+                        selectedAction !== null && selectedAction !== "reEngage"
                       }
                     >
                       {selectedAction === "reEngage" && (
@@ -657,18 +716,24 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           handleOfferAcceptedClick();
                         }
                       }}
-                      className={selectedAction === "acceptOffer" ? "selected-button" : ""}
+                      className={
+                        selectedAction === "acceptOffer"
+                          ? "selected-button"
+                          : ""
+                      }
                       disabled={
-                        selectedAction !== null && selectedAction !== "acceptOffer"
+                        selectedAction !== null &&
+                        selectedAction !== "acceptOffer"
                       }
                     >
                       {selectedAction === "acceptOffer" && (
                         <span className="tick-icon">✓</span>
                       )}
-                      {selectedAction === "acceptOffer" ? "Offer Accepted" : "Accept Offer"}
+                      {selectedAction === "acceptOffer"
+                        ? "Offer Accepted"
+                        : "Accept Offer"}
                     </Button>
                   </>
-
                 </Stack>
               </Box>
             </Box>
