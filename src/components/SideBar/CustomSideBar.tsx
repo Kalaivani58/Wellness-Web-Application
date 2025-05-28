@@ -1,4 +1,5 @@
 import React, { useState, ReactNode, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import {
   List,
   ListItem,
@@ -61,6 +62,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   isVisible,
   defaultActiveItem,
 }) => {
+  const location = useLocation(); 
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
   const { setIsAuthenticated, setHasLoggedOut } = useUserContext();
@@ -124,8 +126,21 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   useEffect(() => {
+    const p = location.pathname;
+    if (p.includes("/admin-dashboard/admin-settings")) {
+      setActiveItem("Settings");
+      setActiveSubItem(null);
+   }
     setActiveItem(defaultActiveItem || null);
   }, [defaultActiveItem]);
+
+  useEffect(() => {
+    const p = location.pathname;
+    if (p.includes("/admin-dashboard/admin-settings")) {
+      setActiveItem("Settings");
+      setActiveSubItem(null);
+   }
+  }, [location.pathname]);
 
   const handleConfirmLogout = () => {
     apiPost(API.LOGOUT_API, {})

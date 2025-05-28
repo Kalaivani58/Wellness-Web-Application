@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Card,
   CardContent,
@@ -44,8 +45,9 @@ interface StageResponse {
 }
 
 const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
-  {refreshData, setRefreshData}
+  { refreshData, setRefreshData }
 ) => {
+  const navigate = useNavigate();
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -252,6 +254,13 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
     showAlert("Message dialog would open here", "info");
   };
 
+  const handleSettingsNav = () => {
+    handleMenuClose();
+    navigate("/dashboard/admin-dashboard/admin-settings", {
+      state: { highlightFunnel: true },
+    });
+  };
+
   if (loading) {
     return (
       <Box className="lost-customers-wrapper">
@@ -324,7 +333,7 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
                 open={Boolean(anchorEl)}
                 onClose={handleMenuClose}
               >
-                <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
+                <MenuItem onClick={handleSettingsNav}>Settings</MenuItem>
               </Menu>
             </Box>
           </Box>
@@ -345,9 +354,8 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
               return (
                 <Tooltip
                   key={index}
-                  title={`${stage.name}: ${
-                    showPercentage ? `${percentValue}%` : stage.value
-                  }`}
+                  title={`${stage.name}: ${showPercentage ? `${percentValue}%` : stage.value
+                    }`}
                   arrow
                 >
                   <Box

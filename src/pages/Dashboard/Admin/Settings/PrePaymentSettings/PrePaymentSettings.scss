@@ -70,6 +70,10 @@
       }
     }
   }
+    .glow-card {
+        border: 2px solid #2ead84;
+        box-shadow: 0 0 8px #2ead84;
+      }
 
   .plans-and-offer-header {
     @include flexBox($align-items: center, $justify-content: space-between);

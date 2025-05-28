@@ -58,8 +58,18 @@ interface LostReasonCardProps {
   setRefreshData: (value: boolean) => void;
 }
 
+const COLOR_PALETTE = [
+  "#7086FD",
+  "#6FD195", 
+  "#FFAE4C",
+  "#FF4C4C",
+  "#ff4cf6",
+  "#07DBFA",
+  "#988AFC"
+];
+
 const LostReasonCard: React.FC<LostReasonCardProps> = ({
-  onSettingsClick = () => {},
+  onSettingsClick = () => { },
   refreshData,
   setRefreshData,
 }) => {
@@ -72,6 +82,8 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     reachedForFeedback: 0,
     reasons: [],
   });
+  const [masterReasons, setMasterReasons] = useState<string[]>([]);
+  const [reasonColorMap, setReasonColorMap] = useState<Record<string, string>>({});
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -87,61 +99,75 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     setAlertSeverity(severity);
   };
 
-  const getChartData = (): ChartDataItem[] => {
-    const defaultReasons = [
-      "Price too high",
-      "Poor Customer Service",
-      "Better Competitor Offer",
-      "No Longer Needed",
-      "Not Reachable",
-      "Product/Service Issues",
-      "Other",
-    ];
+const fetchLostReasons = () => {
+  apiGet(API.GET_LOST_REASONS)
+    .then((response) => {
+      const statusCode: number = response?.status?.code;
+      const message: string = response?.status?.message;
 
-    if (!lostReasonData.reasons || lostReasonData.reasons.length === 0) {
-      return defaultReasons.map((reason) => ({
-        name: reason,
-        value: 0,
-        color: getColorForReason(reason),
-      }));
-    }
+      if (statusCode === 1000) {
+        const reasons = response?.data.reasons || response?.data.lostReasons || [];
+        const reasonNames = reasons.map((r: any) => r.reason);
+        setMasterReasons(reasonNames);
 
-    const totalFeedbackCount = lostReasonData.reasons.reduce(
-      (sum, reason) => sum + reason.count,
-      0
-    );
-
-    const reasonMap: Record<string, number> = {};
-    lostReasonData.reasons.forEach((reason) => {
-      reasonMap[reason.reason] = reason.count;
+        const colorMap: Record<string, string> = {};
+        reasonNames.forEach((reason: string, index: number) => {
+          colorMap[reason] = COLOR_PALETTE[index % COLOR_PALETTE.length];
+        });
+        setReasonColorMap(colorMap);
+      } else {
+        setMasterReasons([]);
+        setReasonColorMap({});
+        showAlert(message, "error");
+      }
+    })
+    .catch(() => {
+      setMasterReasons([]);
+      setReasonColorMap({});
+      showAlert(
+        "Error occurred while fetching lost reasons. Please try again.",
+        "error"
+      );
     });
+};
 
-    return defaultReasons.map((reason) => {
-      const count = reasonMap[reason] || 0;
-      const percentage =
-        totalFeedbackCount > 0 ? (count / totalFeedbackCount) * 100 : 0;
+const getChartData = (): ChartDataItem[] => {
+  const reasonsList = masterReasons.length > 0 ? masterReasons : [];
 
-      return {
-        name: reason,
-        value: showPercentage ? Number(percentage.toFixed(0)) : count,
-        color: getColorForReason(reason),
-      };
-    });
-  };
+  if (!lostReasonData.reasons || lostReasonData.reasons.length === 0) {
+    return reasonsList.map((reason) => ({
+      name: reason,
+      value: 0,
+      color: getColorForReason(reason),
+    }));
+  }
 
-  const getColorForReason = (reasonName: string): string => {
-    const colorMap: Record<string, string> = {
-      "Price too high": "#7086FD",
-      "Poor Customer Service": "#6FD195",
-      "Better Competitor Offer": "#FFAE4C",
-      "No Longer Needed": "#FF4C4C",
-      "Not Reachable": "#ff4cf6",
-      "Product/Service Issues": "#07DBFA",
-      Other: "#988AFC",
+  const totalFeedbackCount = lostReasonData.reasons.reduce(
+    (sum, reason) => sum + reason.count,
+    0
+  );
+
+  const reasonMap: Record<string, number> = {};
+  lostReasonData.reasons.forEach((reason) => {
+    reasonMap[reason.reason] = reason.count;
+  });
+
+  return reasonsList.map((reason) => {
+    const count = reasonMap[reason] || 0;
+    const percentage =
+      totalFeedbackCount > 0 ? (count / totalFeedbackCount) * 100 : 0;
+
+    return {
+      name: reason,
+      value: showPercentage ? Number(percentage.toFixed(0)) : count,
+      color: getColorForReason(reason),
     };
+  });
+};
 
-    return colorMap[reasonName] || "#9e9e9e";
-  };
+const getColorForReason = (reasonName: string): string => {
+  return reasonColorMap[reasonName] || "#9e9e9e";
+};
 
   const fetchLostReasonData = (): void => {
     setLoading(true);
@@ -180,6 +206,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
   };
 
   useEffect(() => {
+    fetchLostReasons();
     fetchLostReasonData();
   }, []);
 
@@ -213,14 +240,6 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
 
   const handleMessageClick = (): void => {
     showAlert("Message dialog would open here", "info");
-  };
-
-  const getFeedbackPercentage = (): number => {
-    if (lostReasonData.totalLostCustomers === 0) return 0;
-    return Math.round(
-      (lostReasonData.reachedForFeedback / lostReasonData.totalLostCustomers) *
-        100
-    );
   };
 
   const getTotalFeedbackCount = (): number => {

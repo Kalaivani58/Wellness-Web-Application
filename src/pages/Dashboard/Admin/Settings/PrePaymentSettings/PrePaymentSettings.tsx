@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Box,
   Card,
@@ -23,6 +24,7 @@ import AddNewPlan from "../../AddNewPlan/AddNewPlan";
 import { apiGet, apiDelete, apiPut } from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import { set } from "date-fns";
 
 type PrepaymentSettingsProps = {
   branchId: number | null;
@@ -72,6 +74,11 @@ interface Features {
 const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   branchId,
 }) => {
+  const location = useLocation<{ highlightFunnel?: boolean }>();
+  const navigate = useNavigate();
+  const [highlightFunnel, setHighlightFunnel] = useState(
+    location.state?.highlightFunnel ?? false
+  );
   const [isAddingNewStage, setIsAddingNewStage] = useState(false);
   const [isAddingNewGoody, setIsAddingNewGoody] = useState(false);
   const [isAddingNewPlan, setIsAddingNewPlan] = useState(false);
@@ -129,8 +136,15 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   const handleNewFunnelStageCreate = () => {
     fetchFunnelStages();
   };
+   
+    useEffect(() => {
+    if (location.state?.highlightFunnel) {
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location, navigate]);
 
   const handleStageNameClick = (stageId: number) => () => {
+    setHighlightFunnel(false);
     setIsAddingNewStage(true);
     setSelectedStageId(stageId);
   };
@@ -306,7 +320,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="prepayment-settings-content">
-        <Card className="card">
+        <Card className={`card ${highlightFunnel ? "glow-card" : ""}`}>
           <CardContent>
             <Typography className="card-title">Funnel Stages</Typography>
             <Box className="table">
@@ -325,9 +339,10 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                     </Typography>
                     <Switch
                       checked={stage.isActive}
-                      onChange={() =>
+                      onChange={() =>{
+                        setHighlightFunnel(false);
                         handleUpdateFunnelStage(stage.id, !stage.isActive)
-                      }
+                      }}
                       sx={{
                         "& .MuiSwitch-switchBase.Mui-checked": {
                           color: "#2ead84",
