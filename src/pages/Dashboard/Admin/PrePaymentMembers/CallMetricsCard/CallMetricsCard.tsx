@@ -234,11 +234,17 @@ const CallMetricsCard: React.FC = () => {
     });
   };
 
+  const calculatePercentage = (value: number, total: number): number => {
+    if (total === 0 || isNaN(value) || isNaN(total)) return 0;
+    return (value / total) * 100;
+  };
+
   const displayValue = (
     value: number | null | undefined,
-    metricType: "alwaysPercent" | "count" | "dual"
+    metricType: "alwaysPercent" | "count" | "dual",
+    totalCalls?: number
   ): string => {
-    if (value === null || value === undefined) return "";
+    if (value === null || value === undefined) return "-";
 
     if (metricType === "alwaysPercent") {
       return `${value.toFixed(1)}%`;
@@ -248,7 +254,28 @@ const CallMetricsCard: React.FC = () => {
       return value.toString();
     }
 
-    return viewMode === "percent" ? `${value.toFixed(1)}%` : value.toFixed(1);
+    if (metricType === "dual") {
+      if (viewMode === "percent") {
+        if (!totalCalls || totalCalls === 0) return "-";
+        const percentage = calculatePercentage(value, totalCalls);
+        return `${percentage.toFixed(1)}%`;
+      } else {
+        return value.toFixed(1);
+      }
+    }
+
+    return value.toFixed(1);
+  };
+
+  const displayOverallAdherence = (): string => {
+    if (callsData.totalCompleted === 0 || callsData.totalAttempts === 0) return "-";
+    
+    if (viewMode === "percent") {
+      const percentage = calculatePercentage(callsData.totalCompleted, callsData.totalAttempts);
+      return `${percentage.toFixed(1)}%`;
+    } else {
+      return callsData.callAdherence.toFixed(1);
+    }
   };
 
   const handleOpenMessageDialog = (): void => {
@@ -338,8 +365,7 @@ const CallMetricsCard: React.FC = () => {
 
           <Box className="subtitle-container">
             <Typography variant="body1" className="subtitle-text">
-              Overall Call Adherence{" "}
-              {displayValue(callsData.callAdherence, "dual")}
+              Overall Call Adherence {displayOverallAdherence()}
             </Typography>
           </Box>
 
@@ -402,8 +428,13 @@ const CallMetricsCard: React.FC = () => {
                       <RechartsTooltip
                         formatter={(value: number, name: string) => {
                           if (name === "calls") return [`${value}`, "Calls"];
-                          if (name === "adherence")
-                            return [`${value.toFixed(1)}%`, "Adherence"];
+                          if (name === "adherence") {
+                            if (viewMode === "percent") {
+                              return [`${value.toFixed(1)}%`, "Adherence"];
+                            } else {
+                              return [`${value.toFixed(1)}`, "Adherence"];
+                            }
+                          }
                           if (name === "completion")
                             return [`${value}`, "Completion"];
                           return [value, name];
@@ -501,20 +532,29 @@ const CallMetricsCard: React.FC = () => {
                     label="First Call Success Rate"
                     value={displayValue(
                       engagementData.firstCallSuccessRate,
-                      "dual"
+                      "dual",
+                      engagementData.totalCallsMade
                     )}
                   />
 
                   <MetricRow
                     icon={<ArrowRightCircle size={14} color="#f59e0b" />}
                     label="Call-back Rate"
-                    value={displayValue(engagementData.callbackRate, "dual")}
+                    value={displayValue(
+                      engagementData.callbackRate,
+                      "dual",
+                      engagementData.totalCallsMade
+                    )}
                   />
 
                   <MetricRow
                     icon={<Check size={14} color="#10b981" />}
                     label="Success Rate"
-                    value={displayValue(engagementData.successRate, "dual")}
+                    value={displayValue(
+                      engagementData.successRate,
+                      "dual",
+                      engagementData.totalCallsMade
+                    )}
                   />
 
                   <MetricRow
@@ -522,14 +562,19 @@ const CallMetricsCard: React.FC = () => {
                     label="Call Completion Rate"
                     value={displayValue(
                       engagementData.callCompletionRate,
-                      "dual"
+                      "dual",
+                      engagementData.totalCallsMade
                     )}
                   />
 
                   <MetricRow
                     icon={<Users size={14} color="#10b981" />}
                     label="Follow-Up Calls"
-                    value={displayValue(engagementData.followUpCalls, "dual")}
+                    value={displayValue(
+                      engagementData.followUpCalls,
+                      "dual",
+                      engagementData.totalCallsMade
+                    )}
                   />
                 </Box>
               </Box>
