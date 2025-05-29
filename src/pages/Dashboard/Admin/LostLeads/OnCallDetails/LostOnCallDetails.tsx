@@ -254,7 +254,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     apiGet(`${API.GET_GOODIES_LIST}?branchId=${branchId}`)
       .then((data) => {
         if (data.status.code === 1000) {
-          setGoodies(data.data.goodies);
+          const activeGoodies = data.data.goodies.filter(
+            (goodie) => goodie.isActive
+          );
+          setGoodies(activeGoodies);
         } else {
           showAlert(
             data.status.message ||

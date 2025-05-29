@@ -155,7 +155,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const [selectedAction, setSelectedAction] = useState<"acceptOffer" | null>(null);
+  const [selectedAction, setSelectedAction] = useState<"acceptOffer" | null>(
+    null
+  );
 
   const showAlert = (
     message: string,
@@ -231,7 +233,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         setLeadDetails(null);
       });
   };
-  
+
   const fetchFunnelStageDetails = (stageId: number) => {
     apiGet(`${API.GET_FUNNEL_STAGE_INFO}/${stageId}`)
       .then((response) => {
@@ -259,11 +261,14 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     apiGet(`${API.GET_GOODIES_LIST}?branchId=${branchId}`)
       .then((data) => {
         if (data.status.code === 1000) {
-          setGoodies(data.data.goodies);
+          const activeGoodies = data.data.goodies.filter(
+            (goodie) => goodie.isActive
+          );
+          setGoodies(activeGoodies);
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while fetching goodies",
+              "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -359,10 +364,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
             prevOffers.map((offer) =>
               offer.planId === selectedPlan?.id
                 ? {
-                  ...offer,
-                  discountPercentage: discount,
-                  finalPrice: finalPrice,
-                }
+                    ...offer,
+                    discountPercentage: discount,
+                    finalPrice: finalPrice,
+                  }
                 : offer
             )
           );
@@ -435,14 +440,14 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       offerStatus: reinstatedOffer
         ? "Reinstated"
         : isOfferAccepted
-          ? "Accepted"
-          : "Discussed",
+        ? "Accepted"
+        : "Discussed",
       offerType: reinstatedOffer
         ? "Negotiated"
         : requestedOffer.find((offer) => offer.planId === selectedPlan?.id)
-          ?.finalPrice
-          ? "AI"
-          : "Standard",
+            ?.finalPrice
+        ? "AI"
+        : "Standard",
     };
     apiPost(API.CREATE_OFFER_DISCUSSED, payload)
       .then((data) => {
@@ -471,17 +476,17 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         selectedLostReasonId === 7
           ? { id: 7, reason: otherReasonText }
           : lostReasons.find((reason) => reason.id === selectedLostReasonId) ||
-          null,
+            null,
       isSalesWon:
         selectedLostReasonId === null ||
-          selectedLostReasonId === undefined ||
-          selectedLostReasonId === 0
+        selectedLostReasonId === undefined ||
+        selectedLostReasonId === 0
           ? null
           : false,
       lostCategory:
         selectedLostReasonId === null ||
-          selectedLostReasonId === undefined ||
-          selectedLostReasonId === 0
+        selectedLostReasonId === undefined ||
+        selectedLostReasonId === 0
           ? null
           : 1,
     };
@@ -495,7 +500,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while updating lead",
+              "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -587,7 +592,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         size="small"
                         className="select-plan-button"
                         onClick={() => setShowPlanModal(true)}
-                        disabled={selectedLostReasonId !== null || selectedAction === "acceptOffer"}
+                        disabled={
+                          selectedLostReasonId !== null ||
+                          selectedAction === "acceptOffer"
+                        }
                       >
                         Select Plan
                       </Button>
@@ -694,46 +702,49 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     gap={1}
                     minHeight="32px"
                   >
-                    {selectedAction !== "acceptOffer" && !requestedOffer.find(o => o.planId === selectedPlan?.id)?.finalPrice && (
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        onClick={handleRequestOffer}
-                        className="action-button"
-                        sx={{ height: "32px", textTransform: "none" }}
-                        disabled={
-                          selectedLostReasonId !== null ||
-                          requestedOffer.find(
-                            (offer) => offer.planId === selectedPlan?.id
-                          )?.finalPrice != null
-                        }
-                      >
-                        Request Offer
-                      </Button>
-                    )}
-                   {requestedOffer.find(o => o.planId === selectedPlan?.id)?.finalPrice && (
-                        <Typography
-                          variant="body1"
-                          alignSelf="center"
-                          fontWeight="500"
-                          fontSize="1rem"
-                          sx={{ lineHeight: "32px" }}
+                    {selectedAction !== "acceptOffer" &&
+                      !requestedOffer.find((o) => o.planId === selectedPlan?.id)
+                        ?.finalPrice && (
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          onClick={handleRequestOffer}
+                          className="action-button"
+                          sx={{ height: "32px", textTransform: "none" }}
+                          disabled={
+                            selectedLostReasonId !== null ||
+                            requestedOffer.find(
+                              (offer) => offer.planId === selectedPlan?.id
+                            )?.finalPrice != null
+                          }
                         >
-                          Final Price :{" "}
-                          <Typography
-                            variant="caption"
-                            fontWeight="600"
-                            fontSize="1rem"
-                          >
-                            ₹
-                            {
-                              requestedOffer.find(
-                                (offer) => offer.planId === selectedPlan?.id
-                              )?.finalPrice
-                            }
-                          </Typography>
-                        </Typography>
+                          Request Offer
+                        </Button>
                       )}
+                    {requestedOffer.find((o) => o.planId === selectedPlan?.id)
+                      ?.finalPrice && (
+                      <Typography
+                        variant="body1"
+                        alignSelf="center"
+                        fontWeight="500"
+                        fontSize="1rem"
+                        sx={{ lineHeight: "32px" }}
+                      >
+                        Final Price :{" "}
+                        <Typography
+                          variant="caption"
+                          fontWeight="600"
+                          fontSize="1rem"
+                        >
+                          ₹
+                          {
+                            requestedOffer.find(
+                              (offer) => offer.planId === selectedPlan?.id
+                            )?.finalPrice
+                          }
+                        </Typography>
+                      </Typography>
+                    )}
                   </Box>
 
                   <Button
@@ -755,14 +766,20 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         handleOfferAccepted();
                       }
                     }}
-                    className={selectedAction === "acceptOffer" ? "selected-button" : "action-button"}
+                    className={
+                      selectedAction === "acceptOffer"
+                        ? "selected-button"
+                        : "action-button"
+                    }
                     sx={{ height: "32px" }}
                     disabled={selectedLostReasonId !== null}
                   >
                     {selectedAction === "acceptOffer" && (
                       <span className="tick-icon">✓</span>
                     )}
-                    {selectedAction === "acceptOffer" ? "Offer Accepted" : "Accept Offer"}
+                    {selectedAction === "acceptOffer"
+                      ? "Offer Accepted"
+                      : "Accept Offer"}
                   </Button>
                 </Stack>
 
@@ -781,7 +798,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                 />
 
                 <Stack className="action-stack">
-
                   <>
                     <Button
                       variant="outlined"
@@ -805,16 +821,16 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       <Tooltip
                         title={
                           selectedLostReasonId
-                            ? `${lostReasons.find(
-                              (reason) =>
-                                reason.id === selectedLostReasonId
-                            )?.reason === "Other"
-                              ? `Other: ${otherReasonText}`
-                              : lostReasons.find(
-                                (reason) =>
-                                  reason.id === selectedLostReasonId
-                              )?.reason || ""
-                            }`
+                            ? `${
+                                lostReasons.find(
+                                  (reason) => reason.id === selectedLostReasonId
+                                )?.reason === "Other"
+                                  ? `Other: ${otherReasonText}`
+                                  : lostReasons.find(
+                                      (reason) =>
+                                        reason.id === selectedLostReasonId
+                                    )?.reason || ""
+                              }`
                             : "No reason selected"
                         }
                         placement="top"
@@ -839,7 +855,6 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           select
                           label="Lost Reason"
                           value={selectedLostReasonId || ""}
-
                           onChange={(e) => {
                             const v = e.target.value;
 
@@ -962,7 +977,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       }
                       placement="top"
                       arrow
-                      disableHoverListener={selectedLostReasonId !== null || selectedAction === "acceptOffer"}
+                      disableHoverListener={
+                        selectedLostReasonId !== null ||
+                        selectedAction === "acceptOffer"
+                      }
                       PopperProps={{
                         modifiers: [
                           {
@@ -992,7 +1010,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         }}
                         size="small"
                         className="move-to-select"
-                        disabled={selectedLostReasonId !== null || selectedAction === "acceptOffer"}
+                        disabled={
+                          selectedLostReasonId !== null ||
+                          selectedAction === "acceptOffer"
+                        }
                         slotProps={{
                           select: {
                             onOpen: () => setDropdownOpen(true),
