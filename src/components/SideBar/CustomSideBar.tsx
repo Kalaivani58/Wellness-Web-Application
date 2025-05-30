@@ -62,7 +62,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   isVisible,
   defaultActiveItem,
 }) => {
-  const location = useLocation(); 
+  const location = useLocation();
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
   const { setIsAuthenticated, setHasLoggedOut } = useUserContext();
@@ -130,16 +130,35 @@ const Sidebar: React.FC<SidebarProps> = ({
     if (p.includes("/admin-dashboard/admin-settings")) {
       setActiveItem("Settings");
       setActiveSubItem(null);
-   }
-    setActiveItem(defaultActiveItem || null);
-  }, [defaultActiveItem]);
-
-  useEffect(() => {
-    const p = location.pathname;
-    if (p.includes("/admin-dashboard/admin-settings")) {
-      setActiveItem("Settings");
+    }
+    else if (p.includes("admin-dashboard/pre-payment-management")) {
+      setActiveItem(null);
+      setActiveSubItem("Pre-Payment Management");
+      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+    }
+    else if (p.includes("admin-dashboard/lost-leads")) {
+      setActiveItem(null);
+      setActiveSubItem("Lost Leads Management");
+      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+    }
+    else if (p.includes("admin-dashboard/member-management")) {
+      setActiveItem(null);
+      setActiveSubItem("Member Management");
+      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+    }
+    else if (p.includes("admin-dashboard/pre-payment-management")) {
+      setActiveItem(null);
+      setActiveSubItem("Pre-Payment Management");
+      setOpenItems((prev) => ({ ...prev, "Pre-Payment Management": true }));
+    }
+    else if (p.includes("dashboard/admin-dashboard")) {
+      setActiveItem("Dashboard");
       setActiveSubItem(null);
-   }
+    }
+    else {
+      setActiveItem(null);
+      setActiveSubItem(null);
+    }
   }, [location.pathname]);
 
   const handleConfirmLogout = () => {
@@ -246,13 +265,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                       handleItemClick(item.label, item.onClick);
                     }
                   }}
-                  className={`menu-item ${
-                    activeItem === item.label
-                      ? "active"
-                      : isParentOfActiveSubmenu
+                  className={`menu-item ${activeItem === item.label
+                    ? "active"
+                    : isParentOfActiveSubmenu
                       ? "has-active-submenu"
                       : ""
-                  }`}
+                    }`}
                 >
                   <ListItemIcon className="menu-item-icon">
                     {item.icon || getIconForMenuItem(item.label)}
@@ -292,9 +310,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                               true
                             )
                           }
-                          className={`submenu-item ${
-                            activeSubItem === subItem.label ? "active" : ""
-                          }`}
+                          className={`submenu-item ${activeSubItem === subItem.label ? "active" : ""
+                            }`}
                         >
                           <Box className="submenu-indicator" />
                           <ListItemText
