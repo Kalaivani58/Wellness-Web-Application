@@ -87,7 +87,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
           } else {
             showAlert(
               data.status.message ||
-                "Unexpected error occurred while fetching funnel stage",
+              "Unexpected error occurred while fetching funnel stage",
               "error"
             );
           }
@@ -135,7 +135,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while creating funnel stage",
+            "Unexpected error occurred while creating funnel stage",
             "error"
           );
         }
@@ -159,7 +159,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating funnel stage",
+            "Unexpected error occurred while updating funnel stage",
             "error"
           );
         }
@@ -240,8 +240,10 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        color="secondary"
                         onClick={handleAddChecklist}
+                        sx={{
+                          color: "#2ead84"
+                        }}
                       >
                         <Send />
                       </IconButton>
@@ -273,7 +275,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
           </Box>
 
           <Box className="modal-actions">
-            <Button variant="outlined" onClick={onClose}>
+            <Button variant="outlined" className="cancel-btn" onClick={onClose}>
               Cancel
             </Button>
             <Button

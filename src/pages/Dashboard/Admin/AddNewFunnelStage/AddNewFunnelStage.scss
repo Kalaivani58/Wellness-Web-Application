@@ -48,7 +48,8 @@
           background: $mui-white;
           padding: 0.25rem;
           border-radius: 0.25rem;
-          box-shadow: 0.125rem 0.063rem 0.25rem $mui-secondary-light;
+          border: #b1b1b1 0.063rem solid;
+          box-shadow: 0.125rem 0.063rem 0.25rem #b0b0b0;
           transition: 0.2s;
           width: 97%;
           position: relative;
@@ -72,8 +73,18 @@
 
       button {
         &.save-button {
-          background: $mui-secondary;
+          background: #2ead84;
           color: $mui-white;
+          text-transform: none;
+          &:hover {
+            background-color: #2ead84;
+            box-shadow: 2px 2px 6px 2px rgba(140, 140, 140, 0.4);
+          }
+        }
+        &.cancel-btn {
+          border-color: #2ead84;
+          color: #2ead84;
+          text-transform: none;
         }
       }
     }

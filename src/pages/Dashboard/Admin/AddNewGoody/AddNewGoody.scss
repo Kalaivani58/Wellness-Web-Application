@@ -3,7 +3,7 @@
 
 .goody-modal {
   .MuiDialogTitle-root {
-    @include flexBox($justify-content: space-between,$align-items: center);
+    @include flexBox($justify-content: space-between, $align-items: center);
     font-weight: 600;
     font-size: 1.25rem;
   }
@@ -20,8 +20,7 @@
     min-width: 25rem;
   }
 
-  
-  .MuiDialogTitle-root+.css-kw13he-MuiDialogContent-root {
+  .MuiDialogTitle-root + .css-kw13he-MuiDialogContent-root {
     padding-top: 0.4rem;
   }
 
@@ -29,9 +28,19 @@
     justify-content: flex-end;
     padding: 1rem 1.5rem;
     gap: 0.75rem;
-  }
-
-  .add-button {
-    background-color: $mui-secondary;
+    .add-button {
+      background: #2ead84;
+      color: $mui-white;
+      text-transform: none;
+      &:hover {
+        background-color: #2ead84;
+        box-shadow: 2px 2px 6px 2px rgba(140, 140, 140, 0.4);
+      }
+    }
+    .cancel-btn {
+      border-color: #2ead84;
+      color: #2ead84;
+      text-transform: none;
+    }
   }
 }

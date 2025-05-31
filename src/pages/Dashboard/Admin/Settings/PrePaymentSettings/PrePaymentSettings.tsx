@@ -136,8 +136,8 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   const handleNewFunnelStageCreate = () => {
     fetchFunnelStages();
   };
-   
-    useEffect(() => {
+
+  useEffect(() => {
     if (location.state?.highlightFunnel) {
       navigate(location.pathname, { replace: true, state: {} });
     }
@@ -187,7 +187,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching goodies",
+            "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -205,7 +205,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching features",
+            "Unexpected error occurred while fetching features",
             "error"
           );
         }
@@ -219,6 +219,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
     apiGet(`${API.GET_PRICING_PLANS}?branchId=${Number(branchId)}`)
       .then((data) => {
         if (data.status.code === 1000) {
+          // console.log("Plans data:", data.data.offerPlans); 
           setPlans(data.data.offerPlans);
         } else {
           showAlert(
@@ -261,7 +262,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating goody",
+            "Unexpected error occurred while updating goody",
             "error"
           );
         }
@@ -281,7 +282,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating feature",
+            "Unexpected error occurred while updating feature",
             "error"
           );
         }
@@ -301,7 +302,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating funnel stage",
+            "Unexpected error occurred while updating funnel stage",
             "error"
           );
         }
@@ -309,6 +310,11 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       .catch(() => {
         showAlert("Failed to update funnel stage. Please try again.", "error");
       });
+  };
+
+  const getColorTheme = (index: number): string => {
+    const colorThemes = ['color-theme-1', 'color-theme-2', 'color-theme-3', 'color-theme-4'];
+    return colorThemes[index % 4];
   };
 
   return (
@@ -339,7 +345,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                     </Typography>
                     <Switch
                       checked={stage.isActive}
-                      onChange={() =>{
+                      onChange={() => {
                         setHighlightFunnel(false);
                         handleUpdateFunnelStage(stage.id, !stage.isActive)
                       }}
@@ -348,9 +354,9 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                           color: "#2ead84",
                         },
                         "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
-                          {
-                            backgroundColor: "#2ead84",
-                          },
+                        {
+                          backgroundColor: "#2ead84",
+                        },
                       }}
                     />
                   </Box>
@@ -361,7 +367,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
               className="add-btn"
               onClick={() => setIsAddingNewStage(true)}
             >
-              + Add
+              Add +
             </Button>
           </CardContent>
         </Card>
@@ -398,9 +404,9 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                           color: "#2ead84",
                         },
                         "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
-                          {
-                            backgroundColor: "#2ead84",
-                          },
+                        {
+                          backgroundColor: "#2ead84",
+                        },
                       }}
                     />
                   </Box>
@@ -411,7 +417,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
               className="add-btn"
               onClick={() => setIsAddingNewGoody(true)}
             >
-              + Add
+              Add +
             </Button>
           </CardContent>
         </Card>
@@ -438,9 +444,9 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                           color: "#2ead84",
                         },
                         "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
-                          {
-                            backgroundColor: "#2ead84",
-                          },
+                        {
+                          backgroundColor: "#2ead84",
+                        },
                       }}
                     />
                   </Box>
@@ -465,7 +471,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       <Box className="plans-wrapper">
         <Box className="plans-container" ref={scrollRef}>
           {plans.map((plan, index) => (
-            <Card key={index} className="plan-card">
+            <Card key={plan.id} className={`plan-card ${getColorTheme(index)}`}>
               <CardContent>
                 <Box className="plan-header">
                   <Typography className="plan-title">
@@ -512,37 +518,38 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
                   </Box>
                 </Box>
 
-                <Box className="amount-section">
-                  <Typography className="label">Actual amount :</Typography>
-                  <Typography className="actual-amount">
-                    ₹{plan.actualAmount}
-                  </Typography>
-                </Box>
-
-                <Box className="amount-section">
-                  <Typography className="label">Standard amount :</Typography>
-                  <Typography className="standard-amount">
-                    ₹{plan.standardAmount}
-                  </Typography>
-                </Box>
-
-                <Box className="discount-section">
-                  <Box className="discount-row">
-                    <Typography className="label">
-                      Standard Discount :
+                <Box className="plan-details-grid">
+                  <Box className="detail-row">
+                    <Typography className="label">Actual Amount</Typography>
+                    <Typography className="colon">:</Typography>
+                    <Typography className="value actual-amount">
+                      ₹{plan.actualAmount}
                     </Typography>
-                    <Box className="discount-badge">
-                      {plan.standardDiscountPercentage} %
+                  </Box>
+
+                  <Box className="detail-row">
+                    <Typography className="std-amt-label">Standard Amount</Typography>
+                    <Typography className="colon">:</Typography>
+                    <Typography className="value standard-amount">
+                      ₹{plan.standardAmount}
+                    </Typography>
+                  </Box>
+
+                  <Box className="detail-row">
+                    <Typography className="label">Standard Discount</Typography>
+                    <Typography className="colon">:</Typography>
+                    <Box className="value">
+                      <Box className="discount-badge">
+                        {plan.standardDiscountPercentage}%
+                      </Box>
                     </Box>
                   </Box>
 
-                  <Box className="discount-row">
-                    <Typography className="label">
-                      AI Discount Range :
-                    </Typography>
-                    <Typography className="amount-value">
-                      {plan.minDiscountPercentage} % -{" "}
-                      {plan.maxDiscountPercentage} %
+                  <Box className="detail-row">
+                    <Typography className="label">AI Discount Range</Typography>
+                    <Typography className="colon">:</Typography>
+                    <Typography className="value">
+                      {plan.minDiscountPercentage}% - {plan.maxDiscountPercentage}%
                     </Typography>
                   </Box>
                 </Box>

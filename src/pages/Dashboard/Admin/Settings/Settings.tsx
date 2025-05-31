@@ -89,6 +89,7 @@ const AdminSettings: React.FC = () => {
             fullWidth
             options={branches || []}
             getOptionLabel={(option) => option.name || ""}
+            sx={{ backgroundColor: "white" }}
             value={
               branches.find(
                 (branch) => branch.branch_id === selectedBranchId

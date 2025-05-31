@@ -150,7 +150,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while creating plan",
+            "Unexpected error occurred while creating plan",
             "error"
           );
         }
@@ -387,7 +387,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
           </DialogContent>
 
           <DialogActions className="actions">
-            <Button variant="outlined" onClick={onClose}>
+            <Button variant="outlined" className="cancel-btn" onClick={onClose}>
               Cancel
             </Button>
             <Button
