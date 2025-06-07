@@ -46,9 +46,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick: () => navigate("pre-payment-management"),
         },
         {
-        label: "Lost Leads Management",
-        onClick: () => navigate("lost-leads"),
-      },
+          label: "Post-Payment Management",
+          onClick: () => navigate("post-payment-management"),
+        },
+        {
+          label: "Lost Leads Management",
+          onClick: () => navigate("lost-leads"),
+        },
       ],
     },
     {

@@ -136,6 +136,11 @@ const Sidebar: React.FC<SidebarProps> = ({
       setActiveSubItem("Pre-Payment Management");
       setOpenItems((prev) => ({ ...prev, "Member Management": true }));
     }
+    else if (p.includes("admin-dashboard/post-payment-management")) {
+      setActiveItem(null);
+      setActiveSubItem("Post-Payment Management");
+      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+    }
     else if (p.includes("admin-dashboard/lost-leads")) {
       setActiveItem(null);
       setActiveSubItem("Lost Leads Management");
@@ -145,11 +150,6 @@ const Sidebar: React.FC<SidebarProps> = ({
       setActiveItem(null);
       setActiveSubItem("Member Management");
       setOpenItems((prev) => ({ ...prev, "Member Management": true }));
-    }
-    else if (p.includes("admin-dashboard/pre-payment-management")) {
-      setActiveItem(null);
-      setActiveSubItem("Pre-Payment Management");
-      setOpenItems((prev) => ({ ...prev, "Pre-Payment Management": true }));
     }
     else if (p.includes("dashboard/admin-dashboard")) {
       setActiveItem("Dashboard");
@@ -197,6 +197,8 @@ const Sidebar: React.FC<SidebarProps> = ({
       case "member management":
         return <PersonAdd />;
       case "pre-payment management":
+        return <Payment />;
+      case "post-payment management":
         return <Payment />;
       case "message":
         return <Message />;

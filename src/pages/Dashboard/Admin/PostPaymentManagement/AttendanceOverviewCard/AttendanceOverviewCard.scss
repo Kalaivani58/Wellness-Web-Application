@@ -1,0 +1,270 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.attendance-overview-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .blue-line-indicator {
+    position: absolute;
+    top: 0.5rem;
+    left: -0.25rem;
+    width: 0.25rem;
+    height: 1.75rem;
+    background: linear-gradient(
+      180deg,
+      $mui-blue 0%,
+      $mui-blue 50%,
+      $mui-blue 100%
+    );
+    border-radius: 0.125rem;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    cursor: pointer;
+    @include flexBox($align-items: center, $justify-content: center);
+    z-index: 10;
+
+    .message-icon {
+      @include positioned-element(
+        $position: absolute,
+        $top: 50%,
+        $left: 0.1rem,
+        $transform: translateY(-50%)
+      );
+      color: $mui-white;
+      font-size: 1rem;
+      background-color: $mui-blue;
+      border-radius: 10%;
+      padding: 0.375rem;
+      box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+    }
+  }
+}
+
+.chart-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(49, 226, 170, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  width: 100% !important;
+  height: 100% !important;
+
+  &.attendance-chart {
+    .card-content {
+      padding: 0.75rem;
+      height: 100%;
+    }
+  }
+
+  .attendance-card-content {
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    height: 100%;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+
+    .card-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+
+      .title-container {
+        @include flexBox($align-items: center);
+        padding: 0;
+        
+        .icon-container {
+          @include flexBox($align-items: center, $justify-content: center);
+          display: inline-flex;
+          background-color: #fff;
+          border-radius: 20%;
+          padding: 0.3rem;
+          margin-right: 0.5rem;
+          border: 0.001rem solid #bfbfbf;
+
+          .attendance-icon {
+            width: 1.2rem;
+            height: 1.2rem;
+            color: #666;
+          }
+        }
+
+        .card-title {
+          font-weight: 600;
+          font-size: 1.125rem;
+          line-height: 1.2;
+          color: #333;
+        }
+      }
+
+      .card-controls {
+        @include flexBox($align-items: center);
+        padding-right: 0;
+
+        .toggle-group {
+          margin-right: 0.5rem;
+          height: 1.4375rem;
+          border-radius: 1.4375rem;
+          background-color: #d9d9d9;
+          padding: 0.2rem;
+
+          .MuiToggleButtonGroup-grouped {
+            border: none;
+            &:not(:first-of-type) {
+              margin-left: 0.125rem;
+            }
+          }
+
+          .MuiToggleButton-root {
+            font-size: 0.9375rem;
+            min-width: 1.4375rem;
+            height: 1.4375rem;
+            border-radius: 50%;
+            padding: 0;
+            color: black;
+            background-color: transparent;
+
+            &.Mui-selected {
+              background-color: #2a25ff;
+              color: $mui-white;
+              font-weight: 600;
+            }
+          }
+        }
+
+        .menu-button {
+          padding: 0.25rem;
+        }
+      }
+    }
+
+    .timeline-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+
+      .timeline-header {
+        @include flexBox($justify-content: space-between, $align-items: center);
+        margin-bottom: 0.75rem;
+        flex-shrink: 0;
+
+        .timeline-title {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #333;
+        }
+
+        .view-more-btn {
+          color: #999;
+          font-size: 0.875rem;
+          text-transform: none;
+          padding: 0;
+          min-width: auto;
+          
+          &:hover {
+            background-color: transparent;
+            color: #666;
+          }
+        }
+      }
+
+      .average-container {
+        @include flexBox($align-items: center);
+        margin-bottom: 1rem;
+        flex-shrink: 0;
+
+        .average-label {
+          color: #666;
+          font-size: 0.875rem;
+          margin-right: 0.25rem;
+        }
+
+        .average-value {
+          color: #22c55e;
+          font-size: 0.875rem;
+          font-weight: 600;
+        }
+      }
+
+      .timeline-grid {
+        flex: 1;
+        min-height: 10rem;
+        overflow: hidden;
+        height: calc(100% - 10rem) !important; 
+
+        .days-header {
+          display: grid;
+          grid-template-columns: 4rem repeat(7, 1fr);
+          gap: 0.25rem;
+          margin-bottom: 0.5rem;
+          align-items: center;
+          flex-shrink: 0;
+
+          .time-slot-placeholder {
+            width: 4rem;
+          }
+
+          .day-label {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 500;
+          }
+        }
+
+        .timeline-rows {
+          height: calc(100% - 5rem);
+          overflow-y: auto;
+          
+          .timeline-row {
+            display: grid;
+            grid-template-columns: 4rem repeat(7, 1fr);
+            gap: 0.25rem;
+            margin-bottom: 0.25rem;
+            align-items: center;
+
+            .time-label {
+              font-size: 0.7rem;
+              color: #666;
+              text-align: left;
+              width: 4rem;
+            }
+
+            .intensity-cell {
+              width: 80%;
+              height: 0.55rem;
+              border-radius: 0.25rem;
+              
+              &.intensity-high {
+                background-color: #8b5cf6;
+              }
+
+              &.intensity-medium {
+                background-color: #a78bfa;
+              }
+
+              &.intensity-low {
+                background-color: #c4b5fd;
+              }
+
+              &.intensity-none {
+                background-color: #f3f4f6;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.loading-card {
+  width: 100%;
+  height: 100%;
+  @include flexBox($justify-content: center, $align-items: center);
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(49, 226, 170, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+}
