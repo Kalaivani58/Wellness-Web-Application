@@ -1,0 +1,562 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.active-index-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .blue-line-indicator {
+    position: absolute;
+    top: 0.5rem;
+    left: -0.25rem;
+    width: 0.25rem;
+    height: 1.75rem;
+    background: linear-gradient(
+      180deg,
+      $mui-blue 0%,
+      $mui-blue 50%,
+      $mui-blue 100%
+    );
+    border-radius: 0.125rem;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    cursor: pointer;
+    @include flexBox($align-items: center, $justify-content: center);
+    z-index: 10;
+
+    .message-icon {
+      @include positioned-element(
+        $position: absolute,
+        $top: 50%,
+        $left: 0.1rem,
+        $transform: translateY(-50%)
+      );
+      color: $mui-white;
+      font-size: 1rem;
+      background-color: $mui-blue;
+      border-radius: 10%;
+      padding: 0.375rem;
+      box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+    }
+  }
+}
+
+.active-index-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+
+  &.loading {
+    @include flexBox($align-items: center, $justify-content: center);
+  }
+
+  .card-content {
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    height: 100%;
+    padding-top: 1rem;
+    @include flexBox($direction: column);
+    height: 100%;
+
+    .card-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 0.75rem;
+      padding: 0;
+      flex-shrink: 0;
+
+      .card-title {
+        @include flexBox($align-items: center);
+        padding-left: 0;
+
+        .icon-container {
+          @include flexBox($align-items: center, $justify-content: center);
+          display: inline-flex;
+          background-color: #ffffff;
+          width: 1.5rem;
+          height: 1.5rem;
+          border-radius: 20%;
+          padding: 0.05rem;
+          margin-right: 0.0625rem;
+          border: 0.001rem solid #bfbfbf;
+          box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+          .active-index-icon {
+            width: 100%;
+            height: 100%;
+          }
+        }
+
+        .title-text {
+          font-weight: 600;
+          font-size: 1.125rem;
+          line-height: 1.2;
+          padding-left: 0.4375rem;
+        }
+      }
+
+      .card-controls {
+        @include flexBox($align-items: center);
+        padding-right: 0;
+
+        .toggle-group {
+          margin-right: 0.0625rem;
+          height: 1.4375rem;
+          border-radius: 1.4375rem;
+          background-color: #d9d9d9;
+          padding: 0.2rem;
+
+          .MuiToggleButtonGroup-grouped {
+            border: none;
+            &:not(:first-of-type) {
+              margin-left: 0.125rem;
+            }
+          }
+
+          .MuiToggleButton-root {
+            font-size: 0.9375rem;
+            min-width: 1.4375rem;
+            height: 1.4375rem;
+            border-radius: 50%;
+            padding: 0;
+            color: black;
+            background-color: transparent;
+
+            &.Mui-selected {
+              background-color: #2a25ff;
+              color: $mui-white;
+              font-weight: 1500;
+            }
+          }
+        }
+
+        .menu-button {
+          padding: 0.25rem;
+        }
+      }
+    }
+
+    .chart-stats-container {
+      @include flexBox($align-items: center);
+      gap: 0.5rem;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      margin-top: 0.5rem;
+      padding: 0 0.25rem;
+      overflow: visible !important;
+
+      .chart-container {
+        flex: 1 1 auto;
+        height: 100%;
+        padding: 0;
+        min-width: 0;
+        position: relative;
+
+        .demographic-tooltip-radar {
+          position: absolute;
+          background: rgba(255, 255, 255, 0.8);
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          padding: 0.75rem;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          min-width: 80px;
+          max-width: 100px;
+          z-index: 1000;
+          cursor: default;
+          font-size: 11px;
+
+          .demographic-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0rem;
+
+            .demographic-item {
+              margin-top: 0;
+              display: flex;
+              align-items: center;
+              gap: 0.7rem;
+
+              .demographic-icon {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 14px;
+                font-weight: bold;
+
+                &.male {
+                  color: #2196f3;
+                }
+
+                &.female {
+                  color: #e91e63;
+                }
+              }
+
+              .demographic-text {
+                font-size: 11px;
+                color: #00000080;
+                font-weight: 600;
+
+                .demographic-value {
+                  font-size: 11px;
+                  font-weight: 600;
+                  color: #000000;
+                }
+              }
+            }
+          }
+        }
+
+        .recharts-wrapper {
+          width: auto !important;
+          margin-left: 0;
+          .recharts-polar-angle-axis-tick text {
+            fill: rgba(0, 0, 0, 0.7) !important;
+            font-weight: 600;
+          }
+          .recharts-surface {
+            overflow: visible !important;
+          }
+        }
+      }
+
+      .stats-container {
+        @include flexBox($direction: column, $align-items: right);
+        flex: 0 0 6rem;
+        width: 8.5rem;
+        padding: 0;
+        height: 100%;
+        padding-right: 0.8rem;
+
+        .total-clients-section {
+          @include flexBox($direction: column);
+          width: 100%;
+          gap: 0.1rem;
+        }
+
+        .total-clients-label {
+          font-size: 0.875rem;
+          color: rgba(0, 0, 0, 0.5);
+          font-weight: 600;
+          text-align: center;
+          width: 100%;
+        }
+
+        .total-clients-value {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: #000;
+          line-height: 1;
+          align-self: center;
+          text-align: center;
+          width: 100%;
+        }
+        .status-chips {
+          @include flexBox($direction: column, $align-items: flex-end);
+          gap: 0.5rem;
+          width: 100%;
+          margin-top: 2rem;
+
+          .status-chip {
+            @include flexBox($align-items: center, $justify-content: center);
+            border-radius: 0.35rem;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            min-width: 5.3125rem;
+            width: 6.875rem;
+            height: 1.375rem;
+            color: rgba(0, 0, 0, 0.7);
+            white-space: nowrap;
+            display: flex;
+            transition: all 0.2s ease;
+            cursor: pointer;
+
+            &.selected {
+              box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+              font-weight: 700;
+            }
+
+            &.active-chip {
+              border: 1px solid #7086fd;
+              background-color: #ffffff;
+
+              &.selected {
+                background-color: #7086fd !important;
+                color: #ffffff !important;
+                border-color: #7086fd;
+              }
+
+              &:hover:not(.selected) {
+                background-color: rgba(112, 134, 253, 0.1);
+                color: #7086fd;
+              }
+            }
+
+            &.inactive-chip {
+              border: 1px solid #ffae4c;
+              background-color: #ffffff;
+
+              &.selected {
+                background-color: #ffae4c !important;
+                color: #ffffff !important;
+                border-color: #ffae4c;
+              }
+
+              &:hover:not(.selected) {
+                background-color: rgba(255, 174, 76, 0.1);
+                color: #ffae4c;
+              }
+            }
+            span {
+              display: inline-flex;
+              align-items: center;
+              line-height: 1;
+            }
+          }
+        }
+        .demographic-cards {
+          @include flexBox($justify-content: center);
+          gap: 0.75rem;
+          margin-bottom: 0.75rem;
+          width: 100%;
+          margin-right: 1.7rem;
+
+          .demographic-card {
+            @include flexBox($direction: row, $align-items: center);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            background-color: #ffffff;
+            min-width: 70px;
+            border: 1px solid #e9ecef;
+            box-shadow: 2px 2px 5px 1px rgba(0, 0, 0, 0.1);
+
+            .demographic-icon {
+              margin-right: 0.2rem;
+              margin-left: 0.2rem;
+              margin-bottom: 1.5rem;
+            }
+
+            .demographic-content {
+              @include flexBox($direction: column, $align-items: flex-start);
+            }
+
+            .demographic-label {
+              font-size: 0.6875rem;
+              color: rgba(0, 0, 0, 0.5);
+              margin-bottom: 0.4rem;
+              font-weight: 600;
+              line-height: 1;
+            }
+
+            .demographic-value {
+              font-weight: 600;
+              font-size: 1.25rem;
+              line-height: 1;
+              color: #333;
+            }
+
+            &.male-card {
+              .demographic-icon {
+                color: rgba(2, 152, 226, 1);
+              }
+            }
+
+            &.female-card {
+              .demographic-icon {
+                color: rgba(230, 0, 127, 1);
+              }
+            }
+          }
+        }
+
+        .demographic-chips {
+          @include flexBox($direction: column, $align-items: center);
+          gap: 0.5rem;
+          width: 100%;
+          margin-top: 0.5rem;
+
+          .demographic-chip {
+            @include flexBox($align-items: center, $justify-content: center);
+            border-radius: 0.5rem;
+            padding: 0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 100px;
+            width: 115px;
+            height: 25px;
+            color: rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+            display: flex;
+            transition: all 0.2s ease;
+            cursor: pointer;
+
+            &.selected {
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+              font-weight: 600;
+            }
+
+            &.active-chip {
+              border: #7086fd 1px solid;
+              background-color: #ffffff;
+
+              &.selected {
+                background-color: rgba(112, 134, 253, 1) !important;
+                color: rgba(255, 255, 255, 1) !important;
+                border-color: #7086fd;
+              }
+
+              &:hover {
+                border: #7086fd 1px solid;
+                background-color: rgba(112, 134, 253, 0.15);
+                color: #7086fd;
+              }
+            }
+
+            &.inactive-chip {
+              border: #ffae4c 1px solid;
+              background-color: #ffffff;
+
+              &.selected {
+                background-color: rgba(255, 174, 76, 1) !important;
+                color: #ffffff !important;
+                border-color: #ffae4c;
+              }
+
+              &:hover {
+                border: #ffae4c 1px solid;
+                background-color: rgba(255, 174, 76, 0.15);
+                color: #ffae4c;
+              }
+            }
+          }
+        }
+
+        .chart-stats-container {
+          transition: all 0.3s ease-in-out;
+        }
+
+        .status-chips {
+          transition: all 0.3s ease-in-out;
+        }
+      }
+    }
+  }
+}
+
+.custom-radar-tooltip {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e0e0e0;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+  min-width: 120px;
+
+  .tooltip-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.3125rem;
+    text-align: center;
+    font-size: 0.75rem;
+  }
+
+  .tooltip-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    margin-bottom: 0.1875rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+
+    .MuiTypography-caption {
+      font-size: 0.75rem;
+      color: #555;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .active-index-card {
+    .card-content {
+      padding: 1rem;
+
+      .chart-stats-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+
+        .chart-container {
+          width: 100%;
+          max-width: none;
+          min-width: none;
+          height: 18.75rem;
+
+          .recharts-wrapper {
+            width: 100% !important;
+            margin-left: 0 !important;
+          }
+        }
+
+        .stats-container {
+          width: 100%;
+          margin-left: 0;
+          align-items: center;
+          text-align: center;
+
+          .status-chips {
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+          }
+        }
+      }
+    }
+  }
+}
+
+.recharts-polar-grid-angle {
+  .recharts-polar-grid-angle-line {
+    stroke: #e0e0e0;
+    stroke-width: 1;
+  }
+}
+
+.recharts-polar-grid-concentric {
+  .recharts-polar-grid-concentric-polygon {
+    stroke: #e0e0e0;
+    stroke-width: 1;
+    fill: none;
+  }
+}
+
+.recharts-polar-angle-axis {
+  .recharts-polar-angle-axis-tick {
+    .recharts-text {
+      font-size: 0.75rem;
+      fill: #666666;
+      font-weight: 500;
+    }
+  }
+}
+
+.recharts-polar-radius-axis {
+  .recharts-polar-radius-axis-tick {
+    .recharts-text {
+      font-size: 0.625rem;
+      fill: #999999;
+    }
+  }
+}

@@ -21,7 +21,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
-import totalCallsIcon from "../../../../../assets/media/gif/total_calls.gif";
+import PTMIcon from "../../../../../assets/media/gif/personal_training_icon.gif";
 import {
   ComposedChart,
   Line,
@@ -43,6 +43,9 @@ interface ChartDataPoint {
   ptTaken: number;
   ptNotTaken: number;
   repeatPT: number;
+  lossPT: number;
+  averageSession: number;
+  potentialRevenueGain: number;
 }
 
 interface PTData {
@@ -92,14 +95,72 @@ const PersonalTrainingMetricsCard: React.FC = () => {
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
+  const [selectedBarData, setSelectedBarData] = useState<ChartDataPoint | null>(null);
+  const CustomBarWithTopBorder = (props: any) => {
+    const { fill, x, y, width, height, payload } = props;
+    const getStrokeColor = () => {
+      if (payload && payload.dataKey === 'ptTaken') return '#8979FF';
+      if (payload && payload.dataKey === 'ptNotTaken') return '#FF928A';
+      if (fill === '#8979FF') return '#8979FF';
+      if (fill === '#FF928A') return '#FF928A';
 
+      return '#000000';
+    };
+    const getValue = () => {
+      if (!payload) return '';
+      if (fill === '#8979FF') return payload.ptTaken || '';
+      if (fill === '#FF928A') return payload.ptNotTaken || '';
+      return '';
+    };
+
+    const displayValue = getValue();
+
+    return (
+      <g>
+        <rect
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          fill={fill}
+          fillOpacity={0.6}
+        />
+
+        <line
+          x1={x}
+          y1={y}
+          x2={x + width}
+          y2={y}
+          stroke={getStrokeColor()}
+          strokeWidth={4}
+        />
+
+        {displayValue && height > 15 && (
+          <text
+            x={x + width / 2}
+            y={y + height / 3}
+            textAnchor="middle"
+            fill="#000000"
+            fontSize="11"
+
+            style={{
+              userSelect: 'none',
+              pointerEvents: 'none'
+            }}
+          >
+            {displayValue}
+          </text>
+        )}
+      </g>
+    );
+  };
 
   const mockPTData: PTData = {
     chartData: [
-      { day: "30", ptTaken: 20, ptNotTaken: 15, repeatPT: 35 },
-      { day: "60", ptTaken: 15, ptNotTaken: 10, repeatPT: 15 },
-      { day: "90", ptTaken: 12, ptNotTaken: 8, repeatPT: 25 },
-      { day: ">90", ptTaken: 13, ptNotTaken: 7, repeatPT: 12 },
+      { day: "0-30", ptTaken: 20, ptNotTaken: 15, repeatPT: 5, lossPT: 2, averageSession: 2.5, potentialRevenueGain: 30000 },
+      { day: "31-60", ptTaken: 15, ptNotTaken: 10, repeatPT: 8, lossPT: 3, averageSession: 3.0, potentialRevenueGain: 45000 },
+      { day: "61-90", ptTaken: 12, ptNotTaken: 8, repeatPT: 7, lossPT: 1, averageSession: 3.5, potentialRevenueGain: 40000 },
+      { day: ">90", ptTaken: 13, ptNotTaken: 7, repeatPT: 5, lossPT: 4, averageSession: 2.8, potentialRevenueGain: 25000 },
     ],
     totalPTTaken: 60,
     totalPTNotTaken: 40,
@@ -112,7 +173,7 @@ const PersonalTrainingMetricsCard: React.FC = () => {
     repeatPT: 25,
     lossPT: 10,
     averageSession: 3.2,
-    potentialRevenueGain: 120000,
+    potentialRevenueGain: 140000,
   };
 
   const showAlert = (
@@ -193,19 +254,15 @@ const PersonalTrainingMetricsCard: React.FC = () => {
     if (metricType === "alwaysPercent") {
       return `${value.toFixed(1)}%`;
     }
-
     if (metricType === "count") {
       return value.toString();
     }
-
     if (metricType === "currency") {
-      return `₹${value.toLocaleString()}`;
+      return `₹${value.toLocaleString('en-IN')}`;
     }
-
     if (metricType === "decimal") {
       return value.toFixed(1);
     }
-
     if (metricType === "dual") {
       if (viewMode === "percent") {
         if (!totalPT || totalPT === 0) return "-";
@@ -215,13 +272,12 @@ const PersonalTrainingMetricsCard: React.FC = () => {
         return value.toString();
       }
     }
-
     return value.toFixed(1);
   };
 
   const displayOverallAdherence = (): string => {
     if (ptData.totalPTTaken === 0 || ptData.totalPTNotTaken === 0) return "-";
-    
+
     if (viewMode === "percent") {
       const total = ptData.totalPTTaken + ptData.totalPTNotTaken;
       const percentage = calculatePercentage(ptData.totalPTTaken, total);
@@ -235,6 +291,19 @@ const PersonalTrainingMetricsCard: React.FC = () => {
     showAlert("Message dialog would open here", "info");
   };
 
+  const handleChartClick = (chartEvent: any) => {
+    if (chartEvent && chartEvent.activePayload && chartEvent.activePayload.length > 0) {
+      const clickedDataPoint = chartEvent.activePayload[0].payload as ChartDataPoint;
+      if (selectedBarData && selectedBarData.day === clickedDataPoint.day) {
+        setSelectedBarData(null);
+      } else {
+        setSelectedBarData(clickedDataPoint);
+      }
+    } else {
+
+      setSelectedBarData(null);
+    }
+  };
   if (loading) {
     return (
       <Box className="pt-metrics-wrapper">
@@ -269,7 +338,7 @@ const PersonalTrainingMetricsCard: React.FC = () => {
             <Box className="card-title">
               <Box className="icon-container">
                 <img
-                  src={totalCallsIcon}
+                  src={PTMIcon}
                   alt="personal training"
                   className="filter-icon"
                 />
@@ -346,6 +415,7 @@ const PersonalTrainingMetricsCard: React.FC = () => {
                   <ComposedChart
                     data={ptData.chartData}
                     margin={{ top: 5, right: 30, bottom: 20, left: 10 }}
+                    onClick={handleChartClick}
                   >
                     <CartesianGrid
                       strokeDasharray="5 5"
@@ -355,9 +425,15 @@ const PersonalTrainingMetricsCard: React.FC = () => {
                     />
                     <XAxis
                       dataKey="day"
-                      axisLine={false}
+                      axisLine={true}
                       tickLine={false}
-                      tick={{ fontSize: 10 }}
+                      tick={{ fontSize: 12 }}
+                      label={{
+                        value: "Days",
+                        position: "insideBottom",
+                        offset: -10,
+                        style: { textAnchor: "middle", fontSize: 12 }
+                      }}
                     />
                     <YAxis
                       axisLine={false}
@@ -390,15 +466,19 @@ const PersonalTrainingMetricsCard: React.FC = () => {
                     <Bar
                       dataKey="ptTaken"
                       stackId="a"
-                      fill="#8B5FBF"
+                      fill="#8979FF"
+                      fillOpacity={0.6}
                       radius={[0, 0, 0, 0]}
+                      shape={<CustomBarWithTopBorder />}
                       barSize={60}
                     />
                     <Bar
                       dataKey="ptNotTaken"
                       stackId="a"
-                      fill="#FF9999"
-                      radius={[4, 4, 0, 0]}
+                      fill="#FF928A"
+                      fillOpacity={0.6}
+                      radius={[0, 0, 0, 0]}
+                      shape={<CustomBarWithTopBorder />}
                       barSize={60}
                     />
                     <Line
@@ -427,44 +507,59 @@ const PersonalTrainingMetricsCard: React.FC = () => {
             <Box className="metric-container">
               <Box className="metric-box">
                 <Typography variant="subtitle1" className="metrics-title">
-                  Key Metrics - Overall
+                  {selectedBarData
+                    ? `Key Metrics - Days ${selectedBarData.day}`
+                    : "Key Metrics - Overall"}
                 </Typography>
 
                 <Box className="metrics-rows">
                   <MetricRow
                     icon={<CheckCircle size={14} color="#8B5FBF" />}
                     label="PT Taken"
-                    value={displayValue(engagementData.totalPTTaken, "count")}
+                    value={displayValue(
+                      selectedBarData ? selectedBarData.ptTaken : engagementData.totalPTTaken,
+                      "count"
+                    )}
                   />
-
                   <MetricRow
                     icon={<X size={14} color="#FF6B6B" />}
                     label="PT Not Taken"
-                    value={displayValue(engagementData.totalPTNotTaken, "count")}
+                    value={displayValue(
+                      selectedBarData ? selectedBarData.ptNotTaken : engagementData.totalPTNotTaken,
+                      "count"
+                    )}
                   />
-
                   <MetricRow
                     icon={<RotateCcw size={14} color="#4ECDC4" />}
                     label="Repeat PT"
-                    value={displayValue(engagementData.repeatPT, "count")}
+                    value={displayValue(
+                      selectedBarData ? selectedBarData.repeatPT : engagementData.repeatPT,
+                      "count"
+                    )}
                   />
-
                   <MetricRow
                     icon={<TrendingDown size={14} color="#4A90E2" />}
                     label="Loss PT"
-                    value={displayValue(engagementData.lossPT, "count")}
+                    value={displayValue(
+                      selectedBarData ? selectedBarData.lossPT : engagementData.lossPT,
+                      "count"
+                    )}
                   />
-
                   <MetricRow
                     icon={<Clock size={14} color="#95C11F" />}
                     label="Average Session"
-                    value={displayValue(engagementData.averageSession, "decimal")}
+                    value={displayValue(
+                      selectedBarData ? selectedBarData.averageSession : engagementData.averageSession,
+                      "decimal"
+                    )}
                   />
-
                   <MetricRow
                     icon={<DollarSign size={14} color="#F39C12" />}
                     label="Potential Revenue Gain"
-                    value={displayValue(engagementData.potentialRevenueGain, "currency")}
+                    value={displayValue(
+                      selectedBarData ? selectedBarData.potentialRevenueGain : engagementData.potentialRevenueGain,
+                      "currency"
+                    )}
                   />
                 </Box>
               </Box>

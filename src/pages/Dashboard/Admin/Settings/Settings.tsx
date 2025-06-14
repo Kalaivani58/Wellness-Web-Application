@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import "./Settings.scss";
 import PrePaymentSettings from "./PrePaymentSettings/PrePaymentSettings";
+import LostLeadsSettings from "./LostLeadsSettings/LostLeadsSettings";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
@@ -112,11 +113,15 @@ const AdminSettings: React.FC = () => {
       >
         <Tab label="Pre-Payment" className="tab" />
         <Tab label="Post-Payment" className="tab" />
+        <Tab label="Lost-Leads" className="tab" />
       </Tabs>
 
       <Box>
         {tabValue === 0 && selectedBranchId !== null && (
           <PrePaymentSettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 2 && selectedBranchId !== null && (
+          <LostLeadsSettings branchId={selectedBranchId} />
         )}
       </Box>
     </Box>

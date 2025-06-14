@@ -1,0 +1,478 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.engagement-metrics-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .blue-line-indicator {
+    position: absolute;
+    top: 0.5rem;
+    left: -0.25rem;
+    width: 0.25rem;
+    height: 1.75rem;
+    background: linear-gradient(
+      180deg,
+      $mui-blue 0%,
+      $mui-blue 50%,
+      $mui-blue 100%
+    );
+    border-radius: 0.125rem;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    cursor: pointer;
+    @include flexBox($align-items: center, $justify-content: center);
+    z-index: 10;
+
+    .message-icon {
+      @include positioned-element(
+        $position: absolute,
+        $top: 50%,
+        $left: 0.1rem,
+        $transform: translateY(-50%)
+      );
+      color: $mui-white;
+      font-size: 1rem;
+      background-color: $mui-blue;
+      border-radius: 10%;
+      padding: 0.375rem;
+      box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+    }
+  }
+}
+
+.participation-dialog {
+  .MuiDialog-paper {
+    border-radius: 12px !important;
+    padding: 16px !important;
+    min-height: 400px !important;
+    max-height: 600px;
+  }
+
+  .participation-modal-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding-bottom: 1px;
+
+    .close-button {
+      color: #171e2e;
+    }
+  }
+
+  .participation-modal-content {
+    padding: 50px;
+    height: 58rem;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    .MuiBox-root {
+      overflow-y: hidden;
+    }
+
+    .participation-legend {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      margin-top: 1.5rem;
+      flex-shrink: 1;
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .legend-dot-wrapper {
+          width: 1rem;
+          height: 1rem;
+          border-radius: 50%;
+          background-color: white;
+          margin-right: 0.5rem;
+          position: relative;
+          flex-shrink: 0;
+
+          &.registered-wrapper {
+            border: 0.125rem solid #7086fd;
+          }
+
+          &.engaged-wrapper {
+            border: 0.125rem solid #6fd195;
+          }
+
+          .legend-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            &.registered-dot {
+              background-color: #7086fd;
+            }
+
+            &.engaged-dot {
+              background-color: #6fd195;
+            }
+          }
+        }
+
+        .legend-text {
+          font-size: 0.85rem;
+          color: #000000;
+          font-weight: 500;
+        }
+      }
+    }
+    .x-axis-label {
+      @include flexBox($align-items: center, $justify-content: center);
+
+      .x-axis-label-text {
+        font-size: 1rem;
+        color: #000000;
+      }
+    }
+  }
+}
+
+.engagement-metrics-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+
+  &.loading {
+    @include flexBox($align-items: center, $justify-content: center);
+  }
+
+  .card-content {
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    height: 100%;
+    padding-top: 1rem;
+
+    .card-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 1rem;
+      padding: 0;
+
+      .card-title {
+        @include flexBox($align-items: center);
+        padding-left: 0;
+
+        .icon-container {
+          @include flexBox($align-items: center, $justify-content: center);
+          display: inline-flex;
+          background-color: #ffffff;
+          width: 1.5rem;
+          height: 1.5rem;
+          border-radius: 20%;
+          padding: 0.05rem;
+          margin-right: 0.0625rem;
+          border: 0.001rem solid #bfbfbf;
+          box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+          .engagement-icon {
+            width: 100%;
+            height: 100%;
+          }
+        }
+
+        .title-text {
+          font-weight: 600;
+          font-size: 1.125rem;
+          line-height: 1.2;
+          padding-left: 0.4375rem;
+        }
+      }
+
+      .card-controls {
+        @include flexBox($align-items: center);
+        padding-right: 0;
+
+        .toggle-group {
+          margin-right: 0.0625rem;
+          height: 1.4375rem;
+          border-radius: 1.4375rem;
+          background-color: #d9d9d9;
+          padding: 0.2rem;
+
+          .MuiToggleButtonGroup-grouped {
+            border: none;
+            &:not(:first-of-type) {
+              margin-left: 0.125rem;
+            }
+          }
+
+          .MuiToggleButton-root {
+            font-size: 0.9375rem;
+            min-width: 1.4375rem;
+            height: 1.4375rem;
+            border-radius: 50%;
+            padding: 0;
+            color: black;
+            background-color: transparent;
+
+            &.Mui-selected {
+              background-color: #2a25ff;
+              color: $mui-white;
+              font-weight: 1500;
+            }
+          }
+        }
+
+        .menu-button {
+          padding: 0.25rem;
+        }
+      }
+    }
+
+    .engagement-body {
+      @include flexBox($gap: 2rem);
+      margin-top: 0.5rem;
+      align-items: flex-start;
+
+      .gauge-area {
+        flex: 1;
+        @include flexBox($direction: column, $align-items: flex-start);
+        padding-left: 2rem;
+        margin-top: 1rem;
+        .gauge-container {
+          position: relative;
+          width: 180px;
+          height: 100px;
+          margin-bottom: 1rem;
+
+          .demographic-tooltip-engagement {
+            position: absolute;
+            top: 6px;
+            left: 120px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(224, 224, 224, 0.8);
+            border-radius: 8px;
+            padding: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 80px;
+            max-width: 100px;
+            z-index: 1000;
+            font-size: 11px;
+
+            .demographic-item {
+              @include flexBox($align-items: center);
+              padding-top: 0.2rem;
+              gap: 0.3rem;
+              margin-bottom: 0.3rem;
+
+              &:last-child {
+                margin-bottom: 0;
+              }
+
+              .demographic-icon {
+                @include flexBox(
+                  $align-items: center,
+                  $justify-content: center
+                );
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                font-size: 14px;
+                font-weight: 600;
+
+                &.male {
+                  color: #2196f3;
+                }
+
+                &.female {
+                  color: #e91e63;
+                }
+              }
+
+              .demographic-text {
+                font-size: 11px;
+                color: #00000080;
+                font-weight: 600;
+
+                .demographic-value {
+                  font-size: 11px;
+                  font-weight: 600;
+                  color: #000000;
+                }
+              }
+            }
+          }
+
+          .recharts-wrapper {
+            .recharts-surface {
+              overflow: visible !important;
+            }
+          }
+
+          .gauge-center {
+            position: absolute;
+            top: 65%;
+            left: 35%;
+            transform: translate(-25%, -65%);
+            text-align: center;
+            z-index: 10;
+
+            .total-clients-label {
+              font-size: 0.875rem;
+              color: rgba(0, 0, 0, 0.5);
+              font-weight: 600;
+              margin-bottom: 0.1rem;
+            }
+
+            .total-clients-value {
+              font-size: 1rem;
+              font-weight: 600;
+              color: #000;
+              line-height: 1;
+            }
+          }
+        }
+
+        .gauge-stats {
+          @include flexBox($justify-content: flex-start, $gap: 2rem);
+          width: 100%;
+          margin-top: 0;
+
+          .stat {
+            @include flexBox($direction: column, $align-items: flex-start);
+            gap: 0.25rem;
+
+            .stat-header {
+              @include flexBox($align-items: center, $gap: 0.5rem);
+              margin-top: -1rem;
+              .marker {
+                width: 0.5rem;
+                height: 0.5rem;
+                border-radius: 50%;
+                margin-bottom: -0.4rem;
+
+                &.registered {
+                  background: rgba(152, 138, 252, 1);
+                }
+                &.participated {
+                  background: rgba(100, 207, 246, 1);
+                }
+              }
+
+              .stat-label {
+                font-size: 0.75rem;
+                color: rgba(0, 0, 0, 0.5);
+                font-weight: 600;
+                margin-bottom: -0.4rem;
+              }
+            }
+
+            .stat-value {
+              font-size: 1rem;
+              font-weight: 600;
+              color: rgba(23, 30, 46, 1);
+              margin-left: 1.25rem;
+              margin-top: 0;
+            }
+          }
+        }
+      }
+
+      .details-area {
+        gap: 0.6rem;
+        padding-top: 0.25rem;
+
+        .total-clients-section {
+          @include flexBox($direction: column, $align-items: center);
+          width: 100%;
+          gap: 0.25rem;
+        }
+
+        .total-clients-label {
+          font-size: 0.875rem;
+          color: rgba(0, 0, 0, 0.5);
+          font-weight: 600;
+          cursor: pointer;
+          text-align: center;
+        }
+
+        .total-clients-value {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: #000;
+          line-height: 1;
+          margin-bottom: 0.5rem;
+          text-align: center;
+        }
+
+        .penetration-section {
+          @include flexBox($direction: column, $align-items: center);
+          width: 100%;
+          gap: 0.25rem;
+        }
+
+        .penetration-label {
+          font-size: 0.75rem;
+          text-decoration: underline;
+          color: rgba(0, 0, 0, 0.5);
+          font-weight: 600;
+          cursor: pointer;
+          text-align: center;
+        }
+
+        .penetration-value {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #000;
+          line-height: 1;
+          margin-bottom: 0.5rem;
+          text-align: center;
+        }
+
+        .participation-section {
+          @include flexBox($direction: column, $align-items: center);
+          width: 100%;
+          gap: 0.25rem;
+        }
+
+        .participation-label {
+          font-size: 0.75rem;
+          text-decoration: underline;
+          color: rgba(0, 0, 0, 0.5);
+          font-weight: 600;
+          cursor: pointer;
+          text-align: center;
+        }
+
+        .participation-value {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #000;
+          line-height: 1;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .engagement-metrics-card {
+    .card-content {
+      .engagement-body {
+        flex-direction: column;
+        gap: 1rem;
+
+        .details-area {
+          padding-left: 0;
+          text-align: center;
+        }
+      }
+    }
+  }
+}

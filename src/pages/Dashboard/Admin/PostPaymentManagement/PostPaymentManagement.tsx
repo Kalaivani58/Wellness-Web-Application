@@ -9,7 +9,7 @@ import {
   TableBody,
   TableCell,
   TableContainer,
-  TableHead,+-
+  TableHead,
   TableRow,
   Tooltip,
   InputAdornment,
@@ -36,11 +36,13 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import MessageIcon from "@mui/icons-material/Message";
 import OnCallDetails from "./OnCallDetails/OnCallDetails";
-import TotalCustomersCard from "./TotalCustomersCard/TotalCustomersCard";
-import TotalLeadsSummaryCard from "./TotalLeadsSummaryCard/TotalLeadsSummaryCard";
-import ConversionRateCard from "./ConversionRateCard/ConversionRateCard";
+import AttendanceDistributionCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
+import ActiveIndexCard from "./ActiveIndexCard/ActiveIndexCard";
+import TotalLeadsSummaryCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
+import ConversionRateCard from "./EngagementMetricsCard/EngagementMetricsCard";
 import PersonalTrainingMetricsCard from "./PersonalTrainingMetricsCard/PersonalTrainingMetricsCard";
 import AttendanceOverviewCard from "./AttendanceOverviewCard/AttendanceOverviewCard";
+
 
 interface FunnelStage {
   id: number;
@@ -484,12 +486,12 @@ const PostPaymentManagement = () => {
 
       <Box className="metrics-container">
         <Box className="metrics-row-one">
-          <TotalCustomersCard
+           <ActiveIndexCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
           />
 
-          <TotalLeadsSummaryCard
+          <AttendanceDistributionCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
           />

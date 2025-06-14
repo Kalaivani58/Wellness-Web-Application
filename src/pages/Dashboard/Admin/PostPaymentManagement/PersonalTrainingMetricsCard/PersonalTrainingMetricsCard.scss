@@ -151,7 +151,7 @@
         }
 
         .legend-container {
-          @include flexBox($gap: 1.25rem, $justify-content: center); // Changed to center
+          @include flexBox($gap: 1.25rem, $justify-content: center);
           margin-bottom: 0.75rem;
           flex-wrap: wrap;
 
@@ -168,15 +168,15 @@
               flex-shrink: 0;
 
               &.pt-taken-wrapper {
-                border: 0.125rem solid #8B5FBF;
+                border: 0.125rem solid #8b5fbf;
               }
 
               &.pt-not-taken-wrapper {
-                border: 0.125rem solid #FF9999;
+                border: 0.125rem solid #ff9999;
               }
 
               &.repeat-pt-wrapper {
-                border: 0.125rem solid #4ECDC4;
+                border: 0.125rem solid #4ecdc4;
               }
 
               .legend-dot {
@@ -189,15 +189,15 @@
                 transform: translate(-50%, -50%);
 
                 &.pt-taken-dot {
-                  background-color: #8B5FBF;
+                  background-color: #8b5fbf;
                 }
 
                 &.pt-not-taken-dot {
-                  background-color: #FF9999;
+                  background-color: #ff9999;
                 }
 
                 &.repeat-pt-dot {
-                  background-color: #4ECDC4;
+                  background-color: #4ecdc4;
                 }
               }
             }
@@ -212,7 +212,7 @@
         .chart-wrapper {
           width: 100%;
           height: 21.875rem;
-         
+
           .recharts-responsive-container {
             width: 100% !important;
             height: 100%;
@@ -266,29 +266,28 @@
       @include flexBox($align-items: center, $justify-content: center);
       margin-right: 0.75rem;
 
-      
       &:has(.metric-icon [color="#8B5FBF"]) {
-        background-color: #F3F0FF;
+        background-color: #f3f0ff;
       }
 
       &:has(.metric-icon [color="#FF6B6B"]) {
-        background-color: #FFE8E8;
+        background-color: #ffe8e8;
       }
 
       &:has(.metric-icon [color="#4ECDC4"]) {
-        background-color: #E8F8F7;
+        background-color: #e8f8f7;
       }
 
       &:has(.metric-icon [color="#4A90E2"]) {
-        background-color: #E8F4FF;
+        background-color: #e8f4ff;
       }
 
       &:has(.metric-icon [color="#95C11F"]) {
-        background-color: #F0F8E8;
+        background-color: #f0f8e8;
       }
 
       &:has(.metric-icon [color="#F39C12"]) {
-        background-color: #FFF8E8;
+        background-color: #fff8e8;
       }
     }
 
@@ -307,7 +306,7 @@
     font-weight: 700;
     min-width: 3rem;
     text-align: right;
-    color: #0277bd;
+    color: #000000;
     font-size: 1rem;
   }
 }
