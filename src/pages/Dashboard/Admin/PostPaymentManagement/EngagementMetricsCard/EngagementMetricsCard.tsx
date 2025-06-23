@@ -425,11 +425,6 @@ const EngagementMetricsCard: React.FC = () => {
     setParticipationModalOpen(true);
   };
 
-  const handlePenetrationRateClick = (): void => {
-    showAlert("Penetration Rate functionality is not implemented yet", "info");
-  };
-
-
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (showDemographics) {
@@ -567,7 +562,7 @@ const EngagementMetricsCard: React.FC = () => {
                       style={{ outline: 'none' }}
                     >
                       {chartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} stroke={entry.color} opacity={selectedSegmentIndex !== null && selectedSegmentIndex !== index ? 0.3 : 1} style={{ outline: 'none' }} />
+                        <Cell key={`cell-${index}`} fill={entry.color} stroke={entry.color} opacity={selectedSegmentIndex !== null && selectedSegmentIndex !== index ? 0.3 : 1} style={{ outline: 'none', cursor: 'pointer' }} />
                       ))}
                     </Pie>
                   </PieChart>
@@ -621,7 +616,7 @@ const EngagementMetricsCard: React.FC = () => {
                 </Typography>
               </Box>
               <Box className="penetration-section">
-                <Typography className="penetration-label" onClick={handlePenetrationRateClick}>
+                <Typography className="penetration-label">
                   Penetration Rate
                 </Typography>
                 <Typography className="penetration-value">

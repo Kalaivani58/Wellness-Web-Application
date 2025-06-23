@@ -13,9 +13,9 @@ import {
   CircularProgress,
   Chip,
 } from "@mui/material";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList, ReferenceLine, Cell } from 'recharts';
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
-import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ResponsiveContainer, Tooltip } from 'recharts';
 import MaleIcon from "@mui/icons-material/Male";
 import FemaleIcon from "@mui/icons-material/Female";
 import activeIndexIcon from "../../../../../assets/media/gif/active_index_icon.gif";
@@ -40,55 +40,6 @@ interface ActiveIndexData {
   inactiveFemale: number;
 }
 
-type ChartView = 'active' | 'inactive' | null;
-const CHART_COLORS = {
-  active: {
-    stroke: "rgba(112, 134, 253, 1)",
-    fill: "rgba(112, 134, 253, 0.6)"
-  },
-  inactive: {
-    stroke: "rgba(255, 174, 76, 1)",
-    fill: "rgba(255, 174, 76, 0.6)"
-  }
-};
-
-const ACTIVITY_LEVELS = {
-  active: {
-    high: [85, 70, 50],
-    medium: [60, 80, 65],
-    low: [25, 35, 40]
-  },
-  inactive: {
-    high: [40, 30, 20],
-    medium: [55, 45, 35],
-    low: [60, 70, 80]
-  }
-};
-
-const CustomRadarTooltip = (props: any) => {
-  const { active, payload, label, demographics } = props;
-
-  if (active && payload && payload.length > 0 && payload[0].name === 'Activity' && demographics) {
-    const currentViewLabel = demographics.view === 'active' ? 'Active' : 'Inactive';
-    return (
-      <Box className="custom-radar-tooltip">
-        <Box className="tooltip-item">
-          <MaleIcon sx={{ fontSize: 16, color: "rgba(2, 152, 226, 1)" }} />
-          <Typography variant="caption">
-            Male: {demographics.male}
-          </Typography>
-        </Box>
-        <Box className="tooltip-item">
-          <FemaleIcon sx={{ fontSize: 16, color: "rgba(230, 0, 127, 1)" }} />
-          <Typography variant="caption">
-            Female: {demographics.female}
-          </Typography>
-        </Box>
-      </Box>
-    );
-  }
-  return null;
-};
 
 const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefreshData }) => {
   const navigate = useNavigate();
@@ -96,8 +47,6 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
-  const [chartView, setChartView] = useState<ChartView>('active');
-
   const [activeIndexData, setActiveIndexData] = useState<ActiveIndexData>({
     totalCustomers: 0,
     activeCustomers: 0,
@@ -113,59 +62,126 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
+  const [selectedBarIndex, setSelectedBarIndex] = useState<number | null>(null);
+  const [demographicData] = useState({
+    activeLeads: 20,
+    male: 10,
+    female: 10
+  });
+  function lightenColor(hex: string, percent: number) {
+    const cleanHex = hex.replace('#', '');
+    const r = parseInt(cleanHex.substr(0, 2), 16);
+    const g = parseInt(cleanHex.substr(2, 2), 16);
+    const b = parseInt(cleanHex.substr(4, 2), 16);
 
-  const chartConfig = useMemo(() => {
-    const total = activeIndexData.activeCustomers + activeIndexData.inactiveCustomers;
-    const currentView = chartView || 'active';
-    const currentCount = currentView === 'active' ? activeIndexData.activeCustomers : activeIndexData.inactiveCustomers;
-    const percentage = total > 0 ? (currentCount / total) * 100 : 0;
-    let levelIndex = 0;
-    if (percentage >= 70) levelIndex = 0;
-    else if (percentage >= 50) levelIndex = 1;
-    else levelIndex = 2;
+    const newR = Math.min(255, r + Math.floor((255 - r) * (percent / 100)));
+    const newG = Math.min(255, g + Math.floor((255 - g) * (percent / 100)));
+    const newB = Math.min(255, b + Math.floor((255 - b) * (percent / 100)));
 
-    const levels = ACTIVITY_LEVELS[currentView];
+    return `#${newR.toString(16).padStart(2, '0')}${newG.toString(16).padStart(2, '0')}${newB.toString(16).padStart(2, '0')}`;
+  }
+  const totalClients = activeIndexData.totalCustomers || 200;
 
-    return {
-      colors: CHART_COLORS[currentView],
-      data: [
-        { subject: 'High', value: levels.high[levelIndex] },
-        { subject: 'Medium', value: levels.medium[levelIndex] },
-        { subject: 'Low', value: levels.low[levelIndex] }
-      ],
-      demographics: {
-        male: currentView === 'active' ? activeIndexData.activeMale : activeIndexData.inactiveMale,
-        female: currentView === 'active' ? activeIndexData.activeFemale : activeIndexData.inactiveFemale,
-        view: currentView
-      }
-    };
-  }, [activeIndexData, chartView]);
-
-  const renderCustomLabel = (props: any) => {
-    const { x, y, stroke, value, cx, cy } = props;
-    if (x === undefined || y === undefined || cx === undefined || cy === undefined) {
-      return null;
+  const barChartData = [
+    { label: '10%', filled: 10, color: '#FF3B30', group: 'Lowly Active', male: 6, female: 4 },
+    { label: '20%', filled: 25, color: '#FF5E3A', group: 'Lowly Active', male: 15, female: 10 },
+    { label: '30%', filled: 20, color: '#FF9500', group: 'Lowly Active', male: 12, female: 8 },
+    { label: '40%', filled: 20, color: '#FFCC00', group: 'Moderately Active', male: 11, female: 9 },
+    { label: '50%', filled: 10, color: '#FFE600', group: 'Moderately Active', male: 5, female: 5 },
+    { label: '60%', filled: 30, color: '#E5FF00', group: 'Moderately Active', male: 18, female: 12 },
+    { label: '70%', filled: 15, color: '#B2FF59', group: 'Highly Active', male: 8, female: 7 },
+    { label: '80%', filled: 20, color: '#76FF03', group: 'Highly Active', male: 10, female: 10 },
+    { label: '90%', filled: 30, color: '#32CD32', group: 'Highly Active', male: 16, female: 14 },
+    { label: '100%', filled: 20, color: '#00C853', group: 'Highly Active', male: 12, female: 8 },
+  ].map((bar, index) => ({
+    ...bar,
+    empty: totalClients - bar.filled,
+    lightColor: lightenColor(bar.color, 80),
+    isSelected: selectedBarIndex === index,
+    isDimmed: selectedBarIndex !== null && selectedBarIndex !== index
+  }));
+  const handleBarClick = (data: any, index: number) => {
+    if (selectedBarIndex === index) {
+      setSelectedBarIndex(null);
+    } else {
+      setSelectedBarIndex(index);
     }
-    const labelOffset = 18;
-    const angle = Math.atan2(y - cy, x - cx);
-    const labelX = x + labelOffset * Math.cos(angle);
-    const labelY = y + labelOffset * Math.sin(angle);
-
+  };
+  const DemographicTooltip = ({
+    data,
+    position
+  }: {
+    data: any;
+    position: { x: string; y: number }
+  }) => {
     return (
-      <text
-        x={labelX}
-        y={labelY}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontSize={8}
-        fill={stroke}
-        fontWeight={400}
+      <Box
+        sx={{
+          position: 'absolute',
+          left: position.x,
+          top: position.y - 60,
+          background: 'rgba(255, 255, 255, 0.4)',
+          border: '1px solid #e0e0e0',
+          borderRadius: 1,
+          padding: 0.5,
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+          minWidth: 110,
+          maxWidth: 150,
+          zIndex: 1000,
+          transform: 'translateX(-50%)',
+          backdropFilter: 'blur(4px)'
+        }}
       >
-        {value}
-      </text>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 4fr 2fr',
+            gap: 0.4,
+            alignItems: 'center',
+            fontSize: 9
+          }}
+        >
+          <Box />
+          <Typography sx={{ fontSize: 10, color: '#666' }}>
+            Active Leads
+          </Typography>
+          <Typography sx={{ fontSize: 10, fontWeight: 600, color: '#000' }}>
+            {data.filled}
+          </Typography>
+
+
+          <MaleIcon sx={{ fontSize: 10, color: '#2196f3' }} />
+          <Typography sx={{ fontSize: 10, color: '#666' }}>
+            Male
+          </Typography>
+          <Typography sx={{ fontSize: 10, fontWeight: 600, color: '#000' }}>
+            {data.male}
+          </Typography>
+
+
+          <FemaleIcon sx={{ fontSize: 10, color: '#e91e63' }} />
+          <Typography sx={{ fontSize: 10, color: '#666' }}>
+            Female
+          </Typography>
+          <Typography sx={{ fontSize: 10, fontWeight: 600, color: '#000' }}>
+            {data.female}
+          </Typography>
+        </Box>
+      </Box>
     );
   };
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (!target.closest('.chart-container')) {
+        setSelectedBarIndex(null);
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, []);
   const showAlert = (
     message: string,
     severity: "error" | "warning" | "info" | "success"
@@ -272,10 +288,6 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
     showAlert("Message functionality is not implemented yet", "info");
   };
 
-  const handleChipClick = (view: ChartView): void => {
-    setChartView(view);
-  };
-
   if (loading) {
     return (
       <Box className="active-index-wrapper">
@@ -352,109 +364,135 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
               </Menu>
             </Box>
           </Box>
+          <Box className="total-clients-section">
+            <Typography className="total-clients-label">
+              Total Clients&nbsp;:
+            </Typography>
+            <Typography className="total-clients-value">
+              <CountUp end={activeIndexData.totalCustomers} duration={1.5} />
+            </Typography>
+          </Box>
 
           <Box className="chart-stats-container">
-            <Box className="chart-container">
-              <ResponsiveContainer width="90%" height="100%">
-                <RadarChart
-                  data={chartConfig.data}
-                  cx="50%"
-                  cy="55%"
-                  outerRadius="95%"
-                  margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+            <Box className="chart-container" sx={{ position: 'relative' }}>
+              <ResponsiveContainer width="100%" height={155}>
+                <BarChart className="bar-chart"
+                  data={barChartData}
+                  margin={{ top: 20, right: 10, left: 10, bottom: 30 }}
+                  barCategoryGap={4}
                 >
-                  <PolarGrid stroke="#e0e0e0" strokeWidth={1} />
-                  <PolarAngleAxis
-                    dataKey="subject"
-                    tick={{ fontSize: 12, fill: '#000', fontWeight: 500 }}
-                    tickFormatter={(value) => value}
-                  />
-                  <PolarRadiusAxis
-                    domain={[0, 100]}
-                    tick={{ fontSize: 10, fill: '#999', dy: 5, dx: 10 }}
-                    tickCount={6}
-                    angle={90}
-                    orientation="middle"
+                  <XAxis
+                    dataKey="label"
+                    tick={{ fontSize: 10, fill: '#00000080' }}
                     axisLine={false}
                     tickLine={false}
                   />
-                  <Radar
-                    name="Activity"
-                    dataKey="value"
-                    stroke={chartConfig.colors.stroke}
-                    fill={chartConfig.colors.fill}
-                    fillOpacity={1}
-                    strokeWidth={2}
-                    dot={{
-                      fill: chartConfig.colors.stroke,
-                      stroke: '#fff',
-                      strokeWidth: 1,
-                      r: 4
-                    }}
-                    label={renderCustomLabel}
-                  />
-                  <Tooltip content={<CustomRadarTooltip demographics={chartConfig.demographics} />} />
-                </RadarChart>
+                  <YAxis hide domain={[0, totalClients]} />
+
+                  <Bar className="filled-bar"
+                    dataKey="filled"
+                    stackId="stack"
+                    radius={[0, 0, 4, 4]}
+                    maxBarSize={40}
+                  >
+                    {/* <LabelList className="label-list"
+                      dataKey="filled"
+                      position="inside"
+                      style={{
+                        fontSize: 10,
+                        fill: '#00000080',
+                        fontWeight: 500,
+                      }}
+                    /> */}
+                    {barChartData.map((entry, index) => (
+                      <Cell
+                        key={`filled-${index}`}
+                        fill={entry.isDimmed ? `${entry.color}40` : entry.color}
+                        style={{
+                          cursor: 'pointer',
+                          transition: 'fill 0.3s ease'
+                        }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleBarClick(entry, index);
+                        }}
+                      />
+                    ))}
+                  </Bar>
+                  <Bar
+                    dataKey="empty"
+                    stackId="stack"
+                    radius={[4, 4, 0, 0]}
+                    maxBarSize={40}
+                    onClick={(data, index) => handleBarClick(data, index)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <LabelList
+                      dataKey="filled"
+                      position="top"
+                      style={{
+                        fontSize: 8,
+                        fill: '#00000080',
+                        fontWeight: 500,
+                      }}
+                    />  
+                    {barChartData.map((entry, index) => (
+                      <Cell
+                        key={`empty-${index}`}
+                        fill={entry.isDimmed ? `${entry.lightColor}40` : entry.lightColor}
+                        style={{
+                          cursor: 'pointer',
+                          transition: 'fill 0.3s ease'
+                        }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleBarClick(entry, index);
+                        }}
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
               </ResponsiveContainer>
-            </Box>
+              <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
+                <line
+                  x1="31%"
+                  y1="10%"
+                  x2="31%"
+                  y2="65%"
+                  stroke="#333"
+                  strokeWidth={2}
+                  strokeDasharray="5,2"
+                />
+                <line
+                  x1="60%"
+                  y1="10%"
+                  x2="60%"
+                  y2="65%"
+                  stroke="#333"
+                  strokeWidth={2}
+                  strokeDasharray="5,2"
+                />
+              </svg>
+              {selectedBarIndex !== null && (
+                <DemographicTooltip
+                  data={barChartData[selectedBarIndex]}
+                  position={{
+                    x: `${(selectedBarIndex + 0.5) * (100 / barChartData.length)}%`,
+                    y: 20
+                  }}
+                />
+              )}
 
-            <Box className="stats-container">
-              <>
-                <Box className="total-clients-section">
-                  <Typography className="total-clients-label">
-                    Total Clients
-                  </Typography>
-                  <Typography className="total-clients-value">
-                    <CountUp end={activeIndexData.totalCustomers} duration={1.5} />
-                  </Typography>
-                </Box>
-                <Box className="status-chips">
-                  <Chip
-                    label={
-                      <>
-                        <span style={{
-                          color: chartView === 'active' ? '#d1d8ff' : '#7086FD',
-                          marginRight: '3px',
-                          fontSize: '1em',
-                          lineHeight: '1'
-                        }}>●</span>
-                        {`Active (${showPercentage
-                          ? activeIndexData.totalCustomers > 0 ? Math.round((activeIndexData.activeCustomers / activeIndexData.totalCustomers) * 100) + '%' : '0%'
-                          : activeIndexData.activeCustomers
-                          })`}
-                      </>
-                    }
-                    className={`status-chip active-chip ${chartView === 'active' ? 'selected' : ''}`}
-                    onClick={() => handleChipClick('active')}
-                    clickable
-                  />
-                  <Chip
-                    label={
-                      <>
-                        <span style={{
-                          color: chartView === 'inactive' ? '#ffc987' : '#FFAE4C',
-                          marginRight: '3px',
-                          fontSize: '1em',
-                          lineHeight: '1'
-                        }}>●</span>
-                        {`Inactive (${showPercentage
-                          ? activeIndexData.totalCustomers > 0 ? Math.round((activeIndexData.inactiveCustomers / activeIndexData.totalCustomers) * 100) + '%' : '0%'
-                          : activeIndexData.inactiveCustomers
-                          })`}
-                      </>
-                    }
-                    className={`status-chip inactive-chip ${chartView === 'inactive' ? 'selected' : ''}`}
-                    onClick={() => handleChipClick('inactive')}
-                    clickable
-                  />
-                </Box>
-              </>
-
+              <Box sx={{ display: 'flex', justifyContent: 'space-around', mt: -4, px: 1 }}>
+                <Typography sx={{ fontSize: 10, color: '#171E2E', fontWeight: 600 }}>Lowly Active</Typography>
+                <Typography sx={{ fontSize: 10, color: '#171E2E', fontWeight: 600, paddingRight: 4 }}>Moderately Active</Typography>
+                <Typography sx={{ fontSize: 10, color: '#171E2E', fontWeight: 600 }}>Highly Active</Typography>
+              </Box>
             </Box>
           </Box>
         </CardContent>
       </Card>
-    </Box>
+    </Box >
   );
 };
 

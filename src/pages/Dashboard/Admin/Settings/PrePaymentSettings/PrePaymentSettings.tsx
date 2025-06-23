@@ -51,18 +51,18 @@ interface Goody {
   createdBy: string;
 }
 
-interface PlanDetails {
-  id: number;
-  planName: string;
-  planDuration: number;
-  actualAmount: number;
-  standardDiscountPercentage: number;
-  standardAmount: number;
-  minDiscountPercentage: number;
-  maxDiscountPercentage: number;
-  branchId: number;
-  createdBy: number;
-}
+// interface PlanDetails {
+//   id: number;
+//   planName: string;
+//   planDuration: number;
+//   actualAmount: number;
+//   standardDiscountPercentage: number;
+//   standardAmount: number;
+//   minDiscountPercentage: number;
+//   maxDiscountPercentage: number;
+//   branchId: number;
+//   createdBy: number;
+// }
 
 interface Features {
   id: number;
@@ -81,7 +81,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   );
   const [isAddingNewStage, setIsAddingNewStage] = useState(false);
   const [isAddingNewGoody, setIsAddingNewGoody] = useState(false);
-  const [isAddingNewPlan, setIsAddingNewPlan] = useState(false);
+  // const [isAddingNewPlan, setIsAddingNewPlan] = useState(false);
   const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
   const [selectedStageId, setSelectedStageId] = useState<number | undefined>(
     undefined
@@ -90,16 +90,16 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   const [selectedGoodyId, setSelectedGoodyId] = useState<number | undefined>(
     undefined
   );
-  const [plans, setPlans] = useState<PlanDetails[]>([]);
-  const [selectedPlanId, setSelectedPlanId] = useState<number | undefined>(
-    undefined
-  );
+  // const [plans, setPlans] = useState<PlanDetails[]>([]);
+  // const [selectedPlanId, setSelectedPlanId] = useState<number | undefined>(
+  //   undefined
+  // );
 
   const [features, setFeatures] = useState<Features[]>([]);
 
-  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  // const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
 
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  // const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [totalStages, setTotalStages] = useState<number>(0);
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -117,20 +117,20 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
     setAlertSeverity(severity);
   };
 
-  const scrollRef = useRef<HTMLDivElement>(null);
+  // const scrollRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      const scrollAmount = direction === "left" ? -600 : 600;
-      scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
+  // const scroll = (direction: "left" | "right") => {
+  //   if (scrollRef.current) {
+  //     const scrollAmount = direction === "left" ? -600 : 600;
+  //     scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  //   }
+  // };
 
   useEffect(() => {
     fetchFunnelStages();
     fetchGoodies();
     fetchFeatures();
-    fetchPlans();
+    // fetchPlans();
   }, []);
 
   const handleNewFunnelStageCreate = () => {
@@ -215,42 +215,42 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       });
   };
 
-  const fetchPlans = () => {
-    apiGet(`${API.GET_PRICING_PLANS}?branchId=${Number(branchId)}`)
-      .then((data) => {
-        if (data.status.code === 1000) {
-          // console.log("Plans data:", data.data.offerPlans); 
-          setPlans(data.data.offerPlans);
-        } else {
-          showAlert(
-            data.status.message || "Failed to fetch plans. Please try again.",
-            "error"
-          );
-        }
-      })
-      .catch(() => {
-        showAlert("Something went wrong while fetching plans.", "error");
-      });
-  };
+  // const fetchPlans = () => {
+  //   apiGet(`${API.GET_PRICING_PLANS}?branchId=${Number(branchId)}`)
+  //     .then((data) => {
+  //       if (data.status.code === 1000) {
+  //         // console.log("Plans data:", data.data.offerPlans); 
+  //         setPlans(data.data.offerPlans);
+  //       } else {
+  //         showAlert(
+  //           data.status.message || "Failed to fetch plans. Please try again.",
+  //           "error"
+  //         );
+  //       }
+  //     })
+  //     .catch(() => {
+  //       showAlert("Something went wrong while fetching plans.", "error");
+  //     });
+  // };
 
-  const handleDeletePlan = (planId: number) => {
-    const url = `${API.DELETE_PRICING_PLAN}/${planId}`;
-    apiDelete(url)
-      .then((response) => {
-        const statusCode: number = response?.status?.code;
-        const message: string = response?.status?.message;
+  // const handleDeletePlan = (planId: number) => {
+  //   const url = `${API.DELETE_PRICING_PLAN}/${planId}`;
+  //   apiDelete(url)
+  //     .then((response) => {
+  //       const statusCode: number = response?.status?.code;
+  //       const message: string = response?.status?.message;
 
-        if (statusCode === 1000) {
-          fetchPlans();
-          showAlert("Plan deleted successfully", "success");
-        } else {
-          showAlert(message, "error");
-        }
-      })
-      .catch(() => {
-        showAlert("Failed to delete plan. Please try again.", "error");
-      });
-  };
+  //       if (statusCode === 1000) {
+  //         fetchPlans();
+  //         showAlert("Plan deleted successfully", "success");
+  //       } else {
+  //         showAlert(message, "error");
+  //       }
+  //     })
+  //     .catch(() => {
+  //       showAlert("Failed to delete plan. Please try again.", "error");
+  //     });
+  // };
 
   const handleUpdateGoody = (goodyId: number, activeStatus: boolean) => {
     apiPut(`${API.UPDATE_GOODY}/${goodyId}`, {
@@ -312,10 +312,10 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
       });
   };
 
-  const getColorTheme = (index: number): string => {
-    const colorThemes = ['color-theme-1', 'color-theme-2', 'color-theme-3', 'color-theme-4'];
-    return colorThemes[index % 4];
-  };
+  // const getColorTheme = (index: number): string => {
+  //   const colorThemes = ['color-theme-1', 'color-theme-2', 'color-theme-3', 'color-theme-4'];
+  //   return colorThemes[index % 4];
+  // };
 
   return (
     <Box className="prepayment-settings-container">
@@ -457,7 +457,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         </Card>
       </Box>
 
-      <Box className="plans-and-offer-header">
+      {/* <Box className="plans-and-offer-header">
         <Typography className="plans-title">Plans & Offers</Typography>
 
         <Typography
@@ -466,9 +466,9 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         >
           Add plan +
         </Typography>
-      </Box>
+      </Box> */}
 
-      <Box className="plans-wrapper">
+      {/* <Box className="plans-wrapper">
         <Box className="plans-container" ref={scrollRef}>
           {plans.map((plan, index) => (
             <Card key={plan.id} className={`plan-card ${getColorTheme(index)}`}>
@@ -609,7 +609,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         <Box className="scroll-arrow right" onClick={() => scroll("right")}>
           {">"}
         </Box>
-      </Box>
+      </Box> */}
 
       {isAddingNewStage && (
         <AddNewFunnelStage
@@ -637,7 +637,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
         />
       )}
 
-      {isAddingNewPlan && (
+      {/* {isAddingNewPlan && (
         <AddNewPlan
           open={isAddingNewPlan}
           onClose={() => {
@@ -648,7 +648,7 @@ const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
           branchId={branchId}
           onCreate={fetchPlans}
         />
-      )}
+      )} */}
     </Box>
   );
 };

@@ -31,18 +31,20 @@ import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
 import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytics";
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
-import PhoneIcon from "@mui/icons-material/Phone";
+import ssLogoIcon from "../../../../assets/media/images/ss_logo.png"
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import MessageIcon from "@mui/icons-material/Message";
+import FilterListIcon from '@mui/icons-material/FilterList';
 import OnCallDetails from "./OnCallDetails/OnCallDetails";
 import AttendanceDistributionCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
 import ActiveIndexCard from "./ActiveIndexCard/ActiveIndexCard";
-import TotalLeadsSummaryCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
 import ConversionRateCard from "./EngagementMetricsCard/EngagementMetricsCard";
 import PersonalTrainingMetricsCard from "./PersonalTrainingMetricsCard/PersonalTrainingMetricsCard";
 import AttendanceOverviewCard from "./AttendanceOverviewCard/AttendanceOverviewCard";
-
+import FlightIcon from '@mui/icons-material/Flight';
+import { Avatar } from "@mui/material";
+import PaymentHistoryModal from "./TableModals/PaymentHistoryModal";
+import MembershipDetailsModal from "./TableModals/MembershipDetailsModal";
+import PTDetailsModal from "./TableModals/PTDetailsModal";
 
 interface FunnelStage {
   id: number;
@@ -67,6 +69,22 @@ interface SelectedFilters {
   entity: number | undefined;
   branch: number[];
   funnelStage: number[];
+}
+
+interface CustomerTableRow {
+  id: string;
+  whatsappNumber: string;
+  appDownloaded: boolean;
+  avatarUrl?: string;
+  memberName: string;
+  status: 'active' | 'inactive';
+  memberId: string;
+  membershipStartDate: string;
+  membershipEndDate: string;
+  membershipType: string;
+  isMembershipRenewable: boolean;
+  hasPersonalTraining: boolean;
+  isPTRenewable: boolean;
 }
 
 interface Customer {
@@ -99,6 +117,74 @@ interface CustomerResponse {
   stageCounts: Record<number, number>;
 }
 
+interface PaymentModalCustomerDetails {
+  avatarUrl?: string;
+  name: string;
+  memberType: string;
+  branchName: string;
+}
+
+interface PaymentHistoryEntry {
+  id: string;
+  date: string;
+  mode: string;
+  amount: number;
+  transactionId?: string;
+  receiptUrl?: string;
+}
+
+interface MembershipModalCustomerDetails {
+  avatarUrl?: string;
+  name: string;
+  memberType: string;
+  branchName: string;
+}
+
+interface ActivityData {
+  lastInteraction: string;
+  status: string;
+  visitsThisMonth: number;
+}
+
+interface RenewalHistoryEntry {
+  id: string;
+  date: string;
+  status: 'Up-Coming' | 'Pending' | 'Completed' | 'Overdue';
+}
+
+interface PTModalCustomerDetails {
+  avatarUrl?: string;
+  name: string;
+  ptDashboardTitle: string;
+  branchName: string;
+}
+
+interface PTSessionSummaryData {
+  totalScheduled: number;
+  completed: number;
+  missed: number;
+  upcoming: number;
+  attendanceRate: number;
+}
+
+interface PTRenewalHistoryEntry {
+  id: string;
+  date: string;
+  status: 'Up-Coming' | 'Pending' | 'Completed' | 'Overdue';
+}
+
+interface UpcomingPTSessionData {
+  id: string;
+  dayDate: string;
+  time: string;
+}
+
+interface PTCancellationRateData {
+  overallRate: number;
+  clientCancellations: { value: number; max: number };
+  trainerCancellations: { value: number; max: number };
+}
+
 const PostPaymentManagement = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [totalCustomers, setTotalCustomers] = useState<number>(0);
@@ -114,6 +200,7 @@ const PostPaymentManagement = () => {
   const [isAddNewLeadOpen, setIsAddNewLeadOpen] = useState(false);
   const [isFunnelStagesAnalyticsOpen, setIsFunnelStagesAnalyticsOpen] =
     useState(false);
+  const [activityStatusFilter, setActivityStatusFilter] = useState<string>('all'); // State for the new filter
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
     entity: undefined,
     branch: [],
@@ -129,6 +216,32 @@ const PostPaymentManagement = () => {
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [selectedMembershipCustomerId, setSelectedMembershipCustomerId] = useState<string | null>(null);
+  const [isMembershipModalOpen, setIsMembershipModalOpen] = useState<boolean>(false);
+  const [selectedPTCustomerId, setSelectedPTCustomerId] = useState<string | null>(null);
+  const [isPTModalOpen, setIsPTModalOpen] = useState<boolean>(false);
+  const [selectedPaymentCustomerId, setSelectedPaymentCustomerId] = useState<string | null>(null);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
+  const [paymentModalData, setPaymentModalData] = useState<{
+    customerDetails: PaymentModalCustomerDetails | null;
+    paymentHistory: PaymentHistoryEntry[];
+  } | null>(null);
+  const [membershipModalData, setMembershipModalData] = useState<{
+    customerDetails: MembershipModalCustomerDetails | null;
+    activityData: ActivityData | null;
+    renewalHistory: RenewalHistoryEntry[];
+  } | null>(null);
+
+  const [isPTDetailsModalOpen, setIsPTDetailsModalOpen] = useState<boolean>(false);
+  const [ptDetailsModalData, setPtDetailsModalData] = useState<{
+    customerDetails: PTModalCustomerDetails | null;
+    sessionSummary: PTSessionSummaryData | null;
+    renewalHistory: PTRenewalHistoryEntry[];
+    upcomingSessions: UpcomingPTSessionData[];
+    cancellationRate: PTCancellationRateData | null;
+  } | null>(null);
+
+
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
@@ -140,6 +253,206 @@ const PostPaymentManagement = () => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
+  };
+
+  const mockCustomers: CustomerTableRow[] = [
+    {
+      id: "848392",
+      appDownloaded: false,
+      whatsappNumber: "+1234567890", // Example number
+      avatarUrl: "https://example.com/avatars/nithish.png", // Placeholder
+      memberName: "Nithish",
+      status: 'active',
+      memberId: "848392",
+      membershipStartDate: "2025-04-16",
+      membershipEndDate: "2025-10-16",
+      membershipType: "6 Month",
+      isMembershipRenewable: true,
+      hasPersonalTraining: true,
+      isPTRenewable: true,
+    },
+    {
+      id: "848393",
+      appDownloaded: false,
+      whatsappNumber: "+0987654321", // Example number
+      avatarUrl: "https://example.com/avatars/kalaivani.png", // Placeholder
+      memberName: "Kalaivani",
+      status: 'inactive',
+      memberId: "848393",
+      membershipStartDate: "2025-04-16",
+      membershipEndDate: "2025-10-16",
+      membershipType: "3 Month",
+      isMembershipRenewable: false,
+      hasPersonalTraining: false, // Assuming "--" means no PT taken
+      isPTRenewable: false,     // Assuming "--" means not applicable or no
+    },
+    {
+      id: "848394",
+      appDownloaded: false,
+      whatsappNumber: "+1122334455", // Example number
+      avatarUrl: "https://example.com/avatars/another.png", // Placeholder
+      memberName: "Priya Dharshan",
+      status: 'active',
+      memberId: "848394",
+      membershipStartDate: "2025-05-07",
+      membershipEndDate: "2025-11-01",
+      membershipType: "1 Year",
+      isMembershipRenewable: true,
+      hasPersonalTraining: true,
+      isPTRenewable: true,
+    },
+  ];
+
+  const handleWhatsAppClick = (whatsappNumber: string | undefined) => {
+    if (whatsappNumber) {
+      // Logic to open WhatsApp chat, e.g., window.open(`https://wa.me/${whatsappNumber}`, '_blank');
+      console.log(`Initiate WhatsApp chat with: ${whatsappNumber}`);
+      showAlert(`Opening WhatsApp for ${whatsappNumber}`, "info");
+    }
+  };
+
+  const handleViewMembershipDetails = (customerId: string) => {
+    const customer = mockCustomers.find(c => c.id === customerId);
+
+    if (customer) {
+      const customerDetailsForModal: MembershipModalCustomerDetails = {
+        name: customer.memberName,
+        avatarUrl: customer.avatarUrl,
+        memberType: "Standard Member", // This might come from more detailed customer data
+        branchName: "Vadavalli" // This might come from customer data or a general context
+      };
+
+      // Mock activity and renewal data (replace with actual fetch)
+      const activityForCustomer: ActivityData = {
+        lastInteraction: '6',
+        status: 'Active',
+        visitsThisMonth: 16,
+      };
+      const renewalsForCustomer: RenewalHistoryEntry[] = [
+        { id: '1', date: 'Jan 11, 2025', status: 'Up-Coming' },
+        { id: '2', date: 'Jun 11, 2025', status: 'Pending' },
+        { id: '3', date: 'Jan 11, 2025', status: 'Completed' },
+        { id: '4', date: 'Jun 11, 2024', status: 'Completed' },
+        { id: '5', date: 'Jan 11, 2025', status: 'Up-Coming' },
+        { id: '6', date: 'Jun 11, 2025', status: 'Pending' },
+        { id: '7', date: 'Jan 11, 2025', status: 'Completed' },
+        { id: '8', date: 'Jun 11, 2024', status: 'Completed' },
+      ];
+
+      setMembershipModalData({
+        customerDetails: customerDetailsForModal,
+        activityData: activityForCustomer,
+        renewalHistory: renewalsForCustomer
+      });
+      setSelectedMembershipCustomerId(customerId);
+      setIsMembershipModalOpen(true);
+    } else {
+      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+    }
+  };
+
+  const handleViewPTDetails = (customerId: string) => {
+    const customer = mockCustomers.find(c => c.id === customerId);
+    if (customer && customer.hasPersonalTraining) {
+      const ptCustomerDetails: PTModalCustomerDetails = {
+        name: `${customer.memberName}`,
+        avatarUrl: customer.avatarUrl,
+        ptDashboardTitle: "PT Dashboard",
+        branchName: "Vadavalli"
+      };
+      const ptSessionSummary: PTSessionSummaryData = {
+        totalScheduled: 100,
+        completed: 75,
+        missed: 10,
+        upcoming: 15,
+        attendanceRate: 60,
+      };
+      const ptRenewals: PTRenewalHistoryEntry[] = [
+        { id: 'pt_r1', date: 'Jan 11, 2025', status: 'Up-Coming' },
+        { id: 'pt_r2', date: 'Jun 11, 2025', status: 'Pending' },
+        { id: 'pt_r3', date: 'Jan 11, 2025', status: 'Completed' },
+        { id: 'pt_r4', date: 'Jun 11, 2024', status: 'Completed' },
+        { id: 'pt_r5', date: 'Jun 11, 2025', status: 'Pending' },
+        { id: 'pt_r6', date: 'Jan 11, 2025', status: 'Completed' },
+        { id: 'pt_r7', date: 'Jun 11, 2024', status: 'Completed' },
+      ];
+      const ptUpcomingSessions: UpcomingPTSessionData[] = [
+        { id: 'us1', dayDate: 'Mon, May 11', time: '11:00 AM' },
+        { id: 'us2', dayDate: 'Tue, May 12', time: '11:00 AM' },
+        { id: 'us3', dayDate: 'Wed, May 13', time: '11:00 AM' },
+        { id: 'us4', dayDate: 'Thu, May 14', time: '11:00 AM' },
+        { id: 'us5', dayDate: 'Mon, May 11', time: '11:00 AM' },
+        { id: 'us6', dayDate: 'Tue, May 12', time: '11:00 AM' },
+        { id: 'us7', dayDate: 'Wed, May 13', time: '11:00 AM' },
+        { id: 'us8', dayDate: 'Thu, May 14', time: '11:00 AM' },
+      ];
+      const ptCancellationRate: PTCancellationRateData = {
+        overallRate: 14,
+        clientCancellations: { value: 20, max: 30 },
+        trainerCancellations: { value: 10, max: 30 },
+      };
+
+      setPtDetailsModalData({
+        customerDetails: ptCustomerDetails,
+        sessionSummary: ptSessionSummary,
+        renewalHistory: ptRenewals,
+        upcomingSessions: ptUpcomingSessions,
+        cancellationRate: ptCancellationRate
+      });
+      setIsPTDetailsModalOpen(true);
+    } else if (customer && !customer.hasPersonalTraining) {
+      showAlert(`${customer.memberName} does not have Personal Training.`, "info");
+    }
+    else {
+      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+    }
+  };
+
+  const handleViewPaymentInfo = (customerId: string) => {
+    const customer = mockCustomers.find(c => c.id === customerId);
+    if (customer) {
+
+      const customerDetailsForModal: PaymentModalCustomerDetails = {
+        name: customer.memberName,
+        avatarUrl: customer.avatarUrl,
+        memberType: "Standard Member",
+        branchName: "Vadavalli"
+      };
+
+      const historyForCustomer: PaymentHistoryEntry[] = [
+        { id: '1', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
+        { id: '2', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+        { id: '3', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+        { id: '4', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+        { id: '5', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+        { id: '6', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
+        { id: '7', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+        { id: '8', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+        { id: '9', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+        { id: '10', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+      ];
+
+      setPaymentModalData({
+        customerDetails: customerDetailsForModal,
+        paymentHistory: historyForCustomer
+      });
+      setSelectedPaymentCustomerId(customerId);
+      setIsPaymentModalOpen(true);
+    } else {
+      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+    }
+  };
+  const formatDateRange = (startDateStr: string, endDateStr: string) => {
+    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
+    const startDate = new Date(startDateStr).toLocaleDateString('en-GB', options);
+    const endDate = new Date(endDateStr).toLocaleDateString('en-GB', options);
+    return (
+      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <Typography variant="body2" sx={{ lineHeight: 1.2 }}>{startDate}</Typography>
+        <Typography variant="body2" sx={{ lineHeight: 1.2 }}>-----</Typography>
+        <Typography variant="body2" sx={{ lineHeight: 1.2 }}>{endDate}</Typography>
+      </Box>
+    );
   };
 
   useEffect(() => {
@@ -197,6 +510,7 @@ const PostPaymentManagement = () => {
     branchId = selectedFilters.branch,
     entityId = selectedFilters.entity,
     currentStageId,
+    activityStatus = activityStatusFilter,
   }: {
     page?: number;
     pageSize?: number;
@@ -204,19 +518,22 @@ const PostPaymentManagement = () => {
     branchId?: number[];
     entityId?: number;
     currentStageId?: number[];
+    activityStatus?: string;
   }) => {
-    const requestBody = {
+    const requestBody: any = {
       page,
       pageSize,
       ...(searchQuery && { searchQuery }),
       ...(branchId && { branchId }),
       ...(entityId && { entityId }),
       ...(currentStageId && { currentStageId }),
-      
+
       paymentStatus: 'paid',
     };
+    if (activityStatus && activityStatus !== 'all') {
+      requestBody.activityStatus = activityStatus;
+    }
 
-   
     apiPost(API.GET_POST_PAYMENT_CUSTOMERS, requestBody)
       .then((response) => {
         const statusCode: number = response?.status?.code;
@@ -258,7 +575,7 @@ const PostPaymentManagement = () => {
       queryParams.append("entityId", entity.toString());
     }
 
-    
+
     const url = `${API.GET_POST_PAYMENT_FUNNEL_STAGES}?${queryParams.toString()}`;
 
     apiGet(url)
@@ -356,10 +673,6 @@ const PostPaymentManagement = () => {
     setRefreshData(true);
   };
 
-  const handleOpenPopup = () => {
-    setIsAddNewLeadOpen(true);
-  };
-
   const getMembershipStatusColor = (status: string) => {
     switch (status) {
       case 'active':
@@ -402,7 +715,7 @@ const PostPaymentManagement = () => {
             Post-Payment Management
           </Typography>
           <Typography variant="body2" className="date-display">
-            {dayjs().format("MMMM, D YYYY")}
+            {dayjs().format("MMMM, DD")}
           </Typography>
         </Box>
 
@@ -466,27 +779,12 @@ const PostPaymentManagement = () => {
               />
             </Box>
           )}
-
-          <Tooltip title="Analytics" arrow placement="top">
-            <IconButton onClick={() => setIsFunnelStagesAnalyticsOpen(true)}>
-              <EqualizerOutlined className="analytics-icon" />
-            </IconButton>
-          </Tooltip>
-
-          <Button
-            variant="contained"
-            endIcon={<Add />}
-            onClick={handleOpenPopup}
-            className="add-customer-button"
-          >
-            Add Customer
-          </Button>
         </Box>
       </Box>
 
       <Box className="metrics-container">
         <Box className="metrics-row-one">
-           <ActiveIndexCard
+          <ActiveIndexCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
           />
@@ -539,48 +837,27 @@ const PostPaymentManagement = () => {
               }}
               className="search-bar"
             />
-
-            <Box sx={{ width: "14rem" }}>
-              <Autocomplete
-                size="small"
-                multiple
-                fullWidth
-                options={funnelStages.filter((stage) => stage.isActive)}
-                getOptionLabel={(option) => option.name || ""}
-                value={funnelStages.filter(
-                  (stage) =>
-                    selectedFilters.funnelStage.includes(stage.id) &&
-                    stage.isActive
-                )}
-                onChange={(event, newValue) => {
-                  setSelectedFilters((prevFilters) => ({
-                    ...prevFilters,
-                    funnelStage: newValue.map((stage) => stage.id),
-                  }));
-                  fetchCustomers({
-                    currentStageId: newValue.map((stage) => stage.id),
-                  });
-                }}
-                disableCloseOnSelect
-                renderOption={(props, option, { selected }) => (
-                  <MenuItem {...props} key={option.id}>
-                    <Checkbox checked={selected} />
-                    <ListItemText primary={option.name} />
-                  </MenuItem>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Post-Payment Stages"
-                    sx={{
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "0.5rem",
-                      },
-                    }}
-                  />
-                )}
-              />
-            </Box>
+            <TextField
+              select
+              size="small"
+              value={activityStatusFilter}
+              onChange={(e) => {
+                const newStatus = e.target.value;
+                setActivityStatusFilter(newStatus);
+              }}
+              sx={{ width: '12rem', '& .MuiOutlinedInput-root': { borderRadius: '0.5rem' } }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <FilterListIcon sx={{ color: 'action.active', mr: 1 }} />
+                  </InputAdornment>
+                ),
+              }}
+            >
+              <MenuItem value="all">All Users</MenuItem>
+              <MenuItem value="active">Active</MenuItem>
+              <MenuItem value="inactive">Inactive</MenuItem>
+            </TextField>
           </Box>
         </Box>
 
@@ -589,277 +866,125 @@ const PostPaymentManagement = () => {
             <TableHead>
               <TableRow className="headers-row">
                 <TableCell className="indicator-cell" />
-                <TableCell className="column-header">Membership Status</TableCell>
-                <TableCell className="column-header">Source</TableCell>
-                <TableCell className="column-header">Center</TableCell>
-                <TableCell className="column-header">Customer</TableCell>
-                <TableCell className="column-header">Membership</TableCell>
-                <TableCell className="column-header">Payment Info</TableCell>
-                <TableCell className="column-header">Renewal Status</TableCell>
-                <TableCell className="column-header">Follow-up</TableCell>
-                <TableCell className="contact-cell">Contact</TableCell>
-                {funnelStages
-                  .filter((stage) => stage.isActive)
-                  .map((stage) => (
-                    <TableCell key={stage.id}>
-                      <Box className="stage-cell-box">
-                        <Typography
-                          variant="body2"
-                          fontWeight={600}
-                          fontSize="0.875rem"
-                          sx={{ mb: 0.5 }}
-                        >
-                          {stage.name}
-                        </Typography>
-                        <Typography
-                          variant="caption"
-                          fontWeight={600}
-                          fontSize="0.75rem"
-                        >
-                          ({String(stageCounts[stage.id] || 0).padStart(2, "0")}
-                          )
-                        </Typography>
-                      </Box>
-                    </TableCell>
-                  ))}
+                <TableCell className="indicator-cell" />
+                <TableCell className="column-header" align="left">Member Name</TableCell>
+                <TableCell className="column-header" align="left">Member ID</TableCell>
+                <TableCell className="column-header" align="center">Membership Start & End Date</TableCell>
+                <TableCell className="column-header" align="left">Membership Type</TableCell>
+                <TableCell className="column-header" align="center">Membership</TableCell>
+                <TableCell className="column-header" align="center">Membership Renewal Status</TableCell>
+                <TableCell className="column-header" align="center">PT Taken</TableCell>
+                <TableCell className="column-header" align="center">PT Renewal Status</TableCell>
+                <TableCell className="column-header" align="center">Payment</TableCell>
               </TableRow>
             </TableHead>
 
             <TableBody>
-              {customers.length > 0 ? (
-                customers.map((customer) => {
-                  const currentStage = funnelStages.find(
-                    (stage) => stage.id === customer.currentStageId
-                  );
-                  const currentPosition = currentStage
-                    ? currentStage.position
-                    : 0;
-
-                  return (
-                    <TableRow key={customer.id}>
+              {mockCustomers
+                .filter(customer => activityStatusFilter === 'all' || customer.status === activityStatusFilter)
+                .length > 0 ? (
+                mockCustomers
+                  .filter(customer => activityStatusFilter === 'all' || customer.status === activityStatusFilter)
+                  .map((customer) => (
+                    <TableRow key={customer.id} hover>
                       <TableCell className="indicator-cell">
-                        <Box
-                          sx={{
-                            width: 12,
-                            height: 12,
-                            borderRadius: '50%',
-                            backgroundColor: getMembershipStatusColor(customer.membershipStatus),
-                          }}
-                        />
-                      </TableCell>
-
-                      <TableCell className="column-value">
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            color: getMembershipStatusColor(customer.membershipStatus),
-                            fontWeight: 600,
-                            textTransform: 'capitalize'
-                          }}
+                        <Tooltip
+                          placement="top"
+                          title={
+                            customer.appDownloaded
+                              ? "App downloaded"
+                              : "App not downloaded"
+                          }
+                          arrow
                         >
-                          {customer.membershipStatus}
-                        </Typography>
-                      </TableCell>
-
-                      <TableCell className="column-value">
-                        {customer.source?.name || "N/A"}
-                      </TableCell>
-
-                      <TableCell className="column-value">
-                        {branches.find(
-                          (branch) => branch.branch_id === customer.branchId
-                        )?.name || "N/A"}
-                      </TableCell>
-
-                      <TableCell className="column-value">
-                        <Box>
-                          <Typography variant="body2" fontWeight={600}>
-                            {customer.name}
-                          </Typography>
-                          <Typography variant="caption" color="textSecondary">
-                            {customer.phoneNumber}
-                          </Typography>
-                        </Box>
-                      </TableCell>
-
-                      <TableCell className="column-value">
-                        <Box>
-                          <Typography variant="body2" fontWeight={600}>
-                            {customer.membershipType}
-                          </Typography>
-                          <Typography variant="caption" color="textSecondary">
-                            Expires: {dayjs(customer.expiryDate).format("MMM DD, YYYY")}
-                          </Typography>
-                        </Box>
-                      </TableCell>
-
-                      <TableCell className="column-value">
-                        <Box>
-                          <Typography variant="body2" fontWeight={600}>
-                            ₹{customer.totalAmount.toLocaleString()}
-                          </Typography>
-                          {customer.pendingAmount > 0 && (
-                            <Typography variant="caption" sx={{ color: '#f44336' }}>
-                              Pending: ₹{customer.pendingAmount.toLocaleString()}
-                            </Typography>
+                          {customer.appDownloaded ? (
+                            <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
+                          ) : (
+                            <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
                           )}
-                          <Typography variant="caption" color="textSecondary">
-                            Paid: {dayjs(customer.paymentDate).format("MMM DD, YYYY")}
+                        </Tooltip>
+                      </TableCell>
+                      <TableCell className="indicator-cell">
+                        <Tooltip
+                          placement="top"
+                          title={
+                            customer.appDownloaded
+                              ? "App downloaded"
+                              : "App not downloaded"
+                          }
+                          arrow
+                        >
+                          {customer.appDownloaded ? (
+                            <input type="radio" />
+                          ) : (
+                            <WhatsApp
+                              sx={{
+                                color: "green",
+                                fontSize: "0.9rem",
+                                margin: "3px 3px 0px 5px",
+                              }}
+                            />
+                          )}
+                        </Tooltip>
+                      </TableCell>
+                      <TableCell className="column-value" align="left">
+                        <Box className="member-name-cell-box">
+                          <Box className="avatar-container">
+                            <Avatar src={customer.avatarUrl} className="member-avatar" />
+                            <Tooltip title={customer.status === 'active' ? 'Active' : 'Inactive'} arrow>
+                              <Box
+                                className="status-dot"
+                                sx={{
+                                  backgroundColor: customer.status === 'active' ? '#4caf50' : '#f44336',
+                                }}
+                              />
+                            </Tooltip>
+                          </Box>
+                          <Typography variant="body2" className="member-name-text">
+                            {customer.memberName}
                           </Typography>
                         </Box>
                       </TableCell>
-
-                      <TableCell className="column-value">
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            color: getRenewalStatusColor(customer.renewalStatus),
-                            fontWeight: 600,
-                            textTransform: 'capitalize'
-                          }}
-                        >
-                          {customer.renewalStatus.replace('_', ' ')}
+                      <TableCell className="column-value" align="left">{customer.memberId}</TableCell>
+                      <TableCell className="column-value" align="center">
+                        {formatDateRange(customer.membershipStartDate, customer.membershipEndDate)}
+                      </TableCell>
+                      <TableCell className="column-value" align="left">{customer.membershipType}</TableCell>
+                      <TableCell className="column-value" align="center">
+                        <Button variant="text" size="small" onClick={() => handleViewMembershipDetails(customer.id)} className="table-action-button">
+                          View
+                        </Button>
+                      </TableCell>
+                      <TableCell className="column-value-status" align="center">
+                        <Typography variant="body2" className="status-text" sx={{ color: customer.isMembershipRenewable ? '#00FC0D' : '#FF5A5F' }}>
+                          {customer.isMembershipRenewable ? 'Yes' : 'No'}
                         </Typography>
                       </TableCell>
-
-                      <TableCell className="column-value">
-                        {customer.followUp && typeof customer.followUp === "number"
-                          ? (() => {
-                              const { date, time } = parseAndFormatUTCDateTime(
-                                customer.followUp
-                              );
-                              const [hourStr, minute] = time.split(":");
-                              let hour = parseInt(hourStr, 10);
-                              const ampm = hour >= 12 ? "PM" : "AM";
-                              hour = hour % 12 || 12;
-                              const formattedHour = String(hour).padStart(
-                                2,
-                                "0"
-                              );
-                              return (
-                                <>
-                                  {date}
-                                  <br />
-                                  {formattedHour}:{minute} {ampm}
-                                </>
-                              );
-                            })()
-                          : "N/A"}
+                      <TableCell className="column-value" align="center">
+                        {customer.hasPersonalTraining ? (
+                          <Button variant="text" size="small" onClick={() => handleViewPTDetails(customer.id)} className="table-action-button">
+                            View
+                          </Button>
+                        ) : (
+                          <Typography variant="body2" className="status-text-neutral">--</Typography>
+                        )}
                       </TableCell>
-
-                      <TableCell
-                        className="contact-cell"
-                        sx={{ position: "relative" }}
-                      >
-                        <Box className="contact-wrapper">
-                          <IconButton
-                            className="contact-button"
-                            onClick={() => {
-                              if (selectedCustomerIdForActions === customer.id) {
-                                setSelectedCustomerIdForActions(null);
-                              } else {
-                                setSelectedCustomerIdForActions(customer.id);
-                              }
-                              setSelectedCustomerId(customer.id);
-                            }}
-                            sx={{
-                              backgroundColor: "red",
-                              color: "#fff",
-                              "&:hover": {
-                                backgroundColor: "grey",
-                              },
-                            }}
-                          >
-                            <PhoneIcon className="contact-icon" />
-                          </IconButton>
-
-                          <Box
-                            className="contact-actions"
-                            sx={{
-                              display:
-                                selectedCustomerIdForActions === customer.id
-                                  ? "flex"
-                                  : "none",
-                            }}
-                          >
-                            <IconButton
-                              size="large"
-                              className="contact-action whatsapp"
-                            >
-                              <WhatsAppIcon className="action-icons" />
-                            </IconButton>
-                            <IconButton
-                              size="small"
-                              className="contact-action call"
-                              onClick={() => setIsContactPopupOpen(true)}
-                            >
-                              <PhoneIcon className="action-icons" />
-                            </IconButton>
-                            <IconButton
-                              size="large"
-                              className="contact-action email"
-                            >
-                              <MailOutlineIcon className="action-icons" />
-                            </IconButton>
-                            <IconButton
-                              size="small"
-                              className="contact-action message"
-                            >
-                              <MessageIcon className="action-icons" />
-                            </IconButton>
-                          </Box>
-                        </Box>
+                      <TableCell className="column-value-status" align="center">
+                        <Typography variant="body2" className="status-text" sx={{ color: customer.isPTRenewable ? '#00FC0D' : '#FF5A5F' }}>
+                          {customer.isPTRenewable ? 'Yes' : 'No'}
+                        </Typography>
                       </TableCell>
-
-                      {funnelStages
-                        .filter((stage) => stage.isActive)
-                        .map((stage, index, arr) => {
-                          const position = stage.position;
-                          const isCurrent = position === currentPosition;
-                          const isCompleted = position < currentPosition;
-
-                          return (
-                            <TableCell
-                              key={stage.id}
-                              className="funnel-stage-cell"
-                            >
-                              <Box className="progress-container">
-                                {index !== 0 && (
-                                  <Box
-                                    className={`progress-line left ${
-                                      isCompleted ? "active" : ""
-                                    }`}
-                                  />
-                                )}
-
-                                <Box
-                                  className={`progress-dot-outer ${
-                                    isCompleted || isCurrent ? "active" : ""
-                                  }`}
-                                >
-                                  {isCurrent && (
-                                    <Box className="progress-dot-inner" />
-                                  )}
-                                </Box>
-
-                                {index !== arr.length - 1 && (
-                                  <Box
-                                    className={`progress-line right ${
-                                      isCompleted || isCurrent ? "active" : ""
-                                    }`}
-                                  />
-                                )}
-                              </Box>
-                            </TableCell>
-                          );
-                        })}
+                      <TableCell className="column-value" align="center">
+                        <Button variant="text" size="small" onClick={() => handleViewPaymentInfo(customer.id)} className="table-action-button">
+                          Details
+                        </Button>
+                      </TableCell>
                     </TableRow>
-                  );
-                })
+                  ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={15} align="center">
-                    No customers found
+                  <TableCell colSpan={10} align="center">
+                    No mock customer data found.
                   </TableCell>
                 </TableRow>
               )}
@@ -925,8 +1050,47 @@ const PostPaymentManagement = () => {
           onCreate={() => handleNewCustomerCreate()}
         />
       )}
+
+      {isPaymentModalOpen && paymentModalData && (
+        <PaymentHistoryModal
+          open={isPaymentModalOpen}
+          onClose={() => {
+            setIsPaymentModalOpen(false);
+            setPaymentModalData(null);
+          }}
+          customerDetails={paymentModalData.customerDetails}
+          paymentHistory={paymentModalData.paymentHistory}
+        />
+      )}
+
+      {isMembershipModalOpen && membershipModalData && (
+        <MembershipDetailsModal
+          open={isMembershipModalOpen}
+          onClose={() => {
+            setIsMembershipModalOpen(false);
+            setMembershipModalData(null);
+          }}
+          customerDetails={membershipModalData.customerDetails}
+          activityData={membershipModalData.activityData}
+          renewalHistory={membershipModalData.renewalHistory}
+        />
+      )}
+
+      {isPTDetailsModalOpen && ptDetailsModalData && (
+        <PTDetailsModal
+          open={isPTDetailsModalOpen}
+          onClose={() => {
+            setIsPTDetailsModalOpen(false);
+            setPtDetailsModalData(null);
+          }}
+          customerDetails={ptDetailsModalData.customerDetails}
+          sessionSummary={ptDetailsModalData.sessionSummary}
+          renewalHistory={ptDetailsModalData.renewalHistory}
+          upcomingSessions={ptDetailsModalData.upcomingSessions}
+          cancellationRate={ptDetailsModalData.cancellationRate}
+        />
+      )}
     </Box>
   );
 };
-
 export default PostPaymentManagement;

@@ -1,0 +1,441 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.membership-details-dialog {
+  border-radius: 17px !important; 
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+  background-color: #ffffff;
+
+  .membership-details-dialog-title {
+    padding: 8px 8px 0 8px !important;
+    position: relative;
+    .membership-details-close-button {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      color: #000000;
+      background-color: #fff; 
+      border-radius: 50%;
+      padding: 4px;
+      font-weight: 600;
+      &:hover {
+        background-color: #e0e0e0;
+      }
+      .MuiSvgIcon-root {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .membership-details-dialog-content {
+    padding: 16px 24px 24px !important;
+    background-color: #ffffff;
+    .customer-info-section {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+
+      .customer-avatar {
+        width: 64px;
+        height: 64px;
+        margin-right: 16px;
+        border: none; 
+      }
+
+      .customer-text-details {
+        
+        .customer-name {
+          
+          font-weight: 700;
+          font-size: 1.75rem;
+          color: #000000;
+          margin-bottom: 2px;
+        }
+        .customer-member-type {
+
+          font-size: 1rem;
+          color: #000000;
+          font-weight: 600;
+        }
+        .customer-branch {
+          font-size: 0.9rem;
+          font-weight: 400;
+          color: #000000;
+        }
+      }
+    }
+
+    .main-layout-container {
+      margin-top: 1rem;
+    }
+
+    .left-pane {
+      .left-pane-inner-box {
+        background-color: #f0faf6;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+          0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+        height: 92%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .activity-tracker-card-left {
+        .card-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          margin-bottom: 26px;
+          .card-icon {
+            color: #2e7d32;
+            font-size: 1.5rem;
+          }
+          .card-title {
+            font-weight: 600;
+            color: #102a11;
+            font-size: 1.1rem;
+          }
+          .status-item-header {
+            .activity-label {
+              margin-right: 4px;
+              font-size: 0.8rem;
+              color: #5f7365;
+            }
+            .status-chip {
+              font-weight: 600;
+              font-size: 0.85rem;
+              height: 26px;
+              &.active {
+                background-color: #b9f6ca;
+                color: #00701a;
+              }
+              &.inactive {
+                background-color: #ffcdd2;
+                color: #c62828;
+              }
+            }
+          }
+        }
+        .activity-details {
+          display: flex; 
+          justify-content: space-between;
+          align-items: flex-start; 
+          margin-bottom: 16px;
+
+          .activity-item {
+            .activity-label {
+              font-size: 1rem;
+              color: #000000;
+              margin-bottom: 1px;
+              font-weight: 500;
+            }
+            .activity-value {
+              font-weight: 600;
+              font-size: 1.25rem;
+              color: #102a11;
+
+              .days-ago-suffix {
+                font-size: 0.7em;
+                font-weight: 500;
+                margin-left: 1px;
+                color: #333;
+              }
+
+              .visits-month-suffix {
+                font-size: 0.7em;
+                font-weight: 500;
+                margin-left: 2px;
+                color: #333;
+              }
+            }
+          }
+        }
+      }
+
+      .horizontal-divider-left {
+        height: 0.1rem;
+        width: 100%;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, transparent, #ccc, transparent);
+      }
+
+      .renewals-history-card-left {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        .card-header {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 8px;
+          .card-icon {
+            color: #2e7d32;
+            font-size: 1.5rem;
+          }
+          .card-title {
+            font-weight: 600;
+            color: #102a11;
+            font-size: 1.1rem;
+          }
+        }
+        .renewals-list {
+          overflow-y: auto;
+          max-height: 180px; 
+          padding-right: 8px;
+          flex-grow: 1;
+
+          &::-webkit-scrollbar {
+            width: 6px;
+          }
+          &::-webkit-scrollbar-track {
+            background: rgba(46, 125, 50, 0.1);
+            border-radius: 3px;
+          }
+          &::-webkit-scrollbar-thumb {
+            background: #66bb6a;
+            border-radius: 3px;
+          }
+          &::-webkit-scrollbar-thumb:hover {
+            background: #4caf50;
+          }
+
+          .renewal-list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+            &:last-child {
+              border-bottom: none;
+            }
+            .renewal-date .MuiListItemText-primary {
+              font-size: 0.9rem;
+              color: #333;
+              font-weight: 500;
+            }
+            .renewal-status {
+              font-size: 0.9rem;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+    .status-chip {
+      font-weight: 600;
+      font-size: 0.85rem;
+      height: 26px;
+
+      &.active {
+        background-color: #b9f6ca;
+        color: #00701a;
+      }
+      &.inactive {
+        background-color: #ffcdd2;
+        color: #c62828;
+      }
+      &.medium {
+        background-color: #fff9c4;
+        color: #f57f17;
+      }
+      &.high {
+        background-color: #c8e6c9;
+        color: #2e7d32;
+      }
+      &.low {
+        background-color: #ffcdd2;
+        color: #b71c1c;
+      }
+      &.regular {
+        background-color: #c8e6c9;
+        color: #2e7d32;
+      }
+      &.occasional {
+        background-color: #fff9c4;
+        color: #f57f17;
+      }
+      &.irregular {
+        background-color: #ffcdd2;
+        color: #c62828;
+      }
+    }
+
+    .vertical-divider-main {
+      border-width: 0.063rem;
+      border-color: transparent;
+      align-self: center;
+    }
+
+    .right-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+
+      .metrics-card {
+        background-color: #f0faf6;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        box-sizing: border-box;
+
+        .card-header-metrics {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .card-icon {
+            color: #2e7d32;
+            font-size: 1.5rem;
+          }
+          .card-title {
+            font-weight: 600;
+            color: #102a11;
+            font-size: 1.1rem;
+          }
+
+          .status-box-metrics {
+            text-align: right;
+            .status-label {
+              display: block;
+              font-size: 0.75rem;
+              color: #5f7365;
+              line-height: 1.2;
+              margin-bottom: 0px;
+            }
+            .status-value {
+              font-weight: 600;
+              font-size: 0.9rem;
+            }
+          }
+        }
+      }
+
+      .engagement-metrics-card {
+        .engagement-content {
+          padding-left: 1.7rem;
+          flex-grow: 1;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          .engagement-chart-area {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            .engagement-percentage {
+              position: absolute;
+              font-weight: 600;
+              color: #102a11;
+            }
+          }
+          .engagement-stats {
+            padding-right: 16px;
+            display: grid;
+            grid-template-columns: auto max-content auto;
+            gap: 4px 8px;
+            align-items: center;
+
+            font-size: 0.9rem;
+            line-height: 1.5;
+
+            .stat-grid-label {
+              text-align: left;
+              color: #000000;
+            }
+
+            .stat-grid-separator {
+              text-align: center;
+              color: #000000;
+            }
+
+            .stat-grid-value {
+              text-align: left;
+              font-weight: 600;
+              color: #102a11;
+            }
+          }
+        }
+      }
+
+      .attendance-distribution-card {
+        box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+          0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+
+        .attendance-content {
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          gap: 1rem;
+          flex-grow: 1;
+          padding: 0.5rem 0;
+
+          .gauge-area {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: auto;
+            height: auto;
+            .gauge-percentage-text{
+              font-size: 1.4rem;
+              font-weight: 600;
+            }
+            .gauge-label-inner-text{
+              font-size: 0.9rem;
+              font-weight: 500;
+            }
+          }
+          .gauge-label-outer {
+            font-size: 0.9rem;
+            color: #5f7365;
+            margin-top: -3rem; 
+            z-index: 1;
+          }
+
+          .gauge-dashed-track {
+            position: absolute;
+            width: 125px;
+            height: 125px;
+            border: 2px dashed #fca5a5;
+            border-radius: 50%;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(135deg); 
+            z-index: 0;
+          }
+
+          .attendance-stats {
+            display: grid;
+            grid-template-columns: auto max-content auto;
+            gap: 4px 8px;
+            align-items: center;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            padding-right: 16px;
+            .stat-grid-label {
+              text-align: left;
+              color: #000000;
+            }
+
+            .stat-grid-separator {
+              text-align: center;
+              color: #000000;
+            }
+
+            .stat-grid-value {
+              text-align: left;
+              font-weight: 600;
+              color: #102a11;
+            }
+          }
+        }
+      }
+    }
+  }
+}

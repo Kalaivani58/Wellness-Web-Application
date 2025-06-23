@@ -43,6 +43,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
     minDiscountPercent: "",
     maxDiscountPercent: "",
     standardAmount: "",
+    lostLeadsSpecialDiscount: "",
   });
 
   const [errors, setErrors] = useState({
@@ -52,6 +53,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
     standardDiscountPercentage: "",
     minDiscountPercent: "",
     maxDiscountPercent: "",
+    lostLeadsSpecialDiscount: "",
   });
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -99,6 +101,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
 
       if (!formValues.maxDiscountPercent)
         newErrors.maxDiscountPercent = "Maximum discount percent is required.";
+
+      if(!formValues.lostLeadsSpecialDiscount)
+        newErrors.lostLeadsSpecialDiscount =
+          "Lost leads special discount is required.";
     }
 
     setErrors(newErrors);
@@ -139,6 +145,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
         standardAmount: Number(formValues.standardAmount),
         minDiscountPercentage: Number(formValues.minDiscountPercent),
         maxDiscountPercentage: Number(formValues.maxDiscountPercent),
+        lostLeadsSpecialDiscount: Number(formValues.lostLeadsSpecialDiscount),
       }),
       branchId: branchId,
     })
@@ -172,6 +179,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
         standardAmount: Number(formValues.standardAmount),
         minDiscountPercentage: Number(formValues.minDiscountPercent),
         maxDiscountPercentage: Number(formValues.maxDiscountPercent),
+        lostLeadsSpecialDiscount: Number(formValues.lostLeadsSpecialDiscount),
       }),
       branchId: branchId,
     };
@@ -204,6 +212,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
             minDiscountPercent: planDetails.minDiscountPercentage || "",
             maxDiscountPercent: planDetails.maxDiscountPercentage || "",
             standardAmount: planDetails.standardAmount || "",
+            lostLeadsSpecialDiscount: planDetails.lostLeadsSpecialDiscount || "",
           });
         } else {
           showAlert(
@@ -382,6 +391,33 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                     }}
                   />
                 </Box>
+              </>
+            )}
+            {userRole === "admin" && (
+              <>
+                <TextField
+                  fullWidth
+                  label="Win-Back Special Discount Percentage"
+                  value={formValues.lostLeadsSpecialDiscount}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    const onlyNumbersRegex = /^\d*$/;
+
+                    if (onlyNumbersRegex.test(value)) {
+                      handleChange("lostLeadsSpecialDiscount", value);
+                    }
+                  }}
+                  error={Boolean(errors.lostLeadsSpecialDiscount)}
+                  helperText={errors.lostLeadsSpecialDiscount}
+                  required
+                  slotProps={{
+                    input: {
+                      endAdornment: (
+                        <span style={{ marginRight: "0.25rem" }}>%</span>
+                      ),
+                    },
+                  }}
+                />
               </>
             )}
           </DialogContent>

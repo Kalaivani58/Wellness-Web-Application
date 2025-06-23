@@ -189,7 +189,7 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
     <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth className="attendance-detail-modal">
       <DialogTitle className="attendance-detail-modal-title">
         <Typography variant="subtitle1" className="modal-title-text" sx={{ flexGrow: 1 }}>
-          Attendance Overview
+          Gym Footfall
         </Typography>
         <Box className="attendance-detail-modal-filters">
           <FormControl size="small" className="month-dropdown">
@@ -392,6 +392,7 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
       "7-8 PM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'medium', checkIns: 28 }, Wed: { intensity: 'low', checkIns: 13 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'high', checkIns: 60 }, Sat: { intensity: 'high', checkIns: 55 }, Sun: { intensity: 'high', checkIns: 50 } },
       "8-9 PM": { Mon: { intensity: 'low', checkIns: 10 }, Tue: { intensity: 'medium', checkIns: 20 }, Wed: { intensity: 'medium', checkIns: 22 }, Thu: { intensity: 'high', checkIns: 40 }, Fri: { intensity: 'low', checkIns: 11 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 19 } },
       "9-10 PM": { Mon: { intensity: 'high', checkIns: 35 }, Tue: { intensity: 'low', checkIns: 9 }, Wed: { intensity: 'none', checkIns: 0 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'medium', checkIns: 18 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'none', checkIns: 0 } },
+      "10-11 PM": { Mon: { intensity: 'low', checkIns: 10 }, Tue: { intensity: 'medium', checkIns: 20 }, Wed: { intensity: 'medium', checkIns: 22 }, Thu: { intensity: 'high', checkIns: 40 }, Fri: { intensity: 'low', checkIns: 11 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 19 } },
     },
     totalCheckIns: 5264,
     mostActiveDay: "Friday",
@@ -402,7 +403,7 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
 
   const timeSlots = [
     "5-6 AM", "6-7 AM", "7-8 AM", "8-9 AM", "9-10 AM", "10-11 AM",
-    "11-12 PM", "12-1 PM", "1-2 PM", "2-3 PM", "3-4 PM", "4-5 PM", "5-6 PM", "6-7 PM", "7-8 PM", "8-9 PM", "9-10 PM"
+    "11-12 PM", "12-1 PM", "1-2 PM", "2-3 PM", "3-4 PM", "4-5 PM", "5-6 PM", "6-7 PM", "7-8 PM", "8-9 PM", "9-10 PM","10-11 PM"
   ];
 
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -512,7 +513,7 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
                 />
               </Box>
               <Typography variant="subtitle1" className="card-title">
-                Attendance Overview
+                Gym Footfall
               </Typography>
             </Box>
 

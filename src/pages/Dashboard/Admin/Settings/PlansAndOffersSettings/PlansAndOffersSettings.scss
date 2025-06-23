@@ -1,0 +1,428 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.plans-offers-settings-container {
+  // Add a container class if needed for overall layout, or style directly
+  // For now, it will just hold the plans section
+}
+
+// Copied from PrePaymentSettings.scss
+.plans-and-offer-header {
+  @include flexBox($align-items: center, $justify-content: space-between);
+  margin-bottom: 0.25rem;
+  margin-top: 1rem; // Added margin top for spacing from tabs
+
+  .plans-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    padding-left: 0.3rem;
+  }
+
+  .add-plan-button {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+    font-weight: 400;
+    background-color: #2ead84;
+    color: $mui-white;
+    border-radius: 0.25rem;
+    border: 0.063rem solid #2ead84;
+    cursor: pointer;
+    margin-right: 0.3rem;
+    text-transform: none; // Ensure button text is not all caps
+    &:hover {
+      background-color: #269370; // Darken on hover
+    }
+  }
+}
+.integrated-plans-header {
+  @include flexBox($align-items: center, $justify-content: space-between);
+  margin-bottom: 0.25rem;
+  margin-top: 1rem; // Added margin top for spacing from tabs
+
+  .integrated-plans-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    padding-left: 0.3rem;
+  }
+
+  .integrated-add-plan-button {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+    font-weight: 400;
+    background-color: #2ead84;
+    color: $mui-white;
+    border-radius: 0.25rem;
+    border: 0.063rem solid #2ead84;
+    cursor: pointer;
+    margin-right: 0.3rem;
+    text-transform: none; // Ensure button text is not all caps
+    &:hover {
+      background-color: #269370; // Darken on hover
+    }
+  }
+}
+
+.plans-wrapper {
+  position: relative;
+
+  .plans-container {
+    @include flexBox($gap: 1.1rem);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.2rem 0.2rem 1rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .plan-card {
+      min-width: 24%;
+      max-width: 24%;
+      border-radius: 0.25rem;
+      box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+        0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+      @include flexBox($direction: column, $justify-content: space-between);
+      border: 0.0001rem solid #2ead84;
+      cursor: pointer;
+
+      .MuiCardContent-root {
+        // Ensure CardContent takes full height
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        padding: 1rem; // Adjust padding as needed
+        &:last-child {
+          padding-bottom: 1rem; // MUI default, adjust if needed
+        }
+      }
+
+      .plan-header {
+        @include flexBox($align-items: center, $justify-content: space-between);
+        margin-bottom: 0.5rem;
+
+        .plan-title {
+          font-size: 1.2rem;
+          font-weight: bold;
+          color: #000000;
+        }
+
+        .plan-duration-box {
+          @include flexBox(
+            $align-items: center,
+            $justify-content: space-between,
+            $gap: 0.5rem
+          );
+        }
+      }
+
+      &.color-theme-1 {
+        border: 2px solid #22d3ee;
+        .duration-pill {
+          background-color: #22d3ee;
+          color: white;
+          font-size: 0.75rem;
+          padding: 0.25rem 0.5rem;
+          border-radius: 1.25rem;
+        }
+        .plan-details-grid .detail-row {
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            background-color: rgba(34, 211, 238, 0.1);
+          }
+        }
+        .discount-badge {
+          background-color: #22d3ee !important;
+        }
+      }
+
+      &.color-theme-2 {
+        border: 2px solid #8b5cf6;
+        .duration-pill {
+          background-color: #8b5cf6;
+          color: white;
+          font-size: 0.75rem;
+          padding: 0.25rem 0.5rem;
+          border-radius: 1.25rem;
+        }
+        .discount-badge {
+          background-color: #8b5cf6 !important;
+        }
+        .plan-details-grid .detail-row {
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            background-color: rgba(139, 92, 246, 0.1);
+          }
+        }
+      }
+
+      &.color-theme-3 {
+        border: 2px solid #10b981;
+        .duration-pill {
+          background-color: #10b981;
+          color: white;
+          font-size: 0.75rem;
+          padding: 0.25rem 0.5rem;
+          border-radius: 1.25rem;
+        }
+        .discount-badge {
+          background-color: #10b981 !important;
+        }
+        .plan-details-grid .detail-row {
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            background-color: rgba(16, 185, 129, 0.1);
+          }
+        }
+      }
+
+      &.color-theme-4 {
+        border: 2px solid #f59e0b;
+        .duration-pill {
+          background-color: #f59e0b;
+          color: white;
+          font-size: 0.75rem;
+          padding: 0.25rem 0.5rem;
+          border-radius: 1.25rem;
+        }
+        .discount-badge {
+          background-color: #f59e0b !important;
+        }
+        .plan-details-grid .detail-row {
+          &:nth-child(3),
+          &:nth-child(4),
+          &:nth-child(5) {
+            background-color: rgba(245, 158, 11, 0.1);
+          }
+        }
+      }
+
+      .plan-details-grid {
+        display: grid;
+        gap: 0;
+        margin-top: 0.5rem;
+        .detail-row {
+          display: grid;
+          grid-template-columns: 2fr auto 1fr;
+          align-items: center;
+          gap: 0rem;
+          padding: 0.5rem 1rem;
+
+          &:nth-child(1) {
+            background-color: transparent;
+            padding-bottom: 0.25rem;
+            .label {
+              font-weight: 400;
+              color: #000000;
+              font-size: 0.9rem;
+            }
+            .value {
+              font-weight: 600;
+              color: #000000;
+              font-size: 1rem;
+            }
+            .colon {
+              color: #000000;
+              font-weight: 400;
+            }
+          }
+
+          &:nth-child(2) {
+            border-bottom: none;
+            padding-top: 0.25rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            .std-amt-label {
+              font-weight: 500;
+              color: #000000;
+              font-size: 1rem;
+            }
+          }
+
+          &:nth-child(3) {
+            background-color: rgba(46, 173, 132, 0.1);
+            border: 1px solid rgba(46, 173, 132, 0.3);
+            border-bottom: none;
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin: 0;
+            padding-bottom: 0.25rem;
+            .label {
+              font-weight: 500;
+              color: #000000;
+              font-size: 0.9rem;
+            }
+            .colon {
+              color: #000000;
+              font-weight: 500;
+            }
+          }
+
+          &:nth-child(4) {
+            background-color: rgba(46, 173, 132, 0.1);
+            border: 1px solid rgba(46, 173, 132, 0.3);
+            border-top: none;
+            border-bottom: none;
+            border-radius: 0 0 0 0;
+            margin: 0;
+            padding-top: 0.25rem;
+            .label {
+              font-weight: 500;
+              color: #333;
+              font-size: 0.9rem;
+            }
+            .colon {
+              color: #000000;
+              font-weight: 500;
+            }
+            .value {
+              font-weight: 600;
+              color: #000000;
+              font-size: 0.85rem;
+            }
+          }
+          &:nth-child(5) {
+            background-color: rgba(46, 173, 132, 0.1);
+            border: 1px solid rgba(46, 173, 132, 0.3);
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            margin: 0;
+            padding-top: 0.25rem;
+            .label {
+              font-weight: 500;
+              color: #333;
+              font-size: 0.9rem;
+            }
+            .colon {
+              color: #000000;
+              font-weight: 500;
+            }
+            .value {
+              font-weight: 600;
+              color: #000000;
+              font-size: 0.85rem;
+            }
+          }
+
+          .colon {
+            font-weight: 400;
+            color: #333;
+            text-align: center;
+            width: 1rem;
+          }
+
+          .value {
+            text-align: right;
+            font-weight: 600;
+            &.actual-amount {
+              text-decoration: line-through;
+              color: #000000;
+              font-weight: 600;
+              font-size: 1rem;
+            }
+            &.standard-amount {
+              color: #000000;
+              font-weight: 600;
+              font-size: 1.1rem;
+            }
+            .discount-badge {
+              display: inline-block;
+              background-color: #2ead84;
+              color: white;
+              padding: 0.25rem 0.5rem;
+              border-radius: 0.25rem;
+              font-size: 0.8rem;
+              font-weight: 600;
+              min-width: 2rem;
+              text-align: center;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &:hover {
+    .scroll-arrow.left {
+      opacity: 1;
+    }
+    .scroll-arrow.right {
+      opacity: 1;
+    }
+  }
+
+  .scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: $mui-transparent-grey;
+    color: $mui-white;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    &.left {
+      left: 0;
+    }
+    &.right {
+      right: 0;
+    }
+    &:hover {
+      background-color: $mui-dark-grey;
+    }
+  }
+}
+
+.delete-dialog {
+  .MuiDialog-paper {
+    width: 25rem;
+    border-radius: 0.5rem;
+  }
+  .MuiDialogTitle-root {
+    @include flexBox(
+      $align-items: center,
+      $justify-content: space-between,
+      $gap: 0.25rem
+    );
+    background-color: #2ead84;
+    color: $mui-white;
+    padding: 0.5rem 1rem;
+
+    .close-icon {
+      color: $mui-white;
+    }
+  }
+
+  .MuiDialogContent-root {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .MuiDialogActions-root {
+    @include flexBox($align-items: center, $justify-content: flex-end);
+    padding: 0.5rem 1rem 1rem; // Adjusted padding
+
+    button {
+      text-transform: none;
+      margin-left: 0.5rem; // Added margin between buttons
+    }
+
+    .delete-button {
+      background-color: #d32f2f; // Standard MUI error red
+      color: white;
+      &:hover {
+        background-color: #c62828; // Darken on hover
+      }
+    }
+  }
+}

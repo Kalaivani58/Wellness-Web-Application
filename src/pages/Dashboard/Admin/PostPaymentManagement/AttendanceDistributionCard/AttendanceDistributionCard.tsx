@@ -450,7 +450,7 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
               <Box className="overall-attendance-display">
                 <Typography variant="body2" className="overall-attendance-label">Attendance</Typography>
                 <Typography variant="h4" className="overall-attendance-value">
-                  {attendanceData.regular}{showPercentage ? "%" : ""}
+                  {attendanceData.regular} %
                 </Typography>
               </Box>
             </Box>

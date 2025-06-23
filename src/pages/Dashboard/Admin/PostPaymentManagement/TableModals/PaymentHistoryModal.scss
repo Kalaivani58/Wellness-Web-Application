@@ -1,0 +1,171 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.payment-history-dialog {
+  border-radius: 24px !important; 
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important; 
+  background-color: #ffffff !important;
+
+  .payment-history-dialog-title {
+    padding: 8px 8px 0 8px !important;
+    position: relative;
+    .payment-history-close-button {
+      position: absolute;
+      right: 12px;
+      top: 12px; 
+      color: #333; 
+      background-color: #ffffff; 
+      border-radius: 50%;
+      padding: 4px; 
+      &:hover {
+        background-color: #e0e0e0;
+      }
+      .MuiSvgIcon-root {
+       
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .payment-history-dialog-content {
+    padding: 16px 24px 24px !important;
+
+    .customer-info-section {
+     
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+
+      .customer-avatar {
+        width: 64px;
+        height: 64px;
+        margin-right: 16px;
+        border: none;
+      }
+
+      .customer-text-details {
+        .customer-name {
+          font-weight: 700;
+          font-size: 1.75rem;
+          color: #000000;
+          margin-bottom: 2px;
+        }
+        .customer-member-type {
+          font-size: 1rem;
+          color: #000000;
+          font-weight: 600;
+        }
+        .customer-branch {
+          font-size: 0.9rem;
+          font-weight: 400;
+          color: #000000;
+        }
+      }
+    }
+    
+    .payment-details-green-container {
+      background-color: #2ead841a; 
+      border-radius: 12px; 
+      padding: 16px;
+      box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+          0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+
+      .payment-history-title-status-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px; 
+
+        .payment-history-title-box {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .payment-history-icon {
+            font-size: 1.6rem;
+            color: #2e7d32;
+          }
+          .payment-history-title-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #000000;
+          }
+        }
+
+        .payment-status-box {
+          padding-right: 31px;
+
+          text-align: center;
+          .status-label {
+            display: block;
+            font-size: 0.8rem;
+            color: #000000;
+            line-height: 1.2;
+            margin-bottom: 2px;
+            font-weight: 600;
+          }
+          .status-value {
+            font-weight: 600;
+            font-size: 0.95rem;
+            &.up-to-date {
+              color: #2ead84;
+            }
+          }
+        }
+      }
+
+      .payment-history-table-wrapper {
+        max-height: 280px;
+        overflow-y: auto;
+        &::-webkit-scrollbar {
+          width: 6px;
+        }
+        &::-webkit-scrollbar-track {
+          background: rgba(46, 125, 50, 0.1);
+          border-radius: 3px;
+        }
+        &::-webkit-scrollbar-thumb {
+          background: #66bb6a;
+          border-radius: 3px;
+        }
+        &::-webkit-scrollbar-thumb:hover {
+          background: #4caf50;
+        }
+
+        .MuiTableHead-root {
+          .MuiTableCell-root {
+            background-color: #eaf7f3;
+            color: #000000;
+            font-weight: 700;
+            font-size: 0.875rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px 12px;
+            white-space: nowrap;
+          }
+        }
+
+        .MuiTableBody-root {
+          .MuiTableRow-root {
+            &:hover {
+              background-color: rgba(102, 187, 106, 0.1);
+            }
+          }
+          .MuiTableCell-root {
+            color: #333;
+            font-size: 0.875rem;
+            border-bottom: none;
+            padding: 10px 12px;
+
+            .receipt-download-button {
+              padding: 4px;
+              color: #2e7d32;
+              &:hover {
+                background-color: rgba(46, 125, 50, 0.1);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
