@@ -1,0 +1,109 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.rating-distribution-card {
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  height: 100%;
+
+  &.loading {
+    @include flexBox($align-items: center, $justify-content: center);
+    min-height: 260px;
+  }
+
+  .card-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 0.7rem;
+  }
+
+  .card-title {
+    @include flexBox($align-items: center);
+
+    .icon-container {
+      @include flexBox($align-items: center, $justify-content: center);
+      display: inline-flex;
+      background-color: #ffffff;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.25rem;
+      padding: 0.2rem;
+      margin-right: 0.5rem;
+      border: 1px solid #eef0f2;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      .title-icon {
+        width: 100%;
+        height: 100%;
+        color: #885af5; // Gold color for star icon
+      }
+    }
+
+    .title-text {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+  }
+
+  .menu-button {
+    padding: 0.25rem;
+  }
+
+  .distribution-content {
+    display: flex;
+    align-items: center;
+    height: 170px;
+    .chart-container {
+      position: relative;
+      width: 65%;
+      height: 100%;
+      @include flexBox($align-items: center, $justify-content: center);
+      .recharts-pie-sector path {
+        cursor: pointer;
+        outline: none;
+      }
+    }
+
+    .chart-center-text {
+      position: absolute;
+      text-align: center;
+      color: #6b7280;
+      .MuiTypography-subtitle2 {
+        font-weight: 600;
+        line-height: 1.2;
+        font-size: 0.9rem;
+      }
+    }
+
+    .distribution-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.01rem;
+      margin-top: 3rem;
+
+      .legend-item {
+        @include flexBox($align-items: center, $gap: 0.5rem);
+
+        .legend-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+        }
+
+        .MuiTypography-caption {
+          font-size: 0.85rem;
+          color: #6b7280;
+        }
+      }
+    }
+  }
+}
+.custom-tooltip {
+  pointer-events: none;
+  font-size: 0.95rem;
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  .MuiSvgIcon-root {
+    margin-left: 1px;
+  }
+}

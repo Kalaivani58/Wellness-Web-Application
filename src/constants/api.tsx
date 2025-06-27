@@ -166,3 +166,13 @@ export const LOST_LEADS_SUMMARY = `${BASE_URL}/lost-leads/lost-summary/1`;
 export const GET_ENGAGEMENT_METRICS_API = `${BASE_URL}/engagement-metrics/re-engagement-items`;
 
 export const GET_LOST_CUSTOMER_REPEAT_RATE = `${BASE_URL}/lost-leads/lost-repeat-metrics/1`;
+
+export const ACTIVE_INDEX_API = `${BASE_URL}/post-payment/metrics/activity-index`;
+
+export const ATTENDANCE_DISTRIBUTION_API = `${BASE_URL}/post-payment/metrics/attendance-distribution`;
+
+export const ENGAGEMENT_METRICS_API = `${BASE_URL}/post-payment/metrics/engagement`;
+
+export const PERSONAL_TRAINING_METRICS_API = `${BASE_URL}/post-payment/metrics/pt-key-metrics`;
+
+export const GYM_FOOTFALL_HEATMAP_API = `${BASE_URL}/post-payment/metrics/attendance-heatmap`;

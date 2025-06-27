@@ -11,6 +11,7 @@ import {
   ToggleButtonGroup,
   ToggleButton,
   Button,
+  Divider,
 } from "@mui/material";
 import CloseIcon from '@mui/icons-material/Close';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
@@ -31,7 +32,7 @@ import AttendanceOverviewIcon from "../../../../../assets/media/gif/attendance_o
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
-import "./AttendanceOverviewCard.scss";
+import "./GymFootfallCard.scss";
 
 interface DayAttendance {
   intensity: 'high' | 'medium' | 'low' | 'none';
@@ -355,10 +356,63 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
 };
 
 interface AttendanceOverviewCardProps {
+  branchId: number | null;
   onSettingsClick?: () => void;
 }
 
+const transformApiDataToTimeline = (weekData: any, timeSlots: string[], days: string[]): AttendanceData => {
+  const timeline: AttendanceData['timeline'] = {};
+  const dayMap: { [key: string]: string } = {
+    "Sunday": "Sun", "Monday": "Mon", "Tuesday": "Tue", "Wednesday": "Wed",
+    "Thursday": "Thu", "Friday": "Fri", "Saturday": "Sat"
+  };
+
+  // Initialize timeline with empty data
+  timeSlots.forEach(slot => {
+    timeline[slot] = {};
+    days.forEach(day => {
+      timeline[slot][day] = { intensity: 'none', checkIns: 0 };
+    });
+  });
+
+  if (!weekData || !weekData.heatmap) {
+    return { overallAverage: 0, timeline, totalCheckIns: 0, mostActiveDay: 'N/A', peakHour: 'N/A' };
+  }
+
+  // Populate timeline with API data
+  for (const dayFullName in weekData.heatmap) {
+    const dayAbbr = dayMap[dayFullName];
+    if (dayAbbr) {
+      for (const hourRange24 in weekData.heatmap[dayFullName]) {
+        const startHour24 = parseInt(hourRange24.split('-')[0], 10);
+        const h = startHour24 % 12 === 0 ? 12 : startHour24 % 12;
+        const ampm = startHour24 < 12 ? 'AM' : 'PM';
+        const nextHour = (startHour24 + 1) % 12 === 0 ? 12 : (startHour24 + 1) % 12;
+        const timeSlot12h = `${h}-${nextHour} ${ampm}`;
+
+        if (timeline[timeSlot12h]) {
+          const checkIns = weekData.heatmap[dayFullName][hourRange24];
+          let intensity: 'high' | 'medium' | 'low' = 'low';
+          if (checkIns > 30) intensity = 'high';
+          else if (checkIns > 10) intensity = 'medium';
+
+          timeline[timeSlot12h][dayAbbr] = { checkIns, intensity };
+        }
+      }
+    }
+  }
+
+  return {
+    overallAverage: 0, // This can be removed or calculated if needed
+    timeline,
+    totalCheckIns: weekData.totalCheckins,
+    mostActiveDay: weekData.mostActiveDay,
+    peakHour: weekData.peakHour,
+  };
+};
+
 const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
+  branchId,
   onSettingsClick = () => { }
 }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
@@ -398,12 +452,13 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
     mostActiveDay: "Friday",
     peakHour: "06-07 PM"
   };
-  const [attendanceData, setAttendanceData] = useState<AttendanceData>(mockAttendanceData);
+  const [monthlyData, setMonthlyData] = useState<any>(null);
+  const [attendanceData, setAttendanceData] = useState<AttendanceData | null>(null);
 
 
   const timeSlots = [
     "5-6 AM", "6-7 AM", "7-8 AM", "8-9 AM", "9-10 AM", "10-11 AM",
-    "11-12 PM", "12-1 PM", "1-2 PM", "2-3 PM", "3-4 PM", "4-5 PM", "5-6 PM", "6-7 PM", "7-8 PM", "8-9 PM", "9-10 PM","10-11 PM"
+    "11-12 PM", "12-1 PM", "1-2 PM", "2-3 PM", "3-4 PM", "4-5 PM", "5-6 PM", "6-7 PM", "7-8 PM", "8-9 PM", "9-10 PM", "10-11 PM"
   ];
 
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -427,22 +482,54 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
     }
   };
 
-  useEffect(() => {
-    const fetchAttendanceData = (): void => {
-      setLoading(true);
+  // useEffect(() => {
+  //   const fetchAttendanceData = (): void => {
+  //     setLoading(true);
 
 
-      setTimeout(() => {
-        setAttendanceData(mockAttendanceData);
-        setLoading(false);
-      }, 1000);
+  //     setTimeout(() => {
+  //       setAttendanceData(mockAttendanceData);
+  //       setLoading(false);
+  //     }, 1000);
 
 
-    };
+  //   };
 
-    fetchAttendanceData();
-  }, []);
+  //   fetchAttendanceData();
+  // }, []);
+useEffect(() => {
+  const fetchInitialData = () => {
+    if (!branchId) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const today = new Date();
+    const monthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
+    apiGet(`${API.GYM_FOOTFALL_HEATMAP_API}?branchId=${branchId}&month=${monthStr}`)
+      .then(response => {
+        if (response?.status?.code === 1000 && response.data) {
+          setMonthlyData(response.data);
+          const currentWeek = getCalendarWeekOfMonth(new Date());
+          const weekKey = `week${currentWeek}`;
+          if (response.data[weekKey]) {
+            const transformedData = transformApiDataToTimeline(response.data[weekKey], timeSlots, days);
+            setAttendanceData(transformedData);
+          }
+        } else {
+          showAlert(response?.status?.message || "Failed to fetch data", "error");
+        }
+      })
+      .catch(error => {
+        console.error("Error fetching heatmap data:", error);
+        showAlert("An error occurred while fetching heatmap data.", "error");
+      })
+      .finally(() => setLoading(false));
+  };
+
+  fetchInitialData();
+}, [branchId]);
   const handleToggleChange = (
     event: React.MouseEvent<HTMLElement>,
     newValue: string | null
@@ -517,7 +604,7 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
               </Typography>
             </Box>
 
-            <Box className="card-controls">
+            {/* <Box className="card-controls">
               <ToggleButtonGroup
                 exclusive
                 size="small"
@@ -532,24 +619,7 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
                   %
                 </ToggleButton>
               </ToggleButtonGroup>
-
-              <IconButton
-                size="small"
-                onClick={handleMenuOpen}
-                className="menu-button"
-              >
-                <MoreVertIcon fontSize="small" />
-              </IconButton>
-              <Menu
-                anchorEl={anchorEl}
-                open={Boolean(anchorEl)}
-                onClose={handleMenuClose}
-              >
-                <MenuItem onClick={handleSettingsClick}>
-                  <Typography variant="body2">Settings</Typography>
-                </MenuItem>
-              </Menu>
-            </Box>
+            </Box> */}
           </Box>
 
           <Box className="timeline-section">
@@ -563,9 +633,9 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
               </Button>
             </Box>
 
-            <Box className="timeline-grid">
+            {/* <Box className="timeline-grid">
               <Box className="timeline-rows">
-                {timeSlots.map((timeSlot) => (
+                {attendanceData && timeSlots.map((timeSlot) => (
                   <Box key={timeSlot} className="timeline-row">
                     <Typography variant="caption" className="time-label">
                       {timeSlot}
@@ -592,18 +662,69 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
                   </Typography>
                 ))}
               </Box>
+            </Box> */}
+             <Box sx={{ display: 'flex', alignItems: 'stretch', gap: 1, flex: 1, minHeight: 0 }}>
+              <Box className="timeline-grid">
+                <Box className="timeline-rows">
+                  {attendanceData && timeSlots.map((timeSlot) => (
+                    <Box key={timeSlot} className="timeline-row">
+                      <Typography variant="caption" className="time-label">
+                        {timeSlot}
+                      </Typography>
+                      {days.map((day) => {
+                        const dayAttendanceObject = attendanceData.timeline[timeSlot]?.[day];
+                        const intensityValue = dayAttendanceObject ? dayAttendanceObject.intensity : 'none';
+
+                        return (
+                          <Box
+                            key={`${timeSlot}-${day}`}
+                            className={`intensity-cell ${getIntensityClass(intensityValue)}`}
+                          />
+                        );
+                      })}
+                    </Box>
+                  ))}
+                </Box>
+                <Box className="days-footer">
+                  <Box className="time-slot-placeholder"></Box>
+                  {days.map((day) => (
+                    <Typography key={day} variant="caption" className="day-label">
+                      {day}
+                    </Typography>
+                  ))}
+                </Box>
+              </Box>
+
+              <Divider
+                orientation="vertical"
+                flexItem
+                className="vertical-divider"
+              />
+
+              <Box className="heatmap-legend">
+                <Typography variant="caption" className="legend-label">More</Typography>
+                <Box className="legend-swatches">
+                  <Box className="legend-swatch intensity-high" />
+                  <Box className="legend-swatch intensity-medium" />
+                  <Box className="legend-swatch intensity-low" />
+                  <Box className="legend-swatch intensity-none" />
+                </Box>
+                <Typography variant="caption" className="legend-label">Less</Typography>
+              </Box>
             </Box>
           </Box>
         </CardContent>
       </Card>
-      <AttendanceDetailModal
-        open={isDetailModalOpen}
-        onClose={() => setIsDetailModalOpen(false)}
-        attendanceData={attendanceData}
-        timeSlots={timeSlots}
-        days={days}
-        getIntensityClass={getIntensityClass}
-      />
+      {attendanceData && (
+        <AttendanceDetailModal
+          open={isDetailModalOpen}
+          onClose={() => setIsDetailModalOpen(false)}
+          attendanceData={attendanceData}
+          timeSlots={timeSlots}
+          days={days}
+          getIntensityClass={getIntensityClass}
+        />
+      )}
     </Box>
   );
 };

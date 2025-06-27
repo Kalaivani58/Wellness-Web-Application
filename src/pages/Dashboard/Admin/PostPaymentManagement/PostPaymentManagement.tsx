@@ -37,10 +37,9 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 import OnCallDetails from "./OnCallDetails/OnCallDetails";
 import AttendanceDistributionCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
 import ActiveIndexCard from "./ActiveIndexCard/ActiveIndexCard";
-import ConversionRateCard from "./EngagementMetricsCard/EngagementMetricsCard";
+import EngagementMetricsCard from "./EngagementMetricsCard/EngagementMetricsCard";
 import PersonalTrainingMetricsCard from "./PersonalTrainingMetricsCard/PersonalTrainingMetricsCard";
-import AttendanceOverviewCard from "./AttendanceOverviewCard/AttendanceOverviewCard";
-import FlightIcon from '@mui/icons-material/Flight';
+import GymFootfall from "./GymFootfallCard/GymFootfallCard";
 import { Avatar } from "@mui/material";
 import PaymentHistoryModal from "./TableModals/PaymentHistoryModal";
 import MembershipDetailsModal from "./TableModals/MembershipDetailsModal";
@@ -787,20 +786,31 @@ const PostPaymentManagement = () => {
           <ActiveIndexCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
+          // branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
           />
 
           <AttendanceDistributionCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
+            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
           />
 
-          <ConversionRateCard />
+          <EngagementMetricsCard
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
         </Box>
 
         <Box className="metrics-row-two">
-          <PersonalTrainingMetricsCard />
+          <PersonalTrainingMetricsCard
+            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            refreshData={refreshData}
+            setRefreshData={setRefreshData}
+          />
 
-          <AttendanceOverviewCard />
+          <GymFootfall
+            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+          />
         </Box>
       </Box>
 

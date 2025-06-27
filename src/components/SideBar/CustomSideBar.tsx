@@ -127,35 +127,32 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   useEffect(() => {
     const p = location.pathname;
+
+    // Order is critical: check for the most specific paths first.
     if (p.includes("/admin-dashboard/admin-settings")) {
       setActiveItem("Settings");
       setActiveSubItem(null);
-    }
-    else if (p.includes("admin-dashboard/pre-payment-management")) {
+    } else if (p.includes("/admin-dashboard/pre-payment-management")) {
       setActiveItem(null);
       setActiveSubItem("Pre-Payment Management");
       setOpenItems((prev) => ({ ...prev, "Member Management": true }));
-    }
-    else if (p.includes("admin-dashboard/post-payment-management")) {
+    } else if (p.includes("/admin-dashboard/post-payment-management")) {
       setActiveItem(null);
       setActiveSubItem("Post-Payment Management");
       setOpenItems((prev) => ({ ...prev, "Member Management": true }));
-    }
-    else if (p.includes("admin-dashboard/lost-leads")) {
+    } else if (p.includes("/admin-dashboard/lost-leads")) {
       setActiveItem(null);
       setActiveSubItem("Lost Leads Management");
       setOpenItems((prev) => ({ ...prev, "Member Management": true }));
-    }
-    else if (p.includes("admin-dashboard/member-management")) {
-      setActiveItem(null);
-      setActiveSubItem("Member Management");
-      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
-    }
-    else if (p.includes("dashboard/admin-dashboard")) {
+    } else if (p.includes("/admin-dashboard/feedback")) {
+      setActiveItem("Feedback");
+      setActiveSubItem(null);
+    } 
+    // The general dashboard check must come last.
+    else if (p.includes("/admin-dashboard")) {
       setActiveItem("Dashboard");
       setActiveSubItem(null);
-    }
-    else {
+    } else {
       setActiveItem(null);
       setActiveSubItem(null);
     }
@@ -204,6 +201,8 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Message />;
       case "settings":
         return <Settings />;
+      case "feedback":
+        return <People />;
       default:
         return null;
     }

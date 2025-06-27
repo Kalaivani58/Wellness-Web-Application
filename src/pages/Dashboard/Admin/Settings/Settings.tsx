@@ -115,7 +115,7 @@ const AdminSettings: React.FC = () => {
         <Tab label="Pre-Payment" className="tab" />
         <Tab label="Post-Payment" className="tab" />
         <Tab label="Lost-Leads" className="tab" />
-        <Tab label="Plans & Offers" className="tab"/>
+        <Tab label="Plans & Offers" className="tab" />
       </Tabs>
 
       <Box>

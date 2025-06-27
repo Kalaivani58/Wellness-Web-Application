@@ -1,0 +1,165 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.feedback-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+  padding: 0.5rem;
+
+  // .metric-card {
+  //   border-radius: 0.5rem !important;
+  //   box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+  //     0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  //   overflow: hidden;
+  //   height: 100%;
+
+  //   .card-content {
+  //     padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  //     height: 100%;
+  //     padding-top: 1rem;
+  //   }
+
+  //   .card-header {
+  //     @include flexBox($justify-content: space-between, $align-items: center);
+  //     margin-bottom: 1rem;
+  //   }
+
+  //   .card-title {
+  //     font-weight: 600;
+  //     font-size: 1.1rem;
+  //   }
+
+  //   .card-controls {
+  //     @include flexBox($align-items: center, $gap: 0.25rem);
+  //   }
+
+  //   .toggle-group {
+  //     margin-right: 0.0625rem;
+  //     height: 1.4375rem;
+  //     border-radius: 1.4375rem;
+  //     background-color: #d9d9d9;
+  //     padding: 0.2rem;
+
+  //     .MuiToggleButtonGroup-grouped {
+  //       border: none;
+  //       &:not(:first-of-type) {
+  //         margin-left: 0.125rem;
+  //       }
+  //     }
+
+  //     .MuiToggleButton-root {
+  //       font-size: 0.9375rem;
+  //       min-width: 1.4375rem;
+  //       height: 1.4375rem;
+  //       border-radius: 50%;
+  //       padding: 0;
+  //       color: black;
+  //       background-color: transparent;
+
+  //       &.Mui-selected {
+  //         background-color: #2a25ff;
+  //         color: $mui-white;
+  //         font-weight: 600;
+  //       }
+  //     }
+  //   }
+  // }
+
+  .distribution-content {
+    display: flex;
+    align-items: center;
+    height: 120px;
+    .distribution-legend {
+      .legend-item {
+        @include flexBox($align-items: center, $gap: 0.5rem);
+        margin-bottom: 0.25rem;
+        .legend-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+
+  .sentiment-card {
+    grid-column: span 2;
+  }
+
+  .sentiment-breakdown {
+    margin-bottom: 1rem;
+    .sentiment-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      .sentiment-name {
+        flex: 0 0 70px;
+      }
+      .sentiment-bar-container {
+        flex: 1;
+        height: 15px;
+        background-color: #f0f0f0;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .sentiment-bar {
+        height: 100%;
+      }
+      .sentiment-value {
+        font-weight: 500;
+      }
+    }
+  }
+
+  .survey-questions {
+    .questions-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .question-filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      .active-chip {
+        background-color: #2ead84 !important;
+        color: white !important;
+      }
+    }
+    .questions-list {
+      .question-item {
+        @include flexBox($justify-content: space-between, $align-items: center);
+        padding: 0.5rem;
+        border-bottom: 1px solid #f0f0f0;
+        &:last-child {
+          border-bottom: none;
+        }
+        .question-number {
+          font-weight: 600;
+          margin-right: 0.5rem;
+        }
+      }
+    }
+  }
+
+  // .category-ratings-chart {
+  //   .recharts-wrapper {
+  //     .recharts-yAxis .recharts-text {
+  //       font-size: 0.8rem;
+  //     }
+  //   }
+  //   .category-legend {
+  //     @include flexBox($justify-content: center, $gap: 1rem);
+  //     .legend-item {
+  //       @include flexBox($align-items: center, $gap: 0.3rem);
+  //       font-size: 0.8rem;
+  //     }
+  //     .legend-dot {
+  //       width: 10px;
+  //       height: 10px;
+  //     }
+  //   }
+  // }
+}

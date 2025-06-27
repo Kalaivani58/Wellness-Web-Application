@@ -177,9 +177,9 @@
         flex: 1;
         min-height: 10rem;
         overflow: hidden;
-        height: calc(100% - 10rem) !important;
-        padding-left: 2rem;
-        padding-right: 2rem;
+        // height: calc(100% - 10rem) !important;
+        padding-left: 1rem;
+        padding-right: 1rem;
         padding-top: 0.1rem;
 
         .days-footer {
@@ -226,21 +226,72 @@
               border-radius: 0.25rem;
 
               &.intensity-high {
-                background-color: #8b5cf6;
+                background-color: #5b2a86;
               }
 
               &.intensity-medium {
-                background-color: #a78bfa;
+                background-color: #9d4edd;
               }
 
               &.intensity-low {
-                background-color: #c4b5fd;
+                background-color: #d0a9f5;
               }
 
               &.intensity-none {
-                background-color: #f3f4f6;
+                background-color: #f4ebff;
               }
             }
+          }
+        }
+      }
+      .vertical-divider {
+        background: linear-gradient(to bottom, transparent, #ccc, transparent);
+        width: 2px;
+        align-self: center;
+        height: 15rem;
+        margin-top: -5rem;
+      }
+
+      .heatmap-legend {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        // gap: 0.5rem;
+        padding: 0 1rem;
+        margin-top: -5rem;
+
+        .legend-label {
+          font-size: 0.7rem;
+          color: #00000080;
+          font-weight: 600;
+        }
+
+        .legend-swatches {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          margin: 0.5rem 0;
+        }
+
+        .legend-swatch {
+          width: 25px;
+          height: 10px;
+          border-radius: 1rem;
+          &.intensity-high {
+            background-color: #5b2a86;
+          }
+
+          &.intensity-medium {
+            background-color: #9d4edd;
+          }
+
+          &.intensity-low {
+            background-color: #d0a9f5;
+          }
+
+          &.intensity-none {
+            background-color: #f4ebff;
           }
         }
       }

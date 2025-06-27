@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday } from "@mui/icons-material";
+import { Settings, CalendarToday, People, Window } from "@mui/icons-material";
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import "./AdminDashboard.scss";
@@ -33,8 +33,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const sidebarItems = [
     {
       label: "Dashboard",
-      icon: <Settings />,
-      onClick: () => setActiveContent(ActiveContent.ADMIN_DASHBOARD),
+      icon: <Window />,
+      onClick: () => {setActiveContent(ActiveContent.ADMIN_DASHBOARD); navigate("dashboard")},
     },
     {
       label: "Member Management",
@@ -54,6 +54,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick: () => navigate("lost-leads"),
         },
       ],
+    },
+    {
+      label: "Feedback",
+      icon: <People />,
+      onClick: () => {setActiveContent(ActiveContent.FEEDBACK);navigate("feedback")},
+      //onClick: () =>  navigate("feedback"),
     },
     {
       label: "Settings",
@@ -102,7 +108,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <CustomSidebar
             items={sidebarItems}
             isVisible={isSideBarVisible}
-            defaultActiveItem={activeItemLabel}
+            // defaultActiveItem={activeItemLabel}
           />
         </Box>
 

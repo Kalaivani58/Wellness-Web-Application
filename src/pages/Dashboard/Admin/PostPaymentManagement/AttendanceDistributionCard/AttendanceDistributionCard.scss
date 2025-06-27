@@ -168,14 +168,14 @@
           flex: 1;
 
           .attendance-chart-wrapper {
-            @include flexBox(
-              $align-items: center,
-              $justify-content: flex-start
-            );
+            // @include flexBox(
+            //   $align-items: center,
+            //   $justify-content: flex-start
+            // );
             position: relative;
             width: 100%;
             max-width: 280px;
-            height: 50%;
+            // height: 50%;
             overflow: visible;
             svg {
               .legend text {

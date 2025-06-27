@@ -1,0 +1,45 @@
+@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables" as *;
+
+.feedback-page-container {
+  height: 89vh;
+  @include flexBox($direction: column);
+  padding: 1.2rem;
+  gap: 1rem;
+}
+
+.feedback-header {
+  @include flexBox($align-items: center, $justify-content: space-between);
+  .date-display {
+      color: #666;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+}
+
+.feedback-header-tabs {
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+
+  .tab {
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: capitalize;
+
+    &.Mui-selected {
+      color: #2ead84;
+    }
+  }
+
+  .MuiTabs-indicator {
+    background-color: #2ead84;
+  }
+}
+
+.dashboard-placeholder-paper {
+  border-radius: 12px !important;
+  border: 1px solid #eef0f2;
+  padding: 1.5rem;
+  flex-grow: 1;
+  background-color: #ffffff;
+}

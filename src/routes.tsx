@@ -20,7 +20,7 @@ import AdminSettings from "./pages/Dashboard/Admin/Settings/Settings";
 import { useUserContext } from "./context/UserContext";
 import LostLeadsManagement from "./pages/Dashboard/Admin/LostLeads/LostLeads";
 import PostPaymentManagement from "./pages/Dashboard/Admin/PostPaymentManagement/PostPaymentManagement";
-
+import Feedback from "./pages/Dashboard/Admin/Feedback/Feedback";
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
   redirectTo,
@@ -168,7 +168,9 @@ const AppRoutes: React.FC = () => {
             />
             <Route path="lost-leads" element={<LostLeadsManagement />} />
             <Route path="post-payment-management" element={<PostPaymentManagement />} />
+            <Route path="feedback" element={<Feedback />} />
             <Route path="admin-settings" element={<AdminSettings />} />
+            
           </Route>
         )}
       </Route>

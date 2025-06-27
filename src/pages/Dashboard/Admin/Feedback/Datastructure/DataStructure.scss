@@ -1,0 +1,76 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.data-structure-paper {
+  border-radius: 12px !important;
+  border: 1px solid #eef0f2;
+  padding: 1.5rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  .table-container {
+    .table-head{
+      .table-cell{
+        font-size: 14px;
+        font-weight: 600;
+        color: #00000080;
+      }
+    }
+    .table-body{
+      .table-cell{
+        font-size: 14px;
+        color: #171E2E;
+        font-weight: 400;
+        .MuiRating-root {
+          color: #FFD700;
+          .MuiRating-icon{
+            color: #FFD700; 
+          }
+        }
+      }
+    }
+  }
+}
+.search-bar {
+  .search-icon {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem; 
+}
+.right-filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  min-width: 160px;
+  .MuiOutlinedInput-root {
+    background-color: #ffffff;
+  }
+}
+
+.sentiment-positive {
+  color: #00C70A;
+  font-weight: 400;
+}
+
+.sentiment-negative {
+  color: #FF5A5F;
+  font-weight: 400;
+}
+.sentiment-neutral {
+  color: #c8cf75; // A neutral gray color
+  font-weight: 500;
+}

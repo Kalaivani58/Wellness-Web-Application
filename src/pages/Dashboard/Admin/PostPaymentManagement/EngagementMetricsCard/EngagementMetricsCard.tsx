@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Card,
   CardContent,
@@ -35,7 +35,20 @@ interface EngagementDataType {
   participationRate: number;
   penetrationRate: number;
 }
-const EngagementMetricsCard: React.FC = () => {
+
+interface EngagementMetricsCardProps {
+  refreshData: boolean;
+  setRefreshData: (value: boolean) => void;
+}
+const getInitialData = (): EngagementDataType => ({
+  totalClients: 0,
+  registered: 0,
+  participated: 0,
+  numberOfEvents: 0,
+  participationRate: 0,
+  penetrationRate: 0,
+});
+const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -74,14 +87,14 @@ const EngagementMetricsCard: React.FC = () => {
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const showAlert = (
+  const showAlert = useCallback((
     message: string,
     severity: "error" | "warning" | "info" | "success"
   ): void => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
-  };
+  }, []);
   const chartData = useMemo(() => {
     const participatedValue = engagementData.participated;
     const registeredOnlyValue = engagementData.registered - engagementData.participated;
@@ -109,26 +122,37 @@ const EngagementMetricsCard: React.FC = () => {
     ];
   }, [engagementData]);
 
-  useEffect(() => {
-    const fetchEngagementData = (): void => {
-      setLoading(true);
-
-      setTimeout(() => {
-        const mockData: EngagementDataType = {
-          totalClients: 200,
-          registered: 150,
-          participated: 95,
-          numberOfEvents: 10,
-          participationRate: 50,
-          penetrationRate: 75,
-        };
-        setEngagementData(mockData);
+  const fetchEngagementData = useCallback((): void => {
+    setLoading(true);
+    apiGet(API.ENGAGEMENT_METRICS_API)
+      .then((response) => {
+        if (response?.status?.code === 1000) {
+          setEngagementData(response.data);
+        } else {
+          showAlert(response?.status?.message || "Failed to fetch engagement data", "error");
+          setEngagementData(getInitialData());
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching engagement data:", error);
+        showAlert("An error occurred while fetching engagement data.", "error");
+        setEngagementData(getInitialData());
+      })
+      .finally(() => {
         setLoading(false);
-      }, 1000);
-    };
+      });
+  }, [showAlert]);
 
+  useEffect(() => {
     fetchEngagementData();
-  }, []);
+  }, [fetchEngagementData]);
+
+  useEffect(() => {
+    if (refreshData) {
+      fetchEngagementData();
+      setRefreshData(false);
+    }
+  }, [refreshData, setRefreshData, fetchEngagementData]);
 
   const handleSegmentClick = (data: any, index: number) => {
     if (event) {
@@ -523,7 +547,7 @@ const EngagementMetricsCard: React.FC = () => {
                 </ToggleButton>
               </ToggleButtonGroup>
 
-              <IconButton
+              {/* <IconButton
                 size="small"
                 onClick={handleMenuClick}
                 className="menu-button"
@@ -536,7 +560,7 @@ const EngagementMetricsCard: React.FC = () => {
                 onClose={handleMenuClose}
               >
                 <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
-              </Menu>
+              </Menu> */}
             </Box>
           </Box>
 
