@@ -1,0 +1,95 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.feedback-settings-container {
+  margin-top: 1.5rem;
+  border-radius: 0.5rem !important;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .table-wrapper {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  // Common grid layout for header and rows
+  .table-header,
+  .table-row {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1.5fr 1.5fr 1.5fr; // 5-column grid
+    gap: 1rem;
+    align-items: center;
+    padding: 0 1.5rem;
+  }
+
+  .table-header {
+    background-color: #2ead84;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-right: 1rem;
+
+    .header-cell {
+      color: white;
+      font-weight: 600;
+    }
+
+    .on-off {
+      text-align: center;
+    }
+
+   .header-button {
+      background-color: #fff !important;
+      color: #333 !important;
+      box-shadow: none !important;
+      text-transform: none;
+      font-size: 0.8rem;
+      border-radius: 0.25rem;
+      
+      width: 100%; // Make button fill its grid cell
+    }
+  }
+
+  .table-body {
+    max-height: 283px;
+    overflow-y: auto;
+  }
+
+  .table-row {
+    border-bottom: 1px solid #e0e0e0;
+    padding-right: 0;
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .body-cell {
+    padding: 0.5rem 0;
+  }
+
+  .on-off {
+    justify-self: center;
+  }
+
+  .role-select {
+    width: 100%;
+    .MuiOutlinedInput-root {
+      border-radius: 0.5rem;
+      background-color: #fff;
+    }
+  }
+
+  .table-footer {
+    @include flexBox($justify-content: flex-end);
+    padding: 1rem 1.5rem;
+    background-color: #fff;
+    border-top: 1px solid #e0e0e0;
+
+    .MuiButton-root {
+      background-color: #2ead84 !important;
+      text-transform: none;
+    }
+  }
+}

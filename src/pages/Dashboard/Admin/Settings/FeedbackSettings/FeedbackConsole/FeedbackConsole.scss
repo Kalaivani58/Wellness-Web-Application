@@ -1,0 +1,91 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.feedback-console-container {
+  padding: 1.5rem;
+  padding-bottom: 4rem;
+  margin-top: 2rem;
+  background-color: #fff !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 3rem;
+  position: relative;
+  .console-header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.5rem;
+
+    .header-title {
+      font-weight: 600;
+    }
+
+    .header-actions {
+      @include flexBox($align-items: center, $gap: 1rem);
+      .search-icon {
+        width: 30px;
+        height: 30px;
+      }
+      .date-filter {
+        width: 190px;
+        .MuiOutlinedInput-root {
+          background-color: #ffffff;
+        }
+        .MuiInputBase-input::placeholder {
+          color: rgba(0, 0, 0, 0.87);
+          opacity: 1;
+        }
+      }
+      .MuiButton-outlined {
+        color: #495057;
+        border-color: #ced4da;
+        text-transform: none;
+      }
+    }
+  }
+
+  .service-type-filter {
+    margin-bottom: 1.5rem;
+    min-width: 200px;
+    .MuiOutlinedInput-root {
+      background-color: #fff;
+    }
+  }
+  .feedback-grid-wrapper {
+    position: relative;
+  }
+
+ .feedback-grid {
+    flex-wrap: nowrap !important; // Prevent wrapping to enable horizontal scroll
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    padding-bottom: 1.5rem;
+
+    // Style the scrollbar
+    &::-webkit-scrollbar {
+      height: 8px; // Height of the scrollbar
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1; // Track color
+      border-radius: 10px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ccc; // Handle color
+      border-radius: 10px;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      cursor: pointer;
+      background: #aaa; // Handle color on hover
+    }
+  }
+
+  .feedback-grid-item {
+    min-width: 350px; // Set a minimum width for cards
+  }
+  .build-feedback-fab {
+    position: absolute !important;
+    bottom: 0.7rem;
+    right: 3rem;
+    top:28rem;
+    background-color: #2ead84 !important; // Match your theme's primary green
+  }
+}

@@ -1,13 +1,6 @@
 import React, { useState } from "react";
 import {
     Box,
-    Typography,
-    Card,
-    CardContent,
-    ToggleButtonGroup,
-    ToggleButton,
-    IconButton,
-    Chip,
 } from "@mui/material";
 import {
     MoreVert,
@@ -16,6 +9,8 @@ import "./Dashboard.scss";
 import FeedbackOverviewCard from "./FeedbackOverviewCard/FeedbackOverviewCard";
 import FeedbackByServiceCard from "./FeedbackByServiceCard/FeedbackByServiceCard";
 import RatingDistributionCard from "./RatingDistributionCard/RatingDistributionCard";
+import SentimentAnalysisCard from "./SentimentAnalysisCard/SentimentAnalysisCard";
+import FeedbackAnalysisCard from "./FeedbackAnalysisCard/FeedbackAnalysisCard";
 import RatingsByCategoryCard from "./RatingByCategoryCard/RatingsByCategoryCard";
 const sentimentData = [
     { name: "Positive", value: 250, color: "#4CAF50" },
@@ -38,84 +33,29 @@ const ratingsByCategoryData = [
     { name: 'Events', Service: 4.8, Employee: 4.5, Sentiment: 4.6 },
 ];
 
-const UserSentimentCard = () => {
-    const [viewMode, setViewMode] = useState("#");
-    return (
-        <Card className="metric-card sentiment-card">
-            <CardContent>
-                <Box className="card-header">
-                    <Typography className="card-title">User Sentiment & Survey Breakdown</Typography>
-                    <Box className="card-controls">
-                        <ToggleButtonGroup value={viewMode} exclusive onChange={(_, v) => v && setViewMode(v)} className="toggle-group">
-                            <ToggleButton value="#">#</ToggleButton>
-                            <ToggleButton value="%">%</ToggleButton>
-                        </ToggleButtonGroup>
-                        <IconButton size="small"><MoreVert /></IconButton>
-                    </Box>
-                </Box>
-                <Box className="sentiment-breakdown">
-                    {sentimentData.map(item => (
-                        <Box key={item.name} className="sentiment-item">
-                            <Typography className="sentiment-name">{item.name}</Typography>
-                            <Box className="sentiment-bar-container">
-                                <Box className="sentiment-bar" style={{ width: `${(item.value / 500) * 100}%`, backgroundColor: item.color }} />
-                            </Box>
-                            <Typography className="sentiment-value">{item.value}</Typography>
-                        </Box>
-                    ))}
-                </Box>
-                <Box className="survey-questions">
-                    <Typography variant="subtitle2" className="questions-title">Questions</Typography>
-                    <Box className="question-filters">
-                        <Chip label="PT Session" size="small" variant="filled" className="active-chip" />
-                        <Chip label="Classes" size="small" variant="outlined" />
-                        <Chip label="Events" size="small" variant="outlined" />
-                        <Chip label="Competition" size="small" variant="outlined" />
-                    </Box>
-                    <Box className="questions-list">
-                        {surveyQuestions.map(q => (
-                            <Box key={q.id} className="question-item">
-                                <Typography className="question-text">
-                                    <span className="question-number">Q{q.id}</span> {q.text}
-                                </Typography>
-                                <Chip label={q.category} size="small" variant="outlined" />
-                            </Box>
-                        ))}
-                    </Box>
-                </Box>
-            </CardContent>
-        </Card>
-    );
-};
-
-// const RatingsByCategoryCard = () => (
+// const SentimentAnalysisCard = () => (
 //     <Card className="metric-card">
 //         <CardContent>
 //             <Box className="card-header">
-//                 <Typography className="card-title">Ratings by Category</Typography>
+//                 <Typography className="card-title">Sentiment Analysis</Typography>
 //                 <IconButton size="small"><MoreVert /></IconButton>
 //             </Box>
-//             <Box className="category-ratings-chart">
-//                 <ResponsiveContainer width="100%" height={250}>
-//                     <BarChart data={ratingsByCategoryData} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 20 }}>
-//                         <XAxis type="number" domain={[0, 5]} tickCount={6} axisLine={false} tickLine={false} />
-//                         <YAxis type="category" dataKey="name" axisLine={false} tickLine={false} />
-//                         <Tooltip />
-//                         <Bar dataKey="Service" stackId="a" fill="#8884d8" barSize={10} />
-//                         <Bar dataKey="Employee" stackId="a" fill="#82ca9d" barSize={10} />
-//                         <Bar dataKey="Sentiment" stackId="a" fill="#ffc658" barSize={10} radius={[0, 5, 5, 0]} />
-//                     </BarChart>
-//                 </ResponsiveContainer>
-//                 <Box className="category-legend">
-//                     <Box className="legend-item"><Box className="legend-dot" style={{ backgroundColor: '#8884d8' }} /> Service</Box>
-//                     <Box className="legend-item"><Box className="legend-dot" style={{ backgroundColor: '#82ca9d' }} /> Employee</Box>
-//                     <Box className="legend-item"><Box className="legend-dot" style={{ backgroundColor: '#ffc658' }} /> Sentiment</Box>
-//                 </Box>
-//             </Box>
+//             {/* Content for Sentiment Analysis will be added in the next step */}
 //         </CardContent>
 //     </Card>
 // );
 
+// const FeedbackAnalysisCard = () => (
+//     <Card className="metric-card">
+//         <CardContent>
+//             <Box className="card-header">
+//                 <Typography className="card-title">Feedback Analysis</Typography>
+//                 <IconButton size="small"><MoreVert /></IconButton>
+//             </Box>
+//             {/* Content for Feedback Analysis will be added in the next step */}
+//         </CardContent>
+//     </Card>
+// );
 
 const Dashboard = () => {
     return (
@@ -123,7 +63,8 @@ const Dashboard = () => {
             <FeedbackOverviewCard />
             <FeedbackByServiceCard />
             <RatingDistributionCard />
-            <UserSentimentCard />
+            <SentimentAnalysisCard />
+            <FeedbackAnalysisCard />
             <RatingsByCategoryCard />
         </Box>
     );

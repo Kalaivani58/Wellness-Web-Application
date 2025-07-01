@@ -10,6 +10,7 @@ import {
 import "./Settings.scss";
 import PrePaymentSettings from "./PrePaymentSettings/PrePaymentSettings";
 import LostLeadsSettings from "./LostLeadsSettings/LostLeadsSettings";
+import FeedbackSettings from "./FeedbackSettings/FeedbackSettings";
 import PlansAndOffersSettings from "./PlansAndOffersSettings/PlansAndOffersSettings";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
@@ -115,6 +116,7 @@ const AdminSettings: React.FC = () => {
         <Tab label="Pre-Payment" className="tab" />
         <Tab label="Post-Payment" className="tab" />
         <Tab label="Lost-Leads" className="tab" />
+        <Tab label="Feedback" className="tab" />
         <Tab label="Plans & Offers" className="tab" />
       </Tabs>
 
@@ -126,6 +128,9 @@ const AdminSettings: React.FC = () => {
           <LostLeadsSettings branchId={selectedBranchId} />
         )}
         {tabValue === 3 && selectedBranchId !== null && (
+          <FeedbackSettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 4 && selectedBranchId !== null && (
           <PlansAndOffersSettings branchId={selectedBranchId} />
         )}
       </Box>

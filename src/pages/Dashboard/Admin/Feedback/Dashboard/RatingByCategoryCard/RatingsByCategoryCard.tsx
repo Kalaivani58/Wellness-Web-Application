@@ -42,7 +42,7 @@ const CustomXAxisTick = (props: any) => {
     const { x, y } = props;
     return (
         <g transform={`translate(${x},${y})`}>
-            <foreignObject x={-10} y={5} width={20} height={20}>
+            <foreignObject x={-7} y={-5} width={20} height={20}>
                 <StarIcon style={{ color: '#FFD700', fontSize: '1rem' }} />
             </foreignObject>
         </g>
@@ -107,8 +107,8 @@ const RatingsByCategoryCard = () => {
                         </Menu>
                     </Box>
                     <Box className="category-ratings-chart">
-                        <ResponsiveContainer width="100%" height={250}>
-                            <BarChart data={ratingsByCategoryData} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 40 }} barGap={3} barCategoryGap={"70%"}>
+                        <ResponsiveContainer width="100%" height={350}>
+                            <BarChart data={ratingsByCategoryData} layout="vertical" margin={{ top: 5, right: 20, left: 0, bottom: 40 }} barGap={3} barCategoryGap={"70%"}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={true} horizontal={false} />
                                 <XAxis
                                     type="number"

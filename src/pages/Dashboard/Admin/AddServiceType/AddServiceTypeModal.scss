@@ -1,0 +1,49 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+.add-service-type-modal-container {
+  @include flexBox($align-items: center, $justify-content: center);
+
+  .modal-content {
+    background: $mui-white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    width: 28rem;
+    @include flexBox($direction: column, $gap: 1.25rem);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    .modal-header {
+      @include flexBox($align-items: center, $justify-content: space-between);
+      width: 100%;
+      padding-bottom: 0.5rem;
+      
+
+      .MuiTypography-h6 {
+        font-weight: 600;
+      }
+    }
+
+    .or-divider {
+      text-align: center;
+      color: #171E2E;
+      font-weight: 600;
+    //   font-style: italic;
+    }
+
+    .modal-actions {
+      @include flexBox($justify-content: flex-end);
+      width: 100%;
+      padding-top: 0.5rem;
+
+      .add-button {
+        background: #2ead84;
+        color: $mui-white;
+        text-transform: none;
+        &:hover {
+          background-color: #279a75;
+        }
+      }
+    }
+  }
+}

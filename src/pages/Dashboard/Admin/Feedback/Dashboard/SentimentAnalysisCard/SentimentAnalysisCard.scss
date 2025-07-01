@@ -1,0 +1,111 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.sentiment-analysis-card {
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+    0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  height: 490px;
+
+  &.loading {
+    @include flexBox($align-items: center, $justify-content: center);
+    min-height: 300px;
+  }
+
+  .card-content {
+    padding: 0.75rem 1.25rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    @include flexBox($align-items: center);
+    font-weight: 600;
+    font-size: 1.1rem;
+
+    .icon-container {
+      @include flexBox($align-items: center, $justify-content: center);
+      display: inline-flex;
+      background-color: #e6f7f1;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.25rem;
+      padding: 0.2rem;
+      margin-right: 0.5rem;
+      border: 1px solid #eef0f2;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      .title-icon {
+        width: 100%;
+        height: 100%;
+        color: #6fd195;
+      }
+    }
+
+    .title-text {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+  }
+
+  .filter-controls {
+    @include flexBox(
+      $justify-content: flex-end,
+      $align-items: center,
+      $gap: 0.5rem
+    );
+    margin-bottom: 0.5rem;
+    margin-right: 1rem;
+
+    .filter-select {
+      .MuiOutlinedInput-root {
+        border-radius: 0.5rem;
+        height: 2rem;
+        width: 7rem;
+        font-size: 0.8rem;
+      }
+      .MuiSelect-select {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+    }
+  }
+
+  .menu-button {
+    padding: 0.25rem;
+  }
+
+  .radar-chart-container {
+    height: 280px;
+    flex-grow: 1;
+    position: relative;
+    min-height: 200px;
+    .recharts-polar-angle-axis-tick-value {
+      font-size: 0.75rem;
+    }
+  }
+
+  .bottom-legend {
+    @include flexBox(
+      $align-items: center,
+      $justify-content: center,
+      $gap: 0.5rem
+    );
+    flex-shrink: 0; // Add this to prevent the legend from shrinking
+    padding: 0.5rem 0; // Adjust padding for better spacing
+    margin-bottom: 3rem;
+    color: #6b7280;
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ffae4c;
+      border-radius: 4px;
+    }
+  }
+}

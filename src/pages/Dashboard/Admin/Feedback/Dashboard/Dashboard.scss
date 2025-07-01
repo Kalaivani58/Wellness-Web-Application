@@ -67,82 +67,82 @@
   //   }
   // }
 
-  .distribution-content {
-    display: flex;
-    align-items: center;
-    height: 120px;
-    .distribution-legend {
-      .legend-item {
-        @include flexBox($align-items: center, $gap: 0.5rem);
-        margin-bottom: 0.25rem;
-        .legend-dot {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-        }
-      }
-    }
-  }
+  // .distribution-content {
+  //   display: flex;
+  //   align-items: center;
+  //   height: 120px;
+  //   .distribution-legend {
+  //     .legend-item {
+  //       @include flexBox($align-items: center, $gap: 0.5rem);
+  //       margin-bottom: 0.25rem;
+  //       .legend-dot {
+  //         width: 10px;
+  //         height: 10px;
+  //         border-radius: 50%;
+  //       }
+  //     }
+  //   }
+  // }
 
-  .sentiment-card {
-    grid-column: span 2;
-  }
+  // .sentiment-card {
+  //   grid-column: span 2;
+  // }
 
-  .sentiment-breakdown {
-    margin-bottom: 1rem;
-    .sentiment-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.5rem;
-      .sentiment-name {
-        flex: 0 0 70px;
-      }
-      .sentiment-bar-container {
-        flex: 1;
-        height: 15px;
-        background-color: #f0f0f0;
-        border-radius: 15px;
-        overflow: hidden;
-      }
-      .sentiment-bar {
-        height: 100%;
-      }
-      .sentiment-value {
-        font-weight: 500;
-      }
-    }
-  }
+  // .sentiment-breakdown {
+  //   margin-bottom: 1rem;
+  //   .sentiment-item {
+  //     display: flex;
+  //     align-items: center;
+  //     gap: 1rem;
+  //     margin-bottom: 0.5rem;
+  //     .sentiment-name {
+  //       flex: 0 0 70px;
+  //     }
+  //     .sentiment-bar-container {
+  //       flex: 1;
+  //       height: 15px;
+  //       background-color: #f0f0f0;
+  //       border-radius: 15px;
+  //       overflow: hidden;
+  //     }
+  //     .sentiment-bar {
+  //       height: 100%;
+  //     }
+  //     .sentiment-value {
+  //       font-weight: 500;
+  //     }
+  //   }
+  // }
 
-  .survey-questions {
-    .questions-title {
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    .question-filters {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      .active-chip {
-        background-color: #2ead84 !important;
-        color: white !important;
-      }
-    }
-    .questions-list {
-      .question-item {
-        @include flexBox($justify-content: space-between, $align-items: center);
-        padding: 0.5rem;
-        border-bottom: 1px solid #f0f0f0;
-        &:last-child {
-          border-bottom: none;
-        }
-        .question-number {
-          font-weight: 600;
-          margin-right: 0.5rem;
-        }
-      }
-    }
-  }
+  // .survey-questions {
+  //   .questions-title {
+  //     font-weight: 600;
+  //     margin-bottom: 0.5rem;
+  //   }
+  //   .question-filters {
+  //     display: flex;
+  //     gap: 0.5rem;
+  //     margin-bottom: 1rem;
+  //     .active-chip {
+  //       background-color: #2ead84 !important;
+  //       color: white !important;
+  //     }
+  //   }
+  //   .questions-list {
+  //     .question-item {
+  //       @include flexBox($justify-content: space-between, $align-items: center);
+  //       padding: 0.5rem;
+  //       border-bottom: 1px solid #f0f0f0;
+  //       &:last-child {
+  //         border-bottom: none;
+  //       }
+  //       .question-number {
+  //         font-weight: 600;
+  //         margin-right: 0.5rem;
+  //       }
+  //     }
+  //   }
+  // }
 
   // .category-ratings-chart {
   //   .recharts-wrapper {
