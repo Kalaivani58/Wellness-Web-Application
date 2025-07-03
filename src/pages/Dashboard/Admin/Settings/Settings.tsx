@@ -22,7 +22,10 @@ interface Branch {
 }
 
 const AdminSettings: React.FC = () => {
-  const [tabValue, setTabValue] = useState(0);
+  const [tabValue, setTabValue] = useState(() => {
+    const savedTab = localStorage.getItem('settingsTab');
+    return savedTab !== null ? JSON.parse(savedTab) : 0;
+  });
   const [branches, setBranches] = useState<Branch[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<number | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -43,6 +46,10 @@ const AdminSettings: React.FC = () => {
   useEffect(() => {
     fetchBranches();
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem('settingsTab', JSON.stringify(tabValue));
+  }, [tabValue]);
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(

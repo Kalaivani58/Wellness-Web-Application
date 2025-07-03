@@ -2,171 +2,219 @@
 @use "../../../../../../styles/variables" as *;
 
 .feedback-builder-container {
-    padding: 1.5rem;
-    margin-top: 2rem;
-    background-color: #fff !important; 
-    border-radius: 0.5rem !important;
-    margin-bottom: 3rem;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  background-color: #fff !important;
+  border-radius: 0.5rem !important;
+  margin-bottom: 3rem;
 
-    .builder-title {
+  .builder-header {
+    @include flexBox(center, space-between);
+    margin-bottom: 0rem;
+  }
+
+  .builder-title {
+    font-weight: 600;
+    margin-bottom: 0rem;
+  }
+
+  .left-controls-section {
+    margin-top: 1.15rem;
+    @include flexBox($direction: column, $gap: 1rem);
+    .green-select .MuiOutlinedInput-notchedOutline {
+      border: none;
+    }
+    .green-select .MuiSelect-select {
+      background-color: #2ead84;
+      color: white;
+      border-radius: 0.5rem;
+    }
+    .green-select.Mui-disabled {
+      filter: blur(1px);
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .green-select .MuiSvgIcon-root {
+      color: white;
+    }
+    .purpose-field .MuiOutlinedInput-root {
+      background-color: #fff;
+    }
+    .question-counts {
+      @include flexBox(center, space-between);
+      padding: 0;
+    }
+    .control-item {
+      .MuiTypography-root {
         font-weight: 600;
-        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+    }
+    .count-display {
+      width: 50px;
+      background-color: #fff;
+      border-radius: 0.5rem;
+      border: 1.5px solid #d9d9d9;
+
+      &.MuiInputBase-root {
+        .MuiOutlinedInput-notchedOutline {
+          border: none;
+        }
+        .MuiSelect-select {
+          padding: 4px 14px;
+        }
+      }
+
+      &.static {
+        width: 50px;
+        padding: 4px 1px;
+        text-align: center;
+      }
+    }
+    .generate-btn {
+      background-color: #2ead84 !important;
+      color: white;
+      align-self: flex-end;
+      text-transform: none;
+    }
+  }
+
+  .questions-container {
+    margin-top: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    height: 100%;
+    overflow: hidden;
+  }
+  .questions-header,
+  .question-row {
+    @include flexBox(center);
+    padding: 0.5rem 1rem;
+  }
+  .questions-header {
+    font-weight: 600;
+    background-color: #2ead84;
+    color: white;
+    padding: 0.75rem 1rem;
+    .q-name-input {
+      flex: 3;
+
+      .q-name-input-props {
+        background-color: transparent;
+        color: white !important;
+        height: 35px;
+        padding: 0;
+
+        .MuiInputBase-input.Mui-disabled::placeholder {
+          color: white;
+          opacity: 1;
+          -webkit-text-fill-color: white;
+        }
+      }
+      .MuiOutlinedInput-notchedOutline {
+        border: none;
+      }
+    }
+  }
+  .question-row {
+    border-bottom: 1px solid #e9ecef;
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  .questions-list {
+    max-height: 378px;
+    overflow-y: auto;
+  }
+  .q-drag-handle {
+    color: #b0b0b0;
+    cursor: grab;
+    margin-right: 8px;
+    transform: rotate(90deg);
+  }
+  .q-name {
+    flex: 3;
+    padding-right: 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .q-actions {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .q-category {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .category-chip {
+    border: 1px solid #ced4da;
+    background-color: #fff;
+  }
+  .config-box {
+    border-radius: 0.5rem;
+    background-color: #fff;
+    height: 100%;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: none;
+    margin-top: 1rem;
+
+    .panel-title {
+      background-color: #2ead84;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .config-content {
+      @include flexBox($direction: column);
+      padding: 0;
     }
 
-    // Left controls section
-    .left-controls-section {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        .green-select .MuiOutlinedInput-notchedOutline {
-            border: none;
-        }
-        .green-select .MuiSelect-select {
-            background-color: #2ead84;
-            color: white;
-            border-radius: 4px;
-        }
-        .green-select.Mui-disabled {
-            filter: blur(1px);
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-        .green-select .MuiSvgIcon-root {
-            color: white;
-        }
-        .purpose-field .MuiOutlinedInput-root {
-            background-color: #fff;
-        }
-        .question-counts {
-            @include flexBox(center, space-between);
-            padding: 0; 
-        }
-        .count-display {
-            width: 50px;
-            background-color: #fff;
-            border-radius: 4px;
-            border: 1.5px solid #D9D9D9;
-            
-
-            &.MuiInputBase-root {
-                .MuiOutlinedInput-notchedOutline {
-                    border: none; // Hide the default outline
-                }
-                .MuiSelect-select {
-                    padding: 4px 14px; // Match TextField padding
-                }
-            }
-
-            // Style for the static number boxes
-            &.static {
-                width: 50px;
-                padding: 4px 1px;
-                text-align: center;
-            }
-        }
-        .generate-btn {
-            background-color: #2ead84 !important;
-            color: white;
-            align-self: flex-end; 
-            text-transform: none;
-        }
-    }
-
-    // Right questions list
-    .questions-container {
-        border: 1px solid #dee2e6;
-        border-radius: 0.5rem;
+    .config-select,
+    .lifespan-row {
+      .MuiOutlinedInput-notchedOutline {
+        border: none;
+      }
+      .MuiSelect-select {
+        padding: 1rem 1.5rem;
         background-color: #fff;
-        height: 100%;
-        overflow: hidden;
-    }
-    .questions-header, .question-row {
-        @include flexBox(center);
-        padding: 0.5rem 1rem;
-    }
-    .questions-header {
         font-weight: 600;
-        background-color: #2ead84;
-        color: white;
-        padding: 0.75rem 1rem;
-        .q-name-input {
-            flex: 3;
-            
-            .q-name-input-props {
-                background-color: transparent; // Make background transparent
-                color: white!important; // Make text white
-                height: 35px;
-                padding: 0;
-                
-                // Style the placeholder text to be white as well
-                .MuiInputBase-input.Mui-disabled::placeholder {
-                    color: white;
-                    opacity: 1;
-                    -webkit-text-fill-color: white; // Override disabled color
-                }
-            }
-            .MuiOutlinedInput-notchedOutline {
-                border: none;
-            }
-        }
+      }
+      &:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+      }
     }
-    .question-row {
-        border-bottom: 1px solid #e9ecef;
-        &:last-child {
-            border-bottom: none;
-        }
+    .lifespan-row {
+      @include flexBox(center, space-between);
+      padding: 0.8rem 1.5rem;
+      .MuiTypography-root {
+        font-weight: 600;
+      }
     }
-    .questions-list {
-        max-height: 378px;
-        overflow-y: auto;
+    .set-date-btn {
+      border-color: #ced4da;
+      color: #495057;
+      text-transform: none;
+      font-size: 0.8rem;
+      .MuiButton-endIcon {
+        margin-left: 12px;
+      }
     }
-    .q-drag-handle {
-        color: #b0b0b0;
-        cursor: grab;
-        margin-right: 8px;
-        transform: rotate(90deg);
-    }
-    .q-name { flex: 3; padding-right: 1rem; }
-    .q-actions { flex: 1; text-align: center; }
-    .q-category { flex: 1; text-align: center; }
-    .category-chip {
-        border: 1px solid #ced4da;
-        background-color: #fff;
-    }
+  }
 
-    // Bottom config boxes
-    .config-box {
-        border: 1px solid #dee2e6;
-        border-radius: 0.5rem;
-        background-color: #fff;
-        height: 100%;
-        overflow: hidden;
-        .panel-title {
-            background-color: #2ead84;
-            color: white;
-            padding: 0.75rem 1rem;
-            font-size: 1rem;
-            font-weight: 600;
-        }
-        .config-content {
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .lifespan-content {
-            flex-direction: row;
-        }
+  .send-action {
+    @include flexBox(center, flex-end);
+    margin-top: 1.5rem;
+    .send-btn {
+      background-color: #2ead84 !important;
+      color: white;
+      text-transform: none;
     }
-
-    // Final send button
-    .send-action {
-        @include flexBox(center, flex-end);
-        margin-top: 1.5rem;
-        .send-btn {
-            background-color: #2ead84 !important;
-            color: white;
-            text-transform: none;
-        }
-    }
+  }
 }

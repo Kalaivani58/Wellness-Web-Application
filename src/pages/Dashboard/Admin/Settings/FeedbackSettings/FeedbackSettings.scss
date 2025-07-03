@@ -2,24 +2,26 @@
 @use "../../../../../styles/variables" as *;
 
 .feedback-settings-container {
+  @include flexBox($direction: column);
   margin-top: 1.5rem;
   border-radius: 0.5rem !important;
   border: 1px solid #e0e0e0;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 
   .table-wrapper {
+    @include flexBox($direction: column);
     overflow: hidden;
     display: flex;
-    flex-direction: column;
+    border-radius: inherit;
+    margin: 1rem;
+    border: 1px solid #d9d9d9;
+    margin-bottom: 0rem;
   }
 
-  // Common grid layout for header and rows
   .table-header,
   .table-row {
     display: grid;
-    grid-template-columns: 2.5fr 1fr 1.5fr 1.5fr 1.5fr; // 5-column grid
+    grid-template-columns: 2.5fr 1fr 1.5fr 1.5fr 1.5fr;
     gap: 1rem;
     align-items: center;
     padding: 0 1.5rem;
@@ -40,15 +42,15 @@
       text-align: center;
     }
 
-   .header-button {
+    .header-button {
       background-color: #fff !important;
       color: #333 !important;
       box-shadow: none !important;
       text-transform: none;
       font-size: 0.8rem;
       border-radius: 0.25rem;
-      
-      width: 100%; // Make button fill its grid cell
+      font-weight: 600;
+      width: 100%;
     }
   }
 
@@ -72,6 +74,9 @@
   .on-off {
     justify-self: center;
   }
+  .MuiTypography-root {
+    font-weight: 600;
+  }
 
   .role-select {
     width: 100%;
@@ -85,8 +90,6 @@
     @include flexBox($justify-content: flex-end);
     padding: 1rem 1.5rem;
     background-color: #fff;
-    border-top: 1px solid #e0e0e0;
-
     .MuiButton-root {
       background-color: #2ead84 !important;
       text-transform: none;

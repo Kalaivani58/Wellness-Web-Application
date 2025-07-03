@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
     Box,
     Typography,
@@ -8,13 +8,13 @@ import {
     FormControl,
     Button,
     Paper,
-    SelectChangeEvent
 } from "@mui/material";
 import AddIcon from '@mui/icons-material/Add';
 import "./FeedbackSettings.scss";
 import AddServiceTypeModal from "../../AddServiceType/AddServiceTypeModal";
 import FeedbackConsole from "./FeedbackConsole/FeedbackConsole";
 import FeedbackBuilder from "./FeedbackBuilder/FeedbackBuilder";
+import FeedbackThresholdCard from "./FeedbackThresholdCard/FeedbackThresholdCard";
 
 interface ServiceSetting {
     id: number;
@@ -44,7 +44,20 @@ const roleOptions = [
 const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     const [settings, setSettings] = useState<ServiceSetting[]>(initialServiceSettings);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isBuilderVisible, setIsBuilderVisible] = useState(false);
+    const [editingFeedbackId, setEditingFeedbackId] = useState<number | null>(null);
+    const builderRef = useRef<HTMLDivElement>(null);
+
+    const handleEdit = (id: number) => {
+        setEditingFeedbackId(id);
+        setTimeout(() => {
+            builderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    };
+
+    const handleEditComplete = () => {
+        setEditingFeedbackId(null);
+    };
+
     const handleSwitchChange = (id: number) => {
         setSettings(
             settings.map((item) =>
@@ -62,26 +75,25 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     };
     const handleAddService = (newService: { name: string }) => {
         const newSetting: ServiceSetting = {
-            id: settings.length + 1, // Simple ID generation for mock data
+            id: settings.length + 1,
             name: newService.name,
             enabled: true,
-            service: 'center_manager', // Default value
-            employee: 'center_manager', // Default value
-            sentiment: 'center_manager', // Default value
+            service: 'center_manager',
+            employee: 'center_manager',
+            sentiment: 'center_manager',
         };
         setSettings([...settings, newSetting]);
     };
 
     return (
         <>
-            <Paper className="feedback-settings-container" elevation={0}>
+            <Paper className="feedback-settings-container" elevation={10}>
                 <AddServiceTypeModal
                     open={isModalOpen}
                     onClose={() => setIsModalOpen(false)}
                     onAdd={handleAddService}
                 />
                 <Box className="table-wrapper">
-                    {/* HEADER */}
                     <Box className="table-header">
                         <Typography className="header-cell service-type">Service Type</Typography>
                         <Typography className="header-cell on-off">Action Status</Typography>
@@ -89,8 +101,6 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                         <Button variant="contained" className="header-button" disabled>Employee</Button>
                         <Button variant="contained" className="header-button" disabled>Sentiment</Button>
                     </Box>
-
-                    {/* BODY */}
                     <Box className="table-body">
                         {settings.map((item) => (
                             <Box key={item.id} className="table-row">
@@ -129,7 +139,6 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                     </Box>
                 </Box>
 
-                {/* FOOTER */}
                 <Box className="table-footer">
                     <Button variant="contained" endIcon={<AddIcon />} onClick={() => setIsModalOpen(true)}>
                         Add
@@ -137,9 +146,14 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 </Box>
             </Paper>
 
-            <FeedbackConsole onBuildClick={() => setIsBuilderVisible(true)} />
+            <FeedbackConsole onEdit={handleEdit} />
 
-            {isBuilderVisible && <FeedbackBuilder />}
+            <FeedbackBuilder
+                ref={builderRef}
+                feedbackId={editingFeedbackId}
+                onEditComplete={handleEditComplete}
+            />
+            <FeedbackThresholdCard />
         </>
     );
 };

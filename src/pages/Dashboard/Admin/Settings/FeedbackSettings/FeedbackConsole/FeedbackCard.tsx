@@ -16,9 +16,11 @@ interface Feedback {
 
 interface FeedbackCardProps {
     feedback: Feedback;
+    onEdit: (id: number) => void;
+    onDelete: (id: number) => void;
 }
 
-const FeedbackCard: React.FC<FeedbackCardProps> = ({ feedback }) => {
+const FeedbackCard: React.FC<FeedbackCardProps> = ({ feedback, onEdit, onDelete }) => {
     const details = [
         { label: 'Created On', value: feedback.createdOn },
         { label: 'Schedule', value: feedback.schedule },
@@ -42,10 +44,10 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({ feedback }) => {
             </Box>
             <Box className="card-actions">
                 <Box className="action-group-left">
-                    <Button variant="contained" startIcon={<Edit />} className="edit-btn">
+                    <Button variant="contained" startIcon={<Edit />} className="edit-btn" onClick={() => onEdit(feedback.id)}>
                         Edit
                     </Button>
-                    <Button variant="outlined" startIcon={<Delete />} className="delete-btn">
+                    <Button variant="outlined" startIcon={<Delete />} className="delete-btn" onClick={() => onDelete(feedback.id)}>
                         Delete
                     </Button>
                     <Button variant="outlined" startIcon={<Visibility />} className="preview-btn">
