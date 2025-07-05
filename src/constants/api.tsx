@@ -176,3 +176,9 @@ export const ENGAGEMENT_METRICS_API = `${BASE_URL}/post-payment/metrics/engageme
 export const PERSONAL_TRAINING_METRICS_API = `${BASE_URL}/post-payment/metrics/pt-key-metrics`;
 
 export const GYM_FOOTFALL_HEATMAP_API = `${BASE_URL}/post-payment/metrics/attendance-heatmap`;
+
+export const POST_PAYMENT_MEMBERS_LIST_API = `${BASE_URL}/post-payment/members/list`;
+
+export const getPaymentHistoryApi = (userId: string) => {
+  return `${BASE_URL}/post-payment/members/${userId}/payment-history`;
+};

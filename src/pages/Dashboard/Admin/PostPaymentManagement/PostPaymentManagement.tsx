@@ -45,6 +45,20 @@ import PaymentHistoryModal from "./TableModals/PaymentHistoryModal";
 import MembershipDetailsModal from "./TableModals/MembershipDetailsModal";
 import PTDetailsModal from "./TableModals/PTDetailsModal";
 
+interface PostPaymentMember {
+  memberName: string;
+  memberId: string;
+  membershipStart: string;
+  membershipEnd: string;
+  membershipType: string;
+  membershipRenewalStatus: 'Yes' | 'No' | '--';
+  ptTaken: 'Yes' | 'No' | '--';
+  ptRenewalStatus: 'Yes' | 'No' | '--';
+  payment: string;
+  // Add a placeholder for avatar if not in API response
+  avatarUrl?: string;
+}
+
 interface FunnelStage {
   id: number;
   name: string;
@@ -185,6 +199,8 @@ interface PTCancellationRateData {
 }
 
 const PostPaymentManagement = () => {
+  const [members, setMembers] = useState<PostPaymentMember[]>([]);
+  const [totalMembers, setTotalMembers] = useState<number>(0);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [totalCustomers, setTotalCustomers] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -254,58 +270,96 @@ const PostPaymentManagement = () => {
     setAlertSeverity(severity);
   };
 
-  const mockCustomers: CustomerTableRow[] = [
-    {
-      id: "848392",
-      appDownloaded: false,
-      whatsappNumber: "+1234567890", // Example number
-      avatarUrl: "https://example.com/avatars/nithish.png", // Placeholder
-      memberName: "Nithish",
-      status: 'active',
-      memberId: "848392",
-      membershipStartDate: "2025-04-16",
-      membershipEndDate: "2025-10-16",
-      membershipType: "6 Month",
-      isMembershipRenewable: true,
-      hasPersonalTraining: true,
-      isPTRenewable: true,
-    },
-    {
-      id: "848393",
-      appDownloaded: false,
-      whatsappNumber: "+0987654321", // Example number
-      avatarUrl: "https://example.com/avatars/kalaivani.png", // Placeholder
-      memberName: "Kalaivani",
-      status: 'inactive',
-      memberId: "848393",
-      membershipStartDate: "2025-04-16",
-      membershipEndDate: "2025-10-16",
-      membershipType: "3 Month",
-      isMembershipRenewable: false,
-      hasPersonalTraining: false, // Assuming "--" means no PT taken
-      isPTRenewable: false,     // Assuming "--" means not applicable or no
-    },
-    {
-      id: "848394",
-      appDownloaded: false,
-      whatsappNumber: "+1122334455", // Example number
-      avatarUrl: "https://example.com/avatars/another.png", // Placeholder
-      memberName: "Priya Dharshan",
-      status: 'active',
-      memberId: "848394",
-      membershipStartDate: "2025-05-07",
-      membershipEndDate: "2025-11-01",
-      membershipType: "1 Year",
-      isMembershipRenewable: true,
-      hasPersonalTraining: true,
-      isPTRenewable: true,
-    },
-  ];
+  const fetchMembers = () => {
+    const branchId = selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null;
+    if (!branchId) {
+      setMembers([]);
+      setTotalMembers(0);
+      return;
+    }
+
+    const url = `${API.POST_PAYMENT_MEMBERS_LIST_API}?branchId=${branchId}`;
+    apiGet(url)
+      .then((response) => {
+        if (response?.status?.code === 1000) {
+          const apiMembers = response.data.members || [];
+          // Add a placeholder avatar for display purposes
+          const membersWithAvatars = apiMembers.map((member: PostPaymentMember) => ({
+            ...member,
+            avatarUrl: `https://i.pravatar.cc/150?u=${member.memberId}`
+          }));
+          setMembers(membersWithAvatars);
+          setTotalMembers(response.data.total || apiMembers.length);
+        } else {
+          showAlert(response?.status?.message || "Failed to fetch members", "error");
+          setMembers([]);
+          setTotalMembers(0);
+        }
+      })
+      .catch((error) => {
+        showAlert("An error occurred while fetching members.", "error");
+        setMembers([]);
+        setTotalMembers(0);
+      });
+  };
+
+  // const mockCustomers: CustomerTableRow[] = [
+  //   {
+  //     id: "848392",
+  //     appDownloaded: false,
+  //     whatsappNumber: "+1234567890", // Example number
+  //     avatarUrl: "https://example.com/avatars/nithish.png", // Placeholder
+  //     memberName: "Nithish",
+  //     status: 'active',
+  //     memberId: "848392",
+  //     membershipStartDate: "2025-04-16",
+  //     membershipEndDate: "2025-10-16",
+  //     membershipType: "6 Month",
+  //     isMembershipRenewable: true,
+  //     hasPersonalTraining: true,
+  //     isPTRenewable: true,
+  //   },
+  //   {
+  //     id: "848393",
+  //     appDownloaded: false,
+  //     whatsappNumber: "+0987654321", // Example number
+  //     avatarUrl: "https://example.com/avatars/kalaivani.png", // Placeholder
+  //     memberName: "Kalaivani",
+  //     status: 'inactive',
+  //     memberId: "848393",
+  //     membershipStartDate: "2025-04-16",
+  //     membershipEndDate: "2025-10-16",
+  //     membershipType: "3 Month",
+  //     isMembershipRenewable: false,
+  //     hasPersonalTraining: false, // Assuming "--" means no PT taken
+  //     isPTRenewable: false,     // Assuming "--" means not applicable or no
+  //   },
+  //   {
+  //     id: "848394",
+  //     appDownloaded: false,
+  //     whatsappNumber: "+1122334455", // Example number
+  //     avatarUrl: "https://example.com/avatars/another.png", // Placeholder
+  //     memberName: "Priya Dharshan",
+  //     status: 'active',
+  //     memberId: "848394",
+  //     membershipStartDate: "2025-05-07",
+  //     membershipEndDate: "2025-11-01",
+  //     membershipType: "1 Year",
+  //     isMembershipRenewable: true,
+  //     hasPersonalTraining: true,
+  //     isPTRenewable: true,
+  //   },
+  // ];
+
+  useEffect(() => {
+    if (selectedFilters.branch.length > 0) {
+      fetchMembers();
+    }
+  }, [selectedFilters.branch, refreshData]);
 
   const handleWhatsAppClick = (whatsappNumber: string | undefined) => {
     if (whatsappNumber) {
       // Logic to open WhatsApp chat, e.g., window.open(`https://wa.me/${whatsappNumber}`, '_blank');
-      console.log(`Initiate WhatsApp chat with: ${whatsappNumber}`);
       showAlert(`Opening WhatsApp for ${whatsappNumber}`, "info");
     }
   };
@@ -407,40 +461,56 @@ const PostPaymentManagement = () => {
     }
   };
 
-  const handleViewPaymentInfo = (customerId: string) => {
-    const customer = mockCustomers.find(c => c.id === customerId);
-    if (customer) {
+  const handleViewPaymentInfo = (member: PostPaymentMember) => {
+    const customerDetailsForModal: PaymentModalCustomerDetails = {
+      name: member.memberName,
+      avatarUrl: member.avatarUrl,
+      memberType: member.membershipType,
+      branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+    };
 
-      const customerDetailsForModal: PaymentModalCustomerDetails = {
-        name: customer.memberName,
-        avatarUrl: customer.avatarUrl,
-        memberType: "Standard Member",
-        branchName: "Vadavalli"
-      };
-
-      const historyForCustomer: PaymentHistoryEntry[] = [
-        { id: '1', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
-        { id: '2', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-        { id: '3', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-        { id: '4', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-        { id: '5', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-        { id: '6', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
-        { id: '7', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-        { id: '8', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-        { id: '9', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-        { id: '10', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-      ];
-
-      setPaymentModalData({
-        customerDetails: customerDetailsForModal,
-        paymentHistory: historyForCustomer
-      });
-      setSelectedPaymentCustomerId(customerId);
-      setIsPaymentModalOpen(true);
-    } else {
-      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
-    }
+    setPaymentModalData({
+      customerDetails: customerDetailsForModal,
+      paymentHistory: [] // The modal will fetch this itself
+    });
+    setSelectedPaymentCustomerId(member.memberId); // Pass the ID to the modal
+    setIsPaymentModalOpen(true);
   };
+
+  // const handleViewPaymentInfo = (customerId: string) => {
+  //   const customer = mockCustomers.find(c => c.id === customerId);
+  //   if (customer) {
+
+  //     const customerDetailsForModal: PaymentModalCustomerDetails = {
+  //       name: customer.memberName,
+  //       avatarUrl: customer.avatarUrl,
+  //       memberType: "Standard Member",
+  //       branchName: "Vadavalli"
+  //     };
+
+  //     const historyForCustomer: PaymentHistoryEntry[] = [
+  //       { id: '1', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
+  //       { id: '2', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+  //       { id: '3', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+  //       { id: '4', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+  //       { id: '5', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+  //       { id: '6', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
+  //       { id: '7', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+  //       { id: '8', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+  //       { id: '9', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
+  //       { id: '10', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
+  //     ];
+
+  //     setPaymentModalData({
+  //       customerDetails: customerDetailsForModal,
+  //       paymentHistory: historyForCustomer
+  //     });
+  //     setSelectedPaymentCustomerId(customerId);
+  //     setIsPaymentModalOpen(true);
+  //   } else {
+  //     showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+  //   }
+  // };
   const formatDateRange = (startDateStr: string, endDateStr: string) => {
     const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
     const startDate = new Date(startDateStr).toLocaleDateString('en-GB', options);
@@ -890,111 +960,75 @@ const PostPaymentManagement = () => {
             </TableHead>
 
             <TableBody>
-              {mockCustomers
-                .filter(customer => activityStatusFilter === 'all' || customer.status === activityStatusFilter)
-                .length > 0 ? (
-                mockCustomers
-                  .filter(customer => activityStatusFilter === 'all' || customer.status === activityStatusFilter)
-                  .map((customer) => (
-                    <TableRow key={customer.id} hover>
-                      <TableCell className="indicator-cell">
-                        <Tooltip
-                          placement="top"
-                          title={
-                            customer.appDownloaded
-                              ? "App downloaded"
-                              : "App not downloaded"
-                          }
-                          arrow
-                        >
-                          {customer.appDownloaded ? (
-                            <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
-                          ) : (
-                            <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
-                          )}
-                        </Tooltip>
-                      </TableCell>
-                      <TableCell className="indicator-cell">
-                        <Tooltip
-                          placement="top"
-                          title={
-                            customer.appDownloaded
-                              ? "App downloaded"
-                              : "App not downloaded"
-                          }
-                          arrow
-                        >
-                          {customer.appDownloaded ? (
-                            <input type="radio" />
-                          ) : (
-                            <WhatsApp
-                              sx={{
-                                color: "green",
-                                fontSize: "0.9rem",
-                                margin: "3px 3px 0px 5px",
-                              }}
-                            />
-                          )}
-                        </Tooltip>
-                      </TableCell>
-                      <TableCell className="column-value" align="left">
-                        <Box className="member-name-cell-box">
-                          <Box className="avatar-container">
-                            <Avatar src={customer.avatarUrl} className="member-avatar" />
-                            <Tooltip title={customer.status === 'active' ? 'Active' : 'Inactive'} arrow>
-                              <Box
-                                className="status-dot"
-                                sx={{
-                                  backgroundColor: customer.status === 'active' ? '#4caf50' : '#f44336',
-                                }}
-                              />
-                            </Tooltip>
-                          </Box>
-                          <Typography variant="body2" className="member-name-text">
-                            {customer.memberName}
-                          </Typography>
-                        </Box>
-                      </TableCell>
-                      <TableCell className="column-value" align="left">{customer.memberId}</TableCell>
-                      <TableCell className="column-value" align="center">
-                        {formatDateRange(customer.membershipStartDate, customer.membershipEndDate)}
-                      </TableCell>
-                      <TableCell className="column-value" align="left">{customer.membershipType}</TableCell>
-                      <TableCell className="column-value" align="center">
-                        <Button variant="text" size="small" onClick={() => handleViewMembershipDetails(customer.id)} className="table-action-button">
+              {members.length > 0 ? (
+                members.map((member) => (
+                  <TableRow key={member.memberId} hover>
+                    <TableCell className="indicator-cell">
+                      <Tooltip
+                        placement="top"
+                        title={"App status unknown"}
+                        arrow
+                      >
+                        <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
+                      </Tooltip>
+                    </TableCell>
+                    <TableCell className="indicator-cell">
+                      <Tooltip
+                        placement="top"
+                        title={"WhatsApp available"}
+                        arrow
+                      >
+                        <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
+                      </Tooltip>
+                    </TableCell>
+                    <TableCell className="column-value" align="left">
+                      <Box className="member-name-cell-box">
+                        <Avatar src={member.avatarUrl} sx={{ width: 32, height: 32, mr: 1.5 }} />
+                        <Typography variant="body2" className="member-name-text">
+                          {member.memberName}
+                        </Typography>
+                      </Box>
+                    </TableCell>
+                    <TableCell className="column-value" align="left">{member.memberId}</TableCell>
+                    <TableCell className="column-value" align="center">
+                      {formatDateRange(member.membershipStart, member.membershipEnd)}
+                    </TableCell>
+                    <TableCell className="column-value" align="left">{member.membershipType}</TableCell>
+                    <TableCell className="column-value" align="center">
+                      <Button variant="text" size="small" onClick={() => handleViewMembershipDetails(member.memberId)} className="table-action-button">
+                        View
+                      </Button>
+                    </TableCell>
+                    <TableCell className="column-value-status" align="center">
+                      <Typography variant="body2" className="status-text" sx={{ color: member.membershipRenewalStatus === 'Yes' ? '#00FC0D' : '#FF5A5F' }}>
+                        {member.membershipRenewalStatus}
+                      </Typography>
+                    </TableCell>
+                    <TableCell className="column-value" align="center">
+                      {member.ptTaken === 'Yes' ? (
+                        <Button variant="text" size="small" onClick={() => handleViewPTDetails(member.memberId)} className="table-action-button">
                           View
                         </Button>
-                      </TableCell>
-                      <TableCell className="column-value-status" align="center">
-                        <Typography variant="body2" className="status-text" sx={{ color: customer.isMembershipRenewable ? '#00FC0D' : '#FF5A5F' }}>
-                          {customer.isMembershipRenewable ? 'Yes' : 'No'}
-                        </Typography>
-                      </TableCell>
-                      <TableCell className="column-value" align="center">
-                        {customer.hasPersonalTraining ? (
-                          <Button variant="text" size="small" onClick={() => handleViewPTDetails(customer.id)} className="table-action-button">
-                            View
-                          </Button>
-                        ) : (
-                          <Typography variant="body2" className="status-text-neutral">--</Typography>
-                        )}
-                      </TableCell>
-                      <TableCell className="column-value-status" align="center">
-                        <Typography variant="body2" className="status-text" sx={{ color: customer.isPTRenewable ? '#00FC0D' : '#FF5A5F' }}>
-                          {customer.isPTRenewable ? 'Yes' : 'No'}
-                        </Typography>
-                      </TableCell>
-                      <TableCell className="column-value" align="center">
-                        <Button variant="text" size="small" onClick={() => handleViewPaymentInfo(customer.id)} className="table-action-button">
-                          Details
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))
+                      ) : (
+                        <Typography variant="body2" className="status-text-neutral">{member.ptTaken}</Typography>
+                      )}
+                    </TableCell>
+                    <TableCell className="column-value-status" align="center">
+                      <Typography variant="body2" className="status-text" sx={{ color: member.ptRenewalStatus === 'Yes' ? '#00FC0D' : '#FF5A5F' }}>
+                        {member.ptRenewalStatus}
+                      </Typography>
+                    </TableCell>
+                    <TableCell className="column-value" align="center">
+                      <Button variant="text" size="small" onClick={() => handleViewPaymentInfo(member)} className="table-action-button">
+                        {member.payment}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={10} align="center">
-                    No mock customer data found.
+                  <TableCell colSpan={11} align="center">
+                    No members found for the selected branch.
                   </TableCell>
                 </TableRow>
               )}
@@ -1067,9 +1101,10 @@ const PostPaymentManagement = () => {
           onClose={() => {
             setIsPaymentModalOpen(false);
             setPaymentModalData(null);
+            setSelectedPaymentCustomerId(null);
           }}
           customerDetails={paymentModalData.customerDetails}
-          paymentHistory={paymentModalData.paymentHistory}
+          userId={selectedPaymentCustomerId}
         />
       )}
 

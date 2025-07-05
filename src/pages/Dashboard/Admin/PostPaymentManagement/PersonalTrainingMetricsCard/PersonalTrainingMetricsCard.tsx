@@ -223,7 +223,6 @@ const PersonalTrainingMetricsCard: React.FC<PersonalTrainingMetricsCardProps> = 
         }
       })
       .catch(error => {
-        console.error("Error fetching PT metrics:", error);
         showAlert("An error occurred while fetching PT metrics.", "error");
         setPTData(getInitialPTData());
         setOverallMetrics(getInitialOverallMetrics());
