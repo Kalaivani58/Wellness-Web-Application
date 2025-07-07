@@ -14,6 +14,8 @@ import StarIcon from "@mui/icons-material/Star";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./RatingDistributionCard.scss";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
 interface RatingData {
     name: string;
@@ -21,14 +23,7 @@ interface RatingData {
     color: string;
 }
 
-const ratingDistributionData: RatingData[] = [
-    { name: "Events", value: 80, color: "#3A86FF" },
-    { name: "Competition", value: 120, color: "#FFAE4C" },
-    { name: "Classes", value: 190, color: "#00C70A" },
-    { name: "PT Session", value: 110, color: "#FF5A5F" },
-];
 const lightenColor = (color: string, percent: number) => {
-    // Simple lighten function for hex colors
     const num = parseInt(color.replace("#", ""), 16);
     const amt = Math.round(2.55 * percent);
     const R = (num >> 16) + amt;
@@ -46,17 +41,75 @@ const lightenColor = (color: string, percent: number) => {
             .slice(1)
     );
 };
+
 const RatingDistributionCard = () => {
+    const [ratingDistributionData, setRatingDistributionData] = useState<RatingData[]>([]);
+    const [dataWithRadius, setDataWithRadius] = useState<
+        { name: string; value: number; color: string; outerRadius: number }[]
+    >([]);
+    const [totalValue, setTotalValue] = useState(0);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
-    const [alertSeverity, setAlertSeverity] = useState<
-        "error" | "warning" | "info" | "success"
-    >("error");
+    const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
     const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
     const chartRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const fetchRatingDistribution = async () => {
+            try {
+                setLoading(true);
+                const response = await apiGet(API.GET_RATING_DISTRIBUTION_API); // API call
+                console.log("Rating Distribution API Response:", response);
+
+                if (Array.isArray(response?.data)) {
+                    const newData: RatingData[] = response.data;
+                    setRatingDistributionData(newData);
+
+                
+                    const MIN_RADIUS = 60;
+                    const MAX_RADIUS = 80;
+                    const values = newData.map(d => d.value);
+                    const minValue = Math.min(...values);
+                    const maxValue = Math.max(...values);
+                    const calculatedData = newData.map(entry => {
+                        const valueRange = maxValue - minValue;
+                        const radiusRange = MAX_RADIUS - MIN_RADIUS;
+                        const outerRadius =
+                            valueRange === 0
+                                ? MIN_RADIUS
+                                : MIN_RADIUS + ((entry.value - minValue) / valueRange) * radiusRange;
+                        return { ...entry, outerRadius };
+                    });
+
+                    setDataWithRadius(calculatedData);
+                    setTotalValue(newData.reduce((sum, entry) => sum + entry.value, 0));
+                } else {
+                    showAlert("Invalid response format for rating distribution", "error");
+                    setRatingDistributionData([]);
+                }
+            } catch (error) {
+                console.error("Error fetching rating distribution:", error);
+                showAlert("Failed to fetch rating distribution", "error");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchRatingDistribution();
+    }, []);
+
+    const showAlert = (
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    };
+
     useEffect(() => {
         const handleClick = (e: MouseEvent) => {
             if (
@@ -72,22 +125,7 @@ const RatingDistributionCard = () => {
         }
         return () => document.removeEventListener("mousedown", handleClick);
     }, [selectedIndex]);
-    const MIN_RADIUS = 60;
-    const MAX_RADIUS = 80;
-    const values = ratingDistributionData.map(d => d.value);
-    const minValue = Math.min(...values);
-    const maxValue = Math.max(...values);
 
-    const dataWithRadius = ratingDistributionData.map(entry => {
-        const valueRange = maxValue - minValue;
-        const radiusRange = MAX_RADIUS - MIN_RADIUS;
-        const outerRadius = valueRange === 0
-            ? MIN_RADIUS
-            : MIN_RADIUS + ((entry.value - minValue) / valueRange) * radiusRange;
-
-        return { ...entry, outerRadius };
-    });
-    const totalValue = ratingDistributionData.reduce((sum, entry) => sum + entry.value, 0);
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
     };
@@ -95,7 +133,9 @@ const RatingDistributionCard = () => {
     const handleMenuClose = () => {
         setAnchorEl(null);
     };
+
     const getAverage = (value: number) => Math.max(1, Math.round(value / 40));
+
     if (loading) {
         return (
             <Card className="metric-card3 rating-distribution-card loading">
@@ -103,6 +143,7 @@ const RatingDistributionCard = () => {
             </Card>
         );
     }
+
     return (
         <>
             <CustomAlert
@@ -140,11 +181,12 @@ const RatingDistributionCard = () => {
                     <Box className="distribution-content">
                         <Box className="chart-container" ref={chartRef}>
                             <ResponsiveContainer width="100%" height="100%">
-                                <PieChart onClick={() => {
-                                    // Close tooltip if the empty chart area is clicked
-                                    setSelectedIndex(null);
-                                    setTooltipPos(null);
-                                }}>
+                                <PieChart
+                                    onClick={() => {
+                                        setSelectedIndex(null);
+                                        setTooltipPos(null);
+                                    }}
+                                >
                                     {(() => {
                                         let cumulativeAngle = 0;
                                         return dataWithRadius.map((entry, index) => {
@@ -180,7 +222,6 @@ const RatingDistributionCard = () => {
                                                             setSelectedIndex(null);
                                                             setTooltipPos(null);
                                                         } else {
-                                                            // Otherwise, select the new segment.
                                                             const chartBox = chartRef.current?.getBoundingClientRect();
                                                             setSelectedIndex(index);
                                                             setTooltipPos(
@@ -211,7 +252,6 @@ const RatingDistributionCard = () => {
                                         position: "absolute",
                                         left: tooltipPos.x,
                                         top: tooltipPos.y,
-                                        // boxShadow: "0 2px 12px rgba(0,0,0,0.12)",
                                         borderRadius: "12px",
                                         padding: "12px 16px",
                                         zIndex: 10,
@@ -220,12 +260,15 @@ const RatingDistributionCard = () => {
                                     }}
                                 >
                                     <Typography fontWeight={600} fontSize={15}>
-                                        Rating : <span style={{ color: "#111" }}>{ratingDistributionData[selectedIndex].value}</span>
+                                        Rating :{" "}
+                                        <span style={{ color: "#111" }}>
+                                            {ratingDistributionData[selectedIndex]?.value || 0}
+                                        </span>
                                     </Typography>
                                     <Typography fontWeight={500} fontSize={15}>
                                         Average :{" "}
                                         <span style={{ color: "#111" }}>
-                                            {getAverage(ratingDistributionData[selectedIndex].value)}{" "}
+                                            {getAverage(ratingDistributionData[selectedIndex]?.value || 0)}{" "}
                                             <StarIcon sx={{ fontSize: 16, color: "#FFAE4C", mb: "-2px" }} />
                                         </span>
                                     </Typography>

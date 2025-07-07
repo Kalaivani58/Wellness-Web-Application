@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
     Box,
     Typography,
@@ -23,14 +23,15 @@ import {
 } from "recharts";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./RatingsByCategoryCard.scss";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
-// Updated data and colors to match the design
-const ratingsByCategoryData = [
-    { name: 'PT Session', Service: 4.8, Employee: 3.8, Sentiment: 3.5 },
-    { name: 'Classes', Service: 2.5, Employee: 4.2, Sentiment: 2.8 },
-    { name: 'Competition', Service: 3.2, Employee: 3.5, Sentiment: 3.4 },
-    { name: 'Events', Service: 2.8, Employee: 4.9, Sentiment: 3.7 },
-];
+interface RatingCategoryData {
+    name: string;
+    Service: number;
+    Employee: number;
+    Sentiment: number;
+}
 
 const categoryColors = {
     Service: '#7086FD',
@@ -50,11 +51,57 @@ const CustomXAxisTick = (props: any) => {
 };
 
 const RatingsByCategoryCard = () => {
+    const [ratingsByCategoryData, setRatingsByCategoryData] = useState<RatingCategoryData[]>([
+        { name: 'PT Session', Service: 0, Employee: 0, Sentiment: 0 },
+        { name: 'Classes', Service: 0, Employee: 0, Sentiment: 0 },
+        { name: 'Competition', Service: 0, Employee: 0, Sentiment: 0 },
+        { name: 'Events', Service: 0, Employee: 0, Sentiment: 0 },
+    ]);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
+
+    useEffect(() => {
+        const fetchRatingsByCategory = async () => {
+            try {
+                setLoading(true);
+           const response = await apiGet(API.GET_CATEGORY_WISE_API, { params: { month, year } });
+
+
+                console.log("Category-wise Ratings API Response:", response);
+
+                if (Array.isArray(response?.data)) {
+                    setRatingsByCategoryData(response.data);
+                } else {
+                    showAlert("Invalid response format from API", "error");
+                    setRatingsByCategoryData([
+                        { name: 'PT Session', Service: 0, Employee: 0, Sentiment: 0 },
+                        { name: 'Classes', Service: 0, Employee: 0, Sentiment: 0 },
+                        { name: 'Competition', Service: 0, Employee: 0, Sentiment: 0 },
+                        { name: 'Events', Service: 0, Employee: 0, Sentiment: 0 },
+                    ]);
+                }
+            } catch (error) {
+                console.error("Error fetching category-wise ratings:", error);
+                showAlert("Failed to fetch ratings by category", "error");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchRatingsByCategory();
+    }, []);
+
+    const showAlert = (
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    };
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);

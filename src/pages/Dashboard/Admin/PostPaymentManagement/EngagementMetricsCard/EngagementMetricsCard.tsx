@@ -39,6 +39,7 @@ interface EngagementDataType {
 interface EngagementMetricsCardProps {
   refreshData: boolean;
   setRefreshData: (value: boolean) => void;
+  branchId?: number | null;
 }
 const getInitialData = (): EngagementDataType => ({
   totalClients: 0,
@@ -48,7 +49,7 @@ const getInitialData = (): EngagementDataType => ({
   participationRate: 0,
   penetrationRate: 0,
 });
-const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData }) => {
+const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData,branchId }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -145,7 +146,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
 
   useEffect(() => {
     fetchEngagementData();
-  }, [fetchEngagementData]);
+  }, [fetchEngagementData,branchId]);
 
   useEffect(() => {
     if (refreshData) {

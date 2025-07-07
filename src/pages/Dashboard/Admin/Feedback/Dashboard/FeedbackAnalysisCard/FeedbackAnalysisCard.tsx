@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
     Box,
     Typography,
@@ -16,16 +16,16 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackAnalysisCard.scss";
-
-const feedbackAnalysisData = [
-    { name: "Positive", value: 250, color: "#00C70A" },
-    { name: "Negative", value: 150, color: "#FF5A5F" },
-    { name: "Neutral", value: 100, color: "#FFAE4C" },
-];
-
-const totalFeedback = feedbackAnalysisData.reduce((sum, item) => sum + item.value, 0);
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
 const FeedbackAnalysisCard = () => {
+    const [feedbackAnalysisData, setFeedbackAnalysisData] = useState([
+        { name: "Positive", value: 0, color: "#00C70A" },
+        { name: "Negative", value: 0, color: "#FF5A5F" },
+        { name: "Neutral", value: 0, color: "#FFAE4C" },
+    ]);
+    const [totalFeedback, setTotalFeedback] = useState(0);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
@@ -33,6 +33,44 @@ const FeedbackAnalysisCard = () => {
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
     const [serviceFilter, setServiceFilter] = useState("pt_service");
     const [typeFilter, setTypeFilter] = useState("type");
+
+    useEffect(() => {
+        const fetchFeedbackAnalysis = async () => {
+            try {
+                setLoading(true);
+                const response = await apiGet(API.GET_SENTIMENT_COUNTS_API); // ✅ API call
+                console.log("Feedback Analysis API Response:", response);
+
+                if (response?.status?.code === 1000) {
+                    const newData = [
+                        { name: "Positive", value: response.data.positive || 0, color: "#00C70A" },
+                        { name: "Negative", value: response.data.negative || 0, color: "#FF5A5F" },
+                        { name: "Neutral", value: response.data.neutral || 0, color: "#FFAE4C" },
+                    ];
+                    setFeedbackAnalysisData(newData);
+                    setTotalFeedback(newData.reduce((sum, item) => sum + item.value, 0));
+                } else {
+                    showAlert(response?.status?.message || "Failed to load feedback analysis", "error");
+                }
+            } catch (error) {
+                console.error("Error fetching feedback analysis:", error);
+                showAlert("Error fetching feedback analysis data", "error");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFeedbackAnalysis();
+    }, []);
+
+    const showAlert = (
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    };
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -129,7 +167,7 @@ const FeedbackAnalysisCard = () => {
                                     <Box
                                         className="progress-bar-fill"
                                         sx={{
-                                            width: `${(item.value / totalFeedback) * 100}%`,
+                                            width: `${totalFeedback > 0 ? (item.value / totalFeedback) * 100 : 0}%`,
                                             backgroundColor: item.color,
                                         }}
                                     />

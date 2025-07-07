@@ -28,6 +28,7 @@ import "./ActiveIndexCard.scss";
 type ActiveIndexCardProps = {
   refreshData: boolean;
   setRefreshData: (value: boolean) => void;
+  branchId: number | null;
 };
 
 interface ActivityData {
@@ -64,7 +65,7 @@ const getInitialData = (): ActivityData => ({
   ],
 });
 
-const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefreshData, }) => {
+const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefreshData,branchId }) => {
   const navigate = useNavigate();
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -221,14 +222,14 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
 
   useEffect(() => {
     fetchActiveIndexData();
-  }, []);
+  }, [branchId]);
 
   useEffect(() => {
     if (refreshData) {
       fetchActiveIndexData();
       setRefreshData(false);
     }
-  }, [refreshData, setRefreshData]);
+  }, [refreshData, setRefreshData,]);
 
   const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
     setAnchorEl(event.currentTarget);
