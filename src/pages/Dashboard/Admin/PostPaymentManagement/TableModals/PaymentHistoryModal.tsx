@@ -13,6 +13,7 @@ import {
     TableRow,
     TableCell,
     TableBody,
+    CircularProgress
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
@@ -52,9 +53,11 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
 }) => {
     const [paymentHistory, setPaymentHistory] = useState<PaymentHistoryEntry[]>([]);
     const [paymentStatus, setPaymentStatus] = useState<string>('---');
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
         if (open && userId) {
+            setLoading(true);
             const url = API.getPaymentHistoryApi(userId);
             apiGet(url).then(response => {
                 if (response?.status?.code === 1000) {
@@ -71,6 +74,8 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                 }
             }).catch(error => {
                 setPaymentHistory([]);
+            }).finally(() => {
+                setLoading(false);
             });
         }
     }, [open, userId]);
@@ -94,72 +99,85 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                 </IconButton>
             </DialogTitle>
             <DialogContent className="payment-history-dialog-content">
-                <Box className="customer-info-section">
-                    <Avatar
-                        src={customerDetails.avatarUrl}
-                        alt={customerDetails.name}
-                        className="customer-avatar"
-                    />
-                    <Box className="customer-text-details">
-                        <Typography variant="h5" className="customer-name">
-                            {customerDetails.name}
-                        </Typography>
-                        <Typography variant="body1" className="customer-member-type">
-                            {customerDetails.memberType}
-                        </Typography>
-                        <Typography variant="body2" className="customer-branch">
-                            Branch : {customerDetails.branchName}
-                        </Typography>
+                {loading ? (
+                    <Box sx={{ 
+                        display: 'flex', 
+                        justifyContent: 'center', 
+                        alignItems: 'center', 
+                        height: '300px' 
+                    }}>
+                        <CircularProgress size={60} />
                     </Box>
-                </Box>
-
-                <Box className="payment-details-green-container">
-                    <Box className="payment-history-title-status-bar">
-                        <Box className="payment-history-title-box">
-                            <ReceiptLongIcon className="payment-history-icon" />
-                            <Typography variant="h6" className="payment-history-title-text">
-                                Payment History
-                            </Typography>
+                ) : (
+                    <>
+                        <Box className="customer-info-section">
+                            <Avatar
+                                src={customerDetails.avatarUrl}
+                                alt={customerDetails.name}
+                                className="customer-avatar"
+                            />
+                            <Box className="customer-text-details">
+                                <Typography variant="h5" className="customer-name">
+                                    {customerDetails.name}
+                                </Typography>
+                                <Typography variant="body1" className="customer-member-type">
+                                    {customerDetails.memberType}
+                                </Typography>
+                                <Typography variant="body2" className="customer-branch">
+                                    Branch : {customerDetails.branchName}
+                                </Typography>
+                            </Box>
                         </Box>
-                        <Box className="payment-status-box">
-                            <Typography variant="caption" className="status-label">Status</Typography>
-                            <Typography variant="body2" className="status-value up-to-date">
-                                {paymentStatus}
-                            </Typography>
-                        </Box>
-                    </Box>
 
-                    <TableContainer className="payment-history-table-wrapper">
-                        <Table stickyHeader aria-label="payment history table">
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell>Date</TableCell>
-                                    <TableCell>Mode</TableCell>
-                                    <TableCell>Amount</TableCell>
-                                    <TableCell>Transaction ID</TableCell>
-                                    <TableCell align="center">Receipt</TableCell>
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                {paymentHistory.map((row) => (
-                                    <TableRow key={row.id}>
-                                        <TableCell>{row.date}</TableCell>
-                                        <TableCell>{row.mode}</TableCell>
-                                        <TableCell>₹{row.amount.toLocaleString()}</TableCell>
-                                        <TableCell>{row.transactionId || '---'}</TableCell>
-                                        <TableCell align="center">
-                                            {row.receiptUrl && (
-                                                <IconButton href={row.receiptUrl} target="_blank" size="small" className="receipt-download-button">
-                                                    <FileDownloadIcon />
-                                                </IconButton>
-                                            )}
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </TableContainer>
-                </Box>
+                        <Box className="payment-details-green-container">
+                            <Box className="payment-history-title-status-bar">
+                                <Box className="payment-history-title-box">
+                                    <ReceiptLongIcon className="payment-history-icon" />
+                                    <Typography variant="h6" className="payment-history-title-text">
+                                        Payment History
+                                    </Typography>
+                                </Box>
+                                <Box className="payment-status-box">
+                                    <Typography variant="caption" className="status-label">Status</Typography>
+                                    <Typography variant="body2" className="status-value up-to-date">
+                                        {paymentStatus}
+                                    </Typography>
+                                </Box>
+                            </Box>
+
+                            <TableContainer className="payment-history-table-wrapper">
+                                <Table stickyHeader aria-label="payment history table">
+                                    <TableHead>
+                                        <TableRow>
+                                            <TableCell>Date</TableCell>
+                                            <TableCell>Mode</TableCell>
+                                            <TableCell>Amount</TableCell>
+                                            <TableCell>Transaction ID</TableCell>
+                                            <TableCell align="center">Receipt</TableCell>
+                                        </TableRow>
+                                    </TableHead>
+                                    <TableBody>
+                                        {paymentHistory.map((row) => (
+                                            <TableRow key={row.id}>
+                                                <TableCell>{row.date}</TableCell>
+                                                <TableCell>{row.mode}</TableCell>
+                                                <TableCell>₹{row.amount.toLocaleString()}</TableCell>
+                                                <TableCell>{row.transactionId || '---'}</TableCell>
+                                                <TableCell align="center">
+                                                    {row.receiptUrl && (
+                                                        <IconButton href={row.receiptUrl} target="_blank" size="small" className="receipt-download-button">
+                                                            <FileDownloadIcon />
+                                                        </IconButton>
+                                                    )}
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </TableContainer>
+                        </Box>
+                    </>
+                )}
             </DialogContent>
         </Dialog>
     );

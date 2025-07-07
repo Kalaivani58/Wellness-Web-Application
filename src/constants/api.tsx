@@ -192,3 +192,18 @@ export const getEngagementMetricsApi = (userId: string) => `${BASE_URL}/post-pay
 export const getAttendanceDistributionApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/attendance-distribution`;
 
 export const CREATE_FEEDBACK_FORM_API = `${BASE_URL}/post-payment/feedback-form/create`;
+export const GET_PT_SESSION_SUMMARY = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-session-summary`;
+export const GET_PT_UPCOMING_SESSIONS = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-upcoming-sessions`;
+export const GET_PT_RENEWAL_HISTORY = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-renewal-history`;
+export const GET_PT_CANCELLATION_RATE = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-cancellation-rate`;
+
+export const GET_FEEDBACK_OVERVIEW_API = `${BASE_URL}/post-payment/feedback/analytics/overview`;
+export const GET_FEEDBACK_BY_SERVICE_API = `${BASE_URL}/post-payment/feedback/analytics/by-service`;
+export const GET_RATING_DISTRIBUTION_API = `${BASE_URL}/post-payment/feedback/analytics/rating-distribution`;
+export const GET_SENTIMENT_ANALYSIS_API = `${BASE_URL}/post-payment/feedback/analytics/sentiment`;
+export const GET_SENTIMENT_COUNTS_API = `${BASE_URL}/post-payment/feedback/analytics/sentiment-counts`;
+export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;
+
+export function GET_CATEGORY_WISE_API(GET_CATEGORY_WISE_API: any, arg1: { params: { month: any; year: any; }; }) {
+    throw new Error("Function not implemented.");
+}

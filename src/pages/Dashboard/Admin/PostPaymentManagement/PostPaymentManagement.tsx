@@ -136,6 +136,7 @@ interface PTCancellationRateData {
   trainerCancellations: { value: number; max: number };
 }
 
+
 const PostPaymentManagement = () => {
   const [members, setMembers] = useState<PostPaymentMember[]>([]);
   const [totalMembers, setTotalMembers] = useState<number>(0);
@@ -168,6 +169,7 @@ const PostPaymentManagement = () => {
     renewalHistory: RenewalHistoryEntry[];
   } | null>(null);
 
+  const [selectedPTCustomerId, setSelectedPTCustomerId] = useState<string | null>(null);
   const [isPTDetailsModalOpen, setIsPTDetailsModalOpen] = useState<boolean>(false);
   const [ptDetailsModalData, setPtDetailsModalData] = useState<{
     customerDetails: PTModalCustomerDetails | null;
@@ -251,31 +253,80 @@ const PostPaymentManagement = () => {
     setSelectedMembershipCustomerId(member.memberId);
     setIsMembershipModalOpen(true);
   };
+  const handleViewPTDetails = async (customerId: string) => {
+    const customer = members.find(m => m.memberId === customerId);
 
-  const handleViewPTDetails = (member: PostPaymentMember) => {
-    if (member.ptTaken === 'Yes') {
-      const ptCustomerDetails: PTModalCustomerDetails = {
-        name: member.memberName,
-        avatarUrl: member.avatarUrl,
-        ptDashboardTitle: "PT Dashboard",
-        branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
-      };
-      // NOTE: The following data is mocked. Replace with API calls inside PTDetailsModal.
-      const ptSessionSummary: PTSessionSummaryData = { totalScheduled: 100, completed: 75, missed: 10, upcoming: 15, attendanceRate: 60 };
-      const ptRenewals: PTRenewalHistoryEntry[] = [{ id: 'pt_r1', date: 'Jan 11, 2025', status: 'Up-Coming' }];
-      const ptUpcomingSessions: UpcomingPTSessionData[] = [{ id: 'us1', dayDate: 'Mon, May 11', time: '11:00 AM' }];
-      const ptCancellationRate: PTCancellationRateData = { overallRate: 14, clientCancellations: { value: 20, max: 30 }, trainerCancellations: { value: 10, max: 30 } };
+    if (!customer) {
+      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+      return;
+    }
 
-      setPtDetailsModalData({
-        customerDetails: ptCustomerDetails,
-        sessionSummary: ptSessionSummary,
-        renewalHistory: ptRenewals,
-        upcomingSessions: ptUpcomingSessions,
-        cancellationRate: ptCancellationRate
-      });
+    if (customer.ptTaken !== 'Yes') {
+      showAlert(`${customer.memberName} does not have Personal Training.`, "info");
+      return;
+    }
+
+    try {
       setIsPTDetailsModalOpen(true);
-    } else {
-      showAlert(`${member.memberName} does not have Personal Training.`, "info");
+      setSelectedPTCustomerId(customerId);
+      const [sessionSummaryRes, upcomingSessionsRes, renewalHistoryRes, cancellationRateRes] = await Promise.all([
+        apiGet(API.GET_PT_SESSION_SUMMARY(customerId)),
+        apiGet(API.GET_PT_UPCOMING_SESSIONS(customerId)),
+        apiGet(API.GET_PT_RENEWAL_HISTORY(customerId)),
+        apiGet(API.GET_PT_CANCELLATION_RATE(customerId))
+      ]);
+
+      if (
+        sessionSummaryRes?.status?.code === 1000 &&
+        upcomingSessionsRes?.status?.code === 1000 &&
+        renewalHistoryRes?.status?.code === 1000 &&
+        cancellationRateRes?.status?.code === 1000
+      ) {
+        const ptCustomerDetails: PTModalCustomerDetails = {
+          name: customer.memberName,
+          avatarUrl: customer.avatarUrl,
+          ptDashboardTitle: "PT Dashboard",
+          branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+        };
+
+        setPtDetailsModalData({
+          customerDetails: ptCustomerDetails,
+          sessionSummary: {
+            totalScheduled: sessionSummaryRes.data.totalSessions,
+            completed: sessionSummaryRes.data.completed,
+            missed: sessionSummaryRes.data.missed,
+            upcoming: sessionSummaryRes.data.upcoming,
+            attendanceRate: parseFloat(sessionSummaryRes.data.attendanceRate)
+          },
+          renewalHistory: renewalHistoryRes.data.ptRenewals.map((renewal: any) => ({
+            id: `renewal-${renewal.date}`,
+            date: dayjs(renewal.date).format('MMM D, YYYY'),
+            status: renewal.status
+          })),
+          upcomingSessions: upcomingSessionsRes.data.upcomingSessions.map((session: any, index: number) => ({
+            id: `session-${index}`,
+            dayDate: session.date,
+            time: session.time
+          })),
+          cancellationRate: {
+            overallRate: parseFloat(cancellationRateRes.data.cancellationRate),
+            clientCancellations: {
+              value: cancellationRateRes.data.clientCancellations,
+              max: 100
+            },
+            trainerCancellations: {
+              value: cancellationRateRes.data.trainerCancellations,
+              max: 100
+            }
+          }
+        });
+      } else {
+        showAlert("Failed to fetch PT details", "error");
+        setIsPTDetailsModalOpen(false);
+      }
+    } catch (error) {
+      showAlert("An error occurred while fetching PT details", "error");
+      setIsPTDetailsModalOpen(false);
     }
   };
 
@@ -636,7 +687,7 @@ const PostPaymentManagement = () => {
                     </TableCell>
                     <TableCell className="column-value" align="center">
                       {member.ptTaken === 'Yes' ? (
-                        <Button variant="text" size="small" onClick={() => handleViewPTDetails(member)} className="table-action-button">
+                        <Button variant="text" size="small" onClick={() => handleViewPTDetails(member.memberId)} className="table-action-button">
                           View
                         </Button>
                       ) : (
@@ -710,21 +761,6 @@ const PostPaymentManagement = () => {
         />
       )}
 
-      {isPTDetailsModalOpen && ptDetailsModalData && (
-        <PTDetailsModal
-          open={isPTDetailsModalOpen}
-          onClose={() => {
-            setIsPTDetailsModalOpen(false);
-            setPtDetailsModalData(null);
-          }}
-          customerDetails={ptDetailsModalData.customerDetails}
-          sessionSummary={ptDetailsModalData.sessionSummary}
-          renewalHistory={ptDetailsModalData.renewalHistory}
-          upcomingSessions={ptDetailsModalData.upcomingSessions}
-          cancellationRate={ptDetailsModalData.cancellationRate}
-        />
-      )}
-
       {isPaymentModalOpen && paymentModalData && (
         <PaymentHistoryModal
           open={isPaymentModalOpen}
@@ -738,6 +774,22 @@ const PostPaymentManagement = () => {
         />
       )}
 
+      {isPTDetailsModalOpen && (
+        <PTDetailsModal
+          open={isPTDetailsModalOpen}
+          onClose={() => {
+            setIsPTDetailsModalOpen(false);
+            setSelectedPTCustomerId(null);
+          }}
+          userId={selectedPTCustomerId ?? undefined}
+          customerDetails={{
+            name: members.find(m => m.memberId === selectedPTCustomerId)?.memberName || '',
+            avatarUrl: members.find(m => m.memberId === selectedPTCustomerId)?.avatarUrl,
+            ptDashboardTitle: "PT Dashboard",
+            branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+          }}
+        />
+      )}
     </Box>
   );
 };

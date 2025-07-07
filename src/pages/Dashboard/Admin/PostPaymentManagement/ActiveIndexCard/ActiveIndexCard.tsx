@@ -5,15 +5,11 @@ import {
   CardContent,
   Typography,
   Box,
-  IconButton,
-  Menu,
-  MenuItem,
   ToggleButtonGroup,
   ToggleButton,
   CircularProgress,
-  Chip,
 } from "@mui/material";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LabelList, Cell } from 'recharts';
 import MessageIcon from "@mui/icons-material/Message";
 import MaleIcon from "@mui/icons-material/Male";
 import FemaleIcon from "@mui/icons-material/Female";
@@ -225,7 +221,7 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
       fetchActiveIndexData();
       setRefreshData(false);
     }
-  }, [refreshData, setRefreshData]);
+  }, [refreshData, setRefreshData,]);
 
   const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
     setAnchorEl(event.currentTarget);

@@ -275,11 +275,33 @@
       }
     }
 
-    .cancellation-rate-card {
-      max-height: 200px;
-      background-color: #2ead841a;
-      margin-top: 0.5rem;
-      box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+ 
+.dashboard-skeleton {
+    padding: 20px;
+    
+    .MuiSkeleton-root {
+        background-color: rgba(0, 0, 0, 0.08);
+        border-radius: 4px;
+        
+        &.section-title {
+            margin-bottom: 16px;
+        }
+        
+        &.list-item {
+            margin-bottom: 8px;
+        }
+    }
+    
+    .divider {
+        margin: 20px 0;
+    }
+}
+
+.cancellation-rate-card {
+  max-height: 200px;
+  background-color: #2ead841a;
+  margin-top: 0.5rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
         0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
       .card-header {
         justify-content: space-between;
@@ -342,7 +364,9 @@
             font-size: 0.9rem;
             color: #333;
             padding-top: 1.3rem;
+          
           }
+          
         }
       }
     }

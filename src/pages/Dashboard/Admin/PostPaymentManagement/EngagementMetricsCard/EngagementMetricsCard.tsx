@@ -46,7 +46,7 @@ interface EngagementDataType {
 interface EngagementMetricsCardProps {
   refreshData: boolean;
   setRefreshData: (value: boolean) => void;
-  branchId: number | null;
+  branchId?: number | null;
 }
 const getInitialData = (): EngagementDataType => ({
   totalClients: 0,

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
     Box,
     Typography,
@@ -15,15 +15,13 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackByServiceCard.scss";
-
-const feedbackByServiceData = [
-    { name: "PT Session", value: 300, total: 500, color: "#FF5A5F", lightColor: "#FF5A5F4D" },
-    { name: "Classes", value: 190, total: 300, color: "#00C70A", lightColor: "#00C70A4D" },
-    { name: "Events", value: 80, total: 200, color: "#3A86FF", lightColor: "#3A86FF4D" },
-    { name: "Competition", value: 120, total: 200, color: "#FFAE4C", lightColor: "#FFAE4C4D" },
-];
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
 const FeedbackByServiceCard = () => {
+    const [feedbackByServiceData, setFeedbackByServiceData] = useState<
+        { name: string; value: number; total: number; color: string; lightColor: string }[]
+    >([]);
     const [viewMode, setViewMode] = useState<string>("#");
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
@@ -32,6 +30,41 @@ const FeedbackByServiceCard = () => {
     const [alertSeverity, setAlertSeverity] = useState<
         "error" | "warning" | "info" | "success"
     >("error");
+
+    useEffect(() => {
+        const fetchFeedbackByService = async () => {
+            try {
+                setLoading(true);
+                const response = await apiGet(API.GET_FEEDBACK_BY_SERVICE_API); // API call
+                console.log("Feedback by Service API Response:", response);
+
+                if (response?.status?.code === 1000) {
+                    setFeedbackByServiceData(response.data.services || []);
+                } else {
+                    showAlert(
+                        response?.status?.message || "Failed to fetch feedback by service",
+                        "error"
+                    );
+                }
+            } catch (error) {
+                console.error("Error fetching feedback by service:", error);
+                showAlert("Failed to fetch feedback by service", "error");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFeedbackByService();
+    }, []);
+
+    const showAlert = (
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    };
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -50,8 +83,7 @@ const FeedbackByServiceCard = () => {
         }
     };
 
-    // Calculate the maximum total for proportional bar widths
-    const maxTotal = Math.max(...feedbackByServiceData.map(item => item.total));
+    const maxTotal = Math.max(...feedbackByServiceData.map(item => item.total), 1); 
 
     if (loading) {
         return (
@@ -112,47 +144,53 @@ const FeedbackByServiceCard = () => {
                         </Box>
                     </Box>
                     <Box className="service-feedback-content">
-                        {feedbackByServiceData.map((item) => {
-                            const fillPercentage = (item.value / item.total) * 100;
-                            const barWidth = (item.total / maxTotal) * 100;
-                            // Calculate text position: if fill is too wide, put text at the end of the bar
-                            const textPosition = fillPercentage > 85 ?
-                                `${barWidth - 10}%` : // Position near end if bar is almost full
-                                `${fillPercentage + 3}%`; // Position after fill with small gap
+                        {feedbackByServiceData.length === 0 ? (
+                            <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
+                                No feedback data available.
+                            </Typography>
+                        ) : (
+                            feedbackByServiceData.map((item) => {
+                                const fillPercentage = (item.value / item.total) * 100;
+                                const barWidth = (item.total / maxTotal) * 100;
+                                const textPosition =
+                                    fillPercentage > 85
+                                        ? `${barWidth - 10}%`
+                                        : `${fillPercentage + 3}%`;
 
-                            return (
-                                <Box key={item.name} className="service-item">
-                                    <Typography className="service-name">{item.name}</Typography>
-                                    <Box className="service-bar-container">
-                                        <Box
-                                            className="service-bar-track"
-                                            style={{
-                                                backgroundColor: item.lightColor,
-                                                width: `${barWidth}%`
-                                            }}
-                                        >
+                                return (
+                                    <Box key={item.name} className="service-item">
+                                        <Typography className="service-name">{item.name}</Typography>
+                                        <Box className="service-bar-container">
                                             <Box
-                                                className="service-bar-fill"
+                                                className="service-bar-track"
                                                 style={{
-                                                    width: `${fillPercentage}%`,
-                                                    backgroundColor: item.color,
-                                                }}
-                                            />
-                                            <Typography
-                                                className="service-value"
-                                                style={{
-                                                    left: textPosition,
-                                                    color: fillPercentage > 85 ? '#111827' : '#111827'
+                                                    backgroundColor: item.lightColor,
+                                                    width: `${barWidth}%`
                                                 }}
                                             >
-                                                {item.value}
-                                            </Typography>
+                                                <Box
+                                                    className="service-bar-fill"
+                                                    style={{
+                                                        width: `${fillPercentage}%`,
+                                                        backgroundColor: item.color,
+                                                    }}
+                                                />
+                                                <Typography
+                                                    className="service-value"
+                                                    style={{
+                                                        left: textPosition,
+                                                        color: fillPercentage > 85 ? '#111827' : '#111827'
+                                                    }}
+                                                >
+                                                    {viewMode === "#" ? item.value : `${fillPercentage.toFixed(1)}%`}
+                                                </Typography>
+                                            </Box>
                                         </Box>
+                                        <Typography className="service-total">{item.total}</Typography>
                                     </Box>
-                                    <Typography className="service-total">{item.total}</Typography>
-                                </Box>
-                            );
-                        })}
+                                );
+                            })
+                        )}
                     </Box>
                 </CardContent>
             </Card>
