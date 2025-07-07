@@ -182,3 +182,13 @@ export const POST_PAYMENT_MEMBERS_LIST_API = `${BASE_URL}/post-payment/members/l
 export const getPaymentHistoryApi = (userId: string) => {
   return `${BASE_URL}/post-payment/members/${userId}/payment-history`;
 };
+
+export const getMemberActivityApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/activity`;
+
+export const getRenewalsHistoryApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/renewals-history`;
+
+export const getEngagementMetricsApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/engagement-metrics`;
+
+export const getAttendanceDistributionApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/attendance-distribution`;
+
+export const CREATE_FEEDBACK_FORM_API = `${BASE_URL}/post-payment/feedback-form/create`;

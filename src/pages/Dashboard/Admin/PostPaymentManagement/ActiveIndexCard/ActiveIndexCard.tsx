@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Card,
@@ -13,8 +13,7 @@ import {
   CircularProgress,
   Chip,
 } from "@mui/material";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList, ReferenceLine, Cell } from 'recharts';
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList, Cell } from 'recharts';
 import MessageIcon from "@mui/icons-material/Message";
 import MaleIcon from "@mui/icons-material/Male";
 import FemaleIcon from "@mui/icons-material/Female";
@@ -28,43 +27,36 @@ import "./ActiveIndexCard.scss";
 type ActiveIndexCardProps = {
   refreshData: boolean;
   setRefreshData: (value: boolean) => void;
+  branchId: number | null;
 };
 
 interface ActivityData {
   totalClients: number;
+  maleClients: number;
+  femaleClients: number;
   activityBuckets: {
     range: string;
-    count: number;
     label: string;
+    total: number;
+    maleCount: number;
+    femaleCount: number;
   }[];
-}
-interface ActiveIndexData {
-  totalCustomers: number;
-  activeCustomers: number;
-  inactiveCustomers: number;
-  activeMale: number;
-  activeFemale: number;
-  inactiveMale: number;
-  inactiveFemale: number;
 }
 
 const getInitialData = (): ActivityData => ({
   totalClients: 0,
-  activityBuckets: [
-    { range: '0-10%', count: 0, label: 'Lowly Active' },
-    { range: '10-20%', count: 0, label: 'Lowly Active' },
-    { range: '20-30%', count: 0, label: 'Lowly Active' },
-    { range: '30-40%', count: 0, label: 'Moderately Active' },
-    { range: '40-50%', count: 0, label: 'Moderately Active' },
-    { range: '50-60%', count: 0, label: 'Moderately Active' },
-    { range: '60-70%', count: 0, label: 'Highly Active' },
-    { range: '70-80%', count: 0, label: 'Highly Active' },
-    { range: '80-90%', count: 0, label: 'Highly Active' },
-    { range: '90-100%', count: 0, label: 'Highly Active' },
-  ],
+  maleClients: 0,
+  femaleClients: 0,
+  activityBuckets: Array.from({ length: 10 }, (_, i) => ({
+    range: `${i * 10}-${(i + 1) * 10}%`,
+    label: i < 3 ? 'Lowly Active' : i < 6 ? 'Moderately Active' : 'Highly Active',
+    total: 0,
+    maleCount: 0,
+    femaleCount: 0,
+  })),
 });
 
-const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefreshData, }) => {
+const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefreshData, branchId }) => {
   const navigate = useNavigate();
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -77,11 +69,6 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
     "error" | "warning" | "info" | "success"
   >("error");
   const [selectedBarIndex, setSelectedBarIndex] = useState<number | null>(null);
-  const [demographicData] = useState({
-    activeLeads: 20,
-    male: 10,
-    female: 10
-  });
   function lightenColor(hex: string, percent: number) {
     const cleanHex = hex.replace('#', '');
     const r = parseInt(cleanHex.substr(0, 2), 16);
@@ -94,17 +81,19 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
   }
   const barChartData = useMemo(() => {
     const colors = ['#FF3B30', '#FF5E3A', '#FF9500', '#FFCC00', '#FFE600', '#E5FF00', '#B2FF59', '#76FF03', '#32CD32', '#00C853'];
-    const total = activityData.totalClients || 0;
+    const total = activityData.totalClients;
 
     return activityData.activityBuckets.map((bucket, index) => ({
       label: `${(index + 1) * 10}%`,
-      filled: bucket.count,
-      empty: Math.max(0, total - bucket.count),
+      filled: bucket.total,
+      empty: Math.max(0, total - bucket.total),
       group: bucket.label,
       color: colors[index % colors.length],
       lightColor: lightenColor(colors[index % colors.length], 80),
       isSelected: selectedBarIndex === index,
       isDimmed: selectedBarIndex !== null && selectedBarIndex !== index,
+      male: bucket.maleCount,
+      female: bucket.femaleCount,
     }));
   }, [activityData, selectedBarIndex]);
 
@@ -187,18 +176,25 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  const showAlert = (
+  const showAlert = useCallback((
     message: string,
     severity: "error" | "warning" | "info" | "success"
   ): void => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
-  };
+  }, []);
 
-  const fetchActiveIndexData = (): void => {
+  const fetchActiveIndexData = useCallback((): void => {
+    if (!branchId) {
+      setLoading(false);
+      setActivityData(getInitialData());
+      return;
+    }
+
     setLoading(true);
-    apiGet(API.ACTIVE_INDEX_API)
+    const params = `?branchId=${branchId}`;
+    apiGet(`${API.ACTIVE_INDEX_API}${params}`)
       .then((response) => {
         const statusCode: number = response?.status?.code;
         const message: string = response?.status?.message;
@@ -209,19 +205,20 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
           showAlert(message || "Failed to fetch data, showing default.", "warning");
           setActivityData(getInitialData());
         }
-        setLoading(false);
       })
       .catch((error) => {
-        setLoading(false);
         showAlert("Error fetching active index data.", "error");
         setActivityData(getInitialData());
         console.error("Active Index API Error:", error);
+      })
+      .finally(() => {
+        setLoading(false);
       });
-  };
+  }, [branchId, showAlert]);
 
   useEffect(() => {
     fetchActiveIndexData();
-  }, []);
+  }, [branchId, fetchActiveIndexData]);
 
   useEffect(() => {
     if (refreshData) {

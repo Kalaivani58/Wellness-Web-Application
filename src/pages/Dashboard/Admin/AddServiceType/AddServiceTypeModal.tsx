@@ -29,10 +29,10 @@ interface AddServiceTypeModalProps {
     open: boolean;
     onClose: () => void;
     onAdd: (newService: { name: string }) => void;
-    branchId: number;
+    // branchId: number;
 }
 
-const AddServiceTypeModal: React.FC<AddServiceTypeModalProps> = ({ open, onClose, onAdd, branchId }) => {
+const AddServiceTypeModal: React.FC<AddServiceTypeModalProps> = ({ open, onClose, onAdd}) => {
     const [selectedService, setSelectedService] = useState('');
     const [newService, setNewService] = useState('');
     const [isDeselecting, setIsDeselecting] = useState(false);
@@ -123,13 +123,17 @@ const AddServiceTypeModal: React.FC<AddServiceTypeModalProps> = ({ open, onClose
             <Modal open={open} onClose={onClose} className="add-service-type-modal-container">
                 <Box className="modal-content">
                     <Box className="modal-header">
-                        <Typography variant="h6">Service Type</Typography>
-                        <IconButton onClick={onClose}>
+                        <IconButton onClick={onClose} className="close-button">
                             <Close />
                         </IconButton>
                     </Box>
+                    <Box className="modal-body">
+                        <Typography variant="h6" className="modal-description">
+                            Please subscribe to add new Services
+                        </Typography>
+                    </Box>
 
-                    <FormControl fullWidth disabled={newService.length > 0} error={!!errors.service}>
+                    {/* <FormControl fullWidth disabled={newService.length > 0} error={!!errors.service}>
                         <Select
                             displayEmpty
                             value={selectedService}
@@ -184,7 +188,7 @@ const AddServiceTypeModal: React.FC<AddServiceTypeModalProps> = ({ open, onClose
                         >
                             Add
                         </Button>
-                    </Box>
+                    </Box> */}
                 </Box>
             </Modal>
         </Box>

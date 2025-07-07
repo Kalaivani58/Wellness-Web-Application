@@ -47,6 +47,11 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     const [editingFeedbackId, setEditingFeedbackId] = useState<number | null>(null);
     const builderRef = useRef<HTMLDivElement>(null);
 
+    const fetchFeedbacks = () => {
+        console.log("Refreshing feedback list...");
+        // TODO: Implement API call to fetch feedbacks for the branch
+    };
+
     const handleEdit = (id: number) => {
         setEditingFeedbackId(id);
         setTimeout(() => {
@@ -152,6 +157,8 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 ref={builderRef}
                 feedbackId={editingFeedbackId}
                 onEditComplete={handleEditComplete}
+                branchId={branchId}
+                onCreate={fetchFeedbacks}
             />
             <FeedbackThresholdCard />
         </>

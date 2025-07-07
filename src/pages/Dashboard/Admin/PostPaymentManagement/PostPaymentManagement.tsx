@@ -1,8 +1,7 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import {
   Box,
   Typography,
-  Button,
   TextField,
   IconButton,
   Table,
@@ -16,31 +15,27 @@ import {
   Pagination,
   MenuItem,
   Autocomplete,
-  Checkbox,
   ListItemText,
+  Badge,
+  Button,
+  Avatar,
 } from "@mui/material";
-import { Add, Close, EqualizerOutlined, WhatsApp } from "@mui/icons-material";
+import { useDebounce } from "use-debounce";
+import { Close, WhatsApp } from "@mui/icons-material";
 import dayjs from "dayjs";
 import "./PostPaymentManagement.scss";
 import searchGif from "../../../../assets/media/gif/search.gif";
-import AddNewLead from "../AddNewLead/AddNewLead";
-import { apiGet, apiPost } from "../../../../services/ApiServices";
+import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { useUserContext } from "../../../../context/UserContext";
-import { useDebounce } from "use-debounce";
-import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytics";
-import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 import ssLogoIcon from "../../../../assets/media/images/ss_logo.png"
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import FilterListIcon from '@mui/icons-material/FilterList';
-import OnCallDetails from "./OnCallDetails/OnCallDetails";
 import AttendanceDistributionCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
 import ActiveIndexCard from "./ActiveIndexCard/ActiveIndexCard";
 import EngagementMetricsCard from "./EngagementMetricsCard/EngagementMetricsCard";
 import PersonalTrainingMetricsCard from "./PersonalTrainingMetricsCard/PersonalTrainingMetricsCard";
 import GymFootfall from "./GymFootfallCard/GymFootfallCard";
-import { Avatar } from "@mui/material";
 import PaymentHistoryModal from "./TableModals/PaymentHistoryModal";
 import MembershipDetailsModal from "./TableModals/MembershipDetailsModal";
 import PTDetailsModal from "./TableModals/PTDetailsModal";
@@ -55,17 +50,7 @@ interface PostPaymentMember {
   ptTaken: 'Yes' | 'No' | '--';
   ptRenewalStatus: 'Yes' | 'No' | '--';
   payment: string;
-  // Add a placeholder for avatar if not in API response
   avatarUrl?: string;
-}
-
-interface FunnelStage {
-  id: number;
-  name: string;
-  isActive: boolean;
-  position: number;
-  branchId: number;
-  checklists: string[];
 }
 
 interface Branch {
@@ -81,53 +66,6 @@ interface Entity {
 interface SelectedFilters {
   entity: number | undefined;
   branch: number[];
-  funnelStage: number[];
-}
-
-interface CustomerTableRow {
-  id: string;
-  whatsappNumber: string;
-  appDownloaded: boolean;
-  avatarUrl?: string;
-  memberName: string;
-  status: 'active' | 'inactive';
-  memberId: string;
-  membershipStartDate: string;
-  membershipEndDate: string;
-  membershipType: string;
-  isMembershipRenewable: boolean;
-  hasPersonalTraining: boolean;
-  isPTRenewable: boolean;
-}
-
-interface Customer {
-  id: number;
-  name: string;
-  phoneNumber: string;
-  whatsappNumber: string;
-  email?: string;
-  membershipType: string;
-  membershipStatus: 'active' | 'expired' | 'suspended' | 'cancelled';
-  paymentDate: number;
-  expiryDate: number;
-  source: { id: number; name: string } | null;
-  currentStageId: number;
-  recentCallId?: number;
-  branchId: number;
-  assignedTo?: number;
-  followUp: number;
-  renewalStatus: 'due' | 'overdue' | 'completed' | 'not_applicable';
-  totalAmount: number;
-  pendingAmount: number;
-  lastPaymentDate?: number;
-}
-
-interface CustomerResponse {
-  total: number;
-  page: number;
-  pageSize: number;
-  customers: Customer[];
-  stageCounts: Record<number, number>;
 }
 
 interface PaymentModalCustomerDetails {
@@ -201,40 +139,23 @@ interface PTCancellationRateData {
 const PostPaymentManagement = () => {
   const [members, setMembers] = useState<PostPaymentMember[]>([]);
   const [totalMembers, setTotalMembers] = useState<number>(0);
-  const [customers, setCustomers] = useState<Customer[]>([]);
-  const [totalCustomers, setTotalCustomers] = useState<number>(0);
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [loading, setLoading] = useState<boolean>(true);
   const [refreshData, setRefreshData] = useState<boolean>(false);
-  const [pageSize, setPageSize] = useState<number>(10);
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [debouncedSearch] = useDebounce(searchQuery, 500);
-  const isFirstRender = useRef(true);
-  const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
+  const [debouncedSearchQuery] = useDebounce(searchQuery, 500);
   const { userRole } = useUserContext();
-  const [selectedCustomerId, setSelectedCustomerId] = useState<number | null>(null);
-  const [isAddNewLeadOpen, setIsAddNewLeadOpen] = useState(false);
-  const [isFunnelStagesAnalyticsOpen, setIsFunnelStagesAnalyticsOpen] =
-    useState(false);
-  const [activityStatusFilter, setActivityStatusFilter] = useState<string>('all'); // State for the new filter
+  const [activityStatusFilter, setActivityStatusFilter] = useState<string>('all');
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
     entity: undefined,
     branch: [],
-    funnelStage: [],
   });
-  const [stageCounts, setStageCounts] = useState<Record<number, number>>({});
   const [branches, setBranches] = useState<Branch[]>([]);
   const [entities, setEntities] = useState<Entity[]>([]);
-  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
-  const [selectedCustomerIdForActions, setSelectedCustomerIdForActions] = useState<
-    number | null
-  >(null);
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [selectedMembershipCustomerId, setSelectedMembershipCustomerId] = useState<string | null>(null);
   const [isMembershipModalOpen, setIsMembershipModalOpen] = useState<boolean>(false);
-  const [selectedPTCustomerId, setSelectedPTCustomerId] = useState<string | null>(null);
-  const [isPTModalOpen, setIsPTModalOpen] = useState<boolean>(false);
   const [selectedPaymentCustomerId, setSelectedPaymentCustomerId] = useState<string | null>(null);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
   const [paymentModalData, setPaymentModalData] = useState<{
@@ -256,194 +177,94 @@ const PostPaymentManagement = () => {
     cancellationRate: PTCancellationRateData | null;
   } | null>(null);
 
-
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
 
-  const showAlert = (
+  const showAlert = useCallback((
     message: string,
     severity: "error" | "warning" | "info" | "success"
   ) => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
-  };
-
-  const fetchMembers = () => {
-    const branchId = selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null;
-    if (!branchId) {
-      setMembers([]);
-      setTotalMembers(0);
-      return;
-    }
-
-    const url = `${API.POST_PAYMENT_MEMBERS_LIST_API}?branchId=${branchId}`;
-    apiGet(url)
-      .then((response) => {
-        if (response?.status?.code === 1000) {
-          const apiMembers = response.data.members || [];
-          // Add a placeholder avatar for display purposes
-          const membersWithAvatars = apiMembers.map((member: PostPaymentMember) => ({
-            ...member,
-            avatarUrl: `https://i.pravatar.cc/150?u=${member.memberId}`
-          }));
-          setMembers(membersWithAvatars);
-          setTotalMembers(response.data.total || apiMembers.length);
-        } else {
-          showAlert(response?.status?.message || "Failed to fetch members", "error");
-          setMembers([]);
-          setTotalMembers(0);
-        }
-      })
-      .catch((error) => {
-        showAlert("An error occurred while fetching members.", "error");
-        setMembers([]);
-        setTotalMembers(0);
-      });
-  };
-
-  // const mockCustomers: CustomerTableRow[] = [
-  //   {
-  //     id: "848392",
-  //     appDownloaded: false,
-  //     whatsappNumber: "+1234567890", // Example number
-  //     avatarUrl: "https://example.com/avatars/nithish.png", // Placeholder
-  //     memberName: "Nithish",
-  //     status: 'active',
-  //     memberId: "848392",
-  //     membershipStartDate: "2025-04-16",
-  //     membershipEndDate: "2025-10-16",
-  //     membershipType: "6 Month",
-  //     isMembershipRenewable: true,
-  //     hasPersonalTraining: true,
-  //     isPTRenewable: true,
-  //   },
-  //   {
-  //     id: "848393",
-  //     appDownloaded: false,
-  //     whatsappNumber: "+0987654321", // Example number
-  //     avatarUrl: "https://example.com/avatars/kalaivani.png", // Placeholder
-  //     memberName: "Kalaivani",
-  //     status: 'inactive',
-  //     memberId: "848393",
-  //     membershipStartDate: "2025-04-16",
-  //     membershipEndDate: "2025-10-16",
-  //     membershipType: "3 Month",
-  //     isMembershipRenewable: false,
-  //     hasPersonalTraining: false, // Assuming "--" means no PT taken
-  //     isPTRenewable: false,     // Assuming "--" means not applicable or no
-  //   },
-  //   {
-  //     id: "848394",
-  //     appDownloaded: false,
-  //     whatsappNumber: "+1122334455", // Example number
-  //     avatarUrl: "https://example.com/avatars/another.png", // Placeholder
-  //     memberName: "Priya Dharshan",
-  //     status: 'active',
-  //     memberId: "848394",
-  //     membershipStartDate: "2025-05-07",
-  //     membershipEndDate: "2025-11-01",
-  //     membershipType: "1 Year",
-  //     isMembershipRenewable: true,
-  //     hasPersonalTraining: true,
-  //     isPTRenewable: true,
-  //   },
-  // ];
+  }, []);
 
   useEffect(() => {
-    if (selectedFilters.branch.length > 0) {
-      fetchMembers();
-    }
-  }, [selectedFilters.branch, refreshData]);
+    const fetchMembers = () => {
+      const branchId = selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null;
+      if (!branchId) {
+        setMembers([]);
+        setTotalMembers(0);
+        setLoading(false);
+        return;
+      }
 
-  const handleWhatsAppClick = (whatsappNumber: string | undefined) => {
-    if (whatsappNumber) {
-      // Logic to open WhatsApp chat, e.g., window.open(`https://wa.me/${whatsappNumber}`, '_blank');
-      showAlert(`Opening WhatsApp for ${whatsappNumber}`, "info");
-    }
+      setLoading(true);
+      let url = `${API.POST_PAYMENT_MEMBERS_LIST_API}?branchId=${branchId}`;
+      if (activityStatusFilter !== 'all') {
+        url += `&status=${activityStatusFilter}`;
+      }
+      if (debouncedSearchQuery) {
+        url += `&search=${debouncedSearchQuery}`;
+      }
+      console.log("Fetching members with URL:", url);
+
+      apiGet(url)
+        .then((response) => {
+          if (response?.status?.code === 1000) {
+            const apiMembers = response.data.members || [];
+            setMembers(apiMembers);
+            setTotalMembers(response.data.total || apiMembers.length);
+          } else {
+            showAlert(response?.status?.message || "Failed to fetch members", "error");
+            setMembers([]);
+            setTotalMembers(0);
+          }
+        })
+        .catch((error) => {
+          showAlert("An error occurred while fetching members.", "error");
+          setMembers([]);
+          setTotalMembers(0);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    };
+
+    fetchMembers();
+  }, [selectedFilters.branch, debouncedSearchQuery, activityStatusFilter, refreshData, showAlert]);
+
+  const handleViewMembershipDetails = (member: PostPaymentMember) => {
+    const customerDetailsForModal: MembershipModalCustomerDetails = {
+      name: member.memberName,
+      avatarUrl: member.avatarUrl,
+      memberType: member.membershipType,
+      branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+    };
+
+    setMembershipModalData({
+      customerDetails: customerDetailsForModal,
+      activityData: null,
+      renewalHistory: []
+    });
+    setSelectedMembershipCustomerId(member.memberId);
+    setIsMembershipModalOpen(true);
   };
 
-  const handleViewMembershipDetails = (customerId: string) => {
-    const customer = mockCustomers.find(c => c.id === customerId);
-
-    if (customer) {
-      const customerDetailsForModal: MembershipModalCustomerDetails = {
-        name: customer.memberName,
-        avatarUrl: customer.avatarUrl,
-        memberType: "Standard Member", // This might come from more detailed customer data
-        branchName: "Vadavalli" // This might come from customer data or a general context
-      };
-
-      // Mock activity and renewal data (replace with actual fetch)
-      const activityForCustomer: ActivityData = {
-        lastInteraction: '6',
-        status: 'Active',
-        visitsThisMonth: 16,
-      };
-      const renewalsForCustomer: RenewalHistoryEntry[] = [
-        { id: '1', date: 'Jan 11, 2025', status: 'Up-Coming' },
-        { id: '2', date: 'Jun 11, 2025', status: 'Pending' },
-        { id: '3', date: 'Jan 11, 2025', status: 'Completed' },
-        { id: '4', date: 'Jun 11, 2024', status: 'Completed' },
-        { id: '5', date: 'Jan 11, 2025', status: 'Up-Coming' },
-        { id: '6', date: 'Jun 11, 2025', status: 'Pending' },
-        { id: '7', date: 'Jan 11, 2025', status: 'Completed' },
-        { id: '8', date: 'Jun 11, 2024', status: 'Completed' },
-      ];
-
-      setMembershipModalData({
-        customerDetails: customerDetailsForModal,
-        activityData: activityForCustomer,
-        renewalHistory: renewalsForCustomer
-      });
-      setSelectedMembershipCustomerId(customerId);
-      setIsMembershipModalOpen(true);
-    } else {
-      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
-    }
-  };
-
-  const handleViewPTDetails = (customerId: string) => {
-    const customer = mockCustomers.find(c => c.id === customerId);
-    if (customer && customer.hasPersonalTraining) {
+  const handleViewPTDetails = (member: PostPaymentMember) => {
+    if (member.ptTaken === 'Yes') {
       const ptCustomerDetails: PTModalCustomerDetails = {
-        name: `${customer.memberName}`,
-        avatarUrl: customer.avatarUrl,
+        name: member.memberName,
+        avatarUrl: member.avatarUrl,
         ptDashboardTitle: "PT Dashboard",
-        branchName: "Vadavalli"
+        branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
       };
-      const ptSessionSummary: PTSessionSummaryData = {
-        totalScheduled: 100,
-        completed: 75,
-        missed: 10,
-        upcoming: 15,
-        attendanceRate: 60,
-      };
-      const ptRenewals: PTRenewalHistoryEntry[] = [
-        { id: 'pt_r1', date: 'Jan 11, 2025', status: 'Up-Coming' },
-        { id: 'pt_r2', date: 'Jun 11, 2025', status: 'Pending' },
-        { id: 'pt_r3', date: 'Jan 11, 2025', status: 'Completed' },
-        { id: 'pt_r4', date: 'Jun 11, 2024', status: 'Completed' },
-        { id: 'pt_r5', date: 'Jun 11, 2025', status: 'Pending' },
-        { id: 'pt_r6', date: 'Jan 11, 2025', status: 'Completed' },
-        { id: 'pt_r7', date: 'Jun 11, 2024', status: 'Completed' },
-      ];
-      const ptUpcomingSessions: UpcomingPTSessionData[] = [
-        { id: 'us1', dayDate: 'Mon, May 11', time: '11:00 AM' },
-        { id: 'us2', dayDate: 'Tue, May 12', time: '11:00 AM' },
-        { id: 'us3', dayDate: 'Wed, May 13', time: '11:00 AM' },
-        { id: 'us4', dayDate: 'Thu, May 14', time: '11:00 AM' },
-        { id: 'us5', dayDate: 'Mon, May 11', time: '11:00 AM' },
-        { id: 'us6', dayDate: 'Tue, May 12', time: '11:00 AM' },
-        { id: 'us7', dayDate: 'Wed, May 13', time: '11:00 AM' },
-        { id: 'us8', dayDate: 'Thu, May 14', time: '11:00 AM' },
-      ];
-      const ptCancellationRate: PTCancellationRateData = {
-        overallRate: 14,
-        clientCancellations: { value: 20, max: 30 },
-        trainerCancellations: { value: 10, max: 30 },
-      };
+      // NOTE: The following data is mocked. Replace with API calls inside PTDetailsModal.
+      const ptSessionSummary: PTSessionSummaryData = { totalScheduled: 100, completed: 75, missed: 10, upcoming: 15, attendanceRate: 60 };
+      const ptRenewals: PTRenewalHistoryEntry[] = [{ id: 'pt_r1', date: 'Jan 11, 2025', status: 'Up-Coming' }];
+      const ptUpcomingSessions: UpcomingPTSessionData[] = [{ id: 'us1', dayDate: 'Mon, May 11', time: '11:00 AM' }];
+      const ptCancellationRate: PTCancellationRateData = { overallRate: 14, clientCancellations: { value: 20, max: 30 }, trainerCancellations: { value: 10, max: 30 } };
 
       setPtDetailsModalData({
         customerDetails: ptCustomerDetails,
@@ -453,11 +274,8 @@ const PostPaymentManagement = () => {
         cancellationRate: ptCancellationRate
       });
       setIsPTDetailsModalOpen(true);
-    } else if (customer && !customer.hasPersonalTraining) {
-      showAlert(`${customer.memberName} does not have Personal Training.`, "info");
-    }
-    else {
-      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+    } else {
+      showAlert(`${member.memberName} does not have Personal Training.`, "info");
     }
   };
 
@@ -471,46 +289,12 @@ const PostPaymentManagement = () => {
 
     setPaymentModalData({
       customerDetails: customerDetailsForModal,
-      paymentHistory: [] // The modal will fetch this itself
+      paymentHistory: []
     });
-    setSelectedPaymentCustomerId(member.memberId); // Pass the ID to the modal
+    setSelectedPaymentCustomerId(member.memberId);
     setIsPaymentModalOpen(true);
   };
 
-  // const handleViewPaymentInfo = (customerId: string) => {
-  //   const customer = mockCustomers.find(c => c.id === customerId);
-  //   if (customer) {
-
-  //     const customerDetailsForModal: PaymentModalCustomerDetails = {
-  //       name: customer.memberName,
-  //       avatarUrl: customer.avatarUrl,
-  //       memberType: "Standard Member",
-  //       branchName: "Vadavalli"
-  //     };
-
-  //     const historyForCustomer: PaymentHistoryEntry[] = [
-  //       { id: '1', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
-  //       { id: '2', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-  //       { id: '3', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-  //       { id: '4', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-  //       { id: '5', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-  //       { id: '6', date: '12-05-2025', mode: 'UPI', amount: 15000, transactionId: 'TXN1234567890', receiptUrl: '#' },
-  //       { id: '7', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-  //       { id: '8', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-  //       { id: '9', date: '12-10-2024', mode: 'Net Banking', amount: 15000, transactionId: 'TXN0987654321', receiptUrl: '#' },
-  //       { id: '10', date: '12-05-2024', mode: 'Cash', amount: 15000, transactionId: undefined, receiptUrl: '#' },
-  //     ];
-
-  //     setPaymentModalData({
-  //       customerDetails: customerDetailsForModal,
-  //       paymentHistory: historyForCustomer
-  //     });
-  //     setSelectedPaymentCustomerId(customerId);
-  //     setIsPaymentModalOpen(true);
-  //   } else {
-  //     showAlert(`Could not find details for customer ID: ${customerId}`, "error");
-  //   }
-  // };
   const formatDateRange = (startDateStr: string, endDateStr: string) => {
     const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
     const startDate = new Date(startDateStr).toLocaleDateString('en-GB', options);
@@ -525,148 +309,13 @@ const PostPaymentManagement = () => {
   };
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-    fetchCustomers({
-      page: currentPage,
-      searchQuery: debouncedSearch,
-      branchId: selectedFilters.branch,
-      entityId: selectedFilters.entity,
-      currentStageId: selectedFilters.funnelStage,
-    });
-  }, [debouncedSearch]);
-
-  const handlePageChange = (newPage: number) => {
-    setCurrentPage(newPage);
-    fetchCustomers({
-      page: newPage,
-      searchQuery: debouncedSearch,
-      branchId: selectedFilters.branch,
-      entityId: selectedFilters.entity,
-      currentStageId: selectedFilters.funnelStage,
-    });
-  };
-
-  useEffect(() => {
     if (userRole === "superadmin") {
       fetchEntities();
       fetchBranches();
     } else if (userRole === "admin") {
       fetchBranches();
     }
-  }, []);
-
-  useEffect(() => {
-    if (userRole === "superadmin") {
-      if (selectedFilters.entity && selectedFilters.branch.length) {
-        fetchFunnelStages();
-        fetchCustomers({});
-      }
-    } else {
-      if (selectedFilters.branch.length) {
-        fetchFunnelStages();
-        fetchCustomers({});
-      }
-    }
-  }, [selectedFilters.entity, selectedFilters.branch, userRole]);
-
-  const fetchCustomers = ({
-    page = 1,
-    pageSize = 10,
-    searchQuery,
-    branchId = selectedFilters.branch,
-    entityId = selectedFilters.entity,
-    currentStageId,
-    activityStatus = activityStatusFilter,
-  }: {
-    page?: number;
-    pageSize?: number;
-    searchQuery?: string;
-    branchId?: number[];
-    entityId?: number;
-    currentStageId?: number[];
-    activityStatus?: string;
-  }) => {
-    const requestBody: any = {
-      page,
-      pageSize,
-      ...(searchQuery && { searchQuery }),
-      ...(branchId && { branchId }),
-      ...(entityId && { entityId }),
-      ...(currentStageId && { currentStageId }),
-
-      paymentStatus: 'paid',
-    };
-    if (activityStatus && activityStatus !== 'all') {
-      requestBody.activityStatus = activityStatus;
-    }
-
-    apiPost(API.GET_POST_PAYMENT_CUSTOMERS, requestBody)
-      .then((response) => {
-        const statusCode: number = response?.status?.code;
-        const message: string = response?.status?.message;
-
-        if (statusCode === 1000) {
-          const data: CustomerResponse = response?.data;
-          setCustomers(data?.customers || []);
-          setTotalCustomers(data?.total || 0);
-          setStageCounts(data?.stageCounts || {});
-        } else if (statusCode === 4002) {
-          setCustomers([]);
-          setTotalCustomers(0);
-        } else {
-          setCustomers([]);
-          setTotalCustomers(0);
-          showAlert(message, "error");
-        }
-      })
-      .catch(() => {
-        setCustomers([]);
-        setTotalCustomers(0);
-        showAlert(
-          "Error occurred while fetching customers. Please try again.",
-          "error"
-        );
-      });
-  };
-
-  const fetchFunnelStages = () => {
-    const { entity, branch } = selectedFilters;
-    const queryParams = new URLSearchParams();
-
-    if (branch.length > 0) {
-      branch.forEach((b) => queryParams.append("branchId", b.toString()));
-    }
-
-    if (entity) {
-      queryParams.append("entityId", entity.toString());
-    }
-
-
-    const url = `${API.GET_POST_PAYMENT_FUNNEL_STAGES}?${queryParams.toString()}`;
-
-    apiGet(url)
-      .then((response) => {
-        const statusCode: number = response?.status?.code;
-        const message: string = response?.status?.message;
-
-        if (statusCode === 1000) {
-          setFunnelStages(response?.data.stages || []);
-        } else {
-          setFunnelStages([]);
-          showAlert(message, "error");
-        }
-      })
-      .catch(() => {
-        setFunnelStages([]);
-        showAlert(
-          "Error occurred while fetching post-payment stages. Please try again.",
-          "error"
-        );
-      });
-  };
+  }, [userRole]);
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -731,43 +380,6 @@ const PostPaymentManagement = () => {
           "error"
         );
       });
-  };
-
-  const handleNewCustomerCreate = () => {
-    fetchFunnelStages();
-    fetchEntities();
-    fetchBranches();
-    setSearchQuery("");
-    fetchCustomers({});
-    setRefreshData(true);
-  };
-
-  const getMembershipStatusColor = (status: string) => {
-    switch (status) {
-      case 'active':
-        return '#4caf50';
-      case 'expired':
-        return '#ff9800';
-      case 'suspended':
-        return '#f44336';
-      case 'cancelled':
-        return '#9e9e9e';
-      default:
-        return '#757575';
-    }
-  };
-
-  const getRenewalStatusColor = (status: string) => {
-    switch (status) {
-      case 'due':
-        return '#ff9800';
-      case 'overdue':
-        return '#f44336';
-      case 'completed':
-        return '#4caf50';
-      default:
-        return '#757575';
-    }
   };
 
   return (
@@ -856,7 +468,7 @@ const PostPaymentManagement = () => {
           <ActiveIndexCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
-          // branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
           />
 
           <AttendanceDistributionCard
@@ -868,6 +480,7 @@ const PostPaymentManagement = () => {
           <EngagementMetricsCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
+            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
           />
         </Box>
 
@@ -894,26 +507,23 @@ const PostPaymentManagement = () => {
               autoComplete="off"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <img
-                        src={searchGif}
-                        alt="search"
-                        className="search-icon"
-                      />
-                    </InputAdornment>
-                  ),
-                  endAdornment: searchQuery && (
-                    <InputAdornment position="end">
-                      <IconButton onClick={() => setSearchQuery("")}>
-                        <Close />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                  sx: { borderRadius: 2 },
-                },
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <img
+                      src={searchGif}
+                      alt="search"
+                      className="search-icon"
+                    />
+                  </InputAdornment>
+                ),
+                endAdornment: searchQuery && (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setSearchQuery("")}>
+                      <Close />
+                    </IconButton>
+                  </InputAdornment>
+                ),
               }}
               className="search-bar"
             />
@@ -935,8 +545,8 @@ const PostPaymentManagement = () => {
               }}
             >
               <MenuItem value="all">All Users</MenuItem>
-              <MenuItem value="active">Active</MenuItem>
-              <MenuItem value="inactive">Inactive</MenuItem>
+              <MenuItem value="Yes">Active</MenuItem>
+              <MenuItem value="No">Inactive</MenuItem>
             </TextField>
           </Box>
         </Box>
@@ -960,7 +570,13 @@ const PostPaymentManagement = () => {
             </TableHead>
 
             <TableBody>
-              {members.length > 0 ? (
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={11} align="center">
+                    Loading...
+                  </TableCell>
+                </TableRow>
+              ) : members.length > 0 ? (
                 members.map((member) => (
                   <TableRow key={member.memberId} hover>
                     <TableCell className="indicator-cell">
@@ -981,10 +597,24 @@ const PostPaymentManagement = () => {
                         <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
                       </Tooltip>
                     </TableCell>
-                    <TableCell className="column-value" align="left">
+                    <TableCell className="column-value">
                       <Box className="member-name-cell-box">
-                        <Avatar src={member.avatarUrl} sx={{ width: 32, height: 32, mr: 1.5 }} />
-                        <Typography variant="body2" className="member-name-text">
+                        <Badge
+                          overlap="circular"
+                          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                          variant="dot"
+                          sx={{
+                            '& .MuiBadge-dot': {
+                              backgroundColor: member.membershipRenewalStatus === 'Yes' ? '#44b700' : member.membershipRenewalStatus === 'No' ? '#f44336' : 'transparent',
+                              boxShadow: `0 0 0 2px #fff`,
+                            },
+                          }}
+                        >
+                          <Avatar src={member.avatarUrl} sx={{ width: 32, height: 32 }}>
+                            {member.memberName.charAt(0).toUpperCase()}
+                          </Avatar>
+                        </Badge>
+                        <Typography variant="body2" className="member-name-text" sx={{ ml: 1.5 }}>
                           {member.memberName}
                         </Typography>
                       </Box>
@@ -995,7 +625,7 @@ const PostPaymentManagement = () => {
                     </TableCell>
                     <TableCell className="column-value" align="left">{member.membershipType}</TableCell>
                     <TableCell className="column-value" align="center">
-                      <Button variant="text" size="small" onClick={() => handleViewMembershipDetails(member.memberId)} className="table-action-button">
+                      <Button variant="text" size="small" onClick={() => handleViewMembershipDetails(member)} className="table-action-button">
                         View
                       </Button>
                     </TableCell>
@@ -1006,7 +636,7 @@ const PostPaymentManagement = () => {
                     </TableCell>
                     <TableCell className="column-value" align="center">
                       {member.ptTaken === 'Yes' ? (
-                        <Button variant="text" size="small" onClick={() => handleViewPTDetails(member.memberId)} className="table-action-button">
+                        <Button variant="text" size="small" onClick={() => handleViewPTDetails(member)} className="table-action-button">
                           View
                         </Button>
                       ) : (
@@ -1028,7 +658,9 @@ const PostPaymentManagement = () => {
               ) : (
                 <TableRow>
                   <TableCell colSpan={11} align="center">
-                    No members found for the selected branch.
+                    {searchQuery || activityStatusFilter !== 'all'
+                      ? "Data not found for the current filter."
+                      : "No members found for the selected branch."}
                   </TableCell>
                 </TableRow>
               )}
@@ -1039,9 +671,9 @@ const PostPaymentManagement = () => {
         <Pagination
           variant="outlined"
           size="large"
-          count={Math.ceil(totalCustomers / pageSize)}
-          page={currentPage}
-          onChange={(_, newPage) => handlePageChange(newPage)}
+          count={Math.ceil(totalMembers / 10)}
+          page={1}
+          onChange={() => { }}
           className="pagination"
           sx={{
             "& .MuiPaginationItem-page.Mui-selected": {
@@ -1064,60 +696,17 @@ const PostPaymentManagement = () => {
         />
       </Box>
 
-      {isAddNewLeadOpen && (
-        <AddNewLead
-          open={isAddNewLeadOpen}
-          onClose={() => setIsAddNewLeadOpen(false)}
-          onCreate={() => handleNewCustomerCreate()}
-          funnelStageId={
-            funnelStages.find((stage) => stage.isActive)?.id || null
-          }
-        />
-      )}
-
-      {isFunnelStagesAnalyticsOpen && (
-        <FunnelStagesAnalytics
-          open={isFunnelStagesAnalyticsOpen}
-          onClose={() => setIsFunnelStagesAnalyticsOpen(false)}
-        />
-      )}
-
-      {isContactPopupOpen && (
-        <OnCallDetails
-          open={isContactPopupOpen}
-          onClose={() => {
-            setIsContactPopupOpen(false);
-            setSelectedCustomerIdForActions(null);
-            setSelectedCustomerId(null);
-          }}
-          leadId={selectedCustomerId}
-          onCreate={() => handleNewCustomerCreate()}
-        />
-      )}
-
-      {isPaymentModalOpen && paymentModalData && (
-        <PaymentHistoryModal
-          open={isPaymentModalOpen}
-          onClose={() => {
-            setIsPaymentModalOpen(false);
-            setPaymentModalData(null);
-            setSelectedPaymentCustomerId(null);
-          }}
-          customerDetails={paymentModalData.customerDetails}
-          userId={selectedPaymentCustomerId}
-        />
-      )}
-
       {isMembershipModalOpen && membershipModalData && (
         <MembershipDetailsModal
           open={isMembershipModalOpen}
           onClose={() => {
             setIsMembershipModalOpen(false);
             setMembershipModalData(null);
+            setSelectedMembershipCustomerId(null);
           }}
           customerDetails={membershipModalData.customerDetails}
-          activityData={membershipModalData.activityData}
-          renewalHistory={membershipModalData.renewalHistory}
+          userId={selectedMembershipCustomerId}
+          showAlert={showAlert}
         />
       )}
 
@@ -1135,6 +724,20 @@ const PostPaymentManagement = () => {
           cancellationRate={ptDetailsModalData.cancellationRate}
         />
       )}
+
+      {isPaymentModalOpen && paymentModalData && (
+        <PaymentHistoryModal
+          open={isPaymentModalOpen}
+          onClose={() => {
+            setIsPaymentModalOpen(false);
+            setPaymentModalData(null);
+            setSelectedPaymentCustomerId(null);
+          }}
+          customerDetails={paymentModalData.customerDetails}
+          userId={selectedPaymentCustomerId}
+        />
+      )}
+
     </Box>
   );
 };

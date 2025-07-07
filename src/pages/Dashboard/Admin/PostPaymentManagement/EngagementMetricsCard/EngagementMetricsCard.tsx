@@ -29,26 +29,41 @@ import "./EngagementMetricsCard.scss";
 
 interface EngagementDataType {
   totalClients: number;
-  registered: number;
-  participated: number;
+  maleClients: number;
+  femaleClients: number;
   numberOfEvents: number;
-  participationRate: number;
+  eventList: string[];
+  registered: number;
+  registeredMale: number;
+  registeredFemale: number;
+  participated: number;
+  participatedMale: number;
+  participatedFemale: number;
   penetrationRate: number;
+  participationRate: number;
 }
 
 interface EngagementMetricsCardProps {
   refreshData: boolean;
   setRefreshData: (value: boolean) => void;
+  branchId: number | null;
 }
 const getInitialData = (): EngagementDataType => ({
   totalClients: 0,
-  registered: 0,
-  participated: 0,
+  maleClients: 0,
+  femaleClients: 0,
   numberOfEvents: 0,
-  participationRate: 0,
+  eventList: [],
+  registered: 0,
+  registeredMale: 0,
+  registeredFemale: 0,
+  participated: 0,
+  participatedMale: 0,
+  participatedFemale: 0,
   penetrationRate: 0,
+  participationRate: 0,
 });
-const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData }) => {
+const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData, branchId }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
@@ -57,31 +72,12 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
   const [showDemographics, setShowDemographics] = useState<boolean>(false);
   const [participationModalOpen, setParticipationModalOpen] = useState<boolean>(false);
   const [demographicData, setDemographicData] = useState<{ male: number, female: number } | null>(null);
-  const [engagementData, setEngagementData] = useState<EngagementDataType>({
-    totalClients: 200,
-    registered: 150,
-    participated: 95,
-    numberOfEvents: 10,
-    participationRate: 50,
-    penetrationRate: 75,
-  });
-  const participationData = [
-    { event: "Fit Fest", registered: 120, engaged: 80 },
-    { event: "Pongal", registered: 150, engaged: 90 },
-    { event: "New Year", registered: 100, engaged: 75 },
-    { event: "Yoga Day", registered: 180, engaged: 85 },
-    { event: "Diwali", registered: 140, engaged: 95 },
-    { event: "Start Day", registered: 160, engaged: 110 },
-    { event: "Dance Party", registered: 130, engaged: 115 },
-    { event: "Teachers Special", registered: 170, engaged: 125 },
-    { event: "Tamil New Year", registered: 140, engaged: 105 },
-    { event: "Start Day", registered: 160, engaged: 110 },
-    { event: "Dance Party", registered: 130, engaged: 115 },
-    { event: "Teachers Special", registered: 170, engaged: 125 },
-    { event: "Tamil New Year", registered: 140, engaged: 105 },
-    { event: "Fitness Challenge", registered: 190, engaged: 135 }
-
-  ];
+  const [engagementData, setEngagementData] = useState<EngagementDataType>(getInitialData());
+  const participationData = engagementData.eventList.map(event => ({
+    event,
+    registered: Math.floor(Math.random() * (engagementData.totalClients / 2)) + 50,
+    engaged: Math.floor(Math.random() * 100)
+  }));
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -123,8 +119,15 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
   }, [engagementData]);
 
   const fetchEngagementData = useCallback((): void => {
+    if (!branchId) {
+      setLoading(false);
+      setEngagementData(getInitialData());
+      return;
+    }
+
     setLoading(true);
-    apiGet(API.ENGAGEMENT_METRICS_API)
+    const params = `?branchId=${branchId}`;
+    apiGet(`${API.ENGAGEMENT_METRICS_API}${params}`)
       .then((response) => {
         if (response?.status?.code === 1000) {
           setEngagementData(response.data);
@@ -141,11 +144,11 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
       .finally(() => {
         setLoading(false);
       });
-  }, [showAlert]);
+  }, [branchId, showAlert]);
 
   useEffect(() => {
     fetchEngagementData();
-  }, [fetchEngagementData]);
+  }, [branchId, fetchEngagementData]);
 
   useEffect(() => {
     if (refreshData) {
@@ -166,11 +169,21 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
       setSelectedSegmentIndex(index);
       setShowDemographics(true);
 
-      const mockDemographics = {
-        male: Math.floor(data.value * 0.6),
-        female: Math.floor(data.value * 0.4)
-      };
-      setDemographicData(mockDemographics);
+      let demographics = { male: 0, female: 0 };
+      if (index === 0) {
+        demographics = { male: engagementData.participatedMale, female: engagementData.participatedFemale };
+      } else if (index === 1) {
+        demographics = {
+          male: engagementData.registeredMale - engagementData.participatedMale,
+          female: engagementData.registeredFemale - engagementData.participatedFemale
+        };
+      } else if (index === 2) {
+        demographics = {
+          male: engagementData.maleClients - engagementData.registeredMale,
+          female: engagementData.femaleClients - engagementData.registeredFemale
+        };
+      }
+      setDemographicData(demographics);
     }
   };
 

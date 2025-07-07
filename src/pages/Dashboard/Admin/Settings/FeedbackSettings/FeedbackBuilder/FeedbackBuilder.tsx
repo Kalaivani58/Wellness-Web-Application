@@ -20,6 +20,8 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
 import dayjs, { Dayjs } from 'dayjs';
+import { apiPost } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
 import './FeedbackBuilder.scss';
 
 
@@ -101,10 +103,12 @@ const mockQuestions = [
 interface FeedbackBuilderProps {
     feedbackId: number | null;
     onEditComplete: () => void;
+    branchId: number;
+    onCreate: () => void;
 }
 
 const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
-    ({ feedbackId, onEditComplete }, ref) => {
+    ({ feedbackId, onEditComplete, branchId, onCreate }, ref) => {
         const [isAlertVisible, setIsAlertVisible] = useState(false);
         const [alertMessage, setAlertMessage] = useState("");
         const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("success");
@@ -143,11 +147,45 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const handleSubmit = () => {
             if (feedbackId) {
                 console.log("Updating existing feedback...");
+                // TODO: Implement update logic
+                setIsExpanded(false);
+                onEditComplete();
             } else {
-                console.log("Creating new feedback...");
+                const payload = {
+                    branchId,
+                    feedbackName,
+                    service,
+                    type,
+                    purpose: feedbackPurpose,
+                    questions: questions.map(q => ({ text: q.text, category: q.category })),
+                    triggerConfig: {
+                        who: whoValue,
+                        when: whenValue,
+                        scheduleDateTime: scheduleDate ? scheduleDate.toISOString() : null,
+                    },
+                    lifespan: {
+                        startDateTime: startDate ? startDate.toISOString() : null,
+                        endDateTime: endDate ? endDate.toISOString() : null,
+                    },
+                    serviceQuestionCount: serviceCount,
+                    employeeQuestionCount: employeeCount,
+                };
+
+                apiPost(API.CREATE_FEEDBACK_FORM_API, payload)
+                    .then(response => {
+                        if (response.status.code === 1000) {
+                            showAlert('Feedback created successfully!', 'success');
+                            onCreate(); // This will call fetchFeedbacks in the parent
+                            setIsExpanded(false);
+                            onEditComplete();
+                        } else {
+                            showAlert(response.status.message || 'Failed to create feedback.', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        showAlert(error.message || 'An error occurred while creating feedback.', 'error');
+                    });
             }
-            setIsExpanded(false);
-            onEditComplete();
         };
 
         const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
@@ -280,7 +318,15 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                         <MenuItem value="" disabled>Type</MenuItem>
                                     )}
                                 </Select>
-                                <TextField label="Feedback Purpose" fullWidth multiline rows={2} className="control-item purpose-field" />
+                                <TextField
+                                    label="Feedback Purpose"
+                                    fullWidth
+                                    multiline
+                                    rows={2}
+                                    className="control-item purpose-field"
+                                    value={feedbackPurpose}
+                                    onChange={(e) => setFeedbackPurpose(e.target.value)}
+                                />
                                 <Box className="question-counts control-item">
                                     <Typography>Service Questions</Typography>
                                     <Select
@@ -322,7 +368,8 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                             placeholder="Feedback Name"
                                             size="small"
                                             className="q-name-input"
-                                            disabled
+                                            value={feedbackName}
+                                            onChange={(e) => setFeedbackName(e.target.value)}
                                             InputProps={{
                                                 className: "q-name-input-props"
                                             }}

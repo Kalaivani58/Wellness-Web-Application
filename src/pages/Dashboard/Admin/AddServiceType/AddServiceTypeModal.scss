@@ -14,13 +14,24 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 
     .modal-header {
-      @include flexBox($align-items: center, $justify-content: space-between);
-      width: 100%;
-      padding-bottom: 0.5rem;
-      
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
 
-      .MuiTypography-h6 {
-        font-weight: 600;
+      .close-button {
+        padding: 0.25rem;
+      }
+    }
+
+    .modal-body {
+      @include flexBox($align-items: center, $justify-content: center);
+      width: 100%;
+      flex-grow: 1;
+
+      .modal-description {
+        text-align: center;
+        font-weight: 500;
+        color: #000;
       }
     }
 
