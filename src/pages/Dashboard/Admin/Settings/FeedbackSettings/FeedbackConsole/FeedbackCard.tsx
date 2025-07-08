@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { Box, Typography, Button, IconButton, Paper, Dialog } from '@mui/material';
+import React from 'react';
+import { Box, Typography, Button, Paper } from '@mui/material';
 import { Edit, Delete, Visibility } from '@mui/icons-material';
-import FeedbackPreview from './FeedbackPreview';
 import './FeedbackCard.scss';
 
 export interface Feedback {
@@ -19,13 +18,10 @@ interface FeedbackCardProps {
     feedback: Feedback;
     onEdit: (id: number) => void;
     onDelete: (id: number) => void;
+    onPreview: (id: number) => void;
 }
 
-const FeedbackCard: React.FC<FeedbackCardProps> = ({ feedback, onEdit, onDelete }) => {
-    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-
-    const handleOpenPreview = () => setIsPreviewOpen(true);
-    const handleClosePreview = () => setIsPreviewOpen(false);
+const FeedbackCard: React.FC<FeedbackCardProps> = ({ feedback, onEdit, onDelete, onPreview }) => {
     const details = [
         { label: 'Created On', value: feedback.createdOn },
         { label: 'Schedule', value: feedback.schedule },
@@ -56,24 +52,12 @@ const FeedbackCard: React.FC<FeedbackCardProps> = ({ feedback, onEdit, onDelete 
                         <Button variant="outlined" startIcon={<Delete />} className="delete-btn" onClick={() => onDelete(feedback.id)}>
                             Delete
                         </Button>
-                        <Button variant="outlined" startIcon={<Visibility />} className="preview-btn"  onClick={handleOpenPreview}>
+                        <Button variant="outlined" startIcon={<Visibility />} className="preview-btn" onClick={() => onPreview(feedback.id)}>
                             Preview feedback
                         </Button>
                     </Box>
                 </Box>
             </Paper>
-            <Dialog
-                open={isPreviewOpen}
-                onClose={handleClosePreview}
-                PaperProps={{
-                    sx: {
-                        borderRadius: "12px",
-                        maxWidth: '900px',
-                    },
-                }}
-            >
-                <FeedbackPreview feedback={feedback} onClose={handleClosePreview} />
-            </Dialog>
         </>
     );
 };

@@ -105,7 +105,11 @@
         color: white !important;
         height: 35px;
         padding: 0;
+        font-weight: 600;
 
+        .MuiInputBase-input.Mui-disabled{
+          -webkit-text-fill-color: white;
+        }
         .MuiInputBase-input.Mui-disabled::placeholder {
           color: white;
           opacity: 1;
@@ -124,7 +128,7 @@
     }
   }
   .questions-list {
-    max-height: 378px;
+    max-height: 400px;
     overflow-y: auto;
   }
   .q-drag-handle {
@@ -205,6 +209,16 @@
       .MuiButton-endIcon {
         margin-left: 12px;
       }
+    }
+  }
+  .popover-content {
+    position: relative;
+    padding: 0;
+    .popover-close-button {
+      position: absolute !important;
+      right: 0;
+      top: 0;
+      z-index: 1;
     }
   }
 

@@ -32,7 +32,7 @@
       }
     }
     .comments-cell {
-      max-width: 100px; // Adjust this width as needed
+      max-width: 100px;
       .comment-text {
         white-space: nowrap;
         overflow: hidden;
@@ -45,6 +45,17 @@
       }
     }
   }
+}
+.pagination {
+  position: relative;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  @include flexBox($align-items: center, $justify-content: center);
+  padding: 2.45rem 0;
+  z-index: 5;
+  margin-top: 20px;
 }
 .search-bar {
   .search-icon {
@@ -84,6 +95,6 @@
   font-weight: 400;
 }
 .sentiment-neutral {
-  color: #c8cf75; // A neutral gray color
+  color: #c8cf75;
   font-weight: 500;
 }

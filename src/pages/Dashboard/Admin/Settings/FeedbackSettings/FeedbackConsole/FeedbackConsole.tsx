@@ -14,14 +14,15 @@ import {
     DialogActions,
     DialogContent,
     DialogContentText,
-    DialogTitle
+    DialogTitle,
+    CircularProgress,
 } from '@mui/material';
 import { CalendarToday, ArrowDropDown, Add as AddIcon, Delete, Close } from '@mui/icons-material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { Dayjs } from 'dayjs';
-import FeedbackCard from './FeedbackCard';
+import FeedbackCard, { Feedback } from './FeedbackCard';
 import './FeedbackConsole.scss';
 import searchGif from '../../../../../../assets/media/gif/search.gif'
 
@@ -70,9 +71,13 @@ const mockFeedbackData = [
 
 interface FeedbackConsoleProps {
     onEdit: (id: number) => void;
+    feedbackData: Feedback[];
+    isLoading: boolean;
+    onDeleteConfirm: (id: number) => void;
+    onPreview: (id: number) => void;
 }
-const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit }) => {
-    const [feedbackData, setFeedbackData] = useState(mockFeedbackData);
+
+const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData, isLoading, onDeleteConfirm, onPreview }) => {
     const [serviceType, setServiceType] = useState('pt_session');
     const [createdDate, setCreatedDate] = useState<Dayjs | null>(null);
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -90,9 +95,7 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit }) => {
 
     const handleConfirmDelete = () => {
         if (feedbackIdToDelete !== null) {
-            setFeedbackData(currentData =>
-                currentData.filter(feedback => feedback.id !== feedbackIdToDelete)
-            );
+            onDeleteConfirm(feedbackIdToDelete);
         }
         handleCloseDeleteDialog();
     };
@@ -157,13 +160,19 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit }) => {
                 </FormControl>
 
                 <Box className="feedback-grid-wrapper">
-                    <Grid container spacing={3} className="feedback-grid" ref={scrollRef}>
-                        {feedbackData.map((feedback) => (
-                            <Grid item xs={12} sm={6} md={4} lg={3} key={feedback.id} className="feedback-grid-item">
-                                <FeedbackCard feedback={feedback} onEdit={onEdit} onDelete={handleDeleteClick} />
-                            </Grid>
-                        ))}
-                    </Grid>
+                    {isLoading ? (
+                        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '200px' }}>
+                            <CircularProgress />
+                        </Box>
+                    ) : (
+                        <Grid container spacing={3} className="feedback-grid" ref={scrollRef}>
+                            {feedbackData.map((feedback) => (
+                                <Grid item xs={12} sm={6} md={4} lg={3} key={feedback.id} className="feedback-grid-item">
+                                    <FeedbackCard feedback={feedback} onEdit={onEdit} onDelete={handleDeleteClick} onPreview={onPreview} />
+                                </Grid>
+                            ))}
+                        </Grid>
+                    )}
                 </Box>
             </Paper>
             <Dialog
@@ -186,8 +195,8 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit }) => {
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleCloseDeleteDialog} startIcon={<Close />} sx={{textTransform: 'none'}}>Cancel</Button>
-                    <Button onClick={handleConfirmDelete}  autoFocus startIcon={<Delete />} sx={{textTransform: 'none'}}>
+                    <Button onClick={handleCloseDeleteDialog} startIcon={<Close />} sx={{ textTransform: 'none' }}>Cancel</Button>
+                    <Button onClick={handleConfirmDelete} autoFocus startIcon={<Delete />} sx={{ textTransform: 'none' }}>
                         Delete
                     </Button>
                 </DialogActions>

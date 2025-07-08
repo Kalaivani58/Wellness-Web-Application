@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
     Box,
     Typography,
@@ -10,11 +10,19 @@ import {
     Paper,
 } from "@mui/material";
 import AddIcon from '@mui/icons-material/Add';
+import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./FeedbackSettings.scss";
 import AddServiceTypeModal from "../../AddServiceType/AddServiceTypeModal";
 import FeedbackConsole from "./FeedbackConsole/FeedbackConsole";
 import FeedbackBuilder from "./FeedbackBuilder/FeedbackBuilder";
 import FeedbackThresholdCard from "./FeedbackThresholdCard/FeedbackThresholdCard";
+import { apiGet, apiDelete } from "../../../../../services/ApiServices";
+import * as API from '../../../../../constants/api';
+import dayjs, { Dayjs } from "dayjs";
+import { Feedback } from "./FeedbackConsole/FeedbackCard";
+import { Dialog, CircularProgress } from "@mui/material";
+import { useDebounce } from "use-debounce";
+import FeedbackPreview from "./FeedbackConsole/FeedbackPreview";
 
 interface ServiceSetting {
     id: number;
@@ -45,12 +53,106 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     const [settings, setSettings] = useState<ServiceSetting[]>(initialServiceSettings);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingFeedbackId, setEditingFeedbackId] = useState<number | null>(null);
+    const [feedbackData, setFeedbackData] = useState<Feedback[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+    const [previewData, setPreviewData] = useState<any>(null);
+    const [isPreviewLoading, setIsPreviewLoading] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [createdDate, setCreatedDate] = useState<Dayjs | null>(null);
+    const [debouncedSearch] = useDebounce(searchQuery, 500);
     const builderRef = useRef<HTMLDivElement>(null);
+    const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
+    const [alertMessage, setAlertMessage] = useState<string>("");
+    const [alertSeverity, setAlertSeverity] = useState<"error" | "info" | "success" | "warning">("error");
+
+    const showAlert = (
+        message: string,
+        severity: "error" | "info" | "success" | "warning"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    };
 
     const fetchFeedbacks = () => {
-        console.log("Refreshing feedback list...");
-        // TODO: Implement API call to fetch feedbacks for the branch
+        setIsLoading(true);
+        const params = new URLSearchParams();
+        params.append('branchId', branchId.toString());
+        if (debouncedSearch) {
+            params.append('searchQuery', debouncedSearch);
+        }
+        if (createdDate) {
+            params.append('createdOn', createdDate.format('YYYY-MM-DD'));
+        }
+        apiGet(`${API.GET_FEEDBACK_FORMS_API}?branchId=${branchId}`)
+            .then(response => {
+                if (response.status.code === 1000 && response.data) {
+                    const formattedData = response.data.map((item: any) => ({
+                        id: item.id,
+                        name: item.feedbackName || `Feedback #${item.id}`,
+                        createdOn: dayjs(item.createdOn).format('DD-MM-YY / h:mm A'),
+                        schedule: item.schedule || 'Instant Trigger',
+                        activePeriod: `${item.activePeriod.start ? dayjs(item.activePeriod.start).format('DD-MM-YY') : 'N/A'} to ${item.activePeriod.end ? dayjs(item.activePeriod.end).format('DD-MM-YY') : 'N/A'}`,
+                        status: item.status ? 'Active' : 'Inactive',
+                        audience: item.audience || 'N/A',
+                        count: item.count || 0, // Assuming count might be missing
+                    }));
+                    setFeedbackData(formattedData);
+                } else {
+                    showAlert(response.status.message || 'Failed to fetch feedback forms.', 'error');
+                }
+            })
+            .catch(error => {
+                showAlert(error.message || 'An error occurred while fetching feedback.', 'error');
+            })
+            .finally(() => {
+                setIsLoading(false);
+            });
     };
+    const handleOpenPreview = (id: number) => {
+        setIsPreviewOpen(true);
+        setIsPreviewLoading(true);
+        apiGet(API.get_feedback_form_details_api(id))
+            .then(response => {
+                if (response.status.code === 1000 && response.data) {
+                    setPreviewData(response.data);
+                } else {
+                    showAlert(response.status.message || 'Failed to fetch feedback details.', 'error');
+                    setIsPreviewOpen(false);
+                }
+            })
+            .catch(error => {
+                showAlert(error.message || 'An error occurred while fetching details.', 'error');
+                setIsPreviewOpen(false);
+            })
+            .finally(() => {
+                setIsPreviewLoading(false);
+            });
+    };
+
+    const handleClosePreview = () => {
+        setIsPreviewOpen(false);
+        setPreviewData(null);
+    };
+    const handleDeleteFeedback = (id: number) => {
+        apiDelete(API.delete_feedback_form_api(id))
+            .then(response => {
+                if (response.status.code === 1000) {
+                    showAlert('Feedback form deleted successfully.', 'success');
+                    fetchFeedbacks(); // Refresh the list
+                } else {
+                    showAlert(response.status.message || 'Failed to delete feedback form.', 'error');
+                }
+            })
+            .catch(error => {
+                showAlert(error.message || 'An error occurred while deleting the feedback form.', 'error');
+            });
+    };
+
+    useEffect(() => {
+        fetchFeedbacks();
+    }, [branchId]);
 
     const handleEdit = (id: number) => {
         setEditingFeedbackId(id);
@@ -92,6 +194,12 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
 
     return (
         <>
+            <CustomAlert
+                message={alertMessage}
+                severity={alertSeverity}
+                isVisible={isAlertVisible}
+                onClose={() => setIsAlertVisible(false)}
+            />
             <Paper className="feedback-settings-container" elevation={10}>
                 <AddServiceTypeModal
                     open={isModalOpen}
@@ -151,7 +259,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 </Box>
             </Paper>
 
-            <FeedbackConsole onEdit={handleEdit} />
+            <FeedbackConsole onEdit={handleEdit} feedbackData={feedbackData} isLoading={isLoading} onDeleteConfirm={handleDeleteFeedback} onPreview={handleOpenPreview} />
 
             <FeedbackBuilder
                 ref={builderRef}
@@ -161,6 +269,24 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 onCreate={fetchFeedbacks}
             />
             <FeedbackThresholdCard />
+            <Dialog
+                open={isPreviewOpen}
+                onClose={handleClosePreview}
+                PaperProps={{
+                    sx: {
+                        borderRadius: "12px",
+                        maxWidth: '900px',
+                    },
+                }}
+            >
+                {isPreviewLoading ? (
+                    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '400px', width: '400px' }}>
+                        <CircularProgress />
+                    </Box>
+                ) : (
+                    previewData && <FeedbackPreview feedback={previewData} onClose={handleClosePreview} />
+                )}
+            </Dialog>
         </>
     );
 };

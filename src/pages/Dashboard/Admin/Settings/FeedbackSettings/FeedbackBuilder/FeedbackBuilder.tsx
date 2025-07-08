@@ -1,4 +1,4 @@
-import React, { useEffect, useState, forwardRef, useRef } from 'react';
+import React, { useEffect, useState, forwardRef } from 'react';
 import {
     Box,
     Typography,
@@ -11,16 +11,16 @@ import {
     IconButton,
     Chip,
     SelectChangeEvent,
-    Popover
+    Popover,
 } from '@mui/material';
 import CustomAlert from '../../../../../../components/Alert/CustomAlert';
-import { Edit, Autorenew, CalendarToday, NoteAdd, Send, AutoAwesome, DragIndicator, Event, Add as AddIcon, Close as CloseIcon, Check } from '@mui/icons-material';
+import { Edit, Autorenew, NoteAdd, AutoAwesome, DragIndicator, Event, Add as AddIcon, Close as CloseIcon, Check } from '@mui/icons-material';
 import { DragDropContext, Droppable, Draggable, DropResult } from 'react-beautiful-dnd';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
 import dayjs, { Dayjs } from 'dayjs';
-import { apiPost } from '../../../../../../services/ApiServices';
+import { apiGet, apiPost, apiPut } from '../../../../../../services/ApiServices';
 import * as API from '../../../../../../constants/api';
 import './FeedbackBuilder.scss';
 
@@ -47,21 +47,10 @@ const typeOptionsMap: { [key: string]: string[] } = {
         'Fitness Challenge',
     ],
 };
-const whoOptionsMap: { [key: string]: string[] } = {
-    pt_session: [
-        'All PT Clients',
-        'PT Trial Users',
-        'Inactive PT Clients',
-        'First-Time PT Users',
-        'PT Clients With Feedback Submitted',
-        'PT Package Nearing Expiry',
-        'Switched Trainers Midway',
-    ],
+// Mock data for services that don't have a dedicated API endpoint yet.
+const mockWhoOptionsMap: { [key: string]: string[] } = {
     classes: [
         'All Class-Bookers',
-        'Attended Same Class Multiple Times',
-        'Cross-Module Bookers (e.g., Yoga + Zumba)',
-        'Weekend-Only Bookers',
         'First-Time Class Bookers',
         'Frequent No-Shows',
         'Class Pass Expired',
@@ -70,35 +59,16 @@ const whoOptionsMap: { [key: string]: string[] } = {
         'All Wallet Users',
         'Wallet Linked But Never Used',
         'Wallet Refund Requested',
-        'Failed Transactions',
-        'Wallet Balance < ₹100',
     ],
-    offers: [
-        'All Members',
-        'New Members',
-        'Inactive Members',
-        'Membership Expiring Soon',
-        'Long-Term Members',
-        'Members With No Check-ins in Last 30 Days',
-        'Referral-Based Members',
-    ],
-    survey: [],
-    campaign: [],
-    events: [],
+    survey: ['All Members', 'New Members'],
+    campaign: ['All Members', 'New Members'],
+    events: ['All Event Attendees', 'First-time Attendees'],
 };
-
-const mockQuestions = [
-    { id: 1, text: 'How would you rate the cleanliness of the gym facility?', category: 'Service' },
-    { id: 2, text: 'How satisfied are you with the equipment availability and condition?', category: 'Employee' },
-    { id: 3, text: 'How do you rate the trainer’s professionalism and support?', category: 'Service' },
-    { id: 4, text: 'How would you rate the overall ambiance and environment of the gym?', category: 'Sentiment' },
-    { id: 5, text: 'How likely are you to recommend this gym to a friend or colleague?', category: 'Employee' },
-    { id: 6, text: 'How would you rate the cleanliness of the gym facility?', category: 'Service' },
-    { id: 7, text: 'How satisfied are you with the equipment availability and condition?', category: 'Employee' },
-    { id: 8, text: 'How do you rate the trainer’s professionalism and support?', category: 'Service' },
-    { id: 9, text: 'How would you rate the overall ambiance and environment of the gym?', category: 'Sentiment' },
-    { id: 10, text: 'How likely are you to recommend this gym to a friend or colleague?', category: 'Employee' },
-];
+interface Question {
+    id: number;
+    text: string;
+    category: string;
+}
 
 interface FeedbackBuilderProps {
     feedbackId: number | null;
@@ -109,17 +79,20 @@ interface FeedbackBuilderProps {
 
 const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
     ({ feedbackId, onEditComplete, branchId, onCreate }, ref) => {
-        const [isAlertVisible, setIsAlertVisible] = useState(false);
-        const [alertMessage, setAlertMessage] = useState("");
-        const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("success");
+        const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
+        const [alertMessage, setAlertMessage] = useState<string>("");
+        const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
         const [isExpanded, setIsExpanded] = useState(false);
-        const [questions, setQuestions] = useState(mockQuestions);
+        const [questions, setQuestions] = useState<Question[]>([]);// set to mock data if needed
         const [service, setService] = useState('pt_session');
         const [type, setType] = useState('All');
+        const [feedbackName, setFeedbackName] = useState('');
+        const [feedbackPurpose, setFeedbackPurpose] = useState('');
         const [currentTypes, setCurrentTypes] = useState<string[]>(typeOptionsMap.pt_session);
         const [serviceCount, setServiceCount] = useState(5);
         const [whoValue, setWhoValue] = useState('');
-        const [currentWhoOptions, setCurrentWhoOptions] = useState<string[]>(whoOptionsMap.pt_session);
+        const [currentWhoOptions, setCurrentWhoOptions] = useState<string[]>([]);
+        const [isWhoLoading, setIsWhoLoading] = useState(false);
         const [whenValue, setWhenValue] = useState('');
         const [scheduleDate, setScheduleDate] = useState<Dayjs | null>(null);
         const [startDate, setStartDate] = useState<Dayjs | null>(null);
@@ -131,10 +104,77 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const sentimentCount = 3;
         useEffect(() => {
             if (feedbackId !== null) {
-                console.log(`Editing feedback ID: ${feedbackId}`);
                 setIsExpanded(true);
+                apiGet(API.get_feedback_form_details_api(feedbackId))
+                    .then(response => {
+                        if (response.status.code === 1000 && response.data) {
+                            const data = response.data;
+                            setFeedbackName(data.feedbackName);
+                            setService(data.serviceType);
+                            setType(data.serviceCategory);
+                            setFeedbackPurpose(data.feedbackPurpose);
+                            setQuestions(data.questions.map((q: any, index: number) => ({ id: q.id || index, ...q })));
+                            setWhoValue(data.triggerFor);
+                            setWhenValue(data.triggerCondition);
+                            setScheduleDate(data.scheduleDateTime ? dayjs(data.scheduleDateTime) : null);
+                            setStartDate(data.startDate ? dayjs(data.startDate) : null);
+                            setEndDate(data.endDate ? dayjs(data.endDate) : null);
+                            setServiceCount(data.serviceQuestionCount);
+                        } else {
+                            showAlert(response.status.message || 'Failed to fetch feedback details.', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        showAlert(error.message || 'An error occurred while fetching details.', 'error');
+                    });
+            } else {
+                setIsExpanded(false);
             }
         }, [feedbackId]);
+
+        useEffect(() => {
+            const fetchWhoOptions = () => {
+                setIsWhoLoading(true);
+                let apiCall;
+
+                if (service === 'pt_session') {
+                    apiCall = apiGet(API.GET_PT_RECIPIENT_OPTIONS_API);
+                } else if (service === 'offers') {
+                    apiCall = apiGet(API.GET_GT_RECIPIENT_OPTIONS_API);
+                } else {
+                    // Use mock data for other services
+                    setCurrentWhoOptions(mockWhoOptionsMap[service] || []);
+                    setIsWhoLoading(false);
+                    return;
+                }
+
+                apiCall.then(response => {
+                    if (response.status.code === 1000 && response.data) {
+                        // Combine all arrays from the response data into one
+                        const combinedOptions = Object.values(response.data).flat();
+                        setCurrentWhoOptions(combinedOptions as string[]);
+                    } else {
+                        setCurrentWhoOptions([]);
+                        showAlert(response.status.message || 'Could not load audience options.', 'error');
+                    }
+                }).catch(error => {
+                    setCurrentWhoOptions([]);
+                    showAlert(error.message || 'An error occurred while fetching audience options.', 'error');
+                }).finally(() => {
+                    setIsWhoLoading(false);
+                });
+            };
+
+            if (service) {
+                fetchWhoOptions();
+            }
+        }, [service]);
+
+        useEffect(() => {
+            if (whenValue === 'schedule') {
+                setStartDate(scheduleDate);
+            }
+        }, [scheduleDate, whenValue]);
 
         const handleToggleExpand = () => {
             const newExpandedState = !isExpanded;
@@ -144,38 +184,112 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             }
         };
 
-        const handleSubmit = () => {
-            if (feedbackId) {
-                console.log("Updating existing feedback...");
-                // TODO: Implement update logic
-                setIsExpanded(false);
-                onEditComplete();
-            } else {
-                const payload = {
-                    branchId,
-                    feedbackName,
-                    service,
-                    type,
-                    purpose: feedbackPurpose,
-                    questions: questions.map(q => ({ text: q.text, category: q.category })),
-                    triggerConfig: {
-                        who: whoValue,
-                        when: whenValue,
-                        scheduleDateTime: scheduleDate ? scheduleDate.toISOString() : null,
-                    },
-                    lifespan: {
-                        startDateTime: startDate ? startDate.toISOString() : null,
-                        endDateTime: endDate ? endDate.toISOString() : null,
-                    },
-                    serviceQuestionCount: serviceCount,
-                    employeeQuestionCount: employeeCount,
-                };
+        const showAlert = (
+            message: string,
+            severity: "error" | "info" | "success" | "warning"
+        ) => {
+            setIsAlertVisible(true);
+            setAlertMessage(message);
+            setAlertSeverity(severity);
+        };
 
+        const handleGenerateQuestions = () => {
+            const payload = {
+                service: service,
+                serviceType: type,
+                purpose: feedbackPurpose,
+                serviceQuestions: serviceCount,
+                employeeQuestions: employeeCount,
+                sentimentQuestions: sentimentCount,
+            };
+
+            apiPost(API.GENERATE_FEEDBACK_QUESTIONS_API, payload)
+                .then(response => {
+                    if (response.status.code === 1000 && response.data.questions) {
+                        const newQuestions = response.data.questions.map((q: any, index: number) => ({
+                            id: index + 1,
+                            text: q.text,
+                            category: q.category,
+                        }));
+                        setQuestions(newQuestions);
+                        showAlert('Questions generated successfully!', 'success');
+                    } else {
+                        showAlert(response.status.message || 'Failed to generate questions.', 'error');
+                    }
+                })
+                .catch(error => {
+                    showAlert(error.message || 'An error occurred while generating questions.', 'error');
+                });
+        };
+
+        const handleRegenerateQuestion = (questionId: number, currentQuestionText: string, category: string) => {
+            const payload = {
+                service: service,
+                serviceType: type,
+                purpose: feedbackPurpose,
+                oldQuestion: currentQuestionText,
+                category: category,
+            };
+
+            apiPost(API.REGENERATE_FEEDBACK_QUESTION_API, payload)
+                .then(response => {
+                    if (response.status.code === 1000 && response.data.newQuestion) {
+                        const updatedQuestions = questions.map(q =>
+                            q.id === questionId ? { ...q, text: response.data.newQuestion.text } : q
+                        );
+                        setQuestions(updatedQuestions);
+                        showAlert('Question regenerated successfully!', 'success');
+                    } else {
+                        showAlert(response.status.message || 'Failed to regenerate question.', 'error');
+                    }
+                })
+                .catch(error => {
+                    showAlert(error.message || 'An error occurred while regenerating the question.', 'error');
+                });
+        };
+
+        const handleSubmit = () => {
+            const payload = {
+                branchId,
+                feedbackName,
+                serviceType: service,
+                serviceCategory: type,
+                feedbackPurpose: feedbackPurpose,
+                questions: questions.map(q => ({
+                    id: q.id,
+                    text: q.text,
+                    category: q.category
+                })),
+                triggerFor: whoValue,
+                triggerCondition: whenValue,
+                scheduleDateTime: scheduleDate ? scheduleDate.toISOString() : null,
+                startDate: startDate ? startDate.toISOString() : null,
+                endDate: endDate ? endDate.toISOString() : null,
+                serviceQuestionCount: serviceCount,
+                employeeQuestionCount: employeeCount,
+                sentimentQuestionCount: sentimentCount,
+            };
+
+            if (feedbackId) {
+                apiPut(API.update_feedback_form_api(feedbackId), payload)
+                    .then(response => {
+                        if (response.status.code === 1000) {
+                            showAlert('Feedback updated successfully!', 'success');
+                            onCreate(); // Refreshes the list
+                            onEditComplete(); // Collapses the builder
+                        } else {
+                            showAlert(response.status.message || 'Failed to update feedback.', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        showAlert(error.message || 'An error occurred while updating feedback.', 'error');
+                    });
+            } else {
                 apiPost(API.CREATE_FEEDBACK_FORM_API, payload)
                     .then(response => {
                         if (response.status.code === 1000) {
                             showAlert('Feedback created successfully!', 'success');
-                            onCreate(); // This will call fetchFeedbacks in the parent
+                            onCreate();
                             setIsExpanded(false);
                             onEditComplete();
                         } else {
@@ -188,13 +302,10 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             }
         };
 
-        const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
-            setAlertMessage(message);
-            setAlertSeverity(severity);
-            setIsAlertVisible(true);
-        };
-
         const handleOpenPicker = (event: React.MouseEvent<HTMLButtonElement>, picker: 'start' | 'end' | 'schedule') => {
+            if (picker === 'schedule' && !scheduleDate) {
+                setScheduleDate(dayjs());
+            }
             setPopoverAnchor(event.currentTarget);
             setActivePicker(picker);
         };
@@ -230,14 +341,23 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             }
         };
         const handleWhenChange = (event: SelectChangeEvent<string>) => {
-            setWhenValue(event.target.value);
+            const newWhenValue = event.target.value;
+            setWhenValue(newWhenValue);
+
+            if (newWhenValue === 'immediate') {
+                setStartDate(dayjs());
+                setScheduleDate(null);
+            } else if (newWhenValue !== 'schedule') {
+                setStartDate(null);
+            }
         };
 
-        const handleScheduleClick = () => {
-            if (whenDropdownRef.current) {
-                setPopoverAnchor(whenDropdownRef.current);
-                setActivePicker('schedule');
+        const handleScheduleClick = (event: React.MouseEvent<HTMLElement>) => {
+            if (!scheduleDate) {
+                setScheduleDate(dayjs());
             }
+            setPopoverAnchor(event.currentTarget);
+            setActivePicker('schedule');
         };
 
         const handleServiceChange = (event: any) => {
@@ -251,8 +371,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             } else {
                 setType('');
             }
-            const newWhoOptions = whoOptionsMap[newService] || [];
-            setCurrentWhoOptions(newWhoOptions);
             setWhoValue('');
         };
 
@@ -290,8 +408,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 {isExpanded && (
                     <>
                         <Grid container spacing={3}>
-                            {/* === TOP ROW === */}
-                            {/* Left Panel */}
                             <Grid item xs={12} md={4} className="left-controls-section">
                                 <Select value={service} onChange={handleServiceChange} fullWidth className="control-item green-select">
                                     <MenuItem value="pt_session">PT Session</MenuItem>
@@ -355,7 +471,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                         <Typography>{sentimentCount}</Typography>
                                     </Box>
                                 </Box>
-                                <Button variant="contained" className="generate-btn control-item" startIcon={<AutoAwesome />}>
+                                <Button variant="contained" className="generate-btn control-item" startIcon={<AutoAwesome />} onClick={handleGenerateQuestions}>
                                     Generate Questions
                                 </Button>
                             </Grid>
@@ -370,11 +486,9 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                             className="q-name-input"
                                             value={feedbackName}
                                             onChange={(e) => setFeedbackName(e.target.value)}
+                                            disabled={feedbackId !== null}
                                             InputProps={{
                                                 className: "q-name-input-props"
-                                            }}
-                                            sx={{
-                                                fontWeight: '600'
                                             }}
                                         />
                                         <Typography className="q-actions">Edit / Recreate</Typography>
@@ -397,7 +511,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                                                     <Typography className="q-name">Q{index + 1}: {q.text}</Typography>
                                                                     <Box className="q-actions">
                                                                         <IconButton size="small"><Edit fontSize="inherit" /></IconButton>
-                                                                        <IconButton size="small"><Autorenew fontSize="inherit" /></IconButton>
+                                                                        <IconButton size="small" onClick={() => handleRegenerateQuestion(q.id, q.text, q.category)}><Autorenew fontSize="inherit" /></IconButton>
                                                                     </Box>
                                                                     <Box className="q-category">
                                                                         <Chip label={q.category} size="small" className="category-chip" />
@@ -424,9 +538,11 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                             fullWidth
                                             displayEmpty
                                             className="config-select"
-                                            disabled={currentWhoOptions.length === 0}
+                                            disabled={isWhoLoading || currentWhoOptions.length === 0}
                                         >
-                                            <MenuItem value="" disabled>Who Should receive this Feedback</MenuItem>
+                                            <MenuItem value="" disabled>
+                                                {isWhoLoading ? 'Loading...' : 'Who Should receive this Feedback'}
+                                            </MenuItem>
                                             {currentWhoOptions.map((option) => (
                                                 <MenuItem key={option} value={option}>{option}</MenuItem>
                                             ))}
@@ -441,7 +557,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                             >
                                                 <MenuItem value="" disabled>When Feedback should be Triggered</MenuItem>
                                                 <MenuItem value="immediate">Immediate</MenuItem>
-                                                <MenuItem value="schedule" onClick={handleScheduleClick}>Schedule</MenuItem>
+                                                <MenuItem value="schedule" onClick={(e) => handleScheduleClick(e)}>Schedule</MenuItem>
                                             </Select>
                                         </Box>
                                     </Box>
@@ -458,6 +574,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                                 className="set-date-btn"
                                                 endIcon={<Event />}
                                                 onClick={(e) => handleOpenPicker(e, 'start')}
+                                                disabled={whenValue === 'schedule' || whenValue === 'immediate'}
                                             >
                                                 {startDate ? startDate.format('DD/MM/YY h:mm A') : 'Set Date/Time'}
                                             </Button>
@@ -479,18 +596,14 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                         anchorEl={popoverAnchor}
                                         onClose={handleClosePopover}
                                         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-                                        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                                        transformOrigin={{ vertical: 'bottom', horizontal: 'right' }}
                                     >
-                                        <Box position="relative">
+                                        <Box className="popover-content">
                                             <IconButton
                                                 aria-label="close"
                                                 onClick={handleClosePopover}
-                                                sx={{
-                                                    position: 'absolute',
-                                                    right: 8,
-                                                    top: 8,
-                                                    zIndex: 1,
-                                                }}
+                                                className="popover-close-button"
+                                                sx={{ marginLeft: '18rem' }}
                                             >
                                                 <CloseIcon />
                                             </IconButton>

@@ -2,41 +2,28 @@ import React from "react";
 import { Box, Typography, Button, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import "./FeedbackPreview.scss";
-import { Feedback } from "./FeedbackCard";
+import dayjs from "dayjs";
 
 interface FeedbackPreviewProps {
-  feedback: Feedback; // Keep this for future dynamic data
+  feedback: any; 
   onClose: () => void;
 }
 
-// Using hardcoded details to perfectly match the provided image for styling
-const details = [
-  { label: "Service Type", value: "PT Session" },
-  { label: "Type", value: "Transformation" },
-  { label: "Feedback Name", value: "Feedback Name-1" },
-  { label: "Feedback Purpose", value: "---" },
-  { label: "Created On", value: "23-06-25 / 9:00 AM" },
-  { label: "Schedule", value: "Instant Trigger" },
-  { label: "Active Period", value: "24-06-25 to 30-06-25" },
-  { label: "Status", value: "Active" },
-  { label: "Audience", value: "All PT Clients" },
-  { label: "Count", value: "100" },
-];
-
-const questions = [
-  { id: 1, text: "How would you rate the cleanliness of the gym facility?", type: "Service" },
-  { id: 2, text: "How satisfied are you with the equipment availability and condition?", type: "Employee" },
-  { id: 3, text: "How do you rate the trainer’s professionalism and support?", type: "Employee" },
-  { id: 4, text: "How would you rate the cleanliness of the gym facility?", type: "Service" },
-  { id: 5, text: "How would you rate the cleanliness of the gym facility?", type: "Service" },
-  { id: 6, text: "How would you rate the overall ambiance and environment of the gym?", type: "Employee" },
-  { id: 7, text: "How would you rate the cleanliness of the gym facility?", type: "Sentiment" },
-  { id: 8, text: "How likely are you to recommend this gym to a friend or colleague?", type: "Sentiment" },
-  { id: 9, text: "How would you rate the cleanliness of the gym facility?", type: "Service" },
-  { id: 10, text: "How satisfied are you with the equipment availability and condition?", type: "Sentiment" },
-];
-
 const FeedbackPreview: React.FC<FeedbackPreviewProps> = ({ feedback, onClose }) => {
+    const details = [
+    { label: "Service Type", value: feedback.serviceType },
+    { label: "Type", value: feedback.serviceCategory },
+    { label: "Feedback Name", value: feedback.feedbackName },
+    { label: "Feedback Purpose", value: feedback.feedbackPurpose || "---" },
+    { label: "Created On", value: dayjs(feedback.createdOn).format('DD-MM-YY / h:mm A') },
+    { label: "Schedule", value: feedback.triggerCondition },
+    { label: "Active Period", value: `${feedback.startDate ? dayjs(feedback.startDate).format('DD-MM-YY') : 'N/A'} to ${feedback.endDate ? dayjs(feedback.endDate).format('DD-MM-YY') : 'N/A'}` },
+    { label: "Status", value: feedback.status ? 'Active' : 'Inactive' },
+    { label: "Audience", value: feedback.triggerFor },
+    { label: "Count", value: feedback.questions.length },
+  ];
+
+  const questions = feedback.questions || [];
   return (
     <Box className="feedback-modal">
       <Box className="feedback-header">
@@ -58,12 +45,12 @@ const FeedbackPreview: React.FC<FeedbackPreviewProps> = ({ feedback, onClose }) 
         </Box>
 
         <Box className="feedback-right">
-          {questions.map((q) => (
-            <Box key={q.id} className="feedback-question">
+          {questions.map((q: any, index: number) => (
+            <Box key={q.id || index} className="feedback-question">
               <Typography className="question-text">
-                Q{q.id}: {q.text}
+                Q{index + 1}: {q.text}
               </Typography>
-              <Button className="type-button" disabled>{q.type}</Button>
+              <Button className="type-button" disabled>{q.category}</Button>
             </Box>
           ))}
         </Box>

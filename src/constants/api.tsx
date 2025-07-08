@@ -192,6 +192,25 @@ export const getEngagementMetricsApi = (userId: string) => `${BASE_URL}/post-pay
 export const getAttendanceDistributionApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/attendance-distribution`;
 
 export const CREATE_FEEDBACK_FORM_API = `${BASE_URL}/post-payment/feedback-form/create`;
+
+export const GENERATE_FEEDBACK_QUESTIONS_API = `${BASE_URL}/post-payment/feedback/generate-questions`;
+
+export const REGENERATE_FEEDBACK_QUESTION_API = `${BASE_URL}/post-payment/feedback/regenerate-question`;
+
+export const GET_FEEDBACK_FORMS_API = `${BASE_URL}/post-payment/feedback-form/list`;
+
+export const get_feedback_form_details_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/${id}`;
+
+export const update_feedback_form_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/update/${id}`;
+
+export const delete_feedback_form_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/delete/${id}`;
+
+export const GET_PT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/pt-recipient-options`;
+
+export const GET_GT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/gt-recipient-options`;
+
+export const GET_FEEDBACK_RESPONSES_API = `${BASE_URL}/post-payment/feedback/responses`;
+
 export const GET_PT_SESSION_SUMMARY = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-session-summary`;
 export const GET_PT_UPCOMING_SESSIONS = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-upcoming-sessions`;
 export const GET_PT_RENEWAL_HISTORY = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-renewal-history`;
@@ -205,5 +224,5 @@ export const GET_SENTIMENT_COUNTS_API = `${BASE_URL}/post-payment/feedback/analy
 export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;
 
 export function GET_CATEGORY_WISE_API(GET_CATEGORY_WISE_API: any, arg1: { params: { month: any; year: any; }; }) {
-    throw new Error("Function not implemented.");
+  throw new Error("Function not implemented.");
 }
