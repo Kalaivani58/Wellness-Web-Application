@@ -89,72 +89,70 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
     const [cancellationRate, setCancellationRate] = useState<PTCancellationRateData | null>(null);
     const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
-        if (!open || !userId) return;
-        
-        setLoading(true);
-        
-        const fetchData = async () => {
-            try {
-                const [sessionRes, upcomingRes, renewalRes, cancellationRes] = await Promise.all([
-                    apiGet(API.GET_PT_SESSION_SUMMARY(userId)),
-                    apiGet(API.GET_PT_UPCOMING_SESSIONS(userId)),
-                    apiGet(API.GET_PT_RENEWAL_HISTORY(userId)),
-                    apiGet(API.GET_PT_CANCELLATION_RATE(userId))
-                ]);
+   useEffect(() => {
+    if (!open || !userId) return;
 
-                if (sessionRes?.status?.code === 1000) {
-                    setSessionSummary({
-                        totalScheduled: sessionRes.data.totalSessions,
-                        completed: sessionRes.data.completed,
-                        missed: sessionRes.data.missed,
-                        upcoming: sessionRes.data.upcoming,
-                        attendanceRate: parseFloat(sessionRes.data.attendanceRate)
-                    });
+    setLoading(true);
+
+    Promise.all([
+        apiGet(API.getPtSessionSummaryApi(userId)),
+        apiGet(API.getPtUpcomingSessionsApi(userId)),
+        apiGet(API.getPtRenewalHistoryApi(userId)),
+        apiGet(API.getPtCancellationRateApi(userId))
+    ])
+    .then(([sessionRes, upcomingRes, renewalRes, cancellationRes]) => {
+        if (sessionRes?.status?.code === 1000) {
+            setSessionSummary({
+                totalScheduled: sessionRes.data.totalSessions,
+                completed: sessionRes.data.completed,
+                missed: sessionRes.data.missed,
+                upcoming: sessionRes.data.upcoming,
+                attendanceRate: parseFloat(sessionRes.data.attendanceRate)
+            });
+        }
+
+        if (upcomingRes?.status?.code === 1000) {
+            setUpcomingSessions(
+                upcomingRes.data.upcomingSessions.map((s: any, i: number) => ({
+                    id: `session-${i}`,
+                    dayDate: s.date,
+                    time: s.time
+                }))
+            );
+        }
+
+        if (renewalRes?.status?.code === 1000) {
+            setRenewalHistory(
+                renewalRes.data.ptRenewals.map((r: any) => ({
+                    id: `renewal-${r.date}`,
+                    date: dayjs(r.date).format('MMM D, YYYY'),
+                    status: r.status
+                }))
+            );
+        }
+
+        if (cancellationRes?.status?.code === 1000) {
+            setCancellationRate({
+                overallRate: parseFloat(cancellationRes.data.cancellationRate),
+                clientCancellations: { 
+                    value: cancellationRes.data.clientCancellations,
+                    max: 100
+                },
+                trainerCancellations: { 
+                    value: cancellationRes.data.trainerCancellations,
+                    max: 100
                 }
+            });
+        }
+    })
+    .catch((error) => {
+        console.error("Error fetching PT data:", error);
+    })
+    .finally(() => {
+        setLoading(false);
+    });
+}, [open, userId]);
 
-                if (upcomingRes?.status?.code === 1000) {
-                    setUpcomingSessions(
-                        upcomingRes.data.upcomingSessions.map((s: any, i: number) => ({
-                            id: `session-${i}`,
-                            dayDate: s.date,
-                            time: s.time
-                        }))
-                    );
-                }
-
-                if (renewalRes?.status?.code === 1000) {
-                    setRenewalHistory(
-                        renewalRes.data.ptRenewals.map((r: any) => ({
-                            id: `renewal-${r.date}`,
-                            date: dayjs(r.date).format('MMM D, YYYY'),
-                            status: r.status
-                        }))
-                    );
-                }
-
-                if (cancellationRes?.status?.code === 1000) {
-                    setCancellationRate({
-                        overallRate: parseFloat(cancellationRes.data.cancellationRate),
-                        clientCancellations: { 
-                            value: cancellationRes.data.clientCancellations,
-                            max: 100
-                        },
-                        trainerCancellations: { 
-                            value: cancellationRes.data.trainerCancellations,
-                            max: 100
-                        }
-                    });
-                }
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchData();
-    }, [open, userId]);
 
     const clientProgressPercentage = cancellationRate ? 
         (cancellationRate.clientCancellations.value / cancellationRate.clientCancellations.max) * 100 : 0;

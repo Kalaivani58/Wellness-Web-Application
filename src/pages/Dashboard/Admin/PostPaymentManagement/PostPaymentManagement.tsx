@@ -270,10 +270,11 @@ const PostPaymentManagement = () => {
       setIsPTDetailsModalOpen(true);
       setSelectedPTCustomerId(customerId);
       const [sessionSummaryRes, upcomingSessionsRes, renewalHistoryRes, cancellationRateRes] = await Promise.all([
-        apiGet(API.GET_PT_SESSION_SUMMARY(customerId)),
-        apiGet(API.GET_PT_UPCOMING_SESSIONS(customerId)),
-        apiGet(API.GET_PT_RENEWAL_HISTORY(customerId)),
-        apiGet(API.GET_PT_CANCELLATION_RATE(customerId))
+        apiGet(API.getPtSessionSummaryApi(customerId)),
+        apiGet(API.getPtUpcomingSessionsApi(customerId)),
+        apiGet(API.getPtRenewalHistoryApi(customerId)),
+        apiGet(API.getPtCancellationRateApi(customerId))
+
       ]);
 
       if (

@@ -10,6 +10,12 @@
 
   &.loading {
     @include flexBox($align-items: center, $justify-content: center);
+    min-height: 300px; 
+    
+    .card-content {
+      height: 100%;
+      @include flexBox($align-items: center, $justify-content: center);
+    }
   }
 
   .card-content {
@@ -79,18 +85,33 @@
       padding: 0.5rem;
       box-shadow: 0 2px 4px 2px rgba(0, 0, 0, 0.05);
       min-width: 180px;
+.metric-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 
-      .metric-item-header {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 0.2rem;
+  .metric-icon {
+    font-size: 1.2rem;
 
-        .metric-label {
-          color: #00000080;
-          font-size: 0.8rem;
-        }
-      }
+    &.received {
+      color: #FBBC05; 
+    }
+
+    &.requested {
+      color: #4285F4; 
+    }
+
+    &.response-rate {
+      color: #34A853; 
+    }
+  }
+
+  .metric-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+}
+
 
       .metric-value {
         font-weight: 600;
@@ -101,10 +122,23 @@
       }
     }
   }
+  .metric-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .metric-icon {
+    font-size: 1.2rem; 
+  }
+
+  .blue-icon {
+    color: #4285F4;
+  }
+}
 
   .overview-chart {
-    flex: 0 0 130px; // Increased from 100px to 140px
-    height: 170px; // Increased from 150px to 180px
+    flex: 0 0 130px; 
+    height: 170px; 
     position: relative;
     @include flexBox($align-items: center, $justify-content: center);
     .chart-center-text {
@@ -132,6 +166,8 @@
         color: #000000;
         margin-top: 0.25rem;
       }
+      
     }
+    
   }
 }

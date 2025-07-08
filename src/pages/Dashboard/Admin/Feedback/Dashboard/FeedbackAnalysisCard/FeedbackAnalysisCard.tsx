@@ -35,10 +35,10 @@ const FeedbackAnalysisCard = () => {
     const [typeFilter, setTypeFilter] = useState("type");
 
     useEffect(() => {
-        const fetchFeedbackAnalysis = async () => {
-            try {
-                setLoading(true);
-                const response = await apiGet(API.GET_SENTIMENT_COUNTS_API); // ✅ API call
+        setLoading(true);
+
+        apiGet(API.GET_SENTIMENT_COUNTS_API)
+            .then((response) => {
                 console.log("Feedback Analysis API Response:", response);
 
                 if (response?.status?.code === 1000) {
@@ -50,18 +50,21 @@ const FeedbackAnalysisCard = () => {
                     setFeedbackAnalysisData(newData);
                     setTotalFeedback(newData.reduce((sum, item) => sum + item.value, 0));
                 } else {
-                    showAlert(response?.status?.message || "Failed to load feedback analysis", "error");
+                    showAlert(
+                        response?.status?.message || "Failed to load feedback analysis",
+                        "error"
+                    );
                 }
-            } catch (error) {
+            })
+            .catch((error) => {
                 console.error("Error fetching feedback analysis:", error);
                 showAlert("Error fetching feedback analysis data", "error");
-            } finally {
+            })
+            .finally(() => {
                 setLoading(false);
-            }
-        };
-
-        fetchFeedbackAnalysis();
+            });
     }, []);
+
 
     const showAlert = (
         message: string,
@@ -166,10 +169,10 @@ const FeedbackAnalysisCard = () => {
                                 <Box className="progress-bar-container">
                                     <Box
                                         className="progress-bar-fill"
-                                        sx={{
-                                            width: `${totalFeedback > 0 ? (item.value / totalFeedback) * 100 : 0}%`,
-                                            backgroundColor: item.color,
+                                        style={{
+                                            width: `${totalFeedback > 0 ? (item.value / totalFeedback) * 100 : 0}%`
                                         }}
+                                        data-color={item.color.toLowerCase().replace('#', '')}
                                     />
                                 </Box>
                             </Box>
