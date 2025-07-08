@@ -38,10 +38,10 @@ const FeedbackOverviewCard = () => {
     >("error");
 
     useEffect(() => {
-        const fetchOverviewData = async () => {
-            try {
-                setLoading(true);
-                const response = await apiGet(API.GET_FEEDBACK_OVERVIEW_API); // ✅ API call
+        setLoading(true);
+
+        apiGet(API.GET_FEEDBACK_OVERVIEW_API)
+            .then((response) => {
                 console.log("Overview API Response:", response);
 
                 if (response?.status?.code === 1000) {
@@ -56,16 +56,16 @@ const FeedbackOverviewCard = () => {
                         "error"
                     );
                 }
-            } catch (error) {
+            })
+            .catch((error) => {
                 console.error("Error fetching feedback overview:", error);
                 showAlert("Failed to fetch feedback overview data", "error");
-            } finally {
+            })
+            .finally(() => {
                 setLoading(false);
-            }
-        };
-
-        fetchOverviewData();
+            });
     }, []);
+
 
     const showAlert = (
         message: string,
@@ -86,12 +86,13 @@ const FeedbackOverviewCard = () => {
 
     if (loading) {
         return (
-            <Card className="metric-card overview-card loading">
-                <CircularProgress size={40} />
+            <Card className="metric-card1 overview-card loading">
+                <CardContent>
+                    <CircularProgress size={40} />
+                </CardContent>
             </Card>
         );
     }
-
     return (
         <>
             <CustomAlert
@@ -132,22 +133,24 @@ const FeedbackOverviewCard = () => {
                         <Box className="overview-metrics">
                             <Box className="metric-item">
                                 <Box className="metric-item-header">
-                                    <Send sx={{ color: "#4285F4" }} />
+                                    <Send className="metric-icon blue-icon" />
                                     <Typography className="metric-label">
                                         Total Feedback Requested
                                     </Typography>
                                 </Box>
+
                                 <Typography className="metric-value">
                                     {overviewData.totalRequested}
                                 </Typography>
                             </Box>
                             <Box className="metric-item">
                                 <Box className="metric-item-header">
-                                    <CheckCircleOutline sx={{ color: "#FBBC05" }} />
+                                    <CheckCircleOutline className="metric-icon received" />
                                     <Typography className="metric-label">
                                         Total Feedback Received
                                     </Typography>
                                 </Box>
+
                                 <Typography className="metric-value">
                                     {overviewData.totalReceived}
                                 </Typography>
@@ -156,7 +159,7 @@ const FeedbackOverviewCard = () => {
                         <Box className="overview-chart">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
-                                    {/* Background Arc */}
+                                
                                     <Pie
                                         data={[{ value: 100 }]}
                                         dataKey="value"
@@ -170,7 +173,7 @@ const FeedbackOverviewCard = () => {
                                         isAnimationActive={false}
                                         cornerRadius={6}
                                     />
-                                    {/* Progress Arc */}
+                                  
                                     <Pie
                                         data={[{ value: overviewData.responseRate }]}
                                         dataKey="value"

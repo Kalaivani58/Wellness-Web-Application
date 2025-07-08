@@ -10,8 +10,7 @@ import {
     CircularProgress,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
-import StarIcon from '@mui/icons-material/Star';
+import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
 import {
     ResponsiveContainer,
     BarChart,
@@ -39,24 +38,15 @@ const categoryColors = {
     Sentiment: '#FFAE4C'
 };
 
-const CustomXAxisTick = (props: any) => {
-    const { x, y } = props;
-    return (
-        <g transform={`translate(${x},${y})`}>
-            <foreignObject x={-7} y={-5} width={20} height={20}>
-                <StarIcon style={{ color: '#FFD700', fontSize: '1rem' }} />
-            </foreignObject>
-        </g>
-    );
-};
+const fallbackData: RatingCategoryData[] = [
+    { name: 'PT Session', Service: 0, Employee: 0, Sentiment: 0 },
+    { name: 'Classes', Service: 0, Employee: 0, Sentiment: 0 },
+    { name: 'Competition', Service: 0, Employee: 0, Sentiment: 0 },
+    { name: 'Events', Service: 0, Employee: 0, Sentiment: 0 },
+];
 
 const RatingsByCategoryCard = () => {
-    const [ratingsByCategoryData, setRatingsByCategoryData] = useState<RatingCategoryData[]>([
-        { name: 'PT Session', Service: 0, Employee: 0, Sentiment: 0 },
-        { name: 'Classes', Service: 0, Employee: 0, Sentiment: 0 },
-        { name: 'Competition', Service: 0, Employee: 0, Sentiment: 0 },
-        { name: 'Events', Service: 0, Employee: 0, Sentiment: 0 },
-    ]);
+    const [ratingsByCategoryData, setRatingsByCategoryData] = useState<RatingCategoryData[]>(fallbackData);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
@@ -64,34 +54,35 @@ const RatingsByCategoryCard = () => {
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
 
     useEffect(() => {
-        const fetchRatingsByCategory = async () => {
-            try {
-                setLoading(true);
-           const response = await apiGet(API.GET_CATEGORY_WISE_API, { params: { month, year } });
+        setLoading(true);
 
+        apiGet(API.GET_CATEGORY_WISE_API)
+            .then((response) => {
+                if (response?.status?.code === 1000) {
+                    const data = Array.isArray(response.data)
+                        ? response.data
+                        : Array.isArray(response.data?.categories)
+                            ? response.data.categories
+                            : null;
 
-                console.log("Category-wise Ratings API Response:", response);
-
-                if (Array.isArray(response?.data)) {
-                    setRatingsByCategoryData(response.data);
+                    if (data) {
+                        setRatingsByCategoryData(data);
+                    } else {
+                        showAlert("No data found for Ratings by Category", "warning");
+                        setRatingsByCategoryData(fallbackData); 
+                    }
                 } else {
-                    showAlert("Invalid response format from API", "error");
-                    setRatingsByCategoryData([
-                        { name: 'PT Session', Service: 0, Employee: 0, Sentiment: 0 },
-                        { name: 'Classes', Service: 0, Employee: 0, Sentiment: 0 },
-                        { name: 'Competition', Service: 0, Employee: 0, Sentiment: 0 },
-                        { name: 'Events', Service: 0, Employee: 0, Sentiment: 0 },
-                    ]);
+                    showAlert(response?.status?.message || "Failed to load ratings by category", "error");
+                    setRatingsByCategoryData(fallbackData); 
                 }
-            } catch (error) {
-                console.error("Error fetching category-wise ratings:", error);
+            })
+            .catch(() => {
                 showAlert("Failed to fetch ratings by category", "error");
-            } finally {
+                setRatingsByCategoryData(fallbackData); 
+            })
+            .finally(() => {
                 setLoading(false);
-            }
-        };
-
-        fetchRatingsByCategory();
+            });
     }, []);
 
     const showAlert = (
@@ -114,7 +105,9 @@ const RatingsByCategoryCard = () => {
     if (loading) {
         return (
             <Card className="ratings-by-category-card loading">
-                <CircularProgress size={40} />
+                <CardContent className="loader-wrapper">
+                    <CircularProgress size={40} />
+                </CardContent>
             </Card>
         );
     }
@@ -155,15 +148,25 @@ const RatingsByCategoryCard = () => {
                     </Box>
                     <Box className="category-ratings-chart">
                         <ResponsiveContainer width="100%" height={350}>
-                            <BarChart data={ratingsByCategoryData} layout="vertical" margin={{ top: 5, right: 20, left: 0, bottom: 40 }} barGap={3} barCategoryGap={"70%"}>
+                            <BarChart
+                                data={ratingsByCategoryData}
+                                layout="vertical"
+                                margin={{ top: 5, right: 20, left: 0, bottom: 40 }}
+                                barGap={3}
+                                barCategoryGap={"70%"}
+                            >
                                 <CartesianGrid strokeDasharray="3 3" vertical={true} horizontal={false} />
                                 <XAxis
                                     type="number"
-                                    domain={[0, 5]}
-                                    ticks={[1, 2, 3, 4, 5]}
+                                    domain={[0, 5]} 
+                                    ticks={[1, 2, 3, 4, 5]} 
                                     axisLine={false}
                                     tickLine={false}
-                                    tick={<CustomXAxisTick />}
+                                    tick={({ x, y }) => (
+                                        <text x={x} y={y + 15} textAnchor="middle" fontSize="16px">
+                                            ⭐
+                                        </text>
+                                    )}
                                 />
                                 <YAxis type="category" dataKey="name" axisLine={true} tickLine={false} width={80} />
                                 <Tooltip cursor={{ fill: 'rgba(238, 240, 242, 0.5)' }} />

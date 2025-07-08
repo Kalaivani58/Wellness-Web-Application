@@ -35,7 +35,7 @@
       .title-icon {
         width: 100%;
         height: 100%;
-        color: #885af5; // Gold color for star icon
+        color: #885af5; 
       }
     }
 
@@ -63,6 +63,18 @@
         outline: none;
       }
     }
+    .custom-tooltip {
+  position: absolute;
+  border-radius: 12px;
+  padding: 12px 16px;
+  z-index: 10;
+  min-width: 110px;
+  transform: translate(-50%, 10px);
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  color: #333;
+}
+
 
     .chart-center-text {
       position: absolute;

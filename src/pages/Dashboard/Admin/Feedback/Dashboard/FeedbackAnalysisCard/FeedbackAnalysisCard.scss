@@ -111,11 +111,33 @@
       border-radius: 12px;
       overflow: hidden;
     }
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.3s ease;
 
-    .progress-bar-fill {
-      height: 100%;
-      border-radius: 12px;
-    }
+  &[data-color="ff5a5f"] {
+    background-color: #FF5A5F;
+  }
+
+  &[data-color="00c70a"] {
+    background-color: #00C70A;
+  }
+
+  &[data-color="3a86ff"] {
+    background-color: #3A86FF;
+  }
+
+  &[data-color="ffae4c"] {
+    background-color: #FFAE4C;
+  }
+
+
+  &[data-color="default"] {
+    background-color: #d1d5db; // Gray
+  }
+}
+
 
     .item-value {
       font-weight: 600;
