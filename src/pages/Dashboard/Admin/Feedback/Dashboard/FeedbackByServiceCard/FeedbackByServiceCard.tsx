@@ -1,15 +1,15 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
     Box,
     Typography,
     Card,
     CardContent,
-    ToggleButtonGroup,
-    ToggleButton,
     IconButton,
     Menu,
     MenuItem,
     CircularProgress,
+    ToggleButtonGroup,
+    ToggleButton,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import BarChartIcon from "@mui/icons-material/BarChart";
@@ -18,7 +18,17 @@ import "./FeedbackByServiceCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 
-const FeedbackByServiceCard = () => {
+interface FeedbackByServiceCardProps {
+    branchId: number | null;
+    refreshData: boolean;
+    setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
+    branchId,
+    refreshData,
+   
+}) => {
     const defaultServices = [
         { serviceType: "pt_session", name: "PT Session" },
         { serviceType: "classes", name: "Classes" },
@@ -42,24 +52,43 @@ const FeedbackByServiceCard = () => {
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
-    const showAlert = useCallback((
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    }, []);
 
-    useEffect(() => {
+    const showAlert = useCallback(
+        (message: string, severity: "error" | "warning" | "info" | "success") => {
+            setIsAlertVisible(true);
+            setAlertMessage(message);
+            setAlertSeverity(severity);
+        },
+        []
+    );
+
+    const fetchFeedbackByService = () => {
+        if (!branchId) {
+           
+            const fallbackData = defaultServices.map((service) => {
+                const colors = colorsMap[service.serviceType];
+                return {
+                    name: service.name,
+                    value: 0,
+                    total: 0,
+                    color: colors.color,
+                    lightColor: colors.lightColor,
+                };
+            });
+            setFeedbackByServiceData(fallbackData);
+            return;
+        }
+
         setLoading(true);
 
-        apiGet(API.GET_FEEDBACK_BY_SERVICE_API)
+        apiGet(`${API.GET_FEEDBACK_BY_SERVICE_API}?branchId=${branchId}`)
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     const apiData = response.data || [];
                     const mergedData = defaultServices.map((service) => {
-                        const apiService = apiData.find((item: any) => item.serviceType === service.serviceType);
+                        const apiService = apiData.find(
+                            (item: any) => item.serviceType === service.serviceType
+                        );
                         const totalRequested = apiService?.totalRequested || 0;
                         const totalReceived = apiService?.totalReceived || 0;
                         const colors = colorsMap[service.serviceType];
@@ -69,13 +98,16 @@ const FeedbackByServiceCard = () => {
                             value: totalReceived,
                             total: totalRequested,
                             color: colors.color,
-                            lightColor: colors.lightColor
+                            lightColor: colors.lightColor,
                         };
                     });
 
                     setFeedbackByServiceData(mergedData);
                 } else {
-                    showAlert(response?.status?.message || "Failed to fetch feedback by service", "error");
+                    showAlert(
+                        response?.status?.message || "Failed to fetch feedback by service",
+                        "error"
+                    );
                 }
             })
             .catch(() => {
@@ -84,7 +116,12 @@ const FeedbackByServiceCard = () => {
             .finally(() => {
                 setLoading(false);
             });
-    }, []);
+    };
+
+    useEffect(() => {
+        fetchFeedbackByService();
+    }, [branchId, refreshData]); 
+
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
     };

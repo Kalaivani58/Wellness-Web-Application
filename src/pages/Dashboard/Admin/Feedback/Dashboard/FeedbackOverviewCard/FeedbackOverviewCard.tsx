@@ -23,7 +23,17 @@ import "./FeedbackOverviewCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 
-const FeedbackOverviewCard = () => {
+interface FeedbackOverviewCardProps {
+    branchId: number | null; 
+    refreshData: boolean;
+    setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const FeedbackOverviewCard: React.FC<FeedbackOverviewCardProps> = ({
+    branchId,
+    refreshData,
+    setRefreshData
+}) => {
     const [overviewData, setOverviewData] = useState({
         totalRequested: 0,
         totalReceived: 0,
@@ -46,10 +56,13 @@ const FeedbackOverviewCard = () => {
         setAlertSeverity(severity);
     }, []);
 
-    useEffect(() => {
-        setLoading(true);
+    const fetchOverviewData = useCallback(() => {
+        if (!branchId) return;
 
-        apiGet(API.GET_FEEDBACK_OVERVIEW_API)
+        setLoading(true);
+        const params = new URLSearchParams({ branchId: branchId.toString() });
+
+        apiGet(`${API.GET_FEEDBACK_OVERVIEW_API}?${params}`)
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     setOverviewData({
@@ -64,13 +77,18 @@ const FeedbackOverviewCard = () => {
                     );
                 }
             })
-            .catch((error) => {
+            .catch(() => {
                 showAlert("Failed to fetch feedback overview data", "error");
             })
             .finally(() => {
                 setLoading(false);
+                setRefreshData(false); 
             });
-    }, []);
+    }, [branchId, showAlert, setRefreshData]);
+
+    useEffect(() => {
+        fetchOverviewData();
+    }, [fetchOverviewData, refreshData]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -89,6 +107,7 @@ const FeedbackOverviewCard = () => {
             </Card>
         );
     }
+
     return (
         <>
             <CustomAlert
@@ -134,7 +153,6 @@ const FeedbackOverviewCard = () => {
                                         Total Feedback Requested
                                     </Typography>
                                 </Box>
-
                                 <Typography className="metric-value">
                                     {overviewData.totalRequested}
                                 </Typography>
@@ -146,7 +164,6 @@ const FeedbackOverviewCard = () => {
                                         Total Feedback Received
                                     </Typography>
                                 </Box>
-
                                 <Typography className="metric-value">
                                     {overviewData.totalReceived}
                                 </Typography>
@@ -185,9 +202,7 @@ const FeedbackOverviewCard = () => {
                                 </PieChart>
                             </ResponsiveContainer>
                             <Box className="chart-center-text">
-                                <Typography variant="caption">
-                                    Feedback
-                                </Typography>
+                                <Typography variant="caption">Feedback</Typography>
                                 <Typography variant="caption" className="second-line">
                                     Response Rate
                                 </Typography>
