@@ -5,15 +5,11 @@ import {
   Typography,
   Box,
   IconButton,
-  Menu,
-  MenuItem,
   ToggleButtonGroup,
   ToggleButton,
   CircularProgress,
-  Tooltip,
 } from "@mui/material";
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
 import EngagementMetricsIcon from "../../../../../assets/media/gif/engagement_metrics_icon.gif";
 import CountUp from "react-countup";
@@ -24,7 +20,7 @@ import FemaleIcon from "@mui/icons-material/Female";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import { Dialog, DialogTitle, DialogContent } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Rectangle } from 'recharts';
+import { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
 import "./EngagementMetricsCard.scss";
 
 interface EngagementDataType {
@@ -65,7 +61,6 @@ const getInitialData = (): EngagementDataType => ({
 });
 const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData, branchId }) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedSegmentIndex, setSelectedSegmentIndex] = useState<number | null>(null);
@@ -95,7 +90,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
     const participatedValue = engagementData.participated;
     const registeredOnlyValue = engagementData.registered - engagementData.participated;
     const notRegisteredValue = engagementData.totalClients - engagementData.registered;
-
     const finalRegisteredOnly = Math.max(0, registeredOnlyValue);
     const finalNotRegistered = Math.max(0, notRegisteredValue);
 
@@ -192,10 +186,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
     const BAR_ACTUAL_SIZE = 60;
     const DESIRED_GAP_BETWEEN_BARS = 40;
     const MIN_PX_PER_ITEM_SLOT = BAR_ACTUAL_SIZE + DESIRED_GAP_BETWEEN_BARS;
-
     const needsScroll = participationData.length > MAX_BARS_NO_SCROLL;
-
-
     const responsiveContainerMinWidth = needsScroll
       ? participationData.length * MIN_PX_PER_ITEM_SLOT
       : undefined;
@@ -287,7 +278,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
         </DialogTitle>
 
         <DialogContent className="participation-modal-content">
-          <Box className="participation-legend" sx={{ flexShrink: 0, mb: 2 }}>
+          <Box className="participation-legend">
             <Box className="legend-item">
               <Box className="legend-dot-wrapper registered-wrapper">
                 <Box className="legend-dot registered-dot" />
@@ -307,9 +298,8 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
             </Typography>
           </Box>
 
-
-          <Box sx={{ display: 'flex', flexDirection: 'row', flexGrow: 1, minHeight: 10 }}>
-            <Box sx={{ width: Y_AXIS_WIDTH, flexShrink: 0, height: '100%', position: 'relative' }}>
+          <Box className="modal-chart-container">
+            <Box className="modal-y-axis-container">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
                   syncId="participationSync"
@@ -321,7 +311,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                     left: Y_AXIS_LABEL_HORIZONTAL_OFFSET,
                   }}
                 >
-
                   <YAxis
                     axisLine={false}
                     tickLine={false}
@@ -341,7 +330,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
               </ResponsiveContainer>
             </Box>
 
-            <Box sx={{ flexGrow: 1, height: '100%', overflowX: needsScroll ? 'auto' : 'hidden', position: 'relative' }}>
+            <Box className="modal-main-chart-container" style={{ overflowX: needsScroll ? 'auto' : 'hidden' }}>
               <ResponsiveContainer minWidth={responsiveContainerMinWidth} width="100%" height="100%">
                 <ComposedChart
                   syncId="participationSync"
@@ -435,16 +424,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
     );
   };
 
-  const handleMenuClick = (
-    event: React.MouseEvent<HTMLButtonElement>
-  ): void => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = (): void => {
-    setAnchorEl(null);
-  };
-
   const handleToggleChange = (
     _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
@@ -482,20 +461,16 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
   const DemographicTooltip = () => {
     if (!showDemographics || !demographicData) return null;
 
-    const handleTooltipClick = (event: React.MouseEvent) => {
-      event.stopPropagation();
-    };
-
     return (
       <Box className="demographic-tooltip-engagement">
         <Box className="demographic-item">
-          <MaleIcon sx={{ fontSize: 16, color: "rgba(2, 152, 226, 1)" }} />
+          <MaleIcon className="male-icon" />
           <Typography className="demographic-text">
             Male: <span className="demographic-value">{demographicData.male}</span>
           </Typography>
         </Box>
         <Box className="demographic-item">
-          <FemaleIcon sx={{ fontSize: 16, color: "rgba(230, 0, 127, 1)" }} />
+          <FemaleIcon className="female-icon" />
           <Typography className="demographic-text">
             Female: <span className="demographic-value">{demographicData.female}</span>
           </Typography>
@@ -559,21 +534,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                   %
                 </ToggleButton>
               </ToggleButtonGroup>
-
-              {/* <IconButton
-                size="small"
-                onClick={handleMenuClick}
-                className="menu-button"
-              >
-                <MoreVertIcon fontSize="small" />
-              </IconButton>
-              <Menu
-                anchorEl={anchorEl}
-                open={Boolean(anchorEl)}
-                onClose={handleMenuClose}
-              >
-                <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
-              </Menu> */}
             </Box>
           </Box>
 
@@ -599,7 +559,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                       style={{ outline: 'none' }}
                     >
                       {chartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} stroke={entry.color} opacity={selectedSegmentIndex !== null && selectedSegmentIndex !== index ? 0.3 : 1} style={{ outline: 'none', cursor: 'pointer' }} />
+                        <Cell key={`cell-${index}`} className="engagement-pie-cell" fill={entry.color} stroke={entry.color} opacity={selectedSegmentIndex !== null && selectedSegmentIndex !== index ? 0.3 : 1} />
                       ))}
                     </Pie>
                   </PieChart>

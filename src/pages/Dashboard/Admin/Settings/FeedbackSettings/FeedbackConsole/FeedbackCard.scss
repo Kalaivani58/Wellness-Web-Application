@@ -9,9 +9,7 @@
   border: 1px solid #2ead84;
   background-color: #2ead8433 !important;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-
+  @include flexBox($direction: column);
   .card-title {
     font-weight: 600;
     font-size: 1rem;
@@ -24,8 +22,7 @@
     .detail-item {
       margin-bottom: 0.5rem;
       font-size: 0.8rem;
-      display: flex;
-      align-items: baseline;
+      @include flexBox($align-items: baseline);
     }
 
     .detail-label {
@@ -50,7 +47,7 @@
     @include flexBox($align-items: center, $justify-content: space-between);
     padding-top: 1rem;
     margin-top: 0.5rem;
-    
+
     .action-group-left {
       @include flexBox($align-items: center, $gap: 0.5rem);
     }

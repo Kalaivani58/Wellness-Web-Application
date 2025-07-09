@@ -54,37 +54,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 200px;
+      min-height: 12.5rem;
     }
 
     .card-content {
       padding: 0.75rem 1.25rem 0.75rem 0.75rem;
       height: 100%;
       padding-top: 1rem;
-      display: flex;
-      flex-direction: column;
+      @include flexBox($direction: column);
 
       &:last-child {
         padding-bottom: 0.75rem !important;
       }
 
       .card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        @include flexBox($justify-content: space-between, $align-items: center);
         margin-bottom: 0.75rem;
         padding: 0;
         flex-shrink: 0;
 
         .card-title {
-          display: flex;
-          align-items: center;
+          @include flexBox($align-items: center);
           padding-left: 0;
 
           .icon-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            @include flexBox($align-items: center, $justify-content: center);
             background-color: #ffffff;
             width: 1.5rem;
             height: 1.5rem;
@@ -111,8 +105,7 @@
         }
 
         .card-controls {
-          display: flex;
-          align-items: center;
+          @include flexBox($align-items: center);
           padding-right: 0;
 
           .toggle-group {
@@ -142,7 +135,7 @@
               &.Mui-selected {
                 background-color: #2a25ff;
                 color: #ffffff;
-                font-weight: 1500;
+                font-weight: bold;
               }
             }
           }
@@ -156,9 +149,7 @@
 
       .attendance-body-content {
         flex: 1;
-        display: flex;
-        gap: 1rem;
-        align-items: center;
+        @include flexBox($gap: 1rem, $align-items: center);
 
         .attendance-left-panel {
           @include flexBox(
@@ -168,15 +159,15 @@
           flex: 1;
 
           .attendance-chart-wrapper {
-            // @include flexBox(
-            //   $align-items: center,
-            //   $justify-content: flex-start
-            // );
             position: relative;
             width: 100%;
-            max-width: 280px;
-            // height: 50%;
+            max-width: 17.5rem;
             overflow: visible;
+
+            .d3-radial-chart-svg {
+              overflow: visible;
+            }
+
             svg {
               .legend text {
                 font-family: inherit;
@@ -247,55 +238,42 @@
   }
   .demographic-tooltip-small {
     position: absolute;
-    top: 60px;
-    left: 120px;
+    top: 3.75rem;
+    left: 7.5rem;
     background: rgba(255, 255, 255, 0.8);
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
     padding: 0.75rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    min-width: 80px;
-    max-width: 100px;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+    min-width: 5rem;
+    max-width: 6.25rem;
     z-index: 1000;
     cursor: default;
-    font-size: 11px;
+    font-size: 0.6875rem;
 
     .demographic-breakdown {
-      display: flex;
-      flex-direction: column;
-      gap: 0rem;
+      @include flexBox($direction: column, $gap: 0rem);
 
       .demographic-item {
         margin-top: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
+        @include flexBox($align-items: center, $gap: 0.7rem);
 
-        .demographic-icon {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 14px;
-          font-weight: bold;
+        .male-icon {
+          font-size: 1rem;
+          color: rgba(2, 152, 226, 1);
+        }
 
-          &.male {
-            color: #2196f3;
-          }
-
-          &.female {
-            color: #e91e63;
-          }
+        .female-icon {
+          font-size: 1rem;
+          color: rgba(230, 0, 127, 1);
         }
 
         .demographic-text {
-          font-size: 11px;
+          font-size: 0.6875rem;
           color: #00000080;
           font-weight: 600;
           .demographic-value {
-            font-size: 11px;
+            font-size: 0.6875rem;
             font-weight: 600;
             color: #000000;
           }
@@ -305,7 +283,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .attendance-distribution-wrapper {
     .attendance-distribution-card {
       .card-content {

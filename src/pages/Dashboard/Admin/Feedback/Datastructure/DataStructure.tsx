@@ -68,54 +68,6 @@ interface FeedbackResponse {
     assignedTask: string | null;
 }
 
-const mockFeedbackData = [
-    {
-        id: 1,
-        sNo: 1,
-        memberName: "Nithish",
-        memberAvatar: "/static/images/avatar/1.jpg",
-        memberId: "848392",
-        date: "16/05/2025",
-        serviceType: "PT Session",
-        feedbackName: "Feedback-1 (Transformation)",
-        comments: "Loving the app's new features, especially the workout tracker. It's very intuitive and helps me stay on track with my fitness goals. However, I wish there was a dark mode.",
-        serviceRating: 2.9,
-        employeeRating: 3.8,
-        sentimentRating: 2.3,
-        assignedTask: "#TK1234",
-    },
-    {
-        id: 2,
-        sNo: 2,
-        memberName: "Kalaivani",
-        memberAvatar: "/static/images/avatar/2.jpg",
-        memberId: "848393",
-        date: "16/05/2025",
-        serviceType: "Classes",
-        feedbackName: "Feedback-2 (Zumba)",
-        comments: "The class was so energetic and the instructor was amazing! It was a great workout and I'll definitely be coming back for more. The music was also on point.",
-        serviceRating: 4.5,
-        employeeRating: 4.0,
-        sentimentRating: 4.1,
-        assignedTask: null,
-    },
-    {
-        id: 3,
-        sNo: 3,
-        memberName: "Dharshan",
-        memberAvatar: "/static/images/avatar/3.jpg",
-        memberId: "000007",
-        date: "07/05/2025",
-        serviceType: "Survey",
-        feedbackName: "Feedback-3",
-        comments: "Just it is awesome, nothing more to say. The facilities are clean and the staff is friendly. A great place to work out.",
-        serviceRating: 4.5,
-        employeeRating: 4.0,
-        sentimentRating: 4.1,
-        assignedTask: null,
-    },
-];
-
 const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
     const [feedbackData, setFeedbackData] = useState<FeedbackResponse[]>([]);
     const [loading, setLoading] = useState(true);
@@ -225,48 +177,6 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
         setIsCommentPopupOpen(false);
         setSelectedComment("");
     };
-
-    const processedData = mockFeedbackData
-        .filter(row => {
-            const dateFilter = filters.dateRange;
-            if (dateFilter && !dayjs(row.date, 'DD/MM/YYYY').isSame(dateFilter, 'day')) {
-                return false;
-            }
-            const serviceTypeFilter = filters.serviceType;
-            if (serviceTypeFilter && row.serviceType !== serviceTypeFilter) {
-                return false;
-            }
-            const tasksFilter = filters.tasks;
-            if (tasksFilter === 'assigned' && !row.assignedTask) {
-                return false;
-            }
-            if (tasksFilter === 'not_assigned' && row.assignedTask) {
-                return false;
-            }
-            return true;
-        })
-        .sort((a, b) => {
-            const sortBy = filters.sortBy;
-            if (!sortBy) return 0;
-
-            switch (sortBy) {
-                case "name_asc":
-                    return a.memberName.localeCompare(b.memberName);
-                case "name_desc":
-                    return b.memberName.localeCompare(a.memberName);
-                case "id_asc":
-                    return parseInt(a.memberId, 10) - parseInt(b.memberId, 10);
-                case "id_desc":
-                    return parseInt(b.memberId, 10) - parseInt(a.memberId, 10);
-                case "feedback_asc":
-                    return a.feedbackName.localeCompare(b.feedbackName);
-                case "feedback_desc":
-                    return b.feedbackName.localeCompare(a.feedbackName);
-                default:
-                    return 0;
-            }
-        });
-
     return (
         <Paper className="data-structure-paper" elevation={2}>
             <Box className="filter-bar">
@@ -308,7 +218,7 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                             displayEmpty
                         >
                             <MenuItem value="">
-                                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                                <Box className="menu-item-box">
                                     <FilterList fontSize="small" /> Sort
                                 </Box>
                             </MenuItem>
@@ -335,14 +245,7 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                                 textField: {
                                     placeholder: "Select Date",
                                     size: 'small',
-                                    className: 'filter-select',
-                                    sx: {
-                                        width: '180px',
-                                        '& .MuiInputBase-input::placeholder': {
-                                            color: 'rgba(0, 0, 0, 1)',
-                                            opacity: 1,
-                                        },
-                                    },
+                                    className: 'filter-select date-picker-input',
                                     InputProps: {
                                         startAdornment: (
                                             <InputAdornment position="start">
@@ -362,7 +265,7 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                             displayEmpty
                         >
                             <MenuItem value="">
-                                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                                <Box className="menu-item-box">
                                     <ListAlt fontSize="small" /> Service Type
                                 </Box>
                             </MenuItem>
@@ -382,7 +285,7 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                             displayEmpty
                         >
                             <MenuItem value="">
-                                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                                <Box className="menu-item-box">
                                     <Assignment fontSize="small" /> Tasks
                                 </Box>
                             </MenuItem>
@@ -394,7 +297,7 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
             </Box>
 
             <TableContainer className="table-container">
-                <Table sx={{ minWidth: 650 }} aria-label="feedback table">
+                <Table aria-label="feedback table">
                     <TableHead className="table-head">
                         <TableRow>
                             <TableCell className="table-cell">S.No</TableCell>
@@ -422,10 +325,10 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                                 <TableRow key={row.id}>
                                     <TableCell className="table-cell">{row.sNo}</TableCell>
                                     <TableCell className="table-cell">
-                                        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                                        <Box className="member-cell-box">
                                             <Avatar
                                                 src={row.memberAvatar}
-                                                sx={{ width: 28, height: 28 }}
+                                                className="member-avatar"
                                             />
                                             {row.memberName}
                                         </Box>
@@ -446,24 +349,24 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                                         </Typography>
                                     </TableCell>
                                     <TableCell className="table-cell">
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                            <Star sx={{ color: '#FFD700', fontSize: '1.1rem' }} />
+                                        <Box className="rating-cell-box">
+                                            <Star className="rating-star-icon" />
                                             <Typography variant="body2">{row.serviceRating} / 5</Typography>
                                         </Box>
                                     </TableCell>
                                     <TableCell className="table-cell">
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                            <Star sx={{ color: '#FFD700', fontSize: '1.1rem' }} />
+                                        <Box className="rating-cell-box">
+                                            <Star className="rating-star-icon" />
                                             <Typography variant="body2">{row.employeeRating} / 5</Typography>
                                         </Box>
                                     </TableCell>
                                     <TableCell className="table-cell">
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                            <Star sx={{ color: '#FFD700', fontSize: '1.1rem' }} />
+                                        <Box className="rating-cell-box">
+                                            <Star className="rating-star-icon" />
                                             <Typography variant="body2">{row.sentimentRating} / 5</Typography>
                                         </Box>
                                     </TableCell>
-                                    <TableCell className="table-cell" sx={{ textAlign: 'center' }}>
+                                    <TableCell className="table-cell assigned-task-cell">
                                         {row.assignedTask ? (
                                             <Link href="#" underline="hover">
                                                 {row.assignedTask}
@@ -491,35 +394,19 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                 variant="outlined"
                 shape="rounded"
                 className="pagination"
-                sx={{
-                    "& .MuiPaginationItem-page.Mui-selected": {
-                        borderColor: "#dc362e",
-                        color: "#dc362e",
-                        backgroundColor: "white",
-                        "&:hover": {
-                            color: "white",
-                            backgroundColor: "#dc362e",
-                        },
-                    },
-                    "& .MuiPaginationItem-previousNext": {
-                        borderColor: "white",
-                        "&:hover": {
-                            color: "#dc362e",
-                        },
-                    },
-                }}
             />
-            <Dialog onClose={handleCloseCommentPopup} open={isCommentPopupOpen} maxWidth="sm" fullWidth>
+            <Dialog
+                onClose={handleCloseCommentPopup}
+                open={isCommentPopupOpen}
+                maxWidth="sm"
+                fullWidth
+                className="comment-dialog"
+            >
                 <DialogTitle>Full Comment</DialogTitle>
                 <IconButton
                     aria-label="close"
                     onClick={handleCloseCommentPopup}
-                    sx={{
-                        position: 'absolute',
-                        right: 8,
-                        top: 8,
-                        color: (theme) => theme.palette.grey[500],
-                    }}
+                    className="comment-dialog-close-btn"
                 >
                     <Close />
                 </IconButton>

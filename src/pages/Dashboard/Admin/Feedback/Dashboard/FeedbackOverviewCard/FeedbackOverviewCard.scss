@@ -10,8 +10,8 @@
 
   &.loading {
     @include flexBox($align-items: center, $justify-content: center);
-    min-height: 300px; 
-    
+    min-height: 18.75rem;
+
     .card-content {
       height: 100%;
       @include flexBox($align-items: center, $justify-content: center);
@@ -19,9 +19,8 @@
   }
 
   .card-content {
-    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+    padding: 1rem 1.25rem 0.75rem 0.75rem;
     height: 100%;
-    padding-top: 1rem;
   }
 
   .card-header {
@@ -34,15 +33,15 @@
 
     .icon-container {
       @include flexBox($align-items: center, $justify-content: center);
-      display: inline-flex;
       background-color: #ffffff;
       width: 1.75rem;
       height: 1.75rem;
       border-radius: 0.25rem;
       padding: 0.2rem;
       margin-right: 0.5rem;
-      border: 1px solid #eef0f2;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 0.0625rem solid #eef0f2;
+      box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
+
       .title-icon {
         width: 100%;
         height: 100%;
@@ -63,111 +62,88 @@
   .menu-button {
     padding: 0.25rem;
   }
-}
-.overview-card {
-  .overview-content {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
 
-  .overview-metrics {
-    flex: 1;
-    min-width: 200px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-
-    .metric-item {
-      background-color: #ffffff;
-      border: 1px solid #eef0f2;
-      border-radius: 0.75rem;
-      padding: 0.5rem;
-      box-shadow: 0 2px 4px 2px rgba(0, 0, 0, 0.05);
-      min-width: 180px;
-.metric-item-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-
-  .metric-icon {
-    font-size: 1.2rem;
-
-    &.received {
-      color: #FBBC05; 
+  &.overview-card {
+    .overview-content {
+      @include flexBox($align-items: center, $gap: 0.5rem);
     }
 
-    &.requested {
-      color: #4285F4; 
-    }
+    .overview-metrics {
+      flex: 1;
+      min-width: 12.5rem;
+      @include flexBox($direction: column, $gap: 0.75rem);
 
-    &.response-rate {
-      color: #34A853; 
-    }
-  }
+      .metric-item {
+        background-color: #ffffff;
+        border: 0.0625rem solid #eef0f2;
+        border-radius: 0.75rem;
+        padding: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem 0.125rem rgba(0, 0, 0, 0.05);
+        min-width: 11.25rem;
 
-  .metric-label {
-    font-size: 0.85rem;
-    color: #6b7280;
-  }
-}
+        .metric-item-header {
+          @include flexBox($align-items: center, $gap: 0.5rem);
 
+          .metric-icon {
+            font-size: 1.2rem;
 
-      .metric-value {
-        font-weight: 600;
-        font-size: 1.125rem;
-        color: #111827;
-        padding-left: 2rem;
-        line-height: 1.2;
+            &.received {
+              color: #fbbc05;
+            }
+
+            &.blue-icon {
+              color: #4285f4;
+            }
+          }
+
+          .metric-label {
+            font-size: 0.85rem;
+            color: #6b7280;
+          }
+        }
+
+        .metric-value {
+          font-weight: 600;
+          font-size: 1.125rem;
+          color: #111827;
+          padding-left: 2rem;
+          line-height: 1.2;
+        }
       }
     }
-  }
-  .metric-item-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 
-  .metric-icon {
-    font-size: 1.2rem; 
-  }
+    .overview-chart {
+      flex: 0 0 8.125rem;
+      height: 10.625rem;
+      position: relative;
+      @include flexBox($align-items: center, $justify-content: center);
 
-  .blue-icon {
-    color: #4285F4;
-  }
-}
+      .chart-center-text {
+        position: absolute;
+        text-align: center;
+        color: #00000080;
+        font-size: 0.75rem;
 
-  .overview-chart {
-    flex: 0 0 130px; 
-    height: 170px; 
-    position: relative;
-    @include flexBox($align-items: center, $justify-content: center);
-    .chart-center-text {
-      .MuiTypography-root {
-        line-height: 1.3;
+        .MuiTypography-root {
+          line-height: 1.3;
+        }
+
+        .MuiTypography-caption {
+          display: block;
+          line-height: 1.2;
+        }
+
+        .second-line {
+          margin-bottom: 0.25rem;
+        }
+
+        .response-rate {
+          font-size: 1.5rem;
+          font-weight: 600;
+          color: #000000;
+          margin-top: 0.25rem;
+        }
       }
-      position: absolute;
-      text-align: center;
-      line-height: 1.1;
-      color: #00000080;
-      font-size: 0.75rem;
-
-      .MuiTypography-caption {
-        display: block;
-        line-height: 1.2;
-      }
-
-      .second-line {
-        margin-bottom: 0.25rem;
-      }
-
-      .response-rate {
-        font-size: 1.5rem;
-        font-weight: 600;
-        color: #000000;
-        margin-top: 0.25rem;
-      }
-      
     }
-    
   }
 }

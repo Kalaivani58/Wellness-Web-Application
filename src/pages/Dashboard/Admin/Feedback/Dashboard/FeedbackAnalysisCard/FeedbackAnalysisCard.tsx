@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
     Box,
     Typography,
@@ -19,6 +19,29 @@ import "./FeedbackAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 
+const typeOptionsMap: { [key: string]: string[] } = {
+    pt_session: [
+        'All',
+        'Transformation',
+        'Fat Loss / Weight Management',
+        'Muscle Building',
+        'Athletic Performance Training',
+    ],
+    classes: ['All', 'Zumba', 'Dance Fitness', 'Aerobics'],
+    survey: ['All'],
+    wallet: ['All', 'Wallet'],
+    campaign: ['All'],
+    offers: ['All', 'Miscellaneous', '3 Months', '6 Months', '12 Months'],
+    events: [
+        'All',
+        'Pongal',
+        'New Year',
+        'Yoga Day',
+        'Slam Day',
+        'Fitness Challenge',
+    ],
+};
+
 const FeedbackAnalysisCard = () => {
     const [feedbackAnalysisData, setFeedbackAnalysisData] = useState([
         { name: "Positive", value: 0, color: "#00C70A" },
@@ -27,20 +50,33 @@ const FeedbackAnalysisCard = () => {
     ]);
     const [totalFeedback, setTotalFeedback] = useState(0);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const [loading, setLoading] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(true);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
-    const [serviceFilter, setServiceFilter] = useState("pt_service");
-    const [typeFilter, setTypeFilter] = useState("type");
+    const [serviceFilter, setServiceFilter] = useState("pt_session");
+    const [typeFilter, setTypeFilter] = useState("all");
+    const [currentTypeOptions, setCurrentTypeOptions] = useState<string[]>(typeOptionsMap.pt_session);
+
+    const showAlert = useCallback((
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+        setIsAlertVisible(true);
+    }, []);
 
     useEffect(() => {
         setLoading(true);
+        const params = new URLSearchParams();
+        params.append('serviceType', serviceFilter);
+        if (typeFilter !== 'all') {
+            params.append('type', typeFilter);
+        }
 
-        apiGet(API.GET_SENTIMENT_COUNTS_API)
+        apiGet(`${API.GET_SENTIMENT_COUNTS_API}?${params.toString()}`)
             .then((response) => {
-                console.log("Feedback Analysis API Response:", response);
-
                 if (response?.status?.code === 1000) {
                     const newData = [
                         { name: "Positive", value: response.data.positive || 0, color: "#00C70A" },
@@ -56,24 +92,13 @@ const FeedbackAnalysisCard = () => {
                     );
                 }
             })
-            .catch((error) => {
-                console.error("Error fetching feedback analysis:", error);
+            .catch(() => {
                 showAlert("Error fetching feedback analysis data", "error");
             })
             .finally(() => {
                 setLoading(false);
             });
-    }, []);
-
-
-    const showAlert = (
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    };
+    }, [serviceFilter, typeFilter, showAlert]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -87,6 +112,9 @@ const FeedbackAnalysisCard = () => {
         const { name, value } = event.target;
         if (name === 'serviceFilter') {
             setServiceFilter(value);
+            const newTypeOptions = typeOptionsMap[value] || ['all'];
+            setCurrentTypeOptions(newTypeOptions);
+            setTypeFilter('all');
         } else if (name === 'typeFilter') {
             setTypeFilter(value);
         }
@@ -95,7 +123,7 @@ const FeedbackAnalysisCard = () => {
     if (loading) {
         return (
             <Card className="feedback-analysis-card loading">
-                <CircularProgress size={40} />
+                <CircularProgress />
             </Card>
         );
     }
@@ -134,7 +162,7 @@ const FeedbackAnalysisCard = () => {
                                 onChange={handleFilterChange}
                                 name="serviceFilter"
                             >
-                                <MenuItem value="pt_service">PT Service</MenuItem>
+                                <MenuItem value="pt_session">PT Service</MenuItem>
                                 <MenuItem value="classes">Classes</MenuItem>
                                 <MenuItem value="survey">Survey</MenuItem>
                                 <MenuItem value="wallet">Wallet</MenuItem>
@@ -147,8 +175,11 @@ const FeedbackAnalysisCard = () => {
                                 value={typeFilter}
                                 onChange={handleFilterChange}
                                 name="typeFilter"
+                                disabled={currentTypeOptions.length <= 1}
                             >
-                                <MenuItem value="type">Type</MenuItem>
+                                {currentTypeOptions.map(option => (
+                                    <MenuItem key={option} value={option.toLowerCase()}>{option}</MenuItem>
+                                ))}
                             </Select>
                         </FormControl>
                     </Box>

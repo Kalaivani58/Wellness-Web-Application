@@ -10,7 +10,7 @@
 
   &.loading {
     @include flexBox($align-items: center, $justify-content: center);
-    min-height: 260px;
+    min-height: 16.25rem;
   }
 
   .card-header {
@@ -23,19 +23,18 @@
 
     .icon-container {
       @include flexBox($align-items: center, $justify-content: center);
-      display: inline-flex;
       background-color: #ffffff;
       width: 1.75rem;
       height: 1.75rem;
       border-radius: 0.25rem;
       padding: 0.2rem;
       margin-right: 0.5rem;
-      border: 1px solid #eef0f2;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 0.0625rem solid #eef0f2;
+      box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
       .title-icon {
         width: 100%;
         height: 100%;
-        color: #885af5; 
+        color: #885af5;
       }
     }
 
@@ -50,9 +49,9 @@
   }
 
   .distribution-content {
-    display: flex;
-    align-items: center;
-    height: 170px;
+    @include flexBox($align-items: center);
+    height: 10.625rem;
+
     .chart-container {
       position: relative;
       width: 65%;
@@ -63,18 +62,6 @@
         outline: none;
       }
     }
-    .custom-tooltip {
-  position: absolute;
-  border-radius: 12px;
-  padding: 12px 16px;
-  z-index: 10;
-  min-width: 110px;
-  transform: translate(-50%, 10px);
-  background-color: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  color: #333;
-}
-
 
     .chart-center-text {
       position: absolute;
@@ -88,17 +75,15 @@
     }
 
     .distribution-legend {
-      display: flex;
-      flex-direction: column;
-      gap: 0.01rem;
+      @include flexBox($direction: column, $gap: 0.01rem);
       margin-top: 3rem;
 
       .legend-item {
         @include flexBox($align-items: center, $gap: 0.5rem);
 
         .legend-dot {
-          width: 10px;
-          height: 10px;
+          width: 0.625rem;
+          height: 0.625rem;
           border-radius: 50%;
         }
 
@@ -109,13 +94,23 @@
       }
     }
   }
-}
-.custom-tooltip {
-  pointer-events: none;
-  font-size: 0.95rem;
-  background-color: rgba(255, 255, 255, 0.7) !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-  .MuiSvgIcon-root {
-    margin-left: 1px;
+
+  .custom-tooltip {
+    position: absolute;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    z-index: 10;
+    min-width: 6.875rem;
+    transform: translate(-50%, 0.625rem);
+    background-color: #ffffff;
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.15);
+    color: #333;
+    pointer-events: none;
+    font-size: 0.95rem;
+    background-color: rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.12);
+    .MuiSvgIcon-root {
+      margin-left: 0.0625rem;
+    }
   }
 }

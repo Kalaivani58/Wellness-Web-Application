@@ -11,10 +11,10 @@
 .feedback-header {
   @include flexBox($align-items: center, $justify-content: space-between);
   .date-display {
-      color: #666;
-      font-size: 1rem;
-      font-weight: 600;
-    }
+    color: #666;
+    font-size: 1rem;
+    font-weight: 600;
+  }
 }
 
 .feedback-header-tabs {

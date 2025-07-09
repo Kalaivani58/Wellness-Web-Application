@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
     Box,
     Typography,
@@ -37,13 +37,20 @@ const FeedbackOverviewCard = () => {
         "error" | "warning" | "info" | "success"
     >("error");
 
+    const showAlert = useCallback((
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    }, []);
+
     useEffect(() => {
         setLoading(true);
 
         apiGet(API.GET_FEEDBACK_OVERVIEW_API)
             .then((response) => {
-                console.log("Overview API Response:", response);
-
                 if (response?.status?.code === 1000) {
                     setOverviewData({
                         totalRequested: response.data.totalRequested,
@@ -58,23 +65,12 @@ const FeedbackOverviewCard = () => {
                 }
             })
             .catch((error) => {
-                console.error("Error fetching feedback overview:", error);
                 showAlert("Failed to fetch feedback overview data", "error");
             })
             .finally(() => {
                 setLoading(false);
             });
     }, []);
-
-
-    const showAlert = (
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    };
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -159,7 +155,6 @@ const FeedbackOverviewCard = () => {
                         <Box className="overview-chart">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
-                                
                                     <Pie
                                         data={[{ value: 100 }]}
                                         dataKey="value"
@@ -173,7 +168,6 @@ const FeedbackOverviewCard = () => {
                                         isAnimationActive={false}
                                         cornerRadius={6}
                                     />
-                                  
                                     <Pie
                                         data={[{ value: overviewData.responseRate }]}
                                         dataKey="value"

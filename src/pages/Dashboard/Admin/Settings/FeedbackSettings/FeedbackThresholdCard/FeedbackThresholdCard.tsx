@@ -25,7 +25,8 @@ const FeedbackThresholdCard: React.FC = () => {
       elevation={10}
       className="outer-card"
       sx={{
-        borderRadius: '0.5rem'}}
+        borderRadius: '0.5rem'
+      }}
     >
       <Box className="feedback-threshold-card">
         <Box className="card-header">

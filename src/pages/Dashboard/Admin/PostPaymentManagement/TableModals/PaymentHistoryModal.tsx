@@ -72,7 +72,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                     setPaymentHistory(history);
                     setPaymentStatus(response.data.status || '---');
                 }
-            }).catch(error => {
+            }).catch(() => {
                 setPaymentHistory([]);
             }).finally(() => {
                 setLoading(false);
@@ -100,12 +100,7 @@ const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
             </DialogTitle>
             <DialogContent className="payment-history-dialog-content">
                 {loading ? (
-                    <Box sx={{ 
-                        display: 'flex', 
-                        justifyContent: 'center', 
-                        alignItems: 'center', 
-                        height: '300px' 
-                    }}>
+                    <Box className="loading-box">
                         <CircularProgress size={60} />
                     </Box>
                 ) : (

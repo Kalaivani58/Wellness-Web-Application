@@ -53,39 +53,38 @@
     position: relative;
   }
 
- .feedback-grid {
-    flex-wrap: nowrap !important; // Prevent wrapping to enable horizontal scroll
+  .feedback-grid {
+    flex-wrap: nowrap !important;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-behavior: smooth;
     padding-bottom: 1.5rem;
 
-    // Style the scrollbar
     &::-webkit-scrollbar {
-      height: 8px; // Height of the scrollbar
+      height: 8px;
     }
     &::-webkit-scrollbar-track {
-      background: #f1f1f1; // Track color
+      background: #f1f1f1;
       border-radius: 10px;
     }
     &::-webkit-scrollbar-thumb {
-      background: #ccc; // Handle color
+      background: #ccc;
       border-radius: 10px;
     }
     &::-webkit-scrollbar-thumb:hover {
       cursor: pointer;
-      background: #aaa; // Handle color on hover
+      background: #aaa;
     }
   }
 
   .feedback-grid-item {
-    min-width: 350px; // Set a minimum width for cards
+    min-width: 350px;
   }
   .build-feedback-fab {
     position: absolute !important;
     bottom: 0.7rem;
     right: 3rem;
-    top:28rem;
-    background-color: #2ead84 !important; // Match your theme's primary green
+    top: 28rem;
+    background-color: #2ead84 !important;
   }
 }

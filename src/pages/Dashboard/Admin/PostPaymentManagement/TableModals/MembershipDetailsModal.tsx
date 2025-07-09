@@ -25,7 +25,6 @@ import './MembershipDetailsModal.scss';
 import { apiGet } from '../../../../../services/ApiServices';
 import * as API from '../../../../../constants/api';
 
-// --- INTERFACES ---
 interface MembershipModalCustomerDetails {
     avatarUrl?: string;
     name: string;
@@ -103,7 +102,7 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
 
                 const [activityRes, renewalsRes, engagementRes, attendanceRes] = await Promise.allSettled([
                     apiGet(API.getMemberActivityApi(userId)),
-                    apiGet(API.getRenewalsHistoryApi('17')), // Using static ID '17' for renewals only
+                    apiGet(API.getRenewalsHistoryApi('17')),
                     apiGet(API.getEngagementMetricsApi(userId)),
                     apiGet(API.getAttendanceDistributionApi(userId)),
                 ]);
@@ -159,7 +158,7 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
             </DialogTitle>
             <DialogContent className="membership-details-dialog-content">
                 {loading ? (
-                    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '20rem' }}>
+                    <Box className="loading-box">
                         <CircularProgress />
                     </Box>
                 ) : (
@@ -191,7 +190,7 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                 <Box className="left-pane-inner-box">
                                     <Box className="activity-tracker-card-left">
                                         <Box className="card-header">
-                                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                            <Box className="card-title-group">
                                                 <TrackChangesIcon className="card-icon" />
                                                 <Typography variant="h6" className="card-title">Activity Tracker</Typography>
                                             </Box>
@@ -217,7 +216,7 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                                 </Box>
                                             </Box>
                                         ) : (
-                                            <Typography sx={{ p: 2, textAlign: 'center', color: 'text.secondary' }}>Data not available</Typography>
+                                            <Typography className="data-not-available-text">Data not available</Typography>
                                         )}
                                     </Box>
 
@@ -250,19 +249,18 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                 </Box>
                             </Grid>
 
-                            <Grid item xs={false} md={1} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'stretch' }}>
+                            <Grid item xs={false} md={1} className="vertical-divider-container">
                                 <Divider
                                     orientation="vertical"
                                     flexItem
                                     className="vertical-divider-main"
-                                    sx={{ height: "24rem", width: "0.125rem", background: "linear-gradient(to bottom, transparent, #ccc, transparent)" }}
                                 />
                             </Grid>
 
                             <Grid item xs={12} md={6} className="right-pane">
                                 <Box className="metrics-card engagement-metrics-card">
                                     <Box className="card-header-metrics">
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                        <Box className="card-title-group">
                                             <DonutSmallIcon className="card-icon" />
                                             <Typography variant="h6" className="card-title">Engagement Metrics</Typography>
                                         </Box>
@@ -275,8 +273,8 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                     {engagement ? (
                                         <Box className="engagement-content">
                                             <Box className="engagement-chart-area">
-                                                <CircularProgress variant="determinate" value={100} size={110} thickness={5} sx={{ color: '#d4dafa', position: 'absolute', left: 0, top: 0, zIndex: 1 }} />
-                                                <CircularProgress variant="determinate" value={engagement.engagementPercent} size={110} thickness={5} sx={{ color: '#7086FD', position: 'relative', zIndex: 2, '& .MuiCircularProgress-circle': { strokeLinecap: 'round' } }} />
+                                                <CircularProgress variant="determinate" value={100} size={110} thickness={5} className="engagement-progress-background" />
+                                                <CircularProgress variant="determinate" value={engagement.engagementPercent} size={110} thickness={5} className="engagement-progress-foreground" />
                                                 <Typography variant="h5" className="engagement-percentage">{engagement.engagementPercent}%</Typography>
                                             </Box>
                                             <Box className="engagement-stats">
@@ -292,13 +290,13 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                             </Box>
                                         </Box>
                                     ) : (
-                                        <Typography sx={{ p: 2, textAlign: 'center', color: 'text.secondary' }}>Data not available</Typography>
+                                        <Typography className="data-not-available-text">Data not available</Typography>
                                     )}
                                 </Box>
 
                                 <Box className="metrics-card attendance-distribution-card">
                                     <Box className="card-header-metrics">
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                        <Box className="card-title-group">
                                             <BarChartIcon className="card-icon" />
                                             <Typography variant="h6" className="card-title">Attendance Distribution</Typography>
                                         </Box>
@@ -311,7 +309,7 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                     {attendance ? (
                                         <Box className="attendance-content">
                                             <Box className="gauge-area">
-                                                <Gauge width={180} height={120} value={attendance.attendancePercent} startAngle={-90} endAngle={90} text="" innerRadius="70%" outerRadius="100%" cornerRadius="0%" sx={{ [`& .MuiGauge-valueArc`]: { fill: '#ff7e5f', strokeWidth: 1 }, [`& .MuiGauge-referenceArc`]: { fill: '#ffc107', strokeWidth: 1 } }}>
+                                                <Gauge width={180} height={120} value={attendance.attendancePercent} startAngle={-90} endAngle={90} text="" innerRadius="70%" outerRadius="100%" cornerRadius="0%" className="attendance-gauge">
                                                     <text x="50%" y="75%" textAnchor="middle" dominantBaseline="middle">
                                                         <tspan dy="-0.6em" x="50%" className="gauge-percentage-text">{`${attendance.attendancePercent}%`}</tspan>
                                                         <tspan dy="1.2em" x="50%" className="gauge-label-inner-text">Attendance</tspan>
@@ -328,7 +326,7 @@ const MembershipDetailsModal: React.FC<MembershipDetailsModalProps> = ({
                                             </Box>
                                         </Box>
                                     ) : (
-                                        <Typography sx={{ p: 2, textAlign: 'center', color: 'text.secondary' }}>Data not available</Typography>
+                                        <Typography className="data-not-available-text">Data not available</Typography>
                                     )}
                                 </Box>
                             </Grid>

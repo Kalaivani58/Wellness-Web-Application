@@ -5,11 +5,7 @@ import {
   Typography,
   Box,
   IconButton,
-  Menu,
-  MenuItem,
   CircularProgress,
-  ToggleButtonGroup,
-  ToggleButton,
   Button,
   Divider,
 } from "@mui/material";
@@ -24,15 +20,13 @@ import Tooltip from '@mui/material/Tooltip';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import InputAdornment from '@mui/material/InputAdornment';
 import OutlinedInput from '@mui/material/OutlinedInput';
-import {
-  MoreVert as MoreVertIcon,
-  Message as MessageIcon,
-} from "@mui/icons-material";
+import { Message as MessageIcon } from "@mui/icons-material";
 import AttendanceOverviewIcon from "../../../../../assets/media/gif/attendance_overview_icon.gif"
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./GymFootfallCard.scss";
+import { MenuItem, ToggleButton, ToggleButtonGroup } from "@mui/material";
 
 interface DayAttendance {
   intensity: 'high' | 'medium' | 'low' | 'none';
@@ -189,7 +183,7 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
   return (
     <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth className="attendance-detail-modal">
       <DialogTitle className="attendance-detail-modal-title">
-        <Typography variant="subtitle1" className="modal-title-text" sx={{ flexGrow: 1 }}>
+        <Typography variant="subtitle1" className="modal-title-text">
           Gym Footfall
         </Typography>
         <Box className="attendance-detail-modal-filters">
@@ -202,7 +196,7 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
               input={<OutlinedInput label="Month" />}
               startAdornment={
                 <InputAdornment position="start">
-                  <CalendarTodayIcon sx={{ fontSize: '1.25rem', color: 'action.active' }} />
+                  <CalendarTodayIcon className="calendar-icon" />
                 </InputAdornment>
               }
             >
@@ -367,7 +361,6 @@ const transformApiDataToTimeline = (weekData: any, timeSlots: string[], days: st
     "Thursday": "Thu", "Friday": "Fri", "Saturday": "Sat"
   };
 
-  // Initialize timeline with empty data
   timeSlots.forEach(slot => {
     timeline[slot] = {};
     days.forEach(day => {
@@ -378,8 +371,6 @@ const transformApiDataToTimeline = (weekData: any, timeSlots: string[], days: st
   if (!weekData || !weekData.heatmap) {
     return { overallAverage: 0, timeline, totalCheckIns: 0, mostActiveDay: 'N/A', peakHour: 'N/A' };
   }
-
-  // Populate timeline with API data
   for (const dayFullName in weekData.heatmap) {
     const dayAbbr = dayMap[dayFullName];
     if (dayAbbr) {
@@ -403,7 +394,7 @@ const transformApiDataToTimeline = (weekData: any, timeSlots: string[], days: st
   }
 
   return {
-    overallAverage: 0, // This can be removed or calculated if needed
+    overallAverage: 0,
     timeline,
     totalCheckIns: weekData.totalCheckins,
     mostActiveDay: weekData.mostActiveDay,
@@ -413,10 +404,7 @@ const transformApiDataToTimeline = (weekData: any, timeSlots: string[], days: st
 
 const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
   branchId,
-  onSettingsClick = () => { }
 }) => {
-  const [showPercentage, setShowPercentage] = useState<boolean>(false);
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
@@ -425,45 +413,14 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
     "error" | "warning" | "info" | "success"
   >("error");
   const [isDetailModalOpen, setIsDetailModalOpen] = useState<boolean>(false);
-
-  const mockAttendanceData: AttendanceData = {
-    overallAverage: 15,
-    timeline: {
-      "5-6 AM": { Mon: { intensity: 'medium', checkIns: 22 }, Tue: { intensity: 'low', checkIns: 8 }, Wed: { intensity: 'medium', checkIns: 20 }, Thu: { intensity: 'low', checkIns: 7 }, Fri: { intensity: 'medium', checkIns: 19 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 18 } },
-      "6-7 AM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'medium', checkIns: 25 }, Wed: { intensity: 'low', checkIns: 9 }, Thu: { intensity: 'medium', checkIns: 23 }, Fri: { intensity: 'low', checkIns: 6 }, Sat: { intensity: 'medium', checkIns: 21 }, Sun: { intensity: 'low', checkIns: 5 } },
-      "7-8 AM": { Mon: { intensity: 'medium', checkIns: 28 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'medium', checkIns: 29 }, Thu: { intensity: 'medium', checkIns: 30 }, Fri: { intensity: 'high', checkIns: 52 }, Sat: { intensity: 'medium', checkIns: 27 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "8-9 AM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'medium', checkIns: 18 }, Wed: { intensity: 'none', checkIns: 0 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'none', checkIns: 0 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 17 } },
-      "9-10 AM": { Mon: { intensity: 'medium', checkIns: 15 }, Tue: { intensity: 'low', checkIns: 10 }, Wed: { intensity: 'medium', checkIns: 16 }, Thu: { intensity: 'medium', checkIns: 14 }, Fri: { intensity: 'medium', checkIns: 13 }, Sat: { intensity: 'medium', checkIns: 12 }, Sun: { intensity: 'medium', checkIns: 11 } },
-      "10-11 AM": { Mon: { intensity: 'medium', checkIns: 10 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'low', checkIns: 5 }, Thu: { intensity: 'medium', checkIns: 12 }, Fri: { intensity: 'high', checkIns: 40 }, Sat: { intensity: 'high', checkIns: 38 }, Sun: { intensity: 'low', checkIns: 7 } },
-      "11-12 PM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'medium', checkIns: 9 }, Thu: { intensity: 'medium', checkIns: 11 }, Fri: { intensity: 'medium', checkIns: 13 }, Sat: { intensity: 'medium', checkIns: 14 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "12-1 PM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'medium', checkIns: 8 }, Wed: { intensity: 'none', checkIns: 0 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'none', checkIns: 0 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "1-2 PM": { Mon: { intensity: 'medium', checkIns: 12 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'medium', checkIns: 14 }, Thu: { intensity: 'medium', checkIns: 13 }, Fri: { intensity: 'high', checkIns: 33 }, Sat: { intensity: 'medium', checkIns: 15 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "2-3 PM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'medium', checkIns: 10 }, Wed: { intensity: 'none', checkIns: 0 }, Thu: { intensity: 'medium', checkIns: 11 }, Fri: { intensity: 'none', checkIns: 0 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 9 } },
-      "3-4 PM": { Mon: { intensity: 'medium', checkIns: 14 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'medium', checkIns: 16 }, Thu: { intensity: 'low', checkIns: 7 }, Fri: { intensity: 'medium', checkIns: 18 }, Sat: { intensity: 'medium', checkIns: 17 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "4-5 PM": { Mon: { intensity: 'medium', checkIns: 22 }, Tue: { intensity: 'medium', checkIns: 23 }, Wed: { intensity: 'medium', checkIns: 24 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'high', checkIns: 45 }, Sat: { intensity: 'high', checkIns: 48 }, Sun: { intensity: 'medium', checkIns: 20 } },
-      "5-6 PM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'medium', checkIns: 28 }, Thu: { intensity: 'medium', checkIns: 29 }, Fri: { intensity: 'medium', checkIns: 30 }, Sat: { intensity: 'medium', checkIns: 31 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "6-7 PM": { Mon: { intensity: 'low', checkIns: 12 }, Tue: { intensity: 'none', checkIns: 0 }, Wed: { intensity: 'medium', checkIns: 33 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'high', checkIns: 58 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 30 } },
-      "7-8 PM": { Mon: { intensity: 'none', checkIns: 0 }, Tue: { intensity: 'medium', checkIns: 28 }, Wed: { intensity: 'low', checkIns: 13 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'high', checkIns: 60 }, Sat: { intensity: 'high', checkIns: 55 }, Sun: { intensity: 'high', checkIns: 50 } },
-      "8-9 PM": { Mon: { intensity: 'low', checkIns: 10 }, Tue: { intensity: 'medium', checkIns: 20 }, Wed: { intensity: 'medium', checkIns: 22 }, Thu: { intensity: 'high', checkIns: 40 }, Fri: { intensity: 'low', checkIns: 11 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 19 } },
-      "9-10 PM": { Mon: { intensity: 'high', checkIns: 35 }, Tue: { intensity: 'low', checkIns: 9 }, Wed: { intensity: 'none', checkIns: 0 }, Thu: { intensity: 'none', checkIns: 0 }, Fri: { intensity: 'medium', checkIns: 18 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'none', checkIns: 0 } },
-      "10-11 PM": { Mon: { intensity: 'low', checkIns: 10 }, Tue: { intensity: 'medium', checkIns: 20 }, Wed: { intensity: 'medium', checkIns: 22 }, Thu: { intensity: 'high', checkIns: 40 }, Fri: { intensity: 'low', checkIns: 11 }, Sat: { intensity: 'none', checkIns: 0 }, Sun: { intensity: 'medium', checkIns: 19 } },
-    },
-    totalCheckIns: 5264,
-    mostActiveDay: "Friday",
-    peakHour: "06-07 PM"
-  };
   const [monthlyData, setMonthlyData] = useState<any>(null);
   const [attendanceData, setAttendanceData] = useState<AttendanceData | null>(null);
-
-
   const timeSlots = [
     "5-6 AM", "6-7 AM", "7-8 AM", "8-9 AM", "9-10 AM", "10-11 AM",
     "11-12 PM", "12-1 PM", "1-2 PM", "2-3 PM", "3-4 PM", "4-5 PM", "5-6 PM", "6-7 PM", "7-8 PM", "8-9 PM", "9-10 PM", "10-11 PM"
   ];
 
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-
   const showAlert = (
     message: string,
     severity: "error" | "warning" | "info" | "success"
@@ -481,76 +438,38 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
       default: return 'intensity-none';
     }
   };
+  useEffect(() => {
+    const fetchInitialData = () => {
+      if (!branchId) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      const today = new Date();
+      const monthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
-  // useEffect(() => {
-  //   const fetchAttendanceData = (): void => {
-  //     setLoading(true);
-
-
-  //     setTimeout(() => {
-  //       setAttendanceData(mockAttendanceData);
-  //       setLoading(false);
-  //     }, 1000);
-
-
-  //   };
-
-  //   fetchAttendanceData();
-  // }, []);
-useEffect(() => {
-  const fetchInitialData = () => {
-    if (!branchId) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    const today = new Date();
-    const monthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
-
-    apiGet(`${API.GYM_FOOTFALL_HEATMAP_API}?branchId=${branchId}&month=${monthStr}`)
-      .then(response => {
-        if (response?.status?.code === 1000 && response.data) {
-          setMonthlyData(response.data);
-          const currentWeek = getCalendarWeekOfMonth(new Date());
-          const weekKey = `week${currentWeek}`;
-          if (response.data[weekKey]) {
-            const transformedData = transformApiDataToTimeline(response.data[weekKey], timeSlots, days);
-            setAttendanceData(transformedData);
+      apiGet(`${API.GYM_FOOTFALL_HEATMAP_API}?branchId=${branchId}&month=${monthStr}`)
+        .then(response => {
+          if (response?.status?.code === 1000 && response.data) {
+            setMonthlyData(response.data);
+            const currentWeek = getCalendarWeekOfMonth(new Date());
+            const weekKey = `week${currentWeek}`;
+            if (response.data[weekKey]) {
+              const transformedData = transformApiDataToTimeline(response.data[weekKey], timeSlots, days);
+              setAttendanceData(transformedData);
+            }
+          } else {
+            showAlert(response?.status?.message || "Failed to fetch data", "error");
           }
-        } else {
-          showAlert(response?.status?.message || "Failed to fetch data", "error");
-        }
-      })
-      .catch(error => {
-        console.error("Error fetching heatmap data:", error);
-        showAlert("An error occurred while fetching heatmap data.", "error");
-      })
-      .finally(() => setLoading(false));
-  };
+        })
+        .catch(() => {
+          showAlert("An error occurred while fetching heatmap data.", "error");
+        })
+        .finally(() => setLoading(false));
+    };
 
-  fetchInitialData();
-}, [branchId]);
-  const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
-    newValue: string | null
-  ): void => {
-    if (newValue !== null) {
-      setShowPercentage(newValue === "%");
-    }
-  };
-
-  const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>): void => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = (): void => {
-    setAnchorEl(null);
-  };
-
-  const handleSettingsClick = (): void => {
-    onSettingsClick();
-    handleMenuClose();
-  };
+    fetchInitialData();
+  }, [branchId]);
 
   const handleMessageClick = (): void => {
     showAlert("Message dialog would open here", "info");
@@ -603,23 +522,6 @@ useEffect(() => {
                 Gym Footfall
               </Typography>
             </Box>
-
-            {/* <Box className="card-controls">
-              <ToggleButtonGroup
-                exclusive
-                size="small"
-                value={showPercentage ? "%" : "#"}
-                onChange={handleToggleChange}
-                className="toggle-group"
-              >
-                <ToggleButton value="#" aria-label="numbers">
-                  #
-                </ToggleButton>
-                <ToggleButton value="%" aria-label="percentage">
-                  %
-                </ToggleButton>
-              </ToggleButtonGroup>
-            </Box> */}
           </Box>
 
           <Box className="timeline-section">
@@ -632,38 +534,7 @@ useEffect(() => {
                 View More
               </Button>
             </Box>
-
-            {/* <Box className="timeline-grid">
-              <Box className="timeline-rows">
-                {attendanceData && timeSlots.map((timeSlot) => (
-                  <Box key={timeSlot} className="timeline-row">
-                    <Typography variant="caption" className="time-label">
-                      {timeSlot}
-                    </Typography>
-                    {days.map((day) => {
-                      const dayAttendanceObject = attendanceData.timeline[timeSlot]?.[day];
-                      const intensityValue = dayAttendanceObject ? dayAttendanceObject.intensity : 'none';
-
-                      return (
-                        <Box
-                          key={`${timeSlot}-${day}`}
-                          className={`intensity-cell ${getIntensityClass(intensityValue)}`}
-                        />
-                      );
-                    })}
-                  </Box>
-                ))}
-              </Box>
-              <Box className="days-footer">
-                <Box className="time-slot-placeholder"></Box>
-                {days.map((day) => (
-                  <Typography key={day} variant="caption" className="day-label">
-                    {day}
-                  </Typography>
-                ))}
-              </Box>
-            </Box> */}
-             <Box sx={{ display: 'flex', alignItems: 'stretch', gap: 1, flex: 1, minHeight: 0 }}>
+            <Box className="heatmap-container">
               <Box className="timeline-grid">
                 <Box className="timeline-rows">
                   {attendanceData && timeSlots.map((timeSlot) => (

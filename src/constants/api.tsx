@@ -228,8 +228,5 @@ export const GET_RATING_DISTRIBUTION_API = `${BASE_URL}/post-payment/feedback/an
 export const GET_SENTIMENT_ANALYSIS_API = `${BASE_URL}/post-payment/feedback/analytics/sentiment`;
 
 export const GET_SENTIMENT_COUNTS_API = `${BASE_URL}/post-payment/feedback/analytics/sentiment-counts`;
-export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;
 
-export function GET_CATEGORY_WISE_API(GET_CATEGORY_WISE_API: any, arg1: { params: { month: any; year: any; }; }) {
-    throw new Error("Function not implemented.");
-}
+export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
     Box,
     Typography,
@@ -52,11 +52,19 @@ const RatingsByCategoryCard = () => {
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
+    const showAlert = useCallback((
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    }, []);
 
     useEffect(() => {
         setLoading(true);
 
-        apiGet(API.GET_CATEGORY_WISE_API)
+        apiGet(API.GET_CATEGORY_WISE_RATINGS_API)
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     const data = Array.isArray(response.data)
@@ -65,34 +73,24 @@ const RatingsByCategoryCard = () => {
                             ? response.data.categories
                             : null;
 
-                    if (data) {
+                    if (data && data.length > 0) {
                         setRatingsByCategoryData(data);
                     } else {
-                        showAlert("No data found for Ratings by Category", "warning");
-                        setRatingsByCategoryData(fallbackData); 
+                        setRatingsByCategoryData(fallbackData);
                     }
                 } else {
                     showAlert(response?.status?.message || "Failed to load ratings by category", "error");
-                    setRatingsByCategoryData(fallbackData); 
+                    setRatingsByCategoryData(fallbackData);
                 }
             })
             .catch(() => {
                 showAlert("Failed to fetch ratings by category", "error");
-                setRatingsByCategoryData(fallbackData); 
+                setRatingsByCategoryData(fallbackData);
             })
             .finally(() => {
                 setLoading(false);
             });
-    }, []);
-
-    const showAlert = (
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    };
+    }, [showAlert]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -158,12 +156,12 @@ const RatingsByCategoryCard = () => {
                                 <CartesianGrid strokeDasharray="3 3" vertical={true} horizontal={false} />
                                 <XAxis
                                     type="number"
-                                    domain={[0, 5]} 
-                                    ticks={[1, 2, 3, 4, 5]} 
+                                    domain={[0, 5]}
+                                    ticks={[1, 2, 3, 4, 5]}
                                     axisLine={false}
                                     tickLine={false}
                                     tick={({ x, y }) => (
-                                        <text x={x} y={y + 15} textAnchor="middle" fontSize="16px">
+                                        <text x={x} y={y + 15} textAnchor="middle" fontSize="1rem">
                                             ⭐
                                         </text>
                                     )}

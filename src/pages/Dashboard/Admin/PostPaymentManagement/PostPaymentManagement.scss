@@ -193,15 +193,25 @@ body {
     }
 
     .pagination {
-      position: relative;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      @include flexBox($align-items: center, $justify-content: center);
-      padding: 2.45rem 0;
-      z-index: 5;
-      margin-top: 20px;
+      @include flexBox($justify-content: center);
+      margin-top: 1.5rem;
+
+      .MuiPaginationItem-page.Mui-selected {
+        border-color: #dc362e;
+        color: #dc362e;
+        background-color: white;
+
+        &:hover {
+          color: white;
+          background-color: #dc362e;
+        }
+      }
+      .MuiPaginationItem-previousNext {
+        border-color: white;
+        &:hover {
+          color: #dc362e;
+        }
+      }
     }
   }
 }

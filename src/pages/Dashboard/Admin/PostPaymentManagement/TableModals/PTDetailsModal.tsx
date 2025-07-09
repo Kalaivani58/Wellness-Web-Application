@@ -15,7 +15,7 @@ import {
     CircularProgress
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import EventNoteIcon from '@mui/icons-material/EventNote'; 
+import EventNoteIcon from '@mui/icons-material/EventNote';
 import HistoryIcon from '@mui/icons-material/History';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
@@ -37,7 +37,7 @@ interface PTSessionSummaryData {
     completed: number;
     missed: number;
     upcoming: number;
-    attendanceRate: number; 
+    attendanceRate: number;
 }
 
 interface PTRenewalHistoryEntry {
@@ -49,7 +49,7 @@ interface PTRenewalHistoryEntry {
 interface UpcomingPTSessionData {
     id: string;
     dayDate: string;
-    time: string;  
+    time: string;
 }
 
 interface PTCancellationRateData {
@@ -66,13 +66,13 @@ interface PTDetailsModalProps {
     branchName?: string;
 }
 
-const getPTRenewalStatusColor = (status: PTRenewalHistoryEntry['status']): string => {
+const getPTRenewalStatusClass = (status: PTRenewalHistoryEntry['status']): string => {
     switch (status) {
-        case 'Completed': return '#4CAF50';
-        case 'Pending': return '#FFC107';
-        case 'Up-Coming': return '#2196F3';
-        case 'Overdue': return '#F44336';
-        default: return '#757575';
+        case 'Completed': return 'status-completed';
+        case 'Pending': return 'status-pending';
+        case 'Up-Coming': return 'status-up-coming';
+        case 'Overdue': return 'status-overdue';
+        default: return 'status-default';
     }
 };
 
@@ -89,74 +89,74 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
     const [cancellationRate, setCancellationRate] = useState<PTCancellationRateData | null>(null);
     const [loading, setLoading] = useState(false);
 
-   useEffect(() => {
-    if (!open || !userId) return;
+    useEffect(() => {
+        if (!open || !userId) return;
 
-    setLoading(true);
+        setLoading(true);
 
-    Promise.all([
-        apiGet(API.getPtSessionSummaryApi(userId)),
-        apiGet(API.getPtUpcomingSessionsApi(userId)),
-        apiGet(API.getPtRenewalHistoryApi(userId)),
-        apiGet(API.getPtCancellationRateApi(userId))
-    ])
-    .then(([sessionRes, upcomingRes, renewalRes, cancellationRes]) => {
-        if (sessionRes?.status?.code === 1000) {
-            setSessionSummary({
-                totalScheduled: sessionRes.data.totalSessions,
-                completed: sessionRes.data.completed,
-                missed: sessionRes.data.missed,
-                upcoming: sessionRes.data.upcoming,
-                attendanceRate: parseFloat(sessionRes.data.attendanceRate)
-            });
-        }
-
-        if (upcomingRes?.status?.code === 1000) {
-            setUpcomingSessions(
-                upcomingRes.data.upcomingSessions.map((s: any, i: number) => ({
-                    id: `session-${i}`,
-                    dayDate: s.date,
-                    time: s.time
-                }))
-            );
-        }
-
-        if (renewalRes?.status?.code === 1000) {
-            setRenewalHistory(
-                renewalRes.data.ptRenewals.map((r: any) => ({
-                    id: `renewal-${r.date}`,
-                    date: dayjs(r.date).format('MMM D, YYYY'),
-                    status: r.status
-                }))
-            );
-        }
-
-        if (cancellationRes?.status?.code === 1000) {
-            setCancellationRate({
-                overallRate: parseFloat(cancellationRes.data.cancellationRate),
-                clientCancellations: { 
-                    value: cancellationRes.data.clientCancellations,
-                    max: 100
-                },
-                trainerCancellations: { 
-                    value: cancellationRes.data.trainerCancellations,
-                    max: 100
+        Promise.all([
+            apiGet(API.getPtSessionSummaryApi(userId)),
+            apiGet(API.getPtUpcomingSessionsApi(userId)),
+            apiGet(API.getPtRenewalHistoryApi(userId)),
+            apiGet(API.getPtCancellationRateApi(userId))
+        ])
+            .then(([sessionRes, upcomingRes, renewalRes, cancellationRes]) => {
+                if (sessionRes?.status?.code === 1000) {
+                    setSessionSummary({
+                        totalScheduled: sessionRes.data.totalSessions,
+                        completed: sessionRes.data.completed,
+                        missed: sessionRes.data.missed,
+                        upcoming: sessionRes.data.upcoming,
+                        attendanceRate: parseFloat(sessionRes.data.attendanceRate)
+                    });
                 }
+
+                if (upcomingRes?.status?.code === 1000) {
+                    setUpcomingSessions(
+                        upcomingRes.data.upcomingSessions.map((s: any, i: number) => ({
+                            id: `session-${i}`,
+                            dayDate: s.date,
+                            time: s.time
+                        }))
+                    );
+                }
+
+                if (renewalRes?.status?.code === 1000) {
+                    setRenewalHistory(
+                        renewalRes.data.ptRenewals.map((r: any) => ({
+                            id: `renewal-${r.date}`,
+                            date: dayjs(r.date).format('MMM D, YYYY'),
+                            status: r.status
+                        }))
+                    );
+                }
+
+                if (cancellationRes?.status?.code === 1000) {
+                    setCancellationRate({
+                        overallRate: parseFloat(cancellationRes.data.cancellationRate),
+                        clientCancellations: {
+                            value: cancellationRes.data.clientCancellations,
+                            max: 100
+                        },
+                        trainerCancellations: {
+                            value: cancellationRes.data.trainerCancellations,
+                            max: 100
+                        }
+                    });
+                }
+            })
+            .catch((error) => {
+                console.error("Error fetching PT data:", error);
+            })
+            .finally(() => {
+                setLoading(false);
             });
-        }
-    })
-    .catch((error) => {
-        console.error("Error fetching PT data:", error);
-    })
-    .finally(() => {
-        setLoading(false);
-    });
-}, [open, userId]);
+    }, [open, userId]);
 
 
-    const clientProgressPercentage = cancellationRate ? 
+    const clientProgressPercentage = cancellationRate ?
         (cancellationRate.clientCancellations.value / cancellationRate.clientCancellations.max) * 100 : 0;
-    const trainerProgressPercentage = cancellationRate ? 
+    const trainerProgressPercentage = cancellationRate ?
         (cancellationRate.trainerCancellations.value / cancellationRate.trainerCancellations.max) * 100 : 0;
 
     if (!customerDetails) return null;
@@ -178,15 +178,10 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                     <CloseIcon />
                 </IconButton>
             </DialogTitle>
-            
+
             <DialogContent className="pt-details-dialog-content">
                 {loading ? (
-                    <Box sx={{
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        height: '400px'
-                    }}>
+                    <Box className="loading-box">
                         <CircularProgress size={60} />
                     </Box>
                 ) : (
@@ -213,7 +208,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                         <Grid container spacing={2.5} className="main-layout-container">
                             <Grid item xs={12} md={5.5} className="left-pane">
                                 <Box className="left-pane-inner-box">
-                                    <Box className="total-sessions-section"> 
+                                    <Box className="total-sessions-section">
                                         <Box className="card-header">
                                             <EventNoteIcon className="card-icon" />
                                             <Typography variant="h6" className="card-title">Total Sessions Scheduled</Typography>
@@ -242,7 +237,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                                     </Box>
 
                                     <Divider orientation="horizontal" className="horizontal-divider-left" />
-                                    
+
                                     <Box className="renewals-history-section">
                                         <Box className="card-header">
                                             <HistoryIcon className="card-icon" />
@@ -254,8 +249,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                                                     <ListItemText primary={renewal.date} className="renewal-date" />
                                                     <Typography
                                                         variant="body2"
-                                                        className="renewal-status"
-                                                        style={{ color: getPTRenewalStatusColor(renewal.status) }}
+                                                        className={`renewal-status ${getPTRenewalStatusClass(renewal.status)}`}
                                                     >
                                                         {renewal.status}
                                                     </Typography>
@@ -266,7 +260,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                                 </Box>
                             </Grid>
 
-                            <Grid item xs={false} md={0.5} sx={{ display: { xs: 'none', md: 'flex' }, justifyContent: 'center', alignItems: 'stretch' }}>
+                            <Grid item xs={false} md={0.5} className="vertical-divider-container">
                                 <Divider orientation="vertical" flexItem className="vertical-divider-main" />
                             </Grid>
 
@@ -290,7 +284,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
 
                                 <Box className="pt-card cancellation-rate-card">
                                     <Box className="card-header">
-                                        <Box sx={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                                        <Box className="cancellation-title-group">
                                             <TrendingDownIcon className="cancellation-card-icon" />
                                             <Typography variant="h6" className="card-title">Session Cancellation Rate</Typography>
                                         </Box>
@@ -303,7 +297,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                                             <Box className="progress-bar-container-with-value">
                                                 <Typography
                                                     className="bar-value-on-tip"
-                                                    sx={{ left: `${clientProgressPercentage}%` }}
+                                                    style={{ left: `${clientProgressPercentage}%` }}
                                                 >
                                                     {cancellationRate?.clientCancellations.value || 0}
                                                 </Typography>
@@ -319,7 +313,7 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
                                             <Box className="progress-bar-container-with-value">
                                                 <Typography
                                                     className="bar-value-on-tip"
-                                                    sx={{ left: `${trainerProgressPercentage}%` }}
+                                                    style={{ left: `${trainerProgressPercentage}%` }}
                                                 >
                                                     {cancellationRate?.trainerCancellations.value || 0}
                                                 </Typography>

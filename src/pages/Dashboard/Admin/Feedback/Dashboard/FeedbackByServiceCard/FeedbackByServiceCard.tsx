@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
     Box,
     Typography,
@@ -42,6 +42,14 @@ const FeedbackByServiceCard = () => {
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
+    const showAlert = useCallback((
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    }, []);
 
     useEffect(() => {
         setLoading(true);
@@ -50,8 +58,6 @@ const FeedbackByServiceCard = () => {
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     const apiData = response.data || [];
-
-                    // Merge API data with defaults
                     const mergedData = defaultServices.map((service) => {
                         const apiService = apiData.find((item: any) => item.serviceType === service.serviceType);
                         const totalRequested = apiService?.totalRequested || 0;
@@ -79,16 +85,6 @@ const FeedbackByServiceCard = () => {
                 setLoading(false);
             });
     }, []);
-
-    const showAlert = (
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    };
-
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
     };

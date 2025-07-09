@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
     Box,
     Typography,
@@ -23,7 +23,7 @@ interface RatingData {
     color: string;
 }
 
-const colors = ["#FF5A5F", "#00C70A", "#3A86FF", "#FFAE4C"]; 
+const colors = ["#FF5A5F", "#00C70A", "#3A86FF", "#FFAE4C"];
 
 const RatingDistributionCard = () => {
     const [ratingDistributionData, setRatingDistributionData] = useState<RatingData[]>([]);
@@ -32,7 +32,14 @@ const RatingDistributionCard = () => {
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
-    const chartRef = useRef<HTMLDivElement>(null);
+    const showAlert = useCallback((
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    }, []);
 
     useEffect(() => {
         setLoading(true);
@@ -62,16 +69,7 @@ const RatingDistributionCard = () => {
             .finally(() => {
                 setLoading(false);
             });
-    }, []);
-
-    const showAlert = (
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    };
+    }, [showAlert]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -80,8 +78,6 @@ const RatingDistributionCard = () => {
     const handleMenuClose = () => {
         setAnchorEl(null);
     };
-
-    const totalValue = ratingDistributionData.reduce((sum, item) => sum + item.value, 0);
 
     if (loading) {
         return (
@@ -129,7 +125,7 @@ const RatingDistributionCard = () => {
                     </Box>
 
                     <Box className="distribution-content">
-                        <Box className="chart-container" ref={chartRef}>
+                        <Box className="chart-container">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
                                     <Pie

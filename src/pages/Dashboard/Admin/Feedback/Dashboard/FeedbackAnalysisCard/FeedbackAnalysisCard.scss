@@ -11,7 +11,6 @@
 
   &.loading {
     @include flexBox($align-items: center, $justify-content: center);
-    min-height: 300px;
   }
 
   .card-content {
@@ -85,13 +84,11 @@
     display: flex;
     flex-direction: column;
     margin-top: 2rem;
-    // justify-content: ;
     gap: 1.5rem;
   }
 
   .feedback-item {
     display: grid;
-    // grid-template-columns: 60px 1fr 40px;
     align-items: center;
     gap: 1rem;
 
@@ -111,37 +108,31 @@
       border-radius: 12px;
       overflow: hidden;
     }
-.progress-bar-fill {
-  height: 100%;
-  border-radius: 8px;
-  transition: width 0.3s ease;
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.3s ease;
 
-  &[data-color="ff5a5f"] {
-    background-color: #FF5A5F;
-  }
+      &[data-color="ff5a5f"] {
+        background-color: #ff5a5f;
+      }
 
-  &[data-color="00c70a"] {
-    background-color: #00C70A;
-  }
+      &[data-color="00c70a"] {
+        background-color: #00c70a;
+      }
 
-  &[data-color="3a86ff"] {
-    background-color: #3A86FF;
-  }
+      &[data-color="ffae4c"] {
+        background-color: #ffae4c;
+      }
 
-  &[data-color="ffae4c"] {
-    background-color: #FFAE4C;
-  }
-
-
-  &[data-color="default"] {
-    background-color: #d1d5db; // Gray
-  }
-}
-
+      &[data-color="default"] {
+        background-color: #d1d5db;
+      }
+    }
 
     .item-value {
       font-weight: 600;
-      color: #171E2E;
+      color: #171e2e;
       font-size: 1rem;
     }
   }

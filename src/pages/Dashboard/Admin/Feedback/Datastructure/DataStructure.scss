@@ -2,42 +2,105 @@
 @use "../../../../../styles/variables" as *;
 
 .data-structure-paper {
-  border-radius: 12px !important;
-  border: 1px solid #eef0f2;
+  border-radius: 0.75rem !important;
+  border: 0.0625rem solid #eef0f2;
   padding: 1rem;
   flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  @include flexBox($direction: column, $gap: 1.5rem);
   background-color: #ffffff;
+
+  .filter-bar {
+    @include flexBox(
+      $align-items: center,
+      $justify-content: space-between,
+      $gap: 1rem
+    );
+
+    .search-bar {
+      .search-icon {
+        width: 1.875rem;
+        height: 1.875rem;
+      }
+    }
+
+    .right-filters {
+      @include flexBox($align-items: center, $gap: 1rem);
+
+      .filter-select {
+        min-width: 10rem;
+
+        .MuiOutlinedInput-root {
+          background-color: #ffffff;
+        }
+
+        &.date-picker-input {
+          width: 11.25rem;
+
+          .MuiInputBase-input::placeholder {
+            color: rgba(0, 0, 0, 1);
+            opacity: 1;
+          }
+        }
+      }
+
+      .menu-item-box {
+        @include flexBox($align-items: center, $gap: 0.5rem);
+      }
+    }
+  }
+
   .table-container {
+    .MuiTable-root {
+      min-width: 40.625rem;
+    }
+
     .table-head {
       .table-cell {
-        font-size: 14px;
+        font-size: 0.875rem;
         font-weight: 600;
         color: #00000080;
       }
     }
+
     .table-body {
       .table-cell {
-        font-size: 14px;
+        font-size: 0.875rem;
         color: #171e2e;
         font-weight: 400;
-        .MuiRating-root {
-          color: #ffd700;
-          .MuiRating-icon {
-            color: #ffd700;
+
+        .member-cell-box {
+          @include flexBox($align-items: center, $gap: 0.5rem);
+
+          .member-avatar {
+            width: 1.75rem;
+            height: 1.75rem;
           }
+        }
+
+        .rating-cell-box {
+          @include flexBox($align-items: center, $gap: 0.25rem);
+
+          .rating-star-icon {
+            color: #ffd700;
+            font-size: 1.1rem;
+          }
+        }
+
+        &.assigned-task-cell {
+          text-align: center;
         }
       }
     }
+
     .comments-cell {
-      max-width: 100px;
+      max-width: 6.25rem;
+
       .comment-text {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         cursor: pointer;
+
         &:hover {
           text-decoration: underline;
           color: #1976d2;
@@ -45,56 +108,42 @@
       }
     }
   }
-}
-.pagination {
-  position: relative;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  @include flexBox($align-items: center, $justify-content: center);
-  padding: 2.45rem 0;
-  z-index: 5;
-  margin-top: 20px;
-}
-.search-bar {
-  .search-icon {
-    width: 1.875rem;
-    height: 1.875rem;
+
+  .pagination {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    @include flexBox($align-items: center, $justify-content: center);
+    padding: 2.45rem 0;
+    z-index: 5;
+    margin-top: 1.25rem;
+    .MuiPaginationItem-page.Mui-selected {
+      border-color: #dc362e;
+      color: #dc362e;
+      background-color: white;
+
+      &:hover {
+        color: white;
+        background-color: #dc362e;
+      }
+    }
+
+    .MuiPaginationItem-previousNext {
+      border-color: white;
+
+      &:hover {
+        color: #dc362e;
+      }
+    }
   }
 }
-
-.filter-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.right-filters {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.filter-select {
-  min-width: 160px;
-  .MuiOutlinedInput-root {
-    background-color: #ffffff;
+.comment-dialog {
+  .comment-dialog-close-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    color: #9e9e9e;
   }
-}
-
-.sentiment-positive {
-  color: #00c70a;
-  font-weight: 400;
-}
-
-.sentiment-negative {
-  color: #ff5a5f;
-  font-weight: 400;
-}
-.sentiment-neutral {
-  color: #c8cf75;
-  font-weight: 500;
 }

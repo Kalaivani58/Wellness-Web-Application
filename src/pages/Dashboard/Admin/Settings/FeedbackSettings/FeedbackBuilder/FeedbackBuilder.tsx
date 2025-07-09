@@ -47,7 +47,6 @@ const typeOptionsMap: { [key: string]: string[] } = {
         'Fitness Challenge',
     ],
 };
-// Mock data for services that don't have a dedicated API endpoint yet.
 const mockWhoOptionsMap: { [key: string]: string[] } = {
     classes: [
         'All Class-Bookers',
@@ -83,7 +82,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const [alertMessage, setAlertMessage] = useState<string>("");
         const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
         const [isExpanded, setIsExpanded] = useState(false);
-        const [questions, setQuestions] = useState<Question[]>([]);// set to mock data if needed
+        const [questions, setQuestions] = useState<Question[]>([]);
         const [service, setService] = useState('pt_session');
         const [type, setType] = useState('All');
         const [feedbackName, setFeedbackName] = useState('');
@@ -142,7 +141,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 } else if (service === 'offers') {
                     apiCall = apiGet(API.GET_GT_RECIPIENT_OPTIONS_API);
                 } else {
-                    // Use mock data for other services
                     setCurrentWhoOptions(mockWhoOptionsMap[service] || []);
                     setIsWhoLoading(false);
                     return;
@@ -150,7 +148,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
 
                 apiCall.then(response => {
                     if (response.status.code === 1000 && response.data) {
-                        // Combine all arrays from the response data into one
                         const combinedOptions = Object.values(response.data).flat();
                         setCurrentWhoOptions(combinedOptions as string[]);
                     } else {
@@ -275,8 +272,8 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                     .then(response => {
                         if (response.status.code === 1000) {
                             showAlert('Feedback updated successfully!', 'success');
-                            onCreate(); // Refreshes the list
-                            onEditComplete(); // Collapses the builder
+                            onCreate();
+                            onEditComplete();
                         } else {
                             showAlert(response.status.message || 'Failed to update feedback.', 'error');
                         }

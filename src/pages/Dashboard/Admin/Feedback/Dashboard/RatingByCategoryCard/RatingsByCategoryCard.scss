@@ -7,17 +7,14 @@
     0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
   overflow: hidden;
   height: 100%;
-  display: flex;
-  flex-direction: column;
+  @include flexBox($direction: column);
 
   &.loading {
-    min-height: 300px;
+    min-height: 18.75rem;
     @include flexBox($align-items: center, $justify-content: center);
 
     .loader-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      @include flexBox($justify-content: center, $align-items: center);
       height: 100%;
       width: 100%;
     }
@@ -26,70 +23,69 @@
   .card-content {
     padding: 0.75rem 1.25rem;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
+    @include flexBox($direction: column);
 
-  .card-header {
-    @include flexBox($justify-content: space-between, $align-items: center);
-    margin-bottom: 2rem;
-  }
+    .card-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 2rem;
 
-  .card-title {
-    @include flexBox($align-items: center);
+      .card-title {
+        @include flexBox($align-items: center);
 
-    .icon-container {
-      @include flexBox($align-items: center, $justify-content: center);
-      background-color: #ffffff;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 0.25rem;
-      padding: 0.2rem;
-      margin-right: 0.5rem;
-      border: 1px solid #eef0f2;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        .icon-container {
+          @include flexBox($align-items: center, $justify-content: center);
+          background-color: #ffffff;
+          width: 1.75rem;
+          height: 1.75rem;
+          border-radius: 0.25rem;
+          padding: 0.2rem;
+          margin-right: 0.5rem;
+          border: 0.0625rem solid #eef0f2;
+          box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
 
-      .title-icon {
-        width: 100%;
-        height: 100%;
-        color: #8884d8;
+          .title-icon {
+            width: 100%;
+            height: 100%;
+            color: #8884d8;
+          }
+        }
+
+        .title-text {
+          font-weight: 600;
+          font-size: 1.1rem;
+        }
+      }
+
+      .menu-button {
+        padding: 0.25rem;
       }
     }
 
-    .title-text {
-      font-weight: 600;
-      font-size: 1.1rem;
-    }
-  }
+    .category-ratings-chart {
+      flex: 1;
 
-  .menu-button {
-    padding: 0.25rem;
-  }
-
-  .category-ratings-chart {
-    flex: 1;
-
-    .recharts-wrapper {
-      .recharts-yAxis .recharts-text {
-        font-size: 0.8rem;
-        color: #6b7280;
-      }
-    }
-
-    .category-legend {
-      @include flexBox($justify-content: center, $gap: 1rem);
-      margin-top: 0.5rem;
-
-      .legend-item {
-        @include flexBox($align-items: center, $gap: 0.5rem);
-        font-size: 0.8rem;
-        color: #6b7280;
+      .recharts-wrapper {
+        .recharts-yAxis .recharts-text {
+          font-size: 0.8rem;
+          color: #6b7280;
+        }
       }
 
-      .legend-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 2px; 
+      .category-legend {
+        @include flexBox($justify-content: center, $gap: 1rem);
+        margin-top: 0.5rem;
+
+        .legend-item {
+          @include flexBox($align-items: center, $gap: 0.5rem);
+          font-size: 0.8rem;
+          color: #6b7280;
+        }
+
+        .legend-dot {
+          width: 0.625rem;
+          height: 0.625rem;
+          border-radius: 0.125rem;
+        }
       }
     }
   }

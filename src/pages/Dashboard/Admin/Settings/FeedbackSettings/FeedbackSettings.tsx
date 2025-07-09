@@ -96,7 +96,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                         activePeriod: `${item.activePeriod.start ? dayjs(item.activePeriod.start).format('DD-MM-YY') : 'N/A'} to ${item.activePeriod.end ? dayjs(item.activePeriod.end).format('DD-MM-YY') : 'N/A'}`,
                         status: item.status ? 'Active' : 'Inactive',
                         audience: item.audience || 'N/A',
-                        count: item.count || 0, // Assuming count might be missing
+                        count: item.count || 0,
                     }));
                     setFeedbackData(formattedData);
                 } else {
@@ -222,14 +222,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                                     <Switch
                                         checked={item.enabled}
                                         onChange={() => handleSwitchChange(item.id)}
-                                        sx={{
-                                            "& .MuiSwitch-switchBase.Mui-checked": {
-                                                color: "#2ead84",
-                                            },
-                                            "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
-                                                backgroundColor: "#2ead84",
-                                            },
-                                        }}
+                                        className="custom-switch"
                                     />
                                 </Box>
                                 <FormControl size="small" className="body-cell role-select">

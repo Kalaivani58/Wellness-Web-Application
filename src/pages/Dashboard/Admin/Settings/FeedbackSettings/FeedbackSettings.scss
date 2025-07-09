@@ -78,6 +78,14 @@
     font-weight: 600;
   }
 
+  .custom-switch {
+    & .MuiSwitch-switchBase.Mui-checked {
+      color: #2ead84;
+    }
+    & .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+      background-color: #2ead84;
+    }
+  }
   .role-select {
     width: 100%;
     .MuiOutlinedInput-root {

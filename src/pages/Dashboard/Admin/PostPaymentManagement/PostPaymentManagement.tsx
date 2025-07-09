@@ -727,24 +727,6 @@ const PostPaymentManagement = () => {
           page={1}
           onChange={() => { }}
           className="pagination"
-          sx={{
-            "& .MuiPaginationItem-page.Mui-selected": {
-              borderColor: "#dc362e",
-              color: "#dc362e",
-              backgroundColor: "white",
-
-              "&:hover": {
-                color: "white",
-                backgroundColor: "#dc362e",
-              },
-            },
-            "& .MuiPaginationItem-previousNext": {
-              borderColor: "white",
-              "&:hover": {
-                color: "#dc362e",
-              },
-            },
-          }}
         />
       </Box>
 

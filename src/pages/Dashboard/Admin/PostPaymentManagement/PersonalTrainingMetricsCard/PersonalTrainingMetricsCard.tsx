@@ -13,7 +13,6 @@ import {
   CardContent,
   Typography,
   CircularProgress,
-  IconButton,
   ToggleButtonGroup,
   ToggleButton,
 } from "@mui/material";
@@ -29,7 +28,6 @@ import {
   Tooltip as RechartsTooltip,
   ResponsiveContainer,
 } from "recharts";
-import CountUp from "react-countup";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -111,65 +109,6 @@ const PersonalTrainingMetricsCard: React.FC<PersonalTrainingMetricsCardProps> = 
 
   const fetchData = useCallback(() => {
     setLoading(true);
-
-    // --- MOCK DATA FOR TESTING ---
-    // This timeout simulates a network request.
-    // setTimeout(() => {
-    //   const mockResponse = {
-    //     status: { code: 1000 },
-    //     data: {
-    //       keyMetrics: [
-    //         { days: "30", ptTaken: 45, ptNotTaken: 15, repeatPt: 20, lossPt: 5, averageSession: 2.8, potentialRevenueGain: 50000 },
-    //         { days: "60", ptTaken: 70, ptNotTaken: 25, repeatPt: 35, lossPt: 8, averageSession: 3.5, potentialRevenueGain: 90000 },
-    //         { days: "90", ptTaken: 95, ptNotTaken: 30, repeatPt: 50, lossPt: 12, averageSession: 4.2, potentialRevenueGain: 130000 },
-    //       ]
-    //     }
-    //   };
-
-    //   if (mockResponse?.status?.code === 1000 && mockResponse.data.keyMetrics) {
-    //     const keyMetrics = mockResponse.data.keyMetrics;
-
-    //     const chartData = keyMetrics.map((metric: any) => ({
-    //       day: metric.days,
-    //       ptTaken: metric.ptTaken,
-    //       ptNotTaken: metric.ptNotTaken,
-    //       repeatPT: metric.repeatPt,
-    //       lossPT: metric.lossPt,
-    //       averageSession: metric.averageSession,
-    //       potentialRevenueGain: metric.potentialRevenueGain,
-    //     }));
-
-    //     const totalPTTaken = keyMetrics.reduce((sum: number, item: any) => sum + item.ptTaken, 0);
-    //     const totalPTNotTaken = keyMetrics.reduce((sum: number, item: any) => sum + item.ptNotTaken, 0);
-    //     const totalRepeatPT = keyMetrics.reduce((sum: number, item: any) => sum + item.repeatPt, 0);
-    //     const totalLossPT = keyMetrics.reduce((sum: number, item: any) => sum + item.lossPt, 0);
-    //     const totalPotentialRevenueGain = keyMetrics.reduce((sum: number, item: any) => sum + item.potentialRevenueGain, 0);
-    //     const averageSession = keyMetrics.length > 0 ? keyMetrics.reduce((sum: number, item: any) => sum + item.averageSession, 0) / keyMetrics.length : 0;
-    //     const totalSessions = totalPTTaken + totalPTNotTaken;
-    //     const overallAdherence = totalSessions > 0 ? (totalPTTaken / totalSessions) * 100 : 0;
-
-    //     setPTData({
-    //       chartData,
-    //       totalPTTaken,
-    //       totalPTNotTaken,
-    //       overallAdherence,
-    //     });
-
-    //     setOverallMetrics({
-    //       totalPTTaken,
-    //       totalPTNotTaken,
-    //       repeatPT: totalRepeatPT,
-    //       lossPT: totalLossPT,
-    //       averageSession,
-    //       potentialRevenueGain: totalPotentialRevenueGain,
-    //     });
-    //   } else {
-    //     showAlert("Failed to process mock PT metrics", "error");
-    //     setPTData(getInitialPTData());
-    //     setOverallMetrics(getInitialOverallMetrics());
-    //   }
-    //   setLoading(false);
-    // }, 500);
     if (!branchId) {
       setLoading(false);
       setPTData(getInitialPTData());
@@ -222,7 +161,7 @@ const PersonalTrainingMetricsCard: React.FC<PersonalTrainingMetricsCardProps> = 
           setOverallMetrics(getInitialOverallMetrics());
         }
       })
-      .catch(error => {
+      .catch(() => {
         showAlert("An error occurred while fetching PT metrics.", "error");
         setPTData(getInitialPTData());
         setOverallMetrics(getInitialOverallMetrics());

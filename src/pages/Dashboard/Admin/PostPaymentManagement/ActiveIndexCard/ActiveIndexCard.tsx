@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   Card,
   CardContent,
@@ -53,9 +52,7 @@ const getInitialData = (): ActivityData => ({
 });
 
 const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefreshData, branchId }) => {
-  const navigate = useNavigate();
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [activityData, setActivityData] = useState<ActivityData>(getInitialData);
@@ -110,50 +107,32 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
   }) => {
     return (
       <Box
-        sx={{
-          position: 'absolute',
+        className="demographic-tooltip"
+        style={{
           left: position.x,
-          top: position.y - 40,
-          background: 'rgba(255, 255, 255, 0.4)',
-          border: '1px solid #e0e0e0',
-          borderRadius: 1,
-          padding: 0.5,
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-          minWidth: 110,
-          maxWidth: 150,
-          zIndex: 1000,
-          transform: 'translateX(-50%)',
-          backdropFilter: 'blur(4px)'
+          top: `${position.y - 40}px`,
         }}
       >
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 4fr 2fr',
-            gap: 0.4,
-            alignItems: 'center',
-            fontSize: 9
-          }}
-        >
+        <Box className="tooltip-grid">
           <Box />
-          <Typography sx={{ fontSize: 10, color: '#666' }}>
+          <Typography className="tooltip-label">
             Active Leads
           </Typography>
-          <Typography sx={{ fontSize: 10, fontWeight: 600, color: '#000' }}>
+          <Typography className="tooltip-value">
             {data.filled}
           </Typography>
-          <MaleIcon sx={{ fontSize: 10, color: '#2196f3' }} />
-          <Typography sx={{ fontSize: 10, color: '#666' }}>
+          <MaleIcon className="male-icon" />
+          <Typography className="tooltip-label">
             Male
           </Typography>
-          <Typography sx={{ fontSize: 10, fontWeight: 600, color: '#000' }}>
+          <Typography className="tooltip-value">
             {data.male}
           </Typography>
-          <FemaleIcon sx={{ fontSize: 10, color: '#e91e63' }} />
-          <Typography sx={{ fontSize: 10, color: '#666' }}>
+          <FemaleIcon className="female-icon" />
+          <Typography className="tooltip-label">
             Female
           </Typography>
-          <Typography sx={{ fontSize: 10, fontWeight: 600, color: '#000' }}>
+          <Typography className="tooltip-value">
             {data.female}
           </Typography>
         </Box>
@@ -223,14 +202,6 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
     }
   }, [refreshData, setRefreshData,]);
 
-  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = (): void => {
-    setAnchorEl(null);
-  };
-
   const handleToggleChange = (
     _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
@@ -283,7 +254,7 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
             </Typography>
           </Box>
           <Box className="chart-stats-container">
-            <Box className="chart-container" sx={{ position: 'relative' }}>
+            <Box className="chart-container">
               <ResponsiveContainer width="100%" height={155}>
                 <BarChart className="bar-chart" data={barChartData} margin={{ top: 20, right: 10, left: 10, bottom: 30 }} barCategoryGap={4}>
                   <XAxis dataKey="label" tick={{ fontSize: 8, fill: '#00000080' }} axisLine={false} tickLine={false} />
@@ -308,10 +279,10 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
               {selectedBarIndex !== null && (
                 <DemographicTooltip data={barChartData[selectedBarIndex]} position={{ x: `${(selectedBarIndex + 0.5) * (100 / barChartData.length)}%`, y: 20 }} />
               )}
-              <Box sx={{ display: 'flex', justifyContent: 'space-around', mt: -4, px: 1 }}>
-                <Typography sx={{ fontSize: 10, color: '#171E2E', fontWeight: 600 }}>Lowly Active</Typography>
-                <Typography sx={{ fontSize: 10, color: '#171E2E', fontWeight: 600, paddingRight: 4 }}>Moderately Active</Typography>
-                <Typography sx={{ fontSize: 10, color: '#171E2E', fontWeight: 600 }}>Highly Active</Typography>
+              <Box className="chart-labels">
+                <Typography className="chart-label">Lowly Active</Typography>
+                <Typography className="chart-label moderately-active">Moderately Active</Typography>
+                <Typography className="chart-label">Highly Active</Typography>
               </Box>
             </Box>
           </Box>

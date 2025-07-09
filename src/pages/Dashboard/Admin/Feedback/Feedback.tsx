@@ -3,7 +3,6 @@ import {
   Box,
   Tabs,
   Tab,
-  Paper,
   Typography,
   Autocomplete,
   TextField,
@@ -23,8 +22,8 @@ interface Branch {
   name: string;
 }
 const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
 ];
 
 
@@ -97,60 +96,60 @@ const Feedback: React.FC = () => {
 
       <Box className="feedback-header">
         <Box>
-            <Typography variant="h5">Feedback</Typography>
-            <Typography variant="body2" className="date-display">
-                {dayjs().format("MMMM, D")}
-            </Typography>
+          <Typography variant="h5">Feedback</Typography>
+          <Typography variant="body2" className="date-display">
+            {dayjs().format("MMMM, D")}
+          </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: '1rem' }}>
-            <Box sx={{ width: "12rem" }}>
-                <Autocomplete
-                    size="small"
-                    fullWidth
-                    options={months}
-                    value={selectedMonth}
-                    onChange={(_, newValue) => {
-                        if (newValue) {
-                        setSelectedMonth(newValue);
-                        }
-                    }}
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            label="Month"
-                            sx={{ backgroundColor: "white" }}
-                            InputProps={{
-                                ...params.InputProps,
-                                startAdornment: (
-                                <InputAdornment position="start">
-                                    <CalendarTodayIcon fontSize="small" />
-                                </InputAdornment>
-                                ),
-                            }}
-                        />
-                    )}
+          <Box sx={{ width: "12rem" }}>
+            <Autocomplete
+              size="small"
+              fullWidth
+              options={months}
+              value={selectedMonth}
+              onChange={(_, newValue) => {
+                if (newValue) {
+                  setSelectedMonth(newValue);
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Month"
+                  sx={{ backgroundColor: "white" }}
+                  InputProps={{
+                    ...params.InputProps,
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <CalendarTodayIcon fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  }}
                 />
-            </Box>
-            <Box sx={{ width: "17rem" }}>
-                <Autocomplete
-                    size="small"
-                    fullWidth
-                    options={branches || []}
-                    getOptionLabel={(option) => option.name || ""}
-                    sx={{ backgroundColor: "white" }}
-                    value={
-                    branches.find(
-                        (branch) => branch.branch_id === selectedBranchId
-                    ) || null
-                    }
-                    onChange={(_, newValue) => {
-                    if (newValue) {
-                        setSelectedBranchId(newValue.branch_id);
-                    }
-                    }}
-                    renderInput={(params) => <TextField {...params} label="Branches" />}
-                />
-            </Box>
+              )}
+            />
+          </Box>
+          <Box sx={{ width: "17rem" }}>
+            <Autocomplete
+              size="small"
+              fullWidth
+              options={branches || []}
+              getOptionLabel={(option) => option.name || ""}
+              sx={{ backgroundColor: "white" }}
+              value={
+                branches.find(
+                  (branch) => branch.branch_id === selectedBranchId
+                ) || null
+              }
+              onChange={(_, newValue) => {
+                if (newValue) {
+                  setSelectedBranchId(newValue.branch_id);
+                }
+              }}
+              renderInput={(params) => <TextField {...params} label="Branches" />}
+            />
+          </Box>
         </Box>
       </Box>
       <Tabs

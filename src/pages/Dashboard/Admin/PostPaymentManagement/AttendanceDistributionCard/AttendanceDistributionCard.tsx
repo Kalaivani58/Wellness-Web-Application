@@ -169,7 +169,6 @@ const D3RadialChart: React.FC<D3RadialChartProps> = ({
       }
     });
 
-    // Draw the line at exactly 12 o'clock
     container.append('line')
       .attr('x1', 0).attr('y1', -data[0].outerRadius - 5)
       .attr('x2', 0).attr('y2', -data[2].innerRadius + 5)
@@ -207,7 +206,7 @@ const D3RadialChart: React.FC<D3RadialChartProps> = ({
   }, [attendanceData, showPercentage, selectedSegmentIndex, onSegmentClick, setSelectedSegmentIndex, setSelectedSegment, setShowDemographics]);
 
   return (
-    <svg ref={svgRef} width={230} height={170} style={{ overflow: 'visible' }} />
+    <svg ref={svgRef} width={230} height={170} className="d3-radial-chart-svg" />
   );
 };
 const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
@@ -228,14 +227,14 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
   const [selectedSegment, setSelectedSegment] = useState<string | null>(null);
   const [selectedSegmentIndex, setSelectedSegmentIndex] = useState<number | null>(null);
 
-  const showAlert = (
+  const showAlert = useCallback((
     message: string,
     severity: "error" | "warning" | "info" | "success"
   ): void => {
     setIsAlertVisible(true);
     setAlertMessage(message);
     setAlertSeverity(severity);
-  };
+  }, []);
 
   const handleToggleChange = (
     event: React.MouseEvent<HTMLElement>,
@@ -247,16 +246,12 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
   };
 
   const fetchAttendanceData = useCallback((): void => {
-    // Guard Clause: Do not fetch if branchId is not available.
     if (!branchId) {
-      setIsLoading(false); // Stop loading
-      setAttendanceData(getInitialData()); // Reset data
+      setIsLoading(false);
+      setAttendanceData(getInitialData());
       return;
     }
-
     setIsLoading(true);
-
-    // API call is now safe because we know branchId exists.
     const params = `?branchId=${branchId}`;
     apiGet(`${API.ATTENDANCE_DISTRIBUTION_API}${params}`)
       .then((response) => {
@@ -319,13 +314,13 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
       <Box className="demographic-tooltip-small" onClick={(e) => e.stopPropagation()}>
         <Box className="demographic-breakdown">
           <Box className="demographic-item">
-            <MaleIcon sx={{ fontSize: 16, color: "rgba(2, 152, 226, 1)" }} />
+            <MaleIcon className="male-icon" />
             <Typography variant="caption" className="demographic-text">
               Male : <span className="demographic-value"> {demographic.male}</span>
             </Typography>
           </Box>
           <Box className="demographic-item">
-            <FemaleIcon sx={{ fontSize: 16, color: "rgba(230, 0, 127, 1)" }} />
+            <FemaleIcon className="female-icon" />
             <Typography variant="caption" className="demographic-text">
               Female : <span className="demographic-value"> {demographic.female}</span>
             </Typography>
@@ -373,7 +368,6 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
           <Box className="attendance-body-content">
             <Box className="attendance-left-panel">
               <Box className="attendance-chart-wrapper">
-                {/* FIXED: Passing all required props to the chart component */}
                 <D3RadialChart
                   attendanceData={attendanceData}
                   showPercentage={showPercentage}

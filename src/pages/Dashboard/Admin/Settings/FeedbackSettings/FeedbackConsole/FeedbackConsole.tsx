@@ -17,7 +17,7 @@ import {
     DialogTitle,
     CircularProgress,
 } from '@mui/material';
-import { CalendarToday, ArrowDropDown, Add as AddIcon, Delete, Close } from '@mui/icons-material';
+import { CalendarToday, ArrowDropDown, Delete, Close } from '@mui/icons-material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -25,49 +25,6 @@ import { Dayjs } from 'dayjs';
 import FeedbackCard, { Feedback } from './FeedbackCard';
 import './FeedbackConsole.scss';
 import searchGif from '../../../../../../assets/media/gif/search.gif'
-
-const mockFeedbackData = [
-    {
-        id: 1,
-        name: 'Feedback Name-1',
-        createdOn: '23-06-25 / 9:00 AM',
-        schedule: 'Instant Trigger',
-        activePeriod: '24-06-25 to 30-06-25',
-        status: 'Active',
-        audience: 'All PT Clients',
-        count: 100,
-    },
-    {
-        id: 2,
-        name: 'Feedback Name-2',
-        createdOn: '23-06-25 / 9:00 AM',
-        schedule: '24-06-25 / 9:00 AM',
-        activePeriod: '24-06-25 to 30-06-25',
-        status: 'Active',
-        audience: 'All PT Clients',
-        count: 100,
-    },
-    {
-        id: 3,
-        name: 'Feedback Name-3',
-        createdOn: '23-06-25 / 9:00 AM',
-        schedule: '24-06-25 / 9:00 AM',
-        activePeriod: '24-06-25 to 30-06-25',
-        status: 'Active',
-        audience: 'All PT Clients',
-        count: 100,
-    },
-    {
-        id: 4,
-        name: 'Feedback Name-4',
-        createdOn: '23-06-25 / 9:00 AM',
-        schedule: '24-06-25 / 9:00 AM',
-        activePeriod: '24-06-25 to 30-06-25',
-        status: 'Active',
-        audience: 'All PT Clients',
-        count: 100,
-    },
-];
 
 interface FeedbackConsoleProps {
     onEdit: (id: number) => void;
@@ -180,11 +137,6 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
                 onClose={handleCloseDeleteDialog}
                 aria-labelledby="alert-dialog-title"
                 aria-describedby="alert-dialog-description"
-                PaperProps={{
-                    sx: {
-                        borderRadius: '0.5rem'
-                    }
-                }}
             >
                 <DialogTitle id="alert-dialog-title">
                     {"Confirm Deletion"}
