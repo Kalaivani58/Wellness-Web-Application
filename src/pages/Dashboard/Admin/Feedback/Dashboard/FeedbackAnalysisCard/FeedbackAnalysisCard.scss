@@ -3,7 +3,7 @@
 
 .feedback-analysis-card {
   border-radius: 0.5rem;
- box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
     0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
   height: 100%;
   min-height: 300px;
@@ -67,6 +67,7 @@
 
     .dropdown-control {
       width: auto;
+    
 
       .MuiOutlinedInput-root {
         border-radius: 0.3rem;
@@ -74,11 +75,12 @@
         background-color: #fff;
         font-size: 0.85rem;
         border: none;
+        border-radius: 0.5rem;
         width: 6.9rem;
-        
+       
 
         &:hover {
-          background-color: #e5e7eb;
+          background-color: #fff;
         }
 
         &.Mui-focused {
@@ -101,10 +103,14 @@
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding-top: 1rem; 
+    gap: 2.2rem; 
+    padding-top: 1rem;
 
     .feedback-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem; 
+
       .item-header {
         @include flexBox($justify-content: space-between, $align-items: center);
 
@@ -132,19 +138,19 @@
           border-radius: 6px;
           transition: width 0.4s ease;
 
-          &.positive { 
+          &.positive {
             background-color: #00c70a;
           }
 
-          &.negative { 
+          &.negative {
             background-color: #ff5a5f;
           }
 
-          &.neutral { 
+          &.neutral {
             background-color: #ffae4c;
           }
 
-          &.default { 
+          &.default {
             background-color: #d1d5db;
           }
         }
