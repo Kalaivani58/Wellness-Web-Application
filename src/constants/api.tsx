@@ -244,3 +244,10 @@ export const update_service_type_api = (serviceTypeId: number) => `${BASE_URL}/p
 export const update_service_type_info_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/info`;
 
 export const update_feedback_threshold_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/thresholds`;
+
+export function get_sentiment_counts_api(params: URLSearchParams): string {
+    throw new Error("Function not implemented.");
+}
+export function get_type_options_api(branchId: number, serviceFilter: string): string {
+    throw new Error("Function not implemented.");
+}

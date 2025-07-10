@@ -25,7 +25,7 @@ import {
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./SentimentAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
-import * as API from "../../../../../../constants/api";
+import * as API from "../../../../../../constants/api"; 
 
 interface SentimentMetric {
     subject: string;
@@ -33,11 +33,25 @@ interface SentimentMetric {
     fullMark: number;
 }
 
+interface ServiceCategory {
+    id: number;
+    name: string;
+    categories: { id: number; name: string }[];
+}
+
 interface SentimentAnalysisCardProps {
-    branchId: number | null; 
+    branchId: number | null;
     refreshData: boolean;
     setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
 }
+
+
+const toSnakeCase = (str: string) => {
+    return str
+        .replace(/\s+/g, "_") 
+        .replace(/&/g, "and") 
+        .toLowerCase(); 
+};
 
 const CustomLabel = (props: any) => {
     const { x, y, value } = props;
@@ -90,8 +104,13 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
     const [alertSeverity, setAlertSeverity] = useState<
         "error" | "warning" | "info" | "success"
     >("error");
-    const [serviceFilter, setServiceFilter] = useState("pt_service");
-    const [typeFilter, setTypeFilter] = useState("type");
+
+  
+    const [allServicesData, setAllServicesData] = useState<ServiceCategory[]>([]); 
+    const [availableCategories, setAvailableCategories] = useState<{ id: number; name: string }[]>([]); 
+    
+    const [serviceFilter, setServiceFilter] = useState("");
+    const [typeFilter, setTypeFilter] = useState("all"); 
 
     const showAlert = useCallback((
         message: string,
@@ -102,40 +121,122 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
         setAlertSeverity(severity);
     }, []);
 
+    
+    useEffect(() => {
+        if (!branchId) {
+            setAllServicesData([]);
+            setServiceFilter("");
+            setAvailableCategories([]);
+            setTypeFilter("all");
+            return;
+        }
+
+        setLoading(true);
+        try {
+    
+            apiGet(API.get_service_types_with_categories_api(branchId))
+                .then((res) => {
+                    if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+                        setAllServicesData(res.data);
+                        if (res.data.length > 0) {
+                            const defaultService = res.data[0].name;
+                            setServiceFilter(defaultService);
+                            setAvailableCategories(res.data[0].categories);
+                            setTypeFilter("all"); 
+                        } else {
+                            setServiceFilter("");
+                            setAvailableCategories([]);
+                            setTypeFilter("all");
+                        }
+                    } else {
+                        showAlert("Failed to load service and category types", "error");
+                        setAllServicesData([]);
+                        setServiceFilter("");
+                        setAvailableCategories([]);
+                        setTypeFilter("all");
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error fetching service and category types (Promise caught):", error);
+                    showAlert("Error fetching service and category types", "error");
+                    setAllServicesData([]);
+                    setServiceFilter("");
+                    setAvailableCategories([]);
+                    setTypeFilter("all");
+                })
+                .finally(() => {
+                    setLoading(false);
+                });
+        } catch (syncError: any) { 
+            console.error("Synchronous error calling get_service_types_with_categories_api:", syncError);
+            showAlert(`API Function Error (Service Types): ${syncError.message}`, "error");
+            setAllServicesData([]);
+            setServiceFilter("");
+            setAvailableCategories([]);
+            setTypeFilter("all");
+            setLoading(false);
+        }
+    }, [branchId, showAlert]);
+
+
     const fetchSentimentData = useCallback(() => {
-        if (!branchId) return;
+        
+        if (!branchId || !serviceFilter || allServicesData.length === 0) {
+            
+            setSentimentData([
+                { subject: "Overall Satisfaction", value: 0, fullMark: 5 },
+                { subject: "Likelihood to Recommend", value: 0, fullMark: 5 },
+                { subject: "Perceived Value", value: 0, fullMark: 5 }
+            ]);
+            return; 
+        }
 
         setLoading(true);
         const params = new URLSearchParams({
             branchId: branchId.toString(),
-            service: serviceFilter,
-            type: typeFilter,
+      
+            service: toSnakeCase(serviceFilter), 
+    
+            type: typeFilter !== "all" ? toSnakeCase(typeFilter) : "", 
         });
 
-        apiGet(`${API.GET_SENTIMENT_ANALYSIS_API}?${params}`)
-            .then((response) => {
-                if (response?.status?.code === 1000) {
-                    const metrics = response.data.metrics || [
-                        { subject: "Overall Satisfaction", value: 0, fullMark: 5 },
-                        { subject: "Likelihood to Recommend", value: 0, fullMark: 5 },
-                        { subject: "Perceived Value", value: 0, fullMark: 5 },
-                    ];
-                    setSentimentData(metrics);
-                } else {
-                    showAlert(
-                        response?.status?.message || "Failed to load sentiment analysis",
-                        "error"
-                    );
-                }
-            })
-            .catch(() => {
-                showAlert("Failed to fetch sentiment analysis data", "error");
-            })
-            .finally(() => {
-                setLoading(false);
-                setRefreshData(false); 
-            });
-    }, [branchId, serviceFilter, typeFilter, showAlert, setRefreshData]);
+        try {
+            apiGet(`${API.GET_SENTIMENT_ANALYSIS_API}?${params}`)
+                .then((response) => {
+                    if (response?.status?.code === 1000) {
+                        const metrics = response.data.metrics || [
+                            { subject: "Overall Satisfaction", value: 0, fullMark: 5 },
+                            { subject: "Likelihood to Recommend", value: 0, fullMark: 5 },
+                            { subject: "Perceived Value", value: 0, fullMark: 5 },
+                        ];
+                        setSentimentData(metrics);
+                    } else {
+                        showAlert(
+                            response?.status?.message || "Failed to load sentiment analysis",
+                            "error"
+                        );
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error fetching sentiment analysis data (Promise caught):", error);
+                    showAlert("Failed to fetch sentiment analysis data", "error");
+                })
+                .finally(() => {
+                    setLoading(false);
+                    setRefreshData(false); 
+                });
+        } catch (syncError: any) { 
+            console.error("Synchronous error calling GET_SENTIMENT_ANALYSIS_API:", syncError);
+            showAlert(`API Function Error (Sentiment Analysis): ${syncError.message}`, "error");
+            setSentimentData([
+                { subject: "Overall Satisfaction", value: 0, fullMark: 5 },
+                { subject: "Likelihood to Recommend", value: 0, fullMark: 5 },
+                { subject: "Perceived Value", value: 0, fullMark: 5 }
+            ]);
+            setLoading(false);
+            setRefreshData(false);
+        }
+    }, [branchId, serviceFilter, typeFilter, allServicesData, showAlert, setRefreshData]);
 
     useEffect(() => {
         fetchSentimentData();
@@ -149,16 +250,24 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
         setAnchorEl(null);
     };
 
-    const handleFilterChange = (event: SelectChangeEvent<string>) => {
-        const { name, value } = event.target;
-        if (name === "serviceFilter") {
-            setServiceFilter(value);
-        } else if (name === "typeFilter") {
-            setTypeFilter(value);
+    const handleServiceChange = (event: SelectChangeEvent<string>) => {
+        const selectedServiceName = event.target.value;
+        setServiceFilter(selectedServiceName);
+
+        const selectedService = allServicesData.find(service => service.name === selectedServiceName);
+        if (selectedService) {
+            setAvailableCategories(selectedService.categories);
+        } else {
+            setAvailableCategories([]);
         }
+        setTypeFilter("all"); 
     };
 
-    if (loading) {
+    const handleTypeChange = (event: SelectChangeEvent<string>) => {
+        setTypeFilter(event.target.value);
+    };
+
+    if (loading && allServicesData.length === 0) { 
         return (
             <Card className="sentiment-analysis-card loading">
                 <CardContent>
@@ -196,27 +305,40 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
                         </IconButton>
                     </Box>
                     <Box className="filter-controls">
+                        {/* Services Dropdown */}
                         <FormControl size="small" className="filter-select">
                             <Select
                                 value={serviceFilter}
-                                onChange={handleFilterChange}
+                                onChange={handleServiceChange}
                                 name="serviceFilter"
+                                displayEmpty
+                                disabled={allServicesData.length === 0 && !loading}
                             >
-                                <MenuItem value="pt_service">PT Service</MenuItem>
-                                <MenuItem value="classes">Classes</MenuItem>
-                                <MenuItem value="survey">Survey</MenuItem>
-                                <MenuItem value="wallet">Wallet</MenuItem>
-                                <MenuItem value="campaign">Campaign</MenuItem>
-                                <MenuItem value="offers">Offers</MenuItem>
+                                <MenuItem value="" disabled>
+                                    Select Service
+                                </MenuItem>
+                                {allServicesData.map((service) => (
+                                    <MenuItem key={service.id} value={service.name}>
+                                        {service.name}
+                                    </MenuItem>
+                                ))}
                             </Select>
                         </FormControl>
+                        {/* Types Dropdown */}
                         <FormControl size="small" className="filter-select">
                             <Select
                                 value={typeFilter}
-                                onChange={handleFilterChange}
+                                onChange={handleTypeChange}
                                 name="typeFilter"
+                                disabled={!serviceFilter || availableCategories.length === 0 || (loading && allServicesData.length === 0)}
+                                displayEmpty
                             >
-                                <MenuItem value="type">Type</MenuItem>
+                                <MenuItem value="all">All</MenuItem>
+                                {availableCategories.map((category) => (
+                                    <MenuItem key={category.id} value={category.name}>
+                                        {category.name}
+                                    </MenuItem>
+                                ))}
                             </Select>
                         </FormControl>
                     </Box>

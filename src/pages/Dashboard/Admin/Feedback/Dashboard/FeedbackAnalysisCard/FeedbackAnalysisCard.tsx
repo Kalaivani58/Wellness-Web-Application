@@ -4,14 +4,12 @@ import {
     Typography,
     Card,
     CardContent,
-    IconButton,
     CircularProgress,
     FormControl,
     Select,
     SelectChangeEvent,
     MenuItem as MuiMenuItem,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackAnalysisCard.scss";
@@ -24,101 +22,171 @@ interface FeedbackAnalysisCardProps {
     setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const typeOptionsMap: { [key: string]: string[] } = {
-    pt_session: [
-        "All",
-        "Transformation",
-        "Fat Loss / Weight Management",
-        "Muscle Building",
-        "Athletic Performance Training",
-    ],
-    classes: ["All", "Zumba", "Dance Fitness", "Aerobics"],
-    survey: ["All"],
-    wallet: ["All", "Wallet"],
-    campaign: ["All"],
-    offers: ["All", "Miscellaneous", "3 Months", "6 Months", "12 Months"],
-    events: [
-        "All",
-        "Pongal",
-        "New Year",
-        "Yoga Day",
-        "Slam Day",
-        "Fitness Challenge",
-    ],
-};
+interface ServiceCategory {
+    id: number;
+    name: string;
+    categories: { id: number; name: string }[];
+}
+
+interface FeedbackDataItem {
+    name: string;
+    value: number;
+    color: "positive" | "negative" | "neutral";
+}
+
+interface SentimentCountsResponse {
+    positive?: number;
+    negative?: number;
+    neutral?: number;
+}
+
+const toSnakeCase = (str: string) =>
+    str.replace(/\s+/g, "_").replace(/&/g, "and").toLowerCase();
 
 const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
     branchId,
     refreshData,
     setRefreshData,
 }) => {
-    const [feedbackData, setFeedbackData] = useState([
+    const [feedbackData, setFeedbackData] = useState<FeedbackDataItem[]>([
         { name: "Positive", value: 0, color: "positive" },
         { name: "Negative", value: 0, color: "negative" },
         { name: "Neutral", value: 0, color: "neutral" },
     ]);
     const [totalFeedback, setTotalFeedback] = useState(0);
-    const [loading, setLoading] = useState<boolean>(false);
-    const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
-    const [alertMessage, setAlertMessage] = useState<string>("");
+    const [loading, setLoading] = useState(false);
+    const [isAlertVisible, setIsAlertVisible] = useState(false);
+    const [alertMessage, setAlertMessage] = useState("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
 
-    const [serviceFilter, setServiceFilter] = useState("pt_session");
+    const [allServicesData, setAllServicesData] = useState<ServiceCategory[]>([]);
+    const [availableCategories, setAvailableCategories] = useState<{ id: number; name: string }[]>([]);
+    const [serviceFilter, setServiceFilter] = useState("");
     const [typeFilter, setTypeFilter] = useState("all");
-    const [, setAnchorEl] = useState<HTMLElement | null>(null);
-    const [typeOptions, setTypeOptions] = useState(typeOptionsMap["pt_session"]);
 
-    const showAlert = useCallback(
-        (message: string, severity: "error" | "warning" | "info" | "success") => {
-            setAlertMessage(message);
-            setAlertSeverity(severity);
-            setIsAlertVisible(true);
-        },
-        []
-    );
+    const showAlert = useCallback((message: string, severity: "error" | "warning" | "info" | "success") => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    }, []);
 
-    useEffect(() => {
-        if (!branchId) return;
+    const fetchServicesWithCategories = useCallback(() => {
+        if (!branchId) {
+            setAllServicesData([]);
+            setServiceFilter("");
+            setAvailableCategories([]);
+            setTypeFilter("all");
+            return;
+        }
+
+        setLoading(true);
+        apiGet(API.get_service_types_with_categories_api(branchId))
+            .then((response) => {
+                if (response?.status?.code === 1000 && Array.isArray(response.data)) {
+                    setAllServicesData(response.data);
+                    if (response.data.length > 0) {
+                        const defaultService = response.data[0].name;
+                        setServiceFilter(defaultService);
+                        setAvailableCategories(response.data[0].categories || []);
+                    } else {
+                        setServiceFilter("");
+                        setAvailableCategories([]);
+                    }
+                } else {
+                    showAlert(response?.status?.message || "Failed to load service types", "error");
+                    setAllServicesData([]);
+                    setServiceFilter("");
+                    setAvailableCategories([]);
+                }
+                setTypeFilter("all");
+            })
+            .catch((error) => {
+                console.error("Error fetching service types:", error);
+                showAlert("Error fetching service types", "error");
+                setAllServicesData([]);
+                setServiceFilter("");
+                setAvailableCategories([]);
+                setTypeFilter("all");
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    }, [branchId, showAlert]);
+
+    const fetchFeedbackData = useCallback(() => {
+        if (!branchId || !serviceFilter || allServicesData.length === 0) {
+            setFeedbackData([
+                { name: "Positive", value: 0, color: "positive" },
+                { name: "Negative", value: 0, color: "negative" },
+                { name: "Neutral", value: 0, color: "neutral" },
+            ]);
+            setTotalFeedback(0);
+            return;
+        }
 
         setLoading(true);
 
-        const params = new URLSearchParams();
-        params.append("branchId", branchId.toString());
-        params.append("serviceType", serviceFilter);
+        const params: Record<string, string> = {
+            branchId: branchId.toString(),
+            serviceType: toSnakeCase(serviceFilter),
+        };
+
         if (typeFilter !== "all") {
-            params.append("type", typeFilter);
+            params.type = toSnakeCase(typeFilter);
         }
 
-        apiGet(`${API.GET_SENTIMENT_COUNTS_API}?${params.toString()}`)
-            .then((res) => {
-                if (res?.status?.code === 1000) {
-                    const newData = [
-                        { name: "Positive", value: res.data.positive || 0, color: "positive" },
-                        { name: "Negative", value: res.data.negative || 0, color: "negative" },
-                        { name: "Neutral", value: res.data.neutral || 0, color: "neutral" },
+        apiGet(API.GET_SENTIMENT_COUNTS_API, params)
+            .then((response) => {
+                if (response?.status?.code === 1000 && response.data) {
+                    const data = response.data as SentimentCountsResponse;
+                    const updatedFeedback: FeedbackDataItem[] = [
+                        { name: "Positive", value: data.positive || 0, color: "positive" },
+                        { name: "Negative", value: data.negative || 0, color: "negative" },
+                        { name: "Neutral", value: data.neutral || 0, color: "neutral" },
                     ];
-                    setFeedbackData(newData);
-                    setTotalFeedback(newData[0].value + newData[1].value + newData[2].value);
+                    setFeedbackData(updatedFeedback);
+                    setTotalFeedback(updatedFeedback.reduce((sum, item) => sum + item.value, 0));
                 } else {
-                    showAlert(
-                        res?.status?.message || "Failed to load feedback analysis",
-                        "error"
-                    );
+                    showAlert(response?.status?.message || "No feedback data available", "warning");
+                    setFeedbackData([
+                        { name: "Positive", value: 0, color: "positive" },
+                        { name: "Negative", value: 0, color: "negative" },
+                        { name: "Neutral", value: 0, color: "neutral" },
+                    ]);
+                    setTotalFeedback(0);
                 }
             })
-            .catch(() => {
-                showAlert("Error fetching feedback analysis data", "error");
+            .catch((error) => {
+                console.error("Error fetching feedback data:", error);
+                showAlert("Error fetching feedback data", "error");
+                setFeedbackData([
+                    { name: "Positive", value: 0, color: "positive" },
+                    { name: "Negative", value: 0, color: "negative" },
+                    { name: "Neutral", value: 0, color: "neutral" },
+                ]);
+                setTotalFeedback(0);
             })
             .finally(() => {
                 setLoading(false);
                 setRefreshData(false);
             });
-    }, [branchId, serviceFilter, typeFilter, refreshData, showAlert, setRefreshData]);
+    }, [branchId, serviceFilter, typeFilter, allServicesData, showAlert, setRefreshData]);
+
+    useEffect(() => {
+        fetchServicesWithCategories();
+    }, [branchId, fetchServicesWithCategories]);
+
+    useEffect(() => {
+        if (serviceFilter || (branchId && allServicesData.length > 0 && serviceFilter === "")) {
+            fetchFeedbackData();
+        }
+    }, [serviceFilter, typeFilter, refreshData, fetchFeedbackData, branchId, allServicesData.length]);
 
     const handleServiceChange = (event: SelectChangeEvent<string>) => {
-        const value = event.target.value;
-        setServiceFilter(value);
-        setTypeOptions(typeOptionsMap[value] || ["All"]);
+        const selectedServiceName = event.target.value;
+        setServiceFilter(selectedServiceName);
+        const matchedService = allServicesData.find((s) => s.name === selectedServiceName);
+        setAvailableCategories(matchedService?.categories || []);
         setTypeFilter("all");
     };
 
@@ -126,15 +194,10 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
         setTypeFilter(event.target.value);
     };
 
-    const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        setAnchorEl(event.currentTarget);
-    };
-
-
-    if (loading) {
+    if (loading && allServicesData.length === 0 && !serviceFilter) {
         return (
             <Card className="feedback-analysis-card loading">
-                <CardContent className="card-content loading-content">
+                <CardContent>
                     <CircularProgress size={40} />
                 </CardContent>
             </Card>
@@ -160,22 +223,21 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                                 Feedback Analysis
                             </Typography>
                         </Box>
-                        <IconButton size="small" onClick={handleMenuClick}>
-                            <MoreVertIcon fontSize="small" />
-                        </IconButton>
                     </Box>
-
                     <Box className="filter-section">
                         <FormControl size="small" className="dropdown-control">
                             <Select
                                 value={serviceFilter}
                                 onChange={handleServiceChange}
-                                className="dropdown"
                                 displayEmpty
+                                disabled={allServicesData.length === 0}
                             >
-                                {Object.keys(typeOptionsMap).map((service) => (
-                                    <MuiMenuItem key={service} value={service}>
-                                        {service === 'pt_session' ? 'PT Service' : service.replace(/_/g, " ").split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
+                                <MuiMenuItem value="" disabled>
+                                    Select Service
+                                </MuiMenuItem>
+                                {allServicesData.map((service) => (
+                                    <MuiMenuItem key={service.id} value={service.name}>
+                                        {service.name}
                                     </MuiMenuItem>
                                 ))}
                             </Select>
@@ -184,19 +246,18 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                             <Select
                                 value={typeFilter}
                                 onChange={handleTypeChange}
-                                className="dropdown"
-                                disabled={typeOptions.length <= 1}
+                                disabled={!serviceFilter || availableCategories.length === 0}
                                 displayEmpty
                             >
-                                {typeOptions.map((type) => (
-                                    <MuiMenuItem key={type} value={type.toLowerCase()}>
-                                        {type.toLowerCase() === 'all' ? 'Type' : type}
+                                <MuiMenuItem value="all">All Categories</MuiMenuItem>
+                                {availableCategories.map((category) => (
+                                    <MuiMenuItem key={category.id} value={category.name}>
+                                        {category.name}
                                     </MuiMenuItem>
                                 ))}
                             </Select>
                         </FormControl>
                     </Box>
-
                     <Box className="analysis-content">
                         {feedbackData.map((item) => (
                             <Box key={item.name} className="feedback-item">
@@ -205,17 +266,15 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                                     <Typography className="item-value">{item.value}</Typography>
                                 </Box>
                                 <Box className="progress-bar-container">
-                                    <Box className="progress-bar-track">
-                                        <Box
-                                            className={`progress-bar-fill ${item.color}`}
-                                            sx={{
-                                                width:
-                                                    totalFeedback > 0
-                                                        ? `${(item.value / totalFeedback) * 100}%`
-                                                        : "0%",
-                                            }}
-                                        />
-                                    </Box>
+                                    <Box
+                                        className={`progress-bar-fill ${item.color}`}
+                                        style={{
+                                            width:
+                                                totalFeedback > 0
+                                                    ? `${(item.value / totalFeedback) * 100}%`
+                                                    : "0%",
+                                        }}
+                                    />
                                 </Box>
                             </Box>
                         ))}
