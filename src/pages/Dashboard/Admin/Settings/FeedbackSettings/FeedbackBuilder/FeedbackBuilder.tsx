@@ -1,4 +1,4 @@
-import React, { useEffect, useState, forwardRef } from 'react';
+import React, { useEffect, useState, forwardRef, useMemo } from 'react';
 import {
     Box,
     Typography,
@@ -67,6 +67,18 @@ const mockWhoOptionsMap: { [key: string]: string[] } = {
     campaign: ['All Members', 'New Members'],
     events: ['All Event Attendees', 'First-time Attendees'],
 };
+interface Category {
+    id: number;
+    name: string;
+}
+
+interface ServiceType {
+    id: number;
+    name: string;
+    isActive?: boolean;
+    categories: Category[];
+}
+
 interface Question {
     id: number;
     text: string;
@@ -91,8 +103,13 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const [editingQuestionText, setEditingQuestionText] = useState<string>('');
         const [service, setService] = useState('pt_session');
         const [type, setType] = useState('All');
+        const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+        const [selectedServiceId, setSelectedServiceId] = useState<number | ''>('');
+        const [selectedCategoryId, setSelectedCategoryId] = useState<number | ''>('');
+        const [currentCategories, setCurrentCategories] = useState<Category[]>([]);
         const [feedbackName, setFeedbackName] = useState('');
         const [feedbackPurpose, setFeedbackPurpose] = useState('');
+        const [purposeError, setPurposeError] = useState(false);
         const [currentTypes, setCurrentTypes] = useState<string[]>(typeOptionsMap.pt_session);
         const [serviceCount, setServiceCount] = useState(5);
         const [whoValue, setWhoValue] = useState('');
@@ -107,6 +124,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const whenDropdownRef = React.useRef<HTMLDivElement>(null);
         const employeeCount = 7 - serviceCount;
         const sentimentCount = 3;
+        const activeServiceTypes = useMemo(() => serviceTypes.filter(s => s.isActive), [serviceTypes]);
 
         const resetForm = () => {
             setFeedbackName('');
@@ -124,7 +142,29 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         };
 
         useEffect(() => {
-            if (feedbackId !== null) {
+            if (branchId) {
+                Promise.all([
+                    apiGet(API.get_service_types_with_categories_api(branchId)),
+                    apiGet(API.get_service_types_api(branchId))
+                ]).then(([categoriesResponse, statusesResponse]) => {
+                    if (categoriesResponse.status.code === 1000 && Array.isArray(categoriesResponse.data) &&
+                        statusesResponse.status.code === 1000 && Array.isArray(statusesResponse.data)) {
+                        const statusesMap = new Map(statusesResponse.data.map((s: any) => [s.id, s.isActive]));
+                        const mergedServiceTypes = categoriesResponse.data.map((service: any) => ({
+                            ...service,
+                            isActive: statusesMap.get(service.id) ?? false
+                        }));
+
+                        setServiceTypes(mergedServiceTypes);
+                    } else {
+                        showAlert('Failed to load service types.', 'error');
+                    }
+                }).catch(error => showAlert(error.message || 'An error occurred while fetching service types.', 'error'));
+            }
+        }, [branchId]);
+
+        useEffect(() => {
+            if (feedbackId !== null && serviceTypes.length > 0) {
                 setIsExpanded(true);
                 apiGet(API.get_feedback_form_details_api(feedbackId, branchId))
                     .then(response => {
@@ -141,6 +181,12 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                             setStartDate(data.startDate ? dayjs.unix(data.startDate) : null);
                             setEndDate(data.endDate ? dayjs.unix(data.endDate) : null);
                             setServiceCount(data.serviceQuestionCount);
+                            setSelectedServiceId(data.serviceTypeId);
+                            const serviceData = serviceTypes.find(s => s.id === data.serviceTypeId);
+                            if (serviceData) {
+                                setCurrentCategories(serviceData.categories);
+                                setSelectedCategoryId(data.serviceCategoryId);
+                            }
                         } else {
                             resetForm();
                             showAlert(response.status.message || 'Failed to fetch feedback details.', 'error');
@@ -149,10 +195,10 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                     .catch(error => {
                         showAlert(error.message || 'An error occurred while fetching details.', 'error');
                     });
-            } else {
+            } else if (feedbackId === null) {
                 setIsExpanded(false);
             }
-        }, [feedbackId]);
+        }, [feedbackId, serviceTypes]);
 
         useEffect(() => {
             const fetchWhoOptions = () => {
@@ -215,7 +261,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
 
         const handleGenerateQuestions = () => {
             if (!feedbackPurpose.trim()) {
-                showAlert('Feedback Purpose is required to generate questions.', 'warning');
+                setPurposeError(true);
                 return;
             }
             const payload = {
@@ -297,8 +343,10 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 return;
             }
             if (!feedbackPurpose.trim()) {
-                showAlert('Feedback Purpose is a required field.', 'warning');
+                setPurposeError(true);
                 return;
+            } else {
+                setPurposeError(false);
             }
             if (questions.length === 0) {
                 showAlert('Please generate questions before proceeding.', 'warning');
@@ -324,8 +372,8 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             const payload = {
                 branchId,
                 feedbackName,
-                serviceType: service,
-                serviceCategory: type,
+                serviceTypeId: selectedServiceId,
+                serviceCategoryId: selectedCategoryId,
                 feedbackPurpose: feedbackPurpose,
                 questions: questions.map(q => ({
                     id: q.id,
@@ -449,19 +497,30 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             setActivePicker('schedule');
         };
 
-        const handleServiceChange = (event: any) => {
-            const newService = event.target.value;
-            setService(newService);
+        const handleServiceChange = (event: SelectChangeEvent<number>) => {
+            const newServiceId = event.target.value as number;
+            setSelectedServiceId(newServiceId);
 
-            const newTypes = typeOptionsMap[newService] || [];
-            setCurrentTypes(newTypes);
-            if (newTypes.length > 0) {
-                setType(newTypes[0]);
+            const serviceData = serviceTypes.find(s => s.id === newServiceId);
+            if (serviceData && serviceData.categories) {
+                setCurrentCategories(serviceData.categories);
+                // Select the first category by default
+                if (serviceData.categories.length > 0) {
+                    setSelectedCategoryId(serviceData.categories[0].id);
+                } else {
+                    setSelectedCategoryId('');
+                }
             } else {
-                setType('');
+                setCurrentCategories([]);
+                setSelectedCategoryId('');
             }
-            setWhoValue('');
+            setWhoValue(''); // Reset audience dropdown
         };
+
+        const handleCategoryChange = (event: SelectChangeEvent<number>) => {
+            setSelectedCategoryId(event.target.value as number);
+        };
+
 
         const handleServiceCountChange = (event: any) => {
             setServiceCount(event.target.value);
@@ -498,30 +557,30 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                     <>
                         <Grid container spacing={3}>
                             <Grid item xs={12} md={4} className="left-controls-section">
-                                <Select value={service} onChange={handleServiceChange} fullWidth className="control-item green-select">
-                                    <MenuItem value="pt_session">PT Session</MenuItem>
-                                    <MenuItem value="classes">Classes</MenuItem>
-                                    <MenuItem value="survey">Survey</MenuItem>
-                                    <MenuItem value="wallet">Wallet</MenuItem>
-                                    <MenuItem value="campaign">Campaign</MenuItem>
-                                    <MenuItem value="offers">Offers</MenuItem>
-                                    <MenuItem value="events">Events</MenuItem>
-                                </Select>
                                 <Select
-                                    value={type || ''}
-                                    onChange={(e) => setType(e.target.value)}
+                                    value={selectedServiceId}
+                                    onChange={handleServiceChange}
                                     fullWidth
                                     className="control-item green-select"
-                                    disabled={currentTypes.length === 0}
                                     displayEmpty
                                 >
-                                    {currentTypes.length > 0 ? (
-                                        currentTypes.map((typeName) => (
-                                            <MenuItem key={typeName} value={typeName}>{typeName}</MenuItem>
-                                        ))
-                                    ) : (
-                                        <MenuItem value="" disabled>Type</MenuItem>
-                                    )}
+                                    <MenuItem value="" disabled>Select Service</MenuItem>
+                                    {activeServiceTypes.map(service => (
+                                        <MenuItem key={service.id} value={service.id}>{service.name}</MenuItem>
+                                    ))}
+                                </Select>
+                                <Select
+                                    value={selectedCategoryId}
+                                    onChange={handleCategoryChange}
+                                    fullWidth
+                                    className="control-item green-select"
+                                    disabled={currentCategories.length === 0}
+                                    displayEmpty
+                                >
+                                    <MenuItem value="" disabled>Select Category</MenuItem>
+                                    {currentCategories.map((cat) => (
+                                        <MenuItem key={cat.id} value={cat.id}>{cat.name}</MenuItem>
+                                    ))}
                                 </Select>
                                 <TextField
                                     label="Feedback Purpose"
@@ -531,9 +590,15 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                     rows={2}
                                     className="control-item purpose-field"
                                     value={feedbackPurpose}
-                                    onChange={(e) => setFeedbackPurpose(e.target.value)}
+                                    onChange={(e) => {
+                                        setFeedbackPurpose(e.target.value);
+                                        if (purposeError) {
+                                            setPurposeError(false);
+                                        }
+                                    }}
                                     inputProps={{ maxLength: 250 }}
-                                    helperText={`${feedbackPurpose.length}/250`}
+                                    error={purposeError}
+                                    helperText={purposeError ? "Purpose is required" : `${feedbackPurpose.length}/250`}
                                 />
                                 <Box className="question-counts control-item">
                                     <Typography>Service Questions</Typography>

@@ -231,4 +231,12 @@ export const GET_SENTIMENT_COUNTS_API = `${BASE_URL}/post-payment/feedback/analy
 
 export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;
 
+export const get_service_types_with_categories_api = (branchId: number) => `${BASE_URL}/post-payment/services/types-with-categories?branchId=${branchId}`;
+
+export const get_service_types_api = (branchId: number) => `${BASE_URL}/post-payment/services/types?branchId=${branchId}`;
+
+export const update_service_type_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}`;
+
+export const update_service_type_info_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/info`;
+
 export const update_feedback_threshold_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/thresholds`;

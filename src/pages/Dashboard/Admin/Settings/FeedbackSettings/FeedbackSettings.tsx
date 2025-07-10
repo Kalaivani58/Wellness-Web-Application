@@ -8,6 +8,8 @@ import {
     FormControl,
     Button,
     Paper,
+    Dialog,
+    CircularProgress,
 } from "@mui/material";
 import AddIcon from '@mui/icons-material/Add';
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -16,41 +18,33 @@ import AddServiceTypeModal from "../../AddServiceType/AddServiceTypeModal";
 import FeedbackConsole from "./FeedbackConsole/FeedbackConsole";
 import FeedbackBuilder from "./FeedbackBuilder/FeedbackBuilder";
 import FeedbackThresholdCard from "./FeedbackThresholdCard/FeedbackThresholdCard";
-import { apiGet, apiDelete } from "../../../../../services/ApiServices";
+import { apiGet, apiDelete, apiPut } from "../../../../../services/ApiServices";
 import * as API from '../../../../../constants/api';
 import dayjs, { Dayjs } from "dayjs";
 import { Feedback } from "./FeedbackConsole/FeedbackCard";
-import { Dialog, CircularProgress } from "@mui/material";
 import { useDebounce } from "use-debounce";
 import FeedbackPreview from "./FeedbackConsole/FeedbackPreview";
 
 interface ServiceSetting {
     id: number;
     name: string;
-    enabled: boolean;
-    service: string;
-    employee: string;
-    sentiment: string;
+    isActive: boolean;
+    employeeHandlers: string | null;
+    serviceHandlers: string | null;
+    sentimentHandlers: string | null;
+    positiveThreshold: number | null;
+    neutralThreshold: boolean;
+    negativeThreshold: number | null;
 }
 
-const initialServiceSettings: ServiceSetting[] = [
-    { id: 1, name: "PT Session", enabled: true, service: "trainer", employee: "trainer", sentiment: "trainer" },
-    { id: 2, name: "Classes", enabled: true, service: "trainer", employee: "trainer", sentiment: "trainer" },
-    { id: 3, name: "Survey", enabled: true, service: "fom", employee: "fom", sentiment: "fom" },
-    { id: 4, name: "Wallet", enabled: true, service: "center_manager", employee: "center_manager", sentiment: "center_manager" },
-    { id: 5, name: "Campaign", enabled: true, service: "fom", employee: "fom", sentiment: "fom" },
-    { id: 6, name: "Offers", enabled: true, service: "center_manager", employee: "center_manager", sentiment: "center_manager" },
-    { id: 7, name: "Event", enabled: true, service: "center_manager", employee: "center_manager", sentiment: "center_manager" },
-];
-
 const roleOptions = [
-    { value: "trainer", label: "Trainer" },
-    { value: "fom", label: "FOM" },
-    { value: "center_manager", label: "Center Manager" },
+    { value: 'admin', label: 'Admin' },
+    { value: 'manager', label: 'Manager' },
+    { value: 'trainer', label: 'Trainer' },
 ];
 
 const FeedbackSettings = ({ branchId }: { branchId: number }) => {
-    const [settings, setSettings] = useState<ServiceSetting[]>(initialServiceSettings);
+    const [settings, setSettings] = useState<ServiceSetting[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingFeedbackId, setEditingFeedbackId] = useState<number | null>(null);
     const [feedbackData, setFeedbackData] = useState<Feedback[]>([]);
@@ -60,7 +54,6 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     const [isPreviewLoading, setIsPreviewLoading] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [createdDate, setCreatedDate] = useState<Dayjs | null>(null);
-    const [debouncedSearch] = useDebounce(searchQuery, 500);
     const builderRef = useRef<HTMLDivElement>(null);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
@@ -74,6 +67,24 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
         setAlertMessage(message);
         setAlertSeverity(severity);
     };
+    const [filters, setFilters] = useState({
+        serviceTypeId: '',
+        createdDate: null,
+        searchQuery: ''
+    });
+    const [debouncedSearch] = useDebounce(filters.searchQuery, 500);
+
+    const fetchServiceSettings = () => {
+        apiGet(API.get_service_types_api(branchId))
+            .then(response => {
+                if (response.status.code === 1000 && Array.isArray(response.data)) {
+                    setSettings(response.data);
+                } else {
+                    showAlert('Failed to load service settings.', 'error');
+                }
+            })
+            .catch(error => showAlert(error.message || 'An error occurred while fetching service settings.', 'error'));
+    };
 
     const fetchFeedbacks = () => {
         setIsLoading(true);
@@ -85,6 +96,9 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
         }
         if (createdDate) {
             params.append('createdOn', createdDate.format('YYYY-MM-DD'));
+        }
+        if (filters.serviceTypeId) {
+            params.append('serviceTypeId', filters.serviceTypeId.toString());
         }
         apiGet(`${API.GET_FEEDBACK_FORMS_API}?${params.toString()}`)
             .then(response => {
@@ -157,8 +171,45 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     };
 
     useEffect(() => {
-        fetchFeedbacks();
-    }, [branchId]);
+        if (branchId) {
+            fetchServiceSettings();
+            fetchFeedbacks();
+        }
+    }, [branchId, debouncedSearch, filters.createdDate, filters.serviceTypeId]);
+    const handleSettingUpdate = (id: number, field: keyof ServiceSetting, value: any) => {
+        const updatedSettings = settings.map((item) =>
+            item.id === id ? { ...item, [field]: value } : item
+        );
+        setSettings(updatedSettings);
+
+        const itemToUpdate = updatedSettings.find(item => item.id === id);
+        if (itemToUpdate) {
+            const payload = {
+                branchId: branchId,
+                service_type_data: {
+                    name: itemToUpdate.name,
+                    employeeHandlers: itemToUpdate.employeeHandlers,
+                    serviceHandlers: itemToUpdate.serviceHandlers,
+                    sentimentHandlers: itemToUpdate.sentimentHandlers,
+                    isActive: itemToUpdate.isActive
+                }
+            };
+
+            apiPut(API.update_service_type_info_api(id), payload)
+                .then(response => {
+                    if (response.status.code !== 1000) {
+                        showAlert(response.status.message || 'Failed to update setting.', 'error');
+                        fetchServiceSettings();
+                    } else {
+                        showAlert('Setting updated successfully!', 'success');
+                    }
+                })
+                .catch(() => {
+                    showAlert('An error occurred while updating the setting.', 'error');
+                    fetchServiceSettings();
+                });
+        }
+    };
 
     const handleEdit = (id: number) => {
         setEditingFeedbackId(id);
@@ -171,31 +222,16 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
         setEditingFeedbackId(null);
     };
 
-    const handleSwitchChange = (id: number) => {
-        setSettings(
-            settings.map((item) =>
-                item.id === id ? { ...item, enabled: !item.enabled } : item
-            )
-        );
+    const handleThresholdUpdate = () => {
+        fetchServiceSettings();
     };
 
-    const handleSelectChange = (id: number, field: keyof ServiceSetting, value: string) => {
-        setSettings(
-            settings.map((item) =>
-                item.id === id ? { ...item, [field]: value } : item
-            )
-        );
-    };
     const handleAddService = (newService: { name: string }) => {
-        const newSetting: ServiceSetting = {
-            id: settings.length + 1,
-            name: newService.name,
-            enabled: true,
-            service: 'center_manager',
-            employee: 'center_manager',
-            sentiment: 'center_manager',
-        };
-        setSettings([...settings, newSetting]);
+        showAlert("Adding new service types via the UI is not yet implemented.", "info");
+    };
+
+    const handleFilterChange = (newFilters: any) => {
+        setFilters(prev => ({ ...prev, ...newFilters }));
     };
 
     return (
@@ -226,23 +262,23 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                                 <Typography className="body-cell service-type">{item.name}</Typography>
                                 <Box className="body-cell on-off">
                                     <Switch
-                                        checked={item.enabled}
-                                        onChange={() => handleSwitchChange(item.id)}
+                                        checked={item.isActive}
+                                        onChange={(e) => handleSettingUpdate(item.id, 'isActive', e.target.checked)}
                                         className="custom-switch"
                                     />
                                 </Box>
                                 <FormControl size="small" className="body-cell role-select">
-                                    <Select value={item.service} onChange={(e) => handleSelectChange(item.id, 'service', e.target.value)}>
+                                    <Select value={item.serviceHandlers || ''} onChange={(e) => handleSettingUpdate(item.id, 'serviceHandlers', e.target.value)}>
                                         {roleOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
                                     </Select>
                                 </FormControl>
                                 <FormControl size="small" className="body-cell role-select">
-                                    <Select value={item.employee} onChange={(e) => handleSelectChange(item.id, 'employee', e.target.value)}>
+                                    <Select value={item.employeeHandlers || ''} onChange={(e) => handleSettingUpdate(item.id, 'employeeHandlers', e.target.value)}>
                                         {roleOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
                                     </Select>
                                 </FormControl>
                                 <FormControl size="small" className="body-cell role-select">
-                                    <Select value={item.sentiment} onChange={(e) => handleSelectChange(item.id, 'sentiment', e.target.value)}>
+                                    <Select value={item.sentimentHandlers || ''} onChange={(e) => handleSettingUpdate(item.id, 'sentimentHandlers', e.target.value)}>
                                         {roleOptions.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
                                     </Select>
                                 </FormControl>
@@ -258,7 +294,15 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 </Box>
             </Paper>
 
-            <FeedbackConsole onEdit={handleEdit} feedbackData={feedbackData} isLoading={isLoading} onDeleteConfirm={handleDeleteFeedback} onPreview={handleOpenPreview} />
+            <FeedbackConsole
+                onEdit={handleEdit}
+                feedbackData={feedbackData}
+                isLoading={isLoading}
+                onDeleteConfirm={handleDeleteFeedback}
+                onPreview={handleOpenPreview}
+                branchId={branchId}
+                onFilterChange={handleFilterChange}
+            />
 
             <FeedbackBuilder
                 ref={builderRef}
@@ -267,7 +311,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 branchId={branchId}
                 onCreate={fetchFeedbacks}
             />
-            <FeedbackThresholdCard branchId={branchId} showAlert={showAlert} />
+            <FeedbackThresholdCard branchId={branchId} showAlert={showAlert} serviceTypes={settings} onThresholdUpdate={handleThresholdUpdate} />
             <Dialog
                 open={isPreviewOpen}
                 onClose={handleClosePreview}

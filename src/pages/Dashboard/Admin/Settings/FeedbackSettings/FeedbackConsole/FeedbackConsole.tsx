@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
     Box,
     Typography,
@@ -23,8 +23,16 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { Dayjs } from 'dayjs';
 import FeedbackCard, { Feedback } from './FeedbackCard';
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
 import './FeedbackConsole.scss';
 import searchGif from '../../../../../../assets/media/gif/search.gif'
+
+interface ServiceType {
+    id: number;
+    name: string;
+    isActive: boolean;
+}
 
 interface FeedbackConsoleProps {
     onEdit: (id: number) => void;
@@ -32,14 +40,35 @@ interface FeedbackConsoleProps {
     isLoading: boolean;
     onDeleteConfirm: (id: number) => void;
     onPreview: (id: number) => void;
+    branchId: number;
+    onFilterChange: (filters: { serviceTypeId: number | '', createdDate: Dayjs | null, searchQuery: string }) => void;
 }
 
-const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData, isLoading, onDeleteConfirm, onPreview }) => {
-    const [serviceType, setServiceType] = useState('pt_session');
+const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData, isLoading, onDeleteConfirm, onPreview, branchId, onFilterChange }) => {
+    const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+    const [selectedService, setSelectedService] = useState<number | ''>('');
     const [createdDate, setCreatedDate] = useState<Dayjs | null>(null);
+    const [searchQuery, setSearchQuery] = useState('');
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const [feedbackIdToDelete, setFeedbackIdToDelete] = useState<number | null>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
+
+    const activeServiceTypes = useMemo(() => serviceTypes.filter(s => s.isActive), [serviceTypes]);
+
+    useEffect(() => {
+        if (branchId) {
+            apiGet(API.get_service_types_api(branchId))
+                .then(response => {
+                    if (response.status.code === 1000 && Array.isArray(response.data)) {
+                        setServiceTypes(response.data);
+                    }
+                });
+        }
+    }, [branchId]);
+    useEffect(() => {
+        onFilterChange({ serviceTypeId: selectedService, createdDate, searchQuery });
+    }, [selectedService, createdDate, searchQuery]);
+
     const handleDeleteClick = (id: number) => {
         setFeedbackIdToDelete(id);
         setDeleteDialogOpen(true);
@@ -66,6 +95,8 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
                             size="small"
                             placeholder="Search"
                             variant="outlined"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
                             InputProps={{
                                 startAdornment: (
                                     <InputAdornment position="start">
@@ -105,14 +136,11 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
                 </Box>
 
                 <FormControl size="small" className="service-type-filter">
-                    <Select value={serviceType} onChange={(e) => setServiceType(e.target.value)}>
-                        <MenuItem value="pt_session">PT Session</MenuItem>
-                        <MenuItem value="classes">Classes</MenuItem>
-                        <MenuItem value="survey">Survey</MenuItem>
-                        <MenuItem value="wallet">Wallet</MenuItem>
-                        <MenuItem value="campaign">Campaign</MenuItem>
-                        <MenuItem value="offers">Offers</MenuItem>
-                        <MenuItem value="events">Events</MenuItem>
+                    <Select value={selectedService} onChange={(e) => setSelectedService(e.target.value as number | '')}>
+                        <MenuItem value="">All Services</MenuItem>
+                        {activeServiceTypes.map(service => (
+                            <MenuItem key={service.id} value={service.id}>{service.name}</MenuItem>
+                        ))}
                     </Select>
                 </FormControl>
 
