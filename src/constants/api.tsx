@@ -199,11 +199,11 @@ export const REGENERATE_FEEDBACK_QUESTION_API = `${BASE_URL}/post-payment/feedba
 
 export const GET_FEEDBACK_FORMS_API = `${BASE_URL}/post-payment/feedback-form/list`;
 
-export const get_feedback_form_details_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/${id}`;
+export const get_feedback_form_details_api = (id: number, branchId: number) => `${BASE_URL}/post-payment/feedback-form/${id}?branchId=${branchId}`;
 
 export const update_feedback_form_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/update/${id}`;
 
-export const delete_feedback_form_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/delete/${id}`;
+export const delete_feedback_form_api = (id: number, branchId: number) => `${BASE_URL}/post-payment/feedback-form/delete/${id}?branchId=${branchId}`;
 
 export const GET_PT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/pt-recipient-options`;
 
@@ -230,3 +230,5 @@ export const GET_SENTIMENT_ANALYSIS_API = `${BASE_URL}/post-payment/feedback/ana
 export const GET_SENTIMENT_COUNTS_API = `${BASE_URL}/post-payment/feedback/analytics/sentiment-counts`;
 
 export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;
+
+export const update_feedback_threshold_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/thresholds`;

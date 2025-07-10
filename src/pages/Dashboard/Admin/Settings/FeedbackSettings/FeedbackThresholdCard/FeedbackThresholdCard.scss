@@ -120,6 +120,14 @@
           color: #333;
           font-size: 16px;
         }
+        .custom-switch {
+          & .MuiSwitch-switchBase.Mui-checked {
+            color: #2ead84;
+          }
+          & .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+            background-color: #2ead84;
+          }
+        }
       }
     }
   }

@@ -352,10 +352,10 @@ const PostPaymentManagement = () => {
     const startDate = new Date(startDateStr).toLocaleDateString('en-GB', options);
     const endDate = new Date(endDateStr).toLocaleDateString('en-GB', options);
     return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Typography variant="body2" sx={{ lineHeight: 1.2 }}>{startDate}</Typography>
-        <Typography variant="body2" sx={{ lineHeight: 1.2 }}>-----</Typography>
-        <Typography variant="body2" sx={{ lineHeight: 1.2 }}>{endDate}</Typography>
+      <Box className="date-range-box">
+        <Typography variant="body2" className="date-range-text">{startDate}</Typography>
+        <Typography variant="body2" className="date-range-text">-----</Typography>
+        <Typography variant="body2" className="date-range-text">{endDate}</Typography>
       </Box>
     );
   };
@@ -587,11 +587,11 @@ const PostPaymentManagement = () => {
                 const newStatus = e.target.value;
                 setActivityStatusFilter(newStatus);
               }}
-              sx={{ width: '12rem', '& .MuiOutlinedInput-root': { borderRadius: '0.5rem' } }}
+              className="activity-filter"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <FilterListIcon sx={{ color: 'action.active', mr: 1 }} />
+                    <FilterListIcon className="filter-icon" />
                   </InputAdornment>
                 ),
               }}
@@ -641,12 +641,8 @@ const PostPaymentManagement = () => {
                       </Tooltip>
                     </TableCell>
                     <TableCell className="indicator-cell">
-                      <Tooltip
-                        placement="top"
-                        title={"WhatsApp available"}
-                        arrow
-                      >
-                        <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
+                      <Tooltip placement="top" title={"WhatsApp available"} arrow>
+                        <WhatsApp className="whatsapp-icon" />
                       </Tooltip>
                     </TableCell>
                     <TableCell className="column-value">
@@ -655,18 +651,18 @@ const PostPaymentManagement = () => {
                           overlap="circular"
                           anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
                           variant="dot"
-                          sx={{
-                            '& .MuiBadge-dot': {
-                              backgroundColor: member.membershipRenewalStatus === 'Yes' ? '#44b700' : member.membershipRenewalStatus === 'No' ? '#f44336' : 'transparent',
-                              boxShadow: `0 0 0 2px #fff`,
-                            },
-                          }}
+                          className={`member-avatar-badge ${member.membershipRenewalStatus === 'Yes'
+                            ? 'status-active'
+                            : member.membershipRenewalStatus === 'No'
+                              ? 'status-inactive'
+                              : 'status-transparent'
+                            }`}
                         >
-                          <Avatar src={member.avatarUrl} sx={{ width: 32, height: 32 }}>
+                          <Avatar src={member.avatarUrl} className="member-avatar">
                             {member.memberName.charAt(0).toUpperCase()}
                           </Avatar>
                         </Badge>
-                        <Typography variant="body2" className="member-name-text" sx={{ ml: 1.5 }}>
+                        <Typography variant="body2" className="member-name-text">
                           {member.memberName}
                         </Typography>
                       </Box>
@@ -682,7 +678,15 @@ const PostPaymentManagement = () => {
                       </Button>
                     </TableCell>
                     <TableCell className="column-value-status" align="center">
-                      <Typography variant="body2" className="status-text" sx={{ color: member.membershipRenewalStatus === 'Yes' ? '#00FC0D' : '#FF5A5F' }}>
+                      <Typography
+                        variant="body2"
+                        className={`status-text ${member.membershipRenewalStatus === 'Yes'
+                          ? 'status-yes'
+                          : member.membershipRenewalStatus === 'No'
+                            ? 'status-no'
+                            : 'status-text-neutral'
+                          }`}
+                      >
                         {member.membershipRenewalStatus}
                       </Typography>
                     </TableCell>
@@ -696,7 +700,15 @@ const PostPaymentManagement = () => {
                       )}
                     </TableCell>
                     <TableCell className="column-value-status" align="center">
-                      <Typography variant="body2" className="status-text" sx={{ color: member.ptRenewalStatus === 'Yes' ? '#00FC0D' : '#FF5A5F' }}>
+                      <Typography
+                        variant="body2"
+                        className={`status-text ${member.ptRenewalStatus === 'Yes'
+                          ? 'status-yes'
+                          : member.ptRenewalStatus === 'No'
+                            ? 'status-no'
+                            : 'status-text-neutral'
+                          }`}
+                      >
                         {member.ptRenewalStatus}
                       </Typography>
                     </TableCell>

@@ -77,23 +77,25 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
 
     const fetchFeedbacks = () => {
         setIsLoading(true);
-        const params = new URLSearchParams();
-        params.append('branchId', branchId.toString());
+        const params = new URLSearchParams({
+            branchId: branchId.toString(),
+        });
         if (debouncedSearch) {
             params.append('searchQuery', debouncedSearch);
         }
         if (createdDate) {
             params.append('createdOn', createdDate.format('YYYY-MM-DD'));
         }
-        apiGet(`${API.GET_FEEDBACK_FORMS_API}?branchId=${branchId}`)
+        apiGet(`${API.GET_FEEDBACK_FORMS_API}?${params.toString()}`)
             .then(response => {
-                if (response.status.code === 1000 && response.data) {
-                    const formattedData = response.data.map((item: any) => ({
+                if (response.status.code === 1000) {
+                    const data = Array.isArray(response.data) ? response.data : [];
+                    const formattedData = data.map((item: any) => ({
                         id: item.id,
                         name: item.feedbackName || `Feedback #${item.id}`,
-                        createdOn: dayjs(item.createdOn).format('DD-MM-YY / h:mm A'),
+                        createdOn: dayjs(item.createdOn).tz("Asia/Kolkata").format('DD-MM-YY / h:mm A'),
                         schedule: item.schedule || 'Instant Trigger',
-                        activePeriod: `${item.activePeriod.start ? dayjs(item.activePeriod.start).format('DD-MM-YY') : 'N/A'} to ${item.activePeriod.end ? dayjs(item.activePeriod.end).format('DD-MM-YY') : 'N/A'}`,
+                        activePeriod: `${item.activePeriod.start ? dayjs.unix(item.activePeriod.start).format('DD-MM-YY') : 'N/A'} to ${item.activePeriod.end ? dayjs.unix(item.activePeriod.end).format('DD-MM-YY') : 'N/A'}`,
                         status: item.status ? 'Active' : 'Inactive',
                         audience: item.audience || 'N/A',
                         count: item.count || 0,
@@ -113,7 +115,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     const handleOpenPreview = (id: number) => {
         setIsPreviewOpen(true);
         setIsPreviewLoading(true);
-        apiGet(API.get_feedback_form_details_api(id))
+        apiGet(API.get_feedback_form_details_api(id, branchId))
             .then(response => {
                 if (response.status.code === 1000 && response.data) {
                     setPreviewData(response.data);
@@ -136,16 +138,20 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
         setPreviewData(null);
     };
     const handleDeleteFeedback = (id: number) => {
-        apiDelete(API.delete_feedback_form_api(id))
+        const originalData = [...feedbackData];
+        setFeedbackData(prevData => prevData.filter(feedback => feedback.id !== id));
+
+        apiDelete(API.delete_feedback_form_api(id, branchId))
             .then(response => {
                 if (response.status.code === 1000) {
                     showAlert('Feedback form deleted successfully.', 'success');
-                    fetchFeedbacks(); // Refresh the list
                 } else {
+                    setFeedbackData(originalData);
                     showAlert(response.status.message || 'Failed to delete feedback form.', 'error');
                 }
             })
             .catch(error => {
+                setFeedbackData(originalData);
                 showAlert(error.message || 'An error occurred while deleting the feedback form.', 'error');
             });
     };
@@ -261,7 +267,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
                 branchId={branchId}
                 onCreate={fetchFeedbacks}
             />
-            <FeedbackThresholdCard />
+            <FeedbackThresholdCard branchId={branchId} showAlert={showAlert} />
             <Dialog
                 open={isPreviewOpen}
                 onClose={handleClosePreview}

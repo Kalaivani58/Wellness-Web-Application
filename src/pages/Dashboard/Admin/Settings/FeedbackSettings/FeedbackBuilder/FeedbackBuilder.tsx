@@ -20,10 +20,14 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
 import dayjs, { Dayjs } from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
 import { apiGet, apiPost, apiPut } from '../../../../../../services/ApiServices';
 import * as API from '../../../../../../constants/api';
 import './FeedbackBuilder.scss';
 
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 const typeOptionsMap: { [key: string]: string[] } = {
     pt_session: [
@@ -83,6 +87,8 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
         const [isExpanded, setIsExpanded] = useState(false);
         const [questions, setQuestions] = useState<Question[]>([]);
+        const [editingQuestionId, setEditingQuestionId] = useState<number | null>(null);
+        const [editingQuestionText, setEditingQuestionText] = useState<string>('');
         const [service, setService] = useState('pt_session');
         const [type, setType] = useState('All');
         const [feedbackName, setFeedbackName] = useState('');
@@ -101,10 +107,26 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const whenDropdownRef = React.useRef<HTMLDivElement>(null);
         const employeeCount = 7 - serviceCount;
         const sentimentCount = 3;
+
+        const resetForm = () => {
+            setFeedbackName('');
+            setFeedbackPurpose('');
+            setQuestions([]);
+            setService('pt_session');
+            setType('All');
+            setCurrentTypes(typeOptionsMap.pt_session);
+            setServiceCount(5);
+            setWhoValue('');
+            setWhenValue('');
+            setScheduleDate(null);
+            setStartDate(null);
+            setEndDate(null);
+        };
+
         useEffect(() => {
             if (feedbackId !== null) {
                 setIsExpanded(true);
-                apiGet(API.get_feedback_form_details_api(feedbackId))
+                apiGet(API.get_feedback_form_details_api(feedbackId, branchId))
                     .then(response => {
                         if (response.status.code === 1000 && response.data) {
                             const data = response.data;
@@ -115,11 +137,12 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                             setQuestions(data.questions.map((q: any, index: number) => ({ id: q.id || index, ...q })));
                             setWhoValue(data.triggerFor);
                             setWhenValue(data.triggerCondition);
-                            setScheduleDate(data.scheduleDateTime ? dayjs(data.scheduleDateTime) : null);
-                            setStartDate(data.startDate ? dayjs(data.startDate) : null);
-                            setEndDate(data.endDate ? dayjs(data.endDate) : null);
+                            setScheduleDate(data.scheduleDateTime ? dayjs.unix(data.scheduleDateTime) : null);
+                            setStartDate(data.startDate ? dayjs.unix(data.startDate) : null);
+                            setEndDate(data.endDate ? dayjs.unix(data.endDate) : null);
                             setServiceCount(data.serviceQuestionCount);
                         } else {
+                            resetForm();
                             showAlert(response.status.message || 'Failed to fetch feedback details.', 'error');
                         }
                     })
@@ -191,10 +214,14 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         };
 
         const handleGenerateQuestions = () => {
+            if (!feedbackPurpose.trim()) {
+                showAlert('Feedback Purpose is required to generate questions.', 'warning');
+                return;
+            }
             const payload = {
-                service: service,
-                serviceType: type,
-                purpose: feedbackPurpose,
+                serviceType: service,
+                serviceCategory: type,
+                feedbackPurpose: feedbackPurpose,
                 serviceQuestions: serviceCount,
                 employeeQuestions: employeeCount,
                 sentimentQuestions: sentimentCount,
@@ -203,9 +230,9 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             apiPost(API.GENERATE_FEEDBACK_QUESTIONS_API, payload)
                 .then(response => {
                     if (response.status.code === 1000 && response.data.questions) {
-                        const newQuestions = response.data.questions.map((q: any, index: number) => ({
-                            id: index + 1,
-                            text: q.text,
+                        const newQuestions = response.data.questions.map((q: any) => ({
+                            id: q.id,
+                            text: q.question,
                             category: q.category,
                         }));
                         setQuestions(newQuestions);
@@ -220,19 +247,23 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         };
 
         const handleRegenerateQuestion = (questionId: number, currentQuestionText: string, category: string) => {
+            if (!currentQuestionText.trim()) {
+                showAlert('Cannot regenerate an empty question.', 'warning');
+                return;
+            }
             const payload = {
-                service: service,
-                serviceType: type,
-                purpose: feedbackPurpose,
                 oldQuestion: currentQuestionText,
                 category: category,
+                serviceType: service,
+                serviceCategory: type,
+                feedbackPurpose: feedbackPurpose,
             };
 
             apiPost(API.REGENERATE_FEEDBACK_QUESTION_API, payload)
                 .then(response => {
-                    if (response.status.code === 1000 && response.data.newQuestion) {
+                    if (response.status.code === 1000 && response.data && response.data.question) {
                         const updatedQuestions = questions.map(q =>
-                            q.id === questionId ? { ...q, text: response.data.newQuestion.text } : q
+                            q.id === questionId ? { ...q, text: response.data.question } : q
                         );
                         setQuestions(updatedQuestions);
                         showAlert('Question regenerated successfully!', 'success');
@@ -245,7 +276,51 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 });
         };
 
+        const handleEditClick = (question: Question) => {
+            setEditingQuestionId(question.id);
+            setEditingQuestionText(question.text);
+        };
+
+        const handleSaveEdit = () => {
+            if (!editingQuestionId) return;
+            const updatedQuestions = questions.map(q =>
+                q.id === editingQuestionId ? { ...q, text: editingQuestionText } : q
+            );
+            setQuestions(updatedQuestions);
+            setEditingQuestionId(null);
+            setEditingQuestionText('');
+        };
+
         const handleSubmit = () => {
+            if (!feedbackName.trim()) {
+                showAlert('Feedback Name is a required field.', 'warning');
+                return;
+            }
+            if (!feedbackPurpose.trim()) {
+                showAlert('Feedback Purpose is a required field.', 'warning');
+                return;
+            }
+            if (questions.length === 0) {
+                showAlert('Please generate questions before proceeding.', 'warning');
+                return;
+            }
+            if (!whoValue) {
+                showAlert('Please select an audience (Who).', 'warning');
+                return;
+            }
+            if (!whenValue) {
+                showAlert('Please select a trigger condition (When).', 'warning');
+                return;
+            }
+            if (!startDate) {
+                showAlert('Start Date is a required field.', 'warning');
+                return;
+            }
+            if (!endDate) {
+                showAlert('End Date is a required field.', 'warning');
+                return;
+            }
+
             const payload = {
                 branchId,
                 feedbackName,
@@ -259,9 +334,9 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 })),
                 triggerFor: whoValue,
                 triggerCondition: whenValue,
-                scheduleDateTime: scheduleDate ? scheduleDate.toISOString() : null,
-                startDate: startDate ? startDate.toISOString() : null,
-                endDate: endDate ? endDate.toISOString() : null,
+                scheduleDateTime: scheduleDate ? scheduleDate.unix() : null,
+                startDate: startDate ? startDate.unix() : null,
+                endDate: endDate ? endDate.unix() : null,
                 serviceQuestionCount: serviceCount,
                 employeeQuestionCount: employeeCount,
                 sentimentQuestionCount: sentimentCount,
@@ -321,7 +396,8 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             }
         };
 
-        const handleAcceptPicker = () => {
+        const handleAcceptPicker = (newValue: Dayjs | null) => {
+            handleDateChange(newValue);
             if (activePicker === 'schedule' && scheduleDate) {
                 showAlert(`Success! Scheduled on ${scheduleDate.format('DD/MM/YY h:mm A')}.`, "success");
             }
@@ -330,28 +406,44 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
 
         const handleDateChange = (newValue: Dayjs | null) => {
             if (activePicker === 'start') {
+                if (newValue && newValue.isBefore(dayjs().startOf('minute'))) {
+                    showAlert('Start date cannot be in the past.', 'warning');
+                    return;
+                }
                 setStartDate(newValue);
+                if (newValue && endDate && newValue.isAfter(endDate)) {
+                    setEndDate(null);
+                    showAlert('End date was cleared as it cannot be before the start date.', 'info');
+                }
             } else if (activePicker === 'end') {
+                if (newValue && startDate && newValue.isBefore(startDate)) {
+                    showAlert('End date cannot be before the start date.', 'warning');
+                    return;
+                }
                 setEndDate(newValue);
             } else if (activePicker === 'schedule') {
+                if (newValue && newValue.isBefore(dayjs().startOf('minute'))) {
+                    showAlert('Schedule date cannot be in the past.', 'warning');
+                    return;
+                }
                 setScheduleDate(newValue);
             }
         };
         const handleWhenChange = (event: SelectChangeEvent<string>) => {
             const newWhenValue = event.target.value;
             setWhenValue(newWhenValue);
-
             if (newWhenValue === 'immediate') {
-                setStartDate(dayjs());
+                setStartDate(dayjs.tz(dayjs(), "Asia/Kolkata"));
                 setScheduleDate(null);
             } else if (newWhenValue !== 'schedule') {
                 setStartDate(null);
+                setEndDate(null);
             }
         };
 
         const handleScheduleClick = (event: React.MouseEvent<HTMLElement>) => {
             if (!scheduleDate) {
-                setScheduleDate(dayjs());
+                setScheduleDate(dayjs().tz("Asia/Kolkata"));
             }
             setPopoverAnchor(event.currentTarget);
             setActivePicker('schedule');
@@ -433,12 +525,15 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                 </Select>
                                 <TextField
                                     label="Feedback Purpose"
+                                    required
                                     fullWidth
                                     multiline
                                     rows={2}
                                     className="control-item purpose-field"
                                     value={feedbackPurpose}
                                     onChange={(e) => setFeedbackPurpose(e.target.value)}
+                                    inputProps={{ maxLength: 250 }}
+                                    helperText={`${feedbackPurpose.length}/250`}
                                 />
                                 <Box className="question-counts control-item">
                                     <Typography>Service Questions</Typography>
@@ -505,10 +600,31 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                                                     {...provided.dragHandleProps}
                                                                 >
                                                                     <DragIndicator className="q-drag-handle" />
-                                                                    <Typography className="q-name">Q{index + 1}: {q.text}</Typography>
+                                                                    <Box className="q-name">
+                                                                        {editingQuestionId === q.id ? (
+                                                                            <TextField
+                                                                                fullWidth
+                                                                                variant="standard"
+                                                                                value={editingQuestionText}
+                                                                                onChange={(e) => setEditingQuestionText(e.target.value)}
+                                                                                autoFocus
+                                                                                onKeyDown={(e) => e.key === 'Enter' && handleSaveEdit()}
+                                                                            />
+                                                                        ) : (
+                                                                            <Typography>Q{index + 1}: {q.text}</Typography>
+                                                                        )}
+                                                                    </Box>
                                                                     <Box className="q-actions">
-                                                                        <IconButton size="small"><Edit fontSize="inherit" /></IconButton>
-                                                                        <IconButton size="small" onClick={() => handleRegenerateQuestion(q.id, q.text, q.category)}><Autorenew fontSize="inherit" /></IconButton>
+                                                                        {editingQuestionId === q.id ? (
+                                                                            <IconButton size="small" onClick={handleSaveEdit}>
+                                                                                <Check fontSize="inherit" />
+                                                                            </IconButton>
+                                                                        ) : (
+                                                                            <>
+                                                                                <IconButton size="small" onClick={() => handleEditClick(q)}><Edit fontSize="inherit" /></IconButton>
+                                                                                <IconButton size="small" onClick={() => handleRegenerateQuestion(q.id, q.text, q.category)}><Autorenew fontSize="inherit" /></IconButton>
+                                                                            </>
+                                                                        )}
                                                                     </Box>
                                                                     <Box className="q-category">
                                                                         <Chip label={q.category} size="small" className="category-chip" />
@@ -613,6 +729,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                                                     }
                                                     onChange={handleDateChange}
                                                     onAccept={handleAcceptPicker}
+                                                    minDate={activePicker === 'end' ? (startDate || dayjs()) : dayjs()}
                                                     slotProps={{
                                                         actionBar: {
                                                             actions: ['clear', 'accept'],
