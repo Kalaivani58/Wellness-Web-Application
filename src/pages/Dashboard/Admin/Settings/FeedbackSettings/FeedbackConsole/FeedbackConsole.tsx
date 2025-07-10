@@ -21,7 +21,7 @@ import { CalendarToday, ArrowDropDown, Delete, Close } from '@mui/icons-material
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { Dayjs } from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import FeedbackCard, { Feedback } from './FeedbackCard';
 import { apiGet } from '../../../../../../services/ApiServices';
 import * as API from '../../../../../../constants/api';
@@ -54,6 +54,23 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
     const scrollRef = useRef<HTMLDivElement>(null);
 
     const activeServiceTypes = useMemo(() => serviceTypes.filter(s => s.isActive), [serviceTypes]);
+
+    useEffect(() => {
+        onFilterChange({ serviceTypeId: selectedService, createdDate: null, searchQuery: '' });
+    }, [selectedService]);
+
+    const filteredFeedbackData = useMemo(() => {
+        return feedbackData.filter(item => {
+            const searchMatch = searchQuery
+                ? item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                : true;
+            const dateMatch = createdDate
+                ? dayjs(item.createdOn, 'DD-MM-YY / h:mm A').isSame(createdDate, 'day')
+                : true;
+
+            return searchMatch && dateMatch;
+        });
+    }, [feedbackData, searchQuery, createdDate]);
 
     useEffect(() => {
         if (branchId) {
@@ -136,8 +153,13 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
                 </Box>
 
                 <FormControl size="small" className="service-type-filter">
-                    <Select value={selectedService} onChange={(e) => setSelectedService(e.target.value as number | '')}>
-                        <MenuItem value="">All Services</MenuItem>
+                    <Select
+                        value={selectedService}
+                        onChange={(e) => setSelectedService(e.target.value as number | '')}
+                        displayEmpty // Add this prop
+                    >
+                        {/* The content of this MenuItem will be shown when the value is empty */}
+                        <MenuItem value=""><em>All Services</em></MenuItem>
                         {activeServiceTypes.map(service => (
                             <MenuItem key={service.id} value={service.id}>{service.name}</MenuItem>
                         ))}
@@ -151,7 +173,8 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
                         </Box>
                     ) : (
                         <Grid container spacing={3} className="feedback-grid" ref={scrollRef}>
-                            {feedbackData.map((feedback) => (
+                            {/* Render the client-side filtered data */}
+                            {filteredFeedbackData.map((feedback) => (
                                 <Grid item xs={12} sm={6} md={4} lg={3} key={feedback.id} className="feedback-grid-item">
                                     <FeedbackCard feedback={feedback} onEdit={onEdit} onDelete={handleDeleteClick} onPreview={onPreview} />
                                 </Grid>

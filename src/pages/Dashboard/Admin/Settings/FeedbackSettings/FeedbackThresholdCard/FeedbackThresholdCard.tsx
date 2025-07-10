@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Box,
   Typography,
@@ -10,7 +10,6 @@ import {
   FormControl,
   CircularProgress,
 } from '@mui/material';
-import type { SelectChangeEvent } from '@mui/material';
 import { apiPut } from '../../../../../../services/ApiServices';
 import * as API from '../../../../../../constants/api';
 import './FeedbackThresholdCard.scss';
@@ -31,60 +30,88 @@ interface FeedbackThresholdCardProps {
   onThresholdUpdate: () => void;
 }
 
+interface ThresholdState {
+  negative: number;
+  positive: number;
+  neutralEnabled: boolean;
+}
+const ThresholdSlider: React.FC<{
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  disabled: boolean;
+  formatBoxText: (value: number) => string;
+}> = ({ label, value, onChange, disabled, formatBoxText }) => (
+  <Box className="section-row">
+    <Typography className="label">{label}</Typography>
+    <Box className="slider-section">
+      <Slider
+        value={value}
+        onChange={(_, v) => onChange(v as number)}
+        valueLabelDisplay="on"
+        valueLabelFormat={(v) => `${v}%`}
+        disabled={disabled}
+      />
+      <Box className="threshold-box"><strong>{formatBoxText(value)}</strong></Box>
+    </Box>
+  </Box>
+);
+
+
 const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId, showAlert, serviceTypes, onThresholdUpdate }) => {
   const [selectedServiceId, setSelectedServiceId] = useState<number | ''>('');
   const [isSaving, setIsSaving] = useState(false);
-  const [negativeThreshold, setNegativeThreshold] = useState(50);
-  const [positiveThreshold, setPositiveThreshold] = useState(80);
-  const [neutralEnabled, setNeutralEnabled] = useState(true);
 
-  const isInitialMount = useRef(true);
+  const [thresholds, setThresholds] = useState<ThresholdState>({
+    negative: 50,
+    positive: 80,
+    neutralEnabled: true,
+  });
 
   const activeServiceTypes = useMemo(() => serviceTypes.filter(s => s.isActive), [serviceTypes]);
-
-  const selectedService = useMemo(() => {
-    return serviceTypes.find(s => s.id === selectedServiceId);
-  }, [selectedServiceId, serviceTypes]);
+  const selectedService = useMemo(() => serviceTypes.find(s => s.id === selectedServiceId), [selectedServiceId, serviceTypes]);
 
   useEffect(() => {
-    if (activeServiceTypes.length > 0) {
-      const currentSelection = activeServiceTypes.find(s => s.id === selectedServiceId);
-      if (!currentSelection) {
-        setSelectedServiceId(activeServiceTypes[0].id);
-      }
-    } else {
+    if (activeServiceTypes.length > 0 && !activeServiceTypes.some(s => s.id === selectedServiceId)) {
+      setSelectedServiceId(activeServiceTypes[0].id);
+    } else if (activeServiceTypes.length === 0) {
       setSelectedServiceId('');
     }
   }, [activeServiceTypes, selectedServiceId]);
 
   useEffect(() => {
     if (selectedService) {
-      setNegativeThreshold(selectedService.negativeThreshold ?? 50);
-      setPositiveThreshold(selectedService.positiveThreshold ?? 80);
-      setNeutralEnabled(selectedService.neutralThreshold);
+      setThresholds({
+        negative: selectedService.negativeThreshold ?? 50,
+        positive: selectedService.positiveThreshold ?? 80,
+        neutralEnabled: selectedService.neutralThreshold,
+      });
     }
   }, [selectedService]);
 
   useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
+    if (!selectedService) return;
+
+    if (
+      thresholds.negative === (selectedService.negativeThreshold ?? 50) &&
+      thresholds.positive === (selectedService.positiveThreshold ?? 80) &&
+      thresholds.neutralEnabled === selectedService.neutralThreshold
+    ) {
       return;
     }
-
-    if (!selectedService || typeof selectedServiceId !== 'number') return;
 
     const handler = setTimeout(() => {
       setIsSaving(true);
       const payload = {
         branchId,
         threshold_data: {
-          positiveThreshold,
-          neutralThreshold: neutralEnabled,
-          negativeThreshold,
+          positiveThreshold: thresholds.positive,
+          neutralThreshold: thresholds.neutralEnabled,
+          negativeThreshold: thresholds.negative,
         }
       };
 
-      apiPut(API.update_feedback_threshold_api(selectedServiceId), payload)
+      apiPut(API.update_feedback_threshold_api(selectedServiceId as number), payload)
         .then(response => {
           if (response.status.code === 1000) {
             showAlert(`Thresholds for '${selectedService.name}' saved.`, 'success');
@@ -98,21 +125,17 @@ const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId,
     }, 1500);
 
     return () => clearTimeout(handler);
-  }, [negativeThreshold, positiveThreshold, neutralEnabled]);
-
-  const handleSelectChange = (event: SelectChangeEvent<number>) => {
-    setSelectedServiceId(event.target.value as number);
-  };
+  }, [thresholds, selectedService]);
 
   return (
-    <Paper elevation={10} className="outer-card" sx={{ borderRadius: '0.5rem' }}>
+    <Paper elevation={10} className="outer-card">
       <Box className="feedback-threshold-card">
         <Box className="card-header">
           <Typography>Feedback Score Thresholds</Typography>
           <FormControl size="small" className="dropdown-wrapper">
             <Select
               value={selectedServiceId}
-              onChange={handleSelectChange}
+              onChange={(e) => setSelectedServiceId(e.target.value as number)}
               variant="outlined"
               disabled={activeServiceTypes.length === 0}
             >
@@ -123,39 +146,27 @@ const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId,
           </FormControl>
         </Box>
         <Box className="content-scroll">
-          {isSaving && <CircularProgress size={20} sx={{ position: 'absolute', top: '10px', right: '10px' }} />}
+          {isSaving && <CircularProgress size={20} className="saving-indicator" />}
           <>
-            <Box className="section-row">
-              <Typography className="label">Negative Score Threshold</Typography>
-              <Box className="slider-section">
-                <Slider
-                  value={negativeThreshold}
-                  onChange={(_, value) => setNegativeThreshold(value as number)}
-                  valueLabelDisplay="on"
-                  valueLabelFormat={(value) => `${value}%`}
-                  disabled={!selectedService}
-                />
-                <Box className="threshold-box"><strong>{`<${negativeThreshold}%`}</strong></Box>
-              </Box>
-            </Box>
-            <Box className="section-row">
-              <Typography className="label">Positive Score Cutoff (%)</Typography>
-              <Box className="slider-section">
-                <Slider
-                  value={positiveThreshold}
-                  onChange={(_, value) => setPositiveThreshold(value as number)}
-                  valueLabelDisplay="on"
-                  valueLabelFormat={(value) => `${value}%`}
-                  disabled={!selectedService}
-                />
-                <Box className="threshold-box"><strong>{`>=${positiveThreshold}%`}</strong></Box>
-              </Box>
-            </Box>
+            <ThresholdSlider
+              label="Negative Score Threshold"
+              value={thresholds.negative}
+              onChange={(v) => setThresholds(t => ({ ...t, negative: v }))}
+              disabled={!selectedService}
+              formatBoxText={(v) => `<${v}%`}
+            />
+            <ThresholdSlider
+              label="Positive Score Cutoff (%)"
+              value={thresholds.positive}
+              onChange={(v) => setThresholds(t => ({ ...t, positive: v }))}
+              disabled={!selectedService}
+              formatBoxText={(v) => `>=${v}%`}
+            />
             <Box className="toggle-row">
               <Typography className='label-text'>Neutral Sentiment Enabled</Typography>
               <Switch
-                checked={neutralEnabled}
-                onChange={() => setNeutralEnabled(!neutralEnabled)}
+                checked={thresholds.neutralEnabled}
+                onChange={(_, checked) => setThresholds(t => ({ ...t, neutralEnabled: checked }))}
                 className="custom-switch"
                 disabled={!selectedService}
               />

@@ -29,44 +29,6 @@ import './FeedbackBuilder.scss';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-const typeOptionsMap: { [key: string]: string[] } = {
-    pt_session: [
-        'All',
-        'Transformation',
-        'Fat Loss / Weight Management',
-        'Muscle Building',
-        'Athletic Performance Training',
-    ],
-    classes: ['All', 'Zumba', 'Dance Fitness', 'Aerobics'],
-    survey: [],
-    wallet: ['Wallet'],
-    campaign: [],
-    offers: ['All', 'Miscellaneous', '3 Months', '6 Months', '12 Months'],
-    events: [
-        'All',
-        'Pongal',
-        'New Year',
-        'Yoga Day',
-        'Slam Day',
-        'Fitness Challenge',
-    ],
-};
-const mockWhoOptionsMap: { [key: string]: string[] } = {
-    classes: [
-        'All Class-Bookers',
-        'First-Time Class Bookers',
-        'Frequent No-Shows',
-        'Class Pass Expired',
-    ],
-    wallet: [
-        'All Wallet Users',
-        'Wallet Linked But Never Used',
-        'Wallet Refund Requested',
-    ],
-    survey: ['All Members', 'New Members'],
-    campaign: ['All Members', 'New Members'],
-    events: ['All Event Attendees', 'First-time Attendees'],
-};
 interface Category {
     id: number;
     name: string;
@@ -101,8 +63,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const [questions, setQuestions] = useState<Question[]>([]);
         const [editingQuestionId, setEditingQuestionId] = useState<number | null>(null);
         const [editingQuestionText, setEditingQuestionText] = useState<string>('');
-        const [service, setService] = useState('pt_session');
-        const [type, setType] = useState('All');
         const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
         const [selectedServiceId, setSelectedServiceId] = useState<number | ''>('');
         const [selectedCategoryId, setSelectedCategoryId] = useState<number | ''>('');
@@ -110,7 +70,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         const [feedbackName, setFeedbackName] = useState('');
         const [feedbackPurpose, setFeedbackPurpose] = useState('');
         const [purposeError, setPurposeError] = useState(false);
-        const [currentTypes, setCurrentTypes] = useState<string[]>(typeOptionsMap.pt_session);
         const [serviceCount, setServiceCount] = useState(5);
         const [whoValue, setWhoValue] = useState('');
         const [currentWhoOptions, setCurrentWhoOptions] = useState<string[]>([]);
@@ -130,9 +89,9 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             setFeedbackName('');
             setFeedbackPurpose('');
             setQuestions([]);
-            setService('pt_session');
-            setType('All');
-            setCurrentTypes(typeOptionsMap.pt_session);
+            setSelectedServiceId('');
+            setSelectedCategoryId('');
+            setCurrentCategories([]);
             setServiceCount(5);
             setWhoValue('');
             setWhenValue('');
@@ -171,8 +130,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                         if (response.status.code === 1000 && response.data) {
                             const data = response.data;
                             setFeedbackName(data.feedbackName);
-                            setService(data.serviceType);
-                            setType(data.serviceCategory);
                             setFeedbackPurpose(data.feedbackPurpose);
                             setQuestions(data.questions.map((q: any, index: number) => ({ id: q.id || index, ...q })));
                             setWhoValue(data.triggerFor);
@@ -201,40 +158,48 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
         }, [feedbackId, serviceTypes]);
 
         useEffect(() => {
-            const fetchWhoOptions = () => {
-                setIsWhoLoading(true);
-                let apiCall;
-
-                if (service === 'pt_session') {
-                    apiCall = apiGet(API.GET_PT_RECIPIENT_OPTIONS_API);
-                } else if (service === 'offers') {
-                    apiCall = apiGet(API.GET_GT_RECIPIENT_OPTIONS_API);
-                } else {
-                    setCurrentWhoOptions(mockWhoOptionsMap[service] || []);
-                    setIsWhoLoading(false);
-                    return;
-                }
-
-                apiCall.then(response => {
-                    if (response.status.code === 1000 && response.data) {
-                        const combinedOptions = Object.values(response.data).flat();
-                        setCurrentWhoOptions(combinedOptions as string[]);
-                    } else {
-                        setCurrentWhoOptions([]);
-                        showAlert(response.status.message || 'Could not load audience options.', 'error');
-                    }
-                }).catch(error => {
-                    setCurrentWhoOptions([]);
-                    showAlert(error.message || 'An error occurred while fetching audience options.', 'error');
-                }).finally(() => {
-                    setIsWhoLoading(false);
-                });
-            };
-
-            if (service) {
-                fetchWhoOptions();
+            if (!selectedServiceId || serviceTypes.length === 0) {
+                setCurrentWhoOptions([]);
+                return;
             }
-        }, [service]);
+            const selectedService = serviceTypes.find(s => s.id === selectedServiceId);
+            if (!selectedService) return;
+            let apiCall;
+            switch (selectedService.name) {
+                case 'Personal Training':
+                    apiCall = apiGet(API.GET_PT_RECIPIENT_OPTIONS_API);
+                    break;
+                case 'General membership':
+                    apiCall = apiGet(API.GET_GT_RECIPIENT_OPTIONS_API);
+                    break;
+                case 'Classes':
+                    apiCall = apiGet(API.GET_CLASSES_RECIPIENT_OPTIONS_API);
+                    break;
+                case 'Engagement Sessions':
+                    apiCall = apiGet(API.GET_ENGAGEMENT_RECIPIENT_OPTIONS_API);
+                    break;
+                default:
+                    setCurrentWhoOptions([]);
+                    return;
+            }
+
+            setIsWhoLoading(true);
+            apiCall.then(response => {
+                if (response.status.code === 1000 && response.data) {
+                    const combinedOptions = Object.values(response.data).flat();
+                    setCurrentWhoOptions(combinedOptions as string[]);
+                } else {
+                    setCurrentWhoOptions([]);
+                    showAlert(response.status.message || 'Could not load audience options.', 'error');
+                }
+            }).catch(error => {
+                setCurrentWhoOptions([]);
+                showAlert(error.message || 'An error occurred while fetching audience options.', 'error');
+            }).finally(() => {
+                setIsWhoLoading(false);
+            });
+
+        }, [selectedServiceId, serviceTypes]);
 
         useEffect(() => {
             if (whenValue === 'schedule') {
@@ -264,9 +229,13 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 setPurposeError(true);
                 return;
             }
+
+            const serviceName = serviceTypes.find(s => s.id === selectedServiceId)?.name || '';
+            const categoryName = currentCategories.find(c => c.id === selectedCategoryId)?.name || '';
+
             const payload = {
-                serviceType: service,
-                serviceCategory: type,
+                serviceType: serviceName,
+                serviceCategory: categoryName,
                 feedbackPurpose: feedbackPurpose,
                 serviceQuestions: serviceCount,
                 employeeQuestions: employeeCount,
@@ -297,11 +266,15 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 showAlert('Cannot regenerate an empty question.', 'warning');
                 return;
             }
+
+            const serviceName = serviceTypes.find(s => s.id === selectedServiceId)?.name || '';
+            const categoryName = currentCategories.find(c => c.id === selectedCategoryId)?.name || '';
+
             const payload = {
                 oldQuestion: currentQuestionText,
                 category: category,
-                serviceType: service,
-                serviceCategory: type,
+                serviceType: serviceName,
+                serviceCategory: categoryName,
                 feedbackPurpose: feedbackPurpose,
             };
 
@@ -504,7 +477,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             const serviceData = serviceTypes.find(s => s.id === newServiceId);
             if (serviceData && serviceData.categories) {
                 setCurrentCategories(serviceData.categories);
-                // Select the first category by default
                 if (serviceData.categories.length > 0) {
                     setSelectedCategoryId(serviceData.categories[0].id);
                 } else {
@@ -514,7 +486,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                 setCurrentCategories([]);
                 setSelectedCategoryId('');
             }
-            setWhoValue(''); // Reset audience dropdown
+            setWhoValue('');
         };
 
         const handleCategoryChange = (event: SelectChangeEvent<number>) => {

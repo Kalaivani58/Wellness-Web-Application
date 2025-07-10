@@ -209,6 +209,10 @@ export const GET_PT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/p
 
 export const GET_GT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/gt-recipient-options`;
 
+export const GET_CLASSES_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/classes-recipient-options`;
+
+export const GET_ENGAGEMENT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/engagement-recipient-options`;
+
 export const GET_FEEDBACK_RESPONSES_API = `${BASE_URL}/post-payment/feedback/responses`;
 
 export const getPtSessionSummaryApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-session-summary`;
