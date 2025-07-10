@@ -2,115 +2,226 @@
 @use "../../../../../../styles/variables" as *;
 
 .rating-distribution-card {
-  border-radius: 0.5rem !important;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  height: 320px;
+  background-color: #fff;
   box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
     0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
-  overflow: hidden;
-  height: 100%;
+  display: flex;
+  flex-direction: column;
 
   &.loading {
-    @include flexBox($align-items: center, $justify-content: center);
-    min-height: 16.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .card-header {
-    @include flexBox($justify-content: space-between, $align-items: center);
-    margin-bottom: 0.7rem;
-  }
-
-  .card-title {
-    @include flexBox($align-items: center);
-
-    .icon-container {
-      @include flexBox($align-items: center, $justify-content: center);
-      background-color: #ffffff;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 0.25rem;
-      padding: 0.2rem;
-      margin-right: 0.5rem;
-      border: 0.0625rem solid #eef0f2;
-      box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
-      .title-icon {
-        width: 100%;
-        height: 100%;
-        color: #885af5;
-      }
-    }
-
-    .title-text {
-      font-weight: 600;
-      font-size: 1.1rem;
-    }
-  }
-
-  .menu-button {
-    padding: 0.25rem;
-  }
-
-  .distribution-content {
-    @include flexBox($align-items: center);
-    height: 10.625rem;
-
-    .chart-container {
-      position: relative;
-      width: 65%;
+  &.error {
+    .no-data-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       height: 100%;
-      @include flexBox($align-items: center, $justify-content: center);
-      .recharts-pie-sector path {
-        cursor: pointer;
-        outline: none;
+    }
+  }
+
+  .card-content {
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+
+      .card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .icon-container {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 32px;
+          height: 32px;
+          border-radius: 4px;
+          background-color: #f5f5f5;
+
+          .title-icon {
+            color: #673ab7;
+            width: 20px;
+            height: 20px;
+          }
+        }
+
+        .title-text {
+          font-weight: 600;
+          font-size: 15px;
+          color: #333;
+        }
+
+        .total-responses {
+          margin-left: 8px;
+          font-size: 13px;
+          color: #666;
+        }
+      }
+
+      .menu-button {
+        padding: 4px;
+
+        .menu-icon {
+          color: #666;
+          width: 20px;
+          height: 20px;
+        }
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.04);
+        }
       }
     }
 
-    .chart-center-text {
-      position: absolute;
-      text-align: center;
-      color: #6b7280;
-      .MuiTypography-subtitle2 {
-        font-weight: 600;
-        line-height: 1.2;
-        font-size: 0.9rem;
+    .distribution-content {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      .chart-container {
+        height: 150px;
+        position: relative;
+        width: 60%;
+
+        .chart-center-text {
+          font-size: 13px;
+          font-weight: 500;
+          fill: #555;
+        }
+
+        .recharts-pie-sector {
+          stroke: #fff;
+          stroke-width: 1px;
+        }
+      }
+
+      .distribution-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 0;
+        padding: 0 8px;
+        width: 40%;
+
+        .legend-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+          }
+
+          .legend-text {
+            font-size: 1rem;
+            color: rgb(107,114,128);
+          }
+        }
+      }
+
+      .no-data-message-legend-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 40%;
+
+        .no-data-text {
+          color: #666;
+          font-size: 14px;
+          text-align: center;
+        }
       }
     }
 
-    .distribution-legend {
-      @include flexBox($direction: column, $gap: 0.01rem);
-      margin-top: 3rem;
+    .no-data-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
 
-      .legend-item {
-        @include flexBox($align-items: center, $gap: 0.5rem);
+      .no-data-text {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
 
-        .legend-dot {
-          width: 0.625rem;
-          height: 0.625rem;
-          border-radius: 50%;
-        }
+      .retry-button {
+        border-color: #673ab7;
+        color: #673ab7;
+        font-size: 13px;
+        padding: 4px 12px;
+        text-transform: none;
 
-        .MuiTypography-caption {
-          font-size: 0.85rem;
-          color: #6b7280;
+        &:hover {
+          background-color: rgba(103, 58, 183, 0.04);
         }
       }
+    }
+  }
+
+  .loader-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+
+    .loading-spinner {
+      color: #673ab7;
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    .loading-text {
+      margin-top: 8px;
+      color: #666;
+      font-size: 25px;
     }
   }
 
   .custom-tooltip {
-    position: absolute;
-    border-radius: 0.75rem;
-    padding: 0.75rem 1rem;
-    z-index: 10;
-    min-width: 6.875rem;
-    transform: translate(-50%, 0.625rem);
-    background-color: #ffffff;
-    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.15);
-    color: #333;
-    pointer-events: none;
-    font-size: 0.95rem;
-    background-color: rgba(255, 255, 255, 0.7) !important;
-    box-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.12);
-    .MuiSvgIcon-root {
-      margin-left: 0.0625rem;
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+    font-size: 13px;
+
+    p {
+      margin: 4px 0;
+      line-height: 1.4;
+
+      strong {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .card-menu {
+    .menu-item {
+      font-size: 14px;
+      padding: 6px 16px;
     }
   }
 }

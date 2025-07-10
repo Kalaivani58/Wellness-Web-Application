@@ -5,89 +5,103 @@ import {
     Card,
     CardContent,
     IconButton,
-    Menu,
-    MenuItem,
     CircularProgress,
-    Select,
     FormControl,
+    Select,
     SelectChangeEvent,
+    MenuItem as MuiMenuItem,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
+import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 
+interface FeedbackAnalysisCardProps {
+    branchId: number | null;
+    refreshData: boolean;
+    setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 const typeOptionsMap: { [key: string]: string[] } = {
     pt_session: [
-        'All',
-        'Transformation',
-        'Fat Loss / Weight Management',
-        'Muscle Building',
-        'Athletic Performance Training',
+        "All",
+        "Transformation",
+        "Fat Loss / Weight Management",
+        "Muscle Building",
+        "Athletic Performance Training",
     ],
-    classes: ['All', 'Zumba', 'Dance Fitness', 'Aerobics'],
-    survey: ['All'],
-    wallet: ['All', 'Wallet'],
-    campaign: ['All'],
-    offers: ['All', 'Miscellaneous', '3 Months', '6 Months', '12 Months'],
+    classes: ["All", "Zumba", "Dance Fitness", "Aerobics"],
+    survey: ["All"],
+    wallet: ["All", "Wallet"],
+    campaign: ["All"],
+    offers: ["All", "Miscellaneous", "3 Months", "6 Months", "12 Months"],
     events: [
-        'All',
-        'Pongal',
-        'New Year',
-        'Yoga Day',
-        'Slam Day',
-        'Fitness Challenge',
+        "All",
+        "Pongal",
+        "New Year",
+        "Yoga Day",
+        "Slam Day",
+        "Fitness Challenge",
     ],
 };
 
-const FeedbackAnalysisCard = () => {
-    const [feedbackAnalysisData, setFeedbackAnalysisData] = useState([
-        { name: "Positive", value: 0, color: "#00C70A" },
-        { name: "Negative", value: 0, color: "#FF5A5F" },
-        { name: "Neutral", value: 0, color: "#FFAE4C" },
+const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
+    branchId,
+    refreshData,
+    setRefreshData,
+}) => {
+    const [feedbackData, setFeedbackData] = useState([
+        { name: "Positive", value: 0, color: "positive" },
+        { name: "Negative", value: 0, color: "negative" },
+        { name: "Neutral", value: 0, color: "neutral" },
     ]);
     const [totalFeedback, setTotalFeedback] = useState(0);
-    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
+    const [loading, setLoading] = useState<boolean>(false);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
+
     const [serviceFilter, setServiceFilter] = useState("pt_session");
     const [typeFilter, setTypeFilter] = useState("all");
-    const [currentTypeOptions, setCurrentTypeOptions] = useState<string[]>(typeOptionsMap.pt_session);
+    const [, setAnchorEl] = useState<HTMLElement | null>(null);
+    const [typeOptions, setTypeOptions] = useState(typeOptionsMap["pt_session"]);
 
-    const showAlert = useCallback((
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-        setIsAlertVisible(true);
-    }, []);
+    const showAlert = useCallback(
+        (message: string, severity: "error" | "warning" | "info" | "success") => {
+            setAlertMessage(message);
+            setAlertSeverity(severity);
+            setIsAlertVisible(true);
+        },
+        []
+    );
 
     useEffect(() => {
+        if (!branchId) return;
+
         setLoading(true);
+
         const params = new URLSearchParams();
-        params.append('serviceType', serviceFilter);
-        if (typeFilter !== 'all') {
-            params.append('type', typeFilter);
+        params.append("branchId", branchId.toString());
+        params.append("serviceType", serviceFilter);
+        if (typeFilter !== "all") {
+            params.append("type", typeFilter);
         }
 
         apiGet(`${API.GET_SENTIMENT_COUNTS_API}?${params.toString()}`)
-            .then((response) => {
-                if (response?.status?.code === 1000) {
+            .then((res) => {
+                if (res?.status?.code === 1000) {
                     const newData = [
-                        { name: "Positive", value: response.data.positive || 0, color: "#00C70A" },
-                        { name: "Negative", value: response.data.negative || 0, color: "#FF5A5F" },
-                        { name: "Neutral", value: response.data.neutral || 0, color: "#FFAE4C" },
+                        { name: "Positive", value: res.data.positive || 0, color: "positive" },
+                        { name: "Negative", value: res.data.negative || 0, color: "negative" },
+                        { name: "Neutral", value: res.data.neutral || 0, color: "neutral" },
                     ];
-                    setFeedbackAnalysisData(newData);
-                    setTotalFeedback(newData.reduce((sum, item) => sum + item.value, 0));
+                    setFeedbackData(newData);
+                    setTotalFeedback(newData[0].value + newData[1].value + newData[2].value);
                 } else {
                     showAlert(
-                        response?.status?.message || "Failed to load feedback analysis",
+                        res?.status?.message || "Failed to load feedback analysis",
                         "error"
                     );
                 }
@@ -97,33 +111,32 @@ const FeedbackAnalysisCard = () => {
             })
             .finally(() => {
                 setLoading(false);
+                setRefreshData(false);
             });
-    }, [serviceFilter, typeFilter, showAlert]);
+    }, [branchId, serviceFilter, typeFilter, refreshData, showAlert, setRefreshData]);
+
+    const handleServiceChange = (event: SelectChangeEvent<string>) => {
+        const value = event.target.value;
+        setServiceFilter(value);
+        setTypeOptions(typeOptionsMap[value] || ["All"]);
+        setTypeFilter("all");
+    };
+
+    const handleTypeChange = (event: SelectChangeEvent<string>) => {
+        setTypeFilter(event.target.value);
+    };
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
     };
 
-    const handleMenuClose = () => {
-        setAnchorEl(null);
-    };
-
-    const handleFilterChange = (event: SelectChangeEvent<string>) => {
-        const { name, value } = event.target;
-        if (name === 'serviceFilter') {
-            setServiceFilter(value);
-            const newTypeOptions = typeOptionsMap[value] || ['all'];
-            setCurrentTypeOptions(newTypeOptions);
-            setTypeFilter('all');
-        } else if (name === 'typeFilter') {
-            setTypeFilter(value);
-        }
-    };
 
     if (loading) {
         return (
             <Card className="feedback-analysis-card loading">
-                <CircularProgress />
+                <CardContent className="card-content loading-content">
+                    <CircularProgress size={40} />
+                </CardContent>
             </Card>
         );
     }
@@ -147,64 +160,62 @@ const FeedbackAnalysisCard = () => {
                                 Feedback Analysis
                             </Typography>
                         </Box>
-                        <IconButton
-                            size="small"
-                            onClick={handleMenuClick}
-                            className="menu-button"
-                        >
+                        <IconButton size="small" onClick={handleMenuClick}>
                             <MoreVertIcon fontSize="small" />
                         </IconButton>
                     </Box>
-                    <Box className="filter-controls">
-                        <FormControl size="small" className="filter-select">
+
+                    <Box className="filter-section">
+                        <FormControl size="small" className="dropdown-control">
                             <Select
                                 value={serviceFilter}
-                                onChange={handleFilterChange}
-                                name="serviceFilter"
+                                onChange={handleServiceChange}
+                                className="dropdown"
+                                displayEmpty
                             >
-                                <MenuItem value="pt_session">PT Service</MenuItem>
-                                <MenuItem value="classes">Classes</MenuItem>
-                                <MenuItem value="survey">Survey</MenuItem>
-                                <MenuItem value="wallet">Wallet</MenuItem>
-                                <MenuItem value="campaign">Campaign</MenuItem>
-                                <MenuItem value="offers">Offers</MenuItem>
+                                {Object.keys(typeOptionsMap).map((service) => (
+                                    <MuiMenuItem key={service} value={service}>
+                                        {service === 'pt_session' ? 'PT Service' : service.replace(/_/g, " ").split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
+                                    </MuiMenuItem>
+                                ))}
                             </Select>
                         </FormControl>
-                        <FormControl size="small" className="filter-select">
+                        <FormControl size="small" className="dropdown-control">
                             <Select
                                 value={typeFilter}
-                                onChange={handleFilterChange}
-                                name="typeFilter"
-                                disabled={currentTypeOptions.length <= 1}
+                                onChange={handleTypeChange}
+                                className="dropdown"
+                                disabled={typeOptions.length <= 1}
+                                displayEmpty
                             >
-                                {currentTypeOptions.map(option => (
-                                    <MenuItem key={option} value={option.toLowerCase()}>{option}</MenuItem>
+                                {typeOptions.map((type) => (
+                                    <MuiMenuItem key={type} value={type.toLowerCase()}>
+                                        {type.toLowerCase() === 'all' ? 'Type' : type}
+                                    </MuiMenuItem>
                                 ))}
                             </Select>
                         </FormControl>
                     </Box>
-                    <Menu
-                        anchorEl={anchorEl}
-                        open={Boolean(anchorEl)}
-                        onClose={handleMenuClose}
-                    >
-                        <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
-                    </Menu>
+
                     <Box className="analysis-content">
-                        {feedbackAnalysisData.map((item) => (
+                        {feedbackData.map((item) => (
                             <Box key={item.name} className="feedback-item">
                                 <Box className="item-header">
-                                    <Typography variant="body2" className="item-name">{item.name}</Typography>
-                                    <Typography variant="body2" className="item-value">{item.value}</Typography>
+                                    <Typography className="item-name">{item.name}</Typography>
+                                    <Typography className="item-value">{item.value}</Typography>
                                 </Box>
                                 <Box className="progress-bar-container">
-                                    <Box
-                                        className="progress-bar-fill"
-                                        style={{
-                                            width: `${totalFeedback > 0 ? (item.value / totalFeedback) * 100 : 0}%`
-                                        }}
-                                        data-color={item.color.toLowerCase().replace('#', '')}
-                                    />
+                                    <Box className="progress-bar-track">
+                                        <Box
+                                            className={`progress-bar-fill ${item.color}`}
+                                            sx={{
+                                                width:
+                                                    totalFeedback > 0
+                                                        ? `${(item.value / totalFeedback) * 100}%`
+                                                        : "0%",
+                                            }}
+                                        />
+                                    </Box>
                                 </Box>
                             </Box>
                         ))}

@@ -32,6 +32,12 @@ interface RatingCategoryData {
     Sentiment: number;
 }
 
+interface RatingsByCategoryCardProps {
+    branchId: number | null;
+    refreshData: boolean;
+    setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 const categoryColors = {
     Service: '#7086FD',
     Employee: '#6FD195',
@@ -45,13 +51,18 @@ const fallbackData: RatingCategoryData[] = [
     { name: 'Events', Service: 0, Employee: 0, Sentiment: 0 },
 ];
 
-const RatingsByCategoryCard = () => {
+const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
+    branchId,
+    refreshData,
+    setRefreshData,
+}) => {
     const [ratingsByCategoryData, setRatingsByCategoryData] = useState<RatingCategoryData[]>(fallbackData);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
     const [alertMessage, setAlertMessage] = useState<string>("");
     const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
+
     const showAlert = useCallback((
         message: string,
         severity: "error" | "warning" | "info" | "success"
@@ -61,10 +72,13 @@ const RatingsByCategoryCard = () => {
         setAlertSeverity(severity);
     }, []);
 
-    useEffect(() => {
-        setLoading(true);
+    const fetchRatingsData = useCallback(() => {
+        if (!branchId) return;
 
-        apiGet(API.GET_CATEGORY_WISE_RATINGS_API)
+        setLoading(true);
+        const params = new URLSearchParams({ branchId: branchId.toString() });
+
+        apiGet(`${API.GET_CATEGORY_WISE_RATINGS_API}?${params}`)
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     const data = Array.isArray(response.data)
@@ -89,8 +103,13 @@ const RatingsByCategoryCard = () => {
             })
             .finally(() => {
                 setLoading(false);
+                setRefreshData(false); 
             });
-    }, [showAlert]);
+    }, [branchId, showAlert, setRefreshData]);
+
+    useEffect(() => {
+        fetchRatingsData();
+    }, [fetchRatingsData, refreshData]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);

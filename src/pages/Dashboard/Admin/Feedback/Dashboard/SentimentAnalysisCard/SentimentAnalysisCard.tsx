@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
     Box,
     Typography,
@@ -33,6 +33,12 @@ interface SentimentMetric {
     fullMark: number;
 }
 
+interface SentimentAnalysisCardProps {
+    branchId: number | null; 
+    refreshData: boolean;
+    setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 const CustomLabel = (props: any) => {
     const { x, y, value } = props;
     return (
@@ -52,35 +58,26 @@ const CustomLabel = (props: any) => {
 const CustomTick = (props: any) => {
     const { payload, x, y } = props;
 
-    let adjustedX = x;
-    let adjustedY = y;
-    let textAnchor = "middle";
-
-    if (payload.value === "Overall Satisfaction") {
-        adjustedY = y - 10;
-    } else if (payload.value === "Likelihood to Recommend") {
-        adjustedY = y + 10;
-    } else if (payload.value === "Perceived Value") {
-        adjustedY = y + 10;
-    }
-
     return (
         <text
-            x={adjustedX}
-            y={adjustedY}
-            textAnchor={textAnchor}
+            x={x}
+            y={y}
+            textAnchor="middle"
             fill="#000000B2"
             fontSize="12"
         >
-            <tspan x={adjustedX} dy="0.3em">
+            <tspan x={x} dy="0.3em">
                 {payload.value}
             </tspan>
         </text>
     );
 };
 
-
-const SentimentAnalysisCard = () => {
+const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
+    branchId,
+    refreshData,
+    setRefreshData,
+}) => {
     const [sentimentData, setSentimentData] = useState<SentimentMetric[]>([
         { subject: "Overall Satisfaction", value: 0, fullMark: 5 },
         { subject: "Likelihood to Recommend", value: 0, fullMark: 5 },
@@ -96,13 +93,27 @@ const SentimentAnalysisCard = () => {
     const [serviceFilter, setServiceFilter] = useState("pt_service");
     const [typeFilter, setTypeFilter] = useState("type");
 
-    useEffect(() => {
+    const showAlert = useCallback((
+        message: string,
+        severity: "error" | "warning" | "info" | "success"
+    ) => {
+        setIsAlertVisible(true);
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+    }, []);
+
+    const fetchSentimentData = useCallback(() => {
+        if (!branchId) return;
+
         setLoading(true);
+        const params = new URLSearchParams({
+            branchId: branchId.toString(),
+            service: serviceFilter,
+            type: typeFilter,
+        });
 
-        apiGet(API.GET_SENTIMENT_ANALYSIS_API)
+        apiGet(`${API.GET_SENTIMENT_ANALYSIS_API}?${params}`)
             .then((response) => {
-                console.log("Sentiment Analysis API Response:", response);
-
                 if (response?.status?.code === 1000) {
                     const metrics = response.data.metrics || [
                         { subject: "Overall Satisfaction", value: 0, fullMark: 5 },
@@ -117,15 +128,18 @@ const SentimentAnalysisCard = () => {
                     );
                 }
             })
-            .catch((error) => {
-                console.error("Error fetching sentiment analysis:", error);
+            .catch(() => {
                 showAlert("Failed to fetch sentiment analysis data", "error");
             })
             .finally(() => {
                 setLoading(false);
+                setRefreshData(false); 
             });
-    }, []);
+    }, [branchId, serviceFilter, typeFilter, showAlert, setRefreshData]);
 
+    useEffect(() => {
+        fetchSentimentData();
+    }, [fetchSentimentData, refreshData]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -144,19 +158,12 @@ const SentimentAnalysisCard = () => {
         }
     };
 
-    const showAlert = (
-        message: string,
-        severity: "error" | "warning" | "info" | "success"
-    ) => {
-        setIsAlertVisible(true);
-        setAlertMessage(message);
-        setAlertSeverity(severity);
-    };
-
     if (loading) {
         return (
             <Card className="sentiment-analysis-card loading">
-                <CircularProgress size={40} />
+                <CardContent>
+                    <CircularProgress size={40} />
+                </CardContent>
             </Card>
         );
     }
@@ -263,11 +270,10 @@ const SentimentAnalysisCard = () => {
                             </ResponsiveContainer>
                         </Box>
                     </Box>
-
                     <Box className="bottom-legend">
                         <Box className="legend-dot" />
                         <Typography variant="caption">
-                            Sentiment metrics based on ⭐Rating
+                            Sentiment metrics based on ⭐ Rating
                         </Typography>
                     </Box>
                 </CardContent>

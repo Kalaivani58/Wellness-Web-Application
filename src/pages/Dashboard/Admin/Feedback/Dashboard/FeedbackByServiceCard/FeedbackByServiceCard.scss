@@ -22,6 +22,7 @@
   .card-content {
     padding: 1rem;
     @include flexBox($direction: column);
+   
   }
 
   .card-header {
@@ -112,6 +113,7 @@
       font-size: 0.9rem;
       color: #6b7280;
       font-weight: 500;
+      margin-top: 1rem;
     }
 
     .service-bar-container {
@@ -120,11 +122,13 @@
         border-radius: 0.5rem;
         position: relative;
         overflow: hidden;
+         margin-top: 1rem;
 
         .service-bar-fill {
           height: 100%;
           border-radius: 0.5rem;
           transition: width 0.3s ease;
+          
         }
 
         .service-value {
@@ -135,6 +139,7 @@
           font-size: 0.85rem;
           font-weight: 600;
           color: #111827;
+          
         }
       }
     }
@@ -144,6 +149,7 @@
       font-weight: 500;
       color: #6b7280;
       text-align: right;
+       margin-top: 1rem;
     }
   }
 }
