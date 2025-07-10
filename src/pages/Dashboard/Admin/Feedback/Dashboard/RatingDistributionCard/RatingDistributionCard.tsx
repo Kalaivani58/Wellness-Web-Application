@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import StarIcon from "@mui/icons-material/Star";
-import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip, Text } from "recharts";
+import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip } from "recharts";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./RatingDistributionCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -32,7 +32,7 @@ interface RatingDistributionCardProps {
     setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const COLORS = ["#00C70A", "#3A86FF", "#FFAE4C", "#A162E8"]; 
+const COLORS = ["#00C70A", "#3A86FF", "#FFAE4C", "#A162E8", "#FF5A5F", "#6c757d"];
 
 const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
     branchId,
@@ -45,13 +45,22 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [totalResponses, setTotalResponses] = useState<number>(0);
 
+    const formatLabel = useCallback((label: string): string => {
+        return label
+            .replace(/_/g, ' ')
+            .replace(/([a-z])([A-Z])/g, '$1 $2')
+            .split(' (')[0]
+            .trim()
+            .replace(/\b\w/g, s => s.toUpperCase());
+    }, []);
+
     const fetchRatingDistribution = useCallback(() => {
         if (branchId === null || branchId === undefined || branchId <= 0) {
-            console.warn("Invalid branchId, skipping fetchRatingDistribution:", branchId);
             setLoading(false);
             setRatingData([]);
             setTotalResponses(0);
-            setError("Please select a valid branch to view rating distribution.");
+            setRefreshData(false);
+            setError(null);
             return;
         }
 
@@ -63,33 +72,31 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     const apiData = response.data || {};
-                    const total = Object.values(apiData).reduce((sum: number, val: any) => sum + val, 0);
+                    const total = Object.values(apiData).reduce((sum: number, val: any) => sum + Number(val), 0);
                     setTotalResponses(total);
 
-                  
-                    const transformedData: RatingData[] = [
-                        { name: "PT Session", value: apiData.pt_session || 0, color: COLORS[0] },
-                        { name: "Classes", value: apiData.classes || 0, color: COLORS[1] },
-                        { name: "Events", value: apiData.events || 0, color: COLORS[2] },
-                        { name: "Competition", value: apiData.competition || 0, color: COLORS[3] },
-                    ].map(item => ({
-                        ...item,
-                        percentage: total > 0 ? Math.round((item.value / total) * 100) : 0
-                    }));
+                    const transformedData: RatingData[] = Object.entries(apiData)
+                        .map(([key, value], index) => ({
+                            name: formatLabel(key),
+                            value: Number(value),
+                            color: COLORS[index % COLORS.length],
+                            percentage: total > 0 ? Math.round((Number(value) / total) * 100) : 0,
+                        }))
+                        .sort((a, b) => b.value - a.value);
 
                     setRatingData(transformedData);
                 } else {
-                    throw new Error(response?.status?.message || "Failed to load rating distribution");
+                    throw new Error(response?.status?.message || "Failed to load data");
                 }
             })
             .catch((err) => {
-                setError(err instanceof Error ? err.message : "Failed to fetch rating distribution");
+                setError(err.message || "Failed to fetch rating distribution");
             })
             .finally(() => {
                 setLoading(false);
                 setRefreshData(false);
             });
-    }, [branchId, setRefreshData]);
+    }, [branchId, setRefreshData, formatLabel]);
 
     useEffect(() => {
         fetchRatingDistribution();
@@ -109,36 +116,112 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
     };
 
     const CustomTooltip = ({ active, payload }: any) => {
-        if (active && payload && payload.length) {
+        if (active && payload?.length) {
             const data = payload[0].payload;
             return (
-                <div className="custom-tooltip">
+                <Box className="custom-tooltip">
                     <p><strong>{data.name}</strong></p>
                     <p>Count: {data.value}</p>
                     <p>{data.percentage}% of total</p>
-                </div>
+                </Box>
             );
         }
         return null;
+    };
+
+    const renderCustomizedLabel = ({
+        cx,
+        cy,
+        midAngle,
+        innerRadius,
+        outerRadius,
+        percent,
+    }: any) => {
+        const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+        const x = cx + radius * Math.cos(-midAngle * Math.PI / 180);
+        const y = cy + radius * Math.sin(-midAngle * Math.PI / 180);
+
+        return (
+            <text
+                x={x}
+                y={y}
+                fill="white"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={12}
+                fontWeight="bold"
+            >
+                {`${(percent * 100).toFixed(0)}%`}
+            </text>
+        );
+    };
+
+    const renderCenterText = () => {
+        return (
+            <text
+                x="50%"
+                y="50%"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill="#666"
+                fontSize={14}
+                fontWeight={500}
+            >
+                Service Types
+            </text>
+        );
+    };
+
+    const renderEmptyChart = () => {
+        const emptyData = ratingData.length > 0
+            ? ratingData.map(item => ({ ...item, value: 1 }))
+            : [{ name: "No Data", value: 1, color: "#f5f5f5" }];
+
+        return (
+            <PieChart>
+                <Pie
+                    data={emptyData}
+                    dataKey="value"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={80}
+                    outerRadius={110}
+                    paddingAngle={2}
+                    cornerRadius={8}
+                    labelLine={false}
+                >
+                    {emptyData.map((_entry, index) => (
+                        <Cell
+                            key={`empty-cell-${index}`}
+                            fill="#f5f5f5"
+                            stroke="#fff"
+                            strokeWidth={1}
+                        />
+                    ))}
+                </Pie>
+                {renderCenterText()}
+            </PieChart>
+        );
     };
 
     if (loading) {
         return (
             <Card className="rating-distribution-card loading">
                 <CardContent className="loader-wrapper">
-                    <CircularProgress size={24} className="loading-spinner" />
-                    <Typography variant="body2" className="loading-text">Loading rating data...</Typography>
+                    <CircularProgress size={40} />
+                   
                 </CardContent>
             </Card>
         );
     }
 
+
     if (error) {
         return (
             <Card className="rating-distribution-card error">
                 <CardContent className="no-data-message">
-                    <Typography color="error" className="no-data-text">{error}</Typography>
-                    <Button onClick={fetchRatingDistribution} className="retry-button">Retry</Button>
+                    <Typography color="error">{error}</Typography>
+                   
                 </CardContent>
             </Card>
         );
@@ -187,74 +270,62 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
                             onClose={handleMenuClose}
                             className="card-menu"
                         >
-                            <MenuItem onClick={handleRefresh} className="menu-item">Refresh Data</MenuItem>
-                            <MenuItem onClick={handleMenuClose} className="menu-item">View Details</MenuItem>
+                            <MenuItem onClick={handleRefresh}>Refresh Data</MenuItem>
+                            <MenuItem onClick={handleMenuClose}>View Details</MenuItem>
                         </Menu>
                     </Box>
 
                     <Box className="distribution-content">
                         <Box className="chart-container">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <PieChart>
-                                    {ratingData.length > 0 && (
+                            <ResponsiveContainer width="100%" height={240}>
+                                {totalResponses > 0 ? (
+                                    <PieChart>
                                         <Pie
-                                            data={ratingData}
+                                            data={ratingData.filter(item => item.value > 0)}
                                             dataKey="value"
                                             cx="50%"
                                             cy="50%"
-                                            innerRadius={60}
-                                            outerRadius={90}
+                                            innerRadius={80}
+                                            outerRadius={110}
                                             paddingAngle={2}
-                                            cornerRadius={8} 
+                                            cornerRadius={8}
+                                            label={renderCustomizedLabel}
                                             labelLine={false}
+                                            startAngle={90}
+                                            endAngle={-270}
                                         >
                                             {ratingData.map((entry, index) => (
                                                 <Cell
                                                     key={`cell-${index}`}
-                                                    fill={entry.value > 0 ? entry.color : '#e0e0e0'}
+                                                    fill={entry.color}
                                                     stroke="#fff"
+                                                    strokeWidth={1}
                                                 />
                                             ))}
                                         </Pie>
-                                    )}
-                                    <Text
-                                        x="50%"
-                                        y="50%"
-                                        textAnchor="middle"
-                                        dominantBaseline="middle"
-                                        className="chart-center-text"
-                                    >
-                                        Service Type
-                                    </Text>
-                                    <RechartsTooltip content={<CustomTooltip />} />
-                                </PieChart>
+                                        {renderCenterText()}
+                                        <RechartsTooltip content={<CustomTooltip />} />
+                                    </PieChart>
+                                ) : (
+                                    renderEmptyChart()
+                                )}
                             </ResponsiveContainer>
                         </Box>
-                        
-                        {ratingData.length > 0 ? (
-                            <Box className="distribution-legend">
-                                {ratingData.map((entry, index) => (
-                                    <Box key={`legend-${index}`} className="legend-item">
-                                        <Box 
-                                            className="legend-dot" 
-                                            style={{ 
-                                                backgroundColor: entry.value > 0 ? entry.color : '#e0e0e0',
-                                                opacity: entry.value > 0 ? 1 : 0.5
-                                            }}
-                                        />
-                                        <Typography variant="caption" className="legend-text">
-                                            {entry.name} ({entry.value})
-                                        </Typography>
-                                    </Box>
-                                ))}
-                            </Box>
-                        ) : (
-                            <Box className="no-data-message-legend-area">
-                                <Typography variant="body2" className="no-data-text">
-                                    No detailed rating data.
-                                </Typography>
-                            </Box>
-                        )}
+
+                        {/* Manual Legend Rendering */}
+                        <Box className="distribution-legend">
+                            {ratingData.map((entry, index) => (
+                                <Box key={`legend-${index}`} className="legend-item">
+                                    <Box
+                                        className="legend-dot"
+                                        style={{ backgroundColor: entry.color }}
+                                    />
+                                    <Typography variant="caption" className="legend-text">
+                                        {entry.name} ({entry.value})
+                                    </Typography>
+                                </Box>
+                            ))}
+                        </Box>
                     </Box>
                 </CardContent>
             </Card>

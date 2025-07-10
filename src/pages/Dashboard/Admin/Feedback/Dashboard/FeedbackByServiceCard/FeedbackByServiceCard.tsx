@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import BarChartIcon from "@mui/icons-material/BarChart";
+
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackByServiceCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -27,21 +28,22 @@ interface FeedbackByServiceCardProps {
 const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
     branchId,
     refreshData,
-   
 }) => {
-    const defaultServices = [
-        { serviceType: "pt_session", name: "PT Session" },
-        { serviceType: "classes", name: "Classes" },
-        { serviceType: "events", name: "Events" },
-        { serviceType: "competition", name: "Competition" },
-    ];
 
     const colorsMap: Record<string, { color: string; lightColor: string }> = {
         pt_session: { color: "#FF5A5F", lightColor: "#FF5A5F4D" },
         classes: { color: "#00C70A", lightColor: "#00C70A4D" },
         events: { color: "#3A86FF", lightColor: "#3A86FF4D" },
         competition: { color: "#FFAE4C", lightColor: "#FFAE4C4D" },
+        offers: { color: "#9C27B0", lightColor: "#9C27B04D" },
     };
+
+
+    const generateRandomColor = (): string =>
+        "#" + Math.floor(Math.random() * 16777215).toString(16);
+
+
+  const generateLightColor = (baseColor: string): string => `${baseColor}4D`;
 
     const [feedbackByServiceData, setFeedbackByServiceData] = useState<
         { name: string; value: number; total: number; color: string; lightColor: string }[]
@@ -64,18 +66,7 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
 
     const fetchFeedbackByService = () => {
         if (!branchId) {
-           
-            const fallbackData = defaultServices.map((service) => {
-                const colors = colorsMap[service.serviceType];
-                return {
-                    name: service.name,
-                    value: 0,
-                    total: 0,
-                    color: colors.color,
-                    lightColor: colors.lightColor,
-                };
-            });
-            setFeedbackByServiceData(fallbackData);
+            setFeedbackByServiceData([]);
             return;
         }
 
@@ -85,18 +76,25 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
             .then((response) => {
                 if (response?.status?.code === 1000) {
                     const apiData = response.data || [];
-                    const mergedData = defaultServices.map((service) => {
-                        const apiService = apiData.find(
-                            (item: any) => item.serviceType === service.serviceType
-                        );
-                        const totalRequested = apiService?.totalRequested || 0;
-                        const totalReceived = apiService?.totalReceived || 0;
-                        const colors = colorsMap[service.serviceType];
+
+                    const mergedData = apiData.map((service: any) => {
+                   
+                        let colors = colorsMap[service.serviceType];
+
+                  
+                        if (!colors) {
+                            const randomColor = generateRandomColor();
+                            colors = {
+                                color: randomColor,
+                                lightColor: generateLightColor(randomColor),
+                            };
+                            colorsMap[service.serviceType] = colors; 
+                        }
 
                         return {
-                            name: service.name,
-                            value: totalReceived,
-                            total: totalRequested,
+                            name: service.serviceType.replace(/_/g, " ").toUpperCase(),
+                            value: service.totalReceived || 0,
+                            total: service.totalRequested || 0,
                             color: colors.color,
                             lightColor: colors.lightColor,
                         };
@@ -120,7 +118,7 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
 
     useEffect(() => {
         fetchFeedbackByService();
-    }, [branchId, refreshData]); 
+    }, [branchId, refreshData]);
 
     const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -225,9 +223,7 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
                                             </Typography>
                                         </Box>
                                     </Box>
-                                    <Typography className="service-total">
-                                        {item.total}
-                                    </Typography>
+                                    <Typography className="service-total">{item.total}</Typography>
                                 </Box>
                             );
                         })}
