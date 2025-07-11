@@ -11,6 +11,7 @@ import {
     MenuItem as MuiMenuItem,
 } from "@mui/material";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
+import dayjs from 'dayjs';
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -38,10 +39,11 @@ interface SentimentCountsResponse {
     positive?: number;
     negative?: number;
     neutral?: number;
+    total?: number;
 }
 
-const toSnakeCase = (str: string) =>
-    str.replace(/\s+/g, "_").replace(/&/g, "and").toLowerCase();
+// const toSnakeCase = (str: string) =>
+//     str.replace(/\s+/g, "_").replace(/&/g, "and").toLowerCase();
 
 const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
     branchId,
@@ -61,8 +63,8 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
 
     const [allServicesData, setAllServicesData] = useState<ServiceCategory[]>([]);
     const [availableCategories, setAvailableCategories] = useState<{ id: number; name: string }[]>([]);
-    const [serviceFilter, setServiceFilter] = useState("");
-    const [typeFilter, setTypeFilter] = useState("all");
+    const [serviceFilterId, setServiceFilterId] = useState<number | ''>('');
+    const [categoryFilterId, setCategoryFilterId] = useState<number | 'all'>('all');
 
     const showAlert = useCallback((message: string, severity: "error" | "warning" | "info" | "success") => {
         setIsAlertVisible(true);
@@ -73,9 +75,9 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
     const fetchServicesWithCategories = useCallback(() => {
         if (!branchId) {
             setAllServicesData([]);
-            setServiceFilter("");
+            setServiceFilterId('');
             setAvailableCategories([]);
-            setTypeFilter("all");
+            setCategoryFilterId('all');
             return;
         }
 
@@ -85,28 +87,28 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                 if (response?.status?.code === 1000 && Array.isArray(response.data)) {
                     setAllServicesData(response.data);
                     if (response.data.length > 0) {
-                        const defaultService = response.data[0].name;
-                        setServiceFilter(defaultService);
+                        const defaultServiceId = response.data[0].id;
+                        setServiceFilterId(defaultServiceId);
                         setAvailableCategories(response.data[0].categories || []);
                     } else {
-                        setServiceFilter("");
+                        setServiceFilterId('');
                         setAvailableCategories([]);
                     }
                 } else {
                     showAlert(response?.status?.message || "Failed to load service types", "error");
                     setAllServicesData([]);
-                    setServiceFilter("");
+                    setServiceFilterId('');
                     setAvailableCategories([]);
                 }
-                setTypeFilter("all");
+                setCategoryFilterId('all');
             })
             .catch((error) => {
                 console.error("Error fetching service types:", error);
                 showAlert("Error fetching service types", "error");
                 setAllServicesData([]);
-                setServiceFilter("");
+                setServiceFilterId('');
                 setAvailableCategories([]);
-                setTypeFilter("all");
+                setCategoryFilterId('all');
             })
             .finally(() => {
                 setLoading(false);
@@ -114,7 +116,7 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
     }, [branchId, showAlert]);
 
     const fetchFeedbackData = useCallback(() => {
-        if (!branchId || !serviceFilter || allServicesData.length === 0) {
+        if (!branchId || !serviceFilterId) {
             setFeedbackData([
                 { name: "Positive", value: 0, color: "positive" },
                 { name: "Negative", value: 0, color: "negative" },
@@ -126,16 +128,19 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
 
         setLoading(true);
 
-        const params: Record<string, string> = {
+        const params = new URLSearchParams({
             branchId: branchId.toString(),
-            serviceType: toSnakeCase(serviceFilter),
-        };
+            serviceTypeId: serviceFilterId.toString(),
+            month: (dayjs().month() + 1).toString(),
+        });
 
-        if (typeFilter !== "all") {
-            params.type = toSnakeCase(typeFilter);
+        if (categoryFilterId !== 'all') {
+            params.append('serviceCategoryIds', categoryFilterId.toString());
         }
 
-        apiGet(API.GET_SENTIMENT_COUNTS_API, params)
+        const url = `${API.GET_SENTIMENT_COUNTS_API}?${params.toString()}`;
+
+        apiGet(url)
             .then((response) => {
                 if (response?.status?.code === 1000 && response.data) {
                     const data = response.data as SentimentCountsResponse;
@@ -145,7 +150,7 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                         { name: "Neutral", value: data.neutral || 0, color: "neutral" },
                     ];
                     setFeedbackData(updatedFeedback);
-                    setTotalFeedback(updatedFeedback.reduce((sum, item) => sum + item.value, 0));
+                    setTotalFeedback(data.total || 0);
                 } else {
                     showAlert(response?.status?.message || "No feedback data available", "warning");
                     setFeedbackData([
@@ -170,31 +175,31 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                 setLoading(false);
                 setRefreshData(false);
             });
-    }, [branchId, serviceFilter, typeFilter, allServicesData, showAlert, setRefreshData]);
+    }, [branchId, serviceFilterId, categoryFilterId, showAlert, setRefreshData]);
 
     useEffect(() => {
         fetchServicesWithCategories();
     }, [branchId, fetchServicesWithCategories]);
 
     useEffect(() => {
-        if (serviceFilter || (branchId && allServicesData.length > 0 && serviceFilter === "")) {
+        if (serviceFilterId) {
             fetchFeedbackData();
         }
-    }, [serviceFilter, typeFilter, refreshData, fetchFeedbackData, branchId, allServicesData.length]);
+    }, [serviceFilterId, categoryFilterId, refreshData, fetchFeedbackData]);
 
-    const handleServiceChange = (event: SelectChangeEvent<string>) => {
-        const selectedServiceName = event.target.value;
-        setServiceFilter(selectedServiceName);
-        const matchedService = allServicesData.find((s) => s.name === selectedServiceName);
+    const handleServiceChange = (event: SelectChangeEvent<number | ''>) => {
+        const selectedServiceId = event.target.value as number | '';
+        setServiceFilterId(selectedServiceId);
+        const matchedService = allServicesData.find((s) => s.id === selectedServiceId);
         setAvailableCategories(matchedService?.categories || []);
-        setTypeFilter("all");
+        setCategoryFilterId("all");
     };
 
-    const handleTypeChange = (event: SelectChangeEvent<string>) => {
-        setTypeFilter(event.target.value);
+    const handleCategoryChange = (event: SelectChangeEvent<number | 'all'>) => {
+        setCategoryFilterId(event.target.value as number | 'all');
     };
 
-    if (loading && allServicesData.length === 0 && !serviceFilter) {
+    if (loading && allServicesData.length === 0 && !serviceFilterId) {
         return (
             <Card className="feedback-analysis-card loading">
                 <CardContent>
@@ -227,7 +232,7 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                     <Box className="filter-section">
                         <FormControl size="small" className="dropdown-control">
                             <Select
-                                value={serviceFilter}
+                                value={serviceFilterId}
                                 onChange={handleServiceChange}
                                 displayEmpty
                                 disabled={allServicesData.length === 0}
@@ -236,7 +241,7 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                                     Select Service
                                 </MuiMenuItem>
                                 {allServicesData.map((service) => (
-                                    <MuiMenuItem key={service.id} value={service.name}>
+                                    <MuiMenuItem key={service.id} value={service.id}>
                                         {service.name}
                                     </MuiMenuItem>
                                 ))}
@@ -244,14 +249,14 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                         </FormControl>
                         <FormControl size="small" className="dropdown-control">
                             <Select
-                                value={typeFilter}
-                                onChange={handleTypeChange}
-                                disabled={!serviceFilter || availableCategories.length === 0}
+                                value={categoryFilterId}
+                                onChange={handleCategoryChange}
+                                disabled={!serviceFilterId || availableCategories.length === 0}
                                 displayEmpty
                             >
-                                <MuiMenuItem value="all">All Categories</MuiMenuItem>
+                                <MuiMenuItem value="all">All</MuiMenuItem>
                                 {availableCategories.map((category) => (
-                                    <MuiMenuItem key={category.id} value={category.name}>
+                                    <MuiMenuItem key={category.id} value={category.id}>
                                         {category.name}
                                     </MuiMenuItem>
                                 ))}
