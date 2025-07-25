@@ -1,0 +1,218 @@
+.lost-customer-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.lost-customer-wrapper .blue-line-indicator {
+  position: absolute;
+  top: 0.5rem;
+  left: -0.25rem;
+  width: 0.25rem;
+  height: 1.75rem;
+  background: linear-gradient(180deg, #007bff 0%, #007bff 50%, #007bff 100%);
+  border-radius: 0.125rem;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.lost-customer-wrapper .blue-line-indicator .message-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.1rem;
+  transform: translateY(-50%);
+  z-index: 1000;
+  width: -moz-fit-content;
+  width: fit-content;
+  color: #ffffff;
+  font-size: 1rem;
+  background-color: #007bff;
+  border-radius: 10%;
+  padding: 0.375rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+}
+
+.lost-customer-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+.lost-customer-card.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lost-customer-card .card-content {
+  padding: 1rem;
+  height: 100%;
+}
+.lost-customer-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.0625rem;
+}
+.lost-customer-card .card-header .title-container {
+  display: flex;
+  align-items: center;
+}
+.lost-customer-card .card-header .title-container .title-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  background-color: #ffffff;
+  border-radius: 0.375rem;
+  margin-right: 0.5rem;
+  border: 0.001rem solid #bfbfbf;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+.lost-customer-card .card-header .title-container .title-icon-wrapper .title-icon {
+  width: 100%;
+  height: 100%;
+}
+.lost-customer-card .card-header .title-container .card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #333;
+  padding-left: 0.4375rem;
+}
+.lost-customer-card .card-header .card-controls {
+  display: flex;
+  align-items: center;
+}
+.lost-customer-card .card-header .card-controls .toggle-group {
+  margin-right: 0.0625rem;
+  height: 1.4375rem;
+  border-radius: 1.4375rem;
+  background-color: #d9d9d9;
+  padding: 0.2rem;
+}
+.lost-customer-card .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped {
+  border: none;
+}
+.lost-customer-card .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped:not(:first-of-type) {
+  margin-left: 0.125rem;
+}
+.lost-customer-card .card-header .card-controls .toggle-group .MuiToggleButton-root {
+  font-size: 0.9375rem;
+  min-width: 1.4375rem;
+  height: 1.4375rem;
+  border-radius: 50%;
+  padding: 0;
+  color: black;
+  background-color: transparent;
+}
+.lost-customer-card .card-header .card-controls .toggle-group .MuiToggleButton-root.Mui-selected {
+  background-color: #2a25ff;
+  color: #ffffff;
+  font-weight: 600;
+}
+.lost-customer-card .card-header .card-controls .menu-button {
+  padding: 0.25rem;
+}
+.lost-customer-card .main-metrics {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.lost-customer-card .main-metrics .total-label {
+  font-size: 0.875rem;
+  color: #666;
+  font-weight: 500;
+}
+.lost-customer-card .main-metrics .total-label .total-value {
+  font-weight: 600;
+  color: #171e2e;
+  margin-left: 0.25rem;
+}
+.lost-customer-card .data-visualization {
+  height: calc(100% - 5rem);
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  gap: 1rem;
+}
+.lost-customer-card .data-visualization .metrics-card {
+  width: 7.71rem;
+  height: -moz-fit-content;
+  height: fit-content;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  z-index: 3;
+  margin-left: auto;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content {
+  padding: 0.75rem !important;
+  text-align: center;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content .metric-item {
+  margin-bottom: 0.5rem;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content .metric-item:last-child {
+  margin-bottom: 0;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content .metric-item .metric-label {
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 0.125rem;
+  text-align: center;
+  font-weight: 600;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content .metric-item .metric-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  font-weight: 600;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content .metric-item .ageing-value {
+  color: #00b109;
+}
+.lost-customer-card .data-visualization .metrics-card .metrics-content .metric-item .revenue-value {
+  color: #dc2626;
+}
+.lost-customer-card .data-visualization .recharts-graph-container {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  font-size: 0.625rem;
+}
+.lost-customer-card .data-visualization .recharts-graph-container .recharts-cartesian-axis-tick-value {
+  font-size: 0.625rem;
+  fill: #666;
+}
+.lost-customer-card .data-visualization .recharts-graph-container .recharts-label {
+  font-size: 0.625rem;
+  fill: #666;
+}
+.lost-customer-card .data-visualization .recharts-graph-container .recharts-cartesian-grid-horizontal line {
+  stroke: #e0e0e0;
+  stroke-width: 1px;
+}
+.lost-customer-card .data-visualization .recharts-graph-container .recharts-tooltip-wrapper .custom-tooltip {
+  background-color: white;
+  border: 1px solid #f0f0f0;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+}
+.lost-customer-card .data-visualization .recharts-graph-container .recharts-tooltip-wrapper .custom-tooltip .label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #333;
+}
+.lost-customer-card .data-visualization .recharts-graph-container .recharts-tooltip-wrapper .custom-tooltip .value-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #FF5A5F;
+}/*# sourceMappingURL=LostCustomerCard.css.map */

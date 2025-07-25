@@ -9,15 +9,16 @@ import {
     MenuItem,
     CircularProgress,
     Tooltip,
-    Button,
+ 
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import StarIcon from "@mui/icons-material/Star";
+
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip } from "recharts";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./RatingDistributionCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import distribution from'../../../../../../../src/assets/media/gif/distribution.gif'
 
 interface RatingData {
     name: string;
@@ -242,12 +243,14 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
                         <Box className="card-title">
                             <Tooltip title="Rating distribution by service type">
                                 <Box className="icon-container">
-                                    <StarIcon className="title-icon" />
-                                </Box>
-                            </Tooltip>
-                            <Typography variant="subtitle1" className="title-text">
-                                Rating Distribution
+                                <img src={distribution} alt="distributionIcon" className="distribution-icon" />
+                            </Box>
+                             </Tooltip>
+                            <Typography className="card-title" variant="subtitle1">
+                              Rating Distribution
                             </Typography>
+                           
+                          
                             {totalResponses > 0 && (
                                 <Typography variant="caption" className="total-responses">
                                     ({totalResponses} total responses)
@@ -312,7 +315,7 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
                             </ResponsiveContainer>
                         </Box>
 
-                        {/* Manual Legend Rendering */}
+                       
                         <Box className="distribution-legend">
                             {ratingData.map((entry, index) => (
                                 <Box key={`legend-${index}`} className="legend-item">

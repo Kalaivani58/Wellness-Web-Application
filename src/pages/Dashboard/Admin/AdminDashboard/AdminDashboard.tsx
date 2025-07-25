@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday, People, Window } from "@mui/icons-material";
+import { Settings, CalendarToday, People, Window, LocalOffer } from "@mui/icons-material";
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import "./AdminDashboard.scss";
@@ -23,7 +23,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const location = useLocation();
 
   const handleProfileClick = () => {
-    console.log("Profile clicked"); //as part of testing, the value is logged.
+    console.log("Profile clicked");
   };
 
   const handleSidebarToggle = () => {
@@ -37,34 +37,49 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       onClick: () => {setActiveContent(ActiveContent.ADMIN_DASHBOARD); navigate("dashboard")},
     },
     {
-      label: "Member Management",
-      icon: <CalendarToday />,
-      onClick: () => setActiveContent(ActiveContent.MY_SCHEDULE),
+      label: "Members",
+      icon: <People />,
       subItems: [
         {
-          label: "Pre-Payment Management",
-          onClick: () => navigate("pre-payment-management"),
+          label: "Pre-Payment Members",
+          onClick: () => {
+            setActiveContent(ActiveContent.PRE_PAYMENT_MEMBERS);
+            navigate("pre-payment-management");
+          },
         },
         {
-          label: "Post-Payment Management",
-          onClick: () => navigate("post-payment-management"),
+          label: "Post-Payment Members",
+          onClick: () => {
+            setActiveContent(ActiveContent.POST_PAYMENT_MEMBERS);
+            navigate("post-payment-management");
+          },
         },
         {
-          label: "Lost Leads Management",
-          onClick: () => navigate("lost-leads"),
+          label: "Lost Leads",
+          onClick: () => {
+            setActiveContent(ActiveContent.LOST_LEADS);
+            navigate("lost-leads");
+          },
         },
       ],
     },
     {
+      label: "Offers",
+      icon: <LocalOffer />,
+      onClick: () => {
+        setActiveContent(ActiveContent.OFFERS_MANAGEMENT);
+        navigate("offers/offers-management");
+      },
+    },
+    {
       label: "Feedback",
-      icon: <People />,
-      onClick: () => {setActiveContent(ActiveContent.FEEDBACK);navigate("feedback")},
-      //onClick: () =>  navigate("feedback"),
+      icon: <CalendarToday />,
+      onClick: () => {setActiveContent(ActiveContent.FEEDBACK); navigate("feedback")},
     },
     {
       label: "Settings",
       icon: <Settings />,
-      onClick: () => {setActiveContent(ActiveContent.ADMIN_PREPAYMENT_SETTINGS); navigate("admin-settings")},
+      onClick: () => {setActiveContent(ActiveContent.ADMIN_SETTINGS); navigate("admin-settings")},
     },
   ];
 
@@ -75,13 +90,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     currentPath: string
   ): string | undefined => {
     for (let item of items) {
-      if (currentPath.includes(item.label.toLowerCase().replace(" ", "-"))) {
+      if (currentPath.includes(item.label.toLowerCase().replace(/\s+/g, "-"))) {
         return item.label;
       }
       if (item.subItems) {
         for (let subItem of item.subItems) {
           if (
-            currentPath.includes(subItem.label.toLowerCase().replace(" ", "-"))
+            currentPath.includes(subItem.label.toLowerCase().replace(/\s+/g, "-"))
           ) {
             return subItem.label;
           }
@@ -108,17 +123,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <CustomSidebar
             items={sidebarItems}
             isVisible={isSideBarVisible}
-            // defaultActiveItem={activeItemLabel}
+          
           />
         </Box>
 
         <Box
           className="main"
-          sx={{ width: isSideBarVisible ? "calc(100% - 20rem)" : "100%" }}
+          sx={{ width: isSideBarVisible ? "calc(100% - 250px)" : "100%" }}
         >
-          <Box className="container">
-            <Outlet />
-          </Box>
+          <Outlet />
         </Box>
       </Box>
     </Box>

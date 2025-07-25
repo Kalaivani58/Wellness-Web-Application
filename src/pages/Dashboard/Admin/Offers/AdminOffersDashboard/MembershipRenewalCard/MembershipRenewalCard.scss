@@ -1,0 +1,259 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.membership-renewal-card {
+   display: flex;
+  flex-direction: column;
+  border-radius: 1rem !important; /* ✅ Bottom corners curved */
+  padding: 12px;
+  background-color: #fff;
+ box-shadow: 4px 4px rgb(160, 178, 174) !important;
+  width: 49%;
+  min-width: 350px;
+  height: 330px;
+  box-sizing: border-box;
+  overflow: hidden; 
+
+
+   .icon-container {
+     width: 35px;
+    height: 35px;
+    background-color: #f3f4f6;
+    border-radius: 6px; 
+    border: 1px solid rgb(108,108,108);
+  @include flexBox($align-items: center, $justify-content: center);
+    margin-right: 8px;
+    color: blue;
+
+    .membership-icon {
+      width: 90%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .card-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 12px;
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1f2937;
+      margin-right: auto;
+
+      .icon {
+        margin-right: 6px;
+      }
+    }
+
+    .menu-icon {
+      color: #6b7280;
+      font-size: 1.2rem;
+    }
+  }
+
+  .card-body {
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+
+    .left-section {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+      padding-right: 30px;
+
+      .metric-card {
+        background-color: #f9fafb;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid #f3f4f6;
+        
+
+        .metric-label {
+          font-size: 0.75rem;
+          color: #6b7280;
+          
+        }
+
+        .metric-value {
+          font-weight: 700;
+          font-size: 1rem;
+          color: #111827;
+        }
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+     
+      }
+
+      .conversion-rate {
+        @include flexBox($align-items: center);
+        gap: 10px;
+        margin-top: auto;
+
+        .progress-circle-wrapper {
+          position: relative;
+          width: 40px;
+          height: 40px;
+
+          .progress-circle-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+          }
+
+          .progress-circle-bg {
+            fill: none;
+            stroke: #e5e7eb; 
+          }
+
+          .progress-circle-fg {
+            fill: none;
+            stroke: #f59e0b; 
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.4s ease;
+          }
+
+          .progress-text-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+             @include flexBox($align-items: center, $justify-content: center);
+            .progress-percentage {
+              font-size: 0.7rem;
+              font-weight: 600;
+              color: #111827;
+            }
+          }
+        }
+
+        .progress-label {
+          display: flex;
+          flex-direction: column;
+
+      
+          .progress-text {
+            font-size: 0.8rem;
+            color: #6b7280;
+           
+          }
+        }
+      }
+    }
+
+    .right-section {
+      flex: 1;
+     
+      flex-direction: column;
+       @include flexBox($justify-content: space-between, $align-items: center);
+      margin-right: 10px;
+
+      .bar-chart-container {
+        position: relative;
+        width: 280px;
+        height: 200px;
+        display: flex;
+        margin-left: 20px;
+        
+
+        .y-axis-labels {
+          position: absolute;
+          left: -35px;
+          top: 0;
+          height: 100%;
+          display: flex;
+          flex-direction: column-reverse;
+          @include flexBox($justify-content: space-between, $align-items: center);
+
+          .y-axis-label {
+            font-size: 0.7rem;
+            color: #6b7280;
+            text-align: right;
+            width: 30px;
+          }
+        }
+
+        .bar-chart {
+          display: flex;
+          justify-content: space-around;
+          align-items: flex-end;
+          height: 100%;
+          gap: 12px;
+          padding-top: 10px;
+          width: 100%;
+          position: relative;
+          z-index: 1;
+
+          .bar-group {
+            
+            flex-direction: column;
+              @include flexBox($align-items: center);
+            height: 100%;
+            justify-content: flex-end;
+
+            .bar {
+              width: 40px;
+            }
+
+            .with-offers {
+              background-color: #EA580C; 
+            }
+
+            .without-offers {
+              background-color: #FBBF24; 
+              margin-top: 2px;
+            }
+
+            .bar-label {
+              font-size: 0.65rem;
+              color: #6b7280;
+              margin-top: 3px;
+              text-align: center;
+            }
+          }
+        }
+      }
+
+      .chart-legend {
+          @include flexBox($justify-content: center);
+        gap: 10px;
+    
+
+        .legend-item {
+            @include flexBox($align-items: center);
+          gap: 4px;
+            margin-top: -10px;
+         
+
+          .legend-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+          }
+
+          .with-offers {
+            background-color: #EA580C;
+          }
+
+          .without-offers {
+            background-color: #FBBF24;
+          }
+
+          p {
+            font-size: 0.65rem;
+            color: #374151;
+          }
+        }
+      }
+    }
+  }
+}

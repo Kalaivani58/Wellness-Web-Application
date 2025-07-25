@@ -1,0 +1,87 @@
+.ratings-by-category-card {
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ratings-by-category-card.loading {
+  min-height: 18.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ratings-by-category-card.loading .loader-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+.ratings-by-category-card .card-content {
+  padding: 0.75rem 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ratings-by-category-card .card-content .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.ratings-by-category-card .card-content .card-header .card-title {
+  display: flex;
+  align-items: center;
+}
+.ratings-by-category-card .card-content .card-header .card-title .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
+  padding: 0.2rem;
+  margin-right: 0.5rem;
+  border: 0.0625rem solid #eef0f2;
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
+}
+.ratings-by-category-card .card-content .card-header .card-title .icon-container .title-icon {
+  width: 100%;
+  height: 100%;
+  color: #8884d8;
+}
+.ratings-by-category-card .card-content .card-header .card-title .title-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.ratings-by-category-card .card-content .card-header .menu-button {
+  padding: 0.25rem;
+}
+.ratings-by-category-card .card-content .category-ratings-chart {
+  flex: 1;
+}
+.ratings-by-category-card .card-content .category-ratings-chart .recharts-wrapper .recharts-yAxis .recharts-text {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+.ratings-by-category-card .card-content .category-ratings-chart .category-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.ratings-by-category-card .card-content .category-ratings-chart .category-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+.ratings-by-category-card .card-content .category-ratings-chart .category-legend .legend-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 0.125rem;
+}/*# sourceMappingURL=RatingsByCategoryCard.css.map */

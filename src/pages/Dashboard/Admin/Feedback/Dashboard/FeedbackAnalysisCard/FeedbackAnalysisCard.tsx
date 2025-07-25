@@ -10,12 +10,14 @@ import {
     SelectChangeEvent,
     MenuItem as MuiMenuItem,
 } from "@mui/material";
-import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
+
 import dayjs from 'dayjs';
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import analysis from'../../../../../../../src/assets/media/gif/analysis.gif'
+
 
 interface FeedbackAnalysisCardProps {
     branchId: number | null;
@@ -42,8 +44,7 @@ interface SentimentCountsResponse {
     total?: number;
 }
 
-// const toSnakeCase = (str: string) =>
-//     str.replace(/\s+/g, "_").replace(/&/g, "and").toLowerCase();
+
 
 const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
     branchId,
@@ -221,11 +222,11 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
                 <CardContent className="card-content">
                     <Box className="card-header">
                         <Box className="card-title">
-                            <Box className="icon-container">
-                                <LightbulbOutlinedIcon className="title-icon" />
+                              <Box className="icon-container">
+                                <img src={analysis} alt="analysis Icon" className="analysis-icon" />
                             </Box>
-                            <Typography variant="subtitle1" className="title-text">
-                                Feedback Analysis
+                            <Typography className="card-title" variant="subtitle1">
+                             Feedback Analysis
                             </Typography>
                         </Box>
                     </Box>

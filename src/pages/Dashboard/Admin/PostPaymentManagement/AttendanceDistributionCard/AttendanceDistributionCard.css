@@ -1,0 +1,270 @@
+.attendance-distribution-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.attendance-distribution-wrapper .blue-line-indicator {
+  position: absolute;
+  top: 0.5rem;
+  left: -0.25rem;
+  width: 0.25rem;
+  height: 1.75rem;
+  background: linear-gradient(180deg, #007bff 0%, #007bff 50%, #007bff 100%);
+  border-radius: 0.125rem;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.attendance-distribution-wrapper .blue-line-indicator .message-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.1rem;
+  transform: translateY(-50%);
+  z-index: 1000;
+  width: -moz-fit-content;
+  width: fit-content;
+  color: #ffffff;
+  font-size: 1rem;
+  background-color: #007bff;
+  border-radius: 10%;
+  padding: 0.375rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+}
+.attendance-distribution-wrapper .attendance-distribution-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.attendance-distribution-wrapper .attendance-distribution-card.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12.5rem;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content {
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  height: 100%;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content:last-child {
+  padding-bottom: 0.75rem !important;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-title {
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-title .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 20%;
+  padding: 0.05rem;
+  margin-right: 0.0625rem;
+  border: 0.001rem solid #bfbfbf;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-title .icon-container .filter-icon {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-title .title-text {
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  padding-left: 0.4375rem;
+  color: #333;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls {
+  display: flex;
+  align-items: center;
+  padding-right: 0;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls .toggle-group {
+  margin-right: 0.0625rem;
+  height: 1.4375rem;
+  border-radius: 1.4375rem;
+  background-color: #d9d9d9;
+  padding: 0.2rem;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped {
+  border: none;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped:not(:first-of-type) {
+  margin-left: 0.125rem;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls .toggle-group .MuiToggleButton-root {
+  font-size: 0.9375rem;
+  min-width: 1.4375rem;
+  height: 1.4375rem;
+  border-radius: 50%;
+  padding: 0;
+  color: black;
+  background-color: transparent;
+  border: none;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls .toggle-group .MuiToggleButton-root.Mui-selected {
+  background-color: #2a25ff;
+  color: #ffffff;
+  font-weight: bold;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .card-header .card-controls .menu-button {
+  padding: 0.25rem;
+  color: #666;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex: 1;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel .attendance-chart-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 17.5rem;
+  overflow: visible;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel .attendance-chart-wrapper .d3-radial-chart-svg {
+  overflow: visible;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel .attendance-chart-wrapper svg .legend text {
+  font-family: inherit;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  cursor: pointer;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel .attendance-chart-wrapper svg path {
+  transition: all 0.3s ease;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel .attendance-chart-wrapper svg .legend g {
+  cursor: pointer;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  padding-right: 1rem;
+  min-width: 0;
+  height: 100%;
+  margin-top: -3.4rem;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area .total-clients-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.5);
+  text-align: right;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area .total-clients-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #000;
+  line-height: 1.2;
+  text-align: center;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area .overall-attendance-display {
+  text-align: right;
+  margin-top: 1rem;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area .overall-attendance-display .overall-attendance-label {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 600;
+}
+.attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area .overall-attendance-display .overall-attendance-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #000;
+  line-height: 1.1;
+  text-align: center;
+}
+.attendance-distribution-wrapper .demographic-tooltip-small {
+  position: absolute;
+  top: 3.75rem;
+  left: 7.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 0.0625rem solid #e0e0e0;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+  min-width: 5rem;
+  max-width: 6.25rem;
+  z-index: 1000;
+  cursor: default;
+  font-size: 0.6875rem;
+}
+.attendance-distribution-wrapper .demographic-tooltip-small .demographic-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0rem;
+}
+.attendance-distribution-wrapper .demographic-tooltip-small .demographic-breakdown .demographic-item {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.attendance-distribution-wrapper .demographic-tooltip-small .demographic-breakdown .demographic-item .male-icon {
+  font-size: 1rem;
+  color: rgb(2, 152, 226);
+}
+.attendance-distribution-wrapper .demographic-tooltip-small .demographic-breakdown .demographic-item .female-icon {
+  font-size: 1rem;
+  color: rgb(230, 0, 127);
+}
+.attendance-distribution-wrapper .demographic-tooltip-small .demographic-breakdown .demographic-item .demographic-text {
+  font-size: 0.6875rem;
+  color: rgba(0, 0, 0, 0.5019607843);
+  font-weight: 600;
+}
+.attendance-distribution-wrapper .demographic-tooltip-small .demographic-breakdown .demographic-item .demographic-text .demographic-value {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+@media (max-width: 48rem) {
+  .attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-left-panel {
+    width: 100%;
+  }
+  .attendance-distribution-wrapper .attendance-distribution-card .card-content .attendance-body-content .attendance-stats-area {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+}/*# sourceMappingURL=AttendanceDistributionCard.css.map */

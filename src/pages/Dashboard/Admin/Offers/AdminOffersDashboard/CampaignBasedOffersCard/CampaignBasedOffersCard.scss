@@ -1,0 +1,282 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+
+.campaign-offers-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem !important;
+  padding: 12px;
+  background-color: #fff;
+  box-shadow: 4px 4px rgb(160, 178, 174) !important;
+  width: 49%;
+  min-width: 350px;
+  height: 380px;
+  box-sizing: border-box;
+
+  .icon-container {
+    width: 35px;
+    height: 35px;
+    background-color: #f3f4f6;
+    border-radius: 6px;
+    border: 1px solid rgb(108,108,108);
+    @include flexBox($align-items: center, $justify-content: center);
+    margin-right: 8px;
+    color: blue;
+
+    .Campaign-icon {
+      width: 90%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+
+  .card-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 12px;
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1f2937;
+      @include flexBox($align-items: center);
+      margin-right: auto;
+
+      .icon {
+        margin-right: 6px;
+        color: #f97316;
+      }
+    }
+
+    .menu-icon {
+      color: #6b7280;
+      font-size: 1.2rem;
+    }
+  }
+
+  .card-body {
+    @include flexBox($justify-content: space-between);
+    height: 100%;
+    gap: 16px;
+
+    .left-section {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+
+      .metric-card {
+        background-color: #f9fafb;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #f3f4f6;
+
+        .metric-label {
+          font-size: 0.75rem;
+          color: #6b7280;
+        }
+
+        .metric-value {
+          font-weight: 700;
+          font-size: 1rem;
+          color: #111827;
+        }
+      }
+
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+
+      }
+
+      .conversion-rate {
+        @include flexBox($align-items: center);
+        overflow: visible;
+        gap: 10px;
+        margin-right: -2rem;
+        margin-top: 60px;
+
+
+        .progress-circle-wrapper {
+          position: relative;
+          width: 32px;
+          height: 32px;
+
+
+          .progress-circle-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            overflow: visible;
+          }
+
+          .progress-circle-bg {
+            fill: none;
+            stroke: #e5e7eb;
+          }
+
+          .progress-circle-fg {
+            fill: none;
+            stroke: #f59e0b;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.4s ease;
+          }
+
+          .progress-text-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            @include flexBox($align-items: center, $justify-content: center);
+
+            .progress-percentage {
+              font-size: 1rem;
+              font-weight: 600;
+              color: #111827;
+            }
+          }
+        }
+      }
+
+      .progress-label {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-top: 4px;
+      }
+    }
+  }
+
+  .right-section {
+    flex: 1.5;
+
+    flex-direction: column;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .bar-chart-container {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      display: flex;
+      align-items: flex-end;
+      padding-left: 35px;
+      box-sizing: border-box;
+
+      .y-axis {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 1;
+
+        .y-axis-line {
+          display: flex;
+          align-items: center;
+
+          .y-axis-label {
+            font-size: 0.7rem;
+            color: #6b7280;
+            width: 30px;
+            text-align: right;
+            margin-right: 6px;
+          }
+
+          .y-line {
+            flex: 1;
+            border-bottom: 1px dashed #e5e7eb;
+          }
+        }
+      }
+
+      .bars-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        height: 100%;
+        flex: 1;
+
+        .bar-group {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+          width: 40px;
+
+          .bar-pair {
+            display: flex;
+            flex-direction: row;
+            gap: 6px;
+            align-items: flex-end;
+
+            .bar {
+              width: 12px;
+              border-radius: 2px;
+              transition: height 0.3s ease-in-out;
+            }
+
+            .reach-bar {
+              background-color: #3b82f6;
+            }
+
+            .redemptions-bar {
+              background-color: #f97316;
+            }
+          }
+
+          .bar-label {
+            font-size: 8.4px;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 4px;
+            line-height: 1.2;
+          }
+        }
+      }
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+
+      .legend-item {
+        @include flexBox($align-items: center);
+        gap: 6px;
+
+
+        .legend-color {
+          width: 12px;
+          height: 12px;
+          border-radius: 2px;
+          margin-right: 20px;
+        }
+
+        .reach-color {
+          background-color: #3b82f6;
+           margin-right: 10px;
+
+        }
+
+        .redemptions-color {
+          background-color: #f97316;
+          margin-right: 10px;
+        }
+
+        p {
+          font-size: 0.75rem;
+          color: #4b5563;
+          margin-right: 40px;
+
+        }
+      }
+    }
+  }
+}

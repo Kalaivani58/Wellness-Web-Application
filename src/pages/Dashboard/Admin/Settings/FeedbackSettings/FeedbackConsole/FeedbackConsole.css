@@ -1,0 +1,89 @@
+.feedback-console-container {
+  padding: 1.5rem;
+  padding-bottom: 4rem;
+  margin-top: 2rem;
+  background-color: #fff !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 3rem;
+  position: relative;
+}
+.feedback-console-container .console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.feedback-console-container .console-header .header-title {
+  font-weight: 600;
+}
+.feedback-console-container .console-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.feedback-console-container .console-header .header-actions .search-icon {
+  width: 30px;
+  height: 30px;
+}
+.feedback-console-container .console-header .header-actions .date-filter {
+  width: 190px;
+}
+.feedback-console-container .console-header .header-actions .date-filter .MuiOutlinedInput-root {
+  background-color: #ffffff;
+}
+.feedback-console-container .console-header .header-actions .date-filter .MuiInputBase-input::-moz-placeholder {
+  color: rgba(0, 0, 0, 0.87);
+  opacity: 1;
+}
+.feedback-console-container .console-header .header-actions .date-filter .MuiInputBase-input::placeholder {
+  color: rgba(0, 0, 0, 0.87);
+  opacity: 1;
+}
+.feedback-console-container .console-header .header-actions .MuiButton-outlined {
+  color: #495057;
+  border-color: #ced4da;
+  text-transform: none;
+}
+.feedback-console-container .service-type-filter {
+  margin-bottom: 1.5rem;
+  min-width: 200px;
+}
+.feedback-console-container .service-type-filter .MuiOutlinedInput-root {
+  background-color: #fff;
+}
+.feedback-console-container .feedback-grid-wrapper {
+  position: relative;
+}
+.feedback-console-container .feedback-grid {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding-bottom: 1.5rem;
+}
+.feedback-console-container .feedback-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.feedback-console-container .feedback-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+.feedback-console-container .feedback-grid::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+.feedback-console-container .feedback-grid::-webkit-scrollbar-thumb:hover {
+  cursor: pointer;
+  background: #aaa;
+}
+.feedback-console-container .feedback-grid-item {
+  min-width: 350px;
+}
+.feedback-console-container .build-feedback-fab {
+  position: absolute !important;
+  bottom: 0.7rem;
+  right: 3rem;
+  top: 28rem;
+  background-color: #2ead84 !important;
+}/*# sourceMappingURL=FeedbackConsole.css.map */

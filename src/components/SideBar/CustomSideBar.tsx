@@ -22,7 +22,6 @@ import {
   ExpandMore,
   Logout,
   Search,
-  Dashboard,
   People,
   Payment,
   Message,
@@ -30,6 +29,7 @@ import {
   Window,
   PersonAdd,
 } from "@mui/icons-material";
+import { LocalOffer as LocalOfferIcon } from "@mui/icons-material"; 
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
 import * as API from "../../constants/Api";
@@ -128,28 +128,28 @@ const Sidebar: React.FC<SidebarProps> = ({
   useEffect(() => {
     const p = location.pathname;
 
-    // Order is critical: check for the most specific paths first.
     if (p.includes("/admin-dashboard/admin-settings")) {
       setActiveItem("Settings");
       setActiveSubItem(null);
     } else if (p.includes("/admin-dashboard/pre-payment-management")) {
       setActiveItem(null);
-      setActiveSubItem("Pre-Payment Management");
-      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+      setActiveSubItem("Pre-Payment Members");
+      setOpenItems((prev) => ({ ...prev, "Members": true }));
     } else if (p.includes("/admin-dashboard/post-payment-management")) {
       setActiveItem(null);
-      setActiveSubItem("Post-Payment Management");
-      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+      setActiveSubItem("Post-Payment Members");
+      setOpenItems((prev) => ({ ...prev, "Members": true }));
     } else if (p.includes("/admin-dashboard/lost-leads")) {
       setActiveItem(null);
-      setActiveSubItem("Lost Leads Management");
-      setOpenItems((prev) => ({ ...prev, "Member Management": true }));
+      setActiveSubItem("Lost Leads");
+      setOpenItems((prev) => ({ ...prev, "Members": true }));
     } else if (p.includes("/admin-dashboard/feedback")) {
       setActiveItem("Feedback");
       setActiveSubItem(null);
-    } 
-    // The general dashboard check must come last.
-    else if (p.includes("/admin-dashboard")) {
+    } else if (p.includes("/admin-dashboard/offers")) {
+      setActiveItem("Offers");
+      setActiveSubItem(null);
+    } else if (p.includes("/admin-dashboard")) {
       setActiveItem("Dashboard");
       setActiveSubItem(null);
     } else {
@@ -191,18 +191,22 @@ const Sidebar: React.FC<SidebarProps> = ({
     switch (label.toLowerCase()) {
       case "dashboard":
         return <Window />;
-      case "member management":
+      case "members":
         return <PersonAdd />;
-      case "pre-payment management":
+      case "pre-payment members":
         return <Payment />;
-      case "post-payment management":
+      case "post-payment members":
         return <Payment />;
+      case "lost leads":
+        return <People />;
       case "message":
         return <Message />;
       case "settings":
         return <Settings />;
       case "feedback":
         return <People />;
+      case "offers":
+        return <LocalOfferIcon />;
       default:
         return null;
     }
@@ -226,24 +230,9 @@ const Sidebar: React.FC<SidebarProps> = ({
       />
       <Box className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
         <Box className="search-container">
-          <TextField
-            fullWidth
-            placeholder="Search"
-            variant="outlined"
-            size="small"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search fontSize="small" />
-                  </InputAdornment>
-                ),
-                className: "search-input",
-              },
-            }}
-          />
+          
+          
+        
         </Box>
 
         <Typography variant="subtitle2" className="menu-category">

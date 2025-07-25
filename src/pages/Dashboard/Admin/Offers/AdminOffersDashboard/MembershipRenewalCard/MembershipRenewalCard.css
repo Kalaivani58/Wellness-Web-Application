@@ -1,0 +1,227 @@
+@charset "UTF-8";
+.membership-renewal-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem !important; /* ✅ Bottom corners curved */
+  padding: 12px;
+  background-color: #fff;
+  box-shadow: 4px 4px rgb(160, 178, 174) !important;
+  width: 49%;
+  min-width: 350px;
+  height: 330px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.membership-renewal-card .icon-container {
+  width: 45px;
+  height: 45px;
+  background-color: #f3f4f6;
+  border-radius: 6px; /* Rounded square */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+  color: blue;
+}
+.membership-renewal-card .icon-container .membership-icon {
+  width: 90%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.membership-renewal-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.membership-renewal-card .card-header .card-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1f2937;
+  margin-right: auto;
+}
+.membership-renewal-card .card-header .card-title .icon {
+  margin-right: 6px;
+}
+.membership-renewal-card .card-header .menu-icon {
+  color: #6b7280;
+  font-size: 1.2rem;
+}
+.membership-renewal-card .card-body {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+}
+.membership-renewal-card .card-body .left-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+  padding-right: 30px;
+}
+.membership-renewal-card .card-body .left-section .metric-card {
+  background-color: #f9fafb;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #f3f4f6;
+}
+.membership-renewal-card .card-body .left-section .metric-card .metric-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.membership-renewal-card .card-body .left-section .metric-card .metric-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #111827;
+}
+.membership-renewal-card .card-body .left-section .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -2px;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-circle-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-circle-bg {
+  fill: none;
+  stroke: #e5e7eb;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-circle-fg {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-text-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-text-container .progress-percentage {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #111827;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-label {
+  display: flex;
+  flex-direction: column;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-label h6 {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #111827;
+}
+.membership-renewal-card .card-body .left-section .conversion-rate .progress-label .progress-text {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+.membership-renewal-card .card-body .right-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-right: 10px;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container {
+  position: relative;
+  width: 280px;
+  height: 200px;
+  display: flex;
+  margin-left: 20px;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .y-axis-labels {
+  position: absolute;
+  left: -35px;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .y-axis-labels .y-axis-label {
+  font-size: 0.7rem;
+  color: #6b7280;
+  text-align: right;
+  width: 30px;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .bar-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 100%;
+  gap: 12px;
+  padding-top: 10px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .bar-chart .bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .bar-chart .bar-group .bar {
+  width: 40px;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .bar-chart .bar-group .with-offers {
+  background-color: #EA580C;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .bar-chart .bar-group .without-offers {
+  background-color: #FBBF24;
+  margin-top: 2px;
+}
+.membership-renewal-card .card-body .right-section .bar-chart-container .bar-chart .bar-group .bar-label {
+  font-size: 0.65rem;
+  color: #6b7280;
+  margin-top: 3px;
+  text-align: center;
+}
+.membership-renewal-card .card-body .right-section .chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.membership-renewal-card .card-body .right-section .chart-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -10px;
+}
+.membership-renewal-card .card-body .right-section .chart-legend .legend-item .legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.membership-renewal-card .card-body .right-section .chart-legend .legend-item .with-offers {
+  background-color: #EA580C;
+}
+.membership-renewal-card .card-body .right-section .chart-legend .legend-item .without-offers {
+  background-color: #FBBF24;
+}
+.membership-renewal-card .card-body .right-section .chart-legend .legend-item p {
+  font-size: 0.65rem;
+  color: #374151;
+}/*# sourceMappingURL=MembershipRenewalCard.css.map */

@@ -1,0 +1,137 @@
+.metric-card2 {
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden !important;
+  height: 100%;
+}
+.metric-card2.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18.75rem;
+}
+.metric-card2.loading .card-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+.metric-card2 .card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.metric-card2 .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.metric-card2 .card-title {
+  display: flex;
+  align-items: center;
+}
+.metric-card2 .card-title .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
+  border: 0.0625rem solid #eef0f2;
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
+}
+.metric-card2 .card-title .icon-container .title-icon {
+  width: 100%;
+  height: 100%;
+  color: #2ead84;
+}
+.metric-card2 .card-title .title-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-left: 0.5rem;
+}
+.metric-card2 .card-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.metric-card2 .card-controls .toggle-group {
+  margin-right: 0.0625rem;
+  height: 1.4375rem;
+  border-radius: 1.4375rem;
+  background-color: #d9d9d9;
+  padding: 0.2rem;
+}
+.metric-card2 .card-controls .toggle-group .MuiToggleButtonGroup-grouped {
+  border: none;
+}
+.metric-card2 .card-controls .toggle-group .MuiToggleButtonGroup-grouped:not(:first-of-type) {
+  margin-left: 0.125rem;
+}
+.metric-card2 .card-controls .toggle-group .MuiToggleButton-root {
+  font-size: 0.9375rem;
+  min-width: 1.4375rem;
+  height: 1.4375rem;
+  border-radius: 50%;
+  padding: 0;
+  color: black;
+  background-color: transparent;
+  border: none;
+}
+.metric-card2 .card-controls .toggle-group .MuiToggleButton-root.Mui-selected {
+  background-color: #2a25ff;
+  color: #ffffff;
+  font-weight: 1500;
+}
+.metric-card2 .card-controls .menu-button {
+  padding: 0.25rem;
+  color: #666;
+}
+
+.service-feedback-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.service-feedback-content .service-item {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr 3.125rem;
+  align-items: center;
+}
+.service-feedback-content .service-item .service-name {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+.service-feedback-content .service-item .service-bar-container .service-bar-track {
+  height: 1rem;
+  border-radius: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.service-feedback-content .service-item .service-bar-container .service-bar-track .service-bar-fill {
+  height: 100%;
+  border-radius: 0.5rem;
+  transition: width 0.3s ease;
+}
+.service-feedback-content .service-item .service-bar-container .service-bar-track .service-value {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111827;
+}
+.service-feedback-content .service-item .service-total {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-align: right;
+  margin-top: 1rem;
+}/*# sourceMappingURL=FeedbackByServiceCard.css.map */

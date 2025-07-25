@@ -1,0 +1,41 @@
+.offers-main-container {
+  padding: 24px;
+  background-color: #f8f9fb;
+  min-height: 100vh;
+}
+.offers-main-container .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.offers-main-container .page-header .page-title {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #333;
+}
+.offers-main-container .page-header .today-date {
+  color: #666;
+  font-size: 1rem;
+}
+.offers-main-container .offers-header-tabs {
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+.offers-main-container .offers-header-tabs .MuiTab-root {
+  font-size: 1rem;
+  font-weight: 600; /* Bold for all tabs */
+  text-transform: capitalize; /* Keep the text as-is */
+  color: #6b7280; /* Default tab color (grayish) */
+  min-width: auto; /* Reduce spacing for better fit */
+  padding: 0 16px; /* Adjust horizontal spacing */
+}
+.offers-main-container .offers-header-tabs .Mui-selected {
+  color: #2ead84 !important; /* Active tab text color */
+  font-weight: 700; /* Active tab bolder */
+}
+.offers-main-container .offers-header-tabs .MuiTabs-indicator {
+  background-color: #2ead84; /* Green underline for active tab */
+  height: 2px; /* Slightly thinner underline */
+  border-radius: 2px;
+}/*# sourceMappingURL=Offers.css.map */

@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import { Send, CheckCircleOutline } from "@mui/icons-material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import ListAltIcon from "@mui/icons-material/ListAlt";
+
 import {
     ResponsiveContainer,
     PieChart,
@@ -22,9 +22,10 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackOverviewCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import overview from'../../../../../../../src/assets/media/gif/overview.gif'
 
 interface FeedbackOverviewCardProps {
-    branchId: number | null; 
+    branchId: number | null;
     refreshData: boolean;
     setRefreshData: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -82,7 +83,7 @@ const FeedbackOverviewCard: React.FC<FeedbackOverviewCardProps> = ({
             })
             .finally(() => {
                 setLoading(false);
-                setRefreshData(false); 
+                setRefreshData(false);
             });
     }, [branchId, showAlert, setRefreshData]);
 
@@ -121,10 +122,10 @@ const FeedbackOverviewCard: React.FC<FeedbackOverviewCardProps> = ({
                     <Box className="card-header">
                         <Box className="card-title">
                             <Box className="icon-container">
-                                <ListAltIcon className="title-icon" />
+                                <img src={overview} alt="overview Icon" className="overview-icon" />
                             </Box>
-                            <Typography variant="subtitle1" className="title-text">
-                                Feedback Overview
+                            <Typography className="card-title" variant="subtitle1">
+                               Feedback Overview
                             </Typography>
                         </Box>
                         <Box className="card-controls">

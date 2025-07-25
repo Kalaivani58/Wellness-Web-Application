@@ -1,0 +1,27 @@
+.settings-container {
+  height: 89vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-tabs {
+  margin-bottom: 1rem;
+}
+.settings-tabs .tab {
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+.settings-tabs .tab.Mui-selected {
+  color: #2ead84;
+}
+.settings-tabs .MuiTabs-indicator {
+  background-color: #2ead84;
+}/*# sourceMappingURL=Settings.css.map */

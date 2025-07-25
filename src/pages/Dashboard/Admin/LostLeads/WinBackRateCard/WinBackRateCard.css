@@ -1,0 +1,253 @@
+.winback-metrics-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.winback-metrics-wrapper .blue-line-indicator {
+  position: absolute;
+  top: 0.5rem;
+  left: -0.25rem;
+  width: 0.25rem;
+  height: 1.75rem;
+  background: linear-gradient(180deg, #007bff 0%, #007bff 50%, #007bff 100%);
+  border-radius: 0.125rem;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.winback-metrics-wrapper .blue-line-indicator .message-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.1rem;
+  transform: translateY(-50%);
+  z-index: 1000;
+  width: -moz-fit-content;
+  width: fit-content;
+  color: #ffffff;
+  font-size: 1rem;
+  background-color: #007bff;
+  border-radius: 10%;
+  padding: 0.375rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+}
+
+.call-metrics-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+}
+.call-metrics-card .card-content {
+  padding: 1.2rem 1.25rem 0.75rem 0.75rem !important;
+  height: 100%;
+}
+.call-metrics-card .card-content .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+.call-metrics-card .card-content .card-header .card-title {
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+}
+.call-metrics-card .card-content .card-header .card-title .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  background-color: #ffffff;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 20%;
+  padding: 0.05rem;
+  margin-right: 0.0625rem;
+  border: 0.001rem solid #bfbfbf;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+.call-metrics-card .card-content .card-header .card-title .icon-container .filter-icon {
+  width: 100%;
+  height: 100%;
+}
+.call-metrics-card .card-content .card-header .card-title .title-text {
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  padding-left: 0.4375rem;
+}
+.call-metrics-card .card-content .card-header .card-controls {
+  display: flex;
+  align-items: center;
+  padding-right: 0;
+}
+.call-metrics-card .card-content .card-header .card-controls .toggle-group {
+  margin-right: 0.0625rem;
+  height: 1.4375rem;
+  border-radius: 1.4375rem;
+  background-color: #d9d9d9;
+  padding: 0.2rem;
+}
+.call-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped {
+  border: none;
+}
+.call-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped:not(:first-of-type) {
+  margin-left: 0.125rem;
+}
+.call-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButton-root {
+  font-size: 0.9375rem;
+  min-width: 1.4375rem;
+  height: 1.4375rem;
+  border-radius: 50%;
+  padding: 0;
+  color: black;
+  background-color: transparent;
+}
+.call-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButton-root.Mui-selected {
+  background-color: #2a25ff;
+  color: #ffffff;
+  font-weight: 1500;
+}
+.call-metrics-card .card-content .card-header .card-controls .menu-button {
+  padding: 0.25rem;
+}
+.call-metrics-card .card-content .subtitle-container {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-top: -0.25rem;
+}
+.call-metrics-card .card-content .subtitle-container .subtitle-text {
+  color: #2ead84;
+  font-weight: 600;
+  font-size: 1.375rem;
+  margin-bottom: 0.5rem;
+}
+.call-metrics-card .card-content .main-content {
+  display: flex;
+  height: calc(100% - 8rem);
+}
+.call-metrics-card .card-content .main-content .chart-container {
+  flex: 0 0 60%;
+  padding-right: 1.25rem;
+  height: calc(100% + 1rem);
+}
+.call-metrics-card .card-content .main-content .chart-container .loading-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item {
+  display: flex;
+  align-items: center;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: #fff;
+  margin-right: 0.5rem;
+  position: relative;
+  flex-shrink: 0;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper.calls-wrapper {
+  border: 0.125rem solid #6366f1;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper.adherence-wrapper {
+  border: 0.125rem solid #10b981;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper.completion-wrapper {
+  border: 0.125rem solid #f59e0b;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot.calls-dot {
+  background-color: #6366f1;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot.adherence-dot {
+  background-color: #10b981;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot.completion-dot {
+  background-color: #f59e0b;
+}
+.call-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-text {
+  color: grey;
+  font-size: 0.75rem;
+}
+.call-metrics-card .card-content .main-content .chart-container .chart-wrapper.no-scroll {
+  width: 100%;
+  height: 100%;
+  padding-right: 0.5rem;
+}
+.call-metrics-card .card-content .main-content .metric-container {
+  flex: 0 0 40%;
+  position: relative;
+}
+.call-metrics-card .card-content .main-content .metric-container .metrics-box {
+  border: 0.063rem solid #f0f0f0;
+  border-radius: 0.625rem;
+  padding: 1.25rem;
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.05);
+  background-color: #fafbfc;
+  position: absolute;
+  width: calc(100% - 4.5rem);
+  height: calc(100% - 3rem);
+  top: 1rem;
+}
+.call-metrics-card .card-content .main-content .metric-container .metrics-box .metrics-title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+  color: #424242;
+}
+.call-metrics-card .card-content .main-content .metric-container .metrics-box .metrics-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.063rem dotted #e0e0e0;
+  padding-bottom: 0.438rem;
+}
+.metric-row .metric-label-container {
+  display: flex;
+  align-items: center;
+}
+.metric-row .metric-label-container .metric-icon {
+  margin-right: 0.625rem;
+}
+.metric-row .metric-label-container .metric-label {
+  color: #424242;
+}
+.metric-row .metric-value {
+  font-weight: 600;
+  min-width: 2.5rem;
+  text-align: right;
+  color: #000101;
+}/*# sourceMappingURL=WinBackRateCard.css.map */

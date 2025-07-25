@@ -1,0 +1,120 @@
+.metrics-dashboard {
+  padding: 1.25rem;
+  position: relative;
+}
+.metrics-dashboard .dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.metrics-dashboard .dashboard-header .dashboard-title {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+.metrics-dashboard .dashboard-header .dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.metrics-dashboard .dashboard-header .dashboard-actions .search-bar {
+  width: 17rem;
+}
+.metrics-dashboard .dashboard-header .dashboard-actions .search-bar .search-icon {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+.metrics-dashboard .dashboard-header .dashboard-actions .created-by-me {
+  border-color: #dc362e;
+  color: #dc362e;
+}
+.metrics-dashboard .loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10rem;
+}
+.metrics-dashboard .no-workout-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+}
+.metrics-dashboard .metric-card {
+  margin-bottom: 0.9rem;
+  border-left: 0.35rem solid #dc362e;
+  position: relative;
+}
+.metrics-dashboard .metric-card .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.metrics-dashboard .metric-card .card-header .menu-icon {
+  color: #616161;
+}
+.metrics-dashboard .metric-card .metric-title {
+  font-weight: 500;
+  color: #616161;
+  font-size: 1.2rem;
+}
+.metrics-dashboard .metric-card .metric-features {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+.metrics-dashboard .metric-card .metric-features .metric-value {
+  font-size: 0.8rem;
+  color: #616161;
+}
+.metrics-dashboard .metric-card .metric-badge {
+  display: inline-block;
+  padding: 0.313rem 0.625rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  margin: 0.313rem 0;
+}
+.metrics-dashboard .metric-card .metric-badge.percentage {
+  background-color: #e4c5ec;
+  color: #cc00ff;
+}
+.metrics-dashboard .metric-card .metric-badge.score {
+  background-color: #cae2f9;
+  color: #007bff;
+}
+.metrics-dashboard .add-metric-fab {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background-color: #dc362e;
+  color: #ffffff;
+  z-index: 1500;
+}
+.metrics-dashboard .add-metric-fab:hover {
+  background-color: #dc362e;
+  box-shadow: 0 0 0.625rem 0.313rem #616161;
+}
+.metrics-dashboard .dialog-actions {
+  margin-bottom: 0.5rem;
+  margin-right: 0.5rem;
+}
+.metrics-dashboard .dialog-actions button {
+  text-transform: none;
+  border-radius: 0.5rem;
+}
+.metrics-dashboard .dialog-actions .delete-workout {
+  background-color: #dc362e;
+}
+.metrics-dashboard .spinning-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2700;
+}/*# sourceMappingURL=MetricsPage.css.map */

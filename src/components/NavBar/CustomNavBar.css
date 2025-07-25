@@ -1,0 +1,74 @@
+.navbar {
+  background-color: white !important;
+}
+.navbar .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.5rem;
+  min-height: 46px;
+}
+.navbar .logo {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 1rem;
+  font-size: 1.3rem;
+  color: #000000;
+  background-color: transparent;
+}
+.navbar .logo .icon {
+  color: #000000;
+}
+.navbar .logo .icon.active {
+  color: #000000;
+}
+.navbar .logo .icon:hover {
+  opacity: 0.8;
+}
+.navbar .search-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 2rem;
+  padding: 0.25rem 1rem;
+  margin: 0 1rem;
+  flex: 1;
+  max-width: 500px;
+}
+.navbar .search-container .search-icon {
+  color: #000000;
+  margin-right: 0.5rem;
+}
+.navbar .search-container .search-input {
+  font-size: 1rem;
+  color: #000000;
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+.navbar .search-container .search-input::-moz-placeholder {
+  color: rgba(0, 0, 0, 0.8);
+}
+.navbar .search-container .search-input::placeholder {
+  color: rgba(0, 0, 0, 0.8);
+}
+.navbar .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.navbar .icon-container .icon {
+  color: #000000;
+}
+.navbar .icon-container .icon.active {
+  color: #000000;
+}
+.navbar .icon-container .icon:hover {
+  opacity: 0.8;
+}/*# sourceMappingURL=CustomNavBar.css.map */

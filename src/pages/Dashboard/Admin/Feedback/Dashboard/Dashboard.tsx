@@ -30,8 +30,8 @@ interface SelectedFilters {
 }
 
 const Dashboard: React.FC = () => {
-  const [entities, setEntities] = useState<Entity[]>([]);
-  const [branches, setBranches] = useState<Branch[]>([]);
+  const [, setEntities] = useState<Entity[]>([]);
+  const [, setBranches] = useState<Branch[]>([]);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
     entity: undefined,
     branch: [],

@@ -1,0 +1,113 @@
+.popover-container {
+  position: absolute;
+}
+.popover-container .MuiPopover-paper {
+  pointer-events: auto;
+}
+.popover-container .popover-box {
+  width: 30rem;
+  height: 32rem;
+  overflow-y: auto;
+  padding: 0;
+}
+.popover-container .popover-box .notification-header {
+  position: sticky;
+  top: 0;
+  left: 1.875rem;
+  z-index: 13;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 0.25rem 0.25rem -0.25rem rgba(97, 97, 97, 0.3411764706);
+}
+.popover-container .popover-box .notification-header .header-content {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.313rem 1rem;
+}
+.popover-container .popover-box .notification-header .header-content .mark-read {
+  font-size: 0.813rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: -webkit-text-decoration 0.5s ease;
+  transition: text-decoration 0.5s ease;
+  transition: text-decoration 0.5s ease, -webkit-text-decoration 0.5s ease;
+}
+.popover-container .popover-box .notification-header .header-content .mark-read:hover {
+  text-decoration: underline;
+}
+.popover-container .popover-box .notification-section {
+  padding: 0 1rem;
+}
+.popover-container .popover-box .notification-section .notification-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.popover-container .popover-box .notification-section .notification-list {
+  padding-left: 0.313rem;
+  padding-right: 0.313rem;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item {
+  width: 100%;
+  padding: 0.313rem 0.625rem;
+  border-radius: 0.313rem;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item:hover {
+  background-color: rgba(97, 97, 97, 0.3411764706);
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content {
+  padding: 0;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .message-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .message-header .message-title {
+  font-size: 0.938rem;
+  font-weight: 400;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .message-header .read-status {
+  border: 0.063rem solid #616161;
+  border-radius: 50%;
+  width: 0.938rem;
+  height: 0.938rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .message-header .read-status .status-indicator {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 100%;
+  background-color: transparent;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .message-header .read-status .status-indicator.unread {
+  background-color: #dc362e;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .notification-description {
+  font-size: 13px;
+  color: #616161;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .notification-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-top: 0.125rem;
+}
+.popover-container .popover-box .notification-section .notification-list .notification-item .notification-content .notification-footer .notification-datetime {
+  font-size: 0.75rem;
+  color: inherit;
+}
+.popover-container .popover-box .notification-section .loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}/*# sourceMappingURL=Notification.css.map */

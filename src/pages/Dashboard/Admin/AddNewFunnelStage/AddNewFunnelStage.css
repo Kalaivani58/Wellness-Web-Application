@@ -1,0 +1,85 @@
+.modal-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-container .modal-content {
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  width: 25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+.modal-container .modal-content .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.25rem;
+}
+.modal-container .modal-content .field-label {
+  font-weight: 400;
+  font-size: 1rem;
+}
+.modal-container .modal-content .checklist-items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 0.02rem solid rgba(97, 97, 97, 0.5176470588);
+  box-shadow: 0rem 0.375rem 0.625rem rgba(0, 0, 0, 0.1019607843);
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  background-color: transparent;
+}
+.modal-container .modal-content .checklist-items-container .checklist-container {
+  max-height: 10rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.25rem;
+  background: transparent;
+}
+.modal-container .modal-content .checklist-items-container .checklist-container .checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  border: #b1b1b1 0.063rem solid;
+  box-shadow: 0.125rem 0.063rem 0.25rem #b0b0b0;
+  transition: 0.2s;
+  width: 97%;
+  position: relative;
+  z-index: 1000;
+}
+.modal-container .modal-content .checklist-items-container .checklist-container .checklist-item:hover {
+  background: rgba(0, 0, 0, 0.1019607843);
+}
+.modal-container .modal-content .checklist-items-container .checklist-container .checklist-item .no-checklist {
+  text-align: center;
+  color: rgba(97, 97, 97, 0.3411764706);
+}
+.modal-container .modal-content .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.6rem;
+}
+.modal-container .modal-content .modal-actions button.save-button {
+  background: #2ead84;
+  color: #ffffff;
+  text-transform: none;
+}
+.modal-container .modal-content .modal-actions button.save-button:hover {
+  background-color: #2ead84;
+  box-shadow: 2px 2px 6px 2px rgba(140, 140, 140, 0.4);
+}
+.modal-container .modal-content .modal-actions button.cancel-btn {
+  border-color: #2ead84;
+  color: #2ead84;
+  text-transform: none;
+}/*# sourceMappingURL=AddNewFunnelStage.css.map */

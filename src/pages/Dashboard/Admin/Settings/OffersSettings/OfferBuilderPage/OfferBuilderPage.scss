@@ -1,0 +1,295 @@
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #f8f9fb; // Page background
+  overflow-x: hidden; // 🚫 Prevent horizontal scroll
+
+  .offer-builder-main-card {
+    width: 95%;
+    max-width: 1350px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    border-radius: 12px !important;
+    box-shadow: 2.5px 2.5px rgb(160, 178, 174) !important;
+
+    // ===== Section Title =====
+    .offer-builder-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 40px;
+    }
+
+    // ==========================
+    // Builder Inputs Section
+    // ==========================
+    .input-section-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      .input-row-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        width: 100%;
+
+
+        .offer-dropdown {
+          flex: 1;
+          min-width: 200px;
+
+
+          .MuiOutlinedInput-root {
+            border-radius: 8px;
+            background-color: #fafafa;
+
+            .MuiOutlinedInput-notchedOutline {
+              border-color: #d1dce5;
+            }
+
+            &:hover .MuiOutlinedInput-notchedOutline {
+              border-color: #2eb088;
+            }
+
+            &.Mui-focused .MuiOutlinedInput-notchedOutline {
+              border-color: #2eb088;
+              border-width: 2px;
+            }
+          }
+        }
+
+        .offer-purpose-and-button-group {
+          display: flex;
+          flex: 1;
+          gap: 10px;
+          flex-wrap: wrap; // ✅ Fix for small screens
+
+          .offer-text-field {
+            flex: 1;
+
+            .MuiOutlinedInput-root {
+              border-radius: 8px;
+            }
+          }
+
+          .generate-offer-button {
+            background-color: #2eb088 !important;
+            color: #fff;
+            text-transform: none;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 8px 16px;
+
+            &:hover {
+              background-color: #239b74 !important;
+            }
+          }
+        }
+      }
+    }
+
+    // ==========================
+    // Offer Builder Table
+    // ==========================
+    .offer-table-container {
+      border: 1px solid #d1dce5;
+      border-radius: 8px;
+      overflow-x: auto; // ✅ Scroll only if table is too wide
+      max-width: 100%;
+      margin-top: 30px;
+
+      .table-header {
+        background-color: #2eb088;
+
+        th {
+          color: #ffffff;
+          font-weight: 600;
+          padding: 10px 16px;
+          text-align: left;
+          white-space: nowrap; // ✅ Prevent long text wrap
+        }
+      }
+
+      td {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        color: #2d3748;
+
+        .MuiIconButton-root {
+          color: #2eb088;
+
+          &:hover {
+            background-color: rgba(46, 176, 136, 0.1);
+          }
+        }
+
+        .MuiChip-root {
+          background-color: #2eb088;
+          color: #fff;
+          font-size: 0.8rem;
+        }
+      }
+    }
+
+    .value-rules-button {
+      align-self: flex-start;
+      background-color: #2eb088 !important;
+      color: #ffffff;
+      text-transform: none;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      padding: 6px 14px;
+      margin-top: 30px;
+
+      &:hover {
+        background-color: #239b74 !important;
+      }
+    }
+
+    // ==========================
+    // Offers List Section
+    // ==========================
+    .offer-utilization-data {
+      .content-card {
+        background-color: #ffffff;
+        border: 0.1px solid gray;
+        border-radius: 12px;
+        box-shadow: 2.5px 2.5px rgb(160, 178, 174);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+
+        margin-top: 30px;
+
+      }
+
+      .filters-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        width: 100%; // ✅ Stay within parent
+
+        .search-input-wrapper {
+          display: flex;
+          align-items: center;
+
+          flex: 1;
+
+          .search-input {
+            flex: 1;
+
+            .MuiOutlinedInput-root {
+              border-radius: 6px;
+              background-color: #fafafa;
+
+              &:hover .MuiOutlinedInput-notchedOutline {
+                border-color: #2eb088;
+              }
+
+              &.Mui-focused .MuiOutlinedInput-notchedOutline {
+                border-color: #2eb088;
+                border-width: 2px;
+              }
+            }
+          }
+        }
+
+        .dropdown-group {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+
+          .filter-dropdown {
+            min-width: 100px;
+            max-width: 90%;
+
+            .MuiSelect-select {
+              display: flex;
+              align-items: center;
+              gap: 2px;
+              font-size: 0.5rem;
+              white-space: nowrap; // ✅ Avoid dropdown overflow
+            }
+          }
+        }
+      }
+.table-container {
+  overflow-x: hidden; // ✅ Remove horizontal scroll
+  max-width: 100%;
+
+  table {
+    width: 100%;
+    min-width: 100%;
+    padding-left: 10px;
+
+    th,
+    td {
+      font-size: 0.75rem; // ✅ Make values smaller
+      text-align: center;
+      word-break: break-word; // ✅ Break long words
+      white-space: normal; // ✅ Allow wrapping for long text
+      padding: 6px 8px;
+    }
+
+    td {
+      // ✅ Apply word wrapping for all values
+      word-wrap: break-word;
+    }
+
+    // ✅ Dot-style Chip styling
+    .MuiChip-root {
+      background-color: transparent !important; // No background
+      border: none !important;
+      box-shadow: none !important;
+      color: #333; // Normal text color
+      font-weight: 500;
+      font-size: 0.7rem !important; // ✅ Make Chip text smaller
+      height: auto !important;
+      padding: 0 !important;
+      display: inline-flex;
+      align-items: center;
+
+      .MuiChip-label {
+        padding: 0 !important;
+        display: flex;
+        align-items: center;
+
+        // Dot Before Text
+        &::before {
+          content: '';
+          display: inline-block;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          margin-right: 6px; // ✅ Slightly reduced spacing
+          flex-shrink: 0;
+        }
+      }
+
+      // Dot colors for statuses
+      &.MuiChip-colorSuccess .MuiChip-label::before {
+        background-color: #48bb78; // Green
+      }
+      &.MuiChip-colorWarning .MuiChip-label::before {
+        background-color: #f6ad55; // Orange
+      }
+      &.MuiChip-colorError .MuiChip-label::before {
+        background-color: #ef4444; // Red
+      }
+    }
+  }
+}
+    }
+  }
+}

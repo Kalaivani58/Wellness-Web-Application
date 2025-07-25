@@ -12,9 +12,13 @@ import PrePaymentSettings from "./PrePaymentSettings/PrePaymentSettings";
 import LostLeadsSettings from "./LostLeadsSettings/LostLeadsSettings";
 import FeedbackSettings from "./FeedbackSettings/FeedbackSettings";
 import PlansAndOffersSettings from "./PlansAndOffersSettings/PlansAndOffersSettings";
+import OffersSettings from "./OffersSettings/OffersSettings";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
+
+
+
 
 interface Branch {
   branch_id: number;
@@ -124,7 +128,8 @@ const AdminSettings: React.FC = () => {
         <Tab label="Post-Payment" className="tab" />
         <Tab label="Lost-Leads" className="tab" />
         <Tab label="Feedback" className="tab" />
-        <Tab label="Plans & Offers" className="tab" />
+        <Tab label="Plans" className="tab" />
+        <Tab label="Offers" className="tab" /> 
       </Tabs>
 
       <Box>
@@ -139,6 +144,9 @@ const AdminSettings: React.FC = () => {
         )}
         {tabValue === 4 && selectedBranchId !== null && (
           <PlansAndOffersSettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 5 && selectedBranchId !== null && (
+          <OffersSettings branchId={selectedBranchId} /> 
         )}
       </Box>
     </Box>

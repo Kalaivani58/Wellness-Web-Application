@@ -1,0 +1,22 @@
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("./assets/fonts/ProximaNovaRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("./assets/fonts/ProximaNovaSemibold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("./assets/fonts/ProximaNovaBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+body {
+  font-family: "Proxima Nova";
+  margin: 0;
+}/*# sourceMappingURL=App.css.map */

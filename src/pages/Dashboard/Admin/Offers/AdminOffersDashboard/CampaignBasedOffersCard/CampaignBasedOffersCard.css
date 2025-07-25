@@ -1,0 +1,246 @@
+.campaign-offers-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem !important;
+  padding: 12px;
+  background-color: #fff;
+  box-shadow: 4px 4px rgb(160, 178, 174) !important;
+  width: 49%;
+  min-width: 350px;
+  height: 380px;
+  box-sizing: border-box;
+}
+.campaign-offers-card .icon-container {
+  width: 45px;
+  height: 45px;
+  background-color: #f3f4f6;
+  border-radius: 6px; /* Rounded square */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+  color: blue;
+}
+.campaign-offers-card .icon-container .Campaign-icon {
+  width: 90%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.campaign-offers-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.campaign-offers-card .card-header .card-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+.campaign-offers-card .card-header .card-title .icon {
+  margin-right: 6px;
+  color: #f97316;
+}
+.campaign-offers-card .card-header .menu-icon {
+  color: #6b7280;
+  font-size: 1.2rem;
+}
+.campaign-offers-card .card-body {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  gap: 16px;
+}
+.campaign-offers-card .card-body .left-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.campaign-offers-card .card-body .left-section .metric-card {
+  background-color: #f9fafb;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #f3f4f6;
+}
+.campaign-offers-card .card-body .left-section .metric-card .metric-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.campaign-offers-card .card-body .left-section .metric-card .metric-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #111827;
+}
+.campaign-offers-card .card-body .left-section .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: -2rem;
+  margin-top: 60px;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-circle-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-circle-bg {
+  fill: none;
+  stroke: #e5e7eb;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-circle-fg {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-text-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-circle-wrapper .progress-text-container .progress-percentage {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #111827;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-label {
+  display: flex;
+  flex-direction: column;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-label h6 {
+  font-weight: 1000;
+  font-size: 2rem;
+  color: #111827;
+}
+.campaign-offers-card .card-body .left-section .conversion-rate .progress-label .progress-text {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+.campaign-offers-card .card-body .right-section {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 35px;
+  box-sizing: border-box;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .y-axis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .y-axis .y-axis-line {
+  display: flex;
+  align-items: center;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .y-axis .y-axis-line .y-axis-label {
+  font-size: 0.7rem;
+  color: #6b7280;
+  width: 30px;
+  text-align: right;
+  margin-right: 6px;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .y-axis .y-axis-line .y-line {
+  flex: 1;
+  border-bottom: 1px dashed #e5e7eb;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 100%;
+  flex: 1;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper .bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 40px;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper .bar-group .bar-pair {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: flex-end;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper .bar-group .bar-pair .bar {
+  width: 12px;
+  border-radius: 2px;
+  transition: height 0.3s ease-in-out;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper .bar-group .bar-pair .reach-bar {
+  background-color: #3b82f6;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper .bar-group .bar-pair .redemptions-bar {
+  background-color: #f97316;
+}
+.campaign-offers-card .card-body .right-section .bar-chart-container .bars-wrapper .bar-group .bar-label {
+  font-size: 8.4px;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.2;
+}
+.campaign-offers-card .card-body .right-section .chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.campaign-offers-card .card-body .right-section .chart-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.campaign-offers-card .card-body .right-section .chart-legend .legend-item .legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 20px;
+}
+.campaign-offers-card .card-body .right-section .chart-legend .legend-item .reach-color {
+  background-color: #3b82f6;
+}
+.campaign-offers-card .card-body .right-section .chart-legend .legend-item .redemptions-color {
+  background-color: #f97316;
+  margin-right: 20px;
+}
+.campaign-offers-card .card-body .right-section .chart-legend .legend-item p {
+  font-size: 0.75rem;
+  color: #4b5563;
+  margin-right: 30px;
+}/*# sourceMappingURL=CampaignBasedOffersCard.css.map */

@@ -1,0 +1,167 @@
+.schedule-container {
+  padding: 1rem 0rem 0rem;
+}
+.schedule-container .user-name {
+  padding: 0.5rem 1.5rem;
+  font-size: large;
+}
+.schedule-container .filter-container {
+  padding: 0 1.8rem;
+}
+.schedule-container .filter-container .filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.schedule-container .calendar-container {
+  padding-left: 1.9rem;
+}
+.schedule-container .calendar-container .toggle-button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-right: 1rem;
+}
+.schedule-container .calendar-container .toggle-button-group .toggle-button-container {
+  border-radius: 0.5rem;
+  box-shadow: 0.125rem 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+}
+.schedule-container .calendar-container .toggle-button-group .toggle-button-container .MuiToggleButton-root {
+  padding: 0.5rem 1rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.schedule-container .calendar-container .toggle-button-group .toggle-button-container .MuiToggleButton-root:hover {
+  background-color: #adadad;
+  color: #1b1c1c;
+}
+.schedule-container .calendar-container .toggle-button-group .toggle-button-container .MuiToggleButton-root.Mui-selected {
+  border-radius: 0.375rem;
+  background-color: #1b1c1c;
+  color: #ffffff;
+}
+.schedule-container .calendar-container .week-calendar-grid {
+  display: grid;
+  grid-template-columns: 5rem repeat(7, 1fr);
+  grid-template-rows: 2.5rem repeat(24, 3.75rem);
+}
+.schedule-container .calendar-container .day-calendar-grid {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  grid-template-rows: 2.5rem repeat(24, 3.75rem);
+}
+.schedule-container .calendar-container .calendar-grid-container {
+  height: 36rem;
+  overflow-y: scroll;
+  box-sizing: border-box;
+}
+.schedule-container .calendar-container .time-header {
+  grid-column: 1/span 1;
+  grid-row: 1/span 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-bottom: 0.063rem solid #adadad;
+  height: 3.125rem;
+  background-color: #f9f9f9;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.schedule-container .calendar-container .date-header {
+  grid-row: 1/span 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-bottom: 0.063rem solid #adadad;
+  height: 3.125rem;
+  background-color: #f9f9f9;
+  position: sticky;
+  top: 0;
+  z-index: 11;
+}
+.schedule-container .calendar-container .time-item {
+  grid-column: 1/span 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 0.063rem solid #adadad;
+  height: 3.75rem;
+  box-sizing: border-box;
+  margin-top: 0.8rem;
+}
+.schedule-container .calendar-container .task-column {
+  grid-row: 2/span 24;
+  border-left: 0.063rem solid #adadad;
+  position: relative;
+  top: 0.8rem;
+}
+.schedule-container .calendar-container .task-column .task-row {
+  border-bottom: 0.063rem solid #adadad;
+  height: 3.75rem;
+  box-sizing: border-box;
+}
+.schedule-container .calendar-container .task-column .task-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.schedule-container .calendar-container .task-box {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  background-color: #d24b4b;
+  color: #1b1c1c;
+  border-radius: 0.25rem;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.schedule-container .calendar-container .task-box.personal-training {
+  background-color: #6babce;
+}
+.schedule-container .calendar-container .task-box.personal-training:hover {
+  box-shadow: 0 0 0.25rem 0.15rem #9fbdce;
+  border: 0.01rem solid #ffffff;
+  transition: box-shadow 0.5s ease border 0.5s ease;
+  cursor: pointer;
+}
+.schedule-container .calendar-container .task-box.yoga {
+  background-color: #88e6c3;
+}
+.schedule-container .calendar-container .task-box.yoga:hover {
+  box-shadow: 0 0 0.25rem 0.15rem #a8e7d0;
+  border: 0.01rem solid #ffffff;
+  transition: box-shadow 0.5s ease border 0.5s ease;
+  cursor: pointer;
+}
+.schedule-container .calendar-container .task-box.hiit {
+  background-color: #fa9c9f;
+}
+.schedule-container .calendar-container .task-box.hiit:hover {
+  box-shadow: 0 0 0.25rem 0.15rem #f9c9cb;
+  border: 0.01rem solid #ffffff;
+  transition: box-shadow 0.5s ease border 0.5s ease;
+  cursor: pointer;
+}
+.schedule-container .calendar-container .task-box.zumba {
+  background-color: #fdef8b;
+}
+.schedule-container .calendar-container .task-box.zumba:hover {
+  box-shadow: 0 0 0.25rem 0.15rem #fef6b8;
+  border: 0.01rem solid #ffffff;
+  transition: box-shadow 0.5s ease border 0.5s ease;
+  cursor: pointer;
+}
+.schedule-container .calendar-container .task-box .task-detail-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}/*# sourceMappingURL=CalendarPage.css.map */

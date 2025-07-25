@@ -1,0 +1,92 @@
+.feedback-settings-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.5rem;
+  border-radius: 0.5rem !important;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+.feedback-settings-container .table-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  display: flex;
+  border-radius: inherit;
+  margin: 1rem;
+  border: 1px solid #d9d9d9;
+  margin-bottom: 0rem;
+}
+.feedback-settings-container .table-header,
+.feedback-settings-container .table-row {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1.5fr 1.5fr 1.5fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+.feedback-settings-container .table-header {
+  background-color: #2ead84;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-right: 1rem;
+}
+.feedback-settings-container .table-header .header-cell {
+  color: white;
+  font-weight: 600;
+}
+.feedback-settings-container .table-header .on-off {
+  text-align: center;
+}
+.feedback-settings-container .table-header .header-button {
+  background-color: #fff !important;
+  color: #333 !important;
+  box-shadow: none !important;
+  text-transform: none;
+  font-size: 0.8rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  width: 100%;
+}
+.feedback-settings-container .table-body {
+  max-height: 283px;
+  overflow-y: auto;
+}
+.feedback-settings-container .table-row {
+  border-bottom: 1px solid #e0e0e0;
+  padding-right: 0;
+}
+.feedback-settings-container .table-row:last-child {
+  border-bottom: none;
+}
+.feedback-settings-container .body-cell {
+  padding: 0.5rem 0;
+}
+.feedback-settings-container .on-off {
+  justify-self: center;
+}
+.feedback-settings-container .MuiTypography-root {
+  font-weight: 600;
+}
+.feedback-settings-container .custom-switch .MuiSwitch-switchBase.Mui-checked {
+  color: #2ead84;
+}
+.feedback-settings-container .custom-switch .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: #2ead84;
+}
+.feedback-settings-container .role-select {
+  width: 100%;
+}
+.feedback-settings-container .role-select .MuiOutlinedInput-root {
+  border-radius: 0.5rem;
+  background-color: #fff;
+}
+.feedback-settings-container .table-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
+  background-color: #fff;
+}
+.feedback-settings-container .table-footer .MuiButton-root {
+  background-color: #2ead84 !important;
+  text-transform: none;
+}/*# sourceMappingURL=FeedbackSettings.css.map */

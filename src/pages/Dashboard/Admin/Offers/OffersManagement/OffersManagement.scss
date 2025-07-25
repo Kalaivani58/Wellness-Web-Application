@@ -1,0 +1,221 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
+
+.offers-management {
+  padding-left: 0.1px;
+  padding-top: 20px;
+  background-color: #f8f9fb;
+  height: 100vh;
+  margin-top: -2.5rem;
+
+  .page-header {
+    @include flexBox($align-items: flex-start, $justify-content: space-between);
+
+    .page-title {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #333;
+    }
+
+    .today-date {
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+  }
+
+  .search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      width: 25px;
+      height: 25px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+
+      .MuiOutlinedInput-root {
+        border-radius: 6px;
+        padding-left: 40px;
+
+        input {
+          padding-left: 0 !important;
+        }
+      }
+    }
+  }
+
+
+
+
+  .content-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 2.5px 2.5px rgb(160, 178, 174);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+    height: 28rem;
+  }
+
+  .filters-row {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    flex-wrap: wrap;
+
+    .search-input {
+      max-width: 250px;
+
+      .MuiOutlinedInput-root {
+        border-radius: 6px;
+
+
+        .MuiInputAdornment-root .MuiSvgIcon-root {
+          color: rgba(0, 0, 0, 0.54);
+        }
+      }
+    }
+
+    .dropdown-group {
+      display: flex;
+      gap: 10px;
+      background-color: #fff;
+
+      .filter-dropdown {
+        min-width: 150px;
+        
+      
+        .MuiSelect-select {
+          @include flexBox($align-items: center, );
+          gap: 5px;
+          font-size: 0.85rem;
+
+
+          .MuiSvgIcon-root {
+            color: rgba(0, 0, 0, 0.54);
+          }
+        }
+      }
+    }
+  }
+
+  .table-container {
+    border-radius: 10px;
+    overflow-x: hidden;
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+
+      th,
+      td {
+        border: none;
+        font-size: 0.85rem;
+        padding: 12px 10px;
+        text-align: center;
+      }
+
+      th {
+        font-weight: 600;
+        color: #444;
+        background-color: transparent;
+        border-bottom: 1px solid #e0e0e0;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      tbody tr:hover {
+        background-color: #fafafa;
+      }
+
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 6px;
+
+      .MuiIconButton-root {
+        padding: 5px;
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .table-container table td:nth-child(11) {
+    text-align: left;
+
+    .MuiChip-root {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #333 !important;
+      font-weight: normal !important;
+      height: auto !important;
+      padding: 0 !important;
+      display: inline-flex;
+      align-items: center;
+
+      .MuiChip-label {
+        padding: 0 !important;
+      }
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 8px;
+        flex-shrink: 0;
+      }
+
+      &.MuiChip-colorSuccess::before {
+        background-color: #4CAF50;
+      }
+
+      &.MuiChip-colorError::before {
+        background-color: #F44336;
+      }
+
+      &.MuiChip-colorWarning::before {
+        background-color: #FFC107;
+      }
+    }
+  }
+
+  .dialog-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .detail-item {
+      @include flexBox($justify-content: space-between);
+    }
+  }
+
+  .close-btn {
+    background-color: #e0e0e0;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #d5d5d5;
+    }
+  }
+}

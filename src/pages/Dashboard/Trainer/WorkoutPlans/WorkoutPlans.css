@@ -1,0 +1,89 @@
+.workout-plans-container {
+  padding: 1rem 2rem 0;
+}
+.workout-plans-container .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.workout-plans-container .header .title {
+  font-weight: bold;
+}
+.workout-plans-container .header .create-btn {
+  background-color: #dc362e;
+  border-radius: 0.5rem;
+}
+.workout-plans-container .workout-content {
+  height: 82vh;
+  margin-top: 1rem;
+  display: flex;
+  gap: 4rem;
+}
+.workout-plans-container .workout-content .library-section {
+  flex: 1.5;
+  overflow-y: auto;
+  max-height: 100%;
+}
+.workout-plans-container .workout-content .create-plan-section {
+  flex: 2;
+  overflow-y: auto;
+  max-height: 100%;
+}
+.workout-plans-container .tabs-container {
+  margin: 1rem 0;
+}
+.workout-plans-container .tabs-container .MuiTabs-root {
+  background-color: #ffffff;
+  transition: background-color 0.3s;
+  border-radius: 0.4rem;
+}
+.workout-plans-container .tabs-container .MuiTabs-root .Mui-selected {
+  color: #dc362e;
+  border-radius: 0.4rem;
+  border: 0.063rem solid #dc362e;
+}
+.workout-plans-container .loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10rem;
+}
+.workout-plans-container .plans-container {
+  flex-wrap: wrap;
+  display: flex;
+  flex-direction: row;
+  gap: 4rem;
+}
+.workout-plans-container .plans-container .plan-card {
+  width: 15.625rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+.workout-plans-container .plans-container .plan-card .plan-header {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 1rem;
+}
+.workout-plans-container .plans-container .plan-card .plan-header .avatar {
+  width: 3.125rem;
+  height: 3.125rem;
+}
+.workout-plans-container .plans-container .plan-card .plan-header .plan-details .client-name {
+  color: rgba(97, 97, 97, 0.5176470588);
+}
+.workout-plans-container .plans-container .plan-card .plan-header .plan-details .plan-duration {
+  color: rgba(97, 97, 97, 0.5176470588);
+  margin-top: 0.25rem;
+}
+.workout-plans-container .plans-container .plan-card .plan-name {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+.workout-plans-container .no-plans {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+}/*# sourceMappingURL=WorkoutPlans.css.map */

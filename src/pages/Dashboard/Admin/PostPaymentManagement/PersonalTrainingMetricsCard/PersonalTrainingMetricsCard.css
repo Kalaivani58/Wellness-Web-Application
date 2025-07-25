@@ -1,0 +1,284 @@
+.pt-metrics-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.pt-metrics-wrapper .blue-line-indicator {
+  position: absolute;
+  top: 0.5rem;
+  left: -0.25rem;
+  width: 0.25rem;
+  height: 1.75rem;
+  background: linear-gradient(180deg, #007bff 0%, #007bff 50%, #007bff 100%);
+  border-radius: 0.125rem;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.pt-metrics-wrapper .blue-line-indicator .message-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.1rem;
+  transform: translateY(-50%);
+  z-index: 1000;
+  width: -moz-fit-content;
+  width: fit-content;
+  color: #ffffff;
+  font-size: 1rem;
+  background-color: #007bff;
+  border-radius: 10%;
+  padding: 0.375rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(74, 144, 226, 0.3);
+}
+
+.pt-metrics-card {
+  position: relative;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+}
+.pt-metrics-card.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pt-metrics-card .card-content {
+  padding: 1.2rem 1.25rem 0.75rem 0.75rem !important;
+  height: 100%;
+}
+.pt-metrics-card .card-content .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+.pt-metrics-card .card-content .card-header .card-title {
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+}
+.pt-metrics-card .card-content .card-header .card-title .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  background-color: #ffffff;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 20%;
+  padding: 0.05rem;
+  margin-right: 0.0625rem;
+  border: 0.001rem solid #bfbfbf;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+.pt-metrics-card .card-content .card-header .card-title .icon-container .filter-icon {
+  width: 80% !important;
+  height: 80% !important;
+}
+.pt-metrics-card .card-content .card-header .card-title .title-text {
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  padding-left: 0.4375rem;
+}
+.pt-metrics-card .card-content .card-header .card-controls {
+  display: flex;
+  align-items: center;
+  padding-right: 0;
+}
+.pt-metrics-card .card-content .card-header .card-controls .toggle-group {
+  margin-right: 0.0625rem;
+  height: 1.4375rem;
+  border-radius: 1.4375rem;
+  background-color: #d9d9d9;
+  padding: 0.2rem;
+}
+.pt-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped {
+  border: none;
+}
+.pt-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButtonGroup-grouped:not(:first-of-type) {
+  margin-left: 0.125rem;
+}
+.pt-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButton-root {
+  font-size: 0.9375rem;
+  min-width: 1.4375rem;
+  height: 1.4375rem;
+  border-radius: 50%;
+  padding: 0;
+  color: black;
+  background-color: transparent;
+}
+.pt-metrics-card .card-content .card-header .card-controls .toggle-group .MuiToggleButton-root.Mui-selected {
+  background-color: #2a25ff;
+  color: #ffffff;
+  font-weight: 1500;
+}
+.pt-metrics-card .card-content .card-header .card-controls .menu-button {
+  padding: 0.25rem;
+}
+.pt-metrics-card .card-content .main-content {
+  display: flex;
+  height: calc(100% - 6rem);
+}
+.pt-metrics-card .card-content .main-content .chart-container {
+  flex: 0 0 60%;
+  padding-right: 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.pt-metrics-card .card-content .main-content .chart-container .loading-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item {
+  display: flex;
+  align-items: center;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: white;
+  margin-right: 0.5rem;
+  position: relative;
+  flex-shrink: 0;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper.pt-taken-wrapper {
+  border: 0.125rem solid #8b5fbf;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper.pt-not-taken-wrapper {
+  border: 0.125rem solid #ff9999;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper.repeat-pt-wrapper {
+  border: 0.125rem solid #4ecdc4;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot.pt-taken-dot {
+  background-color: #8b5fbf;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot.pt-not-taken-dot {
+  background-color: #ff9999;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-dot-wrapper .legend-dot.repeat-pt-dot {
+  background-color: #4ecdc4;
+}
+.pt-metrics-card .card-content .main-content .chart-container .legend-container .legend-item .legend-text {
+  color: grey;
+  font-size: 0.75rem;
+}
+.pt-metrics-card .card-content .main-content .chart-container .chart-wrapper {
+  width: 100%;
+  height: 21.875rem;
+}
+.pt-metrics-card .card-content .main-content .chart-container .chart-wrapper .recharts-responsive-container {
+  width: 100% !important;
+  height: 100%;
+}
+.pt-metrics-card .card-content .main-content .metric-container {
+  flex: 0 0 40%;
+  height: 100%;
+}
+.pt-metrics-card .card-content .main-content .metric-container .metric-box {
+  border: 0.063rem solid #f0f0f0;
+  border-radius: 0.625rem;
+  padding: 1rem;
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.05);
+  background-color: #fafbfc;
+  width: calc(100% - 4.5rem);
+  height: calc(100% - 1rem);
+  display: flex;
+  flex-direction: column;
+}
+.pt-metrics-card .card-content .main-content .metric-container .metric-box .metrics-title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+  color: #424242;
+}
+.pt-metrics-card .card-content .main-content .metric-container .metric-box .metrics-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.063rem dotted #e0e0e0;
+  padding-bottom: 0.5rem;
+}
+.metric-row .metric-label-container {
+  display: flex;
+  align-items: center;
+}
+.metric-row .metric-label-container .metric-icon-wrapper {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+}
+.metric-row .metric-label-container .metric-icon-wrapper:has(.metric-icon [color="#8B5FBF"]) {
+  background-color: #f3f0ff;
+}
+.metric-row .metric-label-container .metric-icon-wrapper:has(.metric-icon [color="#FF6B6B"]) {
+  background-color: #ffe8e8;
+}
+.metric-row .metric-label-container .metric-icon-wrapper:has(.metric-icon [color="#4ECDC4"]) {
+  background-color: #e8f8f7;
+}
+.metric-row .metric-label-container .metric-icon-wrapper:has(.metric-icon [color="#4A90E2"]) {
+  background-color: #e8f4ff;
+}
+.metric-row .metric-label-container .metric-icon-wrapper:has(.metric-icon [color="#95C11F"]) {
+  background-color: #f0f8e8;
+}
+.metric-row .metric-label-container .metric-icon-wrapper:has(.metric-icon [color="#F39C12"]) {
+  background-color: #fff8e8;
+}
+.metric-row .metric-label-container .metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.metric-row .metric-label-container .metric-label {
+  color: #424242;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.metric-row .metric-value {
+  font-weight: 700;
+  min-width: 3rem;
+  text-align: right;
+  color: #000000;
+  font-size: 1rem;
+}/*# sourceMappingURL=PersonalTrainingMetricsCard.css.map */

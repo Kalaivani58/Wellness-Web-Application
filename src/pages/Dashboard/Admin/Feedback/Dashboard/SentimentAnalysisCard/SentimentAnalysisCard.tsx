@@ -26,6 +26,7 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./SentimentAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api"; 
+import sentiment from'../../../../../../../src/assets/media/gif/sentiment.gif'
 
 interface SentimentMetric {
     subject: string;
@@ -289,11 +290,11 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
                 <CardContent className="card-content">
                     <Box className="card-header">
                         <Box className="card-title">
-                            <Box className="icon-container">
-                                <SentimentSatisfiedOutlinedIcon className="title-icon" />
+                             <Box className="icon-container">
+                                <img src={sentiment} alt="sentiment Icon" className="sentiment-icon" />
                             </Box>
-                            <Typography variant="subtitle1" className="title-text">
-                                Sentiment Analysis
+                            <Typography className="card-title" variant="subtitle1">
+                               Sentiment Analysis
                             </Typography>
                         </Box>
                         <IconButton
@@ -305,7 +306,7 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
                         </IconButton>
                     </Box>
                     <Box className="filter-controls">
-                        {/* Services Dropdown */}
+                 
                         <FormControl size="small" className="filter-select">
                             <Select
                                 value={serviceFilter}
@@ -324,7 +325,7 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
                                 ))}
                             </Select>
                         </FormControl>
-                        {/* Types Dropdown */}
+                      
                         <FormControl size="small" className="filter-select">
                             <Select
                                 value={typeFilter}

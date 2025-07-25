@@ -1,0 +1,36 @@
+.add-lead-popup .MuiDialogTitle-root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+}
+.add-lead-popup .close-icon {
+  position: absolute;
+  right: 0.9rem;
+  top: 0.9rem;
+  color: #1b1c1c;
+}
+.add-lead-popup .MuiDialogContent-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.725rem;
+}
+.add-lead-popup .MuiDialogTitle-root + .css-kw13he-MuiDialogContent-root {
+  padding-top: 1rem;
+}
+.add-lead-popup .MuiTextField-root {
+  width: 100%;
+}
+.add-lead-popup .MuiFormControlLabel-root {
+  margin-top: -0.5rem;
+}
+.add-lead-popup .MuiDialogActions-root {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.add-lead-popup .add-btn {
+  background-color: #2EAD84;
+  color: #ffffff;
+}/*# sourceMappingURL=AddNewLead.css.map */

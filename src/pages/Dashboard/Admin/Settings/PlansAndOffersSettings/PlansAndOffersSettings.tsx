@@ -138,7 +138,7 @@ const PlansAndOffersSettings: React.FC<PlansAndOffersSettingsProps> = ({
                 onClose={() => setIsAlertVisible(false)}
             />
             <Box className="plans-and-offer-header">
-                <Typography className="plans-title">Plans & Offers</Typography>
+                <Typography className="plans-title">Plans</Typography>
                 <Typography
                     className="add-plan-button"
                     onClick={() => {

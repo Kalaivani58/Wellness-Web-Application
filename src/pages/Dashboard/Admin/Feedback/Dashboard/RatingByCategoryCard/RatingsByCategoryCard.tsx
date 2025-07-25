@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
+
 import {
     ResponsiveContainer,
     BarChart,
@@ -29,6 +29,7 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./RatingsByCategoryCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import category from'../../../../../../../src/assets/media/gif/category.gif'
 
 interface RatingCategoryData {
     name: string;
@@ -177,8 +178,12 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
                 <CardContent className="card-content">
                     <Box className="card-header">
                         <Box className="card-title">
-                            <Box className="icon-container"><FormatListBulletedIcon className="title-icon" /></Box>
-                            <Typography variant="subtitle1" className="title-text">Ratings by Category</Typography>
+                           <Box className="icon-container">
+                                <img src={category} alt="category  Icon" className="category-icon" />
+                            </Box>
+                            <Typography className="card-title" variant="subtitle1">
+                               Rating By category 
+                            </Typography>
                         </Box>
                         <IconButton size="small" onClick={handleMenuClick} className="menu-button"><MoreVertIcon fontSize="small" /></IconButton>
                         <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose} PaperProps={{ sx: { p: 1, minWidth: 200 } }}>

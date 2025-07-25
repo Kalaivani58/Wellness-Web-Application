@@ -1,0 +1,114 @@
+.offers-main-container {
+  background-color: #f8f9fb;
+  min-height: 110vh;
+  padding: 0;
+
+  .sticky-header-tabs {
+    position: sticky;
+    top: 62px; 
+    z-index: 1000;
+    background-color: rgb(246, 248, 250);
+    padding: 0;
+    width: 100%;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 16px;
+
+    .page-title {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #333;
+      margin: 0;
+    }
+
+    .today-date {
+      color: #666;
+      font-size: 1rem;
+      font-weight: bold;
+      margin: 0;
+    }
+
+
+    .branch {
+      background-color: #fff;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      min-width: 240px; 
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+      .MuiInputBase-root {
+        border-radius: 8px;
+        padding-right: 32px; 
+        padding-left: 14px;
+        min-height: 48px;
+        font-size: 1rem;
+      }
+
+      .MuiInputLabel-root {
+        font-size: 0.85rem;
+        color: #6b7280;
+        transform: translate(14px, -6px) scale(0.9);
+        background-color: #ffffff;
+        padding: 0 4px;
+      }
+
+      .MuiSelect-select {
+        display: flex;
+        align-items: center;
+      }
+
+      .MuiSelect-icon {
+        right: 8px; 
+        color: #6b7280;
+      }
+
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #d1d5db;
+        border-radius: 8px;
+      }
+
+      .MuiOutlinedInput-root.Mui-focused {
+        .MuiOutlinedInput-notchedOutline {
+          border-color: #2ead84;
+          border-width: 2px;
+        }
+        .MuiInputLabel-root {
+          color: #2ead84;
+        }
+      }
+    }
+  }
+
+  .offers-header-tabs {
+    margin: 0;
+    padding-left: 10px;
+
+    .MuiTab-root {
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      color: #6b7280;
+      padding: 12px 14px;
+    }
+
+    .Mui-selected {
+      color: #2ead84 !important;
+      font-weight: 700;
+    }
+
+    .MuiTabs-indicator {
+      background-color: #2ead84;
+      height: 3px;
+      border-radius: 2px;
+    }
+  }
+
+  .content-area {
+    padding: 16px;
+  }
+}

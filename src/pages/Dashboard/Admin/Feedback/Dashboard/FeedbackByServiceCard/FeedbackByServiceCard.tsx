@@ -12,12 +12,13 @@ import {
     ToggleButton,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import BarChartIcon from "@mui/icons-material/BarChart";
+
 
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackByServiceCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import service from'../../../../../../../src/assets/media/gif/service.gif'
 
 interface FeedbackByServiceCardProps {
     branchId: number | null;
@@ -162,10 +163,10 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
                     <Box className="card-header">
                         <Box className="card-title">
                             <Box className="icon-container">
-                                <BarChartIcon className="title-icon" />
+                                <img src={service} alt="service Icon" className="service-icon" />
                             </Box>
-                            <Typography variant="subtitle1" className="title-text">
-                                Feedback by Service
+                            <Typography className="card-title" variant="subtitle1">
+                               Feedback By Service
                             </Typography>
                         </Box>
                         <Box className="card-controls">

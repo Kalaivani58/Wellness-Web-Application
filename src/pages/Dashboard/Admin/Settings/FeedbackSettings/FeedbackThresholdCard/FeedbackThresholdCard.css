@@ -1,0 +1,123 @@
+.outer-card {
+  padding: 1.2rem;
+  padding-right: 0.8rem;
+  background-color: #fff;
+  max-width: 650px;
+  margin: -1rem 0rem 2rem 0rem;
+  border-radius: 0.5rem !important;
+}
+.outer-card .MuiPaper-root {
+  border-radius: 0.5rem;
+}
+.outer-card .feedback-threshold-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #d9d9d9;
+  max-height: 500px;
+  width: 40rem;
+}
+.outer-card .feedback-threshold-card .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #2ead84;
+  color: #ffffff;
+  padding: 0.75rem 15px;
+}
+.outer-card .feedback-threshold-card .card-header .MuiTypography-root {
+  font-weight: 600;
+}
+.outer-card .feedback-threshold-card .card-header .dropdown-wrapper {
+  text-align: start;
+  background-color: #ffffff;
+  border-radius: 0.3125rem;
+  min-width: 220px;
+}
+.outer-card .feedback-threshold-card .card-header .dropdown-wrapper .MuiSelect-select {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.outer-card .feedback-threshold-card .card-header .dropdown-wrapper .MuiOutlinedInput-notchedOutline {
+  border: none;
+}
+.outer-card .feedback-threshold-card .content-scroll {
+  overflow-y: auto;
+  padding-right: 12px;
+  flex-grow: 1;
+}
+.outer-card .feedback-threshold-card .content-scroll .saving-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #e0e0e0;
+  padding: 18px 20px;
+  margin-right: -10px;
+  padding-top: 30px;
+  padding-bottom: 10px;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .label {
+  font-weight: 600;
+  min-width: 200px;
+  text-align: left;
+  color: #0b0000;
+  font-size: 1rem;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .slider-section {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 14px;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .slider-section .MuiSlider-root {
+  flex: 1;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .slider-section .MuiSlider-root .MuiSlider-valueLabel {
+  background-color: #3ea8f5;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .slider-section .MuiSlider-root .MuiSlider-thumb {
+  background-color: #ffffff;
+  border: 6px solid #3ea8f5;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .slider-section .MuiSlider-root .MuiSlider-track {
+  background-color: #3ea8f5;
+  border: #3ea8f5;
+  height: 6px;
+}
+.outer-card .feedback-threshold-card .content-scroll .section-row .slider-section .threshold-box {
+  border: 2px solid rgb(217, 217, 217);
+  padding: 5px 1px;
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 65px;
+  text-align: center;
+  background-color: #fff;
+}
+.outer-card .feedback-threshold-card .content-scroll .toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #e0e0e0;
+  padding: 18px 20px;
+  margin-right: -10px;
+  color: #0b0000;
+}
+.outer-card .feedback-threshold-card .content-scroll .toggle-row .label-text {
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+}
+.outer-card .feedback-threshold-card .content-scroll .toggle-row .custom-switch .MuiSwitch-switchBase.Mui-checked {
+  color: #2ead84;
+}
+.outer-card .feedback-threshold-card .content-scroll .toggle-row .custom-switch .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: #2ead84;
+}/*# sourceMappingURL=FeedbackThresholdCard.css.map */

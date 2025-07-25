@@ -1,0 +1,325 @@
+.pt-renewal-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem !important;
+  padding: 12px;
+  background-color: #fff;
+  box-shadow: 4px 4px rgb(160, 178, 174) !important;
+  width: 49%;
+  min-width: 350px;
+  height: 330px;
+  box-sizing: border-box;
+}
+.pt-renewal-card .icon-container {
+  width: 45px;
+  height: 45px;
+  background-color: #f3f4f6;
+  border-radius: 6px;
+  /* Rounded square */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+  color: blue;
+}
+.pt-renewal-card .icon-container .Renewal-icon {
+  width: 90%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.pt-renewal-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pt-renewal-card .card-header .card-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1f2937;
+  margin-right: auto;
+}
+.pt-renewal-card .card-header .card-title .icon {
+  margin-right: 6px;
+  color: #4f46e5;
+}
+.pt-renewal-card .card-header .menu-icon {
+  color: #6b7280;
+  font-size: 1.2rem;
+}
+.pt-renewal-card .card-body-content {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+}
+.pt-renewal-card .card-body-content .left-section {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+  margin-right: 15px;
+}
+.pt-renewal-card .card-body-content .left-section .metric-card {
+  background-color: #f9fafb;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #f3f4f6;
+}
+.pt-renewal-card .card-body-content .left-section .metric-card .metric-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.pt-renewal-card .card-body-content .left-section .metric-card .metric-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #111827;
+}
+.pt-renewal-card .card-body-content .left-section .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: -2rem;
+  margin-top: 30px;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-circle-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-circle-wrapper .progress-circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-circle-wrapper .progress-circle-bg {
+  fill: none;
+  stroke: #e5e7eb;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-circle-wrapper .progress-circle-fg {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-circle-wrapper .progress-text-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-circle-wrapper .progress-text-container .progress-percentage {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #111827;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-label {
+  display: flex;
+  flex-direction: column;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-label h6 {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #111827;
+}
+.pt-renewal-card .card-body-content .left-section .conversion-rate .progress-label .progress-text {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+.pt-renewal-card .card-body-content .right-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  position: relative;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .chart-top-labels {
+  display: flex;
+  flex: 1;
+  font-size: 0.3rem;
+  color: #374151;
+  font-weight: 400;
+  margin-right: 5px;
+  margin-bottom: 10px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .chart-top-labels .label-pt-name {
+  flex: 0 0 80px;
+  text-align: left;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .chart-top-labels .label-without-offer {
+  flex: 1;
+  text-align: right;
+  padding-right: 15px;
+  font-size: 15px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .chart-top-labels .label-with-offer {
+  flex: 1;
+  text-align: left;
+  padding-left: 15px;
+  margin-right: -160px;
+  font-size: 15px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .time-filters {
+  display: flex;
+  border: 1px solid #e5e7eb;
+  border-radius: 5rem;
+  flex-shrink: 0;
+  margin-top: -120px;
+  margin-right: 20px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .time-filters .filter-button {
+  min-width: 30px;
+  padding: 2px 5px;
+  font-size: 0.6rem;
+  color: #6b7280;
+  border: none;
+  cursor: pointer;
+  border-radius: 20rem;
+}
+.pt-renewal-card .card-body-content .right-section .chart-top-row .time-filters .filter-button.active {
+  background-color: #10b981;
+  color: #fff;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 5px;
+  padding-right: 5px;
+  position: relative;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .vertical-grid-lines {
+  position: absolute;
+  top: 0;
+  left: 90px;
+  height: 100%;
+  width: calc(100% - 100px);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+  margin-top: -20px;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .vertical-grid-lines .grid-line {
+  height: 100%;
+  width: 1px;
+  background-color: #e5e7eb;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .vertical-grid-lines .grid-line:nth-child(4) {
+  background-color: #9ca3af;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .bar-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 18px;
+  position: relative;
+  z-index: 1;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .bar-row .row-label {
+  font-size: 0.75rem;
+  color: #374151;
+  width: 80px;
+  flex-shrink: 0;
+  text-align: left;
+  margin-right: 10px;
+  z-index: 1;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .bar-row .bars-container {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 90px);
+  position: relative;
+  height: 100%;
+  justify-content: center;
+  z-index: 1;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .bar-row .bars-container .bar {
+  height: 12px;
+  border-radius: 2px;
+  position: absolute;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .bar-row .bars-container .without-offer-bar {
+  background-color: #ef4444;
+  right: 50%;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .bar-row .bars-container .with-offer-bar {
+  background-color: #10b981;
+  left: 50%;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .x-axis-horizontal {
+  display: flex;
+  justify-content: space-between;
+  width: calc(100% - 90px);
+  margin-left: 90px;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .x-axis-horizontal .x-axis-tick {
+  font-size: 0.6rem;
+  color: #6b7280;
+  position: relative;
+  transform: translateX(-50%);
+}
+.pt-renewal-card .card-body-content .right-section .horizontal-bar-chart .x-axis-horizontal .x-axis-tick:before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 1px;
+  height: 3px;
+  background-color: #e5e7eb;
+}
+.pt-renewal-card .card-body-content .right-section .chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+  margin-right: 30px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 45px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-legend .legend-item .legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.pt-renewal-card .card-body-content .right-section .chart-legend .legend-item .without-offer-color {
+  background-color: #ef4444;
+}
+.pt-renewal-card .card-body-content .right-section .chart-legend .legend-item .with-offer-color {
+  background-color: #10b981;
+}
+.pt-renewal-card .card-body-content .right-section .chart-legend .legend-item p {
+  font-size: 0.65rem;
+  color: #374151;
+}/*# sourceMappingURL=PTRenewalCard.css.map */
