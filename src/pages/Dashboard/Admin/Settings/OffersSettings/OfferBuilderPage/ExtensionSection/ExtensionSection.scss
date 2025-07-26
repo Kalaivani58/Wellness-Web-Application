@@ -1,0 +1,212 @@
+
+
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+ .extension-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: rgb(229, 235, 234) !important;
+  max-width: 445px;
+  margin: auto;
+  width: 55rem;
+  min-height: 31rem;
+  margin-left: 0px;
+  
+}
+
+.extension-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+   
+
+  .section-block {
+   @include flexBox($direction: column);
+    gap: 16px;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #111;
+    background: none; 
+    padding: 0;       
+  }
+
+  .field-row {
+      @include flexBox($align-items: center, $justify-content: space-between);
+    gap: 16px;
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .compact-input {
+      width: 140px;
+    }
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0 0 8px 0;
+  }
+
+  .custom-months-row {
+      @include flexBox($align-items: center, $justify-content: space-between);
+    gap: 16px;
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .counter-box {
+        @include flexBox($align-items: center);
+      border: 1px solid #ccc;
+      border-radius: 16px;
+      padding: 4px 12px;
+      gap: 12px;
+    }
+  }
+
+  .add-button-container {
+       @include flexBox( $justify-content: flex-start);
+
+    .add-button {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: none;
+      padding: 5px 16px;
+      background-color: #2eb088;
+      color: #fff;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #269a77;
+      }
+    }
+  }
+
+  .extension-next-btn {
+       @include flexBox( $justify-content: flex-end);
+    margin-top: 16px;
+
+    .next-button {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      background-color: #2eb088;
+      color: white;
+      text-transform: none;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #269a77;
+      }
+    }
+  }
+}
+
+
+
+.extension-section {
+ @include flexBox($direction: column);;
+  gap: 24px;
+
+  .section-block {
+  @include flexBox($direction: column);
+    gap: 16px;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #111;
+    background: none; 
+    padding: 0;       
+  }
+
+  .field-row {
+      @include flexBox($align-items: center, $justify-content: space-between);
+    gap: 16px;
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .compact-input {
+      width: 140px;
+    }
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0 0 8px 0;
+  }
+
+  .custom-months-row {
+     @include flexBox($align-items: center, $justify-content: space-between);
+    gap: 16px;
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .counter-box {
+       @include flexBox($align-items: center);
+      border: 1px solid #ccc;
+      border-radius: 16px;
+      padding: 4px 12px;
+      gap: 12px;
+    }
+  }
+
+  .add-button-container {
+      @include flexBox( $justify-content: flex-start);
+
+    .add-button {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: none;
+      padding: 5px 16px;
+      background-color: #2eb088;
+      color: #fff;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #269a77;
+      }
+    }
+  }
+
+  .extension-next-btn {
+       @include flexBox( $justify-content: flex-end);
+    margin-top: 16px;
+
+    .next-button {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      background-color: #2eb088;
+      color: white;
+      text-transform: none;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #269a77;
+      }
+    }
+  }
+}

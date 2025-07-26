@@ -19,7 +19,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import DeleteIcon from '@mui/icons-material/Delete';
 
-import './OfferRedeem.scss'; // ✅ Ensure SCSS import is present
+import './OfferRedeem.scss';
 
 interface RedeemItem {
   id: number;
@@ -90,13 +90,13 @@ const OfferRedeem: React.FC = () => {
   return (
     <Box className="page-wrapper">
       <Box className="main-offer-redeem-card">
-        {/* Wallet Redeem Settings */}
+
         <Box className="redeem-section-card">
           <Typography variant="h5" component="h1" className="section-title-settings">
             Wallet Redeem Settings
           </Typography>
 
-          {/* Input Section */}
+    
           <Box className="redeem-input-card-content">
             <Box className="redeem-input-header">
               <Typography>Redeem Option</Typography>
@@ -171,7 +171,7 @@ const OfferRedeem: React.FC = () => {
                 </Box>
         </Box>
 
-        {/* Redemption Rules */}
+
         <Box className="redeem-section-card">
           <Typography variant="h5" component="h2" className="section-title">
             Redemption Rules
@@ -197,7 +197,7 @@ const OfferRedeem: React.FC = () => {
           </Box>
         </Box>
 
-        {/* Redeem Items List */}
+ 
         <Box className="redeem-section-card">
           <Typography variant="h5" component="h2" className="section-title-settings">
             Redeem Items List

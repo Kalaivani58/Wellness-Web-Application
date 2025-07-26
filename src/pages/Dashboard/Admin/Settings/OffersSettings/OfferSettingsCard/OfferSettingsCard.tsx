@@ -18,14 +18,13 @@ import {
 import CheckIcon from "@mui/icons-material/Check";
 import "./OfferSettingsCard.scss";
 
-// Define the type for content within reward cells
 type RewardCellContent = {
   value: string;
   isInput?: boolean;
   isChecked?: boolean;
 };
 
-// Define the interface for a single row of service data
+
 interface ServiceRowData {
   serviceType: string;
   onOff: boolean;
@@ -36,7 +35,6 @@ interface ServiceRowData {
   goodie: RewardCellContent;
 }
 
-// Sample data for the service settings table
 const serviceData: ServiceRowData[] = [
   {
     serviceType: "Pre-Sale",
@@ -145,7 +143,7 @@ const OfferSettingsCard: React.FC = () => {
             size="small"
             defaultValue={content.value}
             className="reward-input"
-            InputProps={{ disableUnderline: true }} // Remove underline for a cleaner look
+            InputProps={{ disableUnderline: true }} 
           />
         ) : (
           <Typography className="reward-text">{content.value}</Typography>

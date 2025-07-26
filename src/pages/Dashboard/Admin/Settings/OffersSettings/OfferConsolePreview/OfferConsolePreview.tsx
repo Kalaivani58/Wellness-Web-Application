@@ -13,15 +13,14 @@ import {
   IconButton,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
-import AccessTimeIcon from '@mui/icons-material/AccessTime'; // Changed from CalendarTodayIcon to AccessTimeIcon
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { KeyboardArrowDown as KeyboardArrowDownIcon } from '@mui/icons-material';
 
-// Import your SCSS file
+
 import './OfferConsolePreview.scss';
 
-// Interface for Offer Card data
 interface OfferCardProps {
   name: string;
   createdOn: string;
@@ -32,7 +31,7 @@ interface OfferCardProps {
   count: number;
 }
 
-// Reusable OfferCard Component
+
 const OfferCard: React.FC<OfferCardProps> = ({
   name,
   createdOn,

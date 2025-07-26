@@ -1,6 +1,8 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
 .page-wrapper {
-  display: flex;
-  justify-content: center;
+    @include flexBox( $justify-content: center);
   padding: 40px 20px;
   background-color: #f8f9fb; // A light background for the page itself
 }
@@ -12,8 +14,7 @@
   border-radius: 12px;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
   padding: 30px;
-  display: flex;
-  flex-direction: column;
+  @include flexBox($direction: column);
   gap: 25px;
    border-radius: 12px !important;
     box-shadow: 2.5px 2.5px rgb(160, 178, 174) !important;
@@ -24,8 +25,7 @@
   border-radius: 12px;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
   padding: 20px;
-  display: flex;
-  flex-direction: column;
+   @include flexBox($direction: column);
   gap: 15px;
 
   .section-title {
@@ -42,8 +42,7 @@
   border: 1px solid #d1dce5;
   border-radius: 8px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+ @include flexBox($direction: column);
 
   .redeem-input-header {
     display: grid;
@@ -85,8 +84,7 @@
     }
 
     .switch-wrapper {
-      display: flex;
-      justify-content: center;
+        @include flexBox( $justify-content: center);
 
       .MuiSwitch-root {
         .MuiSwitch-switchBase.Mui-checked {
@@ -102,8 +100,7 @@
     }
 
     .reset-button {
-      display: flex;
-      justify-content: center;
+    @include flexBox( $justify-content: center);
       &:hover {
         background-color: rgba(46, 176, 136, 0.1);
       }
@@ -111,8 +108,7 @@
   }
 
 .add-button-container {
-  display: flex;
-  justify-content: flex-end;
+ @include flexBox( $justify-content: flex-end);
   padding-top: 15px;
 }
 
@@ -142,19 +138,17 @@
 
 
 .redemption-rules-content {
-  background-color: #2d3748; /* ✅ Keeps your dark bg */
+   @include flexBox($direction: column);
+  background-color: #2d3748; 
   border-radius: 12px;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
-  padding: 0; /* Prevent header-item gaps */
-  display: flex;
-  flex-direction: column;
+  padding: 0; 
+
   gap: 0;
   border-top: none;
 
   .rule-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+       @include flexBox($align-items: center, $justify-content: space-between);
     padding: 12px 16px;
     background-color: #ffffff;
    

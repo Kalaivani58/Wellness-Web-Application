@@ -19,31 +19,59 @@ import {
   TableRow,
   TextField,
   Typography,
+  Dialog, 
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Slider, 
+  Checkbox,
+  FormControlLabel, 
 } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import AddIcon from '@mui/icons-material/Add';
+import AddIcon from '@mui/icons-material/Add'; 
 import SortIcon from '@mui/icons-material/Sort';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CategoryIcon from '@mui/icons-material/Category';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import CloseIcon from '@mui/icons-material/Close'; 
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'; 
 import './OfferBuilderPage.scss';
+import FlatDiscountSection from './FlatDiscountSection/FlatDiscountSection';
+import WalletPointsSection from './WalletPointsSection/WalletPointsSection';
+import VoucherSection from './VoucherSection/VoucherSection';
+import GoodiesSection from './GoodiesSection/GoodiesSection';
+import ExtensionSection from './ExtensionSection/ExtensionSection';
 
 const OfferBuilderPage: React.FC = () => {
-  // === Top section states ===
+
   const [service, setService] = useState('');
   const [audience, setAudience] = useState('');
   const [offerType, setOfferType] = useState('');
   const [offerPurpose, setOfferPurpose] = useState('');
 
-  // === Filters and data states for Offer List ===
+ 
   const [searchTerm, setSearchTerm] = useState('');
   const [sortFilter, setSortFilter] = useState('');
   const [offerUsedFilter, setOfferUsedFilter] = useState('');
   const [dateFilter, setDateFilter] = useState('');
   const [serviceTypeFilter, setServiceTypeFilter] = useState('');
+
  
+  const [openValueRulesDialog, setOpenValueRulesDialog] = useState(false);
+
+  const [selectedValueRulesTab, setSelectedValueRulesTab] = useState('planPricing'); 
+  const [planName, setPlanName] = useState('Gold Annual');
+  const [duration, setDuration] = useState('12 months');
+  const [actualPrice, setActualPrice] = useState('₹24,000');
+  const [stdPercent, setStdPercent] = useState<number>(20); 
+  const [initialOffer, setInitialOffer] = useState('₹21,600'); 
+  const [disableAI, setDisableAI] = useState(false);
+  const [finalRange, setFinalRange] = useState<number[]>([10, 25]); 
+  const [finalRangeMinPrice, setFinalRangeMinPrice] = useState('₹20,520'); 
+  const [finalRangeMaxPrice, setFinalRangeMaxPrice] = useState('₹18,360'); 
+
 
   const builderOffers = [
     {
@@ -130,17 +158,83 @@ const OfferBuilderPage: React.FC = () => {
     }
   };
 
+  const handleOpenValueRulesDialog = () => {
+    setOpenValueRulesDialog(true);
+  };
+
+  
+  const handleCloseValueRulesDialog = () => {
+    setOpenValueRulesDialog(false);
+  };
+
+
+  const handleValueRulesTabChange = (tab: string) => {
+    setSelectedValueRulesTab(tab);
+  };
+
+
+  const stdPercentMarks = [
+    { value: 0, label: '0%' },
+    { value: 10, label: '10%' },
+    { value: 20, label: '20%' },
+    { value: 30, label: '30%' },
+    { value: 40, label: '40%' },
+    { value: 50, label: '50%' },
+    { value: 60, label: '60%' },
+    { value: 70, label: '70%' },
+    { value: 80, label: '80%' },
+    { value: 90, label: '90%' },
+    { value: 100, label: '100%' },
+  ];
+
+
+  const finalRangeMarks = [
+    { value: 0, label: '0%' },
+    { value: 5, label: '5%' },
+    { value: 10, label: '10%' },
+    { value: 15, label: '15%' },
+    { value: 20, label: '20%' },
+    { value: 25, label: '25%' },
+    { value: 30, label: '30%' },
+    { value: 35, label: '35%' },
+    { value: 40, label: '40%' },
+    { value: 45, label: '45%' },
+    { value: 50, label: '50%' },
+  ];
+
+
+  const handleStdPercentChange = (_event: Event, newValue: number | number[]) => {
+    setStdPercent(newValue as number);
+ 
+    const price = parseFloat(actualPrice.replace(/[₹,]/g, ''));
+    if (!isNaN(price)) {
+      setInitialOffer(`₹${(price * (1 - (newValue as number) / 100)).toLocaleString('en-IN')}`);
+    }
+  };
+
+
+  const handleFinalRangeChange = (_event: Event, newValue: number | number[]) => {
+    setFinalRange(newValue as number[]);
+    const price = parseFloat(actualPrice.replace(/[₹,]/g, ''));
+    if (!isNaN(price)) {
+      const minDiscount = (newValue as number[])[0];
+      const maxDiscount = (newValue as number[])[1];
+      setFinalRangeMinPrice(`₹${(price * (1 - minDiscount / 100)).toLocaleString('en-IN')}`);
+      setFinalRangeMaxPrice(`₹${(price * (1 - maxDiscount / 100)).toLocaleString('en-IN')}`);
+    }
+  };
+
 
   return (
     <Box className="page-wrapper">
       <Card className="offer-builder-main-card">
         <CardContent>
-          {/* === Offer Builder Header === */}
+
           <Typography variant="h5" className="offer-builder-title">
             Offer Builder
           </Typography>
 
-          {/* === Offer Builder Inputs === */}
+   
           <Box className="input-section-flex">
             <Box className="input-row-flex">
               <FormControl variant="outlined" className="offer-dropdown input-flex-item">
@@ -201,11 +295,7 @@ const OfferBuilderPage: React.FC = () => {
                   variant="outlined"
                   className="offer-text-field"
                 />
-                <Button
-                  variant="contained"
-                  className="generate-offer-button"
-                  startIcon={<AddIcon />}
-                >
+                <Button variant="contained" className="generate-offer-button" startIcon={<AddIcon />}>
                   Generate Offer
                 </Button>
               </Box>
@@ -249,13 +339,14 @@ const OfferBuilderPage: React.FC = () => {
             variant="contained"
             className="value-rules-button"
             startIcon={<AddIcon />}
+            onClick={handleOpenValueRulesDialog} 
           >
             Value & Rules
           </Button>
 
           <Box className="offer-utilization-data">
             <Box className="content-card">
-              {/* Filters Row */}
+    
               <Box className="filters-row">
                 <Box className="search-input-wrapper">
                   <TextField
@@ -268,7 +359,7 @@ const OfferBuilderPage: React.FC = () => {
                   />
                 </Box>
 
-                {/* Dropdown Filters */}
+               
                 <Box className="dropdown-group">
                   <FormControl size="small" className="filter-dropdown">
                     <Select
@@ -284,6 +375,9 @@ const OfferBuilderPage: React.FC = () => {
                         </Box>
                       )}
                     >
+                      <MenuItem value="">
+                        <em>None</em>
+                      </MenuItem>
                       <MenuItem value="offerNameAsc">Offer Name (A-Z)</MenuItem>
                       <MenuItem value="offerNameDesc">Offer Name (Z-A)</MenuItem>
                     </Select>
@@ -298,12 +392,14 @@ const OfferBuilderPage: React.FC = () => {
                         <Box display="flex" alignItems="center" gap={0.5}>
                           <AccessTimeIcon fontSize="small" />
                           <Typography variant="body2" color="textSecondary">
-                            Select Date
+                            Date
                           </Typography>
                         </Box>
                       )}
                     >
-                      <MenuItem value="">All Dates</MenuItem>
+                      <MenuItem value="">
+                        <em>All Dates</em>
+                      </MenuItem>
                       <MenuItem value="15/06/2025">15/06/2025</MenuItem>
                       <MenuItem value="10/06/2025">10/06/2025</MenuItem>
                     </Select>
@@ -323,14 +419,14 @@ const OfferBuilderPage: React.FC = () => {
                         </Box>
                       )}
                     >
-                      <MenuItem value="">All Services</MenuItem>
+                      <MenuItem value="">
+                        <em>All Services</em>
+                      </MenuItem>
                       <MenuItem value="Pre-Sale">Pre-Sale</MenuItem>
                       <MenuItem value="PT Session">PT Session</MenuItem>
                       <MenuItem value="Classes">Classes</MenuItem>
                     </Select>
                   </FormControl>
-
-
 
                   <FormControl size="small" className="filter-dropdown">
                     <Select
@@ -346,43 +442,22 @@ const OfferBuilderPage: React.FC = () => {
                         </Box>
                       )}
                     >
-                      <MenuItem value="">All Offers</MenuItem>
+                      <MenuItem value="">
+                        <em>All Offers</em>
+                      </MenuItem>
                       <MenuItem value="WELCOME10">WELCOME10</MenuItem>
                       <MenuItem value="PTFLEX50">PTFLEX50</MenuItem>
                       <MenuItem value="WALBONUS">WALBONUS</MenuItem>
                     </Select>
                   </FormControl>
-
-                  <FormControl size="small" className="filter-dropdown">
-                    <Select
-                      value={offerUsedFilter} 
-                      onChange={(e) => setOfferUsedFilter(e.target.value)}
-                      displayEmpty
-                      renderValue={() => (
-                        <Box display="flex" alignItems="center" gap={0.5}>
-                          <LocalOfferIcon fontSize="small" />
-                          <Typography variant="body2" color="textSecondary">
-                            Offer Code
-                          </Typography>
-                        </Box>
-                      )}
-                    >
-                      <MenuItem value="">All Offer Codes</MenuItem>
-             
-                      {Array.from(new Set(offersList.map(offer => offer.offerCode))).map(code => (
-                        <MenuItem key={code} value={code}>{code}</MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
                 </Box>
               </Box>
 
-              {/* Table */}
-              <TableContainer className="table-container">
+              {/* Offers List Table */}
+              <TableContainer component={Paper} className="table-container">
                 <Table>
-                  <TableHead>
+                  <TableHead> {/* No specific class here for white background */}
                     <TableRow>
-                      <TableCell>S.No</TableCell>
                       <TableCell>Service</TableCell>
                       <TableCell>Type</TableCell>
                       <TableCell>Offer Type</TableCell>
@@ -395,9 +470,8 @@ const OfferBuilderPage: React.FC = () => {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {sortedData.map((offer, index) => (
-                      <TableRow key={offer.id} hover>
-                        <TableCell>{index + 1}</TableCell>
+                    {sortedData.map((offer) => (
+                      <TableRow key={offer.id}>
                         <TableCell>{offer.service}</TableCell>
                         <TableCell>{offer.type}</TableCell>
                         <TableCell>{offer.offerType}</TableCell>
@@ -407,13 +481,7 @@ const OfferBuilderPage: React.FC = () => {
                         <TableCell>{offer.initiatedBy}</TableCell>
                         <TableCell>{offer.offerLifeSpan}</TableCell>
                         <TableCell>
-                          <Chip
-                            label={offer.status}
-                            color={getStatusColor(offer.status) as any}
-                            size="small"
-                          />
-
-
+                          <Chip label={offer.status} color={getStatusColor(offer.status)} />
                         </TableCell>
                       </TableRow>
                     ))}
@@ -424,6 +492,220 @@ const OfferBuilderPage: React.FC = () => {
           </Box>
         </CardContent>
       </Card>
+
+      <Dialog
+        open={openValueRulesDialog}
+        onClose={handleCloseValueRulesDialog}
+        maxWidth="md"
+        fullWidth
+        className="value-rules-dialog"
+      >
+        <DialogTitle className="value-rules-dialog-title">
+          <Typography variant="h6">Value & Rules</Typography>
+          <IconButton aria-label="close" onClick={handleCloseValueRulesDialog} className="close-button">
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent className="value-rules-dialog-content">
+     
+          <Box className="left-panel">
+            <Button
+              className={`nav-button ${selectedValueRulesTab === 'planPricing' ? 'active' : ''}`}
+              onClick={() => handleValueRulesTabChange('planPricing')}
+            >
+              Plan Pricing & AI Discount Configuration
+            </Button>
+            <Button
+              className={`nav-button ${selectedValueRulesTab === 'flatDiscount' ? 'active' : ''}`}
+              onClick={() => handleValueRulesTabChange('flatDiscount')}
+            >
+              Flat % Discount
+            </Button>
+            <Button
+              className={`nav-button ${selectedValueRulesTab === 'walletPoints' ? 'active' : ''}`}
+              onClick={() => handleValueRulesTabChange('walletPoints')}
+            >
+              Wallet Points
+            </Button>
+            <Button
+              className={`nav-button ${selectedValueRulesTab === 'vouchers' ? 'active' : ''}`}
+              onClick={() => handleValueRulesTabChange('vouchers')}
+            >
+              Vouchers
+            </Button>
+            <Button
+              className={`nav-button ${selectedValueRulesTab === 'goodiesMerchandise' ? 'active' : ''}`}
+              onClick={() => handleValueRulesTabChange('goodiesMerchandise')}
+            >
+              Goodies / Merchandise
+            </Button>
+            <Button
+              className={`nav-button ${selectedValueRulesTab === 'extension' ? 'active' : ''}`}
+              onClick={() => handleValueRulesTabChange('extension')}
+            >
+              Extension
+            </Button>
+          </Box>
+
+ <Box className="panel-divider" />
+
+ 
+       
+          <Box className="right-panel">
+            {selectedValueRulesTab === 'planPricing' && (
+              <Box className="right-panel-card">
+                <Typography variant="h6" className="section-title">
+                  Plan Basics
+                </Typography>
+                <Box className="plan-basics-grid">
+                  <Box className="plan-basic-item">
+                    <Typography className="plan-basic-label">Plan Name</Typography>
+                    <TextField
+                      label=""
+                      variant="outlined"
+                      value={planName}
+                      onChange={(e) => setPlanName(e.target.value)}
+                      fullWidth
+                      className="plan-basic-value-field"
+                    />
+                  </Box>
+                  <Box className="plan-basic-item">
+                    <Typography className="plan-basic-label">Duration</Typography>
+                    <FormControl variant="outlined" fullWidth className="plan-basic-value-field">
+                      <InputLabel htmlFor="duration-select"></InputLabel> 
+                      <Select
+                        value={duration}
+                        onChange={(e) => setDuration(e.target.value as string)}
+                        label="" 
+                        IconComponent={KeyboardArrowDownIcon}
+                        inputProps={{ id: 'duration-select' }} 
+                      >
+                        <MenuItem value="1 month">1 Month</MenuItem>
+                        <MenuItem value="3 months">3 Months</MenuItem>
+                        <MenuItem value="6 months">6 Months</MenuItem>
+                        <MenuItem value="12 months">12 Months</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Box>
+                  <Box className="plan-basic-item">
+                    <Typography className="plan-basic-label">Actual Price</Typography>
+                    <TextField
+                      label=""
+                      variant="outlined"
+                      value={actualPrice}
+                      onChange={(e) => setActualPrice(e.target.value)}
+                      fullWidth
+                      className="plan-basic-value-field"
+                    />
+                  </Box>
+                </Box>
+
+                <Typography variant="h6" className="section-title">
+                  Discount Framework
+                </Typography>
+
+                <Box className="discount-section">
+                  <Box className="discount-item">
+                    <Typography className="discount-label">Std %</Typography>
+                    <Box className="slider-and-value-container">
+                      <Slider
+                        value={stdPercent}
+                        onChange={handleStdPercentChange}
+                        valueLabelDisplay="on"
+                        marks={stdPercentMarks}
+                        min={0}
+                        max={100}
+                        className="discount-slider"
+                      />
+                    </Box>
+                  </Box>
+                  <Box className="initial-offer-row">
+                    <Typography variant="body1" className="initial-offer-label">Initial Offer</Typography>
+                    <TextField
+                      variant="outlined"
+                      value={initialOffer}
+                      InputProps={{
+                        readOnly: true,
+                      }}
+                      className="initial-offer-field"
+                      size="small"
+                    />
+                  </Box>
+                </Box>
+
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={disableAI}
+                      onChange={(e) => setDisableAI(e.target.checked)}
+                      name="disableAI"
+                      color="primary"
+                    />
+                  }
+                  label="Disable AI"
+                  className="disable-ai-checkbox"
+                />
+
+                <Box className="discount-section">
+                  <Box className="discount-item">
+                    <Typography variant="body1" className="discount-label">
+                      Final Range
+                    </Typography>
+                    <Box className="slider-and-value-container">
+                      <Slider
+                        value={finalRange}
+                        onChange={handleFinalRangeChange}
+                        valueLabelDisplay="on"
+                        marks={finalRangeMarks}
+                        min={0}
+                        max={50}
+                        className="discount-slider"
+                      />
+                    </Box>
+                  </Box>
+                  <Box className="final-range-values">
+                    <TextField
+                      variant="outlined"
+                      value={finalRangeMinPrice}
+
+                      className="final-range-field"
+                      size="small"
+                    />
+                    <TextField
+                      variant="outlined"
+                      value={finalRangeMaxPrice}
+
+                      className="final-range-field"
+                      size="small"
+                    />
+                    <DialogActions className="value-rules-dialog-actions">
+                      <Button variant="contained" className="next-button" endIcon={<ArrowForwardIcon />}>
+                        Next
+                      </Button>
+                    </DialogActions>
+                  </Box>
+                </Box>
+              </Box>
+            )}
+            {selectedValueRulesTab === 'flatDiscount' && (
+              <FlatDiscountSection /> 
+            )}
+            {selectedValueRulesTab === 'walletPoints' && (
+              <WalletPointsSection />
+            )}
+            {selectedValueRulesTab === 'vouchers' && (
+              <VoucherSection />
+            )}
+            {selectedValueRulesTab === 'goodiesMerchandise' && (
+              <GoodiesSection />
+            )}
+            {selectedValueRulesTab === 'extension' && (
+              <ExtensionSection />
+            )}
+          </Box>
+        </DialogContent>
+
+      </Dialog>
     </Box>
   );
 };

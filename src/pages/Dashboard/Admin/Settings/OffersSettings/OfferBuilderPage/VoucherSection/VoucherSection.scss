@@ -1,0 +1,97 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.voucher-section {
+  background-color: rgb(229, 235, 234);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  box-sizing: border-box;
+  @include flexBox($direction: column);
+  @include flexBox($justify-content: space-between);
+  overflow: hidden;
+  min-height: 33.5rem;
+
+  .voucher-table-container {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    width: 100%;
+  }
+
+  .voucher-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    thead {
+      background-color: #fff;
+
+      th {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #333;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #e0e0e0;
+
+        td {
+          padding: 8px;
+          font-size: 0.75rem;
+          color: #444;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-align: center;
+
+          &:last-child {
+            .MuiFormControl-root {
+              width: 100%;
+
+              .MuiSelect-select {
+                padding: 8px 10px;
+              }
+            }
+          }
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+
+  .next-button-wrapper {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 24px;
+
+    .next-button {
+      background-color: #2eb088;
+      color: white;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #259f78;
+      }
+    }
+  }
+}

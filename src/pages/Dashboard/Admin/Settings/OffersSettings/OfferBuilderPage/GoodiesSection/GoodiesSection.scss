@@ -1,0 +1,83 @@
+
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.goodies-section {
+ @include flexBox($direction: column);
+     @include flexBox($align-items: center, $justify-content: space-between);
+  background-color: rgb(229, 235, 234);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.08);
+  min-width: 400px;
+  min-height: 31rem;
+
+
+  .goodies-table-container {
+    width: 100%;
+
+    .goodies-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: left;
+
+      th, td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      th {
+        background-color: #fff;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      td {
+        font-size: 0.88rem;
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .choose-button {
+        text-transform: none;
+        font-size: 0.85rem;
+        border-radius: 6px;
+        padding: 4px 12px;
+        border: 1px solid #d0d0d0;
+        background-color: white;
+        color: #333;
+
+        &:hover {
+          border-color: #2eb088;
+          color: #2eb088;
+        }
+      }
+    }
+  }
+
+  .next-button-wrapper {
+    margin-top: 20px;
+    width: 100%;
+       @include flexBox( $justify-content: flex-end);
+
+    .next-button {
+      background-color: #2eb088;
+      border: none;
+      color: white;
+      font-weight: 500;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #27a07c;
+      }
+    }
+  }
+}

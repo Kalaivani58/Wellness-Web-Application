@@ -10,7 +10,7 @@
 .plans-and-offer-header {
   @include flexBox($align-items: center, $justify-content: space-between);
   margin-bottom: 0.25rem;
-  margin-top: 1rem; // Added margin top for spacing from tabs
+  margin-top: 1rem; 
 
   .plans-title {
     font-size: 1rem;
@@ -29,16 +29,16 @@
     border: 0.063rem solid #2ead84;
     cursor: pointer;
     margin-right: 0.3rem;
-    text-transform: none; // Ensure button text is not all caps
+    text-transform: none; 
     &:hover {
-      background-color: #269370; // Darken on hover
+      background-color: #269370; 
     }
   }
 }
 .integrated-plans-header {
   @include flexBox($align-items: center, $justify-content: space-between);
   margin-bottom: 0.25rem;
-  margin-top: 1rem; // Added margin top for spacing from tabs
+  margin-top: 1rem; 
 
   .integrated-plans-title {
     font-size: 1rem;
