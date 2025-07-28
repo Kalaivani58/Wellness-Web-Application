@@ -1,7 +1,0 @@
-.feedback-dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto;
-  gap: 1.5rem;
-  padding: 0.5rem;
-}/*# sourceMappingURL=Dashboard.css.map */

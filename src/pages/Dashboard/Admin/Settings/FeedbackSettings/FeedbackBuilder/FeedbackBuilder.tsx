@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 import { Edit, Autorenew, NoteAdd, AutoAwesome, DragIndicator, Event, Add as AddIcon, Close as CloseIcon, Check } from '@mui/icons-material';
-import { DragDropContext, Droppable, Draggable, DropResult } from 'react-beautiful-dnd';
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
