@@ -1,17 +1,14 @@
-
 @use "../../../../../../../styles/mixins" as *;
 @use "../../../../../../../styles/variables" as *;
 
 .goodies-section {
- @include flexBox($direction: column);
-     @include flexBox($align-items: center, $justify-content: space-between);
+  @include flexBox($direction: column);
   background-color: rgb(229, 235, 234);
   padding: 20px;
   border-radius: 16px;
   box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.08);
   min-width: 400px;
-  min-height: 31rem;
-
+  min-height: 33.5rem;
 
   .goodies-table-container {
     width: 100%;
@@ -22,22 +19,25 @@
       background-color: #fff;
       border-radius: 10px;
       overflow: hidden;
-      text-align: left;
+      text-align: center; 
 
-      th, td {
+      th,
+      td {
         padding: 14px 12px;
         border-bottom: 1px solid #e0e0e0;
+        vertical-align: middle; 
       }
 
       th {
         background-color: #fff;
         font-weight: 600;
         font-size: 0.9rem;
+        text-align: center; 
       }
 
       td {
         font-size: 0.88rem;
-        vertical-align: middle;
+        text-align: center;
       }
 
       tr:last-child td {
@@ -64,20 +64,92 @@
   .next-button-wrapper {
     margin-top: 20px;
     width: 100%;
-       @include flexBox( $justify-content: flex-end);
+    @include flexBox($justify-content: flex-end);
 
     .next-button {
       background-color: #2eb088;
-      border: none;
       color: white;
-      font-weight: 500;
-      border-radius: 6px;
-      padding: 8px 16px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
       cursor: pointer;
+      transition: background-color 0.2s ease;
+       margin-top:19rem;
 
       &:hover {
         background-color: #27a07c;
       }
     }
+  }
+}
+
+.offer-lifespan-card {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 10px auto;
+  max-width: 510px;
+
+}
+
+.card-header {
+  background: linear-gradient(135deg, #00b386, #00a374);
+  padding: 16px 20px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.card-content {
+  background-color: #fafafa;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .date-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.save-button-container {
+  background-color: #00b386;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #008f70;
+}
+
+.save-button {
+  background-color: #ffffff;
+  color: #00b386;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
   }
 }

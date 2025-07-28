@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import "../TermsOfService/TermsOfService.scss";
+import Grid2 from '@mui/material/Unstable_Grid2'; 
+
 import {
   Container,
   Typography,
@@ -8,7 +10,7 @@ import {
   ListItem,
   ListItemText,
   ListItemIcon,
-  Grid2,
+ 
 } from "@mui/material";
 import {
   PrivacyTip,
@@ -114,7 +116,7 @@ const PrivacyPolicy = () => {
           </List>
         </Box>
 
-        <Grid2 size={8}>
+        <Grid2 xs={8}>
           <Container maxWidth="md" className="right-container">
             <Typography variant="h4" gutterBottom>
               Privacy Policy

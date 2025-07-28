@@ -21,9 +21,9 @@ import FeedbackThresholdCard from "./FeedbackThresholdCard/FeedbackThresholdCard
 import { apiGet, apiDelete, apiPut } from "../../../../../services/ApiServices";
 import * as API from '../../../../../constants/api';
 import dayjs, { Dayjs } from "dayjs";
-import { Feedback } from "./FeedbackConsole/FeedbackCard";
+import { Feedback } from '../FeedbackSettings/FeedbackCard/Feedbackcard'
 import { useDebounce } from "use-debounce";
-import FeedbackPreview from "./FeedbackConsole/FeedbackPreview";
+import FeedbackPreview from "./FeedbackPreview/FeedbackPreview";
 
 interface ServiceSetting {
     id: number;

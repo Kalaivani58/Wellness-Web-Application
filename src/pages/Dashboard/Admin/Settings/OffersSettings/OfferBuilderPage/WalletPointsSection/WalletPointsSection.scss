@@ -8,7 +8,7 @@
   box-shadow: 0 2px 4px rgba(222, 10, 10, 0.06);
    @include flexBox($direction: column);
        @include flexBox( $justify-content: space-between);
-  min-height: 30.5rem;
+  min-height: 33rem;
   max-width: 445px;
    
 
@@ -27,14 +27,14 @@
         font-size: 0.9rem;
         color: #333;
         padding: 12px;
-        text-align: center; // ✅ Center header text
+        text-align: center; 
       }
 
       td {
         font-size: 0.85rem;
         color: #444;
         padding: 12px;
-        text-align: center; // ✅ Center cell text
+        text-align: center; 
       }
 
       td:last-child {
@@ -49,18 +49,89 @@
     margin-top: 16px;
 
     .wallet-next-btn {
+     
       background-color: #2eb088;
       color: white;
-      text-transform: none;
-      padding: 6px 18px;
-      font-weight: 500;
-      font-size: 0.85rem;
+      padding: 1px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
       border-radius: 8px;
-      box-shadow: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
 
       &:hover {
-        background-color: #269a77;
+        background-color: #259f78;
       }
     }
+  }
+}
+
+.offer-lifespan-card {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 10px auto;
+  max-width: 510px;
+
+}
+
+.card-header {
+  background: linear-gradient(135deg, #00b386, #00a374);
+  padding: 16px 20px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.card-content {
+  background-color: #fafafa;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .date-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.save-button-container {
+  background-color: #00b386;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #008f70;
+}
+
+.save-button {
+  background-color: #ffffff;
+  color: #00b386;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
   }
 }

@@ -5,18 +5,31 @@ import {
   Checkbox,
   FormControlLabel,
   TextField,
-  Slider
+  Slider,
+  Dialog,
+  DialogContent,
+ 
+  Button,
 } from '@mui/material';
+
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+
 import './FlatDiscountSection.scss';
 
 const FlatDiscountSection: React.FC = () => {
   const [useActualPrice, setUseActualPrice] = useState(false);
   const [usePreviousPrice, setUsePreviousPrice] = useState(false);
+  const [showLifespanDialog, setShowLifespanDialog] = useState(false);
 
   const [actualPrice] = useState('₹24,000');
   const [customerPays] = useState('₹21,600');
   const [discountPercent, setDiscountPercent] = useState(20);
   const [priceReduction, setPriceReduction] = useState(-10);
+
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
 
   const discountMarks = [
     { value: 0, label: '0%' },
@@ -24,7 +37,7 @@ const FlatDiscountSection: React.FC = () => {
     { value: 40, label: '40%' },
     { value: 60, label: '60%' },
     { value: 80, label: '80%' },
-    { value: 100, label: '100%' }
+    { value: 100, label: '100%' },
   ];
 
   const reductionMarks = [
@@ -32,16 +45,9 @@ const FlatDiscountSection: React.FC = () => {
     { value: -25, label: '-25' },
     { value: 0, label: '0' },
     { value: 25, label: '25' },
-    { value: 50, label: '50' }
+    { value: 50, label: '50' },
   ];
 
-  const handleDiscountChange = (_: Event, newValue: number | number[]) => {
-    setDiscountPercent(newValue as number);
-  };
-
-  const handleReductionChange = (_: Event, newValue: number | number[]) => {
-    setPriceReduction(newValue as number);
-  };
 
   return (
     <Box className="flat-discount-section">
@@ -72,11 +78,10 @@ const FlatDiscountSection: React.FC = () => {
           <Typography className="slider-title">Discount Range</Typography>
           <Slider
             value={discountPercent}
-            onChange={handleDiscountChange}
+            onChange={(_, val) => setDiscountPercent(val as number)}
             marks={discountMarks}
             min={0}
             max={100}
-            valueLabelDisplay="off"
             className="blue-slider"
           />
 
@@ -116,19 +121,72 @@ const FlatDiscountSection: React.FC = () => {
           <Typography className="slider-title center-text">Reduction</Typography>
           <Slider
             value={priceReduction}
-            onChange={handleReductionChange}
+            onChange={(_, val) => setPriceReduction(val as number)}
             marks={reductionMarks}
             min={-50}
             max={50}
-            valueLabelDisplay="off"
             className="blue-slider"
           />
         </Box>
       )}
 
       <Box className="next-button-wrapper">
-        <button className="next-button">Next →</button>
+        <button className="next-button" onClick={() => setShowLifespanDialog(true)}>
+          Next →
+        </button>
       </Box>
+
+      {/* Offer Lifespan Dialog */}
+      <Dialog
+        open={showLifespanDialog}
+        onClose={() => setShowLifespanDialog(false)}
+        fullWidth
+        maxWidth="sm"
+      >
+        <Box className="offer-lifespan-card">
+          <Box className="card-header">
+            <Typography className="card-title">Set Offer Lifespan</Typography>
+          </Box>
+
+          <DialogContent className="card-content">
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <Box className="date-row">
+                <Typography className="date-label">Start Date</Typography>
+                <DateTimePicker
+                  value={startDate}
+                  onChange={(newValue) => setStartDate(newValue)}
+                  renderInput={(params) => (
+                    <TextField {...params} size="small" variant="outlined" fullWidth />
+                  )}
+                />
+
+              </Box>
+
+              <Box className="date-row">
+                <Typography className="date-label">End Date </Typography>
+                <DateTimePicker
+                  value={endDate}
+                  onChange={(newValue) => setEndDate(newValue)}
+                  renderInput={(params) => (
+                    <TextField {...params} size="small" variant="outlined" fullWidth />
+                  )}
+                />
+
+              </Box>
+            </LocalizationProvider>
+          </DialogContent>
+
+          <Box className="save-button-container">
+            <Button
+              onClick={() => setShowLifespanDialog(false)}
+              variant="contained"
+              className="save-button"
+            >
+              Save
+            </Button>
+          </Box>
+        </Box>
+      </Dialog>
     </Box>
   );
 };

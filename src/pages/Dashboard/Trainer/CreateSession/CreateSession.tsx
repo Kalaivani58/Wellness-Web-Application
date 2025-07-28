@@ -26,7 +26,6 @@ import {
   DialogActions,
   DialogContent,
 } from "@mui/material";
-import Grid from "@mui/material/Grid2";
 import "./CreateSession.scss";
 import { useUserContext } from "../../../../context/UserContext";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";

@@ -3,27 +3,19 @@ import {
   Box,
   Typography,
   Button,
-  IconButton,
+
   Select,
   MenuItem,
   TextField,
   Paper,
 } from '@mui/material';
-import RemoveIcon from '@mui/icons-material/Remove';
-import AddIcon from '@mui/icons-material/Add';
+
 import './ExtensionSection.scss';
 
 const ExtensionSection: React.FC = () => {
   const [extensionDuration, setExtensionDuration] = useState(1);
-  const [customMonths, setCustomMonths] = useState(2);
 
-  const handleIncrease = () => {
-    setCustomMonths((prev) => prev + 1);
-  };
 
-  const handleDecrease = () => {
-    if (customMonths > 1) setCustomMonths((prev) => prev - 1);
-  };
 
   return (
     <Paper elevation={2} className="extension-card">
@@ -57,28 +49,7 @@ const ExtensionSection: React.FC = () => {
           </Box>
         </Box>
 
-        <hr className="divider" />
-
-        <Box className="section-block">
-          <Typography className="section-title">Customize Duration</Typography>
-          <Box className="custom-months-row">
-            <Typography className="field-label">No of Month</Typography>
-            <Box className="counter-box">
-              <IconButton size="small" onClick={handleDecrease}>
-                <RemoveIcon fontSize="small" />
-              </IconButton>
-              <Typography>{customMonths}</Typography>
-              <IconButton size="small" onClick={handleIncrease}>
-                <AddIcon fontSize="small" />
-              </IconButton>
-            </Box>
-          </Box>
-          <Box className="add-button-container">
-            <Button className="add-button" endIcon={<AddIcon fontSize="small" />}>
-              Add
-            </Button>
-          </Box>
-        </Box>
+       
 
         <Box className="extension-next-btn">
           <Button className="next-button">Next →</Button>

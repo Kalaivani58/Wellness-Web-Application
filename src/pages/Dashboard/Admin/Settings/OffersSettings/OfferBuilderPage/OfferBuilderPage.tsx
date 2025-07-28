@@ -36,6 +36,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CategoryIcon from '@mui/icons-material/Category';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import CloseIcon from '@mui/icons-material/Close'; 
+import SendIcon from '@mui/icons-material/Send';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'; 
 import './OfferBuilderPage.scss';
 import FlatDiscountSection from './FlatDiscountSection/FlatDiscountSection';
@@ -344,6 +345,18 @@ const OfferBuilderPage: React.FC = () => {
             Value & Rules
           </Button>
 
+            <Button
+            variant="contained"
+            className="send-rules-button"
+            startIcon={<SendIcon/>}
+       
+          >
+            Send For Approval
+            
+          </Button>
+
+
+
           <Box className="offer-utilization-data">
             <Box className="content-card">
     
@@ -453,10 +466,10 @@ const OfferBuilderPage: React.FC = () => {
                 </Box>
               </Box>
 
-              {/* Offers List Table */}
+           
               <TableContainer component={Paper} className="table-container">
                 <Table>
-                  <TableHead> {/* No specific class here for white background */}
+                  <TableHead> 
                     <TableRow>
                       <TableCell>Service</TableCell>
                       <TableCell>Type</TableCell>
@@ -571,7 +584,7 @@ const OfferBuilderPage: React.FC = () => {
                   </Box>
                   <Box className="plan-basic-item">
                     <Typography className="plan-basic-label">Duration</Typography>
-                    <FormControl variant="outlined" fullWidth className="plan-basic-value-field">
+                    <FormControl variant="outlined"  className="plan-basic-value-field">
                       <InputLabel htmlFor="duration-select"></InputLabel> 
                       <Select
                         value={duration}
@@ -624,9 +637,7 @@ const OfferBuilderPage: React.FC = () => {
                     <TextField
                       variant="outlined"
                       value={initialOffer}
-                      InputProps={{
-                        readOnly: true,
-                      }}
+                  
                       className="initial-offer-field"
                       size="small"
                     />

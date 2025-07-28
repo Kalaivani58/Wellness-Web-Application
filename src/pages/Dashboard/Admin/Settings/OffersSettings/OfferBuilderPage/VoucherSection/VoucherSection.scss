@@ -12,7 +12,7 @@
   @include flexBox($direction: column);
   @include flexBox($justify-content: space-between);
   overflow: hidden;
-  min-height: 33.5rem;
+  min-height: 36rem;
 
   .voucher-table-container {
     background: #fff;
@@ -31,15 +31,16 @@
       background-color: #fff;
 
       th {
-        padding: 12px 10px;
-        font-size: 0.9rem;
+        padding: 10px 14px;
         font-weight: 600;
+        font-size: 0.9rem;
         color: #333;
         text-align: center;
         border-bottom: 1px solid #ddd;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        vertical-align: middle;
       }
     }
 
@@ -48,20 +49,42 @@
         border-bottom: 1px solid #e0e0e0;
 
         td {
-          padding: 8px;
-          font-size: 0.75rem;
-          color: #444;
+          padding: 6px 6px; 
+          font-size: 0.78rem; 
+          font-weight: 500;
+          color: #222;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
           text-align: center;
+          vertical-align: middle;
 
           &:last-child {
             .MuiFormControl-root {
               width: 100%;
+              margin: 0;
+              min-height: 50px;
 
               .MuiSelect-select {
-                padding: 8px 10px;
+                padding: 4px 8px !important;
+                font-size: 0.78rem;
+              }
+
+              .MuiOutlinedInput-root {
+                border-radius: 6px;
+
+                .MuiOutlinedInput-notchedOutline {
+                  border-color: #ccc;
+                  border-width: 1px;
+                }
+
+                &:hover .MuiOutlinedInput-notchedOutline {
+                  border-color: #aaa;
+                }
+
+                &.Mui-focused .MuiOutlinedInput-notchedOutline {
+                  border-color: #2eb088;
+                }
               }
             }
           }
@@ -88,10 +111,81 @@
       border-radius: 8px;
       cursor: pointer;
       transition: background-color 0.2s ease;
+       margin-top:17rem;
 
       &:hover {
         background-color: #259f78;
       }
     }
+  }
+}
+
+
+.offer-lifespan-card {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 10px auto;
+  max-width: 510px;
+
+}
+
+.card-header {
+  background: linear-gradient(135deg, #00b386, #00a374);
+  padding: 16px 20px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.card-content {
+  background-color: #fafafa;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .date-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.save-button-container {
+  background-color: #00b386;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #008f70;
+}
+
+.save-button {
+  background-color: #ffffff;
+  color: #00b386;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
   }
 }
