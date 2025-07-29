@@ -47,37 +47,59 @@
       gap: 15px;
     }
 
-    .search-input {
-      .MuiOutlinedInput-root {
-        border-radius: 8px;
-        background-color: #f8f8f8;
-        padding-left: 10px;
-      }
+.search-input-wrapper {
+  position: relative;
+  display: inline-block;
 
-      .MuiInputBase-input {
-        padding-left: 6px !important;
-      }
+  .search-input {
+    width: 180px;
 
-      svg {
-        color: #666;
-        margin-left: 4px;
-      }
+    .MuiOutlinedInput-root {
+      border-radius: 8px;
+      background-color: #f8f8f8;
+      padding-left: 32px !important; // space for icon
     }
 
-    .date-dropdown {
-      min-width: 180px;
-
-      .MuiOutlinedInput-root {
-        border-radius: 8px;
-        background-color: #f8f8f8;
-        padding-left: 10px;
-      }
-
-      .MuiSelect-icon {
-        color: #2d3748;
-      }
+    .MuiInputBase-input {
+      padding-left: 0 !important;
     }
   }
+
+  .search-icon-inside {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #666;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+  }
+}
+.date-dropdown {
+  min-width: 180px;
+
+  .MuiOutlinedInput-root {
+    border-radius: 8px;
+    background-color: #f8f8f8;
+    padding-left: 10px;
+  }
+
+  .MuiSelect-icon {
+    color: #2d3748;
+  }
+}
+
+.created-date-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 4px; // Similar to `gap={0.5}`
+}
+
+.created-date-text {
+  color: #999; // You can adjust this color as needed
+  font-size: 14px;
 }
 
 

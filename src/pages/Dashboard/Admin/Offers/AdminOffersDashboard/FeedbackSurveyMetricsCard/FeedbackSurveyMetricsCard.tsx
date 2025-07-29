@@ -59,11 +59,11 @@ const FeedbackSurveyMetricsCard: React.FC = () => {
     <Paper elevation={3} className="feedback-survey-card">
 
       <Box className="section left-section">
-        <Box className="card-header">
+        <Box className="card-header"  >
           <Box className="icon-container">
             <img src={feedback} alt="Feedback Icon" className="feedbacksurvey-icon" />
           </Box>
-          <Typography className="card-title">Feedback Offers</Typography>
+          <Typography className="card-title" >Feedback Offers</Typography>
             
         </Box>
 

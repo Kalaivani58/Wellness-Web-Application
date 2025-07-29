@@ -34,11 +34,12 @@
   .card-header {
      @include flexBox($align-items: center, $justify-content: space-between);
     margin-bottom: 12px;
+    background: #fff !important;
 
     .card-title {
       font-weight: 700;
       font-size: 1.2rem;
-      color: #1f2937;
+      color: #1f2937 !important;
      @include flexBox($align-items: center);
       margin-right: auto;
 
@@ -65,15 +66,15 @@
       gap: 8px;
 
       .metric-card {
-        background-color: #f9fafb;
-        padding: 8px auto;
+       background-color: #f9fafb;
+        padding: 6px 10px auto;
         border-radius: 6px;
         border: 1px solid #f3f4f6;
-        padding-bottom: 1rem;
 
         .metric-label {
           font-size: 0.75rem;
           color: #6b7280;
+         
         }
 
         .metric-value {
@@ -89,15 +90,17 @@
 
       .metrics-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 2fr);
         gap: 6px;
+        height: 100px;
       }
 
          .conversion-rate {
        @include flexBox($align-items: center);
         gap: 10px;
         margin-right: -2rem;
-        margin-top: 5px;
+        padding: auto;
+        margin-top: 20px;
 
         .progress-circle-wrapper {
           position: relative;

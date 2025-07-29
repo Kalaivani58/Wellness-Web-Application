@@ -58,7 +58,6 @@ const PreSaleOffersCard: React.FC = () => {
           <img src={presale} alt="Pre-Sale Icon" className="presale-icon" />
         </Box>
         <Typography className="card-title">Pre-Sale Based Offers</Typography>
-
       
         <IconButton className="more-options-button" size="small">
           <MoreVertIcon fontSize="small" />

@@ -1,0 +1,400 @@
+
+    .right-panel {
+      flex: 1;
+      padding: 16px;
+      padding-bottom: 0;
+      margin-bottom: 10px;
+      @include flexBox($direction: column);
+      gap: 20px;
+
+      .right-panel-card {
+        background-color: rgb(229, 235, 234);
+        border-radius: 1rem;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(218, 9, 9, 0.05);
+        height: 100%;
+        box-sizing: border-box;
+
+        .section-title {
+          font-weight: 600;
+          font-size: 1rem;
+          margin-bottom: 16px;
+          background-color: rgb(229, 235, 234);
+          padding: 4px 0;
+          color: #2d3748;
+        }
+
+        .plan-basics-grid {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-bottom: 24px;
+
+          .plan-basic-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .plan-basic-label {
+              font-size: 0.8rem;
+              font-weight: 500;
+
+              min-width: 100px;
+              text-align: left;
+            }
+
+            .plan-basic-value-field {
+              flex: 1;
+              max-width: 240px;
+
+              .MuiOutlinedInput-root {
+                border-radius: 6px;
+                background-color: #fff;
+
+                .MuiOutlinedInput-notchedOutline {
+                  border-color: #c4c4c4;
+                }
+
+                &.Mui-focused .MuiOutlinedInput-notchedOutline {
+                  border-color: #2eb088;
+                }
+
+                .MuiInputBase-input {
+                  font-size: 0.8rem;
+                  padding: 6px 10px;
+                }
+              }
+            }
+          }
+        }
+
+        .discount-section {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          margin-top: 4px;
+
+          .discount-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .discount-label {
+              font-size: 0.8rem;
+              font-weight: 500;
+              min-width: 100px;
+
+              text-align: left;
+            }
+
+            .slider-and-value-container {
+              flex: 1;
+              min-width: 240px;
+
+              .discount-slider {
+                width: 100%;
+
+                .MuiSlider-thumb {
+                  background-color: #2196f3;
+                  border: 2px solid #fff;
+                  width: 14px;
+                  height: 14px;
+                }
+
+                .MuiSlider-track {
+                  background-color: #2196f3;
+                  height: 5px;
+                }
+
+                .MuiSlider-rail {
+                  background-color: #cfe6fd;
+                  height: 5px;
+                }
+
+                .MuiSlider-markLabel {
+                  font-size: 0.65rem;
+
+                }
+
+                .MuiSlider-valueLabel {
+                  background-color: #2196f3;
+                  font-size: 0.65rem;
+                  color: white;
+                  padding: 2px 4px;
+                  border-radius: 4px;
+                  transform: translateY(-8px);
+                }
+              }
+            }
+          }
+
+          .initial-offer-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .initial-offer-label {
+              font-size: 0.8rem;
+              font-weight: 500;
+              min-width: 100px;
+              color: #333;
+            }
+
+            .initial-offer-field {
+              flex: 1;
+              max-width: 240px;
+
+              .MuiOutlinedInput-root {
+                background-color: #fff;
+                border-radius: 6px;
+
+                .MuiOutlinedInput-input {
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                  padding: 6px;
+                  color: #080b0f;
+                }
+              }
+            }
+          }
+
+          .disable-ai-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 100px;
+
+            .MuiCheckbox-root {
+              color: #2196f3;
+              padding: 0;
+            }
+
+            .MuiTypography-root {
+              font-size: 0.8rem;
+              color: #333;
+            }
+          }
+
+          .final-range-values {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 100px;
+
+            .final-range-field {
+              width: 100px;
+
+              .MuiOutlinedInput-root {
+                border-radius: 6px;
+                background-color: #fff;
+
+                .MuiOutlinedInput-input {
+                  text-align: center;
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                  padding: 6px;
+                  color: #080b0f;
+                }
+              }
+            }
+
+            .value-rules-dialog-actions {
+              margin-left: auto;
+
+              .next-button {
+                background-color: #2eb088;
+                color: white;
+                font-weight: 600;
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-size: 0.85rem;
+                text-transform: none;
+                margin-top: 35px;
+
+
+                &:hover {
+                  background-color: #259f78;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+.offer-lifespan-dialog {
+  // Remove blue border and outline on dialog
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 16px !important;
+    width: 90vw !important;
+    max-width: 600px !important; // Reduced from 800px
+    margin: 0 !important;
+    padding: 20px !important; // Add padding to create space around inner card
+    background-color: transparent !important; // Make outer transparent
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    &:focus {
+      outline: none !important;
+      border: none !important;
+    }
+    
+    &:focus-visible {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+  
+  // Style the backdrop
+  .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+  }
+
+  // Remove default dialog content padding  
+  .MuiDialogContent-root {
+    padding: 0 !important;
+  }
+}
+
+// Additional global overrides to ensure no blue borders
+.MuiDialog-root {
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    
+    &:focus {
+      outline: none !important;
+      border: none !important;
+    }
+    
+    &:focus-visible {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+}
+
+// Target the specific dialog content
+.MuiDialog-container {
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+.offer-lifespan-card {
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  margin: 0 auto !important; // Center the card
+  width: 90% !important; // Reduce width to 90% of dialog
+  max-width: 450px !important; // Set maximum width
+  min-height: 200px !important; // Set minimum height, reduced from full height
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important; // Add shadow back for inner card
+  border: none !important;
+  outline: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+    margin-top: 50px !important; // Add margin to separate from top of dialog
+}
+
+.card-header {
+  background: #28a745 !important;
+  padding: 12px 20px !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 600;
+  border-bottom: none !important;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 600;
+  color: #fff !important;
+}
+
+.card-content {
+  background-color: #ffffff !important;
+  padding: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 20px !important;
+}
+
+.date-row {
+  display: flex;
+  justify-content: space-between !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+  
+  .date-label {
+    font-size: 14px !important;
+    font-weight: 500;
+    color: #333 !important;
+    flex: none !important;
+    min-width: 80px !important; // Set minimum width for consistent spacing
+    text-align: left !important;
+  }
+
+  .set-datetime-btn {
+    background-color: #f8f9fa !important;
+    color: #666 !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    text-transform: none;
+    font-weight: 400;
+
+    &:hover {
+      background-color: #e9ecef !important;
+      border-color: #ddd !important;
+    }
+  }
+
+  // Style the MUI DateTimePicker input
+  .MuiTextField-root {
+    flex: 1 !important;
+    
+    .MuiOutlinedInput-root {
+      background-color: #ffffff !important;
+      border-radius: 6px !important;
+      
+      .MuiOutlinedInput-input {
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+      }
+    }
+  }
+}
+
+.save-button-container {
+  background-color: transparent !important;
+  padding: 12px 20px !important;
+  display: flex;
+  justify-content: flex-end;
+  border-top: none !important;
+}
+
+.save-button {
+  background-color: #28a745 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none !important;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #218838 !important;
+    color: #ffffff !important;
+  }
+}

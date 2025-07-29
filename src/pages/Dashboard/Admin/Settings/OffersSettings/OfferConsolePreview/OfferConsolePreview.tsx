@@ -141,38 +141,40 @@ const OfferConsolePreview: React.FC = () => {
           <Typography variant="h5" component="h1" className="page-title">
             Offer Console - Preview
           </Typography>
-       <Box className="header-actions">
-  <Box className="search-input-wrapper">
-    <SearchIcon className="search-icon" />
-    <TextField
-      variant="outlined"
-      size="small"
-      placeholder="Search"
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-      className="search-input"
-    />
-  </Box>
+          <Box className="header-actions">
+            <Box className="search-input-wrapper">
+              <TextField
+                variant="outlined"
+                size="small"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="search-input"
+              />
+              <SearchIcon className="search-icon-inside" />
+            </Box>
+
             <FormControl variant="outlined" size="small" className="date-dropdown">
-         
+
               <Select
                 value={createdDate}
                 onChange={handleCreatedDateChange}
-                displayEmpty 
+                displayEmpty
                 renderValue={(selected) => {
                   if (selected === '') {
                     return (
-                      <Box display="flex" alignItems="center" gap={0.5}>
-                        <AccessTimeIcon fontSize="small" /> {/* Changed Icon */}
-                        <Typography variant="body2" color="textSecondary">
+                      <Box className="created-date-placeholder">
+                        <AccessTimeIcon fontSize="small" />
+                        <Typography variant="body2" className="created-date-text">
                           Created Date
                         </Typography>
                       </Box>
                     );
                   }
-                  return selected; 
+                  return selected;
                 }}
                 IconComponent={KeyboardArrowDownIcon}
+                className="date-dropdown"
               >
                 <MenuItem value="">
                   <em>None</em>
@@ -205,7 +207,7 @@ const OfferConsolePreview: React.FC = () => {
           </FormControl>
         </Box>
 
-   
+
         <Box className="offer-cards-grid">
           {offersData.map((offer, index) => (
             <OfferCard key={index} {...offer} />

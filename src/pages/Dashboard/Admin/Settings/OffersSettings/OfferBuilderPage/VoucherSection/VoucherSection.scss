@@ -119,73 +119,179 @@
     }
   }
 }
+.offer-lifespan-dialog {
+  // Remove blue border and outline on dialog
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 16px !important;
+    width: 90vw !important;
+    max-width: 600px !important; // Reduced from 800px
+    margin: 0 !important;
+    padding: 20px !important; // Add padding to create space around inner card
+    background-color: transparent !important; // Make outer transparent
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    &:focus {
+      outline: none !important;
+      border: none !important;
+    }
+    
+    &:focus-visible {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+  
+  // Style the backdrop
+  .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+  }
 
+  // Remove default dialog content padding  
+  .MuiDialogContent-root {
+    padding: 0 !important;
+  }
+}
+
+// Additional global overrides to ensure no blue borders
+.MuiDialog-root {
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    
+    &:focus {
+      outline: none !important;
+      border: none !important;
+    }
+    
+    &:focus-visible {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+}
+
+// Target the specific dialog content
+.MuiDialog-container {
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+}
 
 .offer-lifespan-card {
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
   overflow: hidden;
-  margin: 10px auto;
-  max-width: 510px;
-
+  margin: 0 auto !important; // Center the card
+  width: 90% !important; // Reduce width to 90% of dialog
+  max-width: 450px !important; // Set maximum width
+  min-height: 280px !important; // Set minimum height, reduced from full height
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important; // Add shadow back for inner card
+  border: none !important;
+  outline: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+    margin-top: 50px !important; // Add margin to separate from top of dialog
 }
 
 .card-header {
-  background: linear-gradient(135deg, #00b386, #00a374);
-  padding: 16px 20px;
-  color: #ffffff;
-  font-size: 18px;
+  background: #28a745 !important;
+  padding: 12px 20px !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
   font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: none !important;
 }
 
 .card-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px !important;
   font-weight: 600;
-  color: #fff;
+  color: #fff !important;
 }
 
 .card-content {
-  background-color: #fafafa;
-  padding: 20px;
+  background-color: #ffffff !important;
+  padding: 20px !important;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px !important;
 }
 
 .date-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-
+  justify-content: space-between !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+  
   .date-label {
-    flex: 1;
-    font-size: 14px;
+    font-size: 14px !important;
     font-weight: 500;
-    color: #333;
+    color: #333 !important;
+    flex: none !important;
+    min-width: 80px !important; // Set minimum width for consistent spacing
+    text-align: left !important;
+  }
+
+  .set-datetime-btn {
+    background-color: #f8f9fa !important;
+    color: #666 !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    text-transform: none;
+    font-weight: 400;
+
+    &:hover {
+      background-color: #e9ecef !important;
+      border-color: #ddd !important;
+    }
+  }
+
+  // Style the MUI DateTimePicker input
+  .MuiTextField-root {
+    flex: 1 !important;
+    
+    .MuiOutlinedInput-root {
+      background-color: #ffffff !important;
+      border-radius: 6px !important;
+      
+      .MuiOutlinedInput-input {
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+      }
+    }
   }
 }
 
 .save-button-container {
-  background-color: #00b386;
-  padding: 14px 20px;
+  background-color: transparent !important;
+  padding: 12px 20px !important;
   display: flex;
   justify-content: flex-end;
-  border-top: 1px solid #008f70;
+  border-top: none !important;
 }
 
 .save-button {
-  background-color: #ffffff;
-  color: #00b386;
+  background-color: #28a745 !important;
+  color: #ffffff !important;
   font-weight: 600;
   padding: 8px 20px;
   border-radius: 8px;
   font-size: 14px;
+  border: none !important;
   transition: background-color 0.3s ease;
 
   &:hover {
-    background-color: #f0f0f0;
+    background-color: #218838 !important;
+    color: #ffffff !important;
   }
 }

@@ -4,7 +4,7 @@
 .feedback-survey-card {
   display: flex;
   border-radius: 1rem !important;
-  background-color: #fff;
+ 
   padding: 12px;
  box-shadow: 4px 4px rgb(160, 178, 174) !important;
   gap: 20px;
@@ -17,7 +17,8 @@
  .icon-container {
      width: 35px;
     height: 35px;
-      background-color: #f3f4f6; 
+      background: #f3f4f6; 
+     
      border: 1px solid rgb(108,108,108);
       border-radius: 6px; 
       @include flexBox($align-items: center, $justify-content: center);
@@ -35,17 +36,20 @@
     flex: 1;
     display: flex;
     flex-direction: column;
+    
 
 
     .card-header {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 12px;
+      background: #fff !important;
+      padding-left: 10px;
 
       .card-title {
         @include flexBox($align-items: center);
      font-weight: 700;
       font-size: 1.2rem;
-        color: #1f2937;
+        color: #1f2937 !important;
         margin-right: auto;
 
         .icon {
@@ -67,7 +71,7 @@
 
       .metric-card {
         background-color: #f9fafb;
-        padding: 6px 10px;
+        padding: 6px 10px auto;
         border-radius: 6px;
         border: 1px solid #f3f4f6;
 

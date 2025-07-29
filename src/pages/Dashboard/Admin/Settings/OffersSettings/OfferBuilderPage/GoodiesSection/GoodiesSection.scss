@@ -19,25 +19,23 @@
       background-color: #fff;
       border-radius: 10px;
       overflow: hidden;
-      text-align: center; 
+      text-align: center;
 
       th,
       td {
         padding: 14px 12px;
         border-bottom: 1px solid #e0e0e0;
-        vertical-align: middle; 
+        vertical-align: middle;
       }
 
       th {
         background-color: #fff;
         font-weight: 600;
         font-size: 0.9rem;
-        text-align: center; 
       }
 
       td {
         font-size: 0.88rem;
-        text-align: center;
       }
 
       tr:last-child td {
@@ -61,11 +59,12 @@
     }
   }
 
-  .next-button-wrapper {
-    margin-top: 20px;
-    width: 100%;
-    @include flexBox($justify-content: flex-end);
+  .button-group {
+    margin-top: 20rem;
+   
+    @include flexBox($justify-content: flex-end, $gap: 10px);
 
+    .add-button,
     .next-button {
       background-color: #2eb088;
       color: white;
@@ -76,80 +75,379 @@
       border-radius: 8px;
       cursor: pointer;
       transition: background-color 0.2s ease;
-       margin-top:19rem;
+      height: 40px;
+      width: 90px;
+    }
 
-      &:hover {
-        background-color: #27a07c;
+    .add-button:hover,
+    .next-button:hover {
+      background-color: #27a07c;
+    }
+  }
+}
+
+// ---------------------
+// OFFER LIFESPAN MODAL
+// ---------------------
+.offer-lifespan-dialog {
+  // Remove blue border and outline on dialog
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 16px !important;
+    width: 90vw !important;
+    max-width: 600px !important; // Reduced from 800px
+    margin: 0 !important;
+    padding: 20px !important; // Add padding to create space around inner card
+    background-color: transparent !important; // Make outer transparent
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    &:focus {
+      outline: none !important;
+      border: none !important;
+    }
+    
+    &:focus-visible {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+  
+  // Style the backdrop
+  .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+  }
+
+  // Remove default dialog content padding  
+  .MuiDialogContent-root {
+    padding: 0 !important;
+  }
+}
+
+// Additional global overrides to ensure no blue borders
+.MuiDialog-root {
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    
+    &:focus {
+      outline: none !important;
+      border: none !important;
+    }
+    
+    &:focus-visible {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+}
+
+// Target the specific dialog content
+.MuiDialog-container {
+  .MuiDialog-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+.offer-lifespan-card {
+  background-color: #ffffff !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  margin: 0 auto !important; // Center the card
+  width: 90% !important; // Reduce width to 90% of dialog
+  max-width: 450px !important; // Set maximum width
+  min-height: 200px !important; // Set minimum height, reduced from full height
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important; // Add shadow back for inner card
+  border: none !important;
+  outline: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+    margin-top: 50px !important; // Add margin to separate from top of dialog
+}
+
+.card-header {
+  background: #28a745 !important;
+  padding: 12px 20px !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 600;
+  border-bottom: none !important;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 600;
+  color: #fff !important;
+}
+
+.card-content {
+  background-color: #ffffff !important;
+  padding: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 20px !important;
+}
+
+.date-row {
+  display: flex;
+  justify-content: space-between !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+  
+  .date-label {
+    font-size: 14px !important;
+    font-weight: 500;
+    color: #333 !important;
+    flex: none !important;
+    min-width: 80px !important; // Set minimum width for consistent spacing
+    text-align: left !important;
+  }
+
+  .set-datetime-btn {
+    background-color: #f8f9fa !important;
+    color: #666 !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    text-transform: none;
+    font-weight: 400;
+
+    &:hover {
+      background-color: #e9ecef !important;
+      border-color: #ddd !important;
+    }
+  }
+
+  // Style the MUI DateTimePicker input
+  .MuiTextField-root {
+    flex: 1 !important;
+    
+    .MuiOutlinedInput-root {
+      background-color: #ffffff !important;
+      border-radius: 6px !important;
+      
+      .MuiOutlinedInput-input {
+        padding: 8px 12px !important;
+        font-size: 14px !important;
       }
     }
   }
 }
 
-.offer-lifespan-card {
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 10px auto;
-  max-width: 510px;
-
-}
-
-.card-header {
-  background: linear-gradient(135deg, #00b386, #00a374);
-  padding: 16px 20px;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.card-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #fff;
-}
-
-.card-content {
-  background-color: #fafafa;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.date-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-
-  .date-label {
-    flex: 1;
-    font-size: 14px;
-    font-weight: 500;
-    color: #333;
-  }
-}
-
 .save-button-container {
-  background-color: #00b386;
-  padding: 14px 20px;
+  background-color: transparent !important;
+  padding: 12px 20px !important;
   display: flex;
   justify-content: flex-end;
-  border-top: 1px solid #008f70;
+  border-top: none !important;
 }
 
 .save-button {
-  background-color: #ffffff;
-  color: #00b386;
+  background-color: #28a745 !important;
+  color: #ffffff !important;
   font-weight: 600;
   padding: 8px 20px;
   border-radius: 8px;
   font-size: 14px;
+  border: none !important;
   transition: background-color 0.3s ease;
 
   &:hover {
-    background-color: #f0f0f0;
+    background-color: #218838 !important;
+    color: #ffffff !important;
+  }
+}
+// ----------------------
+// ADD GOODIE POPUP - Updated to match image
+// ----------------------
+
+.goodie-popup-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+
+  .goodie-popup-header {
+    position: relative;
+    padding: 8px;
+    
+    .close-button {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background-color: #f5f5f5;
+      color: #666;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      
+      &:hover {
+        background-color: #e0e0e0;
+        color: #333;
+      }
+    }
+  }
+
+  .goodie-popup-content {
+    padding: 16px 24px 24px;
+
+    .goodie-popup-table-container {
+      margin-bottom: 20px;
+      
+      .goodie-popup-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+        th {
+          background-color: #f8f9fa;
+          padding: 16px 12px;
+          font-size: 14px;
+          font-weight: 600;
+          color: #495057;
+          text-align: center;
+          border-bottom: 1px solid #e9ecef;
+        }
+
+        td {
+          padding: 16px 12px;
+          font-size: 14px;
+          color: #495057;
+          text-align: center;
+          border-bottom: 1px solid #f1f3f4;
+          vertical-align: middle;
+
+          &.goodie-name {
+            font-weight: 500;
+            color: #343a40;
+          }
+
+          &.goodie-sku {
+            color: #6c757d;
+            font-size: 12px;
+          }
+
+          &.goodie-stock {
+            font-weight: 500;
+          }
+        }
+
+        tr:last-child td {
+          border-bottom: none;
+        }
+
+        .quantity-control-popup {
+          @include flexBox($direction: column, $align-items: center);
+          gap: 8px;
+
+          .quantity-wrapper {
+            @include flexBox($justify-content: center, $align-items: center);
+            background-color: #f8f9fa;
+            border: 2px solid #28a745;
+            border-radius: 20px;
+            padding: 4px 8px;
+            gap: 8px;
+          }
+
+          .quantity-dotted-line {
+            width: 60px;
+            height: 1px;
+            border-top: 2px dotted #28a745;
+            margin-top: 4px;
+          }
+
+          .quantity-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            padding: 0;
+            min-width: auto;
+            
+            &.minus-btn {
+              background-color: #fff;
+              border: 1px solid #28a745;
+              color: #28a745;
+              
+              &:hover {
+                background-color: #f8f9fa;
+              }
+            }
+            
+            &.plus-btn {
+              background-color: #28a745;
+              color: white;
+              border: 1px solid #28a745;
+              
+              &:hover {
+                background-color: #218838;
+              }
+            }
+
+            svg {
+              font-size: 14px;
+            }
+          }
+
+          .quantity-display {
+            min-width: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            color: #28a745;
+          }
+        }
+      }
+    }
+
+    .popup-footer-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+
+      .popup-add-btn,
+      .popup-save-btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        text-transform: none;
+        min-width: 70px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .popup-add-btn {
+        background-color: rgb(39,154,108);
+        color: white;
+
+        &:hover {
+          background-color: #218838;
+        }
+      }
+
+      .popup-save-btn {
+        background-color: rgb(39,154,108);
+        color: white;
+
+        &:hover {
+          background-color: #218838;
+        }
+      }
+    }
   }
 }

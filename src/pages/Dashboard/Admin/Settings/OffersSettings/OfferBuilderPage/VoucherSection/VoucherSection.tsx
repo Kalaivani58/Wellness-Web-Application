@@ -125,7 +125,9 @@ const VoucherSection: React.FC = () => {
             </LocalizationProvider>
           </DialogContent>
 
-          <Box className="save-button-container">
+       
+        </Box>
+         <Box className="save-button-container">
             <Button
               onClick={() => setOpenDialog(false)}
               variant="contained"
@@ -134,7 +136,6 @@ const VoucherSection: React.FC = () => {
               Save
             </Button>
           </Box>
-        </Box>
       </Dialog>
     </Box>
   );

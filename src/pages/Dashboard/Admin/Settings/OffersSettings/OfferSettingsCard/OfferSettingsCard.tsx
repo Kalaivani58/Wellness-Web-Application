@@ -236,7 +236,7 @@ const OfferSettingsCard: React.FC = () => {
           </Box>
         </DialogContent>
         <DialogActions className="dialog-actions">
-          {/* Add button inside the dialog */}
+    
           <Button onClick={handleDialogClose} variant="contained" color="success">
             Add
           </Button>
