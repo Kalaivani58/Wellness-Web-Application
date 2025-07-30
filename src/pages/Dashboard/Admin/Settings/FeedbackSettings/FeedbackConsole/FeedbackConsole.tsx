@@ -17,7 +17,7 @@ import {
     DialogTitle,
     CircularProgress,
 } from '@mui/material';
-import { CalendarToday, ArrowDropDown, Delete, Close } from '@mui/icons-material';
+import { CalendarToday, Delete, Close } from '@mui/icons-material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -124,30 +124,26 @@ const FeedbackConsole: React.FC<FeedbackConsoleProps> = ({ onEdit, feedbackData,
                         />
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DatePicker
-                                value={createdDate}
-                                onChange={(newValue) => setCreatedDate(newValue)}
-                                format="DD/MM/YYYY"
-                                slots={{
-                                    openPickerIcon: ArrowDropDown
-                                }}
-                                slotProps={{
-                                    actionBar: {
-                                        actions: ['clear'],
-                                    },
-                                    textField: {
-                                        placeholder: "Created Date",
-                                        size: 'small',
-                                        className: 'date-filter',
-                                        InputProps: {
-                                            startAdornment: (
-                                                <InputAdornment position="start">
-                                                    <CalendarToday fontSize="small" />
-                                                </InputAdornment>
-                                            ),
-                                        }
-                                    }
-                                }}
-                            />
+    value={createdDate}
+    onChange={(newValue) => setCreatedDate(newValue)}
+    renderInput={(params) => (
+      <TextField
+        {...params}
+        placeholder="Created Date"
+        size="small"
+        className="date-filter"
+        InputProps={{
+          ...params.InputProps,
+          startAdornment: (
+            <InputAdornment position="start">
+              <CalendarToday fontSize="small" />
+            </InputAdornment>
+          ),
+          endAdornment: params.InputProps?.endAdornment, 
+        }}
+      />
+    )}
+  />
                         </LocalizationProvider>
                     </Box>
                 </Box>

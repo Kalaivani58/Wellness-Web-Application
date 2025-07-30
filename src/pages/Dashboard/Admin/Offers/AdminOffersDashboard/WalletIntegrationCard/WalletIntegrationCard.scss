@@ -67,7 +67,7 @@
 
       .metric-card {
        background-color: #f9fafb;
-        padding: 6px 10px auto;
+        padding: 6px 10px;
         border-radius: 6px;
         border: 1px solid #f3f4f6;
 
@@ -99,8 +99,9 @@
        @include flexBox($align-items: center);
         gap: 10px;
         margin-right: -2rem;
-        padding: auto;
-        margin-top: 20px;
+        margin-top: 35px;
+       
+     
 
         .progress-circle-wrapper {
           position: relative;

@@ -13,12 +13,11 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
-
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackByServiceCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
-import service from'../../../../../../../src/assets/media/gif/service.gif'
+import service from "../../../../../../../src/assets/media/gif/service.gif";
 
 interface FeedbackByServiceCardProps {
     branchId: number | null;
@@ -30,7 +29,6 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
     branchId,
     refreshData,
 }) => {
-
     const colorsMap: Record<string, { color: string; lightColor: string }> = {
         pt_session: { color: "#FF5A5F", lightColor: "#FF5A5F4D" },
         classes: { color: "#00C70A", lightColor: "#00C70A4D" },
@@ -39,12 +37,10 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
         offers: { color: "#9C27B0", lightColor: "#9C27B04D" },
     };
 
-
     const generateRandomColor = (): string =>
         "#" + Math.floor(Math.random() * 16777215).toString(16);
 
-
-  const generateLightColor = (baseColor: string): string => `${baseColor}4D`;
+    const generateLightColor = (baseColor: string): string => `${baseColor}4D`;
 
     const [feedbackByServiceData, setFeedbackByServiceData] = useState<
         { name: string; value: number; total: number; color: string; lightColor: string }[]
@@ -79,17 +75,15 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
                     const apiData = response.data || [];
 
                     const mergedData = apiData.map((service: any) => {
-                   
                         let colors = colorsMap[service.serviceType];
 
-                  
                         if (!colors) {
                             const randomColor = generateRandomColor();
                             colors = {
                                 color: randomColor,
                                 lightColor: generateLightColor(randomColor),
                             };
-                            colorsMap[service.serviceType] = colors; 
+                            colorsMap[service.serviceType] = colors;
                         }
 
                         return {
@@ -166,7 +160,7 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
                                 <img src={service} alt="service Icon" className="service-icon" />
                             </Box>
                             <Typography className="card-title" variant="subtitle1">
-                               Feedback By Service
+                                Feedback By Service
                             </Typography>
                         </Box>
                         <Box className="card-controls">
@@ -213,14 +207,18 @@ const FeedbackByServiceCard: React.FC<FeedbackByServiceCardProps> = ({
                                             }}
                                         >
                                             <Box
-                                                className="service-bar-fill"
+                                                className={`service-bar-fill ${
+                                                    fillPercentage === 0 ? "empty-bar" : ""
+                                                }`}
                                                 style={{
                                                     width: `${fillPercentage}%`,
                                                     backgroundColor: item.color,
                                                 }}
                                             />
                                             <Typography className="service-value">
-                                                {viewMode === "#" ? item.value : `${fillPercentage.toFixed(1)}%`}
+                                                {viewMode === "#"
+                                                    ? item.value
+                                                    : `${fillPercentage.toFixed(1)}%`}
                                             </Typography>
                                         </Box>
                                     </Box>

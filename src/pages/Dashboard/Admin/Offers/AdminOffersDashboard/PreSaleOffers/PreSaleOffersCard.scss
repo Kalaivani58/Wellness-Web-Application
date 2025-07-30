@@ -65,7 +65,7 @@
 
       .metric-card {
         background-color: #f9fafb;
-        padding: 4px 4px auto;
+        padding: 4px 10px ;
         border-radius: 6px;
         border: 1px solid #f3f4f6;
         
@@ -94,8 +94,8 @@
       .conversion-rate {
         @include flexBox($align-items: center);
         gap: 10px;
-       padding: auto;
-       margin-top: 70px;
+   
+       margin-top: auto;
 
         .progress-circle-wrapper {
           position: relative;
