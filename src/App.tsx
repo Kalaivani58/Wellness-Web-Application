@@ -4,7 +4,7 @@ import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import "./App.scss";
 import AppRoutes from "./routes";
-import { ThemeProvider } from "@mui/material";
+import { ThemeProvider, StyledEngineProvider } from "@mui/material/styles";
 import theme from "./theme";
 import { UserProvider } from "./context/UserContext";
 import { WorkoutProvider } from "./context/WorkoutContext";
@@ -16,11 +16,14 @@ const App: React.FC = () => {
       <MetricProvider>
         <WorkoutProvider>
           <UserProvider>
-            <ThemeProvider theme={theme}>
-              <BrowserRouter>
-                <AppRoutes />
-              </BrowserRouter>
-            </ThemeProvider>
+         
+            <StyledEngineProvider injectFirst>
+              <ThemeProvider theme={theme}>
+                <BrowserRouter>
+                  <AppRoutes />
+                </BrowserRouter>
+              </ThemeProvider>
+            </StyledEngineProvider>
           </UserProvider>
         </WorkoutProvider>
       </MetricProvider>

@@ -310,7 +310,6 @@
 }
 
 
-
 .value-rules-dialog {
   .MuiPaper-root {
     border-radius: 12px;
@@ -341,43 +340,25 @@
     }
   }
 
-
   .value-rules-dialog-content {
     display: flex;
+    padding: 0 !important;
     gap: 16px;
+    background-color: #f8f9fb;
 
     .panel-divider {
       width: 2px;
       background: linear-gradient(to bottom, transparent, #928585, transparent);
-
     }
-
-    .left-panel {
-      width: 200px;
-      @include flexBox($direction: column);
-      gap: 5px;
-
-    }
-
-    .right-panel {
-      flex: 1;
-    }
-  }
-
-
-  .value-rules-dialog-content {
-    display: flex;
-    padding: 0 !important;
-    background-color: #f8f9fb;
 
     .left-panel {
       flex: 0 0 300px;
       background: #f8f9fb;
       padding: 20px;
       border: none;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
       @include flexBox($direction: column);
       gap: 10px;
-      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
 
       .nav-button {
         justify-content: flex-start;
@@ -408,8 +389,6 @@
       }
     }
 
-
-
     .right-panel {
       flex: 1;
       padding: 16px;
@@ -430,7 +409,6 @@
           font-weight: 600;
           font-size: 1rem;
           margin-bottom: 16px;
-          background-color: rgb(229, 235, 234);
           padding: 4px 0;
           color: #2d3748;
         }
@@ -449,7 +427,6 @@
             .plan-basic-label {
               font-size: 0.8rem;
               font-weight: 500;
-
               min-width: 100px;
               text-align: left;
             }
@@ -494,7 +471,6 @@
               font-size: 0.8rem;
               font-weight: 500;
               min-width: 100px;
-
               text-align: left;
             }
 
@@ -524,7 +500,6 @@
 
                 .MuiSlider-markLabel {
                   font-size: 0.65rem;
-
                 }
 
                 .MuiSlider-valueLabel {
@@ -622,7 +597,6 @@
                 text-transform: none;
                 margin-top: 35px;
 
-
                 &:hover {
                   background-color: #259f78;
                 }
@@ -633,71 +607,74 @@
       }
     }
   }
-}.offer-lifespan-card {
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 10px auto;
-  max-width: 510px;
 
-}
 
-.card-header {
-  background: linear-gradient(135deg, #00b386, #00a374);
-  padding: 16px 20px;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
+  .offer-lifespan-card {
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 10px auto;
+    max-width: 510px;
 
-.card-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #fff;
-}
+    .card-header {
+      background: linear-gradient(135deg, #00b386, #00a374);
+      padding: 16px 20px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
 
-.card-content {
-  background-color: #fafafa;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
 
-.date-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+    .card-content {
+      background-color: #fafafa;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
 
-  .date-label {
-    flex: 1;
-    font-size: 14px;
-    font-weight: 500;
-    color: #333;
-  }
-}
+      .date-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
 
-.save-button-container {
-  background-color: #00b386;
-  padding: 14px 20px;
-  display: flex;
-  justify-content: flex-end;
-  border-top: 1px solid #008f70;
-}
+        
+        .date-label {
+          flex: 1;
+          font-size: 14px;
+          font-weight: 500;
+          color: #333;
+        }
+      }
+    }
 
-.save-button {
-  background-color: #ffffff;
-  color: #00b386;
-  font-weight: 600;
-  padding: 8px 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: background-color 0.3s ease;
+    .save-button-container {
+      background-color: #00b386;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: flex-end;
+      border-top: 1px solid #008f70;
 
-  &:hover {
-    background-color: #f0f0f0;
+      .save-button {
+        background-color: #ffffff;
+        color: #00b386;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: #f0f0f0;
+        }
+      }
+    }
   }
 }

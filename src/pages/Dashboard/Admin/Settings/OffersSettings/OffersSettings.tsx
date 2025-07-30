@@ -2,7 +2,7 @@ import React from "react";
 import OfferSettingsCard from "./OfferSettingsCard/OfferSettingsCard";
 import OfferBuilderPage from "./OfferBuilderPage/OfferBuilderPage";
 import OfferConsolePreview from "./OfferConsolePreview/OfferConsolePreview";
-import OfferRedeem from "./OfferRedeem/OfferRedeem";
+
 
 const OffersSettings: React.FC = () => {
   return (
@@ -10,7 +10,7 @@ const OffersSettings: React.FC = () => {
     <OfferSettingsCard />
     <OfferBuilderPage />
     <OfferConsolePreview />
-    <OfferRedeem/>
+  
     </>
   );
 };

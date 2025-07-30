@@ -57,12 +57,16 @@
 
     .card-header {
       @include flexBox($justify-content: space-between, $align-items: center);
-      margin-bottom: 0.75rem;
+    
       padding: 0;
+      background: white !important;
+      margin-bottom: 1rem;
 
       .card-title {
         @include flexBox($align-items: center);
         padding-left: 0;
+        
+       
 
         .icon-container {
           @include flexBox($align-items: center, $justify-content: center);
@@ -86,6 +90,7 @@
           font-size: 1.125rem;
           line-height: 1.2;
           padding-left: 0.4375rem;
+          color: #000;
         }
       }
 
