@@ -25,8 +25,10 @@ import {
 
 
 } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import RefreshIcon from '@mui/icons-material/Refresh';
+
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+
 import AddIcon from '@mui/icons-material/Add';
 import SortIcon from '@mui/icons-material/Sort';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
@@ -65,16 +67,6 @@ const OfferBuilderPage: React.FC = () => {
 
 
 
-
-
-
-  const builderOffers = [
-    {
-      code: 'WELCOME10',
-      name: '10% off first renewal',
-      tag: 'Discount',
-    },
-  ];
 
   const offersList = [
     {
@@ -186,18 +178,18 @@ const OfferBuilderPage: React.FC = () => {
                   label="Select Service"
                   IconComponent={KeyboardArrowDownIcon}
                 >
-                   <MenuItem value="">
+                  <MenuItem value="">
                     <em>None</em>
                   </MenuItem>
                   <MenuItem value="service1">Pre-Sales</MenuItem>
                   <MenuItem value="service2">Membership Renewal</MenuItem>
-                    <MenuItem value="service1">PT Session</MenuItem>
+                  <MenuItem value="service1">PT Session</MenuItem>
                   <MenuItem value="service2">Classes</MenuItem>
-                    <MenuItem value="service1">Campaign</MenuItem>
+                  <MenuItem value="service1">Campaign</MenuItem>
                   <MenuItem value="service2">Referral</MenuItem>
-                    <MenuItem value="service1">Feedback</MenuItem>
+                  <MenuItem value="service1">Feedback</MenuItem>
                   <MenuItem value="service2">Survey</MenuItem>
-                  
+
                 </Select>
               </FormControl>
 
@@ -214,10 +206,10 @@ const OfferBuilderPage: React.FC = () => {
                   </MenuItem>
                   <MenuItem value="discount">Extensions</MenuItem>
                   <MenuItem value="gift">Discount</MenuItem>
-                   <MenuItem value="discount">Voucher</MenuItem>
+                  <MenuItem value="discount">Voucher</MenuItem>
                   <MenuItem value="gift">Wallet </MenuItem>
-                   <MenuItem value="discount">Goodie </MenuItem>
-                 
+                  <MenuItem value="discount">Goodie </MenuItem>
+
                 </Select>
               </FormControl>
             </Box>
@@ -254,64 +246,64 @@ const OfferBuilderPage: React.FC = () => {
             </Box>
           </Box>
 
-          {/* === Offer Builder Table === */}
-          <TableContainer component={Paper} className="offer-table-container">
-            <Table>
-              <TableHead className="table-header">
-                <TableRow>
-                  <TableCell>Offer Code</TableCell>
-                  <TableCell>Offer Name</TableCell>
-                  <TableCell>Edit / Recreate</TableCell>
-                  <TableCell>Tag Type</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {builderOffers.map((offer) => (
-                  <TableRow key={offer.code}>
-                    <TableCell>{offer.code}</TableCell>
-                    <TableCell>{offer.name}</TableCell>
+
+          <Box className="offer-table-container">
+            <TableContainer component={Paper} className="custom-table-container">
+              <Table aria-label="offer table">
+                <TableHead className="custom-table-header">
+                  <TableRow>
+                    <TableCell className="drag-handle-cell">
+                    </TableCell>
+                    <TableCell>Offer Code</TableCell>
+                    <TableCell>Offer Name</TableCell>
+                    <TableCell>Edit / Recreate</TableCell>
+                    <TableCell>Offer Type</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody className="custom-table-body">
+                  <TableRow>
                     <TableCell>
-                      <IconButton aria-label="edit">
-                        <EditIcon />
+
+                      <Box component="span" className="drag-handle-icon">⋮⋮⋮</Box>
+                    </TableCell>
+                    <TableCell className="offer-code-cell">WELCOME10</TableCell>
+                    <TableCell>10 % off first renewal</TableCell>
+                    <TableCell>
+                      <IconButton size="small" className="action-icon-button">
+                        <EditOutlinedIcon fontSize="small" />
                       </IconButton>
-                      <IconButton aria-label="recreate">
-                        <RefreshIcon />
+                      <IconButton size="small" className="action-icon-button">
+                        <AutorenewOutlinedIcon fontSize="small" />
                       </IconButton>
                     </TableCell>
                     <TableCell>
-                      <Chip label={offer.tag} />
+                      <Box className="discount-chip">Discount</Box>
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                </TableBody>
+              </Table>
 
-      <Box className="top-action-bar">
-  <Button
-    variant="contained"
-    className="value-rules-button"
-    startIcon={<AddIcon />}
-    onClick={handleOpenValueRulesDialog}
-  >
-    Value & Rules
-  </Button>
+            </TableContainer>
 
-  <Box className="send-rules-container">
-    <Button
-      variant="contained"
-      className="send-rules-button"
-      startIcon={<SendIcon />}
-    >
-      Send For Approval
-    </Button>
-  </Box>
-</Box>
+            <Box className="bottom-actions">
+              <Button
+                variant="contained"
+                className="styled-button"
+                startIcon={<AddIcon />}
+                onClick={handleOpenValueRulesDialog}
+              >
+                Value & Rules
+              </Button>
 
-
-
-
-
+              <Button
+                variant="contained"
+                className="styled-button"
+                startIcon={<SendIcon />}
+              >
+                Send For Approval
+              </Button>
+            </Box>
+          </Box>
           <Box className="offer-utilization-data">
             <Box className="content-card">
 

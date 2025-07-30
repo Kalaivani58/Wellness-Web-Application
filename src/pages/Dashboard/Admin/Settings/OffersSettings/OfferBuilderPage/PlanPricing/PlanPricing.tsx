@@ -234,9 +234,7 @@ const PlanPricing: React.FC = () => {
                   </DialogContent>
         
                
-               
-                </Box>
-                   <Box className="save-button-container">
+                 <Box className="save-button-container">
                     <Button
                       onClick={() => setShowLifespanDialog(false)}
                       variant="contained"
@@ -245,6 +243,8 @@ const PlanPricing: React.FC = () => {
                       Save
                     </Button>
                   </Box>
+                </Box>
+                 
               </Dialog>
     </Box>
   );

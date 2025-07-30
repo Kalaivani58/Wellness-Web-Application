@@ -150,7 +150,6 @@
   }
 }
 
-
 .offer-lifespan-card {
   background-color: #ffffff ;
   border-radius: 16px ;
@@ -230,22 +229,28 @@
   }
 
   .save-button-container {
-    padding: 12px 20px ;
-    display: flex;
-    justify-content: flex-end;
+  background-color: transparent;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: flex-end; 
+  border-top: none;
+  margin-left: auto; 
 
-    .save-button {
-      background-color: #28a745 ;
-      color: #ffffff ;
-      font-weight: 600;
-      padding: 8px 20px;
-      border-radius: 8px;
-      font-size: 14px;
-      border: none ;
+  .save-button {
+    background-color: #28a745; // green
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    border: none;
+    transition: background-color 0.3s ease;
 
-      &:hover {
-        background-color: #218838 ;
-      }
+    &:hover {
+      background-color: #218838; 
+      color: #ffffff;
     }
   }
+}
+
 }

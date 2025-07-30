@@ -11,6 +11,8 @@ import WalletIntegrationCard from './WalletIntegrationCard/WalletIntegrationCard
 import FeedbackSurveyMetricsCard from './FeedbackSurveyMetricsCard/FeedbackSurveyMetricsCard';
 
 const AdminOffersDashboard : React.FC = () => {
+
+
   return (
     <Box className="app-container"> 
       <PreSaleOffersCard />

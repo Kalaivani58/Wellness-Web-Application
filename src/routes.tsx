@@ -175,7 +175,7 @@ const AppRoutes: React.FC = () => {
             <Route path="feedback" element={<Feedback />} />
             <Route path="offers/*" element={<Offer />} />
             <Route path="admin-settings" element={<AdminSettings />} />
-            <Route path="" element={<Navigate to="offers/offers-management" replace />} />
+            <Route path="" element={<Navigate to="Admin" />} />
           </Route>
         )}
       </Route>

@@ -159,7 +159,7 @@
     margin: 0 auto ;
     width: 90% ;
     max-width: 450px ;
-    min-height: 280px ;
+    min-height: 310px ;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) ;
     display: flex ;
     flex-direction: column ;
@@ -236,28 +236,30 @@
       }
     }
 
-    .save-button-container {
-      background-color: transparent ;
-      padding: 12px 20px ;
-      display: flex;
-      justify-content: flex-end;
-      border-top: none ;
+   .save-button-container {
+  background-color: transparent;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: flex-end; // aligns button to the right
+  border-top: none;
+  margin-left: auto; // use auto to push the container to the right
 
-      .save-button {
-        background-color: #28a745 ;
-        color: #ffffff ;
-        font-weight: 600;
-        padding: 8px 20px;
-        border-radius: 8px;
-        font-size: 14px;
-        border: none ;
-        transition: background-color 0.3s ease;
+  .save-button {
+    background-color: #28a745; // green
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    border: none;
+    transition: background-color 0.3s ease;
 
-        &:hover {
-          background-color: #218838 ;
-          color: #ffffff ;
-        }
-      }
+    &:hover {
+      background-color: #218838; // darker green on hover
+      color: #ffffff;
     }
   }
+}
+
+}
 }

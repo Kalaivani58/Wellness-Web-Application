@@ -156,7 +156,7 @@ const OfferSettingsCard: React.FC = () => {
     <Box className="offers-settings">
       <Box className="settings-card">
         <Box className="inner-settings-card">
-          {/* Table Header */}
+        
           <Box className="table-header">
             <Typography className="service-type-header">Service Type</Typography>
             <Typography className="on-off-header">On / Off</Typography>
@@ -172,7 +172,7 @@ const OfferSettingsCard: React.FC = () => {
             <Box key={index} className="table-row">
               <Typography className="service-type">{row.serviceType}</Typography>
               <Box className="on-off">
-                <Switch color="success" defaultChecked={row.onOff} />
+                <Switch  defaultChecked={row.onOff} />
               </Box>
               {renderRewardCell(row.extensions)}
               {renderRewardCell(row.discount)}

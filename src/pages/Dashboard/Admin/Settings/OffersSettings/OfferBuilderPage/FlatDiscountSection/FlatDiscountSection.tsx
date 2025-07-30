@@ -187,17 +187,12 @@ const FlatDiscountSection: React.FC = () => {
               </Box>
             </LocalizationProvider>
           </DialogContent>
+          <Box className="save-button-container">
+            <Button onClick={() => setShowLifespanDialog(false)} variant="contained" className="save-button">Save</Button>
+          </Box>
         </Box>
 
-        <Box className="save-button-container">
-          <Button
-            onClick={() => setShowLifespanDialog(false)}
-            variant="contained"
-            className="save-button"
-          >
-            Save
-          </Button>
-        </Box>
+        
       </Dialog>
     </Box>
   );

@@ -188,11 +188,11 @@ const GoodiesSection: React.FC = () => {
               </Box>
             </LocalizationProvider>
           </DialogContent>
-        
-        </Box>
           <Box className="save-button-container">
             <Button onClick={() => setShowDateDialog(false)} variant="contained" className="save-button">Save</Button>
           </Box>
+        </Box>
+        
       </Dialog>
     </Box>
   );

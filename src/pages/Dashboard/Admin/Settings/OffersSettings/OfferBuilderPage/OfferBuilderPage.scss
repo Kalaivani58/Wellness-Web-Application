@@ -18,8 +18,6 @@
     padding: 25px 30px;
     @include flexBox($direction: column);
     gap: 30px;
-    border-radius: 12px ortant;
-    box-shadow: 2.5px 2.5px rgb(160, 178, 174) ortant;
 
     .offer-builder-title {
       font-size: 1.6rem;
@@ -76,7 +74,7 @@
           }
 
           .generate-offer-button {
-            background-color: #2eb088 ortant;
+            background-color: #2eb088;
             color: #fff;
             text-transform: none;
             font-weight: 500;
@@ -84,7 +82,7 @@
             padding: 8px 16px;
 
             &:hover {
-              background-color: #239b74 ortant;
+              background-color: #239b74;
             }
           }
         }
@@ -92,80 +90,86 @@
     }
 
     .offer-table-container {
-      border: 1px solid #d1dce5;
+      padding: 1px;
+      padding-top: 10px;
+      background-color: #fff;
+     
+    }
+
+    .custom-table-container {
       border-radius: 8px;
-      overflow-x: auto;
-      max-width: 100%;
-      margin-top: 30px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
 
-      .table-header {
-        background-color: #2eb088;
+    .custom-table-header {
+      background-color: rgb(46, 176, 136);
 
-        th {
-          color: #ffffff;
-          font-weight: 600;
-          padding: 10px 16px;
-          text-align: left;
-          white-space: nowrap;
-        }
-      }
-
-      td {
-        padding: 12px 16px;
-        font-size: 0.95rem;
-        color: #2d3748;
-
-        .MuiIconButton-root {
-          color: #2eb088;
-
-          &:hover {
-            background-color: rgba(46, 176, 136, 0.1);
-          }
-        }
-
-        .MuiChip-root {
-          background-color: #2eb088;
-          color: #fff;
-          font-size: 0.8rem;
-        }
+      .MuiTableCell-root {
+        color: #fff;
+        font-weight: 600;
+        border-bottom: none;
       }
     }
 
-    .top-action-bar {
+    .custom-table-body {
+      .MuiTableRow-root {
+        background-color: #fff;
+      }
+
+      .MuiTableCell-root {
+        color: #4a5568;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: middle;
+      }
+    }
+
+    .drag-handle-cell {
+      width: 40px;
+    }
+
+    .drag-handle-icon {
+      color: #a0aec0;
+    }
+
+    .offer-code-cell {
+      font-weight: 600;
+      color: #2d3748 !important;
+    }
+
+    .discount-chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background-color: #fff;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .action-icon-button {
+      color: #718096;
+    }
+
+    .bottom-actions {
+      margin-top: 24px;
       display: flex;
       justify-content: space-between;
+    
       align-items: center;
-      width: 100%;
-      padding: 16px 24px;
-      box-sizing: border-box;
     }
 
-    .value-rules-button {
-      background-color: #2eb088 ortant;
-      font-size: 0.95rem;
-      text-transform: none;
-      border-radius: 8px;
-      padding: 6px 14px;
-      margin-right: auto;
-    }
-
-    .send-rules-container {
-      display: flex;
-      justify-content: flex-end;
-      padding: 20px 40px;
-      margin-left: auto;
-    }
-
-    .send-rules-button {
-      background-color: #2eb088 ortant;
-      color: #ffffff;
-      text-transform: none;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      padding: 6px 14px;
+    .styled-button {
+   
+      border-radius: 8px ;
+      padding: 10px 20px ;
+      font-weight: 600;
+      box-shadow: none ;
+     background-color: #2eb088;
+      text-transform: none ;
 
       &:hover {
-        background-color: #239b74 ortant;
+        box-shadow: none ;
       }
     }
 
@@ -177,7 +181,6 @@
         box-shadow: 2.5px 2.5px rgb(160, 178, 174);
         padding: 20px;
         @include flexBox($direction: column);
-
         margin-top: 30px;
       }
 
@@ -189,7 +192,6 @@
 
         .search-input-wrapper {
           @include flexBox($align-items: center);
-
           flex: 1;
 
           .search-input {
@@ -253,23 +255,23 @@
           }
 
           .MuiChip-root {
-            background-color: transparent ortant;
-            border: none ortant;
-            box-shadow: none ortant;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
             color: #333;
             font-weight: 500;
-            font-size: 0.7rem ortant;
-            height: auto ortant;
-            padding: 0 ortant;
+            font-size: 0.7rem;
+            height: auto;
+            padding: 0;
             display: inline-flex;
             align-items: center;
 
             .MuiChip-label {
-              padding: 0 ortant;
+              padding: 0;
               @include flexBox($align-items: center);
 
               &::before {
-                content: "";
+                content: '';
                 display: inline-block;
                 width: 8px;
                 height: 8px;
@@ -329,7 +331,7 @@
 
   .value-rules-dialog-content {
     display: flex;
-    padding: 0 ortant;
+    padding: 0;
     gap: 16px;
     background-color: #f8f9fb;
 
@@ -339,30 +341,12 @@
     }
 
     .left-panel {
-      width: 200px;
-      @include flexBox($direction: column);
-      gap: 5px;
-    }
-
-    .right-panel {
-      flex: 1;
-    }
-  }
-
-  .value-rules-dialog-content {
-    display: flex;
-    padding: 0 ortant;
-    background-color: #f8f9fb;
-
-    .left-panel {
       flex: 0 0 300px;
       background: #f8f9fb;
       padding: 20px;
-      border: none;
       box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
       @include flexBox($direction: column);
       gap: 10px;
-      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
 
       .nav-button {
         justify-content: flex-start;
@@ -383,11 +367,9 @@
           background-color: #2ead84;
           color: #ffffff;
           font-weight: 600;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
           &:hover {
             background-color: #279a6c;
-            color: #ffffff;
           }
         }
       }
@@ -395,8 +377,7 @@
 
     .right-panel {
       flex: 1;
-      padding: 16px;
-      padding-bottom: 0;
+      padding: 16px 16px 0;
       margin-bottom: 10px;
       @include flexBox($direction: column);
       gap: 20px;
@@ -406,15 +387,12 @@
         border-radius: 1rem;
         padding: 16px;
         box-shadow: 0 2px 8px rgba(218, 9, 9, 0.05);
-        height: 100%;
         box-sizing: border-box;
 
         .section-title {
           font-weight: 600;
           font-size: 1rem;
           margin-bottom: 16px;
-          background-color: rgb(229, 235, 234);
-          padding: 4px 0;
           color: #2d3748;
         }
 
@@ -432,9 +410,7 @@
             .plan-basic-label {
               font-size: 0.8rem;
               font-weight: 500;
-
               min-width: 100px;
-              text-align: left;
             }
 
             .plan-basic-value-field {
@@ -477,8 +453,6 @@
               font-size: 0.8rem;
               font-weight: 500;
               min-width: 100px;
-
-              text-align: left;
             }
 
             .slider-and-value-container {
@@ -551,7 +525,8 @@
             }
           }
 
-          .disable-ai-checkbox {
+          .disable-ai-checkbox,
+          .final-range-values {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -566,13 +541,6 @@
               font-size: 0.8rem;
               color: #333;
             }
-          }
-
-          .final-range-values {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-left: 100px;
 
             .final-range-field {
               width: 100px;
@@ -631,28 +599,15 @@
     font-size: 18px;
     font-weight: 600;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
   }
 
-  .card-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
-  }
-  .card-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
-  }
-
-  .card-content {
-    background-color: #fafafa;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
   .card-content {
     background-color: #fafafa;
     padding: 20px;
@@ -672,58 +627,26 @@
         color: #333;
       }
     }
-    .date-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-
-      .save-button-container {
-        background-color: #00b386;
-        padding: 14px 20px;
-        display: flex;
-        justify-content: flex-end;
-        border-top: 1px solid #008f70;
-      }
-
-      .date-label {
-        flex: 1;
-        font-size: 14px;
-        font-weight: 500;
-        color: #333;
-      }
-    }
   }
 
-  .save-button {
-    background-color: #ffffff;
-    color: #00b386;
-    font-weight: 600;
-    padding: 8px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: background-color 0.3s ease;
-    .save-button-container {
-      background-color: #00b386;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: flex-end;
-      border-top: 1px solid #008f70;
+  .save-button-container {
+    background-color: #00b386;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #008f70;
+
+    .save-button {
+      background-color: #ffffff;
+      color: #00b386;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
 
       &:hover {
         background-color: #f0f0f0;
-        .save-button {
-          background-color: #ffffff;
-          color: #00b386;
-          font-weight: 600;
-          padding: 8px 20px;
-          border-radius: 8px;
-          font-size: 14px;
-          transition: background-color 0.3s ease;
-
-          &:hover {
-            background-color: #f0f0f0;
-          }
-        }
       }
     }
   }

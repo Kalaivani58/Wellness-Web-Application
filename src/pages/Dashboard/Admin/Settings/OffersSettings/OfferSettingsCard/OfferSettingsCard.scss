@@ -87,10 +87,27 @@
     font-weight: 500;
   }
 
-  .on-off {
-    display: flex;
-    justify-content: center;
+ .on-off {
+  display: flex;
+  justify-content: center;
+
+  .MuiSwitch-root {
+    .MuiSwitch-switchBase.Mui-checked {
+      color: rgb(46,173,132); // Green thumb
+
+      + .MuiSwitch-track {
+        background-color: rgb(46,173,132); // Green track
+        opacity: 1;
+      }
+    }
+
+    .MuiSwitch-track {
+      background-color: #bdbdbd; // Default (gray) track
+      opacity: 1;
+    }
   }
+}
+
   
   .reward-cell-wrapper {
     display: flex;

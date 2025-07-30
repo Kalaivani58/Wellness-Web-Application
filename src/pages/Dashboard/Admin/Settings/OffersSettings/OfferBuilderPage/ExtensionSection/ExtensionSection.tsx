@@ -65,12 +65,14 @@ const ExtensionSection: React.FC = () => {
         </Box>
       </Paper>
 
-      {/* Offer Lifespan Dialog */}
+ 
       <Dialog
         open={showLifespanDialog}
         onClose={() => setShowLifespanDialog(false)}
         fullWidth
         maxWidth="sm"
+     
+        PaperProps={{ className: 'offer-lifespan-dialog' }}
       >
         <Box className="offer-lifespan-card">
           <Box className="card-header">
@@ -103,9 +105,7 @@ const ExtensionSection: React.FC = () => {
             </LocalizationProvider>
           </DialogContent>
 
-          
-        </Box>
-        <Box className="save-button-container">
+          <Box className="save-button-container">
             <Button
               onClick={() => setShowLifespanDialog(false)}
               variant="contained"
@@ -114,6 +114,7 @@ const ExtensionSection: React.FC = () => {
               Save
             </Button>
           </Box>
+        </Box>
       </Dialog>
     </>
   );

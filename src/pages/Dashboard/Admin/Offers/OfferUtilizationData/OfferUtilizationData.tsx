@@ -12,10 +12,8 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-
 } from "@mui/material";
 import {
- 
   Sort,
   LocalOffer,
   AccessTime,
@@ -27,7 +25,7 @@ import "./OfferUtilizationData.scss";
 import searchGif from "../../../../../assets/media/gif/search.gif";
 
 interface OfferUtilizationDataProps {
-  branchName: string;
+  branchId: number | null;
 }
 
 interface UtilizationRecord {
@@ -43,7 +41,7 @@ interface UtilizationRecord {
 }
 
 const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
-  branchName,
+  branchId,
 }) => {
   const [utilizationData, setUtilizationData] = useState<UtilizationRecord[]>([
     {
@@ -88,21 +86,13 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
   const [serviceTypeFilter, setServiceTypeFilter] = useState("");
   const [serviceTypes, setServiceTypes] = useState<string[]>([]);
 
-  const getBranchIdFromName = (name: string): number | null => {
-    if (name === "Slam - vadavalli") return 1;
-    return null;
-  };
-
-  const branchId = getBranchIdFromName(branchName);
-
-
   useEffect(() => {
     if (!branchId) {
       setServiceTypes([]);
       return;
     }
 
-    apiGet(API.get_service_types_api(branchId))
+    apiGet(API.get_service_types_api(Number(branchId)))
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           const types = res.data.map((item: any) => item.name || "Unnamed");
@@ -120,7 +110,6 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
       });
   }, [branchId]);
 
-
   useEffect(() => {
     if (serviceTypeFilter && branchId) {
       const params = new URLSearchParams({
@@ -130,11 +119,11 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
 
       apiGet(`${API.GET_CATEGORY_WISE_RATINGS_API}?${params}`)
         .then((res) => {
-          console.log(" Utilization Data API Response (via Category API):", res);
+          console.log("Utilization Data API Response:", res);
        
         })
         .catch((error) => {
-          console.error(" Error fetching utilization data:", error);
+          console.error("Error fetching utilization data:", error);
         });
     }
   }, [serviceTypeFilter, branchId]);
@@ -165,20 +154,20 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
   });
 
   return (
-  <Box className="offer-utilization-data">
-    <Box className="content-card">
-      <Box className="filters-row">
-        <Box className="search-input-wrapper">
-          <img src={searchGif} alt="search" className="search-icon" />
-          <TextField
-            placeholder="Search"
-            variant="outlined"
-            size="small"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="search-input"
-          />
-        </Box>
+    <Box className="offer-utilization-data">
+      <Box className="content-card">
+        <Box className="filters-row">
+          <Box className="search-input-wrapper">
+            <img src={searchGif} alt="search" className="search-icon" />
+            <TextField
+              placeholder="Search"
+              variant="outlined"
+              size="small"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="search-input"
+            />
+          </Box>
 
           <Box className="dropdown-group">
             <FormControl size="small" className="filter-dropdown">
