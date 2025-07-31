@@ -245,6 +245,18 @@ export const update_service_type_info_api = (serviceTypeId: number) => `${BASE_U
 
 export const update_feedback_threshold_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/thresholds`;
 
+export const GET_OFFER_LIST_API = `${BASE_URL}/offers/list/approved`;
+
+export const GET_OFFERS_UTILIZATION_API = `${BASE_URL}/offers/offers/utilization`;
+
+export const OFFERS_RULES_API = `${BASE_URL}/offers/rules`;
+
+export const offers_rule= (ruleId: number) => `${BASE_URL}/offers/rules/${ruleId}`;
+
+export const OFFERS_API = `${BASE_URL}/offers`;
+
+
+
 // export function get_sentiment_counts_api(params: URLSearchParams): string {
 //   throw new Error("Function not implemented.");
 // }

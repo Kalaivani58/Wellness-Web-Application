@@ -12,6 +12,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  InputAdornment,
 } from "@mui/material";
 import {
   Sort,
@@ -23,6 +24,10 @@ import { apiGet } from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
 import "./OfferUtilizationData.scss";
 import searchGif from "../../../../../assets/media/gif/search.gif";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import dayjs, { Dayjs } from "dayjs";
 
 interface OfferUtilizationDataProps {
   branchId: number | null;
@@ -40,118 +45,101 @@ interface UtilizationRecord {
   finalPayment: string;
 }
 
-const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
-  branchId,
-}) => {
-  const [utilizationData, setUtilizationData] = useState<UtilizationRecord[]>([
-    {
-      sNo: 1,
-      memberName: "Nitish",
-      memberId: "848392",
-      service: "General membership",
-      targetAudience: "3 Months",
-      offerUsed: "WELCOME10",
-      dateOfUsage: "25/06/2025 10:45",
-      value: "₹500 (Discount Amount)",
-      finalPayment: "₹1,000",
-    },
-    {
-      sNo: 2,
-      memberName: "Kalaivani",
-      memberId: "848393",
-      service: "Personal Training",
-      targetAudience: "Renewal",
-      offerUsed: "PTFLEX50",
-      dateOfUsage: "28/06/2025 10:45",
-      value: "₹750",
-      finalPayment: "₹1,750",
-    },
-    {
-      sNo: 3,
-      memberName: "Mithun",
-      memberId: "848394",
-      service: "Classes",
-      targetAudience: "Renewal",
-      offerUsed: "WALBON100",
-      dateOfUsage: "22/06/2025 10:45",
-      value: "₹100 (Wallet Points)",
-      finalPayment: "₹0",
-    },
-  ]);
+interface ServiceType {
+  id: number;
+  name: string;
+}
 
+// Backend enum mapping
+const offerTypeMapping: { [key: string]: string } = {
+  "% Discount": "discount",
+  "Flat % Discount": "discount",
+  Voucher: "voucher",
+  "Wallet Points": "wallet",
+  Goodie: "goodie",
+  Extensions: "extension",
+};
+
+const sortOptions = [
+  { label: "Name (A → Z)", sortBy: "member_name", sortDir: "asc" },
+  { label: "Name (Z → A)", sortBy: "member_name", sortDir: "desc" },
+  { label: "Member ID (Low → High)", sortBy: "member_id", sortDir: "asc" },
+  { label: "Member ID (High → Low)", sortBy: "member_id", sortDir: "desc" },
+];
+
+const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId }) => {
+  const [utilizationData, setUtilizationData] = useState<UtilizationRecord[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortFilter, setSortFilter] = useState("");
+  const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [offerUsedFilter, setOfferUsedFilter] = useState("");
-  const [dateFilter, setDateFilter] = useState("");
+  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
   const [serviceTypeFilter, setServiceTypeFilter] = useState("");
-  const [serviceTypes, setServiceTypes] = useState<string[]>([]);
+  const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
 
-  useEffect(() => {
-    if (!branchId) {
-      setServiceTypes([]);
-      return;
+  const fetchData = () => {
+    if (!branchId) return;
+
+    const params = new URLSearchParams({
+      branch_id: branchId.toString(),
+      status: "approved",
+      search: searchTerm,
+      sort_by: sortOption.sortBy,
+      sort_dir: sortOption.sortDir,
+      limit: "100",
+      offset: "0",
+    });
+
+    if (offerUsedFilter && offerTypeMapping[offerUsedFilter]) {
+      params.append("offer_type", offerTypeMapping[offerUsedFilter]);
     }
 
-    apiGet(API.get_service_types_api(Number(branchId)))
-      .then((res) => {
-        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-          const types = res.data.map((item: any) => item.name || "Unnamed");
-          setServiceTypes(types);
-        } else {
-          console.error("Invalid API response for service types");
-          alert("Failed to load service types");
-          setServiceTypes([]);
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching service types:", error);
-        alert("Error fetching service types");
+    if (dateFilter) {
+      params.append("created_date", dateFilter.format("YYYY-MM-DD"));
+    }
+
+    if (serviceTypeFilter) {
+      params.append("service_type_id", serviceTypeFilter);
+    }
+
+    apiGet(`${API.GET_OFFERS_UTILIZATION_API}?${params.toString()}`).then((res) => {
+      if (res?.status?.code === 1000 && Array.isArray(res.data.results)) {
+        const transformed = res.data.results.map((item: any, index: number) => ({
+          sNo: index + 1,
+          memberName: item.member_name || "-",
+          memberId: item.member_id || "-",
+          service: item.service || "-",
+          targetAudience: item.target_audience || "-",
+          offerUsed: item.offer_code || "-",
+          dateOfUsage: item.created_date?.split("T")[0] || "-",
+          value: item.value || "-",
+          finalPayment: item.final_payment || "-",
+        }));
+        setUtilizationData(transformed);
+      } else {
+        setUtilizationData([]);
+      }
+    });
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [branchId, searchTerm, sortOption, offerUsedFilter, dateFilter, serviceTypeFilter]);
+
+  useEffect(() => {
+    if (!branchId) return;
+
+    apiGet(API.get_service_types_api(branchId)).then((res) => {
+      if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+        const types = res.data.map((item: any) => ({
+          id: item.id,
+          name: item.name || "Unnamed",
+        }));
+        setServiceTypes(types);
+      } else {
         setServiceTypes([]);
-      });
+      }
+    });
   }, [branchId]);
-
-  useEffect(() => {
-    if (serviceTypeFilter && branchId) {
-      const params = new URLSearchParams({
-        branchId: branchId.toString(),
-        serviceType: serviceTypeFilter,
-      });
-
-      apiGet(`${API.GET_CATEGORY_WISE_RATINGS_API}?${params}`)
-        .then((res) => {
-          console.log("Utilization Data API Response:", res);
-       
-        })
-        .catch((error) => {
-          console.error("Error fetching utilization data:", error);
-        });
-    }
-  }, [serviceTypeFilter, branchId]);
-
-  const filteredData = utilizationData.filter((record) => {
-    const matchesSearch =
-      record.memberName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      record.memberId.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      record.offerUsed.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOfferUsed =
-      !offerUsedFilter || record.offerUsed === offerUsedFilter;
-    const matchesDate = !dateFilter || record.dateOfUsage.includes(dateFilter);
-    const matchesService =
-      !serviceTypeFilter || record.service === serviceTypeFilter;
-
-    return matchesSearch && matchesOfferUsed && matchesDate && matchesService;
-  });
-
-  const sortedData = [...filteredData].sort((a, b) => {
-    if (sortFilter === "memberNameAsc") {
-      return a.memberName.localeCompare(b.memberName);
-    }
-    if (sortFilter === "memberNameDesc") {
-      return b.memberName.localeCompare(a.memberName);
-    }
-    return 0;
-  });
 
   return (
     <Box className="offer-utilization-data">
@@ -170,10 +158,15 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
           </Box>
 
           <Box className="dropdown-group">
+            {/* Sort */}
             <FormControl size="small" className="filter-dropdown">
               <Select
-                value={sortFilter}
-                onChange={(e) => setSortFilter(e.target.value)}
+                value={sortOption.label}
+                onChange={(e) =>
+                  setSortOption(
+                    sortOptions.find((opt) => opt.label === e.target.value) || sortOptions[0]
+                  )
+                }
                 displayEmpty
                 renderValue={() => (
                   <Box display="flex" alignItems="center" gap={0.5}>
@@ -184,32 +177,40 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
                   </Box>
                 )}
               >
-                <MenuItem value="memberNameAsc">Member Name (A-Z)</MenuItem>
-                <MenuItem value="memberNameDesc">Member Name (Z-A)</MenuItem>
+                {sortOptions.map((opt) => (
+                  <MenuItem key={opt.label} value={opt.label}>
+                    {opt.label}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
 
-            <FormControl size="small" className="filter-dropdown">
-              <Select
+            {/* Date */}
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
                 value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value)}
-                displayEmpty
-                renderValue={() => (
-                  <Box display="flex" alignItems="center" gap={0.5}>
-                    <AccessTime fontSize="small" />
-                    <Typography variant="body2" color="textSecondary">
-                      Select Date
-                    </Typography>
-                  </Box>
+                onChange={(newDate) => setDateFilter(newDate)}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder="Select Date"
+                    size="small"
+                    className="filter-select date-picker-input"
+                    InputProps={{
+                      ...params.InputProps,
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <AccessTime fontSize="small" />
+                        </InputAdornment>
+                      ),
+                      endAdornment: params.InputProps?.endAdornment,
+                    }}
+                  />
                 )}
-              >
-                <MenuItem value="">All Dates</MenuItem>
-                <MenuItem value="25/06/2025">25/06/2025</MenuItem>
-                <MenuItem value="28/06/2025">28/06/2025</MenuItem>
-                <MenuItem value="22/06/2025">22/06/2025</MenuItem>
-              </Select>
-            </FormControl>
+              />
+            </LocalizationProvider>
 
+            {/* Service Type */}
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={serviceTypeFilter}
@@ -225,14 +226,15 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
                 )}
               >
                 <MenuItem value="">All Services</MenuItem>
-                {serviceTypes.map((service, idx) => (
-                  <MenuItem key={idx} value={service}>
-                    {service}
+                {serviceTypes.map((type) => (
+                  <MenuItem key={type.id} value={type.id.toString()}>
+                    {type.name}
                   </MenuItem>
                 ))}
               </Select>
             </FormControl>
 
+            {/* Offer Type */}
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={offerUsedFilter}
@@ -248,14 +250,17 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
                 )}
               >
                 <MenuItem value="">All Offers</MenuItem>
-                <MenuItem value="WELCOME10">WELCOME10</MenuItem>
-                <MenuItem value="PTFLEX50">PTFLEX50</MenuItem>
-                <MenuItem value="WALBON100">WALBON100</MenuItem>
+                {Object.keys(offerTypeMapping).map((label) => (
+                  <MenuItem key={label} value={label}>
+                    {label}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
           </Box>
         </Box>
 
+        {/* Table */}
         <TableContainer className="table-container">
           <Table>
             <TableHead>
@@ -272,8 +277,8 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
               </TableRow>
             </TableHead>
             <TableBody>
-              {sortedData.map((record) => (
-                <TableRow key={record.sNo} hover>
+              {utilizationData.map((record) => (
+                <TableRow key={record.sNo}>
                   <TableCell>{record.sNo}</TableCell>
                   <TableCell>{record.memberName}</TableCell>
                   <TableCell>{record.memberId}</TableCell>

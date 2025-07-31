@@ -6,16 +6,9 @@ import {
   TextField,
   Button,
   Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-  Chip,
 } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
+import CloseIcon from "@mui/icons-material/Close";
 import "./OfferSettingsCard.scss";
 
 type RewardCellContent = {
@@ -23,7 +16,6 @@ type RewardCellContent = {
   isInput?: boolean;
   isChecked?: boolean;
 };
-
 
 interface ServiceRowData {
   serviceType: string;
@@ -120,30 +112,22 @@ const serviceData: ServiceRowData[] = [
 ];
 
 const OfferSettingsCard: React.FC = () => {
-  
   const [openDialog, setOpenDialog] = useState(false);
 
-  const [serviceType, setServiceType] = useState("");
-
-  const [manualServiceType, setManualServiceType] = useState("");
-
   const handleDialogOpen = () => setOpenDialog(true);
-
   const handleDialogClose = () => setOpenDialog(false);
-
 
   const renderRewardCell = (content: RewardCellContent) => (
     <Box className="reward-cell-wrapper">
       {content.isChecked && <CheckIcon className="check-icon" />}
       <Box className="value-display-box">
-     
         {content.isInput ? (
           <TextField
             variant="standard"
             size="small"
             defaultValue={content.value}
             className="reward-input"
-            InputProps={{ disableUnderline: true }} 
+            InputProps={{ disableUnderline: true }}
           />
         ) : (
           <Typography className="reward-text">{content.value}</Typography>
@@ -156,7 +140,6 @@ const OfferSettingsCard: React.FC = () => {
     <Box className="offers-settings">
       <Box className="settings-card">
         <Box className="inner-settings-card">
-        
           <Box className="table-header">
             <Typography className="service-type-header">Service Type</Typography>
             <Typography className="on-off-header">On / Off</Typography>
@@ -167,12 +150,11 @@ const OfferSettingsCard: React.FC = () => {
             <Typography className="reward-column-header">Goodie</Typography>
           </Box>
 
- 
           {serviceData.map((row, index) => (
             <Box key={index} className="table-row">
               <Typography className="service-type">{row.serviceType}</Typography>
               <Box className="on-off">
-                <Switch  defaultChecked={row.onOff} />
+                <Switch defaultChecked={row.onOff} />
               </Box>
               {renderRewardCell(row.extensions)}
               {renderRewardCell(row.discount)}
@@ -183,64 +165,26 @@ const OfferSettingsCard: React.FC = () => {
           ))}
         </Box>
 
-
         <Box className="add-button-container">
-          <Button variant="contained" color="success" size="small" className="add-btn" onClick={handleDialogOpen}>
+          <Button
+            variant="contained"
+            color="success"
+            size="small"
+            className="add-btn"
+            onClick={handleDialogOpen}
+          >
             Add +
           </Button>
         </Box>
       </Box>
 
-    
-      <Dialog open={openDialog} onClose={handleDialogClose}  className="custom-dialog">
-        <DialogTitle className="dialog-title">Service Type</DialogTitle>
-        <DialogContent className="dialog-content">
-  
-          <FormControl fullWidth margin="dense" className="dropdown-control">
-            <InputLabel>Select Service Type</InputLabel>
-            <Select
-              value={serviceType}
-              onChange={(e) => setServiceType(e.target.value as string)}
-              label="Select Service Type"
-         
-           
-            >
-              <MenuItem value="Pre-Sale">Pre-Sale</MenuItem>
-              <MenuItem value="Membership Renewal">Membership Renewal</MenuItem>
-              <MenuItem value="PT Session">PT Session</MenuItem>
-              <MenuItem value="Campaign">Campaign</MenuItem>
-            </Select>
-          </FormControl>
-
-          <Typography className="or-divider">or</Typography>
-
-         
-          <TextField
-            fullWidth
-            margin="dense"
-            variant="outlined"
-            label="Enter Service Type"
-            value={manualServiceType}
-            onChange={(e) => setManualServiceType(e.target.value)}
-            className="manual-service-input"
-          />
-
-          <Typography className="who-can-create">Who can create</Typography>
-        
-          <Box className="chip-container">
-            <Chip label="Extensions +" variant="outlined" />
-            <Chip label="Discount +" variant="outlined" />
-            <Chip label="Voucher +" variant="outlined" />
-            <Chip label="Wallet +" variant="outlined" />
-            <Chip label="Goodie +" variant="outlined" />
-          </Box>
-        </DialogContent>
-        <DialogActions className="dialog-actions">
-    
-          <Button onClick={handleDialogClose} variant="contained" color="success">
-            Add
+      <Dialog open={openDialog} onClose={handleDialogClose} className="custom-dialog">
+        <Box className="dialog-content-box">
+          <Typography className="dialog-message">Please subscribe to add new Services</Typography>
+          <Button onClick={handleDialogClose} className="dialog-close-button">
+            <CloseIcon />
           </Button>
-        </DialogActions>
+        </Box>
       </Dialog>
     </Box>
   );

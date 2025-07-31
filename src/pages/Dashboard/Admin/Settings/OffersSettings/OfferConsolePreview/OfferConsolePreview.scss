@@ -8,7 +8,7 @@
 }
 
 .offer-console-container {
-  width: 100%;
+  width: 95%;
   max-width: 1350px;
   background-color: #fff;
   border-radius: 12px;
@@ -17,7 +17,6 @@
   @include flexBox($direction: column);
   gap: 20px;
 }
-
 
 .header-section {
   @include flexBox($direction: column);
@@ -38,7 +37,7 @@
   }
 
   .header-actions {
-   @include flexBox($direction: column);
+    @include flexBox($direction: column);
     gap: 10px;
 
     @media (min-width: 768px) {
@@ -47,36 +46,37 @@
       gap: 15px;
     }
 
-.search-input-wrapper {
-  position: relative;
-  display: inline-block;
+    .search-input-wrapper {
+      position: relative;
+      display: inline-block;
 
-  .search-input {
-    width: 180px;
+      .search-input {
+        width: 180px;
 
-    .MuiOutlinedInput-root {
-      border-radius: 8px;
-      background-color: #f8f8f8;
-      padding-left: 32px !important; // space for icon
+        .MuiOutlinedInput-root {
+          border-radius: 8px;
+          background-color: #f8f8f8;
+          padding-left: 32px !important;
+        }
+
+        .MuiInputBase-input {
+          padding-left: 0 !important;
+        }
+      }
+
+      .search-icon-inside {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        color: #666;
+        pointer-events: none;
+        z-index: 1;
+      }
     }
-
-    .MuiInputBase-input {
-      padding-left: 0 !important;
-    }
-  }
-
-  .search-icon-inside {
-    position: absolute;
-    top: 50%;
-    left: 10px;
-    transform: translateY(-50%);
-    color: #666;
-    pointer-events: none;
-    z-index: 1;
   }
 }
-  }
-}
+
 .date-dropdown {
   min-width: 180px;
 
@@ -94,18 +94,17 @@
 .created-date-placeholder {
   display: flex;
   align-items: center;
-  gap: 4px; // Similar to `gap={0.5}`
+  gap: 4px;
 }
 
 .created-date-text {
-  color: #999; // You can adjust this color as needed
+  color: #999;
   font-size: 14px;
 }
 
-
-
 .pt-session-filter {
   margin-bottom: 20px;
+  width: 100%;
 
   .pt-session-dropdown {
     min-width: 200px;
@@ -120,8 +119,6 @@
     }
   }
 }
-
-
 
 .offer-cards-grid {
   display: grid;
@@ -141,17 +138,17 @@
   }
 }
 
-
 .offer-card {
   background-color: #d5efe6;
   border-radius: 12px;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
- @include flexBox($direction: column);
+  @include flexBox($direction: column);
   height: 100%;
 
   .offer-card-content {
     padding: 20px;
     background-color: #d5efe6;
+    flex-grow: 1;
   }
 
   .offer-name {
@@ -165,10 +162,16 @@
     gap: 8px;
     margin-bottom: 20px;
 
+    .detail-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .detail-item {
       color: #4a5568;
       font-size: 0.9rem;
-        @include flexBox($align-items: center);
+      @include flexBox($align-items: center);
       flex-wrap: wrap;
 
       .detail-label {
@@ -178,10 +181,15 @@
         margin-right: 5px;
       }
     }
+    
+    .detail-item-value {
+        font-size: 0.9rem;
+        color: #4a5568;
+    }
   }
 
   .offer-card-actions {
-       @include flexBox($align-items: center, $justify-content: space-between);
+    @include flexBox($align-items: center, $justify-content: space-between);
     padding: 0 20px 20px;
     margin-top: auto;
     background-color: #d5efe6;

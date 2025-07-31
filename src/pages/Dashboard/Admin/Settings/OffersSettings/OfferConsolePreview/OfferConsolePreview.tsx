@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Box,
   Typography,
@@ -11,14 +11,20 @@ import {
   CardContent,
   Button,
   IconButton,
+  InputAdornment
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteIcon from '@mui/icons-material/Delete';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { KeyboardArrowDown as KeyboardArrowDownIcon } from '@mui/icons-material';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import dayjs, { Dayjs } from 'dayjs';
 
-
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
 import './OfferConsolePreview.scss';
 
 interface OfferCardProps {
@@ -31,6 +37,10 @@ interface OfferCardProps {
   count: number;
 }
 
+interface ServiceType {
+  id: number;
+  name: string;
+}
 
 const OfferCard: React.FC<OfferCardProps> = ({
   name,
@@ -39,109 +49,126 @@ const OfferCard: React.FC<OfferCardProps> = ({
   activePeriod,
   status,
   audience,
-  count,
-}) => {
-  return (
-    <Card className="offer-card">
-      <CardContent className="offer-card-content">
-        <Typography variant="h6" className="offer-name">
-          {name}
-        </Typography>
-        <Box className="offer-details">
-          <Typography variant="body2" className="detail-item">
-            <span className="detail-label">Created On :</span> {createdOn}
-          </Typography>
-          <Typography variant="body2" className="detail-item">
-            <span className="detail-label">Schedule :</span> {schedule}
-          </Typography>
-          <Typography variant="body2" className="detail-item">
-            <span className="detail-label">Active Period :</span> {activePeriod}
-          </Typography>
-          <Typography variant="body2" className="detail-item">
-            <span className="detail-label">Status :</span> {status}
-          </Typography>
-          <Typography variant="body2" className="detail-item">
-            <span className="detail-label">Audience :</span> {audience}
-          </Typography>
-          <Typography variant="body2" className="detail-item">
-            <span className="detail-label">Count :</span> {count}
-          </Typography>
-        </Box>
-      </CardContent>
-      <Box className="offer-card-actions">
-        <Button variant="outlined" className="preview-button" startIcon={<VisibilityIcon />}>
-          Preview Offer
-        </Button>
-        <IconButton aria-label="delete" className="delete-button">
-          <DeleteIcon />
-        </IconButton>
+  count
+}) => (
+  <Card className="offer-card">
+    <CardContent className="offer-card-content">
+      <Typography variant="h6" className="offer-name">{name}</Typography>
+      <Box className="offer-details">
+        <Typography className="detail-item"><span className="detail-label">Created On:</span> {createdOn}</Typography>
+        <Typography className="detail-item"><span className="detail-label">Schedule:</span> {schedule}</Typography>
+        <Typography className="detail-item"><span className="detail-label">Active Period:</span> {activePeriod}</Typography>
+        <Typography className="detail-item"><span className="detail-label">Status:</span> {status}</Typography>
+        <Typography className="detail-item"><span className="detail-label">Audience:</span> {audience}</Typography>
+        <Typography className="detail-item"><span className="detail-label">Count:</span> {count}</Typography>
       </Box>
-    </Card>
-  );
-};
+    </CardContent>
+    <Box className="offer-card-actions">
+      {/* <Button className="preview-button" startIcon={<VisibilityIcon />}>
+        Preview Offer
+      </Button> */}
+      <IconButton className="delete-button">
+        <DeleteIcon />
+      </IconButton>
+    </Box>
+  </Card>
+);
 
 const OfferConsolePreview: React.FC = () => {
-  const [ptSession, setPtSession] = useState('');
+  const branchId = 1;
+
   const [searchTerm, setSearchTerm] = useState('');
-  const [createdDate, setCreatedDate] = useState('');
+  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
+  const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+  const [selectedServiceType, setSelectedServiceType] = useState('');
+  const [offers, setOffers] = useState<OfferCardProps[]>([]);
 
-  const handlePtSessionChange = (event: { target: { value: string } }) => {
-    setPtSession(event.target.value);
+  // Fetch service types
+  useEffect(() => {
+    apiGet(API.get_service_types_api(branchId))
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+          setServiceTypes(res.data);
+        }
+      })
+      .catch(() => setServiceTypes([]));
+  }, [branchId]);
+
+  // Fetch offers based on filters
+  const fetchOffers = () => {
+    const queryParams = new URLSearchParams();
+    queryParams.append('branchId', String(branchId));
+
+    if (searchTerm) queryParams.append('search', searchTerm);
+    if (selectedServiceType) queryParams.append('serviceTypeId', selectedServiceType);
+    if (dateFilter) queryParams.append('date', dateFilter.format('YYYY-MM-DD'));
+
+    apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+          setOffers(res.data);
+        }
+      })
+      .catch(() => setOffers([]));
   };
 
-  const handleCreatedDateChange = (event: { target: { value: string } }) => {
-    setCreatedDate(event.target.value);
-  };
+  useEffect(() => {
+    fetchOffers();
+  }, [searchTerm, selectedServiceType, dateFilter]);
 
-
-  const offersData = [
-    {
-      name: 'Offer Name-1',
-      createdOn: '23-06-25 / 9:00 AM',
-      schedule: 'Instant Trigger',
-      activePeriod: '24-06-25 to 30-06-25',
-      status: 'Active',
-      audience: 'All PT Clients',
-      count: 100,
-    },
-    {
-      name: 'Offer Name-2',
-      createdOn: '23-06-25 / 9:00 AM',
-      schedule: '24-06-25 / 9:00 AM',
-      activePeriod: '24-06-25 to 30-06-25',
-      status: 'Active',
-      audience: 'All PT Clients',
-      count: 100,
-    },
-    {
-      name: 'Offer Name-3',
-      createdOn: '23-06-25 / 9:00 AM',
-      schedule: '24-06-25 / 9:00 AM',
-      activePeriod: '24-06-25 to 30-06-25',
-      status: 'Active',
-      audience: 'All PT Clients',
-      count: 100,
-    },
-    {
-      name: 'Offer Name-4',
-      createdOn: '23-06-25 / 9:00 AM',
-      schedule: '24-06-25 / 9:00 AM',
-      activePeriod: '24-06-25 to 30-06-25',
-      status: 'Active',
-      audience: 'All PT Clients',
-      count: 100,
-    },
-  ];
+  // Inject mock data (override any fetched data)
+  useEffect(() => {
+    const mockOffers: OfferCardProps[] = [
+      {
+        name: "Offer Name-1",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100
+      },
+      {
+        name: "Offer Name-2",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100
+      },
+      {
+        name: "Offer Name-3",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100
+      },
+      {
+        name: "Offer Name-4",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100
+      }
+    ];
+    setOffers(mockOffers);
+  }, []);
 
   return (
     <Box className="offer-console-preview-page">
       <Box className="offer-console-container">
-
         <Box className="header-section">
-          <Typography variant="h5" component="h1" className="page-title">
+          <Typography variant="h5" className="page-title">
             Offer Console - Preview
           </Typography>
+
           <Box className="header-actions">
+        
             <Box className="search-input-wrapper">
               <TextField
                 variant="outlined"
@@ -150,68 +177,74 @@ const OfferConsolePreview: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="search-input"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon fontSize="small" />
+                    </InputAdornment>
+                  )
+                }}
               />
-              <SearchIcon className="search-icon-inside" />
             </Box>
 
-            <FormControl variant="outlined" size="small" className="date-dropdown">
-
-              <Select
-                value={createdDate}
-                onChange={handleCreatedDateChange}
-                displayEmpty
-                renderValue={(selected) => {
-                  if (selected === '') {
-                    return (
-                      <Box className="created-date-placeholder">
-                        <AccessTimeIcon fontSize="small" />
-                        <Typography variant="body2" className="created-date-text">
-                          Created Date
-                        </Typography>
-                      </Box>
-                    );
-                  }
-                  return selected;
-                }}
-                IconComponent={KeyboardArrowDownIcon}
-                className="date-dropdown"
-              >
-                <MenuItem value="">
-                  <em>None</em>
-                </MenuItem>
-                <MenuItem value="today">Today</MenuItem>
-                <MenuItem value="last_week">Last Week</MenuItem>
-                <MenuItem value="last_month">Last Month</MenuItem>
-              </Select>
-            </FormControl>
+            {/* Date Picker */}
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
+                value={dateFilter}
+                onChange={(newDate) => setDateFilter(newDate)}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    size="small"
+                    placeholder="Select Date"
+                    className="filter-select date-picker-input"
+                    InputProps={{
+                      ...params.InputProps,
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <AccessTimeIcon fontSize="small" />
+                        </InputAdornment>
+                      ),
+                      endAdornment: params.InputProps?.endAdornment
+                    }}
+                  />
+                )}
+              />
+            </LocalizationProvider>
           </Box>
         </Box>
 
+        {/* Service Type Filter */}
         <Box className="pt-session-filter">
           <FormControl variant="outlined" size="small" className="pt-session-dropdown">
-            <InputLabel id="pt-session-label">PT Session</InputLabel>
+            <InputLabel id="service-type-label">Service Type</InputLabel>
             <Select
-              labelId="pt-session-label"
-              id="pt-session"
-              value={ptSession}
-              label="PT Session"
-              onChange={handlePtSessionChange}
+              labelId="service-type-label"
+              id="service-type"
+              value={selectedServiceType}
+              onChange={(e) => setSelectedServiceType(e.target.value)}
+              label="Service Type"
               IconComponent={KeyboardArrowDownIcon}
             >
               <MenuItem value="">
                 <em>None</em>
               </MenuItem>
-              <MenuItem value="session1">Session 1</MenuItem>
-              <MenuItem value="session2">Session 2</MenuItem>
+              {serviceTypes.map((type) => (
+                <MenuItem key={type.id} value={type.id}>
+                  {type.name}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         </Box>
 
-
+        {/* Offer Cards */}
         <Box className="offer-cards-grid">
-          {offersData.map((offer, index) => (
-            <OfferCard key={index} {...offer} />
-          ))}
+          <Box className="scroll-container">
+            {offers.map((offer, index) => (
+              <OfferCard key={index} {...offer} />
+            ))}
+          </Box>
         </Box>
       </Box>
     </Box>

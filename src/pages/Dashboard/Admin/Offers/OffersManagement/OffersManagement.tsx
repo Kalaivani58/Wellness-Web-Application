@@ -15,6 +15,8 @@ import {
   Chip,
   Card,
   CardContent,
+  CircularProgress,
+  InputAdornment,
 } from "@mui/material";
 import {
   LocalOffer,
@@ -22,6 +24,11 @@ import {
   AccessTime,
   Category,
 } from "@mui/icons-material";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import dayjs, { Dayjs } from "dayjs";
+
 import { apiGet } from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
 import searchGif from "../../../../../assets/media/gif/search.gif";
@@ -38,7 +45,7 @@ interface Offer {
   createdOn: string;
   approvedDate: string;
   lastUsed: string;
-  status: "Active" | "Expired" | "Pending";
+  status: string;
   noOfUsage: number;
 }
 
@@ -46,14 +53,35 @@ interface Props {
   branchId: number | null;
 }
 
+const mapOfferTypeToApi = (label: string): string => {
+  const mapping: Record<string, string> = {
+    "% Discount": "discount",
+    "Wallet Points": "wallet",
+    "Fixed Amount": "voucher",
+    "Free Trial": "extension",
+    Cashback: "goodie",
+  };
+  return mapping[label] || "";
+};
+
+const mapStatusToApi = (label: string): string => {
+  const mapping: Record<string, string> = {
+    Active: "approved",
+    Pending: "pending",
+    Expired: "rejected",
+  };
+  return mapping[label] || "";
+};
+
 const OffersManagement: React.FC<Props> = ({ branchId }) => {
   const [offers, setOffers] = useState<Offer[]>([]);
-  const [serviceTypes, setServiceTypes] = useState<string[]>([]);
+  const [serviceTypes, setServiceTypes] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [offerTypeFilter, setOfferTypeFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [serviceTypeFilter, setServiceTypeFilter] = useState("");
-  const [dateFilter, setDateFilter] = useState("");
+  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
 
   useEffect(() => {
     if (!branchId) return;
@@ -61,77 +89,50 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
     apiGet(API.get_service_types_api(branchId))
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-          const types = res.data.map((item: any) => item.name || "Unnamed");
-          setServiceTypes(types);
+          setServiceTypes(res.data);
         } else {
-          console.warn("Unexpected API response format", res);
-          alert("Failed to load service types");
           setServiceTypes([]);
         }
       })
-      .catch((error) => {
-        console.error("API Error fetching service types:", error);
-        alert("Error fetching service types");
-        setServiceTypes([]);
-      });
-
-    // Mock offers
-    setOffers([
-      {
-        id: 1,
-        service: "General membership",
-        targetAudience: "3 Months",
-        offerType: "% Discount",
-        offerCode: "WELCOME10",
-        offerName: "Welcome 10% Discount",
-        initiatedBy: "Admin",
-        createdOn: "15/07/2025 10:30",
-        approvedDate: "16/07/2025 09:30",
-        lastUsed: "25/07/2025 10:30",
-        status: "Active",
-        noOfUsage: 120,
-      },
-      {
-        id: 2,
-        service: "Personal Training",
-        targetAudience: "Renewal",
-        offerType: "Wallet Points",
-        offerCode: "PTBONUS50",
-        offerName: "50 Bonus Wallet Points",
-        initiatedBy: "Admin",
-        createdOn: "10/07/2025 14:20",
-        approvedDate: "11/07/2025 15:30",
-        lastUsed: "20/07/2025 10:30",
-        status: "Expired",
-        noOfUsage: 75,
-      },
-    ]);
+      .catch(() => setServiceTypes([]));
   }, [branchId]);
 
-  const filteredOffers = offers.filter((offer) => {
-    const matchesSearch =
-      offer.offerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      offer.offerCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      offer.service.toLowerCase().includes(searchTerm.toLowerCase());
+  useEffect(() => {
+    if (!branchId) return;
 
-    const matchesOfferType =
-      !offerTypeFilter || offer.offerType === offerTypeFilter;
-    const matchesStatus = !statusFilter || offer.status === statusFilter;
-    const matchesService =
-      !serviceTypeFilter || offer.service === serviceTypeFilter;
+    const queryParams = new URLSearchParams();
 
-    return (
-      matchesSearch && matchesOfferType && matchesStatus && matchesService
-    );
-  });
+    if (searchTerm) queryParams.append("search", searchTerm);
+    if (offerTypeFilter) queryParams.append("offer_type", mapOfferTypeToApi(offerTypeFilter));
+    if (statusFilter) queryParams.append("status", mapStatusToApi(statusFilter));
+    if (serviceTypeFilter) queryParams.append("service_type_id", serviceTypeFilter);
+    if (dateFilter && dayjs.isDayjs(dateFilter)) {
+      queryParams.append("created_date", dateFilter.format("YYYY-MM-DD"));
+    }
+
+    queryParams.append("branch_id", branchId.toString());
+
+    setLoading(true);
+
+    apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+          setOffers(res.data);
+        } else {
+          setOffers([]);
+        }
+      })
+      .catch(() => setOffers([]))
+      .finally(() => setLoading(false));
+  }, [branchId, searchTerm, offerTypeFilter, statusFilter, serviceTypeFilter, dateFilter]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "Active":
+      case "approved":
         return "success";
-      case "Expired":
+      case "rejected":
         return "error";
-      case "Pending":
+      case "pending":
         return "warning";
       default:
         return "default";
@@ -142,7 +143,6 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
     <Box className="offers-management">
       <Card className="content-card">
         <CardContent>
-          {/* Filter Section */}
           <Box className="filters-row">
             <Box className="search-input-wrapper">
               <img src={searchGif} alt="search" className="search-icon" />
@@ -157,7 +157,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
             </Box>
 
             <Box className="dropdown-group">
-              {/* Offer Type Filter */}
+              {/* Offer Type */}
               <FormControl size="small" className="filter-dropdown">
                 <Select
                   value={offerTypeFilter}
@@ -167,7 +167,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                     <Box display="flex" alignItems="center" gap={0.5}>
                       <LocalOffer fontSize="small" />
                       <Typography variant="body2" color="textSecondary">
-                        Offer Type
+                        {offerTypeFilter || "Offer Type"}
                       </Typography>
                     </Box>
                   )}
@@ -182,29 +182,31 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
               </FormControl>
 
               {/* Date Filter */}
-              <FormControl size="small" className="filter-dropdown">
-                <Select
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DatePicker
                   value={dateFilter}
-                  onChange={(e) => setDateFilter(e.target.value)}
-                  displayEmpty
-                  renderValue={() => (
-                    <Box display="flex" alignItems="center" gap={0.5}>
-                      <AccessTime fontSize="small" />
-                      <Typography variant="body2" color="textSecondary">
-                        Select Date
-                      </Typography>
-                    </Box>
+                  onChange={(newDate) => setDateFilter(newDate)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      placeholder="Select Date"
+                      size="small"
+                      className="filter-select date-picker-input"
+                      InputProps={{
+                        ...params.InputProps,
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <AccessTime fontSize="small" />
+                          </InputAdornment>
+                        ),
+                        endAdornment: params.InputProps?.endAdornment,
+                      }}
+                    />
                   )}
-                >
-                  <MenuItem value="">All Dates</MenuItem>
-                  <MenuItem value="today">Today</MenuItem>
-                  <MenuItem value="this_week">This Week</MenuItem>
-                  <MenuItem value="this_month">This Month</MenuItem>
-                  <MenuItem value="last_month">Last Month</MenuItem>
-                </Select>
-              </FormControl>
+                />
+              </LocalizationProvider>
 
-              {/* Service Type Filter */}
+              {/* Service Type */}
               <FormControl size="small" className="filter-dropdown">
                 <Select
                   value={serviceTypeFilter}
@@ -214,21 +216,23 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                     <Box display="flex" alignItems="center" gap={0.5}>
                       <Category fontSize="small" />
                       <Typography variant="body2" color="textSecondary">
-                        Service Type
+                        {serviceTypeFilter
+                          ? serviceTypes.find((s) => String(s.id) === serviceTypeFilter)?.name
+                          : "Service Type"}
                       </Typography>
                     </Box>
                   )}
                 >
                   <MenuItem value="">All Services</MenuItem>
-                  {serviceTypes.map((service, idx) => (
-                    <MenuItem key={idx} value={service}>
-                      {service}
+                  {serviceTypes.map((type) => (
+                    <MenuItem key={type.id} value={String(type.id)}>
+                      {type.name}
                     </MenuItem>
                   ))}
                 </Select>
               </FormControl>
 
-              {/* Status Filter */}
+              {/* Status */}
               <FormControl size="small" className="filter-dropdown">
                 <Select
                   value={statusFilter}
@@ -238,65 +242,70 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                     <Box display="flex" alignItems="center" gap={0.5}>
                       <Person fontSize="small" />
                       <Typography variant="body2" color="textSecondary">
-                        Status
+                        {statusFilter || "Status"}
                       </Typography>
                     </Box>
                   )}
                 >
                   <MenuItem value="">All Status</MenuItem>
                   <MenuItem value="Active">Active</MenuItem>
-                  <MenuItem value="Expired">Expired</MenuItem>
                   <MenuItem value="Pending">Pending</MenuItem>
+                  <MenuItem value="Expired">Expired</MenuItem>
                 </Select>
               </FormControl>
             </Box>
           </Box>
 
-          {/* Offers Table */}
-          <TableContainer className="table-container">
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>S.No</TableCell>
-                  <TableCell>Service</TableCell>
-                  <TableCell>Target Audience</TableCell>
-                  <TableCell>Offer Type</TableCell>
-                  <TableCell>Offer Code</TableCell>
-                  <TableCell>Offer Name</TableCell>
-                  <TableCell>Initiated By</TableCell>
-                  <TableCell>Created On</TableCell>
-                  <TableCell>Approved Date</TableCell>
-                  <TableCell>Last Used</TableCell>
-                  <TableCell>Status</TableCell>
-                  <TableCell>No of Usage</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {filteredOffers.map((offer, index) => (
-                  <TableRow key={offer.id} hover>
-                    <TableCell>{index + 1}</TableCell>
-                    <TableCell>{offer.service}</TableCell>
-                    <TableCell>{offer.targetAudience}</TableCell>
-                    <TableCell>{offer.offerType}</TableCell>
-                    <TableCell>{offer.offerCode}</TableCell>
-                    <TableCell>{offer.offerName}</TableCell>
-                    <TableCell>{offer.initiatedBy}</TableCell>
-                    <TableCell>{offer.createdOn}</TableCell>
-                    <TableCell>{offer.approvedDate}</TableCell>
-                    <TableCell>{offer.lastUsed}</TableCell>
-                    <TableCell>
-                      <Chip
-                        label={offer.status}
-                        color={getStatusColor(offer.status) as any}
-                        size="small"
-                      />
-                    </TableCell>
-                    <TableCell>{offer.noOfUsage}</TableCell>
+          {loading ? (
+            <Box display="flex" justifyContent="center" p={4}>
+              <CircularProgress />
+            </Box>
+          ) : (
+            <TableContainer className="table-container">
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>S.No</TableCell>
+                    <TableCell>Service</TableCell>
+                    <TableCell>Target Audience</TableCell>
+                    <TableCell>Offer Type</TableCell>
+                    <TableCell>Offer Code</TableCell>
+                    <TableCell>Offer Name</TableCell>
+                    <TableCell>Initiated By</TableCell>
+                    <TableCell>Created On</TableCell>
+                    <TableCell>Approved Date</TableCell>
+                    <TableCell>Last Used</TableCell>
+                    <TableCell>Status</TableCell>
+                    <TableCell>No of Usage</TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                </TableHead>
+                <TableBody>
+                  {offers.map((offer, index) => (
+                    <TableRow key={offer.id}>
+                      <TableCell>{index + 1}</TableCell>
+                      <TableCell>{offer.service || "-"}</TableCell>
+                      <TableCell>{offer.targetAudience || "-"}</TableCell>
+                      <TableCell>{offer.offerType || "-"}</TableCell>
+                      <TableCell>{offer.offerCode || "-"}</TableCell>
+                      <TableCell>{offer.offerName || "-"}</TableCell>
+                      <TableCell>{offer.initiatedBy || "-"}</TableCell>
+                      <TableCell>{offer.createdOn || "-"}</TableCell>
+                      <TableCell>{offer.approvedDate || "-"}</TableCell>
+                      <TableCell>{offer.lastUsed || "-"}</TableCell>
+                      <TableCell>
+                        <Chip
+                          label={offer.status}
+                          color={getStatusColor(offer.status) as any}
+                          size="small"
+                        />
+                      </TableCell>
+                      <TableCell>{offer.noOfUsage ?? 0}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
         </CardContent>
       </Card>
     </Box>
