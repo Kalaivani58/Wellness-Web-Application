@@ -93,7 +93,7 @@
       padding: 1px;
       padding-top: 10px;
       background-color: #fff;
-     
+      
     }
 
     .custom-table-container {
@@ -145,6 +145,7 @@
       background-color: #fff;
       font-size: 0.875rem;
       font-weight: 500;
+ 
     }
 
     .action-icon-button {
@@ -160,12 +161,12 @@
     }
 
     .styled-button {
-   
+    
       border-radius: 8px ;
       padding: 10px 20px ;
       font-weight: 600;
       box-shadow: none ;
-     background-color: #2eb088;
+      background-color: #2eb088;
       text-transform: none ;
 
       &:hover {
@@ -220,12 +221,12 @@
 
           .filter-dropdown {
             min-width: 100px;
-            max-width: 90%;
+            max-width: 90%; // Adjust as needed for responsiveness
 
             .MuiSelect-select {
               @include flexBox($align-items: center);
               gap: 2px;
-              font-size: 0.5rem;
+              font-size: 0.5rem; // This might be too small, consider adjusting
               white-space: nowrap;
             }
           }
@@ -233,25 +234,25 @@
       }
 
       .table-container {
-        overflow-x: hidden;
-        max-width: 100%;
+        overflow-x: hidden; // Prevents horizontal scrollbar on the container itself
+        max-width: 100%; // Ensures it doesn't overflow its parent
 
         table {
           width: 100%;
-          min-width: 100%;
-          padding-left: 10px;
+          min-width: 100%; // Ensures table takes full width even if content is small
+          padding-left: 10px; // This might push content, consider if needed
 
           th,
           td {
             font-size: 0.75rem;
             text-align: center;
-            word-break: break-word;
-            white-space: normal;
+            word-break: break-word; // Breaks words if they are too long
+            white-space: normal; // Allows text to wrap
             padding: 6px 8px;
           }
 
           td {
-            word-wrap: break-word;
+            word-wrap: break-word; // Ensures long words wrap inside cells
           }
 
           .MuiChip-root {

@@ -251,3 +251,4 @@ const PlanPricing: React.FC = () => {
 };
 
 export default PlanPricing;
+
