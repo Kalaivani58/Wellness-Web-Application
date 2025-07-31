@@ -6,9 +6,9 @@ import {
   Typography,
   Autocomplete,
   TextField,
-  InputAdornment
+  InputAdornment,
 } from "@mui/material";
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import dayjs from "dayjs";
 import DataStructure from "./Datastructure/DataStructure";
 import Dashboard from "./Dashboard/Dashboard";
@@ -16,22 +16,68 @@ import "./Feedback.scss";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
+import { Currency } from "lucide-react";
 
 interface Branch {
   branch_id: number;
   name: string;
 }
 const months = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
+  {
+    id: 1,
+    name: "January",
+  },
+  {
+    id: 2,
+    name: "February",
+  },
+  {
+    id: 3,
+    name: "March",
+  },
+  {
+    id: 4,
+    name: "April",
+  },
+  {
+    id: 5,
+    name: "May",
+  },
+  {
+    id: 6,
+    name: "June",
+  },
+  {
+    id: 7,
+    name: "July",
+  },
+  {
+    id: 8,
+    name: "August",
+  },
+  {
+    id: 9,
+    name: "September",
+  },
+  {
+    id: 10,
+    name: "October",
+  },
+  {
+    id: 11,
+    name: "November",
+  },
+  {
+    id: 12,
+    name: "December",
+  },
 ];
-
 
 const Feedback: React.FC = () => {
   const [tabValue, setTabValue] = useState(0);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<number | null>(null);
-  const [selectedMonth, setSelectedMonth] = useState<string>(dayjs().format("MMMM"));
+  const [selectedMonth, setSelectedMonth] = useState<number>(dayjs().month() + 1);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -101,16 +147,17 @@ const Feedback: React.FC = () => {
             {dayjs().format("MMMM, D")}
           </Typography>
         </Box>
-        <Box sx={{ display: 'flex', gap: '1rem' }}>
+        <Box sx={{ display: "flex", gap: "1rem" }}>
           <Box sx={{ width: "12rem" }}>
             <Autocomplete
               size="small"
               fullWidth
               options={months}
-              value={selectedMonth}
+              getOptionLabel={(option) => option.name}
+              value={months.find((m) => m.id === selectedMonth) || null}
               onChange={(_, newValue) => {
                 if (newValue) {
-                  setSelectedMonth(newValue);
+                  setSelectedMonth(newValue.id); 
                 }
               }}
               renderInput={(params) => (
@@ -147,7 +194,9 @@ const Feedback: React.FC = () => {
                   setSelectedBranchId(newValue.branch_id);
                 }
               }}
-              renderInput={(params) => <TextField {...params} label="Branches" />}
+              renderInput={(params) => (
+                <TextField {...params} label="Branches" />
+              )}
             />
           </Box>
         </Box>
@@ -164,8 +213,7 @@ const Feedback: React.FC = () => {
       {tabValue === 0 && selectedBranchId !== null && (
         <DataStructure branchId={selectedBranchId} />
       )}
-      {tabValue === 1 && <Dashboard />}
-
+      {tabValue === 1 && <Dashboard currentMonth={selectedMonth} branchId={selectedBranchId}/>}
     </Box>
   );
 };

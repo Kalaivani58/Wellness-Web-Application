@@ -1,13 +1,12 @@
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
-
 .rating-distribution-card {
   border-radius: 8px;
   border: 1px solid #e0e0e0;
   height: 310px;
   background-color: #fff;
-   box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
+  box-shadow: 0 0.25rem 0.5rem rgba(46, 173, 132, 0.4),
     0 0.125rem 0.25rem rgba(0, 0, 0, 0.15) !important;
   display: flex;
   flex-direction: column;
@@ -24,29 +23,28 @@
       justify-content: space-between;
       margin-bottom: 16px;
 
-
       .card-title {
-        @include flexBox( $align-items: center);
+        @include flexBox($align-items: center);
         gap: 8px;
         font-weight: bolder;
 
-      .icon-container {
-    width: 45px;
-    height: 45px;
-    background-color: #f3f4f6;
-    border-radius: 6px; 
-      @include flexBox($justify-content: center, $align-items: center);
-    margin-right: 8px;
+        .icon-container {
+          width: 45px;
+          height: 45px;
+          background-color: #f3f4f6;
+          border-radius: 6px;
+          @include flexBox($justify-content: center, $align-items: center);
+          margin-right: 8px;
 
-    .distribution-icon {
-      width: 90%;
-      height: 100%;
-      object-fit: contain;
-    }
-  }
+          .distribution-icon {
+            width: 90%;
+            height: 100%;
+            object-fit: contain;
+          }
+        }
         .title-text {
           font-weight: 600;
-          font-size: 18px; /* Increased from 16px to 18px */
+          font-size: 18px; 
         }
 
         .total-responses {
@@ -81,7 +79,7 @@
         gap: 8px;
 
         .legend-item {
-          @include flexBox( $align-items: center);
+          @include flexBox($align-items: center);
           gap: 8px;
 
           .legend-dot {
@@ -105,7 +103,7 @@
 
     .no-data-message {
       flex: 1;
-        @include flexBox($justify-content: center, $align-items: center);
+      @include flexBox($justify-content: center, $align-items: center);
       color: #666;
     }
   }
@@ -114,18 +112,16 @@
     @include flexBox($justify-content: center, $align-items: center);
 
     .loader-wrapper {
-    
       flex-direction: column;
-      @include flexBox( $align-items: center);
+      @include flexBox($align-items: center);
       gap: 8px;
     }
   }
 
   &.error {
     .no-data-message {
-     
       flex-direction: column;
-      @include flexBox( $align-items: center);
+      @include flexBox($align-items: center);
       gap: 8px;
     }
   }
