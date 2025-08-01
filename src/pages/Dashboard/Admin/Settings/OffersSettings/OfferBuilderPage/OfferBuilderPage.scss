@@ -237,7 +237,7 @@
 
             .MuiOutlinedInput-root {
               border-radius: 6px;
-              background-color: #fafafa;
+                height: 37px;
 
               &:hover .MuiOutlinedInput-notchedOutline {
                 border-color: #2eb088;
@@ -257,80 +257,84 @@
           gap: 12px;
 
           .filter-dropdown {
-            min-width: 100px;
-            max-width: 90%; // Adjust as needed for responsiveness
+            min-width: 150px;
+            max-width: 90%;
 
             .MuiSelect-select {
               @include flexBox($align-items: center);
               gap: 2px;
-              font-size: 0.5rem; // This might be too small, consider adjusting
               white-space: nowrap;
+            }
+          }
+          .date-picker-input {
+            width: 180px;
+            height: 32px; 
+            font-size: 0.75rem; 
+            display: flex;
+            align-items: center;
+
+            input {
+              padding: 4px 8px;
+              font-size: 0.9rem;
+              height: 43px;
+              box-sizing: border-box;
+            }
+
+            .MuiInputBase-root {
+              height: 37px;
+              font-size: 0.75rem;
+            }
+
+            .MuiSvgIcon-root {
+              font-size: 18px; 
             }
           }
         }
       }
 
       .table-container {
-        overflow-x: hidden; // Prevents horizontal scrollbar on the container itself
-        max-width: 100%; // Ensures it doesn't overflow its parent
+        max-height: 400px;
+        overflow-y: auto;
+        overflow-x: hidden;
 
         table {
           width: 100%;
-          min-width: 100%; // Ensures table takes full width even if content is small
-          padding-left: 10px; // This might push content, consider if needed
+          min-width: 100%;
+          table-layout: fixed;
+        }
 
-          th,
-          td {
-            font-size: 0.75rem;
-            text-align: center;
-            word-break: break-word; // Breaks words if they are too long
-            white-space: normal; // Allows text to wrap
-            padding: 6px 8px;
-          }
+        thead {
+          position: sticky;
+          top: 0;
+          background-color: #fff;
+          z-index: 2;
+          display: table;
+          width: 100%;
+          table-layout: fixed;
+        }
 
-          td {
-            word-wrap: break-word; // Ensures long words wrap inside cells
-          }
+        tbody {
+          display: block;
+          max-height: 350px;
+          overflow-y: auto;
+          width: 100%;
+        }
 
-          .MuiChip-root {
-            background-color: transparent;
-            border: none;
-            box-shadow: none;
-            color: #333;
-            font-weight: 500;
-            font-size: 0.7rem;
-            height: auto;
-            padding: 0;
-            display: inline-flex;
-            align-items: center;
+        tr {
+          display: table;
+          width: 100%;
+          table-layout: fixed;
+        }
 
-            .MuiChip-label {
-              padding: 0;
-              @include flexBox($align-items: center);
-
-              &::before {
-                content: "";
-                display: inline-block;
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                margin-right: 6px;
-                flex-shrink: 0;
-              }
-            }
-
-            &.MuiChip-colorSuccess .MuiChip-label::before {
-              background-color: #48bb78;
-            }
-
-            &.MuiChip-colorWarning .MuiChip-label::before {
-              background-color: #f6ad55;
-            }
-
-            &.MuiChip-colorError .MuiChip-label::before {
-              background-color: #ef4444;
-            }
-          }
+        th,
+        td {
+          font-size: 0.75rem;
+          text-align: center;
+          white-space: normal;
+          word-break: break-word;
+          overflow-wrap: anywhere;
+          padding: 6px 8px;
+          max-width: 120px;
         }
       }
     }

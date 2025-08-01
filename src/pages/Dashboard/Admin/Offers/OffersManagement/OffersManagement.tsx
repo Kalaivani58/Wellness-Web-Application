@@ -18,12 +18,7 @@ import {
   CircularProgress,
   InputAdornment,
 } from "@mui/material";
-import {
-  LocalOffer,
-  Person,
-  AccessTime,
-  Category,
-} from "@mui/icons-material";
+import { LocalOffer, Person, AccessTime, Category } from "@mui/icons-material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -86,7 +81,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
   useEffect(() => {
     if (!branchId) return;
 
-    apiGet(API.get_service_types_api(branchId,"offer"))
+    apiGet(API.get_service_types_api(branchId, "offer"))
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setServiceTypes(res.data);
@@ -103,9 +98,12 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
     const queryParams = new URLSearchParams();
 
     if (searchTerm) queryParams.append("search", searchTerm);
-    if (offerTypeFilter) queryParams.append("offer_type", mapOfferTypeToApi(offerTypeFilter));
-    if (statusFilter) queryParams.append("status", mapStatusToApi(statusFilter));
-    if (serviceTypeFilter) queryParams.append("service_type_id", serviceTypeFilter);
+    if (offerTypeFilter)
+      queryParams.append("offer_type", mapOfferTypeToApi(offerTypeFilter));
+    if (statusFilter)
+      queryParams.append("status", mapStatusToApi(statusFilter));
+    if (serviceTypeFilter)
+      queryParams.append("service_type_id", serviceTypeFilter);
     if (dateFilter && dayjs.isDayjs(dateFilter)) {
       queryParams.append("created_date", dateFilter.format("YYYY-MM-DD"));
     }
@@ -114,7 +112,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
 
     setLoading(true);
 
-    apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
+    apiGet(`${API.GET_APPROVED_OFFER_LIST_API}?${queryParams.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setOffers(res.data);
@@ -124,7 +122,14 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
       })
       .catch(() => setOffers([]))
       .finally(() => setLoading(false));
-  }, [branchId, searchTerm, offerTypeFilter, statusFilter, serviceTypeFilter, dateFilter]);
+  }, [
+    branchId,
+    searchTerm,
+    offerTypeFilter,
+    statusFilter,
+    serviceTypeFilter,
+    dateFilter,
+  ]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -217,7 +222,9 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                       <Category fontSize="small" />
                       <Typography variant="body2" color="textSecondary">
                         {serviceTypeFilter
-                          ? serviceTypes.find((s) => String(s.id) === serviceTypeFilter)?.name
+                          ? serviceTypes.find(
+                              (s) => String(s.id) === serviceTypeFilter
+                            )?.name
                           : "Service Type"}
                       </Typography>
                     </Box>

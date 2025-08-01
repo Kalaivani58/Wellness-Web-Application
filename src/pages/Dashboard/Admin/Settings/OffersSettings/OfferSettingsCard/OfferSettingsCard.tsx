@@ -34,7 +34,7 @@ const OfferSettingsCard: React.FC<OfferSettingsCardProps> = ({ branchId }) => {
   const { userRole } = useUserContext();
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
-  const offerTypes = ["Extensions", "Discount", "Voucher", "Wallet", "Goodie"];
+  const offerTypes = ["Extension", "Discount", "Voucher", "Wallet", "Goodie"];
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");

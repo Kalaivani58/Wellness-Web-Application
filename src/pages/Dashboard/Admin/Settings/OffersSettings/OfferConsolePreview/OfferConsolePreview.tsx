@@ -139,7 +139,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
       queryParams.append("serviceTypeId", selectedServiceType);
     if (dateFilter) queryParams.append("date", dateFilter.format("YYYY-MM-DD"));
 
-    apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
+    apiGet(`${API.GET_APPROVED_OFFER_LIST_API}?${queryParams.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setOffers(res.data);

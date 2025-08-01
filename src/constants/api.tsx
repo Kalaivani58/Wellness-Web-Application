@@ -183,13 +183,17 @@ export const getPaymentHistoryApi = (userId: string) => {
   return `${BASE_URL}/post-payment/members/${userId}/payment-history`;
 };
 
-export const getMemberActivityApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/activity`;
+export const getMemberActivityApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/activity`;
 
-export const getRenewalsHistoryApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/renewals-history`;
+export const getRenewalsHistoryApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/renewals-history`;
 
-export const getEngagementMetricsApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/engagement-metrics`;
+export const getEngagementMetricsApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/engagement-metrics`;
 
-export const getAttendanceDistributionApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/attendance-distribution`;
+export const getAttendanceDistributionApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/attendance-distribution`;
 
 export const CREATE_FEEDBACK_FORM_API = `${BASE_URL}/post-payment/feedback-form/create`;
 
@@ -199,11 +203,14 @@ export const REGENERATE_FEEDBACK_QUESTION_API = `${BASE_URL}/post-payment/feedba
 
 export const GET_FEEDBACK_FORMS_API = `${BASE_URL}/post-payment/feedback-form/list`;
 
-export const get_feedback_form_details_api = (id: number, branchId: number) => `${BASE_URL}/post-payment/feedback-form/${id}?branchId=${branchId}`;
+export const get_feedback_form_details_api = (id: number, branchId: number) =>
+  `${BASE_URL}/post-payment/feedback-form/${id}?branchId=${branchId}`;
 
-export const update_feedback_form_api = (id: number) => `${BASE_URL}/post-payment/feedback-form/update/${id}`;
+export const update_feedback_form_api = (id: number) =>
+  `${BASE_URL}/post-payment/feedback-form/update/${id}`;
 
-export const delete_feedback_form_api = (id: number, branchId: number) => `${BASE_URL}/post-payment/feedback-form/delete/${id}?branchId=${branchId}`;
+export const delete_feedback_form_api = (id: number, branchId: number) =>
+  `${BASE_URL}/post-payment/feedback-form/delete/${id}?branchId=${branchId}`;
 
 export const GET_PT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/feedback/pt-recipient-options`;
 
@@ -215,13 +222,17 @@ export const GET_ENGAGEMENT_RECIPIENT_OPTIONS_API = `${BASE_URL}/post-payment/fe
 
 export const GET_FEEDBACK_RESPONSES_API = `${BASE_URL}/post-payment/feedback/responses`;
 
-export const getPtSessionSummaryApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-session-summary`;
+export const getPtSessionSummaryApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/pt-session-summary`;
 
-export const getPtUpcomingSessionsApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-upcoming-sessions`;
+export const getPtUpcomingSessionsApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/pt-upcoming-sessions`;
 
-export const getPtRenewalHistoryApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-renewal-history`;
+export const getPtRenewalHistoryApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/pt-renewal-history`;
 
-export const getPtCancellationRateApi = (userId: string) => `${BASE_URL}/post-payment/members/${userId}/pt-cancellation-rate`;
+export const getPtCancellationRateApi = (userId: string) =>
+  `${BASE_URL}/post-payment/members/${userId}/pt-cancellation-rate`;
 
 export const GET_FEEDBACK_OVERVIEW_API = `${BASE_URL}/post-payment/feedback/analytics/overview`;
 
@@ -235,29 +246,33 @@ export const GET_SENTIMENT_COUNTS_API = `${BASE_URL}/post-payment/feedback/analy
 
 export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/analytics/category-wise`;
 
-export const get_service_types_with_categories_api = (branchId: number) => `${BASE_URL}/post-payment/services/types-with-categories?branchId=${branchId}`;
+export const get_service_types_with_categories_api = (branchId: number) =>
+  `${BASE_URL}/post-payment/services/types-with-categories?branchId=${branchId}`;
 
-export const get_service_types_api = (branchId: number, moduleType: string) => `${BASE_URL}/post-payment/services/types?branchId=${branchId}&moduleType=${moduleType}`;
+export const get_service_types_api = (branchId: number, moduleType: string) =>
+  `${BASE_URL}/post-payment/services/types?branchId=${branchId}&moduleType=${moduleType}`;
 
-export const update_service_type_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}`;
+export const update_service_type_api = (serviceTypeId: number) =>
+  `${BASE_URL}/post-payment/services/types/${serviceTypeId}`;
 
-export const update_service_type_info_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/info`;
+export const update_service_type_info_api = (serviceTypeId: number) =>
+  `${BASE_URL}/post-payment/services/types/${serviceTypeId}/info`;
 
-export const update_feedback_threshold_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}/thresholds`;
+export const update_feedback_threshold_api = (serviceTypeId: number) =>
+  `${BASE_URL}/post-payment/services/types/${serviceTypeId}/thresholds`;
 
-export const GET_OFFER_LIST_API = `${BASE_URL}/offers/list/approved`;
+export const GET_APPROVED_OFFER_LIST_API = `${BASE_URL}/offers/list/approved`;
 
 export const GET_OFFERS_UTILIZATION_API = `${BASE_URL}/offers/offers/utilization`;
 
 export const OFFERS_RULES_API = `${BASE_URL}/offers/rules`;
 
-export const offers_rule= (ruleId: number) => `${BASE_URL}/offers/rules/${ruleId}`;
+export const offers_rule = (ruleId: number) =>
+  `${BASE_URL}/offers/rules/${ruleId}`;
 
-export const OFFERS_API = `${BASE_URL}/offers`;
+export const GET_OFFERS_LIST_API = `${BASE_URL}/offers`;
 
 export const GENERATE_OFFER_CODE_API = `${BASE_URL}/offers/generate-offer`;
-
-
 
 // export function get_sentiment_counts_api(params: URLSearchParams): string {
 //   throw new Error("Function not implemented.");

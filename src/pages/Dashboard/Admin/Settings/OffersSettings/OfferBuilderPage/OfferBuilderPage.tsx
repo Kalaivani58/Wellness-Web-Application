@@ -30,10 +30,9 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
-
+import FilterListIcon from "@mui/icons-material/FilterList";
 import AddIcon from "@mui/icons-material/Add";
-import SortIcon from "@mui/icons-material/Sort";
-import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import searchGif from "../../../../../../assets/media/gif/search.gif";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CategoryIcon from "@mui/icons-material/Category";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -42,6 +41,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
+import { convertDayjsToTimestamp } from "../../../../../../utils/TimeUtils";
 
 import "./OfferBuilderPage.scss";
 
@@ -58,60 +58,81 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 
 interface Offer {
   id: number;
-  service: string;
-  targetAudience: string;
+  service: {
+    id: number;
+    name: string;
+  };
+  type: string;
   offerType: string;
   offerCode: string;
   offerName: string;
-  initiatedBy: string;
   createdOn: string;
-  approvedDate: string;
-  lastUsed: string;
+  initiatedBy: string;
+  offerLifeSpan?: {
+    start: string | null;
+    end: string | null;
+  };
   status: string;
-  noOfUsage: number;
 }
 
-interface DropdownOption {
-  id: string | number;
+interface ServiceType {
+  id: number;
   name: string;
+}
+
+interface TargetAudience {
+  id: number;
+  service_name: string;
+  value: string;
+  label: string;
 }
 
 interface OfferBuilderPageProps {
   branchId: number;
 }
 
-const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
-  const [service, setService] = useState("");
+const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
+  const [serviceType, setServiceType] = useState<{ id: number; name: string }>({
+    id: 0,
+    name: "",
+  });
   const [audience, setAudience] = useState("");
   const [offerType, setOfferType] = useState("");
   const [offerPurpose, setOfferPurpose] = useState("");
+  const [tableStatusFilter, setTableStatusFilter] = useState("");
 
   const [searchTerm, setSearchTerm] = useState("");
   const [sortFilter, setSortFilter] = useState("");
   const [offerUsedFilter, setOfferUsedFilter] = useState("");
-  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
+  const [tableDateFilter, setTableDateFilter] = useState<Dayjs | null>(null);
+  const [tableDateTimestamp, setTableDateTimestamp] = useState<number | null>(
+    null
+  );
+
   const [serviceTypeFilter, setServiceTypeFilter] = useState("");
 
   const [openValueRulesDialog, setOpenValueRulesDialog] = useState(false);
   const [selectedValueRulesTab, setSelectedValueRulesTab] =
     useState("planPricing");
 
-  const [serviceOptions, setServiceOptions] = useState<DropdownOption[]>([]);
+  const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
   const [loadingServiceOptions, setLoadingServiceOptions] = useState(false);
   const [serviceOptionsFetched, setServiceOptionsFetched] = useState(false);
 
-  const [offerTypeOptions, setOfferTypeOptions] = useState<DropdownOption[]>(
-    []
-  );
-  const [loadingOfferTypeOptions, setLoadingOfferTypeOptions] = useState(false);
-  const [offerTypeOptionsFetched, setOfferTypeOptionsFetched] = useState(false);
   const [targetAudienceOptions, setTargetAudienceOptions] = useState<
-    DropdownOption[]
+    TargetAudience[]
   >([]);
   const [loadingTargetAudienceOptions, setLoadingTargetAudienceOptions] =
     useState(false);
   const [targetAudienceOptionsFetched, setTargetAudienceOptionsFetched] =
     useState(false);
+
+  const [loadingOffers, setLoadingOffers] = useState<boolean>(false);
+
+  const [page, setPage] = useState<number>(0);
+  const [totalOffers, setTotalOffers] = useState<number>(0);
+  const [count, setCount] = useState<number>(0);
+  const [hasMore, setHasMore] = useState(true);
 
   const [offers, setOffers] = useState<Offer[]>([]);
   const [generatedOffer, setGeneratedOffer] = useState<{
@@ -119,28 +140,28 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     name: string;
   } | null>(null);
   const [isOfferGenerated, setIsOfferGenerated] = useState(false);
-  const [loadingOffers, setLoadingOffers] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
 
-  // State to store the offer type selected when generating the offer
   const [selectedOfferType, setSelectedOfferType] = useState("");
+  const [tableOfferType, setTableOfferType] = useState("");
+  const [tableServiceType, setTableServiceType] = useState<{
+    id: number;
+    name: string;
+  } | null>(null);
 
-  // Edit offer name states
   const [isEditingOfferName, setIsEditingOfferName] = useState(false);
   const [editedOfferName, setEditedOfferName] = useState("");
 
-  // Edit offer code states
   const [isEditingOfferCode, setIsEditingOfferCode] = useState(false);
   const [editedOfferCode, setEditedOfferCode] = useState("");
 
-  // Mapping from API offer_type to dialog tab names
   const offerTypeTabMapping = useMemo(() => {
     return {
-      discount_percent: "planPricing", // Assuming % discount maps to plan pricing for now
+      discount_percent: "planPricing",
       discount_flat: "flatDiscount",
       voucher: "vouchers",
       wallet_points: "walletPoints",
@@ -149,9 +170,15 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     };
   }, []);
 
+  const offerTypes = ["Extension", "Discount", "Voucher", "Wallet", "Goodie"];
+
   const isPreSalesService = useMemo(() => {
-    return serviceOptions.find(option => String(option.id) === service)?.name.toLowerCase() === "pre sales";
-  }, [service, serviceOptions]);
+    return (
+      serviceTypes
+        .find((option) => option.name === serviceType)
+        ?.name.toLowerCase() === "pre sales"
+    );
+  }, [serviceType, serviceTypes]);
 
   const showAlert = (
     message: string,
@@ -161,7 +188,8 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     setAlertMessage(message);
     setAlertSeverity(severity);
   };
-  const fetchServiceOptions = (branchId: number, moduleType: string) => {
+
+  const fetchServiceTypes = (branchId: number, moduleType: string) => {
     if (serviceOptionsFetched) return;
 
     setLoadingServiceOptions(true);
@@ -170,7 +198,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     apiGet(url)
       .then((response) => {
         if (response?.status?.code === 1000 && Array.isArray(response.data)) {
-          setServiceOptions(
+          setServiceTypes(
             response.data.map((item: any) => ({
               id: item.id,
               name: item.name,
@@ -178,13 +206,13 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
           );
           setServiceOptionsFetched(true);
         } else {
-          setServiceOptions([]);
+          setServiceTypes([]);
           console.warn("Failed to load service types:", response);
         }
       })
       .catch((err) => {
         console.error("Error fetching service types:", err);
-        setServiceOptions([]);
+        setServiceTypes([]);
       })
       .finally(() => {
         setLoadingServiceOptions(false);
@@ -193,34 +221,211 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
 
   useEffect(() => {
     if (branchId) {
-      fetchServiceOptions(branchId, "offer");
+      fetchServiceTypes(branchId, "offer");
+      fetchOffersList(0, { branchId });
     }
+    setTargetAudienceOptions([
+      {
+        id: 1,
+        service_name: "Pre Sale",
+        value: "all-leads-1m",
+        label: "All leads (1 Month)",
+      },
+      {
+        id: 2,
+        service_name: "Pre Sale",
+        value: "all-leads-3m",
+        label: "All leads (3 Months)",
+      },
+      {
+        id: 3,
+        service_name: "Pre Sale",
+        value: "all-leads-6m",
+        label: "All leads (6 Months)",
+      },
+      {
+        id: 4,
+        service_name: "Pre Sale",
+        value: "all-leads-12m",
+        label: "All leads (12 Months)",
+      },
+      {
+        id: 5,
+        service_name: "Pre Sale",
+        value: "lost-customer",
+        label: "Lost Customer",
+      },
+
+      {
+        id: 6,
+        service_name: "Membership Renewal",
+        value: "early-renewal-1m",
+        label: "Early renewal (1 Month)",
+      },
+      {
+        id: 7,
+        service_name: "Membership Renewal",
+        value: "early-renewal-3m",
+        label: "Early renewal (3 Months)",
+      },
+      {
+        id: 8,
+        service_name: "Membership Renewal",
+        value: "early-renewal-6m",
+        label: "Early renewal (6 Months)",
+      },
+      {
+        id: 9,
+        service_name: "Membership Renewal",
+        value: "early-renewal-12m",
+        label: "Early renewal (12 Months)",
+      },
+      {
+        id: 10,
+        service_name: "Membership Renewal",
+        value: "renewal-1m",
+        label: "Renewal (1 Month)",
+      },
+      {
+        id: 11,
+        service_name: "Membership Renewal",
+        value: "renewal-3m",
+        label: "Renewal (3 Months)",
+      },
+      {
+        id: 12,
+        service_name: "Membership Renewal",
+        value: "renewal-6m",
+        label: "Renewal (6 Months)",
+      },
+      {
+        id: 13,
+        service_name: "Membership Renewal",
+        value: "renewal-12m",
+        label: "Renewal (12 Months)",
+      },
+
+      {
+        id: 14,
+        service_name: "PT Renewal",
+        value: "pt-early-renewal-1m",
+        label: "PT early renewal (1 Month)",
+      },
+      {
+        id: 15,
+        service_name: "PT Renewal",
+        value: "pt-early-renewal-3m",
+        label: "PT early renewal (3 Months)",
+      },
+      {
+        id: 16,
+        service_name: "PT Renewal",
+        value: "pt-early-renewal-6m",
+        label: "PT early renewal (6 Months)",
+      },
+      {
+        id: 17,
+        service_name: "PT Renewal",
+        value: "pt-early-renewal-12m",
+        label: "PT early renewal (12 Months)",
+      },
+      {
+        id: 18,
+        service_name: "PT Renewal",
+        value: "pt-renewal-1m",
+        label: "PT renewal (1 Month)",
+      },
+      {
+        id: 19,
+        service_name: "PT Renewal",
+        value: "pt-renewal-3m",
+        label: "PT renewal (3 Months)",
+      },
+      {
+        id: 20,
+        service_name: "PT Renewal",
+        value: "pt-renewal-6m",
+        label: "PT renewal (6 Months)",
+      },
+      {
+        id: 21,
+        service_name: "PT Renewal",
+        value: "pt-renewal-12m",
+        label: "PT renewal (12 Months)",
+      },
+
+      {
+        id: 22,
+        service_name: "PT Session",
+        value: "new-member",
+        label: "New Member",
+      },
+      {
+        id: 23,
+        service_name: "PT Session",
+        value: "no-pt-history",
+        label: "No PT History",
+      },
+
+      {
+        id: 24,
+        service_name: "Classes",
+        value: "new-class",
+        label: "New Class",
+      },
+      {
+        id: 25,
+        service_name: "Classes",
+        value: "class-pt-attendees",
+        label: "Class PT Attendees",
+      },
+
+      {
+        id: 26,
+        service_name: "Campaign",
+        value: "all-active-members",
+        label: "All Active Members",
+      },
+      {
+        id: 27,
+        service_name: "Campaign",
+        value: "lapsed-members",
+        label: "Lapsed Members",
+      },
+
+      {
+        id: 28,
+        service_name: "Feedback",
+        value: "recent-pt-or-class-completed",
+        label: "Recent PT or Class Completed",
+      },
+      {
+        id: 29,
+        service_name: "Feedback",
+        value: "members-with-complaints",
+        label: "Members with Complaints",
+      },
+
+      {
+        id: 30,
+        service_name: "Survey",
+        value: "survey-all-active-members",
+        label: "All Active Members",
+      },
+      {
+        id: 31,
+        service_name: "Survey",
+        value: "survey-new-members",
+        label: "New Members",
+      },
+      {
+        id: 32,
+        service_name: "Survey",
+        value: "survey-class-or-pt-attendees",
+        label: "Class or PT Attendees",
+      },
+    ]);
   }, [branchId]);
-
-  const fetchOfferTypeOptions = useCallback(async () => {
-    if (offerTypeOptionsFetched) {
-      return;
-    }
-    setLoadingOfferTypeOptions(true);
-    try {
-      const hardcodedOptions: DropdownOption[] = [
-        { id: "discount_percent", name: "% Discount" },
-        { id: "discount_flat", name: "Flat % Discount" },
-        { id: "voucher", name: "Voucher" },
-        { id: "wallet_points", name: "Wallet Points" },
-        { id: "goodie", name: "Goodie" },
-        { id: "extension", name: "Extensions" },
-      ];
-      setOfferTypeOptions(hardcodedOptions);
-
-      setOfferTypeOptionsFetched(true);
-    } catch (error) {
-      console.error("Failed to fetch offer types:", error);
-      setOfferTypeOptions([]);
-    } finally {
-      setLoadingOfferTypeOptions(false);
-    }
-  }, [offerTypeOptionsFetched]);
 
   const fetchTargetAudienceOptions = useCallback(async () => {
     if (targetAudienceOptionsFetched) {
@@ -245,60 +450,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     }
   }, [targetAudienceOptionsFetched]);
 
-  useEffect(() => {
-    if (!branchId) {
-      return;
-    }
-
-    const queryParams = new URLSearchParams();
-    if (searchTerm) {
-      queryParams.append("search", searchTerm);
-    }
-    if (serviceTypeFilter) {
-      queryParams.append("service_type_id", serviceTypeFilter);
-    }
-    if (dateFilter && dayjs.isDayjs(dateFilter)) {
-      queryParams.append("created_date", dateFilter.format("YYYY-MM-DD"));
-    }
-    if (offerUsedFilter) {
-      queryParams.append("offer_code", offerUsedFilter);
-    }
-
-    queryParams.append("branch_id", branchId.toString());
-
-    setLoadingOffers(true);
-    apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
-      .then((res) => {
-        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-          setOffers(res.data);
-        } else {
-          setOffers([]);
-          console.warn("API returned no data or an error for offers:", res);
-        }
-      })
-      .catch((error) => {
-        console.error("Failed to fetch offers:", error);
-        setOffers([]); // Clear offers on network error
-      })
-      .finally(() => {
-        setLoadingOffers(false); // Always set loading to false after attempt
-      });
-  }, [branchId, searchTerm, serviceTypeFilter, dateFilter, offerUsedFilter]); // Dependencies for re-fetching offers
-
-  const uniqueOfferCodes = useMemo(() => {
-    return Array.from(new Set(offers.map((offer) => offer.offerCode)));
-  }, [offers]); // Re-calculate only when 'offers' changes
-
-  const sortedOffers = useMemo(() => {
-    let currentOffers = [...offers]; // Create a shallow copy to avoid direct state mutation
-    if (sortFilter === "offerNameAsc") {
-      currentOffers.sort((a, b) => a.offerName.localeCompare(b.offerName));
-    } else if (sortFilter === "offerNameDesc") {
-      currentOffers.sort((a, b) => b.offerName.localeCompare(a.offerName));
-    }
-    return currentOffers;
-  }, [offers, sortFilter]);
-
   const handleGenerateOffer = (offerData: {
     service_type: string;
     offer_type: string;
@@ -314,10 +465,8 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
             code: data.data.code,
             name: data.data.name,
           });
-          // Set initial editable values
           setEditedOfferCode(data.data.code);
           setEditedOfferName(data.data.name);
-          // Set the selected offer type to be used for the dialog
           setSelectedOfferType(offerData.offer_type);
         } else {
           setIsOfferGenerated(false);
@@ -333,7 +482,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
       });
   };
 
-  // Edit offer name and code functions
   const handleEditOfferDetails = () => {
     if (generatedOffer) {
       setIsEditingOfferName(true);
@@ -365,17 +513,100 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case "approved":
-        return "success";
-      case "rejected":
-        return "error";
-      case "pending":
-        return "warning";
-      default:
-        return "default";
-    }
+  const fetchOffersList = (
+    requestedPage: number,
+    {
+      status,
+      offerCode,
+      offerType,
+      serviceId,
+      branchId,
+      createdDate,
+    }: {
+      status?: string;
+      offerCode?: string;
+      offerType?: string;
+      serviceId?: number;
+      branchId?: number;
+      createdDate?: string;
+    } = {},
+    limit: number = 10
+  ) => {
+    if (loadingOffers || !hasMore) return;
+    setLoadingOffers(true);
+
+    const offset = requestedPage * limit;
+
+    const queryParams = new URLSearchParams();
+    queryParams.append("limit", String(limit));
+    queryParams.append("offset", String(offset));
+
+    if (status) queryParams.append("status", status.toLowerCase());
+    if (offerCode) queryParams.append("offer_code", offerCode);
+    if (offerType) queryParams.append("offer_type", offerType.toLowerCase());
+    if (serviceId !== undefined)
+      queryParams.append("service_id", String(serviceId));
+    if (branchId !== undefined)
+      queryParams.append("branch_id", String(branchId));
+    if (createdDate) queryParams.append("created_date", createdDate);
+
+    const url = `${API.GET_OFFERS_LIST_API}?${queryParams.toString()}`;
+
+    apiGet(url)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const { results, total, count } = response?.data;
+
+          const transformedOffers: Offer[] = results.map((item: any) => ({
+            id: item.id,
+            service: {
+              id: 0,
+              name: item.service || "-",
+            },
+            type: item.type || "-",
+            offerType: item.offer_type || "-",
+            offerCode: item.offer_code || "-",
+            offerName: item.offer_name || "-",
+            createdOn: item.created_on || "-",
+            initiatedBy: item.initiated_by || "-",
+            offerLifeSpan: item.offer_life_span
+              ? {
+                  start: item.offer_life_span.start || null,
+                  end: item.offer_life_span.end || null,
+                }
+              : undefined,
+            status: item.status || "-",
+          }));
+
+          setOffers((prev) =>
+            requestedPage > 0
+              ? [...prev, ...transformedOffers]
+              : transformedOffers
+          );
+
+          setPage(requestedPage);
+          setTotalOffers(total);
+          setCount(count);
+
+          if (results.length < limit) setHasMore(false);
+        } else {
+          setOffers((prev) => (prev.length ? prev : []));
+          showAlert(message, "error");
+        }
+      })
+      .catch(() => {
+        setOffers((prev) => (prev.length ? prev : []));
+        showAlert(
+          "Error occurred while fetching offers. Please try again later.",
+          "error"
+        );
+      })
+      .finally(() => {
+        setLoadingOffers(false);
+      });
   };
 
   const handleOpenValueRulesDialog = () => {
@@ -393,6 +624,49 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     setSelectedValueRulesTab(tab);
   };
 
+  // useEffect(() => {
+  //   const params: any = {};
+
+  //   if (tableOfferType) params.offerType = tableOfferType;
+  //   if (tableServiceType) params.serviceId = tableServiceType.id;
+  //   if (tableStatusFilter) params.status = tableStatusFilter;
+  //   if (tableDateTimestamp) params.createdDate = tableDateTimestamp.toString();
+
+  //   if (Object.keys(params).length > 0) {
+  //     fetchOffersList(0, params);
+  //   }
+  // }, [tableOfferType, tableServiceType, tableStatusFilter, tableDateTimestamp]);
+
+  useEffect(() => {
+    const delayDebounce = setTimeout(() => {
+      const params: any = {};
+
+      if (tableOfferType) params.offerType = tableOfferType;
+      if (tableServiceType) params.serviceId = tableServiceType.id;
+      if (tableStatusFilter) params.status = tableStatusFilter;
+      if (tableDateTimestamp)
+        params.createdDate = tableDateTimestamp.toString();
+
+      // 🔹 Add search filter only if user typed something
+      if (searchTerm.trim() !== "") {
+        params.offerCode = searchTerm.trim();
+      }
+
+      // Call API even if no params (to fetch all offers)
+      fetchOffersList(0, params);
+      setPage(0);
+      setHasMore(true);
+    }, 100);
+
+    return () => clearTimeout(delayDebounce);
+  }, [
+    tableOfferType,
+    tableServiceType,
+    tableStatusFilter,
+    tableDateTimestamp,
+    searchTerm,
+  ]);
+
   return (
     <Box className="page-wrapper">
       <CustomAlert
@@ -403,39 +677,43 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
       />
       <Card className="offer-builder-main-card">
         <CardContent>
-          {/* Offer Builder Section Title */}
           <Typography variant="h5" className="offer-builder-title">
             Offer Builder
           </Typography>
 
-          {/* Top Section: Offer Creation Inputs */}
           <Box className="input-section-flex">
             <Box className="input-row-flex">
-              {/* Select Service Dropdown (Top Section) */}
               <FormControl
                 variant="outlined"
                 className="offer-dropdown input-flex-item"
               >
                 <InputLabel>Select Service</InputLabel>
                 <Select
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
+                  value={serviceType.id ? serviceType.id.toString() : ""}
+                  onChange={(e) => {
+                    const selectedId = Number(e.target.value);
+                    const selectedService = serviceTypes.find(
+                      (s) => s.id === selectedId
+                    );
+                    if (selectedService) {
+                      setServiceType({
+                        id: selectedService.id,
+                        name: selectedService.name,
+                      });
+                    }
+                  }}
                   label="Select Service"
                   IconComponent={KeyboardArrowDownIcon}
-                  onOpen={fetchServiceOptions} // Fetch service types when dropdown is opened
-                  disabled={loadingServiceOptions} // Disable while loading
+                  onOpen={() => fetchServiceTypes(branchId, "offer")}
+                  disabled={loadingServiceOptions}
                 >
-                  <MenuItem value="">
-                    <em>None</em>
-                  </MenuItem>
                   {loadingServiceOptions ? (
                     <MenuItem disabled>
                       <CircularProgress size={20} /> Loading...
                     </MenuItem>
                   ) : (
-                    // Render fetched service types
-                    serviceOptions.map((option) => (
-                      <MenuItem key={option.id} value={String(option.id)}>
+                    serviceTypes.map((option) => (
+                      <MenuItem key={option.id} value={option.id.toString()}>
                         {option.name}
                       </MenuItem>
                     ))
@@ -443,34 +721,23 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                 </Select>
               </FormControl>
 
-              {/* Offer Type Dropdown (Top Section) */}
               <FormControl
                 variant="outlined"
                 className="offer-dropdown input-flex-item"
               >
                 <InputLabel>Offer Type</InputLabel>
+
                 <Select
                   value={offerType}
                   onChange={(e) => setOfferType(e.target.value)}
                   label="Offer Type"
                   IconComponent={KeyboardArrowDownIcon}
-                  onOpen={fetchOfferTypeOptions}
-                  disabled={loadingOfferTypeOptions}
                 >
-                  <MenuItem value="">
-                    <em>None</em>
-                  </MenuItem>
-                  {loadingOfferTypeOptions ? (
-                    <MenuItem disabled>
-                      <CircularProgress size={20} /> Loading...
+                  {offerTypes.map((type, index) => (
+                    <MenuItem key={index} value={type}>
+                      {type}
                     </MenuItem>
-                  ) : (
-                    offerTypeOptions.map((option) => (
-                      <MenuItem key={option.id} value={String(option.id)}>
-                        {option.name}
-                      </MenuItem>
-                    ))
-                  )}
+                  ))}
                 </Select>
               </FormControl>
             </Box>
@@ -492,17 +759,28 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                   <MenuItem value="">
                     <em>None</em>
                   </MenuItem>
+
                   {loadingTargetAudienceOptions ? (
                     <MenuItem disabled>
                       <CircularProgress size={20} /> Loading...
                     </MenuItem>
                   ) : (
-                    // Render fetched target audiences
-                    targetAudienceOptions.map((option) => (
-                      <MenuItem key={option.id} value={String(option.id)}>
-                        {option.name}
-                      </MenuItem>
-                    ))
+                    targetAudienceOptions
+                      .filter(
+                        (option) =>
+                          option.service_name === serviceType?.name
+                      ) 
+                      .map((option) => (
+                        <MenuItem
+                          key={option.id}
+                          value={JSON.stringify({
+                            id: option.id,
+                            label: option.label,
+                          })}
+                        >
+                          {option.label}
+                        </MenuItem>
+                      ))
                   )}
                 </Select>
               </FormControl>
@@ -525,8 +803,8 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                   disabled={isOfferGenerated}
                   onClick={() =>
                     handleGenerateOffer({
-                      service_type: "",
-                      offer_type: "discount", // Using a hardcoded type for demonstration
+                      service_type: "pre-sale",
+                      offer_type: "discount",
                       target_audience: "all-leads-1m",
                       purpose: "promotion",
                     })
@@ -538,7 +816,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
             </Box>
           </Box>
 
-          {/* Offer Table Section (Static Example Row) */}
           <Box className="offer-table-container">
             <TableContainer
               component={Paper}
@@ -572,10 +849,10 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                             autoFocus
                             fullWidth
                             onKeyPress={(e) => {
-                              if (e.key === 'Enter') {
+                              if (e.key === "Enter") {
                                 handleSaveOfferDetails();
                               }
-                              if (e.key === 'Escape') {
+                              if (e.key === "Escape") {
                                 handleCancelEditOfferDetails();
                               }
                             }}
@@ -594,10 +871,10 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                             autoFocus
                             fullWidth
                             onKeyPress={(e) => {
-                              if (e.key === 'Enter') {
+                              if (e.key === "Enter") {
                                 handleSaveOfferDetails();
                               }
-                              if (e.key === 'Escape') {
+                              if (e.key === "Escape") {
                                 handleCancelEditOfferDetails();
                               }
                             }}
@@ -607,18 +884,18 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                         )}
                       </TableCell>
                       <TableCell>
-                        {(isEditingOfferName || isEditingOfferCode) ? (
+                        {isEditingOfferName || isEditingOfferCode ? (
                           <>
-                            <IconButton 
-                              size="small" 
+                            <IconButton
+                              size="small"
                               className="action-icon-button"
                               onClick={handleSaveOfferDetails}
                               color="primary"
                             >
                               <CheckIcon fontSize="small" />
                             </IconButton>
-                            <IconButton 
-                              size="small" 
+                            <IconButton
+                              size="small"
                               className="action-icon-button"
                               onClick={handleCancelEditOfferDetails}
                               color="secondary"
@@ -628,14 +905,17 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                           </>
                         ) : (
                           <>
-                            <IconButton 
-                              size="small" 
+                            <IconButton
+                              size="small"
                               className="action-icon-button"
                               onClick={handleEditOfferDetails}
                             >
                               <EditOutlinedIcon fontSize="small" />
                             </IconButton>
-                            <IconButton size="small" className="action-icon-button">
+                            <IconButton
+                              size="small"
+                              className="action-icon-button"
+                            >
                               <AutorenewOutlinedIcon fontSize="small" />
                             </IconButton>
                           </>
@@ -679,59 +959,101 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
             </Box>
           </Box>
 
-          {/* Offer Utilization Data Section */}
           <Box className="offer-utilization-data">
             <Box className="content-card">
-              {/* Filters Row for Offer Utilization Data */}
               <Box className="filters-row">
                 <Box className="search-input-wrapper">
                   <TextField
-                    placeholder="Search Offers"
+                    placeholder="Search"
                     variant="outlined"
                     size="small"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <img
+                            src={searchGif}
+                            alt="search"
+                            className="search-icon"
+                          />
+                        </InputAdornment>
+                      ),
+                      endAdornment: searchTerm && (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={() => setSearchTerm("")}
+                            size="small"
+                          >
+                            <CloseIcon />
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }}
                     className="search-input"
                   />
                 </Box>
 
                 <Box className="dropdown-group">
-                  {/* Sort Filter Dropdown */}
                   <FormControl size="small" className="filter-dropdown">
                     <Select
-                      value={sortFilter}
-                      onChange={(e) => setSortFilter(e.target.value)}
+                      value={tableOfferType}
+                      onChange={(e) => {
+                        const selectedValue = e.target.value;
+                        setTableOfferType(selectedValue);
+                        setPage(0);
+                        setHasMore(true);
+                      }}
                       displayEmpty
-                      renderValue={() => (
-                        <Box display="flex" alignItems="center" gap={0.5}>
-                          <SortIcon fontSize="small" />
-                          <Typography variant="body2" color="textSecondary">
-                            Sort
-                          </Typography>
-                        </Box>
-                      )}
+                      renderValue={(selected) => {
+                        if (!selected) {
+                          return (
+                            <Box display="flex" alignItems="center" gap={0.5}>
+                              <CategoryIcon />
+                              <Typography variant="body2">
+                                Offer Type
+                              </Typography>
+                            </Box>
+                          );
+                        }
+                        return selected;
+                      }}
                     >
-                      <MenuItem value="">
-                        <em>None</em>
-                      </MenuItem>
-                      <MenuItem value="offerNameAsc">Offer Name (A-Z)</MenuItem>
-                      <MenuItem value="offerNameDesc">
-                        Offer Name (Z-A)
-                      </MenuItem>
+                      {offerTypes.map((type, index) => (
+                        <MenuItem key={index} value={type}>
+                          {type}
+                        </MenuItem>
+                      ))}
                     </Select>
                   </FormControl>
 
-                  {/* Date Picker Filter */}
                   <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
-                      value={dateFilter}
-                      onChange={(newDate) => setDateFilter(newDate)}
+                      value={tableDateFilter}
+                      onChange={(newDate) => {
+                        setTableDateFilter(newDate);
+
+                        if (newDate) {
+                          const unixTimestamp =
+                            convertDayjsToTimestamp(newDate);
+                          setTableDateTimestamp(unixTimestamp);
+                        } else {
+                          setTableDateTimestamp(null);
+                        }
+
+                        setPage(0);
+                        setHasMore(true);
+                      }}
+                      inputFormat="DD/MM/YYYY"
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          placeholder="Select Date"
                           size="small"
-                          className="filter-select date-picker-input"
+                          className="date-picker-input"
+                          inputProps={{
+                            ...params.inputProps,
+                            placeholder: "Created On",
+                          }}
                           InputProps={{
                             ...params.InputProps,
                             startAdornment: (
@@ -739,133 +1061,157 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                                 <AccessTimeIcon fontSize="small" />
                               </InputAdornment>
                             ),
-                            endAdornment: params.InputProps?.endAdornment,
                           }}
                         />
                       )}
                     />
                   </LocalizationProvider>
 
-                  {/* Service Type Filter Dropdown (Bottom Section) */}
                   <FormControl size="small" className="filter-dropdown">
                     <Select
-                      value={serviceTypeFilter}
-                      onChange={(e) => setServiceTypeFilter(e.target.value)}
+                      value={
+                        tableServiceType ? String(tableServiceType.id) : ""
+                      }
+                      onChange={(e) => {
+                        const selected = serviceTypes.find(
+                          (option) => String(option.id) === e.target.value
+                        );
+                        if (selected) {
+                          setTableServiceType({
+                            id: selected.id,
+                            name: selected.name,
+                          });
+                        }
+                        setPage(0);
+                        setHasMore(true);
+                      }}
                       displayEmpty
                       renderValue={() => (
                         <Box display="flex" alignItems="center" gap={0.5}>
                           <CategoryIcon fontSize="small" />
-                          <Typography variant="body2" color="textSecondary">
-                            {/* Display selected service name or "Service Type" */}
-                            {serviceTypeFilter
-                              ? serviceOptions.find(
-                                  (s) => String(s.id) === serviceTypeFilter
-                                )?.name
+                          <Typography variant="body2">
+                            {tableServiceType
+                              ? tableServiceType.name
                               : "Service Type"}
                           </Typography>
                         </Box>
                       )}
-                      onOpen={fetchServiceOptions} // Fetch service types when dropdown is opened
                       disabled={loadingServiceOptions}
                     >
-                      <MenuItem value="">
-                        <em>All Services</em>
-                      </MenuItem>
-                      {loadingServiceOptions ? (
-                        <MenuItem disabled>
-                          <CircularProgress size={20} /> Loading...
+                      {serviceTypes.map((option) => (
+                        <MenuItem key={option.id} value={String(option.id)}>
+                          {option.name}
                         </MenuItem>
-                      ) : (
-                        // Render fetched service types
-                        serviceOptions.map((option) => (
-                          <MenuItem key={option.id} value={String(option.id)}>
-                            {option.name}
-                          </MenuItem>
-                        ))
-                      )}
+                      ))}
                     </Select>
                   </FormControl>
 
-                  {/* Offer Used Filter Dropdown (Dynamically populated from fetched offers) */}
                   <FormControl size="small" className="filter-dropdown">
                     <Select
-                      value={offerUsedFilter}
-                      onChange={(e) => setOfferUsedFilter(e.target.value)}
+                      value={tableStatusFilter}
+                      onChange={(e) => {
+                        const selectedStatus = e.target.value;
+                        setTableStatusFilter(selectedStatus);
+                        setPage(0);
+                        setHasMore(true);
+                      }}
                       displayEmpty
-                      renderValue={() => (
-                        <Box display="flex" alignItems="center" gap={0.5}>
-                          <LocalOfferIcon fontSize="small" />
-                          <Typography variant="body2" color="textSecondary">
-                            Offer Used
-                          </Typography>
-                        </Box>
-                      )}
+                      renderValue={(selected) => {
+                        if (!selected) {
+                          return (
+                            <Box display="flex" alignItems="center" gap={0.5}>
+                              <FilterListIcon fontSize="small" />
+                              <Typography variant="body2">Status</Typography>
+                            </Box>
+                          );
+                        }
+                        return selected;
+                      }}
                     >
-                      <MenuItem value="">
-                        <em>All Offers</em>
-                      </MenuItem>
-                      {/* Dynamically populate with unique offer codes from fetched data */}
-                      {uniqueOfferCodes.map((code) => (
-                        <MenuItem key={code} value={code}>
-                          {code}
-                        </MenuItem>
-                      ))}
+                      <MenuItem value="Approved">Approved</MenuItem>
+                      <MenuItem value="Pending">Pending</MenuItem>
+                      <MenuItem value="Rejected">Rejected</MenuItem>
                     </Select>
                   </FormControl>
                 </Box>
               </Box>
 
-              {/* Offer Utilization Data Table */}
-              {loadingOffers ? (
-                <Box display="flex" justifyContent="center" p={4}>
-                  <CircularProgress />{" "}
-                  {/* Show loading spinner while fetching offers */}
-                </Box>
-              ) : (
-                <TableContainer component={Paper} className="table-container">
-                  <Table>
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>Service</TableCell>
-                        <TableCell>Target Audience</TableCell>
-                        <TableCell>Offer Type</TableCell>
-                        <TableCell>Offer Code</TableCell>
-                        <TableCell>Offer Name</TableCell>
-                        <TableCell>Created On</TableCell>
-                        <TableCell>Initiated By</TableCell>
-                        <TableCell>Approved Date</TableCell>
-                        <TableCell>Last Used</TableCell>
-                        <TableCell>Status</TableCell>
-                        <TableCell>No of Usage</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {/* Map over the sorted and filtered offers to render table rows */}
-                      {sortedOffers.map((offer) => (
-                        <TableRow key={offer.id}>
-                          <TableCell>{offer.service || "-"}</TableCell>
-                          <TableCell>{offer.targetAudience || "-"}</TableCell>
-                          <TableCell>{offer.offerType || "-"}</TableCell>
-                          <TableCell>{offer.offerCode || "-"}</TableCell>
-                          <TableCell>{offer.offerName || "-"}</TableCell>
-                          <TableCell>{offer.createdOn || "-"}</TableCell>
-                          <TableCell>{offer.initiatedBy || "-"}</TableCell>
-                          <TableCell>{offer.approvedDate || "-"}</TableCell>
-                          <TableCell>{offer.lastUsed || "-"}</TableCell>
-                          <TableCell>
-                            <Chip
-                              label={offer.status}
-                              color={getStatusColor(offer.status) as any}
-                              size="small"
+              <TableContainer
+                component={Paper}
+                className="table-container"
+                onScroll={(e) => {
+                  const target = e.currentTarget;
+                  if (
+                    target.scrollTop + target.clientHeight >=
+                    target.scrollHeight - 10
+                  ) {
+                    // When user scrolls to bottom → fetch next page
+                    fetchOffersList(page + 1);
+                  }
+                }}
+              >
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>S.No</TableCell>
+                      <TableCell>Service</TableCell>
+                      <TableCell>Target Audience</TableCell>
+                      <TableCell>Offer Type</TableCell>
+                      <TableCell>Offer Code</TableCell>
+                      <TableCell>Offer Name</TableCell>
+                      <TableCell>Created On</TableCell>
+                      <TableCell>Initiated By</TableCell>
+                      <TableCell>Offer Life Span</TableCell>
+                      <TableCell>Status</TableCell>
+                    </TableRow>
+                  </TableHead>
+
+                  <TableBody>
+                    {offers.map((offer, index) => (
+                      <TableRow key={offer.id}>
+                        <TableCell>{index + 1}</TableCell>
+                        <TableCell>{offer.service.name}</TableCell>
+                        <TableCell>{offer.type}</TableCell>
+                        <TableCell>{offer.offerType}</TableCell>
+                        <TableCell>{offer.offerCode}</TableCell>
+                        <TableCell>{offer.offerName}</TableCell>
+                        <TableCell>{offer.createdOn}</TableCell>
+                        <TableCell>{offer.initiatedBy}</TableCell>
+                        <TableCell>
+                          {offer.offerLifeSpan
+                            ? `${offer.offerLifeSpan.start ?? "-"} --- ${
+                                offer.offerLifeSpan.end ?? "-"
+                              }`
+                            : "-"}
+                        </TableCell>
+                        <TableCell>
+                          <Box
+                            display="flex"
+                            alignItems="center"
+                            justifyContent="center"
+                            gap={1}
+                          >
+                            <span
+                              style={{
+                                width: 8,
+                                height: 8,
+                                borderRadius: "50%",
+                                backgroundColor:
+                                  offer.status === "Approved"
+                                    ? "green"
+                                    : offer.status === "Pending"
+                                    ? "orange"
+                                    : "red",
+                              }}
                             />
-                          </TableCell>
-                          <TableCell>{offer.noOfUsage ?? 0}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-              )}
+                            {offer.status}
+                          </Box>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
             </Box>
           </Box>
         </CardContent>
@@ -889,14 +1235,17 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
           </IconButton>
         </DialogTitle>
         <DialogContent className="value-rules-dialog-content">
-
           <Box className="left-panel">
             <Button
               className={`nav-button ${
                 selectedValueRulesTab === "planPricing" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("planPricing")}
-              disabled={!isOfferGenerated || !isPreSalesService || offerType !== "discount_percent"}
+              disabled={
+                !isOfferGenerated ||
+                !isPreSalesService ||
+                offerType !== "discount_percent"
+              }
             >
               Plan Pricing & AI Discount Configuration
             </Button>
