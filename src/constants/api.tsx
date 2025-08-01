@@ -237,7 +237,7 @@ export const GET_CATEGORY_WISE_RATINGS_API = `${BASE_URL}/post-payment/feedback/
 
 export const get_service_types_with_categories_api = (branchId: number) => `${BASE_URL}/post-payment/services/types-with-categories?branchId=${branchId}`;
 
-export const get_service_types_api = (branchId: number) => `${BASE_URL}/post-payment/services/types?branchId=${branchId}`;
+export const get_service_types_api = (branchId: number, moduleType: string) => `${BASE_URL}/post-payment/services/types?branchId=${branchId}&moduleType=${moduleType}`;
 
 export const update_service_type_api = (serviceTypeId: number) => `${BASE_URL}/post-payment/services/types/${serviceTypeId}`;
 
@@ -254,6 +254,8 @@ export const OFFERS_RULES_API = `${BASE_URL}/offers/rules`;
 export const offers_rule= (ruleId: number) => `${BASE_URL}/offers/rules/${ruleId}`;
 
 export const OFFERS_API = `${BASE_URL}/offers`;
+
+export const GENERATE_OFFER_CODE_API = `${BASE_URL}/offers/generate-offer`;
 
 
 

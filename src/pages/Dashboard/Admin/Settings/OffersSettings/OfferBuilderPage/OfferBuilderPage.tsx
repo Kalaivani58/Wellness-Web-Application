@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Box,
   Button,
@@ -24,36 +24,36 @@ import {
   DialogContent,
   CircularProgress,
   InputAdornment,
-} from '@mui/material';
+} from "@mui/material";
 
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
 
-import AddIcon from '@mui/icons-material/Add';
-import SortIcon from '@mui/icons-material/Sort';
-import LocalOfferIcon from '@mui/icons-material/LocalOffer';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import CategoryIcon from '@mui/icons-material/Category';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import CloseIcon from '@mui/icons-material/Close';
-import SendIcon from '@mui/icons-material/Send';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import AddIcon from "@mui/icons-material/Add";
+import SortIcon from "@mui/icons-material/Sort";
+import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import CategoryIcon from "@mui/icons-material/Category";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import CloseIcon from "@mui/icons-material/Close";
+import SendIcon from "@mui/icons-material/Send";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 
+import "./OfferBuilderPage.scss";
 
-import './OfferBuilderPage.scss';
+import FlatDiscountSection from "./FlatDiscountSection/FlatDiscountSection";
+import WalletPointsSection from "./WalletPointsSection/WalletPointsSection";
+import VoucherSection from "./VoucherSection/VoucherSection";
+import GoodiesSection from "./GoodiesSection/GoodiesSection";
+import ExtensionSection from "./ExtensionSection/ExtensionSection";
+import PlanPricing from "./PlanPricing/PlanPricing";
 
-import FlatDiscountSection from './FlatDiscountSection/FlatDiscountSection';
-import WalletPointsSection from './WalletPointsSection/WalletPointsSection';
-import VoucherSection from './VoucherSection/VoucherSection';
-import GoodiesSection from './GoodiesSection/GoodiesSection';
-import ExtensionSection from './ExtensionSection/ExtensionSection';
-import PlanPricing from './PlanPricing/PlanPricing';
-
-import { apiGet } from "../../../../../../services/ApiServices";
+import { apiGet, apiPost } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 
 interface Offer {
   id: number;
@@ -71,56 +71,85 @@ interface Offer {
 }
 
 interface DropdownOption {
-  id: string | number; 
+  id: string | number;
   name: string;
 }
 
 const OfferBuilderPage: React.FC = () => {
- 
-  const [service, setService] = useState(''); // Selected Service ID for Offer Builder
-  const [audience, setAudience] = useState(''); // Selected Target Audience ID for Offer Builder
-  const [offerType, setOfferType] = useState(''); // Selected Offer Type ID for Offer Builder
-  const [offerPurpose, setOfferPurpose] = useState(''); // Offer Purpose text field
+  const [service, setService] = useState("");
+  const [audience, setAudience] = useState("");
+  const [offerType, setOfferType] = useState("");
+  const [offerPurpose, setOfferPurpose] = useState("");
 
-  const [searchTerm, setSearchTerm] = useState(''); // Search input for offers
-  const [sortFilter, setSortFilter] = useState(''); // Sort filter for offers
-  const [offerUsedFilter, setOfferUsedFilter] = useState(''); // Filter by Offer Code
-  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null); // Filter by Date
-  const [serviceTypeFilter, setServiceTypeFilter] = useState(''); // Filter by Service Type ID for Offer Utilization
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortFilter, setSortFilter] = useState("");
+  const [offerUsedFilter, setOfferUsedFilter] = useState("");
+  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
+  const [serviceTypeFilter, setServiceTypeFilter] = useState("");
 
   const [openValueRulesDialog, setOpenValueRulesDialog] = useState(false);
-  const [selectedValueRulesTab, setSelectedValueRulesTab] = useState('planPricing');
+  const [selectedValueRulesTab, setSelectedValueRulesTab] =
+    useState("planPricing");
 
   const [serviceOptions, setServiceOptions] = useState<DropdownOption[]>([]);
   const [loadingServiceOptions, setLoadingServiceOptions] = useState(false);
-  const [serviceOptionsFetched, setServiceOptionsFetched] = useState(false); 
+  const [serviceOptionsFetched, setServiceOptionsFetched] = useState(false);
 
-  const [offerTypeOptions, setOfferTypeOptions] = useState<DropdownOption[]>([]);
+  const [offerTypeOptions, setOfferTypeOptions] = useState<DropdownOption[]>(
+    []
+  );
   const [loadingOfferTypeOptions, setLoadingOfferTypeOptions] = useState(false);
-  const [offerTypeOptionsFetched, setOfferTypeOptionsFetched] = useState(false); 
-  const [targetAudienceOptions, setTargetAudienceOptions] = useState<DropdownOption[]>([]);
-  const [loadingTargetAudienceOptions, setLoadingTargetAudienceOptions] = useState(false);
-  const [targetAudienceOptionsFetched, setTargetAudienceOptionsFetched] = useState(false); 
+  const [offerTypeOptionsFetched, setOfferTypeOptionsFetched] = useState(false);
+  const [targetAudienceOptions, setTargetAudienceOptions] = useState<
+    DropdownOption[]
+  >([]);
+  const [loadingTargetAudienceOptions, setLoadingTargetAudienceOptions] =
+    useState(false);
+  const [targetAudienceOptionsFetched, setTargetAudienceOptionsFetched] =
+    useState(false);
 
   const [offers, setOffers] = useState<Offer[]>([]);
+  const [generatedOffer, setGeneratedOffer] = useState<{
+    code: string;
+    name: string;
+  } | null>(null);
+  const [isOfferGenerated, setIsOfferGenerated] = useState(false);
   const [loadingOffers, setLoadingOffers] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const branchId = 1;
 
   const fetchServiceOptions = useCallback(async () => {
     if (serviceOptionsFetched) {
-      return; 
+      return;
     }
     setLoadingServiceOptions(true);
     try {
-  
       const res = await apiGet(API.get_service_types_api(branchId));
       if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-        setServiceOptions(res.data.map((item: any) => ({ id: item.id, name: item.name })));
-        setServiceOptionsFetched(true); 
+        setServiceOptions(
+          res.data.map((item: any) => ({ id: item.id, name: item.name }))
+        );
+        setServiceOptionsFetched(true);
       } else {
         setServiceOptions([]);
-        console.warn("API returned no data or an error for service types:", res);
+        console.warn(
+          "API returned no data or an error for service types:",
+          res
+        );
       }
     } catch (error) {
       console.error("Failed to fetch service types:", error);
@@ -130,27 +159,23 @@ const OfferBuilderPage: React.FC = () => {
     }
   }, [branchId, serviceOptionsFetched]);
 
-
-
   const fetchOfferTypeOptions = useCallback(async () => {
     if (offerTypeOptionsFetched) {
-      return; 
+      return;
     }
     setLoadingOfferTypeOptions(true);
     try {
- 
       const hardcodedOptions: DropdownOption[] = [
-        { id: 'discount_percent', name: '% Discount' },
-        { id: 'discount_flat', name: 'Flat % Discount' },
-        { id: 'voucher', name: 'Voucher' },
-        { id: 'wallet_points', name: 'Wallet Points' },
-        { id: 'goodie', name: 'Goodie' },
-        { id: 'extension', name: 'Extensions' },
+        { id: "discount_percent", name: "% Discount" },
+        { id: "discount_flat", name: "Flat % Discount" },
+        { id: "voucher", name: "Voucher" },
+        { id: "wallet_points", name: "Wallet Points" },
+        { id: "goodie", name: "Goodie" },
+        { id: "extension", name: "Extensions" },
       ];
       setOfferTypeOptions(hardcodedOptions);
 
-
-      setOfferTypeOptionsFetched(true); 
+      setOfferTypeOptionsFetched(true);
     } catch (error) {
       console.error("Failed to fetch offer types:", error);
       setOfferTypeOptions([]);
@@ -159,39 +184,34 @@ const OfferBuilderPage: React.FC = () => {
     }
   }, [offerTypeOptionsFetched]);
 
-
   const fetchTargetAudienceOptions = useCallback(async () => {
     if (targetAudienceOptionsFetched) {
       return; // Data already fetched, no need to call API again
     }
     setLoadingTargetAudienceOptions(true);
     try {
-   
       const hardcodedOptions: DropdownOption[] = [
-        { id: 'all_users', name: 'All Users' },
-        { id: 'new_users', name: 'New Users' },
-        { id: 'existing_users', name: 'Existing Users' },
-        { id: 'membership_renewal', name: 'Membership Renewal' },
+        { id: "all_users", name: "All Users" },
+        { id: "new_users", name: "New Users" },
+        { id: "existing_users", name: "Existing Users" },
+        { id: "membership_renewal", name: "Membership Renewal" },
       ];
       setTargetAudienceOptions(hardcodedOptions);
-      // --- END IMPORTANT ---
 
-      setTargetAudienceOptionsFetched(true); // Mark as fetched successfully
+      setTargetAudienceOptionsFetched(true);
     } catch (error) {
       console.error("Failed to fetch target audiences:", error);
       setTargetAudienceOptions([]);
     } finally {
       setLoadingTargetAudienceOptions(false);
     }
-  }, [targetAudienceOptionsFetched]); 
+  }, [targetAudienceOptionsFetched]);
 
   useEffect(() => {
-    // Ensure branchId is available before making the API call
     if (!branchId) {
       return;
     }
 
-    // Construct query parameters based on current filter states
     const queryParams = new URLSearchParams();
     if (searchTerm) {
       queryParams.append("search", searchTerm);
@@ -203,19 +223,18 @@ const OfferBuilderPage: React.FC = () => {
       queryParams.append("created_date", dateFilter.format("YYYY-MM-DD"));
     }
     if (offerUsedFilter) {
-
       queryParams.append("offer_code", offerUsedFilter);
     }
 
     queryParams.append("branch_id", branchId.toString());
 
-    setLoadingOffers(true); // Set loading state before fetching
+    setLoadingOffers(true);
     apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-          setOffers(res.data); // Update offers state with fetched data
+          setOffers(res.data);
         } else {
-          setOffers([]); // Clear offers on API error or empty data
+          setOffers([]);
           console.warn("API returned no data or an error for offers:", res);
         }
       })
@@ -230,34 +249,61 @@ const OfferBuilderPage: React.FC = () => {
 
   // Derive unique offer codes from the fetched offers for the "Offer Used" filter dropdown
   const uniqueOfferCodes = useMemo(() => {
-    return Array.from(new Set(offers.map(offer => offer.offerCode)));
+    return Array.from(new Set(offers.map((offer) => offer.offerCode)));
   }, [offers]); // Re-calculate only when 'offers' changes
 
   const sortedOffers = useMemo(() => {
     let currentOffers = [...offers]; // Create a shallow copy to avoid direct state mutation
-    if (sortFilter === 'offerNameAsc') {
+    if (sortFilter === "offerNameAsc") {
       currentOffers.sort((a, b) => a.offerName.localeCompare(b.offerName));
-    } else if (sortFilter === 'offerNameDesc') {
+    } else if (sortFilter === "offerNameDesc") {
       currentOffers.sort((a, b) => b.offerName.localeCompare(a.offerName));
     }
     return currentOffers;
   }, [offers, sortFilter]);
 
+  const handleGenerateOffer = (offerData: {
+    service_type: string;
+    offer_type: string;
+    target_audience: string;
+    purpose: string;
+  }) => {
+    apiPost(API.GENERATE_OFFER_CODE_API, offerData)
+      .then((data) => {
+        if (data.status.code === 1000) {
+          showAlert("Offer generated successfully", "success");
+          setIsOfferGenerated(true);
+          setGeneratedOffer({
+            code: data.data.code,
+            name: data.data.name,
+          });
+        } else {
+          setIsOfferGenerated(false);
+          throw new Error(
+            data.status.message ||
+              "Unexpected error occurred while generating offer"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Failed to generate offer. Please try again.", "error");
+        setIsOfferGenerated(false);
+      });
+  };
 
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
-      case 'approved':
-        return 'success';
-      case 'rejected':
-        return 'error';
-      case 'pending':
-        return 'warning';
+      case "approved":
+        return "success";
+      case "rejected":
+        return "error";
+      case "pending":
+        return "warning";
       default:
-        return 'default';
+        return "default";
     }
   };
 
-  // Handlers for the "Value & Rules" dialog
   const handleOpenValueRulesDialog = () => {
     setOpenValueRulesDialog(true);
   };
@@ -272,6 +318,12 @@ const OfferBuilderPage: React.FC = () => {
 
   return (
     <Box className="page-wrapper">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Card className="offer-builder-main-card">
         <CardContent>
           {/* Offer Builder Section Title */}
@@ -283,7 +335,10 @@ const OfferBuilderPage: React.FC = () => {
           <Box className="input-section-flex">
             <Box className="input-row-flex">
               {/* Select Service Dropdown (Top Section) */}
-              <FormControl variant="outlined" className="offer-dropdown input-flex-item">
+              <FormControl
+                variant="outlined"
+                className="offer-dropdown input-flex-item"
+              >
                 <InputLabel>Select Service</InputLabel>
                 <Select
                   value={service}
@@ -312,15 +367,18 @@ const OfferBuilderPage: React.FC = () => {
               </FormControl>
 
               {/* Offer Type Dropdown (Top Section) */}
-              <FormControl variant="outlined" className="offer-dropdown input-flex-item">
+              <FormControl
+                variant="outlined"
+                className="offer-dropdown input-flex-item"
+              >
                 <InputLabel>Offer Type</InputLabel>
                 <Select
                   value={offerType}
                   onChange={(e) => setOfferType(e.target.value)}
                   label="Offer Type"
                   IconComponent={KeyboardArrowDownIcon}
-                  onOpen={fetchOfferTypeOptions} // <--- API call on dropdown open
-                  disabled={loadingOfferTypeOptions} // Disable while loading
+                  onOpen={fetchOfferTypeOptions}
+                  disabled={loadingOfferTypeOptions}
                 >
                   <MenuItem value="">
                     <em>None</em>
@@ -330,7 +388,6 @@ const OfferBuilderPage: React.FC = () => {
                       <CircularProgress size={20} /> Loading...
                     </MenuItem>
                   ) : (
-                    // Render fetched offer types
                     offerTypeOptions.map((option) => (
                       <MenuItem key={option.id} value={String(option.id)}>
                         {option.name}
@@ -342,16 +399,18 @@ const OfferBuilderPage: React.FC = () => {
             </Box>
 
             <Box className="input-row-flex">
-              {/* Target Audience Dropdown (Top Section) */}
-              <FormControl variant="outlined" className="offer-dropdown input-flex-item">
+              <FormControl
+                variant="outlined"
+                className="offer-dropdown input-flex-item"
+              >
                 <InputLabel>Target Audience</InputLabel>
                 <Select
                   value={audience}
                   onChange={(e) => setAudience(e.target.value)}
                   label="Target Audience"
                   IconComponent={KeyboardArrowDownIcon}
-                  onOpen={fetchTargetAudienceOptions} // <--- API call on dropdown open
-                  disabled={loadingTargetAudienceOptions} // Disable while loading
+                  onOpen={fetchTargetAudienceOptions}
+                  disabled={loadingTargetAudienceOptions}
                 >
                   <MenuItem value="">
                     <em>None</em>
@@ -380,7 +439,22 @@ const OfferBuilderPage: React.FC = () => {
                   variant="outlined"
                   className="offer-text-field"
                 />
-                <Button variant="contained" className="generate-offer-button" startIcon={<AddIcon />}>
+                <Button
+                  variant="contained"
+                  className={`generate-offer-button ${
+                    isOfferGenerated ? "disabled-offer" : ""
+                  }`}
+                  startIcon={<AddIcon />}
+                  disabled={isOfferGenerated}
+                  onClick={() =>
+                    handleGenerateOffer({
+                      service_type: "membership",
+                      offer_type: "extension",
+                      target_audience: "all-leads-1m",
+                      purpose: "promotion",
+                    })
+                  }
+                >
                   Generate Offer
                 </Button>
               </Box>
@@ -389,12 +463,14 @@ const OfferBuilderPage: React.FC = () => {
 
           {/* Offer Table Section (Static Example Row) */}
           <Box className="offer-table-container">
-            <TableContainer component={Paper} className="custom-table-container">
+            <TableContainer
+              component={Paper}
+              className="custom-table-container"
+            >
               <Table aria-label="offer table">
                 <TableHead className="custom-table-header">
                   <TableRow>
-                    <TableCell className="drag-handle-cell">
-                    </TableCell>
+                    <TableCell className="drag-handle-cell"></TableCell>
                     <TableCell>Offer Code</TableCell>
                     <TableCell>Offer Name</TableCell>
                     <TableCell>Edit / Recreate</TableCell>
@@ -402,25 +478,37 @@ const OfferBuilderPage: React.FC = () => {
                   </TableRow>
                 </TableHead>
                 <TableBody className="custom-table-body">
-                  {/* This is a static example row. In a real app, you might add dynamically generated offers here. */}
-                  <TableRow>
-                    <TableCell>
-                      <Box component="span" className="drag-handle-icon">⋮⋮⋮</Box>
-                    </TableCell>
-                    <TableCell className="offer-code-cell">WELCOME10</TableCell>
-                    <TableCell>10 % off first renewal</TableCell>
-                    <TableCell>
-                      <IconButton size="small" className="action-icon-button">
-                        <EditOutlinedIcon fontSize="small" />
-                      </IconButton>
-                      <IconButton size="small" className="action-icon-button">
-                        <AutorenewOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </TableCell>
-                    <TableCell>
-                      <Box className="discount-chip">Discount</Box>
-                    </TableCell>
-                  </TableRow>
+                  {generatedOffer ? (
+                    <TableRow>
+                      <TableCell>
+                        <Box component="span" className="drag-handle-icon">
+                          ⋮⋮⋮
+                        </Box>
+                      </TableCell>
+                      <TableCell className="offer-code-cell">
+                        {generatedOffer.code}
+                      </TableCell>
+                      <TableCell>{generatedOffer.name}</TableCell>
+                      <TableCell>
+                        <IconButton size="small" className="action-icon-button">
+                          <EditOutlinedIcon fontSize="small" />
+                        </IconButton>
+                        <IconButton size="small" className="action-icon-button">
+                          <AutorenewOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </TableCell>
+                      <TableCell>
+                        <Box className="discount-chip">Extension</Box>{" "}
+                        {/* You can pass type separately if needed */}
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={5} align="center">
+                        No offers generated yet
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>
@@ -482,7 +570,9 @@ const OfferBuilderPage: React.FC = () => {
                         <em>None</em>
                       </MenuItem>
                       <MenuItem value="offerNameAsc">Offer Name (A-Z)</MenuItem>
-                      <MenuItem value="offerNameDesc">Offer Name (Z-A)</MenuItem>
+                      <MenuItem value="offerNameDesc">
+                        Offer Name (Z-A)
+                      </MenuItem>
                     </Select>
                   </FormControl>
 
@@ -523,7 +613,9 @@ const OfferBuilderPage: React.FC = () => {
                           <Typography variant="body2" color="textSecondary">
                             {/* Display selected service name or "Service Type" */}
                             {serviceTypeFilter
-                              ? serviceOptions.find((s) => String(s.id) === serviceTypeFilter)?.name
+                              ? serviceOptions.find(
+                                  (s) => String(s.id) === serviceTypeFilter
+                                )?.name
                               : "Service Type"}
                           </Typography>
                         </Box>
@@ -581,7 +673,8 @@ const OfferBuilderPage: React.FC = () => {
               {/* Offer Utilization Data Table */}
               {loadingOffers ? (
                 <Box display="flex" justifyContent="center" p={4}>
-                  <CircularProgress /> {/* Show loading spinner while fetching offers */}
+                  <CircularProgress />{" "}
+                  {/* Show loading spinner while fetching offers */}
                 </Box>
               ) : (
                 <TableContainer component={Paper} className="table-container">
@@ -643,7 +736,11 @@ const OfferBuilderPage: React.FC = () => {
       >
         <DialogTitle className="value-rules-dialog-title">
           <Typography variant="h6">Value & Rules</Typography>
-          <IconButton aria-label="close" onClick={handleCloseValueRulesDialog} className="close-button">
+          <IconButton
+            aria-label="close"
+            onClick={handleCloseValueRulesDialog}
+            className="close-button"
+          >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -651,38 +748,50 @@ const OfferBuilderPage: React.FC = () => {
           {/* Left Panel: Navigation Buttons for Value & Rules Tabs */}
           <Box className="left-panel">
             <Button
-              className={`nav-button ${selectedValueRulesTab === 'planPricing' ? 'active' : ''}`}
-              onClick={() => handleValueRulesTabChange('planPricing')}
+              className={`nav-button ${
+                selectedValueRulesTab === "planPricing" ? "active" : ""
+              }`}
+              onClick={() => handleValueRulesTabChange("planPricing")}
             >
               Plan Pricing & AI Discount Configuration
             </Button>
             <Button
-              className={`nav-button ${selectedValueRulesTab === 'flatDiscount' ? 'active' : ''}`}
-              onClick={() => handleValueRulesTabChange('flatDiscount')}
+              className={`nav-button ${
+                selectedValueRulesTab === "flatDiscount" ? "active" : ""
+              }`}
+              onClick={() => handleValueRulesTabChange("flatDiscount")}
             >
               Flat % Discount
             </Button>
             <Button
-              className={`nav-button ${selectedValueRulesTab === 'walletPoints' ? 'active' : ''}`}
-              onClick={() => handleValueRulesTabChange('walletPoints')}
+              className={`nav-button ${
+                selectedValueRulesTab === "walletPoints" ? "active" : ""
+              }`}
+              onClick={() => handleValueRulesTabChange("walletPoints")}
             >
               Wallet Points
             </Button>
             <Button
-              className={`nav-button ${selectedValueRulesTab === 'vouchers' ? 'active' : ''}`}
-              onClick={() => handleValueRulesTabChange('vouchers')}
+              className={`nav-button ${
+                selectedValueRulesTab === "vouchers" ? "active" : ""
+              }`}
+              onClick={() => handleValueRulesTabChange("vouchers")}
             >
               Vouchers
             </Button>
             <Button
-              className={`nav-button ${selectedValueRulesTab === 'goodiesMerchandise' ? 'active' : ''}`}
-              onClick={() => handleValueRulesTabChange('goodiesMerchandise')}
+              className={`nav-button ${
+                selectedValueRulesTab === "goodiesMerchandise" ? "active" : ""
+              }`}
+              onClick={() => handleValueRulesTabChange("goodiesMerchandise")}
             >
               Goodies / Merchandise
             </Button>
             <Button
-              className={`nav-button ${selectedValueRulesTab === 'extension' ? 'active' : ''}`}
-              onClick={() => handleValueRulesTabChange('extension')}
+              className={`nav-button ${
+                selectedValueRulesTab === "extension" ? "active" : ""
+              }`}
+              onClick={() => handleValueRulesTabChange("extension")}
             >
               Extension
             </Button>
@@ -692,24 +801,18 @@ const OfferBuilderPage: React.FC = () => {
 
           {/* Right Panel: Content based on selected Value & Rules Tab */}
           <Box className="right-panel">
-            {selectedValueRulesTab === 'planPricing' && (
-              <PlanPricing />
-            )}
-            {selectedValueRulesTab === 'flatDiscount' && (
+            {selectedValueRulesTab === "planPricing" && <PlanPricing />}
+            {selectedValueRulesTab === "flatDiscount" && (
               <FlatDiscountSection />
             )}
-            {selectedValueRulesTab === 'walletPoints' && (
+            {selectedValueRulesTab === "walletPoints" && (
               <WalletPointsSection />
             )}
-            {selectedValueRulesTab === 'vouchers' && (
-              <VoucherSection />
-            )}
-            {selectedValueRulesTab === 'goodiesMerchandise' && (
+            {selectedValueRulesTab === "vouchers" && <VoucherSection />}
+            {selectedValueRulesTab === "goodiesMerchandise" && (
               <GoodiesSection />
             )}
-            {selectedValueRulesTab === 'extension' && (
-              <ExtensionSection />
-            )}
+            {selectedValueRulesTab === "extension" && <ExtensionSection />}
           </Box>
         </DialogContent>
       </Dialog>

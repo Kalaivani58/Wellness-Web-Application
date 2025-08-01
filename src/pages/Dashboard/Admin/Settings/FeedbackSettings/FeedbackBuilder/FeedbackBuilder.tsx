@@ -104,7 +104,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
             if (branchId) {
                 Promise.all([
                     apiGet(API.get_service_types_with_categories_api(branchId)),
-                    apiGet(API.get_service_types_api(branchId))
+                    apiGet(API.get_service_types_api(branchId, "feedback"))
                 ]).then(([categoriesResponse, statusesResponse]) => {
                     if (categoriesResponse.status.code === 1000 && Array.isArray(categoriesResponse.data) &&
                         statusesResponse.status.code === 1000 && Array.isArray(statusesResponse.data)) {

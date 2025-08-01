@@ -16,7 +16,6 @@ import "./Feedback.scss";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-import { Currency } from "lucide-react";
 
 interface Branch {
   branch_id: number;
