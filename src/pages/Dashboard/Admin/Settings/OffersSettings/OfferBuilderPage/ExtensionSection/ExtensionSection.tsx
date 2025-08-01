@@ -25,54 +25,50 @@ const ExtensionSection: React.FC = () => {
   const [endDate, setEndDate] = useState<Date | null>(null);
 
   return (
-    <>
+    <Box className="extension-section">
       <Paper elevation={2} className="extension-card">
-        <Box className="extension-section">
-          <Box className="section-block">
-            <Typography className="section-title">Plan Basics</Typography>
+        <Box className="section-block">
+          <Typography className="section-title">Plan Basics</Typography>
 
-            <Box className="field-row">
-              <Typography className="field-label">Plan Name</Typography>
-              <TextField
-                size="small"
-                variant="outlined"
-                value="6 Months"
-                InputProps={{ readOnly: true }}
-                className="compact-input"
-              />
-            </Box>
-
-            <Box className="field-row">
-              <Typography className="field-label">Extension Duration</Typography>
-              <Select
-                size="small"
-                value={extensionDuration}
-                onChange={(e) => setExtensionDuration(Number(e.target.value))}
-                className="compact-input"
-              >
-                <MenuItem value={1}>1 month</MenuItem>
-                <MenuItem value={2}>2 months</MenuItem>
-                <MenuItem value={3}>3 months</MenuItem>
-              </Select>
-            </Box>
+          <Box className="field-row">
+            <Typography className="field-label">Plan Name</Typography>
+            <TextField
+              size="small"
+              variant="outlined"
+              value="6 Months"
+              InputProps={{ readOnly: true }}
+              className="compact-input"
+            />
           </Box>
 
-          <Box className="extension-next-btn">
-            <Button className="next-button" onClick={() => setShowLifespanDialog(true)}>
-              Next →
-            </Button>
+          <Box className="field-row">
+            <Typography className="field-label">Extension Duration</Typography>
+            <Select
+              size="small"
+              value={extensionDuration}
+              onChange={(e) => setExtensionDuration(Number(e.target.value))}
+              className="compact-input"
+            >
+              <MenuItem value={1}>1 month</MenuItem>
+              <MenuItem value={2}>2 months</MenuItem>
+              <MenuItem value={3}>3 months</MenuItem>
+            </Select>
           </Box>
+        </Box>
+
+        <Box className="extension-next-btn">
+          <Button className="next-button" onClick={() => setShowLifespanDialog(true)}>
+            Next →
+          </Button>
         </Box>
       </Paper>
 
- 
       <Dialog
         open={showLifespanDialog}
         onClose={() => setShowLifespanDialog(false)}
         fullWidth
         maxWidth="sm"
-     
-        PaperProps={{ className: 'offer-lifespan-dialog' }}
+        className="offer-lifespan-dialog"
       >
         <Box className="offer-lifespan-card">
           <Box className="card-header">
@@ -116,7 +112,7 @@ const ExtensionSection: React.FC = () => {
           </Box>
         </Box>
       </Dialog>
-    </>
+    </Box>
   );
 };
 
