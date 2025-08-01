@@ -126,21 +126,21 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
     "error" | "warning" | "info" | "success"
   >("error");
 
-  // State to store the offer type selected when generating the offer
+
   const [selectedOfferType, setSelectedOfferType] = useState("");
 
-  // Edit offer name states
+
   const [isEditingOfferName, setIsEditingOfferName] = useState(false);
   const [editedOfferName, setEditedOfferName] = useState("");
 
-  // Edit offer code states
+
   const [isEditingOfferCode, setIsEditingOfferCode] = useState(false);
   const [editedOfferCode, setEditedOfferCode] = useState("");
 
-  // Mapping from API offer_type to dialog tab names
+ 
   const offerTypeTabMapping = useMemo(() => {
     return {
-      discount_percent: "planPricing", // Assuming % discount maps to plan pricing for now
+      discount_percent: "planPricing",
       discount_flat: "flatDiscount",
       voucher: "vouchers",
       wallet_points: "walletPoints",
@@ -224,7 +224,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
 
   const fetchTargetAudienceOptions = useCallback(async () => {
     if (targetAudienceOptionsFetched) {
-      return; // Data already fetched, no need to call API again
+      return; 
     }
     setLoadingTargetAudienceOptions(true);
     try {
@@ -278,19 +278,19 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
       })
       .catch((error) => {
         console.error("Failed to fetch offers:", error);
-        setOffers([]); // Clear offers on network error
+        setOffers([]); 
       })
       .finally(() => {
-        setLoadingOffers(false); // Always set loading to false after attempt
+        setLoadingOffers(false); 
       });
-  }, [branchId, searchTerm, serviceTypeFilter, dateFilter, offerUsedFilter]); // Dependencies for re-fetching offers
+  }, [branchId, searchTerm, serviceTypeFilter, dateFilter, offerUsedFilter]); 
 
   const uniqueOfferCodes = useMemo(() => {
     return Array.from(new Set(offers.map((offer) => offer.offerCode)));
-  }, [offers]); // Re-calculate only when 'offers' changes
+  }, [offers]); 
 
   const sortedOffers = useMemo(() => {
-    let currentOffers = [...offers]; // Create a shallow copy to avoid direct state mutation
+    let currentOffers = [...offers]; 
     if (sortFilter === "offerNameAsc") {
       currentOffers.sort((a, b) => a.offerName.localeCompare(b.offerName));
     } else if (sortFilter === "offerNameDesc") {
@@ -314,10 +314,10 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
             code: data.data.code,
             name: data.data.name,
           });
-          // Set initial editable values
+
           setEditedOfferCode(data.data.code);
           setEditedOfferName(data.data.name);
-          // Set the selected offer type to be used for the dialog
+  
           setSelectedOfferType(offerData.offer_type);
         } else {
           setIsOfferGenerated(false);
@@ -333,7 +333,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
       });
   };
 
-  // Edit offer name and code functions
   const handleEditOfferDetails = () => {
     if (generatedOffer) {
       setIsEditingOfferName(true);
@@ -358,7 +357,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
   const handleCancelEditOfferDetails = () => {
     setIsEditingOfferName(false);
     setIsEditingOfferCode(false);
-    // Reset to the last saved generated offer details
+
     if (generatedOffer) {
       setEditedOfferName(generatedOffer.name);
       setEditedOfferCode(generatedOffer.code);
@@ -403,15 +402,15 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
       />
       <Card className="offer-builder-main-card">
         <CardContent>
-          {/* Offer Builder Section Title */}
+       
           <Typography variant="h5" className="offer-builder-title">
             Offer Builder
           </Typography>
 
-          {/* Top Section: Offer Creation Inputs */}
+        
           <Box className="input-section-flex">
             <Box className="input-row-flex">
-              {/* Select Service Dropdown (Top Section) */}
+            
               <FormControl
                 variant="outlined"
                 className="offer-dropdown input-flex-item"
@@ -422,8 +421,8 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                   onChange={(e) => setService(e.target.value)}
                   label="Select Service"
                   IconComponent={KeyboardArrowDownIcon}
-                  onOpen={fetchServiceOptions} // Fetch service types when dropdown is opened
-                  disabled={loadingServiceOptions} // Disable while loading
+                  onOpen={fetchServiceOptions} 
+                  disabled={loadingServiceOptions} 
                 >
                   <MenuItem value="">
                     <em>None</em>
@@ -433,7 +432,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                       <CircularProgress size={20} /> Loading...
                     </MenuItem>
                   ) : (
-                    // Render fetched service types
+           
                     serviceOptions.map((option) => (
                       <MenuItem key={option.id} value={String(option.id)}>
                         {option.name}
@@ -443,7 +442,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                 </Select>
               </FormControl>
 
-              {/* Offer Type Dropdown (Top Section) */}
+        
               <FormControl
                 variant="outlined"
                 className="offer-dropdown input-flex-item"
@@ -497,7 +496,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                       <CircularProgress size={20} /> Loading...
                     </MenuItem>
                   ) : (
-                    // Render fetched target audiences
+                 
                     targetAudienceOptions.map((option) => (
                       <MenuItem key={option.id} value={String(option.id)}>
                         {option.name}
@@ -507,7 +506,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                 </Select>
               </FormControl>
 
-              {/* Offer Purpose Text Field and Generate Offer Button */}
+            
               <Box className="offer-purpose-and-button-group input-flex-item">
                 <TextField
                   label="Offer Purpose"
@@ -526,7 +525,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                   onClick={() =>
                     handleGenerateOffer({
                       service_type: "",
-                      offer_type: "discount", // Using a hardcoded type for demonstration
+                      offer_type: "discount",
                       target_audience: "all-leads-1m",
                       purpose: "promotion",
                     })
@@ -538,7 +537,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
             </Box>
           </Box>
 
-          {/* Offer Table Section (Static Example Row) */}
           <Box className="offer-table-container">
             <TableContainer
               component={Paper}
@@ -643,7 +641,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                       </TableCell>
                       <TableCell>
                         <Box className="discount-chip">Extension</Box>{" "}
-                        {/* You can pass type separately if needed */}
+               
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -657,14 +655,13 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
               </Table>
             </TableContainer>
 
-            {/* Bottom Action Buttons */}
             <Box className="bottom-actions">
               <Button
                 variant="contained"
                 className="styled-button"
                 startIcon={<AddIcon />}
                 onClick={handleOpenValueRulesDialog}
-                disabled={!isOfferGenerated} // Disable until an offer is generated
+                disabled={!isOfferGenerated} 
               >
                 Value & Rules
               </Button>
@@ -679,10 +676,9 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
             </Box>
           </Box>
 
-          {/* Offer Utilization Data Section */}
           <Box className="offer-utilization-data">
             <Box className="content-card">
-              {/* Filters Row for Offer Utilization Data */}
+            
               <Box className="filters-row">
                 <Box className="search-input-wrapper">
                   <TextField
@@ -696,7 +692,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                 </Box>
 
                 <Box className="dropdown-group">
-                  {/* Sort Filter Dropdown */}
+       
                   <FormControl size="small" className="filter-dropdown">
                     <Select
                       value={sortFilter}
@@ -721,7 +717,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                     </Select>
                   </FormControl>
 
-                  {/* Date Picker Filter */}
+        
                   <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
                       value={dateFilter}
@@ -746,7 +742,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                     />
                   </LocalizationProvider>
 
-                  {/* Service Type Filter Dropdown (Bottom Section) */}
                   <FormControl size="small" className="filter-dropdown">
                     <Select
                       value={serviceTypeFilter}
@@ -756,7 +751,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                         <Box display="flex" alignItems="center" gap={0.5}>
                           <CategoryIcon fontSize="small" />
                           <Typography variant="body2" color="textSecondary">
-                            {/* Display selected service name or "Service Type" */}
+                 
                             {serviceTypeFilter
                               ? serviceOptions.find(
                                   (s) => String(s.id) === serviceTypeFilter
@@ -765,7 +760,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                           </Typography>
                         </Box>
                       )}
-                      onOpen={fetchServiceOptions} // Fetch service types when dropdown is opened
+                      onOpen={fetchServiceOptions} 
                       disabled={loadingServiceOptions}
                     >
                       <MenuItem value="">
@@ -776,7 +771,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                           <CircularProgress size={20} /> Loading...
                         </MenuItem>
                       ) : (
-                        // Render fetched service types
+                    
                         serviceOptions.map((option) => (
                           <MenuItem key={option.id} value={String(option.id)}>
                             {option.name}
@@ -786,7 +781,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                     </Select>
                   </FormControl>
 
-                  {/* Offer Used Filter Dropdown (Dynamically populated from fetched offers) */}
+              
                   <FormControl size="small" className="filter-dropdown">
                     <Select
                       value={offerUsedFilter}
@@ -804,7 +799,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                       <MenuItem value="">
                         <em>All Offers</em>
                       </MenuItem>
-                      {/* Dynamically populate with unique offer codes from fetched data */}
+              
                       {uniqueOfferCodes.map((code) => (
                         <MenuItem key={code} value={code}>
                           {code}
@@ -815,11 +810,10 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                 </Box>
               </Box>
 
-              {/* Offer Utilization Data Table */}
               {loadingOffers ? (
                 <Box display="flex" justifyContent="center" p={4}>
                   <CircularProgress />{" "}
-                  {/* Show loading spinner while fetching offers */}
+            
                 </Box>
               ) : (
                 <TableContainer component={Paper} className="table-container">
@@ -840,7 +834,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {/* Map over the sorted and filtered offers to render table rows */}
+          
                       {sortedOffers.map((offer) => (
                         <TableRow key={offer.id}>
                           <TableCell>{offer.service || "-"}</TableCell>
@@ -949,7 +943,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
 
           <Box className="panel-divider" />
 
-          {/* Right Panel: Content based on selected Value & Rules Tab */}
+   
           <Box className="right-panel">
             {selectedValueRulesTab === "planPricing" && <PlanPricing />}
             {selectedValueRulesTab === "flatDiscount" && (

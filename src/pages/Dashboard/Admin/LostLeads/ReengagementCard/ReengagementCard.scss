@@ -177,13 +177,13 @@
       position: absolute;
       top: 0;
       bottom: 0.8rem;
-      width: 2px;
+      width: 0.125rem;
       background: repeating-linear-gradient(
         to bottom,
-        #999 0px,
-        #999 3px,
-        transparent 3px,
-        transparent 6px
+        #999 0,
+        #999 0.188rem,
+        transparent 0.188rem,
+        transparent 0.375rem
       );
       z-index: 10;
       pointer-events: none;
@@ -245,8 +245,8 @@
     height: 4.5rem;
     border-radius: 0.75rem; 
     background: #f5f5f5;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 0.063rem solid #e0e0e0;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
     
     @include flexBox($align-items: center, $justify-content: center);
     

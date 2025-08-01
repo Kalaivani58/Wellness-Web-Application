@@ -248,7 +248,7 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
               <AccessTime fontSize="small" />
             </InputAdornment>
           ),
-          endAdornment: params.InputProps?.endAdornment, // Retain default adornment (calendar icon)
+          endAdornment: params.InputProps?.endAdornment, 
         }}
       />
     )}

@@ -42,7 +42,7 @@ const GoodiesSection: React.FC = () => {
 
   return (
     <Box className="goodies-section">
-      {/* Table */}
+ 
       <Box className="goodies-table-container">
         <table className="goodies-table">
           <thead>
@@ -71,13 +71,13 @@ const GoodiesSection: React.FC = () => {
         </table>
       </Box>
 
-      {/* Footer Buttons */}
+    
       <Box className="button-group">
         <Button className="add-button" onClick={() => setShowGoodieDialog(true)}>Add +</Button>
         <Button className="next-button" onClick={() => setShowDateDialog(true)}>Next →</Button>
       </Box>
 
-      {/* Add Goodie Dialog - Updated to match image */}
+  
       <Dialog 
         open={showGoodieDialog} 
         onClose={() => setShowGoodieDialog(false)} 

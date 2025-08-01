@@ -87,7 +87,7 @@ const VoucherSection: React.FC = () => {
         </button>
       </Box>
 
-      {/* Offer Lifespan Dialog */}
+
       <Dialog
         open={openDialog}
         onClose={() => setOpenDialog(false)}

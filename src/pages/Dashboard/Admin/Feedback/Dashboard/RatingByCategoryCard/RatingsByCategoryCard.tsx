@@ -89,65 +89,6 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
     []
   );
 
-  // const fetchRatingsData = useCallback(() => {
-  //   if (!branchId || !selectedServiceId) {
-  //     setRatingsData([]);
-  //     return;
-  //   }
-
-  //   setLoading(true);
-  //   const params = new URLSearchParams({
-  //     branchId: branchId.toString(),
-  //     month: currentMonth.toString(),
-  //   });
-
-  //   apiGet(`${API.GET_CATEGORY_WISE_RATINGS_API}?${params}`)
-  //     .then((response) => {
-  //       if (response.success && Array.isArray(response.data)) {
-  //         if (response.data.length === 0) {
-  //           const selectedService = serviceTypes.find(
-  //             (s) => s.id === selectedServiceId
-  //           );
-  //           const fallback =
-  //             selectedService?.categories.map((c) => ({
-  //               name: c.name,
-  //               Service: 0,
-  //               Employee: 0,
-  //               Sentiment: 0,
-  //             })) || [];
-  //           setRatingsData(fallback);
-  //           return;
-  //         }
-  //         const formattedData = response.data.map((item: any) => ({
-  //           name:
-  //             categoryIdToNameMap.get(item.serviceCategoryId) ||
-  //             `Category ${item.serviceCategoryId}`,
-  //           Service: item.Service || 0,
-  //           Employee: item.Employee || 0,
-  //           Sentiment: item.Sentiment || 0,
-  //         }));
-  //         setRatingsData(formattedData);
-  //       } else {
-  //         setRatingsData([]);
-  //       }
-  //     })
-  //     .catch(() => {
-  //       showAlert("Failed to fetch ratings by category", "error");
-  //       setRatingsData([]);
-  //     })
-  //     .finally(() => {
-  //       setLoading(false);
-  //       if (refreshData) setRefreshData(false);
-  //     });
-  // }, [
-  //   branchId,
-  //   selectedServiceId,
-  //   refreshData,
-  //   showAlert,
-  //   setRefreshData,
-  //   categoryIdToNameMap,
-  //   serviceTypes,
-  // ]);
 
   const fetchRatingsData = useCallback(() => {
     if (!branchId) {

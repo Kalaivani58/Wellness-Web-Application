@@ -59,7 +59,7 @@ body {
       justify-content: space-between;
       gap: 1rem;
       width: 100%;
-      height: 230px;
+      height: 14.375rem;
       margin-bottom: 1rem;
 
       & > * {
@@ -73,7 +73,7 @@ body {
       justify-content: space-between;
       gap: 1rem;
       width: 100%;
-      height: 450px;
+      height: 28.125rem;
       margin-bottom: 2rem;
 
       & > *:first-of-type {
@@ -92,7 +92,7 @@ body {
     background-color: #fff;
     padding: 1rem;
     border-radius: 1rem;
-    box-shadow: 2px 2px 6px rgb(141, 141, 141);
+    box-shadow: 0.125rem 0.125rem 0.375rem rgb(141, 141, 141);
 
     .filter-container {
       @include flexBox(
@@ -148,7 +148,7 @@ body {
       &::after {
         content: "";
         display: block;
-        height: 14px;
+        height: 0.875rem;
       }
 
       table {
@@ -193,7 +193,7 @@ body {
             background-color: #e0ffe0;
             color: green;
             border-radius: 50%;
-            padding: 5px;
+            padding: 0.313rem;
             z-index: 5;
 
             .contact-icon {
@@ -209,8 +209,8 @@ body {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 60px;
-            height: 60px;
+            width: 3.75rem;
+            height: 3.75rem;
             border-radius: 50%;
             transform: translate(-50%, -50%);
             align-items: center;
@@ -221,8 +221,8 @@ body {
               position: absolute;
               background-color: white;
               color: #1976d2;
-              width: 25px;
-              height: 25px;
+              width: 1.563rem;
+              height: 1.563rem;
               z-index: 9999;
             }
 
@@ -263,13 +263,13 @@ body {
           display: flex;
           align-items: center;
           justify-content: center;
-          height: 50px;
+          height: 3.125rem;
         }
 
         .progress-line {
           position: absolute;
           top: 50%;
-          height: 2px;
+          height: 0.125rem;
           background-color: lightgray;
           z-index: 1;
           transform: translateY(-50%);
@@ -286,9 +286,9 @@ body {
         }
 
         .progress-dot-outer {
-          width: 16px;
-          height: 16px;
-          border: 2px solid lightgray;
+          width: 1rem;
+          height: 1rem;
+          border: 0.125rem solid lightgray;
           border-radius: 50%;
           background-color: white;
           position: relative;
@@ -303,8 +303,8 @@ body {
         }
 
         .progress-dot-inner {
-          width: 8px;
-          height: 8px;
+          width: 0.5rem;
+          height:0.5rem;
           background-color: #2196f3;
           border-radius: 50%;
         }
@@ -320,7 +320,7 @@ body {
       @include flexBox($align-items: center, $justify-content: center);
       padding: 2.45rem 0;
       z-index: 5;
-      margin-top: 20px;
+      margin-top: 1.25rem;
     }
   }
 }

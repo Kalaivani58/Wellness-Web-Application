@@ -5,7 +5,7 @@ import {
   Paper,
   IconButton,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert"; // ✅ 3 dots icon
+import MoreVertIcon from "@mui/icons-material/MoreVert"; 
 import booking from "../../../../../../../src/assets/media/gif/booking.gif";
 import "./CardBookingOffersCard.scss";
 
@@ -100,7 +100,7 @@ const CardBookingOffersCard: React.FC = () => {
         <Typography className="card-title">
           Class Booking Offers
         </Typography>
-        {/* ✅ Added 3 dots menu here */}
+ 
         <IconButton className="header-menu-button" size="small">
           <MoreVertIcon fontSize="small" />
         </IconButton>

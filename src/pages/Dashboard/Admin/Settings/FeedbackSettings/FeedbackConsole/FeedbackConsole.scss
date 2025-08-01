@@ -7,7 +7,7 @@
   margin-top: 2rem;
   background-color: #fff !important;
   border-radius: 0.5rem !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
   margin-bottom: 3rem;
   position: relative;
   .console-header {
@@ -21,11 +21,11 @@
     .header-actions {
       @include flexBox($align-items: center, $gap: 1rem);
       .search-icon {
-        width: 30px;
-        height: 30px;
+        width: 1.875rem;
+        height: 1.875rem;
       }
       .date-filter {
-        width: 190px;
+        width: 11.875rem;
         .MuiOutlinedInput-root {
           background-color: #ffffff;
         }
@@ -44,7 +44,7 @@
 
   .service-type-filter {
     margin-bottom: 1.5rem;
-    min-width: 200px;
+    min-width: 12.5rem;
     .MuiOutlinedInput-root {
       background-color: #fff;
     }
@@ -61,15 +61,15 @@
     padding-bottom: 1.5rem;
 
     &::-webkit-scrollbar {
-      height: 8px;
+      height: 0.5rem;
     }
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
-      border-radius: 10px;
+      border-radius: 0.625rem;
     }
     &::-webkit-scrollbar-thumb {
       background: #ccc;
-      border-radius: 10px;
+      border-radius: 0.625rem;
     }
     &::-webkit-scrollbar-thumb:hover {
       cursor: pointer;
@@ -78,7 +78,7 @@
   }
 
   .feedback-grid-item {
-    min-width: 350px;
+    min-width: 21.875rem;
   }
   .build-feedback-fab {
     position: absolute !important;

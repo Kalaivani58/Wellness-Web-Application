@@ -118,7 +118,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
   const [selectedServiceType, setSelectedServiceType] = useState("");
   const [offers, setOffers] = useState<OfferCardProps[]>([]);
 
-  // Fetch service types
+
   useEffect(() => {
     apiGet(API.get_service_types_api(branchId, "offer"))
       .then((res) => {
@@ -129,7 +129,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
       .catch(() => setServiceTypes([]));
   }, [branchId]);
 
-  // Fetch offers based on filters
+
   const fetchOffers = () => {
     const queryParams = new URLSearchParams();
     queryParams.append("branchId", String(branchId));
@@ -152,7 +152,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
     fetchOffers();
   }, [searchTerm, selectedServiceType, dateFilter]);
 
-  // Inject mock data (override any fetched data)
+
   useEffect(() => {
     const mockOffers: OfferCardProps[] = [
       {
@@ -258,7 +258,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
               />
             </Box>
 
-            {/* Date Picker */}
+           
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DatePicker
                 value={dateFilter}
@@ -285,7 +285,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
           </Box>
         </Box>
 
-        {/* Service Type Filter */}
+    
         <Box className="service-type-filter">
           <FormControl
             variant="outlined"
@@ -313,7 +313,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
           </FormControl>
         </Box>
 
-        {/* Offer Cards */}
+ 
         <Box className="offer-cards-grid">
           <Box className="scroll-container">
             {offers.map((offer, index) => (

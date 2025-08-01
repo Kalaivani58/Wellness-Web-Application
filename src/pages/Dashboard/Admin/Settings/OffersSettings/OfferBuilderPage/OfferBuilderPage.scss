@@ -5,21 +5,21 @@
   flex-direction: column;
   @include flexBox($justify-content: center);
   align-items: center;
-  padding: 40px 20px;
+  padding: 2.5rem 1.25rem;
   background-color: #f8f9fb;
   overflow-x: hidden;
 
   .offer-builder-main-card {
     width: 95%;
-    max-width: 1350px;
+    max-width: 84.375rem;
     background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
-    padding: 25px 30px;
+    border-radius: 0.75rem;
+    box-shadow: 0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    padding: 1.5625rem 1.875rem;
     @include flexBox($direction: column);
-    gap: 30px;
+    gap: 1.875rem;
 
-    /* New class to blur value fields */
+    
     &.blur-values-mode {
       .offer-text-field,
       .offer-code-cell,
@@ -29,8 +29,8 @@
       .final-range-field,
       .discount-slider,
       .offer-table-container {
-        filter: blur(3px);
-        pointer-events: none; /* Disables interaction */
+        filter: blur(0.1875rem);
+        pointer-events: none;
       }
 
       .offer-dropdown,
@@ -40,7 +40,7 @@
       }
 
       .custom-table-body .MuiTableCell-root {
-        filter: blur(3px);
+        filter: blur(0.1875rem);
         pointer-events: none;
       }
     }
@@ -49,25 +49,25 @@
       font-size: 1.6rem;
       font-weight: 600;
       color: #2d3748;
-      margin-bottom: 40px;
+      margin-bottom: 2.5rem;
     }
 
     .input-section-flex {
       @include flexBox($direction: column);
-      gap: 16px;
+      gap: 1rem;
 
       .input-row-flex {
         display: flex;
         flex-wrap: wrap;
-        gap: 16px;
+        gap: 1rem;
         width: 100%;
 
         .offer-dropdown {
           flex: 1;
-          min-width: 200px;
+          min-width: 12.5rem;
 
           .MuiOutlinedInput-root {
-            border-radius: 8px;
+            border-radius: 0.5rem;
             background-color: #fafafa;
 
             .MuiOutlinedInput-notchedOutline {
@@ -80,7 +80,7 @@
 
             &.Mui-focused .MuiOutlinedInput-notchedOutline {
               border-color: #2eb088;
-              border-width: 2px;
+              border-width: 0.125rem;
             }
           }
         }
@@ -88,14 +88,14 @@
         .offer-purpose-and-button-group {
           display: flex;
           flex: 1;
-          gap: 10px;
+          gap: 0.625rem;
           flex-wrap: wrap;
 
           .offer-text-field {
             flex: 1;
 
             .MuiOutlinedInput-root {
-              border-radius: 8px;
+              border-radius: 0.5rem;
             }
           }
 
@@ -104,8 +104,8 @@
             color: #fff;
             text-transform: none;
             font-weight: 500;
-            border-radius: 8px;
-            padding: 8px 16px;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
 
             &:hover {
               background-color: #239b74;
@@ -113,7 +113,7 @@
 
             &:disabled {
               opacity: 0.6;
-              filter: blur(0.5px);
+              filter: blur(0.03125rem);
               cursor: not-allowed;
               background-color: #a7d7c5;
             }
@@ -123,15 +123,15 @@
     }
 
     .offer-table-container {
-      padding: 1px;
-      padding-top: 10px;
+      padding: 0.0625rem;
+      padding-top: 0.625rem;
       background-color: #fff;
     }
 
     .custom-table-container {
-      border-radius: 8px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border-radius: 0.5rem;
+      box-shadow: 0 0.25rem 0.375rem -0.0625rem rgba(0, 0, 0, 0.1),
+        0 0.125rem 0.25rem -0.0625rem rgba(0, 0, 0, 0.06);
       overflow: hidden;
     }
 
@@ -152,13 +152,13 @@
 
       .MuiTableCell-root {
         color: #4a5568;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 0.0625rem solid #e2e8f0;
         vertical-align: middle;
       }
     }
 
     .drag-handle-cell {
-      width: 40px;
+      width: 2.5rem;
     }
 
     .drag-handle-icon {
@@ -172,9 +172,9 @@
 
     .discount-chip {
       display: inline-block;
-      padding: 4px 12px;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
+      padding: 0.25rem 0.75rem;
+      border: 0.0625rem solid #e2e8f0;
+      border-radius: 1rem;
       background-color: #fff;
       font-size: 0.875rem;
       font-weight: 500;
@@ -185,7 +185,7 @@
     }
 
     .bottom-actions {
-      margin-top: 24px;
+      margin-top: 1.5rem;
       display: flex;
       justify-content: space-between;
 
@@ -193,8 +193,8 @@
     }
 
     .styled-button {
-      border-radius: 8px;
-      padding: 10px 20px;
+      border-radius: 0.5rem;
+      padding: 0.625rem 1.25rem;
       font-weight: 600;
       box-shadow: none;
       background-color: #2eb088;
@@ -206,7 +206,7 @@
 
       &:disabled {
         opacity: 0.6;
-        filter: blur(0.5px);
+        filter: blur(0.03125rem);
         cursor: not-allowed;
         background-color: #a7d7c5;
       }
@@ -215,17 +215,17 @@
     .offer-utilization-data {
       .content-card {
         background-color: #ffffff;
-        border-radius: 12px;
-        box-shadow: 1px 2px 3px 2px rgb(226, 227, 227);
-        padding: 20px;
+        border-radius: 0.75rem;
+        box-shadow: 0.0625rem 0.125rem 0.1875rem 0.125rem rgb(226, 227, 227);
+        padding: 1.25rem;
         @include flexBox($direction: column);
-        margin-top: 30px;
+        margin-top: 1.875rem;
       }
 
       .filters-row {
         flex-wrap: wrap;
         @include flexBox($align-items: center, $justify-content: space-between);
-        gap: 16px;
+        gap: 1rem;
         width: 100%;
 
         .search-input-wrapper {
@@ -236,7 +236,7 @@
             flex: 1;
 
             .MuiOutlinedInput-root {
-              border-radius: 6px;
+              border-radius: 0.375rem;
               background-color: #fafafa;
 
               &:hover .MuiOutlinedInput-notchedOutline {
@@ -245,7 +245,7 @@
 
               &.Mui-focused .MuiOutlinedInput-notchedOutline {
                 border-color: #2eb088;
-                border-width: 2px;
+                border-width: 0.125rem;
               }
             }
           }
@@ -254,16 +254,16 @@
         .dropdown-group {
           display: flex;
           flex-wrap: wrap;
-          gap: 12px;
+          gap: 0.75rem;
 
           .filter-dropdown {
-            min-width: 100px;
-            max-width: 90%; // Adjust as needed for responsiveness
+            min-width: 6.25rem;
+            max-width: 90%;
 
             .MuiSelect-select {
               @include flexBox($align-items: center);
-              gap: 2px;
-              font-size: 0.5rem; // This might be too small, consider adjusting
+              gap: 0.125rem;
+              font-size: 0.5rem;
               white-space: nowrap;
             }
           }
@@ -271,25 +271,25 @@
       }
 
       .table-container {
-        overflow-x: hidden; // Prevents horizontal scrollbar on the container itself
-        max-width: 100%; // Ensures it doesn't overflow its parent
+        overflow-x: hidden; 
+        max-width: 100%; 
 
         table {
           width: 100%;
-          min-width: 100%; // Ensures table takes full width even if content is small
-          padding-left: 10px; // This might push content, consider if needed
+          min-width: 100%;
+          padding-left: 0.625rem; 
 
           th,
           td {
             font-size: 0.75rem;
             text-align: center;
-            word-break: break-word; // Breaks words if they are too long
-            white-space: normal; // Allows text to wrap
-            padding: 6px 8px;
+            word-break: break-word; 
+            white-space: normal; 
+            padding: 0.375rem 0.5rem;
           }
 
           td {
-            word-wrap: break-word; // Ensures long words wrap inside cells
+            word-wrap: break-word;
           }
 
           .MuiChip-root {
@@ -311,10 +311,10 @@
               &::before {
                 content: "";
                 display: inline-block;
-                width: 8px;
-                height: 8px;
+                width: 0.5rem;
+                height: 0.5rem;
                 border-radius: 50%;
-                margin-right: 6px;
+                margin-right: 0.375rem;
                 flex-shrink: 0;
               }
             }
@@ -339,18 +339,18 @@
 
 .value-rules-dialog {
   .MuiPaper-root {
-    border-radius: 12px;
+    border-radius: 0.75rem;
     background-color: #f8f9fb;
-    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0rem 0.5rem 1.25rem rgba(0, 0, 0, 0.15);
   }
 
   .value-rules-dialog-title {
     @include flexBox($align-items: center, $justify-content: space-between);
-    padding: 16px 24px;
-    border-bottom: 1px solid #e0e0e0;
+    padding: 1rem 1.5rem;
+    border-bottom: 0.0625rem solid #e0e0e0;
     background-color: #ffffff;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
 
     .MuiTypography-root {
       font-weight: 600;
@@ -370,30 +370,30 @@
   .value-rules-dialog-content {
     display: flex;
     padding: 0;
-    gap: 16px;
+    gap: 1rem;
     background-color: #f8f9fb;
 
     .panel-divider {
-      width: 2px;
+      width: 0.125rem;
       background: linear-gradient(to bottom, transparent, #928585, transparent);
     }
 
     .left-panel {
-      flex: 0 0 300px;
+      flex: 0 0 18.75rem;
       background: #f8f9fb;
-      padding: 20px;
+      padding: 1.25rem;
 
       @include flexBox($direction: column);
-      gap: 10px;
+      gap: 0.625rem;
 
       .nav-button {
         justify-content: flex-start;
         text-transform: none;
         font-weight: 500;
-        border: 1px solid rgb(160, 178, 174);
+        border: 0.0625rem solid rgb(160, 178, 174);
         color: #555;
-        padding: 10px 15px;
-        border-radius: 8px;
+        padding: 0.625rem 0.9375rem;
+        border-radius: 0.5rem;
         font-size: 0.9rem;
         text-align: left;
 
@@ -414,7 +414,7 @@
       }
       .blur-disabled-button {
         opacity: 0.6;
-        filter: blur(0.5px);
+        filter: blur(0.03125rem);
         cursor: not-allowed;
         background-color: #a7d7c5;
       }
@@ -422,48 +422,48 @@
 
     .right-panel {
       flex: 1;
-      padding: 16px 16px 0;
-      margin-bottom: 10px;
+      padding: 1rem 1rem 0;
+      margin-bottom: 0.625rem;
       @include flexBox($direction: column);
-      gap: 20px;
+      gap: 1.25rem;
 
       .right-panel-card {
         background-color: rgb(229, 235, 234);
         border-radius: 1rem;
-        padding: 16px;
-        box-shadow: 0 2px 8px rgba(218, 9, 9, 0.05);
+        padding: 1rem;
+        box-shadow: 0 0.125rem 0.5rem rgba(218, 9, 9, 0.05);
         box-sizing: border-box;
 
         .section-title {
           font-weight: 600;
           font-size: 1rem;
-          margin-bottom: 16px;
+          margin-bottom: 1rem;
           color: #2d3748;
         }
 
         .plan-basics-grid {
           display: flex;
           flex-direction: column;
-          gap: 12px;
-          margin-bottom: 24px;
+          gap: 0.75rem;
+          margin-bottom: 1.5rem;
 
           .plan-basic-item {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 0.75rem;
 
             .plan-basic-label {
               font-size: 0.8rem;
               font-weight: 500;
-              min-width: 100px;
+              min-width: 6.25rem;
             }
 
             .plan-basic-value-field {
               flex: 1;
-              max-width: 240px;
+              max-width: 15rem;
 
               .MuiOutlinedInput-root {
-                border-radius: 6px;
+                border-radius: 0.375rem;
                 background-color: #fff;
 
                 .MuiOutlinedInput-notchedOutline {
@@ -476,7 +476,7 @@
 
                 .MuiInputBase-input {
                   font-size: 0.8rem;
-                  padding: 6px 10px;
+                  padding: 0.375rem 0.625rem;
                 }
               }
             }
@@ -486,42 +486,42 @@
         .discount-section {
           display: flex;
           flex-direction: column;
-          gap: 16px;
-          margin-top: 4px;
+          gap: 1rem;
+          margin-top: 0.25rem;
 
           .discount-item {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 0.75rem;
 
             .discount-label {
               font-size: 0.8rem;
               font-weight: 500;
-              min-width: 100px;
+              min-width: 6.25rem;
             }
 
             .slider-and-value-container {
               flex: 1;
-              min-width: 240px;
+              min-width: 15rem;
 
               .discount-slider {
                 width: 100%;
 
                 .MuiSlider-thumb {
                   background-color: #2196f3;
-                  border: 2px solid #fff;
-                  width: 14px;
-                  height: 14px;
+                  border: 0.125rem solid #fff;
+                  width: 0.875rem;
+                  height: 0.875rem;
                 }
 
                 .MuiSlider-track {
                   background-color: #2196f3;
-                  height: 5px;
+                  height: 0.3125rem;
                 }
 
                 .MuiSlider-rail {
                   background-color: #cfe6fd;
-                  height: 5px;
+                  height: 0.3125rem;
                 }
 
                 .MuiSlider-markLabel {
@@ -532,9 +532,9 @@
                   background-color: #2196f3;
                   font-size: 0.65rem;
                   color: white;
-                  padding: 2px 4px;
-                  border-radius: 4px;
-                  transform: translateY(-8px);
+                  padding: 0.125rem 0.25rem;
+                  border-radius: 0.25rem;
+                  transform: translateY(-0.5rem);
                 }
               }
             }
@@ -543,27 +543,27 @@
           .initial-offer-row {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 0.75rem;
 
             .initial-offer-label {
               font-size: 0.8rem;
               font-weight: 500;
-              min-width: 100px;
+              min-width: 6.25rem;
               color: #333;
             }
 
             .initial-offer-field {
               flex: 1;
-              max-width: 240px;
+              max-width: 15rem;
 
               .MuiOutlinedInput-root {
                 background-color: #fff;
-                border-radius: 6px;
+                border-radius: 0.375rem;
 
                 .MuiOutlinedInput-input {
                   font-size: 0.8rem;
                   font-weight: 600;
-                  padding: 6px;
+                  padding: 0.375rem;
                   color: #080b0f;
                 }
               }
@@ -574,8 +574,8 @@
           .final-range-values {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-left: 100px;
+            gap: 0.625rem;
+            margin-left: 6.25rem;
 
             .MuiCheckbox-root {
               color: #2196f3;
@@ -588,17 +588,17 @@
             }
 
             .final-range-field {
-              width: 100px;
+              width: 6.25rem;
 
               .MuiOutlinedInput-root {
-                border-radius: 6px;
+                border-radius: 0.375rem;
                 background-color: #fff;
 
                 .MuiOutlinedInput-input {
                   text-align: center;
                   font-size: 0.8rem;
                   font-weight: 600;
-                  padding: 6px;
+                  padding: 0.375rem;
                   color: #080b0f;
                 }
               }
@@ -611,11 +611,11 @@
                 background-color: #2eb088;
                 color: white;
                 font-weight: 600;
-                padding: 4px 10px;
-                border-radius: 6px;
+                padding: 0.25rem 0.625rem;
+                border-radius: 0.375rem;
                 font-size: 0.85rem;
                 text-transform: none;
-                margin-top: 35px;
+                margin-top: 2.1875rem;
 
                 &:hover {
                   background-color: #259f78;
@@ -631,23 +631,23 @@
 
 .offer-lifespan-card {
   background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+  border-radius: 0.75rem;
   overflow: hidden;
-  margin: 10px auto;
-  max-width: 510px;
+  margin: 0.625rem auto;
+  max-width: 31.875rem;
 
   .card-header {
     background: linear-gradient(135deg, #00b386, #00a374);
-    padding: 16px 20px;
+    padding: 1rem 1.25rem;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 600;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.2);
 
     .card-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 600;
       color: #fff;
     }
@@ -655,19 +655,19 @@
 
   .card-content {
     background-color: #fafafa;
-    padding: 20px;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
 
     .date-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 1rem;
 
       .date-label {
         flex: 1;
-        font-size: 14px;
+        font-size: 0.875rem;
         font-weight: 500;
         color: #333;
       }
@@ -676,18 +676,18 @@
 
   .save-button-container {
     background-color: #00b386;
-    padding: 14px 20px;
+    padding: 0.875rem 1.25rem;
     display: flex;
     justify-content: flex-end;
-    border-top: 1px solid #008f70;
+    border-top: 0.0625rem solid #008f70;
 
     .save-button {
       background-color: #ffffff;
       color: #00b386;
       font-weight: 600;
-      padding: 8px 20px;
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 0.5rem 1.25rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
       transition: background-color 0.3s ease;
 
       &:hover {

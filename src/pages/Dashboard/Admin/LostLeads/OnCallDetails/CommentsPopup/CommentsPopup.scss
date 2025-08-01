@@ -33,14 +33,14 @@
         gap: 1rem;
         background-color: #2ead841a;
         border-radius: 1rem;
-        box-shadow: 4px 4px 6px 1px #00000040;
+        box-shadow: 0.25rem 0.25rem 0.375rem 0.063rem #00000040;
         padding: 1rem;
       }
 
       .comment-field {
         background: white;
         border-radius: 1rem;
-        box-shadow: 1px 1px 4px 1px #00000040;
+        box-shadow: 0.063rem 0.063rem 0.25rem 0.063rem #00000040;
 
         .MuiOutlinedInput-root {
           fieldset {
@@ -62,12 +62,12 @@
         background-color: #2ead84;
         align-self: flex-end;
         margin-top: 1rem;
-        box-shadow: 1px 1px 4px 1px #b1b1b1;
+        box-shadow: 0.063rem 0.063rem 0.25rem 0.063rem #b1b1b1;
       }
 
       .vertical-divider {
         background: linear-gradient(to bottom, transparent, #ccc, transparent);
-        width: 2px;
+        width: 0.125rem;
         align-self: center;
         height: 20rem;
       }

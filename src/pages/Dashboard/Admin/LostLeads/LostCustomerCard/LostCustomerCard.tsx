@@ -218,7 +218,7 @@ const LostCustomerCard: React.FC<LostCustomerCardProps> = ({
   const data = prepareChartData();
 
   const [yMax, yTicks] = React.useMemo(() => {
-    // pick the right value field
+ 
     const vals = data.map((d) => (showPercentage ? d.percentValue : d.value));
     const rawMax = Math.max(0, ...vals);
     const maxBound = showPercentage ? 100 : Math.max(rawMax, 100);

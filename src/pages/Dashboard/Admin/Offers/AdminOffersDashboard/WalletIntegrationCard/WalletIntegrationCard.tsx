@@ -37,7 +37,7 @@ const WalletIntegrationCard: React.FC = () => {
       </Box>
 
       <Box className="card-body">
-        {/* Left Section */}
+ 
         <Box className="left-section">
           <Box className="metric-card full-width">
             <Typography className="metric-label">Total Offer Created</Typography>
