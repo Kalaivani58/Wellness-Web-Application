@@ -73,10 +73,12 @@
 .offer-lifespan-card {
   background-color: #ffffff ;
   border-radius: 16px ;
+
   overflow: hidden;
-  margin: 0 auto ;
+  margin: 0 auto  ;
+  margin-bottom: 50px;
   width: 90% ;
-  max-width: 450px ;
+  max-width: 500px ;
   min-height: 280px ;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) ;
   border: none ;
@@ -86,7 +88,8 @@
   margin-top: 50px ;
 
   .card-header {
-    background: #28a745 ;
+     background: rgb(46, 176, 136);
+    
     padding: 12px 20px ;
     color: #ffffff ;
     font-size: 16px ;
@@ -165,7 +168,7 @@
   margin-left: auto; 
 
   .save-button {
-    background-color: #28a745; // green
+      background: rgb(46, 176, 136);
     color: #ffffff;
     font-weight: 600;
     padding: 8px 20px;

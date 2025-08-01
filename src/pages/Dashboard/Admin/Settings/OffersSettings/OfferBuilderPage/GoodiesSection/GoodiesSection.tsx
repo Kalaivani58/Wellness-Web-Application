@@ -161,7 +161,7 @@ const GoodiesSection: React.FC = () => {
         </Box>
       </Dialog>
 
-      {/* Date Dialog */}
+
       <Dialog open={showDateDialog} onClose={() => setShowDateDialog(false)} fullWidth maxWidth="sm">
         <Box className="offer-lifespan-card">
           <Box className="card-header">

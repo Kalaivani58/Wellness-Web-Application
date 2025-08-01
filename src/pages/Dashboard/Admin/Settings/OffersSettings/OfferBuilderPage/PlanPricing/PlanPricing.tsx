@@ -171,10 +171,11 @@ const PlanPricing: React.FC = () => {
         <Box className="final-range-values">
           <TextField
             variant="outlined"
-            value={finalRangeMinPrice}
+            value={finalRangeMinPrice} 
             className="final-range-field"
             size="small"
-          />
+          /> 
+          <Typography className="to-label">-</Typography>
           <TextField
             variant="outlined"
             value={finalRangeMaxPrice}
@@ -195,7 +196,7 @@ const PlanPricing: React.FC = () => {
         </Box>
       </Box>
 
-      {/* Offer Lifespan Dialog */}
+ 
        <Dialog
                 open={showLifespanDialog}
                 onClose={() => setShowLifespanDialog(false)}

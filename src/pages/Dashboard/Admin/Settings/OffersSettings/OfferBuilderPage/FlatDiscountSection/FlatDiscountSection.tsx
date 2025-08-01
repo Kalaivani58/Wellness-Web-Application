@@ -26,7 +26,7 @@ const FlatDiscountSection: React.FC = () => {
   const [actualPrice] = useState('₹24,000');
   const [customerPays] = useState('₹21,600');
   const [discountPercent, setDiscountPercent] = useState(20);
-  const [priceReduction, setPriceReduction] = useState(-10);
+  const [priceReduction, setPriceReduction] = useState(0);
 
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
@@ -53,18 +53,15 @@ const FlatDiscountSection: React.FC = () => {
     { value: -20, label: '-20' },
     { value: -10, label: '-10' },
     { value: 0, label: '0' },
-    { value: 10, label: '10' },
-    { value: 20, label: '20' },
-    { value: 30, label: '30' },
-    { value: 40, label: '40' },
-    { value: 50, label: '50' }
+    { value: 10, label: '+10' },
+    { value: 20, label: '+20' },
+    { value: 30, label: '+30' },
+    { value: 40, label: '+40' },
+    { value: 50, label: '+50' }
   ];
 
   return (
     <Box className="flat-discount-section">
-
-   
-      
 
       <FormControlLabel
         control={
@@ -141,6 +138,9 @@ const FlatDiscountSection: React.FC = () => {
             min={-50}
             max={50}
             className="blue-slider"
+            track={false}
+            valueLabelDisplay="on"
+            valueLabelFormat={(value) => value > 0 ? `+${value}` : `${value}`}
           />
         </Box>
       )}
@@ -191,8 +191,6 @@ const FlatDiscountSection: React.FC = () => {
             <Button onClick={() => setShowLifespanDialog(false)} variant="contained" className="save-button">Save</Button>
           </Box>
         </Box>
-
-        
       </Dialog>
     </Box>
   );

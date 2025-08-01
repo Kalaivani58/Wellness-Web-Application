@@ -19,6 +19,32 @@
     @include flexBox($direction: column);
     gap: 30px;
 
+    /* New class to blur value fields */
+    &.blur-values-mode {
+      .offer-text-field,
+      .offer-code-cell,
+      .discount-chip,
+      .plan-basic-value-field,
+      .initial-offer-field,
+      .final-range-field,
+      .discount-slider,
+      .offer-table-container {
+        filter: blur(3px);
+        pointer-events: none; /* Disables interaction */
+      }
+
+      .offer-dropdown,
+      .generate-offer-button {
+        filter: none;
+        pointer-events: auto;
+      }
+
+      .custom-table-body .MuiTableCell-root {
+        filter: blur(3px);
+        pointer-events: none;
+      }
+    }
+
     .offer-builder-title {
       font-size: 1.6rem;
       font-weight: 600;
@@ -176,6 +202,13 @@
 
       &:hover {
         box-shadow: none;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        filter: blur(0.5px);
+        cursor: not-allowed;
+        background-color: #a7d7c5;
       }
     }
 
@@ -350,7 +383,7 @@
       flex: 0 0 300px;
       background: #f8f9fb;
       padding: 20px;
-      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+
       @include flexBox($direction: column);
       gap: 10px;
 
@@ -358,6 +391,7 @@
         justify-content: flex-start;
         text-transform: none;
         font-weight: 500;
+        border: 1px solid rgb(160, 178, 174);
         color: #555;
         padding: 10px 15px;
         border-radius: 8px;
@@ -378,6 +412,12 @@
             background-color: #279a6c;
           }
         }
+      }
+      .blur-disabled-button {
+        opacity: 0.6;
+        filter: blur(0.5px);
+        cursor: not-allowed;
+        background-color: #a7d7c5;
       }
     }
 

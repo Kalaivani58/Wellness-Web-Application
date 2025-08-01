@@ -28,6 +28,8 @@ import {
 
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
+import CheckIcon from "@mui/icons-material/Check";
+import CloseIcon from "@mui/icons-material/Close";
 
 import AddIcon from "@mui/icons-material/Add";
 import SortIcon from "@mui/icons-material/Sort";
@@ -35,7 +37,6 @@ import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CategoryIcon from "@mui/icons-material/Category";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import CloseIcon from "@mui/icons-material/Close";
 import SendIcon from "@mui/icons-material/Send";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -120,6 +121,33 @@ const OfferBuilderPage: React.FC = () => {
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
+
+  // State to store the offer type selected when generating the offer
+  const [selectedOfferType, setSelectedOfferType] = useState("");
+
+  // Edit offer name states
+  const [isEditingOfferName, setIsEditingOfferName] = useState(false);
+  const [editedOfferName, setEditedOfferName] = useState("");
+
+  // Edit offer code states
+  const [isEditingOfferCode, setIsEditingOfferCode] = useState(false);
+  const [editedOfferCode, setEditedOfferCode] = useState("");
+
+  // Mapping from API offer_type to dialog tab names
+  const offerTypeTabMapping = useMemo(() => {
+    return {
+      discount_percent: "planPricing", // Assuming % discount maps to plan pricing for now
+      discount_flat: "flatDiscount",
+      voucher: "vouchers",
+      wallet_points: "walletPoints",
+      goodie: "goodiesMerchandise",
+      extension: "extension",
+    };
+  }, []);
+
+  const isPreSalesService = useMemo(() => {
+    return serviceOptions.find(option => String(option.id) === service)?.name.toLowerCase() === "pre sales";
+  }, [service, serviceOptions]);
 
   const showAlert = (
     message: string,
@@ -277,6 +305,11 @@ const OfferBuilderPage: React.FC = () => {
             code: data.data.code,
             name: data.data.name,
           });
+          // Set initial editable values
+          setEditedOfferCode(data.data.code);
+          setEditedOfferName(data.data.name);
+          // Set the selected offer type to be used for the dialog
+          setSelectedOfferType(offerData.offer_type);
         } else {
           setIsOfferGenerated(false);
           throw new Error(
@@ -289,6 +322,38 @@ const OfferBuilderPage: React.FC = () => {
         showAlert("Failed to generate offer. Please try again.", "error");
         setIsOfferGenerated(false);
       });
+  };
+
+  // Edit offer name and code functions
+  const handleEditOfferDetails = () => {
+    if (generatedOffer) {
+      setIsEditingOfferName(true);
+      setIsEditingOfferCode(true);
+      setEditedOfferName(generatedOffer.name);
+      setEditedOfferCode(generatedOffer.code);
+    }
+  };
+
+  const handleSaveOfferDetails = () => {
+    if (generatedOffer && editedOfferName.trim() && editedOfferCode.trim()) {
+      setGeneratedOffer({
+        code: editedOfferCode.trim(),
+        name: editedOfferName.trim(),
+      });
+      setIsEditingOfferName(false);
+      setIsEditingOfferCode(false);
+      showAlert("Offer details updated successfully", "success");
+    }
+  };
+
+  const handleCancelEditOfferDetails = () => {
+    setIsEditingOfferName(false);
+    setIsEditingOfferCode(false);
+    // Reset to the last saved generated offer details
+    if (generatedOffer) {
+      setEditedOfferName(generatedOffer.name);
+      setEditedOfferCode(generatedOffer.code);
+    }
   };
 
   const getStatusColor = (status: string) => {
@@ -305,11 +370,14 @@ const OfferBuilderPage: React.FC = () => {
   };
 
   const handleOpenValueRulesDialog = () => {
+    const tabToOpen = offerTypeTabMapping[selectedOfferType] || "planPricing";
+    setSelectedValueRulesTab(tabToOpen);
     setOpenValueRulesDialog(true);
   };
 
   const handleCloseValueRulesDialog = () => {
     setOpenValueRulesDialog(false);
+    setSelectedValueRulesTab("planPricing");
   };
 
   const handleValueRulesTabChange = (tab: string) => {
@@ -448,8 +516,8 @@ const OfferBuilderPage: React.FC = () => {
                   disabled={isOfferGenerated}
                   onClick={() =>
                     handleGenerateOffer({
-                      service_type: "membership",
-                      offer_type: "extension",
+                      service_type: "",
+                      offer_type: "discount", // Using a hardcoded type for demonstration
                       target_audience: "all-leads-1m",
                       purpose: "promotion",
                     })
@@ -486,16 +554,83 @@ const OfferBuilderPage: React.FC = () => {
                         </Box>
                       </TableCell>
                       <TableCell className="offer-code-cell">
-                        {generatedOffer.code}
+                        {isEditingOfferCode ? (
+                          <TextField
+                            value={editedOfferCode}
+                            onChange={(e) => setEditedOfferCode(e.target.value)}
+                            variant="outlined"
+                            size="small"
+                            autoFocus
+                            fullWidth
+                            onKeyPress={(e) => {
+                              if (e.key === 'Enter') {
+                                handleSaveOfferDetails();
+                              }
+                              if (e.key === 'Escape') {
+                                handleCancelEditOfferDetails();
+                              }
+                            }}
+                          />
+                        ) : (
+                          generatedOffer.code
+                        )}
                       </TableCell>
-                      <TableCell>{generatedOffer.name}</TableCell>
                       <TableCell>
-                        <IconButton size="small" className="action-icon-button">
-                          <EditOutlinedIcon fontSize="small" />
-                        </IconButton>
-                        <IconButton size="small" className="action-icon-button">
-                          <AutorenewOutlinedIcon fontSize="small" />
-                        </IconButton>
+                        {isEditingOfferName ? (
+                          <TextField
+                            value={editedOfferName}
+                            onChange={(e) => setEditedOfferName(e.target.value)}
+                            variant="outlined"
+                            size="small"
+                            autoFocus
+                            fullWidth
+                            onKeyPress={(e) => {
+                              if (e.key === 'Enter') {
+                                handleSaveOfferDetails();
+                              }
+                              if (e.key === 'Escape') {
+                                handleCancelEditOfferDetails();
+                              }
+                            }}
+                          />
+                        ) : (
+                          generatedOffer.name
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        {(isEditingOfferName || isEditingOfferCode) ? (
+                          <>
+                            <IconButton 
+                              size="small" 
+                              className="action-icon-button"
+                              onClick={handleSaveOfferDetails}
+                              color="primary"
+                            >
+                              <CheckIcon fontSize="small" />
+                            </IconButton>
+                            <IconButton 
+                              size="small" 
+                              className="action-icon-button"
+                              onClick={handleCancelEditOfferDetails}
+                              color="secondary"
+                            >
+                              <CloseIcon fontSize="small" />
+                            </IconButton>
+                          </>
+                        ) : (
+                          <>
+                            <IconButton 
+                              size="small" 
+                              className="action-icon-button"
+                              onClick={handleEditOfferDetails}
+                            >
+                              <EditOutlinedIcon fontSize="small" />
+                            </IconButton>
+                            <IconButton size="small" className="action-icon-button">
+                              <AutorenewOutlinedIcon fontSize="small" />
+                            </IconButton>
+                          </>
+                        )}
                       </TableCell>
                       <TableCell>
                         <Box className="discount-chip">Extension</Box>{" "}
@@ -520,6 +655,7 @@ const OfferBuilderPage: React.FC = () => {
                 className="styled-button"
                 startIcon={<AddIcon />}
                 onClick={handleOpenValueRulesDialog}
+                disabled={!isOfferGenerated} // Disable until an offer is generated
               >
                 Value & Rules
               </Button>
@@ -726,7 +862,6 @@ const OfferBuilderPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Value & Rules Dialog */}
       <Dialog
         open={openValueRulesDialog}
         onClose={handleCloseValueRulesDialog}
@@ -745,13 +880,14 @@ const OfferBuilderPage: React.FC = () => {
           </IconButton>
         </DialogTitle>
         <DialogContent className="value-rules-dialog-content">
-          {/* Left Panel: Navigation Buttons for Value & Rules Tabs */}
+
           <Box className="left-panel">
             <Button
               className={`nav-button ${
                 selectedValueRulesTab === "planPricing" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("planPricing")}
+              disabled={!isOfferGenerated || !isPreSalesService || offerType !== "discount_percent"}
             >
               Plan Pricing & AI Discount Configuration
             </Button>
@@ -760,6 +896,7 @@ const OfferBuilderPage: React.FC = () => {
                 selectedValueRulesTab === "flatDiscount" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("flatDiscount")}
+              disabled={offerType !== "discount_flat" && isOfferGenerated}
             >
               Flat % Discount
             </Button>
@@ -768,6 +905,7 @@ const OfferBuilderPage: React.FC = () => {
                 selectedValueRulesTab === "walletPoints" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("walletPoints")}
+              disabled={offerType !== "wallet_points" && isOfferGenerated}
             >
               Wallet Points
             </Button>
@@ -776,6 +914,7 @@ const OfferBuilderPage: React.FC = () => {
                 selectedValueRulesTab === "vouchers" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("vouchers")}
+              disabled={offerType !== "voucher" && isOfferGenerated}
             >
               Vouchers
             </Button>
@@ -784,6 +923,7 @@ const OfferBuilderPage: React.FC = () => {
                 selectedValueRulesTab === "goodiesMerchandise" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("goodiesMerchandise")}
+              disabled={offerType !== "goodie" && isOfferGenerated}
             >
               Goodies / Merchandise
             </Button>
@@ -792,6 +932,7 @@ const OfferBuilderPage: React.FC = () => {
                 selectedValueRulesTab === "extension" ? "active" : ""
               }`}
               onClick={() => handleValueRulesTabChange("extension")}
+              disabled={offerType !== "extension" && isOfferGenerated}
             >
               Extension
             </Button>
