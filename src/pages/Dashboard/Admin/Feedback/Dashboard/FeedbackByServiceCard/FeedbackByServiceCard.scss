@@ -39,11 +39,11 @@
 
     .icon-container {
       @include flexBox($justify-content: center, $align-items: center);
-      width: 45px;
-      height: 45px;
+      width: 2.813rem;
+      height: 2.813rem;
       background-color: #f3f4f6;
-      border-radius: 6px;
-      margin-right: 8px;
+      border-radius: 0.375rem;
+      margin-right:0.5rem;
 
       .service-icon {
         width: 90%;
@@ -106,15 +106,15 @@
 .service-feedback-content {
   @include flexBox($direction: column);
   gap: 0.75rem;
-  max-height: 200px; 
+  max-height: 12.5rem;
   overflow-y: auto; 
-  padding-right: 5px; 
+  padding-right: 0.313rem;
   &::-webkit-scrollbar {
-    width: 6px;
+    width: 0.375rem
   }
   &::-webkit-scrollbar-thumb {
     background: rgba(152, 153, 153, 0.3);
-    border-radius: 4px;
+    border-radius: 0.25rem;
   }
   &::-webkit-scrollbar-track {
     background: transparent;
@@ -147,7 +147,7 @@
           border-radius: 0.5rem;
           transition: width 0.3s ease;
           background-color: #2a25ff;
-          min-width: 8px;
+          min-width: 0.5rem;
         }
 
         .service-value {

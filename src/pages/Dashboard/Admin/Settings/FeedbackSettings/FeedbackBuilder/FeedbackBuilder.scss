@@ -30,7 +30,7 @@
       border-radius: 0.5rem;
     }
     .green-select.Mui-disabled {
-      filter: blur(1px);
+      filter: blur(0.063rem);
       opacity: 0.7;
       cursor: not-allowed;
     }
@@ -51,23 +51,23 @@
       }
     }
     .count-display {
-      width: 50px;
+      width: 3.125rem;
       background-color: #fff;
       border-radius: 0.5rem;
-      border: 1.5px solid #d9d9d9;
+      border: 0.094rem solid #d9d9d9;
 
       &.MuiInputBase-root {
         .MuiOutlinedInput-notchedOutline {
           border: none;
         }
         .MuiSelect-select {
-          padding: 4px 14px;
+          padding: 0.25rem 0.875rem;
         }
       }
 
       &.static {
-        width: 50px;
-        padding: 4px 1px;
+        width:3.125rem;
+        padding: 0.25rem 0.063rem;
         text-align: center;
       }
     }
@@ -81,7 +81,7 @@
 
   .questions-container {
     margin-top: 1rem;
-    border: 1px solid #dee2e6;
+    border: 0.063rem solid #dee2e6;
     border-radius: 0.5rem;
     background-color: #fff;
     height: 100%;
@@ -103,7 +103,7 @@
       .q-name-input-props {
         background-color: transparent;
         color: white !important;
-        height: 35px;
+        height: 2.188rem;
         padding: 0;
         font-weight: 600;
 
@@ -122,19 +122,19 @@
     }
   }
   .question-row {
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 0.063rem solid #e9ecef;
     &:last-child {
       border-bottom: none;
     }
   }
   .questions-list {
-    max-height: 400px;
+    max-height: 25rem;
     overflow-y: auto;
   }
   .q-drag-handle {
     color: #b0b0b0;
     cursor: grab;
-    margin-right: 8px;
+    margin-right: 0.5rem;
     transform: rotate(90deg);
   }
   .q-name {
@@ -156,7 +156,7 @@
     font-size: 0.875rem;
   }
   .category-chip {
-    border: 1px solid #ced4da;
+    border: 0.063rem solid #ced4da;
     background-color: #fff;
   }
   .config-box {
@@ -164,7 +164,7 @@
     background-color: #fff;
     height: 100%;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
     border: none;
     margin-top: 1rem;
 
@@ -191,7 +191,7 @@
         font-weight: 600;
       }
       &:not(:last-child) {
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 0.063rem solid #f0f0f0;
       }
     }
     .lifespan-row {
@@ -207,7 +207,7 @@
       text-transform: none;
       font-size: 0.8rem;
       .MuiButton-endIcon {
-        margin-left: 12px;
+        margin-left: 0.75rem;
       }
     }
   }

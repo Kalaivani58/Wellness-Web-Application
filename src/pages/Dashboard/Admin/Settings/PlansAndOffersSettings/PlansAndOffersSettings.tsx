@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import CloseIcon from "@mui/icons-material/Close";
-import "./PlansAndOffersSettings.scss"; // We'll create this SCSS file next
+import "./PlansAndOffersSettings.scss"; 
 import AddNewPlan from "../../AddNewPlan/AddNewPlan";
 import { apiGet, apiDelete } from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
@@ -142,7 +142,7 @@ const PlansAndOffersSettings: React.FC<PlansAndOffersSettingsProps> = ({
                 <Typography
                     className="add-plan-button"
                     onClick={() => {
-                        setSelectedPlanId(undefined); // Ensure no plan is selected for adding new
+                        setSelectedPlanId(undefined); 
                         setIsAddingNewPlan(true);
                     }}
                 >
@@ -179,7 +179,7 @@ const PlansAndOffersSettings: React.FC<PlansAndOffersSettingsProps> = ({
                                         >
                                             <MenuItem
                                                 onClick={() => {
-                                                    // setSelectedPlanId is already set
+                                            
                                                     setIsAddingNewPlan(true);
                                                     setAnchorEl(null);
                                                 }}
@@ -188,7 +188,7 @@ const PlansAndOffersSettings: React.FC<PlansAndOffersSettingsProps> = ({
                                             </MenuItem>
                                             <MenuItem
                                                 onClick={() => {
-                                                    // setSelectedPlanId is already set
+                                          
                                                     setOpenDeleteDialog(true);
                                                     setAnchorEl(null);
                                                 }}
@@ -275,8 +275,8 @@ const PlansAndOffersSettings: React.FC<PlansAndOffersSettingsProps> = ({
             <Dialog
                 open={openDeleteDialog}
                 onClose={() => setOpenDeleteDialog(false)}
-                maxWidth="md" // Changed from "sm" to "md" to match original
-                className="delete-dialog" // Ensure this class is defined in PlansAndOffersSettings.scss
+                maxWidth="md" 
+                className="delete-dialog" 
             >
                 <DialogTitle>
                     {plans.find((plan) => plan.id === selectedPlanId)?.planName} Plan
@@ -306,7 +306,7 @@ const PlansAndOffersSettings: React.FC<PlansAndOffersSettingsProps> = ({
                         }}
                         color="error"
                         variant="contained"
-                        className="delete-button" // Ensure this class is defined
+                        className="delete-button"
                     >
                         Delete
                     </Button>

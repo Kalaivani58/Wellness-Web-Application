@@ -429,7 +429,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
 
   const fetchTargetAudienceOptions = useCallback(async () => {
     if (targetAudienceOptionsFetched) {
-      return; // Data already fetched, no need to call API again
+      return; 
     }
     setLoadingTargetAudienceOptions(true);
     try {
@@ -450,6 +450,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
     }
   }, [targetAudienceOptionsFetched]);
 
+  
   const handleGenerateOffer = (offerData: {
     service_type: string;
     offer_type: string;
@@ -506,7 +507,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
   const handleCancelEditOfferDetails = () => {
     setIsEditingOfferName(false);
     setIsEditingOfferCode(false);
-    // Reset to the last saved generated offer details
+
     if (generatedOffer) {
       setEditedOfferName(generatedOffer.name);
       setEditedOfferCode(generatedOffer.code);
@@ -647,12 +648,10 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
       if (tableDateTimestamp)
         params.createdDate = tableDateTimestamp.toString();
 
-      // 🔹 Add search filter only if user typed something
       if (searchTerm.trim() !== "") {
         params.offerCode = searchTerm.trim();
       }
 
-      // Call API even if no params (to fetch all offers)
       fetchOffersList(0, params);
       setPage(0);
       setHasMore(true);
@@ -785,7 +784,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
                 </Select>
               </FormControl>
 
-              {/* Offer Purpose Text Field and Generate Offer Button */}
+            
               <Box className="offer-purpose-and-button-group input-flex-item">
                 <TextField
                   label="Offer Purpose"
@@ -923,7 +922,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
                       </TableCell>
                       <TableCell>
                         <Box className="discount-chip">Extension</Box>{" "}
-                        {/* You can pass type separately if needed */}
+               
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -937,14 +936,13 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
               </Table>
             </TableContainer>
 
-            {/* Bottom Action Buttons */}
             <Box className="bottom-actions">
               <Button
                 variant="contained"
                 className="styled-button"
                 startIcon={<AddIcon />}
                 onClick={handleOpenValueRulesDialog}
-                disabled={!isOfferGenerated} // Disable until an offer is generated
+                disabled={!isOfferGenerated} 
               >
                 Value & Rules
               </Button>
@@ -1298,7 +1296,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
 
           <Box className="panel-divider" />
 
-          {/* Right Panel: Content based on selected Value & Rules Tab */}
+   
           <Box className="right-panel">
             {selectedValueRulesTab === "planPricing" && <PlanPricing />}
             {selectedValueRulesTab === "flatDiscount" && (

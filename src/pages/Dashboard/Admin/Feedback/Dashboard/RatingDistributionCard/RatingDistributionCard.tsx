@@ -61,62 +61,6 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [totalResponses, setTotalResponses] = useState<number>(0);
 
-  // const formatLabel = useCallback((label: string): string => {
-  //   return label
-  //     .replace(/_/g, " ")
-  //     .replace(/([a-z])([A-Z])/g, "$1 $2")
-  //     .split(" (")[0]
-  //     .trim()
-  //     .replace(/\b\w/g, (s) => s.toUpperCase());
-  // }, []);
-
-  // const fetchRatingDistribution = useCallback(() => {
-  //   if (branchId === null || branchId === undefined || branchId <= 0) {
-  //     setLoading(false);
-  //     setRatingData([]);
-  //     setTotalResponses(0);
-  //     setRefreshData(false);
-  //     setError(null);
-  //     return;
-  //   }
-
-  //   setLoading(true);
-  //   setError(null);
-
-  //   const url = `${API.GET_RATING_DISTRIBUTION_API}?branchId=${branchId}&month=${currentMonth}`;
-  //   apiGet(url)
-  //     .then((response) => {
-  //       if (response?.status?.code === 1000) {
-  //         const apiData = response.data || {};
-  //         const total = Object.values(apiData).reduce(
-  //           (sum: number, val: any) => sum + Number(val),
-  //           0
-  //         );
-  //         setTotalResponses(total);
-
-  //         const transformedData: RatingData[] = Object.entries(apiData)
-  //           .map(([key, value], index) => ({
-  //             name: formatLabel(key),
-  //             value: Number(value),
-  //             color: COLORS[index % COLORS.length],
-  //             percentage:
-  //               total > 0 ? Math.round((Number(value) / total) * 100) : 0,
-  //           }))
-  //           .sort((a, b) => b.value - a.value);
-
-  //         setRatingData(transformedData);
-  //       } else {
-  //         throw new Error(response?.status?.message || "Failed to load data");
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       setError(err.message || "Failed to fetch rating distribution");
-  //     })
-  //     .finally(() => {
-  //       setLoading(false);
-  //       setRefreshData(false);
-  //     });
-  // }, [branchId, setRefreshData, formatLabel]);
 
   const fetchRatingDistribution = useCallback(() => {
     if (branchId === null || branchId === undefined || branchId <= 0) {

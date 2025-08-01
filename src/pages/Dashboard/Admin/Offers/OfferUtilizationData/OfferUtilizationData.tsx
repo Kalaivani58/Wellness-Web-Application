@@ -50,7 +50,7 @@ interface ServiceType {
   name: string;
 }
 
-// Backend enum mapping
+
 const offerTypeMapping: { [key: string]: string } = {
   "% Discount": "discount",
   "Flat % Discount": "discount",
@@ -158,7 +158,7 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
           </Box>
 
           <Box className="dropdown-group">
-            {/* Sort */}
+         
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={sortOption.label}
@@ -185,7 +185,7 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
               </Select>
             </FormControl>
 
-            {/* Date */}
+        
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DatePicker
                 value={dateFilter}
@@ -210,7 +210,7 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
               />
             </LocalizationProvider>
 
-            {/* Service Type */}
+   
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={serviceTypeFilter}
@@ -234,7 +234,7 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
               </Select>
             </FormControl>
 
-            {/* Offer Type */}
+      
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={offerUsedFilter}
@@ -260,7 +260,7 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
           </Box>
         </Box>
 
-        {/* Table */}
+  
         <TableContainer className="table-container">
           <Table>
             <TableHead>

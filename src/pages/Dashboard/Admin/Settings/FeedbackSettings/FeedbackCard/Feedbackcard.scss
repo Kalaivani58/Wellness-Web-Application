@@ -6,7 +6,7 @@
   padding-right: 0;
   padding-bottom: 0;
   border-radius: 0.5rem !important;
-  border: 1px solid #2ead84;
+  border: 0.063rem solid #2ead84;
   background-color: #2ead8433 !important;
   height: 100%;
   @include flexBox($direction: column);
@@ -29,7 +29,7 @@
       font-weight: 400;
       color: #000000;
       flex-shrink: 1;
-      width: 80px;
+      width: 5rem;
     }
 
     .detail-separator {
@@ -38,7 +38,7 @@
 
     .detail-value {
       font-weight: 600;
-      font-size: 14px;
+      font-size: 0.875rem;
       color: #000000;
     }
   }
@@ -57,7 +57,7 @@
     .delete-btn {
       text-transform: none;
       font-size: 0.75rem;
-      padding: 4px 7px;
+      padding: 0.25rem 0.438rem;
     }
 
     .edit-btn {

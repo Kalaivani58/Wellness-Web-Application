@@ -2,11 +2,10 @@
 @use "../../../../../styles/variables" as *;
 
 .plans-offers-settings-container {
-  // Add a container class if needed for overall layout, or style directly
-  // For now, it will just hold the plans section
+ 
 }
 
-// Copied from PrePaymentSettings.scss
+
 .plans-and-offer-header {
   @include flexBox($align-items: center, $justify-content: space-between);
   margin-bottom: 0.25rem;
@@ -57,9 +56,9 @@
     border: 0.063rem solid #2ead84;
     cursor: pointer;
     margin-right: 0.3rem;
-    text-transform: none; // Ensure button text is not all caps
+    text-transform: none; 
     &:hover {
-      background-color: #269370; // Darken on hover
+      background-color: #269370; 
     }
   }
 }
@@ -90,14 +89,14 @@
       cursor: pointer;
 
       .MuiCardContent-root {
-        // Ensure CardContent takes full height
+     
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         height: 100%;
-        padding: 1rem; // Adjust padding as needed
+        padding: 1rem; 
         &:last-child {
-          padding-bottom: 1rem; // MUI default, adjust if needed
+          padding-bottom: 1rem; 
         }
       }
 
@@ -410,18 +409,18 @@
 
   .MuiDialogActions-root {
     @include flexBox($align-items: center, $justify-content: flex-end);
-    padding: 0.5rem 1rem 1rem; // Adjusted padding
+    padding: 0.5rem 1rem 1rem; 
 
     button {
       text-transform: none;
-      margin-left: 0.5rem; // Added margin between buttons
+      margin-left: 0.5rem; 
     }
 
     .delete-button {
-      background-color: #d32f2f; // Standard MUI error red
+      background-color: #d32f2f; 
       color: white;
       &:hover {
-        background-color: #c62828; // Darken on hover
+        background-color: #c62828;
       }
     }
   }

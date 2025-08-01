@@ -512,7 +512,7 @@ const LostLeadsManagement = () => {
                         {lead.appDownloaded ? (
                           <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
                         ) : (
-                          // <input type="radio" />
+                  
                           <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
                         )}
                       </Tooltip>

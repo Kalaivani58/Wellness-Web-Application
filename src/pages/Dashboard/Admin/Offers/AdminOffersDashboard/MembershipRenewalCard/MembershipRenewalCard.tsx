@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Typography, Paper, IconButton } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert"; // 3 dots icon
-
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import "./MembershipRenewalCard.scss";
 import membership from "../../../../../../../src/assets/media/gif/membership.gif";
 

@@ -4,23 +4,23 @@
 .offer-console-preview-page {
   display: flex;
   justify-content: center;
-  padding: 40px 20px;
+  padding: 2.5rem 1.25rem;
 
   .offer-console-container {
     width: 95%;
-    max-width: 1350px;
+    max-width: 84.375rem;
     background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 2.5px 2.5px rgb(160, 178, 174);
-    padding: 30px;
+    border-radius: 0.75rem;
+    box-shadow: 0.15625rem 0.15625rem rgb(160, 178, 174);
+    padding: 1.875rem;
     @include flexBox($direction: column);
 
     .header-section {
       @include flexBox($direction: column);
-      gap: 15px;
-      margin-bottom: 15px;
+      gap: 0.9375rem;
+      margin-bottom: 0.9375rem;
 
-      @media (min-width: 768px) {
+      @media (min-width: 48rem) {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
@@ -35,12 +35,12 @@
 
       .header-actions {
         @include flexBox($direction: column);
-        gap: 10px;
+        gap: 0.625rem;
 
-        @media (min-width: 768px) {
+        @media (min-width: 48rem) {
           flex-direction: row;
           align-items: center;
-          gap: 15px;
+          gap: 0.9375rem;
         }
 
         .search-input-wrapper {
@@ -48,12 +48,12 @@
           display: inline-block;
 
           .search-input {
-            width: 180px;
+            width: 11.25rem;
 
             .MuiOutlinedInput-root {
-              border-radius: 8px;
+              border-radius: 0.5rem;
               background-color: #f8f8f8;
-              padding-left: 32px !important;
+              padding-left: 2rem !important;
             }
 
             .MuiInputBase-input {
@@ -64,7 +64,7 @@
           .search-icon-inside {
             position: absolute;
             top: 50%;
-            left: 10px;
+            left: 0.625rem;
             transform: translateY(-50%);
             color: #666;
             pointer-events: none;
@@ -75,14 +75,14 @@
     }
 
     .service-type-filter {
-      margin-bottom: 10px;
+      margin-bottom: 0.625rem;
       width: 100%;
 
       .service-type-dropdown {
-        min-width: 200px;
+        min-width: 12.5rem;
 
         .MuiOutlinedInput-root {
-          border-radius: 8px;
+          border-radius: 0.5rem;
           background-color: #f8f8f8;
         }
 
@@ -96,33 +96,33 @@
       overflow-x: auto;
       overflow-y: hidden;
       white-space: nowrap;
-      padding-bottom: 10px;
-      padding-top: 20px;
+      padding-bottom: 0.625rem;
+      padding-top: 1.25rem;
       .scroll-container {
         display: inline-flex;
-        gap: 20px;
+        gap: 1.25rem;
       }
 
 
       .offer-card {
         flex: 0 0 auto;
-        width: 300px;
-        background-color: #e6f7f2; /* light green background */
-        border: 1px solid #2ead84; /* green border */
-        border-radius: 8px;
-        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+        width: 18.75rem;
+        background-color: #e6f7f2;
+        border: 0.0625rem solid #2ead84;
+        border-radius: 0.5rem;
+        box-shadow: 0rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
         display: flex;
         flex-direction: column;
-        height: auto; /* allow height to adjust */
+        height: auto; 
         transition: transform 0.2s ease;
 
         &:hover {
-          transform: translateY(-5px);
-          box-shadow: 0px 2px 5px 1px rgb(42, 184, 132);
+          transform: translateY(-0.3125rem);
+          box-shadow: 0rem 0.125rem 0.3125rem 0.0625rem rgb(42, 184, 132);
         }
 
         .offer-card-content {
-          padding: 16px 20px;
+          padding: 1rem 1.25rem;
           flex-grow: 1;
           background-color: transparent;
         }
@@ -131,18 +131,18 @@
           color: #000;
           font-weight: 700;
           font-size: 1rem;
-          margin-bottom: 12px;
+          margin-bottom: 0.75rem;
         }
 
         .offer-details {
           display: flex;
           flex-direction: column;
-          gap: 6px;
-          margin-bottom: 15px;
+          gap: 0.375rem;
+          margin-bottom: 0.9375rem;
 
           .detail-item {
             display: grid;
-            grid-template-columns: 100px 10px 1fr; 
+            grid-template-columns: 6.25rem 0.625rem 1fr; 
             align-items: center;
             font-size: 0.9rem;
             color: #333;
@@ -169,16 +169,16 @@
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 0 10px 10px;
+          padding: 0 0.625rem 0.625rem;
           background: transparent;
 
           .preview-button {
             background-color: #fff;
             color: #333;
-            border: 1px solid #2ead84;
+            border: 0.0625rem solid #2ead84;
             text-transform: none;
-            border-radius: 6px;
-            padding: 5px 12px;
+            border-radius: 0.375rem;
+            padding: 0.3125rem 0.75rem;
             font-size: 0.8rem;
 
             &:hover {
@@ -198,11 +198,11 @@
       }
 
       &::-webkit-scrollbar {
-        height: 8px;
+        height: 0.5rem;
       }
       &::-webkit-scrollbar-thumb {
         background: #83d2b9;
-        border-radius: 4px;
+        border-radius: 0.25rem;
       }
       &::-webkit-scrollbar-track {
         background: #f1f1f1;

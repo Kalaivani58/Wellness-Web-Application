@@ -162,7 +162,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
             </Box>
 
             <Box className="dropdown-group">
-              {/* Offer Type */}
+   
               <FormControl size="small" className="filter-dropdown">
                 <Select
                   value={offerTypeFilter}
@@ -186,7 +186,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                 </Select>
               </FormControl>
 
-              {/* Date Filter */}
+    
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DatePicker
                   value={dateFilter}
@@ -211,7 +211,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                 />
               </LocalizationProvider>
 
-              {/* Service Type */}
+  
               <FormControl size="small" className="filter-dropdown">
                 <Select
                   value={serviceTypeFilter}
@@ -239,7 +239,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                 </Select>
               </FormControl>
 
-              {/* Status */}
+       
               <FormControl size="small" className="filter-dropdown">
                 <Select
                   value={statusFilter}
