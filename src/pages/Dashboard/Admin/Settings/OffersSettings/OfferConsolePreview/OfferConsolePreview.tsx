@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -11,21 +11,21 @@ import {
   CardContent,
   Button,
   IconButton,
-  InputAdornment
-} from '@mui/material';
-import SearchIcon from '@mui/icons-material/Search';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import DeleteIcon from '@mui/icons-material/Delete';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import { KeyboardArrowDown as KeyboardArrowDownIcon } from '@mui/icons-material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import dayjs, { Dayjs } from 'dayjs';
+  InputAdornment,
+} from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import DeleteIcon from "@mui/icons-material/Delete";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import { KeyboardArrowDown as KeyboardArrowDownIcon } from "@mui/icons-material";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs, { Dayjs } from "dayjs";
 
-import { apiGet } from '../../../../../../services/ApiServices';
-import * as API from '../../../../../../constants/api';
-import './OfferConsolePreview.scss';
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import "./OfferConsolePreview.scss";
 
 interface OfferCardProps {
   name: string;
@@ -42,6 +42,10 @@ interface ServiceType {
   name: string;
 }
 
+interface OfferConsolePreviewProps {
+  branchId: number;
+}
+
 const OfferCard: React.FC<OfferCardProps> = ({
   name,
   createdOn,
@@ -49,24 +53,55 @@ const OfferCard: React.FC<OfferCardProps> = ({
   activePeriod,
   status,
   audience,
-  count
+  count,
 }) => (
   <Card className="offer-card">
     <CardContent className="offer-card-content">
-      <Typography variant="h6" className="offer-name">{name}</Typography>
+      <Typography variant="h6" className="offer-name">
+        {name}
+      </Typography>
       <Box className="offer-details">
-        <Typography className="detail-item"><span className="detail-label">Created On:</span> {createdOn}</Typography>
-        <Typography className="detail-item"><span className="detail-label">Schedule:</span> {schedule}</Typography>
-        <Typography className="detail-item"><span className="detail-label">Active Period:</span> {activePeriod}</Typography>
-        <Typography className="detail-item"><span className="detail-label">Status:</span> {status}</Typography>
-        <Typography className="detail-item"><span className="detail-label">Audience:</span> {audience}</Typography>
-        <Typography className="detail-item"><span className="detail-label">Count:</span> {count}</Typography>
+        <Box className="detail-item">
+          <span className="detail-label">Created On</span>
+          <span className="detail-colon">:</span>
+          <span className="detail-value">{createdOn}</span>
+        </Box>
+
+        <Box className="detail-item">
+          <span className="detail-label">Schedule</span>
+          <span className="detail-colon">:</span>
+          <span className="detail-value">{schedule}</span>
+        </Box>
+
+        <Box className="detail-item">
+          <span className="detail-label">Active Period</span>
+          <span className="detail-colon">:</span>
+          <span className="detail-value">{activePeriod}</span>
+        </Box>
+
+        <Box className="detail-item">
+          <span className="detail-label">Status</span>
+          <span className="detail-colon">:</span>
+          <span className="detail-value">{status}</span>
+        </Box>
+
+        <Box className="detail-item">
+          <span className="detail-label">Audience</span>
+          <span className="detail-colon">:</span>
+          <span className="detail-value">{audience}</span>
+        </Box>
+
+        <Box className="detail-item">
+          <span className="detail-label">Count</span>
+          <span className="detail-colon">:</span>
+          <span className="detail-value">{count}</span>
+        </Box>
       </Box>
     </CardContent>
     <Box className="offer-card-actions">
-      {/* <Button className="preview-button" startIcon={<VisibilityIcon />}>
+      <Button className="preview-button" startIcon={<VisibilityIcon />}>
         Preview Offer
-      </Button> */}
+      </Button>
       <IconButton className="delete-button">
         <DeleteIcon />
       </IconButton>
@@ -74,18 +109,18 @@ const OfferCard: React.FC<OfferCardProps> = ({
   </Card>
 );
 
-const OfferConsolePreview: React.FC = () => {
-  const branchId = 1;
-
-  const [searchTerm, setSearchTerm] = useState('');
+const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
+  branchId,
+}) => {
+  const [searchTerm, setSearchTerm] = useState("");
   const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
-  const [selectedServiceType, setSelectedServiceType] = useState('');
+  const [selectedServiceType, setSelectedServiceType] = useState("");
   const [offers, setOffers] = useState<OfferCardProps[]>([]);
 
   // Fetch service types
   useEffect(() => {
-    apiGet(API.get_service_types_api(branchId))
+    apiGet(API.get_service_types_api(branchId, "offer"))
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setServiceTypes(res.data);
@@ -97,11 +132,12 @@ const OfferConsolePreview: React.FC = () => {
   // Fetch offers based on filters
   const fetchOffers = () => {
     const queryParams = new URLSearchParams();
-    queryParams.append('branchId', String(branchId));
+    queryParams.append("branchId", String(branchId));
 
-    if (searchTerm) queryParams.append('search', searchTerm);
-    if (selectedServiceType) queryParams.append('serviceTypeId', selectedServiceType);
-    if (dateFilter) queryParams.append('date', dateFilter.format('YYYY-MM-DD'));
+    if (searchTerm) queryParams.append("search", searchTerm);
+    if (selectedServiceType)
+      queryParams.append("serviceTypeId", selectedServiceType);
+    if (dateFilter) queryParams.append("date", dateFilter.format("YYYY-MM-DD"));
 
     apiGet(`${API.GET_OFFER_LIST_API}?${queryParams.toString()}`)
       .then((res) => {
@@ -126,7 +162,7 @@ const OfferConsolePreview: React.FC = () => {
         activePeriod: "30-06-25",
         status: "Active",
         audience: "All PT Clients",
-        count: 100
+        count: 100,
       },
       {
         name: "Offer Name-2",
@@ -135,7 +171,7 @@ const OfferConsolePreview: React.FC = () => {
         activePeriod: "30-06-25",
         status: "Active",
         audience: "All PT Clients",
-        count: 100
+        count: 100,
       },
       {
         name: "Offer Name-3",
@@ -144,7 +180,7 @@ const OfferConsolePreview: React.FC = () => {
         activePeriod: "30-06-25",
         status: "Active",
         audience: "All PT Clients",
-        count: 100
+        count: 100,
       },
       {
         name: "Offer Name-4",
@@ -153,8 +189,44 @@ const OfferConsolePreview: React.FC = () => {
         activePeriod: "30-06-25",
         status: "Active",
         audience: "All PT Clients",
-        count: 100
-      }
+        count: 100,
+      },
+      {
+        name: "Offer Name-1",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100,
+      },
+      {
+        name: "Offer Name-2",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100,
+      },
+      {
+        name: "Offer Name-3",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100,
+      },
+      {
+        name: "Offer Name-4",
+        createdOn: "29-06-25 / 9:00 AM",
+        schedule: "24-06-25",
+        activePeriod: "30-06-25",
+        status: "Active",
+        audience: "All PT Clients",
+        count: 100,
+      },
     ];
     setOffers(mockOffers);
   }, []);
@@ -168,7 +240,6 @@ const OfferConsolePreview: React.FC = () => {
           </Typography>
 
           <Box className="header-actions">
-        
             <Box className="search-input-wrapper">
               <TextField
                 variant="outlined"
@@ -182,7 +253,7 @@ const OfferConsolePreview: React.FC = () => {
                     <InputAdornment position="start">
                       <SearchIcon fontSize="small" />
                     </InputAdornment>
-                  )
+                  ),
                 }}
               />
             </Box>
@@ -205,7 +276,7 @@ const OfferConsolePreview: React.FC = () => {
                           <AccessTimeIcon fontSize="small" />
                         </InputAdornment>
                       ),
-                      endAdornment: params.InputProps?.endAdornment
+                      endAdornment: params.InputProps?.endAdornment,
                     }}
                   />
                 )}
@@ -215,8 +286,12 @@ const OfferConsolePreview: React.FC = () => {
         </Box>
 
         {/* Service Type Filter */}
-        <Box className="pt-session-filter">
-          <FormControl variant="outlined" size="small" className="pt-session-dropdown">
+        <Box className="service-type-filter">
+          <FormControl
+            variant="outlined"
+            size="small"
+            className="service-type-dropdown"
+          >
             <InputLabel id="service-type-label">Service Type</InputLabel>
             <Select
               labelId="service-type-label"

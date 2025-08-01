@@ -86,7 +86,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
   useEffect(() => {
     if (!branchId) return;
 
-    apiGet(API.get_service_types_api(branchId))
+    apiGet(API.get_service_types_api(branchId,"offer"))
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setServiceTypes(res.data);

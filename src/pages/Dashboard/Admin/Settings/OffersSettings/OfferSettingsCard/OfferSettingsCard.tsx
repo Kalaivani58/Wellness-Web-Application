@@ -1,168 +1,209 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Typography,
   Switch,
-  TextField,
   Button,
   Dialog,
+  Select,
+  MenuItem,
+  Tooltip,
 } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
+import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CloseIcon from "@mui/icons-material/Close";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import { useUserContext } from "../../../../../../context/UserContext";
 import "./OfferSettingsCard.scss";
+
+interface OfferSettingsCardProps {
+  branchId: number;
+}
 
 type RewardCellContent = {
   value: string;
-  isInput?: boolean;
   isChecked?: boolean;
+  onChange?: (newValue: string) => void;
 };
 
-interface ServiceRowData {
-  serviceType: string;
-  onOff: boolean;
-  extensions: RewardCellContent;
-  discount: RewardCellContent;
-  voucher: RewardCellContent;
-  wallet: RewardCellContent;
-  goodie: RewardCellContent;
-}
-
-const serviceData: ServiceRowData[] = [
-  {
-    serviceType: "Pre-Sale",
-    onOff: true,
-    extensions: { value: "Admin", isInput: true, isChecked: true },
-    discount: { value: "Admin", isInput: true, isChecked: true },
-    voucher: { value: "--", isChecked: true },
-    wallet: { value: "--", isChecked: true },
-    goodie: { value: "Admin", isInput: true, isChecked: true },
-  },
-  {
-    serviceType: "Membership Renewal",
-    onOff: true,
-    extensions: { value: "MD", isChecked: true },
-    discount: { value: "MD", isChecked: true },
-    voucher: { value: "MD", isChecked: true },
-    wallet: { value: "MD", isChecked: true },
-    goodie: { value: "MD", isChecked: true },
-  },
-  {
-    serviceType: "PT Session",
-    onOff: true,
-    extensions: { value: "MD", isChecked: true },
-    discount: { value: "MD", isChecked: true },
-    voucher: { value: "MD", isChecked: true },
-    wallet: { value: "MD", isChecked: true },
-    goodie: { value: "MD", isChecked: true },
-  },
-  {
-    serviceType: "PT Renewal",
-    onOff: true,
-    extensions: { value: "MD", isInput: true, isChecked: true },
-    discount: { value: "MD", isInput: true, isChecked: true },
-    voucher: { value: "MD", isChecked: true },
-    wallet: { value: "MD", isChecked: true },
-    goodie: { value: "MD", isChecked: true },
-  },
-  {
-    serviceType: "Classes",
-    onOff: true,
-    extensions: { value: "Admin", isInput: true, isChecked: true },
-    discount: { value: "Admin", isInput: true, isChecked: true },
-    voucher: { value: "Admin", isInput: true, isChecked: true },
-    wallet: { value: "Admin", isInput: true, isChecked: true },
-    goodie: { value: "Admin", isInput: true, isChecked: true },
-  },
-  {
-    serviceType: "Campaign",
-    onOff: true,
-    extensions: { value: "Admin", isInput: true, isChecked: true },
-    discount: { value: "Admin", isInput: true, isChecked: true },
-    voucher: { value: "Admin", isInput: true, isChecked: true },
-    wallet: { value: "--", isChecked: true },
-    goodie: { value: "Admin", isInput: true, isChecked: true },
-  },
-  {
-    serviceType: "Referral",
-    onOff: true,
-    extensions: { value: "--", isChecked: true },
-    discount: { value: "--", isChecked: true },
-    voucher: { value: "Admin", isChecked: true },
-    wallet: { value: "Admin", isChecked: true },
-    goodie: { value: "--", isChecked: true },
-  },
-  {
-    serviceType: "Feedback",
-    onOff: true,
-    extensions: { value: "--", isChecked: true },
-    discount: { value: "--", isChecked: true },
-    voucher: { value: "Admin", isChecked: true },
-    wallet: { value: "Admin", isChecked: true },
-    goodie: { value: "--", isChecked: true },
-  },
-  {
-    serviceType: "Survey",
-    onOff: true,
-    extensions: { value: "--", isChecked: true },
-    discount: { value: "--", isChecked: true },
-    voucher: { value: "--", isChecked: true },
-    wallet: { value: "Admin", isChecked: true },
-    goodie: { value: "--", isChecked: true },
-  },
-];
-
-const OfferSettingsCard: React.FC = () => {
+const OfferSettingsCard: React.FC<OfferSettingsCardProps> = ({ branchId }) => {
   const [openDialog, setOpenDialog] = useState(false);
-
+  const [serviceTypes, setServiceTypes] = useState<any[]>([]);
+  const { userRole } = useUserContext();
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
+  const offerTypes = ["Extensions", "Discount", "Voucher", "Wallet", "Goodie"];
 
-  const renderRewardCell = (content: RewardCellContent) => (
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const renderRewardCell = (
+    content: RewardCellContent,
+    userRole: string | undefined
+  ) => (
     <Box className="reward-cell-wrapper">
-      {content.isChecked && <CheckIcon className="check-icon" />}
+      <Tooltip
+        title={userRole !== "md" ? "Only MD can update this value" : ""}
+        disableHoverListener={userRole === "md"}
+        placement="top"
+        arrow
+      >
+        <Box
+          className={`checkbox-wrapper ${
+            content.isChecked ? "checked" : "unchecked"
+          }`}
+        >
+          {content.isChecked ? (
+            <CheckIcon className="checkbox-inner-icon" />
+          ) : (
+            <CheckBoxOutlineBlankIcon className="checkbox-inner-icon" />
+          )}
+        </Box>
+      </Tooltip>
+
       <Box className="value-display-box">
-        {content.isInput ? (
-          <TextField
+        {userRole === "md" ? (
+          <Select
+            value={content.value || ""}
+            onChange={(e) => content.onChange?.(e.target.value)}
             variant="standard"
-            size="small"
-            defaultValue={content.value}
-            className="reward-input"
-            InputProps={{ disableUnderline: true }}
-          />
+            className="reward-dropdown"
+          >
+            <MenuItem value="admin">Admin</MenuItem>
+            <MenuItem value="md">MD</MenuItem>
+          </Select>
         ) : (
-          <Typography className="reward-text">{content.value}</Typography>
+          <Typography className="reward-text">
+            {content.value ? content.value.toUpperCase() : "---"}
+          </Typography>
         )}
       </Box>
     </Box>
   );
 
+  const getServiceTypes = (branchId: number) => {
+    const url = API.get_service_types_api(branchId, "offer");
+
+    apiGet(url)
+      .then((response) => {
+        if (response?.status?.code === 1000) {
+          setServiceTypes(response.data);
+        } else {
+          showAlert(
+            response?.status?.message || "Failed to fetch service types",
+            "error"
+          );
+        }
+      })
+      .catch((err) => {
+        showAlert(`Error fetching service types:${err.message}`, "error");
+        setServiceTypes([]);
+      });
+  };
+
+  useEffect(() => {
+    if (branchId) {
+      getServiceTypes(branchId);
+    }
+  }, [branchId, userRole]);
+
   return (
     <Box className="offers-settings">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Box className="settings-card">
         <Box className="inner-settings-card">
           <Box className="table-header">
-            <Typography className="service-type-header">Service Type</Typography>
+            <Typography className="service-type-header">
+              Service Type
+            </Typography>
             <Typography className="on-off-header">On / Off</Typography>
-            <Typography className="reward-column-header">Extensions</Typography>
-            <Typography className="reward-column-header">Discount</Typography>
-            <Typography className="reward-column-header">Voucher</Typography>
-            <Typography className="reward-column-header">Wallet</Typography>
-            <Typography className="reward-column-header">Goodie</Typography>
+            {offerTypes.map((type, index) => (
+              <Typography key={index} className="reward-column-header">
+                {type}
+              </Typography>
+            ))}
           </Box>
 
-          {serviceData.map((row, index) => (
-            <Box key={index} className="table-row">
-              <Typography className="service-type">{row.serviceType}</Typography>
-              <Box className="on-off">
-                <Switch defaultChecked={row.onOff} />
+          <Box className="table-body-scroll">
+            {serviceTypes.map((row, index) => (
+              <Box key={index} className="table-row">
+                <Typography className="service-type">{row.name}</Typography>
+                <Box className="on-off">
+                  <Tooltip
+                    title={
+                      userRole !== "md" ? "Only MD can toggle this switch" : ""
+                    }
+                    disableHoverListener={userRole === "md"}
+                    placement="top"
+                    arrow
+                  >
+                    <span>
+                      {" "}
+                      <Switch
+                        defaultChecked={row.isActive}
+                        disabled={userRole !== "md"}
+                      />
+                    </span>
+                  </Tooltip>
+                </Box>
+
+                {renderRewardCell(
+                  {
+                    isChecked: row.extensionRole !== null,
+                    value: row.extensionRole,
+                  },
+                  userRole
+                )}
+                {renderRewardCell(
+                  {
+                    isChecked: row.discountRole !== null,
+                    value: row.discountRole,
+                  },
+                  userRole
+                )}
+                {renderRewardCell(
+                  {
+                    isChecked: row.voucherRole !== null,
+                    value: row.voucherRole,
+                  },
+                  userRole
+                )}
+                {renderRewardCell(
+                  {
+                    isChecked: row.walletRole !== null,
+                    value: row.walletRole,
+                  },
+                  userRole
+                )}
+                {renderRewardCell(
+                  {
+                    isChecked: row.goodieRole !== null,
+                    value: row.goodieRole,
+                  },
+                  userRole
+                )}
               </Box>
-              {renderRewardCell(row.extensions)}
-              {renderRewardCell(row.discount)}
-              {renderRewardCell(row.voucher)}
-              {renderRewardCell(row.wallet)}
-              {renderRewardCell(row.goodie)}
-            </Box>
-          ))}
+            ))}
+          </Box>
         </Box>
 
         <Box className="add-button-container">
@@ -178,12 +219,21 @@ const OfferSettingsCard: React.FC = () => {
         </Box>
       </Box>
 
-      <Dialog open={openDialog} onClose={handleDialogClose} className="custom-dialog">
-        <Box className="dialog-content-box">
-          <Typography className="dialog-message">Please subscribe to add new Services</Typography>
+      <Dialog
+        open={openDialog}
+        onClose={handleDialogClose}
+        className="custom-dialog"
+      >
+        <Box className="dialog-header">
           <Button onClick={handleDialogClose} className="dialog-close-button">
             <CloseIcon />
           </Button>
+        </Box>
+
+        <Box className="dialog-content-box">
+          <Typography className="dialog-message">
+            Please subscribe to add more
+          </Typography>
         </Box>
       </Dialog>
     </Box>

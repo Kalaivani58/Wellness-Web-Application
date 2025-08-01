@@ -5,218 +5,207 @@
   display: flex;
   justify-content: center;
   padding: 40px 20px;
-}
 
-.offer-console-container {
-  width: 95%;
-  max-width: 1350px;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 2.5px 2.5px rgb(160, 178, 174);
-  padding: 30px;
-  @include flexBox($direction: column);
-  gap: 20px;
-}
-
-.header-section {
-  @include flexBox($direction: column);
-  gap: 15px;
-  margin-bottom: 20px;
-
-  @media (min-width: 768px) {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0;
-  }
-
-  .page-title {
-    font-weight: 600;
-    color: #2d3748;
-    font-size: 1.6rem;
-  }
-
-  .header-actions {
+  .offer-console-container {
+    width: 95%;
+    max-width: 1350px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 2.5px 2.5px rgb(160, 178, 174);
+    padding: 30px;
     @include flexBox($direction: column);
-    gap: 10px;
 
-    @media (min-width: 768px) {
-      flex-direction: row;
-      align-items: center;
+    .header-section {
+      @include flexBox($direction: column);
       gap: 15px;
+      margin-bottom: 15px;
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+      }
+
+      .page-title {
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 1.6rem;
+      }
+
+      .header-actions {
+        @include flexBox($direction: column);
+        gap: 10px;
+
+        @media (min-width: 768px) {
+          flex-direction: row;
+          align-items: center;
+          gap: 15px;
+        }
+
+        .search-input-wrapper {
+          position: relative;
+          display: inline-block;
+
+          .search-input {
+            width: 180px;
+
+            .MuiOutlinedInput-root {
+              border-radius: 8px;
+              background-color: #f8f8f8;
+              padding-left: 32px !important;
+            }
+
+            .MuiInputBase-input {
+              padding-left: 0 !important;
+            }
+          }
+
+          .search-icon-inside {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            color: #666;
+            pointer-events: none;
+            z-index: 1;
+          }
+        }
+      }
     }
 
-    .search-input-wrapper {
-      position: relative;
-      display: inline-block;
+    .service-type-filter {
+      margin-bottom: 10px;
+      width: 100%;
 
-      .search-input {
-        width: 180px;
+      .service-type-dropdown {
+        min-width: 200px;
 
         .MuiOutlinedInput-root {
           border-radius: 8px;
           background-color: #f8f8f8;
-          padding-left: 32px !important;
         }
 
-        .MuiInputBase-input {
-          padding-left: 0 !important;
+        .MuiSelect-icon {
+          color: #2d3748;
+        }
+      }
+    }
+
+    .offer-cards-grid {
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      padding-bottom: 10px;
+      padding-top: 20px;
+      .scroll-container {
+        display: inline-flex;
+        gap: 20px;
+      }
+
+
+      .offer-card {
+        flex: 0 0 auto;
+        width: 300px;
+        background-color: #e6f7f2; /* light green background */
+        border: 1px solid #2ead84; /* green border */
+        border-radius: 8px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        height: auto; /* allow height to adjust */
+        transition: transform 0.2s ease;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0px 2px 5px 1px rgb(42, 184, 132);
+        }
+
+        .offer-card-content {
+          padding: 16px 20px;
+          flex-grow: 1;
+          background-color: transparent;
+        }
+
+        .offer-name {
+          color: #000;
+          font-weight: 700;
+          font-size: 1rem;
+          margin-bottom: 12px;
+        }
+
+        .offer-details {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          margin-bottom: 15px;
+
+          .detail-item {
+            display: grid;
+            grid-template-columns: 100px 10px 1fr; 
+            align-items: center;
+            font-size: 0.9rem;
+            color: #333;
+
+            .detail-label {
+              font-weight: 500;
+              color: #2d3748;
+              text-align: left;
+            }
+
+            .detail-colon {
+              text-align: center;
+              font-weight: 500;
+            }
+
+            .detail-value {
+              font-weight: 700;
+              color: #000;
+            }
+          }
+        }
+
+        .offer-card-actions {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0 10px 10px;
+          background: transparent;
+
+          .preview-button {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #2ead84;
+            text-transform: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+
+            &:hover {
+              background-color: #2ead84;
+              color: #fff;
+            }
+          }
+
+          .delete-button {
+            color: #e53e3e;
+
+            &:hover {
+              background-color: rgba(229, 62, 62, 0.1);
+            }
+          }
         }
       }
 
-      .search-icon-inside {
-        position: absolute;
-        top: 50%;
-        left: 10px;
-        transform: translateY(-50%);
-        color: #666;
-        pointer-events: none;
-        z-index: 1;
+      &::-webkit-scrollbar {
+        height: 8px;
       }
-    }
-  }
-}
-
-.date-dropdown {
-  min-width: 180px;
-
-  .MuiOutlinedInput-root {
-    border-radius: 8px;
-    background-color: #f8f8f8;
-    padding-left: 10px;
-  }
-
-  .MuiSelect-icon {
-    color: #2d3748;
-  }
-}
-
-.created-date-placeholder {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.created-date-text {
-  color: #999;
-  font-size: 14px;
-}
-
-.pt-session-filter {
-  margin-bottom: 20px;
-  width: 100%;
-
-  .pt-session-dropdown {
-    min-width: 200px;
-
-    .MuiOutlinedInput-root {
-      border-radius: 8px;
-      background-color: #f8f8f8;
-    }
-
-    .MuiSelect-icon {
-      color: #2d3748;
-    }
-  }
-}
-
-.offer-cards-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-
-  @media (min-width: 600px) {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
-
-  @media (min-width: 960px) {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  }
-
-  @media (min-width: 1200px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.offer-card {
-  background-color: #d5efe6;
-  border-radius: 12px;
-  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
-  @include flexBox($direction: column);
-  height: 100%;
-
-  .offer-card-content {
-    padding: 20px;
-    background-color: #d5efe6;
-    flex-grow: 1;
-  }
-
-  .offer-name {
-    color: #2d3748;
-    font-weight: 600;
-    margin-bottom: 15px;
-  }
-
-  .offer-details {
-    @include flexBox($direction: column);
-    gap: 8px;
-    margin-bottom: 20px;
-
-    .detail-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .detail-item {
-      color: #4a5568;
-      font-size: 0.9rem;
-      @include flexBox($align-items: center);
-      flex-wrap: wrap;
-
-      .detail-label {
-        font-weight: 500;
-        color: #2d3748;
-        flex-shrink: 0;
-        margin-right: 5px;
+      &::-webkit-scrollbar-thumb {
+        background: #83d2b9;
+        border-radius: 4px;
       }
-    }
-    
-    .detail-item-value {
-        font-size: 0.9rem;
-        color: #4a5568;
-    }
-  }
-
-  .offer-card-actions {
-    @include flexBox($align-items: center, $justify-content: space-between);
-    padding: 0 20px 20px;
-    margin-top: auto;
-    background-color: #d5efe6;
-
-    .preview-button {
-      background-color: #fff;
-      color: gray;
-      text-transform: none;
-      border-radius: 6px;
-      padding: 8px 15px;
-      font-size: 0.85rem;
-
-      &:hover {
-        background-color: #309b97;
-        color: #fff;
-      }
-
-      .MuiButton-startIcon {
-        margin-right: 5px;
-      }
-    }
-
-    .delete-button {
-      color: #e53e3e;
-
-      &:hover {
-        background-color: rgba(229, 62, 62, 0.1);
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
       }
     }
   }

@@ -128,7 +128,7 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
   useEffect(() => {
     if (!branchId) return;
 
-    apiGet(API.get_service_types_api(branchId)).then((res) => {
+    apiGet(API.get_service_types_api(branchId,"offer")).then((res) => {
       if (res?.status?.code === 1000 && Array.isArray(res.data)) {
         const types = res.data.map((item: any) => ({
           id: item.id,

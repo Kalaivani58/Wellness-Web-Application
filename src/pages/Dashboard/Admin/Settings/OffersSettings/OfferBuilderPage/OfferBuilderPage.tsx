@@ -75,7 +75,11 @@ interface DropdownOption {
   name: string;
 }
 
-const OfferBuilderPage: React.FC = () => {
+interface OfferBuilderPageProps {
+  branchId: number;
+}
+
+const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({branchId}) => {
   const [service, setService] = useState("");
   const [audience, setAudience] = useState("");
   const [offerType, setOfferType] = useState("");
@@ -129,35 +133,41 @@ const OfferBuilderPage: React.FC = () => {
     setAlertMessage(message);
     setAlertSeverity(severity);
   };
+  const fetchServiceOptions = (branchId: number, moduleType: string) => {
+    if (serviceOptionsFetched) return;
 
-  const branchId = 1;
-
-  const fetchServiceOptions = useCallback(async () => {
-    if (serviceOptionsFetched) {
-      return;
-    }
     setLoadingServiceOptions(true);
-    try {
-      const res = await apiGet(API.get_service_types_api(branchId));
-      if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-        setServiceOptions(
-          res.data.map((item: any) => ({ id: item.id, name: item.name }))
-        );
-        setServiceOptionsFetched(true);
-      } else {
+    const url = API.get_service_types_api(branchId, moduleType);
+
+    apiGet(url)
+      .then((response) => {
+        if (response?.status?.code === 1000 && Array.isArray(response.data)) {
+          setServiceOptions(
+            response.data.map((item: any) => ({
+              id: item.id,
+              name: item.name,
+            }))
+          );
+          setServiceOptionsFetched(true);
+        } else {
+          setServiceOptions([]);
+          console.warn("Failed to load service types:", response);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching service types:", err);
         setServiceOptions([]);
-        console.warn(
-          "API returned no data or an error for service types:",
-          res
-        );
-      }
-    } catch (error) {
-      console.error("Failed to fetch service types:", error);
-      setServiceOptions([]);
-    } finally {
-      setLoadingServiceOptions(false);
+      })
+      .finally(() => {
+        setLoadingServiceOptions(false);
+      });
+  };
+
+  useEffect(() => {
+    if (branchId) {
+      fetchServiceOptions(branchId, "offer");
     }
-  }, [branchId, serviceOptionsFetched]);
+  }, [branchId]);
 
   const fetchOfferTypeOptions = useCallback(async () => {
     if (offerTypeOptionsFetched) {
@@ -247,7 +257,6 @@ const OfferBuilderPage: React.FC = () => {
       });
   }, [branchId, searchTerm, serviceTypeFilter, dateFilter, offerUsedFilter]); // Dependencies for re-fetching offers
 
-  // Derive unique offer codes from the fetched offers for the "Offer Used" filter dropdown
   const uniqueOfferCodes = useMemo(() => {
     return Array.from(new Set(offers.map((offer) => offer.offerCode)));
   }, [offers]); // Re-calculate only when 'offers' changes
