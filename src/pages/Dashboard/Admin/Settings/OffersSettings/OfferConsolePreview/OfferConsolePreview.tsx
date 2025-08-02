@@ -23,6 +23,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
 
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 import "./OfferConsolePreview.scss";
@@ -117,7 +118,20 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
   const [selectedServiceType, setSelectedServiceType] = useState("");
   const [offers, setOffers] = useState<OfferCardProps[]>([]);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
 
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   useEffect(() => {
     apiGet(API.get_service_types_api(branchId, "offer"))
@@ -128,7 +142,6 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
       })
       .catch(() => setServiceTypes([]));
   }, [branchId]);
-
 
   const fetchOffers = () => {
     const queryParams = new URLSearchParams();
@@ -152,87 +165,92 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
     fetchOffers();
   }, [searchTerm, selectedServiceType, dateFilter]);
 
-
-  useEffect(() => {
-    const mockOffers: OfferCardProps[] = [
-      {
-        name: "Offer Name-1",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-2",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-3",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-4",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-1",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-2",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-3",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-      {
-        name: "Offer Name-4",
-        createdOn: "29-06-25 / 9:00 AM",
-        schedule: "24-06-25",
-        activePeriod: "30-06-25",
-        status: "Active",
-        audience: "All PT Clients",
-        count: 100,
-      },
-    ];
-    setOffers(mockOffers);
-  }, []);
+  // useEffect(() => {
+  //   const mockOffers: OfferCardProps[] = [
+  //     {
+  //       name: "Offer Name-1",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-2",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-3",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-4",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-1",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-2",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-3",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //     {
+  //       name: "Offer Name-4",
+  //       createdOn: "29-06-25 / 9:00 AM",
+  //       schedule: "24-06-25",
+  //       activePeriod: "30-06-25",
+  //       status: "Active",
+  //       audience: "All PT Clients",
+  //       count: 100,
+  //     },
+  //   ];
+  //   setOffers(mockOffers);
+  // }, []);
 
   return (
     <Box className="offer-console-preview-page">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Box className="offer-console-container">
         <Box className="header-section">
           <Typography variant="h5" className="page-title">
@@ -258,7 +276,6 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
               />
             </Box>
 
-           
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DatePicker
                 value={dateFilter}
@@ -285,7 +302,6 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
           </Box>
         </Box>
 
-    
         <Box className="service-type-filter">
           <FormControl
             variant="outlined"
@@ -313,7 +329,6 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
           </FormControl>
         </Box>
 
- 
         <Box className="offer-cards-grid">
           <Box className="scroll-container">
             {offers.map((offer, index) => (

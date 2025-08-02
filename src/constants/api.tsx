@@ -270,9 +270,11 @@ export const OFFERS_RULES_API = `${BASE_URL}/offers/rules`;
 export const offers_rule = (ruleId: number) =>
   `${BASE_URL}/offers/rules/${ruleId}`;
 
-export const GET_OFFERS_LIST_API = `${BASE_URL}/offers`;
+export const GET_OFFERS_LIST_API = `${BASE_URL}/offers/list`;
 
 export const GENERATE_OFFER_CODE_API = `${BASE_URL}/offers/generate-offer`;
+
+export const GET_TARGET_AUDIENCE_API = `${BASE_URL}/offers/service-type/target-audiences`;
 
 // export function get_sentiment_counts_api(params: URLSearchParams): string {
 //   throw new Error("Function not implemented.");
