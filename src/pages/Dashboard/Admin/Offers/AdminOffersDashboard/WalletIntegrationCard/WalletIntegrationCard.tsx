@@ -1,21 +1,37 @@
-import React from "react";
-import { Box, Typography, Paper } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import {
+  Box,
+  Typography,
+  Paper,
+  IconButton,
+  Snackbar,
+  Alert,
+} from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import wallet from "../../../../../../../src/assets/media/gif/wallet.gif";
-import { IconButton } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert"; 
 import "./WalletIntegrationCard.scss";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
-const WalletIntegrationCard: React.FC = () => {
-  const totalOffersCreated = 150;
-  const activeOffers = 150;
-  const expiredOffers = 100;
-  const offersApproved = 100;
-  const offersRejected = 100;
+interface WalletIntegrationCardProps {
+  branchId: number;
+  serviceId?: number;
+  month?: number;
+}
 
-
-  const offersRedeemed = offersApproved;
-  const totalOffersIssued = totalOffersCreated;
-  const conversionRate = ((offersRedeemed / totalOffersIssued) * 100).toFixed(0);
+const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
+  branchId,
+  serviceId,
+  month,
+}) => {
+  const [totalOffersCreated, setTotalOffersCreated] = useState(0);
+  const [activeOffers, setActiveOffers] = useState(0);
+  const [expiredOffers, setExpiredOffers] = useState(0);
+  const [offersApproved, setOffersApproved] = useState(0);
+  const [offersRejected, setOffersRejected] = useState(0);
+  const [conversionRate, setConversionRate] = useState(0);
+  const [alertOpen, setAlertOpen] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
 
   const progressData = [
     { label: "Pre-Sale", value: 200, maxValue: 800 },
@@ -24,100 +40,153 @@ const WalletIntegrationCard: React.FC = () => {
     { label: "PT Renewal", value: 200, maxValue: 800 },
   ];
 
+  
+
+  useEffect(() => {
+    if (!branchId || !serviceId || !month) return;
+
+    const query = new URLSearchParams({
+      branchId: branchId.toString(),
+      serviceId: serviceId.toString(),
+      month: month.toString(),
+    });
+
+    apiGet(`${API.GET_OFFERS_METRICS_BASE_API}?${query.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && res.data) {
+          const d = res.data;
+          setTotalOffersCreated(d.total_created ?? 0);
+          setActiveOffers(d.active ?? 0);
+          setExpiredOffers(d.expired ?? 0);
+          setOffersApproved(d.approved ?? 0);
+          setOffersRejected(d.rejected ?? 0);
+          setConversionRate(Math.round(d.conversion_rate ?? 0));
+        } else {
+          setAlertMessage("No wallet data found.");
+          setAlertOpen(true);
+        }
+      })
+      .catch(() => {
+        setAlertMessage("Failed to fetch wallet metrics.");
+        setAlertOpen(true);
+      });
+  }, [branchId, serviceId, month]);
+
+
+
+  const radius = 18;
+  const strokeWidth = 4;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset =
+    circumference - (conversionRate / 100) * circumference;
+
   return (
-    <Paper elevation={3} className="wallet-integration-card">
-      <Box className="card-header">
-        <Box className="icon-container">
-          <img src={wallet} alt="wallet Icon" className="wallet-icon" />
-        </Box>
-        <Typography className="card-title">Wallet Integration</Typography>
-           <IconButton className="more-options-button" size="small">
-                  <MoreVertIcon fontSize="small" />
-                </IconButton>
-      </Box>
-
-      <Box className="card-body">
- 
-        <Box className="left-section">
-          <Box className="metric-card full-width">
-            <Typography className="metric-label">Total Offer Created</Typography>
-            <Typography className="metric-value">{totalOffersCreated}</Typography>
+    <>
+      <Paper elevation={3} className="wallet-integration-card">
+        <Box className="card-header">
+          <Box className="icon-container">
+            <img src={wallet} alt="Wallet Icon" className="wallet-icon" />
           </Box>
-
-          <Box className="metrics-grid">
-            <Box className="metric-card">
-              <Typography className="metric-label">Active Offers</Typography>
-              <Typography className="metric-value">{activeOffers}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Expired Offers</Typography>
-              <Typography className="metric-value">{expiredOffers}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Offers Approved</Typography>
-              <Typography className="metric-value">{offersApproved}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Offers Rejected</Typography>
-              <Typography className="metric-value">{offersRejected}</Typography>
-            </Box>
-          </Box>
-
-     
-          <Box className="conversion-rate">
-            <Box className="progress-circle-wrapper">
-              <svg
-                className="progress-circle-svg"
-                width="40"
-                height="40"
-                viewBox="0 0 40 40"
-              >
-                <circle
-                  className="progress-circle-bg"
-                  cx="20"
-                  cy="20"
-                  r="18"
-                  strokeWidth="4"
-                />
-                <circle
-                  className="progress-circle-fg"
-                  cx="20"
-                  cy="20"
-                  r="18"
-                  strokeWidth="4"
-                  strokeDasharray={2 * Math.PI * 18}
-                  strokeDashoffset={(1 - parseFloat(conversionRate) / 100) * 2 * Math.PI * 18}
-                />
-              </svg>
-              <Box className="progress-text-container">
-                <Typography className="progress-percentage">{conversionRate}%</Typography>
-              </Box>
-            </Box>
-            <Typography className="progress-label">Offer Conversion Rate</Typography>
-          </Box>
+          <Typography className="card-title">Wallet Integration</Typography>
+          <IconButton className="more-options-button" size="small">
+            <MoreVertIcon fontSize="small" />
+          </IconButton>
         </Box>
 
-    
-        <Box className="right-section">
-          {progressData.map((item, idx) => (
-            <Box key={idx} className="progress-bar-group">
-              <Box className="bar-header">
-                <Typography className="label-text">{item.label}</Typography>
-                <Typography className="bar-value">{item.value}</Typography>
+        <Box className="card-body">
+   
+          <Box className="left-section">
+            <Box className="metric-card full-width">
+              <Typography className="metric-label">Total Offer Created</Typography>
+              <Typography className="metric-value">{totalOffersCreated}</Typography>
+            </Box>
+
+            <Box className="metrics-grid">
+              <Box className="metric-card">
+                <Typography className="metric-label">Active Offers</Typography>
+                <Typography className="metric-value">{activeOffers}</Typography>
               </Box>
-              <Box className="progress-bar-container">
-                <Box
-                  className="progress-bar-fill"
-                  style={{
-                    width: `${(item.value / item.maxValue) * 100}%`,
-                  }}
-                ></Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Expired Offers</Typography>
+                <Typography className="metric-value">{expiredOffers}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Offers Approved</Typography>
+                <Typography className="metric-value">{offersApproved}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Offers Rejected</Typography>
+                <Typography className="metric-value">{offersRejected}</Typography>
               </Box>
             </Box>
-          ))}
+
+            <Box className="conversion-rate">
+              <Box className="progress-circle-wrapper">
+                <svg
+                  className="progress-circle-svg"
+                  width="40"
+                  height="40"
+                  viewBox="0 0 40 40"
+                >
+                  <circle
+                    className="progress-circle-bg"
+                    cx="20"
+                    cy="20"
+                    r={radius}
+                    strokeWidth={strokeWidth}
+                  />
+                  <circle
+                    className="progress-circle-fg"
+                    cx="20"
+                    cy="20"
+                    r={radius}
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={circumference}
+                    strokeDashoffset={strokeDashoffset}
+                  />
+                </svg>
+                <Box className="progress-text-container">
+                  <Typography className="progress-percentage">
+                    {conversionRate}%
+                  </Typography>
+                </Box>
+              </Box>
+              <Typography className="progress-label">Offer Conversion Rate</Typography>
+            </Box>
+          </Box>
+
+          <Box className="right-section">
+            {progressData.map((item, idx) => (
+              <Box key={idx} className="progress-bar-group">
+                <Box className="bar-header">
+                  <Typography className="label-text">{item.label}</Typography>
+                  <Typography className="bar-value">{item.value}</Typography>
+                </Box>
+                <Box className="progress-bar-container">
+                  <Box
+                    className="progress-bar-fill"
+                    style={{
+                      width: `${(item.value / item.maxValue) * 100}%`,
+                    }}
+                  ></Box>
+                </Box>
+              </Box>
+            ))}
+          </Box>
         </Box>
-      </Box>
-    </Paper>
+      </Paper>
+
+      <Snackbar
+        open={alertOpen}
+        autoHideDuration={4000}
+        onClose={() => setAlertOpen(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity="error" onClose={() => setAlertOpen(false)}>
+          {alertMessage}
+        </Alert>
+      </Snackbar>
+    </>
   );
 };
 

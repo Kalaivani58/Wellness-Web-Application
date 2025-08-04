@@ -33,7 +33,7 @@ import {
     Star,
     FilterList,
     AccessTime,
-  
+
 } from "@mui/icons-material";
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -231,28 +231,28 @@ const DataStructure: React.FC<DataStructureProps> = ({ branchId }) => {
                         </Select>
                     </FormControl>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <DatePicker
-    value={filters.dateRange}
-    onChange={handleDateChange}
-   
-    renderInput={(params) => (
-      <TextField
-        {...params}
-        placeholder="Select Date"
-        size="small"
-        className="filter-select date-picker-input"
-        InputProps={{
-          ...params.InputProps,
-          startAdornment: (
-            <InputAdornment position="start">
-              <AccessTime fontSize="small" />
-            </InputAdornment>
-          ),
-          endAdornment: params.InputProps?.endAdornment, 
-        }}
-      />
-    )}
-  />
+                        <DatePicker
+                            value={filters.dateRange}
+                            onChange={handleDateChange}
+
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    placeholder="Select Date"
+                                    size="small"
+                                    className="filter-select date-picker-input"
+                                    InputProps={{
+                                        ...params.InputProps,
+                                        startAdornment: (
+                                            <InputAdornment position="start">
+                                                <AccessTime fontSize="small" />
+                                            </InputAdornment>
+                                        ),
+                                        endAdornment: params.InputProps?.endAdornment,
+                                    }}
+                                />
+                            )}
+                        />
 
                     </LocalizationProvider>
                     <FormControl size="small" className="filter-select">

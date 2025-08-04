@@ -277,3 +277,14 @@ export const GET_OFFERS_LIST_API = `${BASE_URL}/offers/list`;
 export const GENERATE_OFFER_CODE_API = `${BASE_URL}/offers/generate-offer`;
 
 export const GET_TARGET_AUDIENCE_API = `${BASE_URL}/offers/service-type/target-audiences`;
+
+export const GET_OFFERS_METRICS_BASE_API = `${BASE_URL}/offers/metrics/basic`;
+
+export const GET_OFFERS_METRICS_MEMBERSHIP_RENEWAL =  `${BASE_URL}/offers/metrics/offers/membership-renewal`;
+
+export const GET_OFFERS_METRICS_PT_SUBSCRIPTION =   `${BASE_URL}/offers/metrics/pt-subscription`;
+
+export const GET_OFFERS_METRICS_PT_RENEWAL =   `${BASE_URL}/offers/metrics/pt-renewal`;
+
+export const GET_OFFERS_METRICS_CLASS_BOOKING =   `${BASE_URL}/offers/metrics/class-booking`;
+

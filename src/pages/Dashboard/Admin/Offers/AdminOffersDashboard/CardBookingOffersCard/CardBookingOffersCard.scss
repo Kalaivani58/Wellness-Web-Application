@@ -6,13 +6,13 @@
   display: flex;
   flex-direction: column;
   border-radius: 1rem !important;
- box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) !important;
+  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) !important;
   padding: 1rem;
   background-color: #fff;
   border: 0.063rem solid #e5e7eb;
   width: 49%;
   min-width: 21.875rem;
-  height: 23.75rem;
+  height: 20.5rem;
   box-sizing: border-box;
   overflow: hidden;
   margin-right: auto;
@@ -20,13 +20,13 @@
 
   .icon-container {
     width: 2.188rem;
-    height:2.188rem;
+    height: 2.188rem;
     background-color: #f3f4f6;
     border-radius: 0.375rem;
     display: flex;
- border:0.063rem solid rgb(108,108,108);
-  @include flexBox($align-items: center, $justify-content: center);
-    margin-right:0.5rem;
+    border: 0.063rem solid rgb(108, 108, 108);
+    @include flexBox($align-items: center, $justify-content: center);
+    margin-right: 0.5rem;
     color: blue;
 
     .booking-icon {
@@ -39,15 +39,15 @@
   .card-header {
     display: flex;
     @include flexBox($justify-content: space-between, $align-items: center);
-    margin-bottom:1rem;
-     background: #fff !important;
+    margin-bottom: 1rem;
+    background: #fff !important;
 
     .card-title {
       font-weight: 700;
       font-size: 1.2rem;
       color: #1f2937 !important;
       display: flex;
-       @include flexBox($align-items: center);
+      @include flexBox($align-items: center);
       gap: 0.5rem;
       margin-right: auto;
 
@@ -78,8 +78,8 @@
       .metric-card {
         background-color: #f9fafb;
         border: 0.063rem solid #f3f4f6;
-        padding: 0.375rem 0.75rem;
-        border-radius:0.375rem;
+        padding: 0.2rem 0.75rem;
+        border-radius: 0.375rem;
 
         .metric-label {
           font-size: 0.75rem;
@@ -100,13 +100,13 @@
       }
 
       .offer-conversion-container {
-          display: flex;
+        display: flex;
         @include flexBox($align-items: center);
         gap: 0.625rem;
         margin-right: -2rem;
-        margin-top:1.563rem;
+        margin-bottom: 5rem;
 
-         .progress-circle-wrapper {
+        .progress-circle-wrapper {
           position: relative;
           width: 2.5rem;
           height: 2.5rem;
@@ -123,19 +123,19 @@
           }
 
           .progress-circle-bg {
-             fill: none;
+            fill: none;
             stroke: #e5e7eb;
           }
 
           .progress-circle-fg {
-             fill: none;
+            fill: none;
             stroke: #f59e0b;
             stroke-linecap: round;
             transition: stroke-dashoffset 0.4s ease;
           }
 
           .progress-text-container {
-             position: absolute;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
@@ -152,7 +152,7 @@
         }
 
         .progress-label {
-          font-size: 0.8rem;
+          font-size: 1rem;
           color: #6b7280;
           font-weight: 500;
         }
@@ -164,18 +164,23 @@
       display: flex;
       flex-direction: column;
 
+      &.scrollable-y {
+        overflow-y: auto;
+        max-height: 100%;
+      }
+
       .chart-headers {
         display: flex;
         justify-content: space-around;
         padding: auto;
-        margin-bottom:0.5rem;
+        margin-bottom: 0.5rem;
 
         .chart-header-title {
           font-size: 0.8rem;
           font-weight: 600;
           color: #374151;
           margin-right: 0.938rem;
-         
+
         }
       }
 
@@ -213,9 +218,9 @@
           position: relative;
 
           .bar-container {
-            height:1.563rem;
+            height: 1.563rem;
             display: flex;
-           @include flexBox($align-items: center);
+            @include flexBox($align-items: center);
             z-index: 1;
 
             .bar {
@@ -223,29 +228,62 @@
               height: 0.625rem;
               border-radius: 5rem;
               display: flex;
-             @include flexBox($align-items: center);
+              @include flexBox($align-items: center);
               white-space: nowrap;
               max-width: 100%;
             }
           }
 
-          .bar-container:nth-of-type(1) .bar { background-color: #ef4444; }
-          .bar-container:nth-of-type(2) .bar { background-color: #22c55e; }
-          .bar-container:nth-of-type(3) .bar { background-color: #3b82f6; }
-          .bar-container:nth-of-type(4) .bar { background-color: #f97316; }
-          
-          &.left {
-            .bar-container:nth-of-type(1) .bar { width: calc(160 / 250 * 100%); }
-            .bar-container:nth-of-type(2) .bar { width: calc(140 / 250 * 100%); }
-            .bar-container:nth-of-type(3) .bar { width: calc(180 / 250 * 100%); }
-            .bar-container:nth-of-type(4) .bar { width: calc(40 / 250 * 100%); }
+          .bar-container:nth-of-type(1) .bar {
+            background-color: #ef4444;
           }
-          
+
+          .bar-container:nth-of-type(2) .bar {
+            background-color: #22c55e;
+          }
+
+          .bar-container:nth-of-type(3) .bar {
+            background-color: #3b82f6;
+          }
+
+          .bar-container:nth-of-type(4) .bar {
+            background-color: #f97316;
+          }
+
+          &.left {
+            .bar-container:nth-of-type(1) .bar {
+              width: calc(160 / 250 * 100%);
+            }
+
+            .bar-container:nth-of-type(2) .bar {
+              width: calc(140 / 250 * 100%);
+            }
+
+            .bar-container:nth-of-type(3) .bar {
+              width: calc(180 / 250 * 100%);
+            }
+
+            .bar-container:nth-of-type(4) .bar {
+              width: calc(40 / 250 * 100%);
+            }
+          }
+
           &.right {
-            .bar-container:nth-of-type(1) .bar { width: calc(200 / 250 * 100%); }
-            .bar-container:nth-of-type(2) .bar { width: calc(170 / 250 * 100%); }
-            .bar-container:nth-of-type(3) .bar { width: calc(190 / 250 * 100%); }
-            .bar-container:nth-of-type(4) .bar { width: calc(70 / 250 * 100%); }
+            .bar-container:nth-of-type(1) .bar {
+              width: calc(200 / 250 * 100%);
+            }
+
+            .bar-container:nth-of-type(2) .bar {
+              width: calc(170 / 250 * 100%);
+            }
+
+            .bar-container:nth-of-type(3) .bar {
+              width: calc(190 / 250 * 100%);
+            }
+
+            .bar-container:nth-of-type(4) .bar {
+              width: calc(70 / 250 * 100%);
+            }
           }
 
           &.left .bar-container {
@@ -264,8 +302,13 @@
             pointer-events: none;
             z-index: 0;
 
-            &.left { left: 0; }
-            &.right { right: 0; }
+            &.left {
+              left: 0;
+            }
+
+            &.right {
+              right: 0;
+            }
 
             .grid-line {
               position: absolute;
@@ -278,20 +321,50 @@
 
           &.left {
             border-right: 0.063rem solid #e5e7eb;
-            .vertical-grid-lines .grid-line:nth-child(1) { right: calc((50 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(2) { right: calc((100 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(3) { right: calc((150 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(4) { right: calc((200 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(5) { right: calc((250 / 250) * 90%); }
+
+            .vertical-grid-lines .grid-line:nth-child(1) {
+              right: calc((50 / 250) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(2) {
+              right: calc((100 / 250) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(3) {
+              right: calc((150 / 250) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(4) {
+              right: calc((200 / 250) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(5) {
+              right: calc((250 / 250) * 90%);
+            }
           }
 
           &.right {
-            border-left:0.063rem solid #e5e7eb;
-            .vertical-grid-lines .grid-line:nth-child(1) { left: calc((50 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(2) { left: calc((100 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(3) { left: calc((150 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(4) { left: calc((200 / 250) * 90%); }
-            .vertical-grid-lines .grid-line:nth-child(5) { left: calc((250 / 250) * 90%); }
+            border-left: 0.063rem solid #e5e7eb;
+
+            .vertical-grid-lines .grid-line:nth-child(1) {
+              left: calc((50 / 260) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(2) {
+              left: calc((100 / 260) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(3) {
+              left: calc((150 / 260) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(4) {
+              left: calc((200 / 260) * 90%);
+            }
+
+            .vertical-grid-lines .grid-line:nth-child(5) {
+              left: calc((250 / 260) * 90%);
+            }
           }
         }
 
@@ -300,7 +373,7 @@
           display: flex;
           flex-direction: column;
           justify-content: space-evenly;
-         @include flexBox($align-items: center);
+          @include flexBox($align-items: center);
 
           .category-label {
             font-size: 0.8rem;
@@ -315,7 +388,7 @@
         margin-top: 0.5rem;
 
         .x-axis-labels {
-         
+
           gap: 0.125rem;
           @include flexBox($justify-content: space-between, $align-items: center);
           flex-grow: 1;
@@ -324,28 +397,33 @@
 
           &.left,
           &.right {
-            border-top: 0.063rem solid #e5e7eb; 
-            margin-top:-0.5rem;
+            border-top: 0.063rem solid #e5e7eb;
+            margin-top: -0.5rem;
+
           }
-        
+
 
           &.left {
             flex-direction: row-reverse;
-            padding-right:1.563rem;
-            
+            padding-right: 1.563rem;
+
           }
-          
+
 
           &.right {
             padding-left: 1.563rem;
+
+
           }
 
           &.center {
             flex-grow: 0;
             width: 5.625rem;
+
           }
 
           .x-axis-label {
+            flex: 1;
             font-size: 0.438rem;
             color: #6b7280;
             word-break: keep-all;

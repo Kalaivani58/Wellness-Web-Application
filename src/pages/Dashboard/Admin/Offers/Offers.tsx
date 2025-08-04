@@ -14,7 +14,6 @@ import OfferUtilizationData from "./OfferUtilizationData/OfferUtilizationData";
 import AdminOffersDashboard from "./AdminOffersDashboard/AdminOffersDashboard";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
-
 import "./Offers.scss";
 
 interface Branch {
@@ -151,9 +150,15 @@ const Offer: React.FC = () => {
       </Box>
 
       <Box className="content-area">
-        {tabValue === 0 && <OffersManagement branchId={branchFilter} />}
-        {tabValue === 1 && <OfferUtilizationData branchId={branchFilter} />}
-        {tabValue === 2 && <AdminOffersDashboard branchId={branchFilter} />}
+        {tabValue === 0 && branchFilter !== null && (
+          <OffersManagement branchId={branchFilter} />
+        )}
+        {tabValue === 1 && branchFilter !== null && (
+          <OfferUtilizationData branchId={branchFilter} />
+        )}
+        {tabValue === 2 && branchFilter !== null && (
+          <AdminOffersDashboard branchId={branchFilter} />
+        )}
       </Box>
     </Box>
   );

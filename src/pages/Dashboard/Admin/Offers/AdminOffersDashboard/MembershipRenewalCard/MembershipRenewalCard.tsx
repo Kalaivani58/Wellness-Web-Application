@@ -1,42 +1,119 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography, Paper, IconButton } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Paper,
+  IconButton,
+  Snackbar,
+  Alert,
+} from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import "./MembershipRenewalCard.scss";
 import membership from "../../../../../../../src/assets/media/gif/membership.gif";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
-const MembershipRenewalCard: React.FC = () => {
-  const totalOffersCreated = 150;
-  const activeOffers = 150;
-  const expiredOffers = 100;
-  const offersApproved = 100;
-  const offersRejected = 100;
+interface MembershipRenewalCardProps {
+  branchId: number;
+  serviceId: number;
+  month: number;
+}
 
-  const totalOffersIssued = totalOffersCreated;
-  const offersRedeemed = offersApproved;
-
-  const conversionRate = Math.round(
-    (offersRedeemed / totalOffersIssued) * 100
-  );
-
+const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
+  branchId,
+  serviceId,
+  month,
+}) => {
+  const [totalOffersCreated, setTotalOffersCreated] = useState(0);
+  const [activeOffers, setActiveOffers] = useState(0);
+  const [expiredOffers, setExpiredOffers] = useState(0);
+  const [offersApproved, setOffersApproved] = useState(0);
+  const [offersRejected, setOffersRejected] = useState(0);
+  const [conversionRate, setConversionRate] = useState(0);
   const [animatedValue, setAnimatedValue] = useState(0);
+  const [alertOpen, setAlertOpen] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [membershipChartData, setMembershipChartData] = useState<
+    { label: string; withOffer: number; withoutOffer: number }[]
+  >([]);
+
+  const handleAlertClose = () => setAlertOpen(false);
 
   useEffect(() => {
-    let start = 0;
-    const end = conversionRate;
+    if (!branchId || !serviceId || !month) return;
+
+    const queryParams = new URLSearchParams({
+      branchId: branchId.toString(),
+      serviceId: serviceId.toString(),
+      month: month.toString(),
+    });
+
+    apiGet(`${API.GET_OFFERS_METRICS_BASE_API}?${queryParams.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && res.data) {
+          const data = res.data;
+          setTotalOffersCreated(data.total_created ?? 0);
+          setActiveOffers(data.active ?? 0);
+          setExpiredOffers(data.expired ?? 0);
+          setOffersApproved(data.approved ?? 0);
+          setOffersRejected(data.rejected ?? 0);
+          setConversionRate(Math.round(data.conversion_rate ?? 0));
+        } else {
+          setAlertMessage("No data found for Membership Renewals.");
+          setAlertOpen(true);
+        }
+      })
+      .catch(() => {
+        setAlertMessage("Failed to fetch Membership Renewal data.");
+        setAlertOpen(true);
+      });
+  }, [branchId, serviceId, month]);
+
+  useEffect(() => {
+    let current = 0;
     const duration = 600;
-    const increment = end / (duration / 10);
+    const stepTime = 10;
+    const increment = conversionRate / (duration / stepTime);
 
     const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        start = end;
+      current += increment;
+      if (current >= conversionRate) {
+        current = conversionRate;
         clearInterval(timer);
       }
-      setAnimatedValue(Math.round(start));
-    }, 10);
+      setAnimatedValue(Math.round(current));
+    }, stepTime);
 
     return () => clearInterval(timer);
   }, [conversionRate]);
+
+
+  useEffect(() => {
+    if (!branchId || !serviceId || !month) return;
+
+    const queryParams = new URLSearchParams({
+      branchId: branchId.toString(),
+      serviceId: serviceId.toString(),
+      month: month.toString(),
+    });
+
+    apiGet(`${API.GET_OFFERS_METRICS_MEMBERSHIP_RENEWAL}?${queryParams.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res?.data)) {
+          const formatted = res.data.map((item: any) => ({
+            label: item.label ?? "N/A",
+            withOffer: item.with_offer ?? 0,
+            withoutOffer: item.without_offer ?? 0,
+          }));
+          setMembershipChartData(formatted);
+        } else {
+          setMembershipChartData([]);
+        }
+      })
+      .catch(() => {
+        setMembershipChartData([]);
+      });
+  }, [branchId, serviceId, month]);
 
   const radius = 18;
   const strokeWidth = 4;
@@ -44,145 +121,130 @@ const MembershipRenewalCard: React.FC = () => {
   const strokeDashoffset =
     circumference - (conversionRate / 100) * circumference;
 
-  const CHART_HEIGHT_PX = 200;
-  const MAX_Y_AXIS_VALUE = 500;
-  const scaleFactor = CHART_HEIGHT_PX / MAX_Y_AXIS_VALUE;
+  const chartData = membershipChartData;
+  const SCALE = 200 / 500;
 
   return (
-    <Paper elevation={2} className="membership-renewal-card">
-      <Box className="card-header">
-        <Box className="icon-container">
-          <img
-            src={membership}
-            alt="Membership Icon"
-            className="membership-icon"
-          />
+    <>
+      <Paper elevation={2} className="membership-renewal-card">
+        <Box className="card-header">
+          <Box className="icon-container">
+            <img src={membership} alt="Membership Icon" className="membership-icon" />
+          </Box>
+          <Typography className="card-title">Membership Renewal Offers</Typography>
+          <IconButton className="more-options-button" size="small">
+            <MoreVertIcon fontSize="small" />
+          </IconButton>
         </Box>
-        <Typography className="card-title">
-          Membership Renewal Card
-        </Typography>
 
-     
-        <IconButton className="more-options-button" size="small">
-          <MoreVertIcon fontSize="small" />
-        </IconButton>
-      </Box>
+        <Box className="card-body">
 
-      <Box className="card-body">
-        <Box className="left-section">
-          <Box className="metric-card full-width">
-            <Typography className="metric-label">Total Offer Created</Typography>
-            <Typography className="metric-value">{totalOffersCreated}</Typography>
-          </Box>
+          <Box className="left-section">
+            <Box className="metric-card full-width">
+              <Typography className="metric-label">Total Offer Created</Typography>
+              <Typography className="metric-value">{totalOffersCreated}</Typography>
+            </Box>
 
-          <Box className="metrics-grid">
-            <Box className="metric-card">
-              <Typography className="metric-label">Active Offers</Typography>
-              <Typography className="metric-value">{activeOffers}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Expired Offers</Typography>
-              <Typography className="metric-value">{expiredOffers}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Offers Approved</Typography>
-              <Typography className="metric-value">{offersApproved}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Offers Rejected</Typography>
-              <Typography className="metric-value">{offersRejected}</Typography>
-            </Box>
-          </Box>
-
-          <Box className="conversion-rate">
-            <Box className="progress-circle-wrapper">
-              <svg
-                className="progress-circle-svg"
-                width="40"
-                height="40"
-                viewBox="0 0 40 40"
-              >
-                <circle
-                  className="progress-circle-bg"
-                  cx="20"
-                  cy="20"
-                  r={radius}
-                  strokeWidth={strokeWidth}
-                />
-                <circle
-                  className="progress-circle-fg"
-                  cx="20"
-                  cy="20"
-                  r={radius}
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                />
-              </svg>
-              <Box className="progress-text-container">
-                <Typography className="progress-percentage">
-                  {animatedValue}%
-                </Typography>
+            <Box className="metrics-grid">
+              <Box className="metric-card">
+                <Typography className="metric-label">Active Offers</Typography>
+                <Typography className="metric-value">{activeOffers}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Expired Offers</Typography>
+                <Typography className="metric-value">{expiredOffers}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Offers Approved</Typography>
+                <Typography className="metric-value">{offersApproved}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Offers Rejected</Typography>
+                <Typography className="metric-value">{offersRejected}</Typography>
               </Box>
             </Box>
-            <Box className="progress-label">
-              <Typography className="progress-text">
-                Offer Conversion Rate
-              </Typography>
-            </Box>
-          </Box>
-        </Box>
 
-        <Box className="right-section">
-          <Box className="bar-chart-container">
-            <Box className="y-axis-labels">
-              <Typography className="y-axis-label">0</Typography>
-              <Typography className="y-axis-label">100</Typography>
-              <Typography className="y-axis-label">200</Typography>
-              <Typography className="y-axis-label">300</Typography>
-              <Typography className="y-axis-label">400</Typography>
-              <Typography className="y-axis-label">500</Typography>
-            </Box>
-
-            <Box className="bar-chart">
-              {[
-                { label: "1 Month", withOffer: 360, withoutOffer: 130 },
-                { label: "3 Months", withOffer: 200, withoutOffer: 120 },
-                { label: "6 Months", withOffer: 280, withoutOffer: 130 },
-                { label: "12 Months", withOffer: 120, withoutOffer: 120 },
-              ].map((data, idx) => (
-                <Box key={idx} className="bar-group">
-                  <Box
-                    className="bar without-offers"
-                    style={{
-                      height: `${data.withoutOffer * scaleFactor}px`,
-                    }}
+            <Box className="conversion-rate">
+              <Box className="progress-circle-wrapper">
+                <svg className="progress-circle-svg" viewBox="0 0 40 40">
+                  <circle
+                    className="progress-circle-bg"
+                    cx="20"
+                    cy="20"
+                    r={radius}
+                    strokeWidth={strokeWidth}
                   />
-                  <Box
-                    className="bar with-offers"
-                    style={{
-                      height: `${data.withOffer * scaleFactor}px`,
-                    }}
+                  <circle
+                    className="progress-circle-fg"
+                    cx="20"
+                    cy="20"
+                    r={radius}
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={circumference}
+                    strokeDashoffset={strokeDashoffset}
                   />
-                  <Typography className="bar-label">{data.label}</Typography>
+                </svg>
+                <Box className="progress-text-container">
+                  <Typography className="progress-percentage">{conversionRate}%</Typography>
                 </Box>
-              ))}
+              </Box>
+              <Typography className="progress-label">Offer Conversion Rate</Typography>
             </Box>
           </Box>
 
-          <Box className="chart-legend">
-            <Box className="legend-item">
-              <Box className="legend-color with-offers" />
-              <Typography>With Offers</Typography>
+  
+          <Box className="right-section">
+            <Box className="scroll-wrapper">
+              <Box className="bar-chart-container">
+                <Box className="y-axis-labels">
+                  {[500, 400, 300, 200, 100, 0].map((val) => (
+                    <Typography key={val} className="y-axis-label">{val}</Typography>
+                  ))}
+                </Box>
+
+                <Box className="bar-chart">
+                  {chartData.map((item, idx) => (
+                    <Box key={idx} className="bar-group">
+                      <Box
+                        className="bar without-offers"
+                        style={{ height: `${item.withoutOffer * SCALE}px` }}
+                      />
+                      <Box
+                        className="bar with-offers"
+                        style={{ height: `${item.withOffer * SCALE}px` }}
+                      />
+                      <Typography className="bar-label">{item.label}</Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
             </Box>
-            <Box className="legend-item">
-              <Box className="legend-color without-offers" />
-              <Typography>Without Offers</Typography>
+
+            <Box className="chart-legend">
+              <Box className="legend-item">
+                <Box className="legend-color with-offers" />
+                <Typography>With Offers</Typography>
+              </Box>
+              <Box className="legend-item">
+                <Box className="legend-color without-offers" />
+                <Typography>Without Offers</Typography>
+              </Box>
             </Box>
           </Box>
         </Box>
-      </Box>
-    </Paper>
+      </Paper>
+
+      <Snackbar
+        open={alertOpen}
+        autoHideDuration={5000}
+        onClose={handleAlertClose}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert onClose={handleAlertClose} severity="error">
+          {alertMessage}
+        </Alert>
+      </Snackbar>
+    </>
   );
 };
 
