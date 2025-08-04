@@ -210,7 +210,6 @@ const PostPaymentManagement = () => {
       if (debouncedSearchQuery) {
         url += `&search=${debouncedSearchQuery}`;
       }
-      console.log("Fetching members with URL:", url);
 
       apiGet(url)
         .then((response) => {

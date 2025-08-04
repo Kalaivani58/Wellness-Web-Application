@@ -184,7 +184,6 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({ refreshData, setRefre
       .catch((error) => {
         showAlert("Error fetching active index data.", "error");
         setActivityData(getInitialData());
-        console.error("Active Index API Error:", error);
       })
       .finally(() => {
         setLoading(false);

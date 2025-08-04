@@ -266,7 +266,6 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
         }
       })
       .catch((error) => {
-        console.error("Error fetching attendance data:", error);
         showAlert("An error occurred while fetching attendance data.", "error");
         setAttendanceData(getInitialData());
       })

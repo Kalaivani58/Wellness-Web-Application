@@ -1,113 +1,185 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Box,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  Typography,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Button,
   Dialog,
   DialogContent,
-  Button,
-  TextField
-} from '@mui/material';
+  Typography,
+  TextField,
+  Select,
+  MenuItem,
+} from "@mui/material";
 
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
+import SendIcon from "@mui/icons-material/Send";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import { Dayjs } from "dayjs";
+import { convertDayjsToTimestamp } from "../../../../../../../utils/TimeUtils";
 
-import './VoucherSection.scss';
+import "./VoucherSection.scss";
+
+interface OfferRulePayload {
+  pricingConfig: Record<string, any>;
+  flatDiscountConfig: Record<string, any>;
+  walletPoints: number;
+  voucherIds: number[];
+  goodieIds: Record<string, any>;
+  extensionConfig: Record<string, any>;
+  offerLifespan: {
+    startDate: number | null;
+    endDate: number | null;
+  };
+}
+
+interface VoucherPointsSectionProps {
+  branchId: number;
+  serviceTypeName?: string;
+  targetAudience?: string;
+  handleCreateOfferRuleApi: (payload: OfferRulePayload) => void;
+}
 
 const voucherOptions = [
-  'WELCOME10',
-  'PTFLEX50',
-  'WALBONUS100',
-  'EARLYBIRD25',
-  'GYMFESTJUN'
+  { id: 1, code: "WELCOME10" },
+  { id: 2, code: "PTFLEX50" },
+  { id: 3, code: "WALBONUS100" },
+  { id: 4, code: "EARLYBIRD25" },
+  { id: 5, code: "GYMFESTJUN" },
 ];
 
-const VoucherSection: React.FC = () => {
-  const [openDialog, setOpenDialog] = useState(false);
-  const [startDate, setStartDate] = useState<Date | null>(null);
-  const [endDate, setEndDate] = useState<Date | null>(null);
+const VoucherSection: React.FC<VoucherPointsSectionProps> = ({
+  branchId,
+  serviceTypeName,
+  targetAudience,
+  handleCreateOfferRuleApi,
+}) => {
+  const [showLifespanDialog, setShowLifespanDialog] = useState(false);
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [endDate, setEndDate] = useState<Dayjs | null>(null);
+  const [voucherId, setVoucherId] = useState<number>();
+
+  const handleSendVoucherData = () => {
+    const payload: OfferRulePayload = {
+      pricingConfig: {},
+      flatDiscountConfig: {},
+      walletPoints: 0,
+      voucherIds: voucherId ? [voucherId] : [],
+      goodieIds: {},
+      extensionConfig: {},
+      offerLifespan: {
+        startDate: startDate ? convertDayjsToTimestamp(startDate) : null,
+        endDate: endDate ? convertDayjsToTimestamp(endDate) : null,
+      },
+    };
+
+    handleCreateOfferRuleApi(payload);
+
+    setShowLifespanDialog(false);
+    setStartDate(null);
+    setEndDate(null);
+  };
 
   return (
-    <Box className="voucher-section">
-      <Box className="voucher-table-container">
-        <table className="voucher-table">
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Target Audience</th>
-              <th>Voucher</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Membership Renewal</td>
-              <td>Early Renewal</td>
-              <td>
-                <FormControl size="small" fullWidth>
-                  <InputLabel>Select</InputLabel>
-                  <Select defaultValue="" label="Select">
-                    <MenuItem value="">Select</MenuItem>
+    <>
+      <Box className="voucher-points-card">
+        <TableContainer component={Paper} className="voucher-table-container">
+          <Table className="voucher-table">
+            <TableHead>
+              <TableRow>
+                <TableCell>Service</TableCell>
+                <TableCell>Target Audience</TableCell>
+                <TableCell align="right">Voucher</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow>
+                <TableCell>{serviceTypeName}</TableCell>
+                <TableCell>{targetAudience}</TableCell>
+                <TableCell align="right">
+                  <Select
+                    size="small"
+                    value={voucherId || ""}
+                    onChange={(e) => setVoucherId(Number(e.target.value))}
+                    displayEmpty
+                    fullWidth
+                  >
                     {voucherOptions.map((voucher) => (
-                      <MenuItem key={voucher} value={voucher}>
-                        {voucher}
+                      <MenuItem key={voucher.id} value={voucher.id}>
+                        {voucher.code}
                       </MenuItem>
                     ))}
                   </Select>
-                </FormControl>
-              </td>
-            </tr>
-            <tr>
-              <td>Membership Renewal</td>
-              <td>Renewal</td>
-              <td>
-                <FormControl size="small" fullWidth>
-                  <InputLabel>Select</InputLabel>
-                  <Select defaultValue="" label="Select">
-                    <MenuItem value="">Select</MenuItem>
-                    {voucherOptions.map((voucher) => (
-                      <MenuItem key={voucher} value={voucher}>
-                        {voucher}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </Box>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </TableContainer>
 
-      <Box className="next-button-wrapper">
-        <button className="next-button" onClick={() => setOpenDialog(true)}>
-          Next →
-        </button>
+        <Box className="voucher-next-btn-container">
+          <Button
+            className="next-button"
+            onClick={() => setShowLifespanDialog(true)}
+          >
+            Next →
+          </Button>
+        </Box>
       </Box>
-
 
       <Dialog
-        open={openDialog}
-        onClose={() => setOpenDialog(false)}
+        open={showLifespanDialog}
+        onClose={() => {
+          setShowLifespanDialog(false);
+          setStartDate(null);
+          setEndDate(null);
+        }}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
+        className="offer-lifespan-dialog"
       >
         <Box className="offer-lifespan-card">
           <Box className="card-header">
-            <Typography className="card-title">Set Offer Lifespan</Typography>
+            <Typography className="card-title">Offer Life Span</Typography>
+            <IconButton
+              className="close-icon"
+              onClick={() => {
+                setShowLifespanDialog(false);
+                setStartDate(null);
+                setEndDate(null);
+              }}
+            >
+              <CloseIcon />
+            </IconButton>
           </Box>
 
           <DialogContent className="card-content">
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
               <Box className="date-row">
                 <Typography className="date-label">Start Date</Typography>
                 <DateTimePicker
                   value={startDate}
                   onChange={(newValue) => setStartDate(newValue)}
+                  inputFormat="DD/MM/YYYY hh:mm A"
                   renderInput={(params) => (
-                    <TextField {...params} size="small" variant="outlined" fullWidth />
+                    <TextField
+                      {...params}
+                      placeholder="Set Date/Time"
+                      size="small"
+                      variant="outlined"
+                      fullWidth
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Set Date/Time",
+                      }}
+                    />
                   )}
                 />
               </Box>
@@ -117,27 +189,39 @@ const VoucherSection: React.FC = () => {
                 <DateTimePicker
                   value={endDate}
                   onChange={(newValue) => setEndDate(newValue)}
+                  inputFormat="DD/MM/YYYY hh:mm A"
                   renderInput={(params) => (
-                    <TextField {...params} size="small" variant="outlined" fullWidth />
+                    <TextField
+                      {...params}
+                      placeholder="Set Date/Time"
+                      size="small"
+                      variant="outlined"
+                      fullWidth
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Set Date/Time",
+                      }}
+                    />
                   )}
                 />
               </Box>
             </LocalizationProvider>
           </DialogContent>
 
-        <Box className="save-button-container">
+          <Box className="send-button-container">
             <Button
-              onClick={() => setOpenDialog(false)}
               variant="contained"
-              className="save-button"
+              className="send-button"
+              endIcon={<SendIcon />}
+              onClick={handleSendVoucherData}
+              disabled={!startDate || !endDate}
             >
-              Save
+              Send
             </Button>
           </Box>
         </Box>
-        
       </Dialog>
-    </Box>
+    </>
   );
 };
 

@@ -1,118 +1,70 @@
 @use "../../../../../../../styles/mixins" as *;
 @use "../../../../../../../styles/variables" as *;
 
-.voucher-section {
-  background-color: rgb(229, 235, 234);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  width: 100%;
-  max-width: 31.25rem;
-  height: 100%;
-  box-sizing: border-box;
-  min-height: 36rem;
-  overflow: hidden;
+.voucher-points-card {
+  background-color: #2ead8524;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(222, 10, 10, 0.06);
+  min-height: 33rem;
+  max-width: 445px;
+  height: 20px;
 
   @include flexBox($direction: column);
   @include flexBox($justify-content: space-between);
 
   .voucher-table-container {
-    background: #fff;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    box-shadow: 0 0.188rem 0.625rem rgba(0, 0, 0, 0.06);
-    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 
     .voucher-table {
-      width: 100%;
+      min-width: 100%;
+      font-size: 0.9rem;
       border-collapse: collapse;
-      table-layout: fixed;
 
-      thead {
-        background-color: #fff;
-
-        th {
-          padding: 0.625rem 0.875rem;
-          font-weight: 600;
-          font-size: 0.9rem;
-          color: #333;
-          text-align: center;
-          border-bottom: 0.063rem solid #ddd;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          vertical-align: middle;
-        }
+      th {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #333;
+        padding: 12px;
+        text-align: center;
       }
 
-      tbody {
-        tr {
-          border-bottom: 0.063rem solid #e0e0e0;
+      td {
+        width: 30%;
+        font-size: 0.85rem;
+        color: #444;
+        padding: 12px;
+        text-align: center;
 
-          td {
-            padding: 0.375rem;
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: #222;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: center;
-            vertical-align: middle;
+        &:last-child {
+          font-weight: 600;
+          color: #2eb088;
 
-            &:last-child {
-              .MuiFormControl-root {
-                width: 100%;
-                margin: 0;
-                min-height: 3.125rem;
-
-                .MuiSelect-select {
-                  padding: 0.25rem 0.5rem ;
-                  font-size: 0.78rem;
-                }
-
-                .MuiOutlinedInput-root {
-                  border-radius: 0.375rem;
-
-                  .MuiOutlinedInput-notchedOutline {
-                    border-color: #ccc;
-                    border-width: 0.063rem;
-                  }
-
-                  &:hover .MuiOutlinedInput-notchedOutline {
-                    border-color: #aaa;
-                  }
-
-                  &.Mui-focused .MuiOutlinedInput-notchedOutline {
-                    border-color: #2eb088;
-                  }
-                }
-              }
+          .MuiTextField-root {
+            width: 50%;
+            .MuiInputBase-input {
+              text-align: center;
             }
-          }
-
-          &:last-child {
-            border-bottom: none;
           }
         }
       }
     }
   }
 
-  .next-button-wrapper {
+  .voucher-next-btn-container {
+    margin-top: 16px;
     @include flexBox($justify-content: flex-end);
-    margin-top: 1.5rem;
 
     .next-button {
       background-color: #2eb088;
       color: white;
-      padding: 0.625rem 1.25rem;
-      font-size: 0.9rem;
       font-weight: 600;
-      border: none;
-      border-radius:0.5rem;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-      margin-top: 17rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      text-transform: none;
 
       &:hover {
         background-color: #259f78;
@@ -121,128 +73,109 @@
   }
 }
 
-
 .offer-lifespan-dialog {
+  .MuiDialog-root {
+    .MuiBackdrop-root {
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: none;
+    }
+
+    .MuiPaper-root {
+      background: transparent !important;
+      box-shadow: none;
+    }
+  }
+
   .MuiDialog-paper {
-    border: none ;
-    outline: none ;
-    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1) ;
-    border-radius: 1rem ;
-    width: 90vw ;
-    max-width: 37.5rem;
-    margin: 0 ;
-    padding: 1.25rem;
-    background-color: transparent ;
-    display: flex ;
-    align-items: center ;
-    justify-content: center ;
-
-    &:focus,
-    &:focus-visible {
-      outline: none ;
-      border: none ;
-    }
+    box-shadow: none;
+    background: transparent !important;
   }
 
-  .MuiDialogContent-root {
-    padding: 0 ;
-  }
-
-  .MuiBackdrop-root {
-    background-color: rgba(0, 0, 0, 0.3) ;
-  }
-
-  
-.offer-lifespan-card {
-  background-color: #ffffff;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  margin: 0 auto; 
-  margin-bottom:3.125rem;
-  width: 90%;
-  max-width: 31.25rem;
-  min-height: 12.5rem;
-  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  margin-top: 3.125rem;
-
-  .card-header {
-    background: rgb(46, 176, 136);
-    padding: 1rem 1.5rem;
-    color: #ffffff;
-
-    .card-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
-    }
-  }
-
-  .card-content {
-    background-color: #ffffff;
-    padding: 1.5rem;
+  .offer-lifespan-card {
+    background: #fff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    overflow: hidden;
 
-    .date-row {
+    .card-header {
+      background: #2eb088;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
 
-      .date-label {
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: #333;
-        min-width:5rem;
-        text-align: left;
+      .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fff;
       }
 
-      .set-datetime-btn {
-        background-color: #f8f9fa;
-        color: #666;
-        border: 0.063rem solid #e0e0e0;
-        border-radius: 0.375rem;
-        padding: 0.5rem 1rem;
-        font-size: 0.813rem;
-        font-weight: 400;
+      .close-icon {
+        color: #fff;
+        padding: 4px;
+      }
+    }
+
+    .card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      background-color: #fff;
+
+      .date-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+
+        &.outlined {
+          border: 1px solid #ddd;
+          border-radius: 6px;
+          padding: 12px;
+        }
+
+        .date-label {
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: #333;
+        }
+
+        .set-datetime-btn {
+          text-transform: none;
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: #333;
+          background: #fff;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+
+          &:hover {
+            background: #f5f5f5;
+          }
+        }
+      }
+    }
+
+    .send-button-container {
+      display: flex;
+      justify-content: flex-end;
+      padding: 12px 16px;
+
+      .send-button {
+        background: #2eb088;
         text-transform: none;
-        min-width:7.5rem;
+        font-weight: 600;
+        padding: 6px 20px;
 
         &:hover {
-          background-color: #e9ecef;
-          border-color: #ddd;
+          background: #239b74;
         }
       }
     }
   }
-
-  .save-button-container {
-    background-color: transparent;
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: flex-end;
-    border-top: none;
-
-    .save-button {
-      background-color: #28a745;
-      color: #ffffff;
-      font-weight: 600;
-      padding: 0.625rem 1.5rem;
-      border-radius: 0.375rem;
-      font-size: 0.875rem;
-      border: none;
-      text-transform: none;
-      transition: background-color 0.3s ease;
-
-      &:hover {
-        background-color: #218838;
-        color: #ffffff;
-      }
-    }
-  }
-}
 }

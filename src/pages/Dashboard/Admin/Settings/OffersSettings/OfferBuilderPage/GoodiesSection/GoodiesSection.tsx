@@ -1,34 +1,90 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Button,
   Dialog,
   DialogContent,
+  DialogActions,
+  Checkbox,
   Typography,
   IconButton,
   TextField,
-} from '@mui/material';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import CloseIcon from '@mui/icons-material/Close';
-import AddIcon from '@mui/icons-material/Add';
-import RemoveIcon from '@mui/icons-material/Remove';
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import SendIcon from "@mui/icons-material/Send";
+import RemoveIcon from "@mui/icons-material/Remove";
+import AddIcon from "@mui/icons-material/Add";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import { Dayjs } from "dayjs";
+import { convertDayjsToTimestamp } from "../../../../../../../utils/TimeUtils";
 
-import './GoodiesSection.scss';
+import "./GoodiesSection.scss";
 
-const initialItems = [
-  { id: 1, name: 'Gym Shaker Bottle', sku: 'SKU-GYM-SHD1', stock: 120, quantity: 2 },
-  { id: 2, name: 'T-Shirt', sku: 'SKU-TSHL-01', stock: 300, quantity: 2 },
-];
+interface OfferRulePayload {
+  pricingConfig: Record<string, any>;
+  flatDiscountConfig: Record<string, any>;
+  walletPoints: number;
+  voucherIds: number[];
+  goodieIds: Record<string, any>;
+  extensionConfig: Record<string, any>;
+  offerLifespan: {
+    startDate: number | null;
+    endDate: number | null;
+  };
+}
 
-const GoodiesSection: React.FC = () => {
-  const [showDateDialog, setShowDateDialog] = useState(false);
+interface GoodieItem {
+  id: number;
+  name: string;
+  sku: string;
+  stock: number;
+  quantity: number;
+}
+
+interface GoodiesSectionProps {
+  branchId: number;
+  offerCode?: string;
+  serviceTypeName?: string;
+  targetAudience?: string;
+  handleCreateOfferRuleApi: (payload: OfferRulePayload) => void;
+}
+
+const GoodiesSection: React.FC<GoodiesSectionProps> = ({
+  branchId,
+  serviceTypeName,
+  targetAudience,
+  handleCreateOfferRuleApi,
+}) => {
+  const [showLifespanDialog, setShowLifespanDialog] = useState(false);
   const [showGoodieDialog, setShowGoodieDialog] = useState(false);
 
-  const [startDate, setStartDate] = useState<Date | null>(null);
-  const [endDate, setEndDate] = useState<Date | null>(null);
-  const [goodies, setGoodies] = useState(initialItems);
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [endDate, setEndDate] = useState<Dayjs | null>(null);
+  const [goodies, setGoodies] = useState<GoodieItem[]>([]);
+  const [selectedGoodies, setSelectedGoodies] = useState<
+    { id: number; quantity: number }[]
+  >([]);
+
+  const handleToggleGoodie = (id: number) => {
+    setSelectedGoodies((prev) => {
+      const exists = prev.find((g) => g.id === id);
+      if (exists) {
+        return prev.filter((g) => g.id !== id);
+      } else {
+        const item = goodies.find((g) => g.id === id);
+        return item ? [...prev, { id, quantity: item.quantity }] : prev;
+      }
+    });
+  };
 
   const handleQuantityChange = (id: number, delta: number) => {
     setGoodies((prev) =>
@@ -38,143 +94,219 @@ const GoodiesSection: React.FC = () => {
           : item
       )
     );
+    setSelectedGoodies((prev) =>
+      prev.map((g) =>
+        g.id === id
+          ? { ...g, quantity: Math.max(0, (g.quantity || 0) + delta) }
+          : g
+      )
+    );
   };
 
+  const handleSaveGoodies = () => {
+    setShowGoodieDialog(false);
+  };
+
+  const handleCloseGoodieDialog = () => {
+    setShowGoodieDialog(false);
+  };
+
+  const handleSendGoodieData = () => {
+    const payload: OfferRulePayload = {
+      pricingConfig: {},
+      flatDiscountConfig: {},
+      walletPoints: 0,
+      voucherIds: [],
+      goodieIds: selectedGoodies.map((item) => ({
+        id: item.id,
+        quantity: item.quantity,
+      })),
+      extensionConfig: {},
+      offerLifespan: {
+        startDate: startDate ? convertDayjsToTimestamp(startDate) : null,
+        endDate: endDate ? convertDayjsToTimestamp(endDate) : null,
+      },
+    };
+
+    handleCreateOfferRuleApi(payload);
+    setShowLifespanDialog(false);
+    setStartDate(null);
+    setEndDate(null);
+  };
+
+  useEffect(() => {
+    const apiGoodies = [
+      { id: 1, name: "Gym Shaker Bottle", sku: "SKU-GYM-SHD1", stock: 120 },
+      { id: 2, name: "T-Shirt", sku: "SKU-TSHL-01", stock: 300 },
+    ];
+
+    setGoodies(apiGoodies.map((item) => ({ ...item, quantity: 0 })));
+  }, []);
+
   return (
-    <Box className="goodies-section">
- 
-      <Box className="goodies-table-container">
-        <table className="goodies-table">
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Target Audience</th>
-              <th>Goodies</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Membership Renewal</td>
-              <td>Early Renewal</td>
-              <td>
-                <Button variant="outlined" className="choose-button">Choose</Button>
-              </td>
-            </tr>
-            <tr>
-              <td>Membership Renewal</td>
-              <td>Renewal</td>
-              <td>
-                <Button variant="outlined" className="choose-button">Choose</Button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <>
+      <Box className="goodie-points-card">
+        <TableContainer component={Paper} className="goodie-table-container">
+          <Table className="goodie-table">
+            <TableHead>
+              <TableRow>
+                <TableCell>Service</TableCell>
+                <TableCell>Target Audience</TableCell>
+                <TableCell align="right">Goodies</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow>
+                <TableCell>{serviceTypeName}</TableCell>
+                <TableCell>{targetAudience}</TableCell>
+                <TableCell align="right">
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    onClick={() => {
+                      setShowGoodieDialog(true);
+                    }}
+                  >
+                    Choose
+                  </Button>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </TableContainer>
+
+        <Box className="goodie-next-btn-container">
+          <Button
+            className="next-button"
+            onClick={() => setShowLifespanDialog(true)}
+          >
+            Next →
+          </Button>
+        </Box>
       </Box>
 
-    
-      <Box className="button-group">
-        <Button className="add-button" onClick={() => setShowGoodieDialog(true)}>Add +</Button>
-        <Button className="next-button" onClick={() => setShowDateDialog(true)}>Next →</Button>
-      </Box>
-
-  
-      <Dialog 
-        open={showGoodieDialog} 
-        onClose={() => setShowGoodieDialog(false)} 
-        maxWidth="md" 
+      <Dialog
+        open={showGoodieDialog}
+        onClose={handleCloseGoodieDialog}
+        maxWidth="sm"
         fullWidth
-        PaperProps={{
-          style: {
-            backgroundColor: 'transparent',
-            boxShadow: 'none',
-            overflow: 'visible'
-          }
-        }}
+        className="goodie-dialog"
       >
-        <Box className="goodie-popup-card">
-          <Box className="goodie-popup-header">
-            <IconButton 
-              className="close-button"
-              onClick={() => setShowGoodieDialog(false)}
-              size="small"
+        <Box className="goodie-dialog-header">
+          <Typography variant="h6">Choose Goodies</Typography>
+          <IconButton onClick={handleCloseGoodieDialog} className="close-btn">
+            <CloseIcon />
+          </IconButton>
+        </Box>
+
+        <DialogContent className="goodie-dialog-content">
+          <TableContainer component={Paper}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell></TableCell>
+                  <TableCell>Goodie Item</TableCell>
+                  <TableCell>SKU</TableCell>
+                  <TableCell>Stock Available</TableCell>
+                  <TableCell>No of Items</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {goodies.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell>
+                      <Checkbox
+                        checked={selectedGoodies.some((g) => g.id === item.id)}
+                        onChange={() => handleToggleGoodie(item.id)}
+                      />
+                    </TableCell>
+                    <TableCell>{item.name}</TableCell>
+                    <TableCell>{item.sku}</TableCell>
+                    <TableCell>{item.stock}</TableCell>
+                    <TableCell>
+                      <Box className="quantity-box">
+                        <IconButton
+                          size="small"
+                          onClick={() => handleQuantityChange(item.id, -1)}
+                        >
+                          <RemoveIcon />
+                        </IconButton>
+                        <Typography className="quantity-text">
+                          {item.quantity}
+                        </Typography>
+                        <IconButton
+                          size="small"
+                          onClick={() => handleQuantityChange(item.id, 1)}
+                        >
+                          <AddIcon />
+                        </IconButton>
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </DialogContent>
+
+        <DialogActions className="goodie-dialog-actions">
+          <Button
+            variant="contained"
+            color="success"
+            onClick={handleSaveGoodies}
+          >
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={showLifespanDialog}
+        onClose={() => {
+          setShowLifespanDialog(false);
+          setStartDate(null);
+          setEndDate(null);
+        }}
+        fullWidth
+        maxWidth="xs"
+        className="offer-lifespan-dialog"
+      >
+        <Box className="offer-lifespan-card">
+          <Box className="card-header">
+            <Typography className="card-title">Offer Life Span</Typography>
+            <IconButton
+              className="close-icon"
+              onClick={() => {
+                setShowLifespanDialog(false);
+                setStartDate(null);
+                setEndDate(null);
+              }}
             >
-              <CloseIcon fontSize="small" />
+              <CloseIcon />
             </IconButton>
           </Box>
 
-          <Box className="goodie-popup-content">
-            <Box className="goodie-popup-table-container">
-              <table className="goodie-popup-table">
-                <thead>
-                  <tr>
-                    <th>Goodie Item</th>
-                    <th>SKU</th>
-                    <th>Stock Available</th>
-                    <th>No of Item</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {goodies.map((item) => (
-                    <tr key={item.id}>
-                      <td className="goodie-name">{item.name}</td>
-                      <td className="goodie-sku">{item.sku}</td>
-                      <td className="goodie-stock">{item.stock}</td>
-                      <td>
-                        <Box className="quantity-control-popup">
-                          <Box className="quantity-wrapper">
-                            <IconButton 
-                              size="small" 
-                              className="quantity-btn minus-btn"
-                              onClick={() => handleQuantityChange(item.id, -1)}
-                            >
-                              <RemoveIcon fontSize="small" />
-                            </IconButton>
-                            <span className="quantity-display">{item.quantity}</span>
-                            <IconButton 
-                              size="small" 
-                              className="quantity-btn plus-btn"
-                              onClick={() => handleQuantityChange(item.id, 1)}
-                            >
-                              <AddIcon fontSize="small" />
-                            </IconButton>
-                          </Box>
-                        </Box>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Box>
-
-            <Box className="popup-footer-buttons">
-              <Button className="popup-add-btn">
-                Add +
-              </Button>
-              <Button 
-                className="popup-save-btn" 
-                onClick={() => setShowGoodieDialog(false)}
-              >
-                Save ✓
-              </Button>
-            </Box>
-          </Box>
-        </Box>
-      </Dialog>
-
-
-      <Dialog open={showDateDialog} onClose={() => setShowDateDialog(false)} fullWidth maxWidth="sm">
-        <Box className="offer-lifespan-card">
-          <Box className="card-header">
-            <Typography className="card-title">Set Offer Lifespan</Typography>
-          </Box>
           <DialogContent className="card-content">
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
               <Box className="date-row">
                 <Typography className="date-label">Start Date</Typography>
                 <DateTimePicker
                   value={startDate}
                   onChange={(newValue) => setStartDate(newValue)}
-                  renderInput={(params) => <TextField {...params} fullWidth size="small" />}
+                  inputFormat="DD/MM/YYYY hh:mm A"
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      placeholder="Set Date/Time"
+                      size="small"
+                      variant="outlined"
+                      fullWidth
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Set Date/Time",
+                      }}
+                    />
+                  )}
                 />
               </Box>
 
@@ -183,18 +315,39 @@ const GoodiesSection: React.FC = () => {
                 <DateTimePicker
                   value={endDate}
                   onChange={(newValue) => setEndDate(newValue)}
-                  renderInput={(params) => <TextField {...params} fullWidth size="small" />}
+                  inputFormat="DD/MM/YYYY hh:mm A"
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      placeholder="Set Date/Time"
+                      size="small"
+                      variant="outlined"
+                      fullWidth
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Set Date/Time",
+                      }}
+                    />
+                  )}
                 />
               </Box>
             </LocalizationProvider>
           </DialogContent>
-          <Box className="save-button-container">
-            <Button onClick={() => setShowDateDialog(false)} variant="contained" className="save-button">Save</Button>
+
+          <Box className="send-button-container">
+            <Button
+              variant="contained"
+              className="send-button"
+              endIcon={<SendIcon />}
+              onClick={handleSendGoodieData}
+              disabled={!startDate || !endDate}
+            >
+              Send
+            </Button>
           </Box>
         </Box>
-        
       </Dialog>
-    </Box>
+    </>
   );
 };
 

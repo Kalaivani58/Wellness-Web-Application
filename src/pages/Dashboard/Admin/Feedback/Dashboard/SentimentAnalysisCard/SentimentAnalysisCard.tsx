@@ -148,10 +148,6 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
           }
         })
         .catch((error) => {
-          console.error(
-            "Error fetching service and category types (Promise caught):",
-            error
-          );
           showAlert("Error fetching service and category types", "error");
           setAllServicesData([]);
           setServiceFilter("");
@@ -162,10 +158,6 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
           setLoading(false);
         });
     } catch (syncError: any) {
-      console.error(
-        "Synchronous error calling get_service_types_with_categories_api:",
-        syncError
-      );
       showAlert(
         `API Function Error (Service Types): ${syncError.message}`,
         "error"
@@ -217,10 +209,6 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
           }
         })
         .catch((error) => {
-          console.error(
-            "Error fetching sentiment analysis data (Promise caught):",
-            error
-          );
           showAlert("Failed to fetch sentiment analysis data", "error");
         })
         .finally(() => {
@@ -228,10 +216,6 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
           setRefreshData(false);
         });
     } catch (syncError: any) {
-      console.error(
-        "Synchronous error calling GET_SENTIMENT_ANALYSIS_API:",
-        syncError
-      );
       showAlert(
         `API Function Error (Sentiment Analysis): ${syncError.message}`,
         "error"

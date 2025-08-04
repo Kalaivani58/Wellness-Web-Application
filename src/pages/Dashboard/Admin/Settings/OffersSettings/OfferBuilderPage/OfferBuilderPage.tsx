@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Button,
   Card,
   CardContent,
-  Chip,
   FormControl,
   IconButton,
   InputLabel,
@@ -94,10 +93,22 @@ type OfferTypeKey =
   | "discount_percent"
   | "discount_flat"
   | "voucher"
-  | "wallet_points"
+  | "wallet"
   | "goodie"
   | "extension";
 
+interface OfferRulePayload {
+  pricingConfig: Record<string, any>;
+  flatDiscountConfig: Record<string, any>;
+  walletPoints: number;
+  voucherIds: number[];
+  goodieIds: Record<string, any>;
+  extensionConfig: Record<string, any>;
+  offerLifespan: {
+    startDate: number | null;
+    endDate: number | null;
+  };
+}
 const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
   const [serviceType, setServiceType] = useState<ServiceTypes | null>(null);
   const [audience, setAudience] = useState<TargetAudience | null>(null);
@@ -196,11 +207,11 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
           setServiceOptionsFetched(true);
         } else {
           setServiceTypes([]);
-          console.warn("Failed to load service types:", response);
+          showAlert("Failed to fetch service types.", "error");
         }
       })
-      .catch((err) => {
-        console.error("Error fetching service types:", err);
+      .catch(() => {
+        showAlert("Error fetching service types", "error");
         setServiceTypes([]);
       })
       .finally(() => {
@@ -214,208 +225,49 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
       fetchOffersList(0, { branchId });
       fetchTargetAudienceOptions();
     }
-    // setTargetAudienceOptions([
-    //   {
-    //     id: 1,
-    //     service_name: "Pre Sale",
-    //     value: "all-leads-1m",
-    //     label: "All leads (1 Month)",
-    //   },
-    //   {
-    //     id: 2,
-    //     service_name: "Pre Sale",
-    //     value: "all-leads-3m",
-    //     label: "All leads (3 Months)",
-    //   },
-    //   {
-    //     id: 3,
-    //     service_name: "Pre Sale",
-    //     value: "all-leads-6m",
-    //     label: "All leads (6 Months)",
-    //   },
-    //   {
-    //     id: 4,
-    //     service_name: "Pre Sale",
-    //     value: "all-leads-12m",
-    //     label: "All leads (12 Months)",
-    //   },
-    //   {
-    //     id: 5,
-    //     service_name: "Pre Sale",
-    //     value: "lost-customer",
-    //     label: "Lost Customer",
-    //   },
-
-    //   {
-    //     id: 6,
-    //     service_name: "Membership Renewal",
-    //     value: "early-renewal-1m",
-    //     label: "Early renewal (1 Month)",
-    //   },
-    //   {
-    //     id: 7,
-    //     service_name: "Membership Renewal",
-    //     value: "early-renewal-3m",
-    //     label: "Early renewal (3 Months)",
-    //   },
-    //   {
-    //     id: 8,
-    //     service_name: "Membership Renewal",
-    //     value: "early-renewal-6m",
-    //     label: "Early renewal (6 Months)",
-    //   },
-    //   {
-    //     id: 9,
-    //     service_name: "Membership Renewal",
-    //     value: "early-renewal-12m",
-    //     label: "Early renewal (12 Months)",
-    //   },
-    //   {
-    //     id: 10,
-    //     service_name: "Membership Renewal",
-    //     value: "renewal-1m",
-    //     label: "Renewal (1 Month)",
-    //   },
-    //   {
-    //     id: 11,
-    //     service_name: "Membership Renewal",
-    //     value: "renewal-3m",
-    //     label: "Renewal (3 Months)",
-    //   },
-    //   {
-    //     id: 12,
-    //     service_name: "Membership Renewal",
-    //     value: "renewal-6m",
-    //     label: "Renewal (6 Months)",
-    //   },
-    //   {
-    //     id: 13,
-    //     service_name: "Membership Renewal",
-    //     value: "renewal-12m",
-    //     label: "Renewal (12 Months)",
-    //   },
-
-    //   {
-    //     id: 14,
-    //     service_name: "PT Renewal",
-    //     value: "pt-early-renewal-1m",
-    //     label: "PT early renewal (1 Month)",
-    //   },
-    //   {
-    //     id: 15,
-    //     service_name: "PT Renewal",
-    //     value: "pt-early-renewal-3m",
-    //     label: "PT early renewal (3 Months)",
-    //   },
-    //   {
-    //     id: 16,
-    //     service_name: "PT Renewal",
-    //     value: "pt-early-renewal-6m",
-    //     label: "PT early renewal (6 Months)",
-    //   },
-    //   {
-    //     id: 17,
-    //     service_name: "PT Renewal",
-    //     value: "pt-early-renewal-12m",
-    //     label: "PT early renewal (12 Months)",
-    //   },
-    //   {
-    //     id: 18,
-    //     service_name: "PT Renewal",
-    //     value: "pt-renewal-1m",
-    //     label: "PT renewal (1 Month)",
-    //   },
-    //   {
-    //     id: 19,
-    //     service_name: "PT Renewal",
-    //     value: "pt-renewal-3m",
-    //     label: "PT renewal (3 Months)",
-    //   },
-    //   {
-    //     id: 20,
-    //     service_name: "PT Renewal",
-    //     value: "pt-renewal-6m",
-    //     label: "PT renewal (6 Months)",
-    //   },
-    //   {
-    //     id: 21,
-    //     service_name: "PT Renewal",
-    //     value: "pt-renewal-12m",
-    //     label: "PT renewal (12 Months)",
-    //   },
-
-    //   {
-    //     id: 22,
-    //     service_name: "PT Session",
-    //     value: "new-member",
-    //     label: "New Member",
-    //   },
-    //   {
-    //     id: 23,
-    //     service_name: "PT Session",
-    //     value: "no-pt-history",
-    //     label: "No PT History",
-    //   },
-
-    //   {
-    //     id: 24,
-    //     service_name: "Classes",
-    //     value: "new-class",
-    //     label: "New Class",
-    //   },
-    //   {
-    //     id: 25,
-    //     service_name: "Classes",
-    //     value: "class-pt-attendees",
-    //     label: "Class PT Attendees",
-    //   },
-
-    //   {
-    //     id: 26,
-    //     service_name: "Campaign",
-    //     value: "all-active-members",
-    //     label: "All Active Members",
-    //   },
-    //   {
-    //     id: 27,
-    //     service_name: "Campaign",
-    //     value: "lapsed-members",
-    //     label: "Lapsed Members",
-    //   },
-
-    //   {
-    //     id: 28,
-    //     service_name: "Feedback",
-    //     value: "recent-pt-or-class-completed",
-    //     label: "Recent PT or Class Completed",
-    //   },
-    //   {
-    //     id: 29,
-    //     service_name: "Feedback",
-    //     value: "members-with-complaints",
-    //     label: "Members with Complaints",
-    //   },
-
-    //   {
-    //     id: 30,
-    //     service_name: "Survey",
-    //     value: "survey-all-active-members",
-    //     label: "All Active Members",
-    //   },
-    //   {
-    //     id: 31,
-    //     service_name: "Survey",
-    //     value: "survey-new-members",
-    //     label: "New Members",
-    //   },
-    //   {
-    //     id: 32,
-    //     service_name: "Survey",
-    //     value: "survey-class-or-pt-attendees",
-    //     label: "Class or PT Attendees",
-    //   },
-    // ]);
   }, [branchId]);
+
+  const handleCreateOfferRuleApi = (payload: OfferRulePayload) => {
+    const url = API.CREATE_OFFER_CODE_API;
+
+    const finalPayload = {
+      code: generatedOffer?.code || "",
+      name: generatedOffer?.name || "",
+      branchId: branchId,
+      serviceId:
+        serviceTypes.find((s) => s.name === generatedOffer?.serviceType)?.id ||
+        null,
+      targetAudience: audience ? audience.value : "",
+      offerType: generatedOffer?.offerType.toLowerCase() || "",
+      purpose: offerPurpose.trim(),
+      pricingConfig: payload.pricingConfig,
+      flatDiscountConfig: payload.flatDiscountConfig,
+      walletPoints: payload.walletPoints,
+      voucherIds: payload.voucherIds,
+      goodieIds: payload.goodieIds,
+      extensionConfig: payload.extensionConfig,
+      lifespanStart: payload.offerLifespan.startDate,
+      lifespanEnd: payload.offerLifespan.endDate,
+    };
+
+    apiPost(url, finalPayload)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message || "Unknown response";
+
+        if (statusCode === 1000) {
+          return;
+        } else {
+          showAlert(message || "Failed to create offer rule.", "error");
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while creating the offer rule. Please try again later.",
+          "error"
+        );
+      });
+  };
 
   const fetchTargetAudienceOptions = () => {
     if (loadingTargetAudienceOptions) return;
@@ -499,12 +351,12 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
   const handleSaveOfferDetails = () => {
     if (generatedOffer && editedOfferName.trim() && editedOfferCode.trim()) {
       setGeneratedOffer({
+        ...generatedOffer,
         code: editedOfferCode.trim(),
         name: editedOfferName.trim(),
       });
       setIsEditingOfferName(false);
       setIsEditingOfferCode(false);
-      showAlert("Offer details updated successfully", "success");
     }
   };
 
@@ -610,7 +462,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
     discount_percent: "planPricing",
     discount_flat: "flatDiscount",
     voucher: "vouchers",
-    wallet_points: "walletPoints",
+    wallet: "wallet",
     goodie: "goodiesMerchandise",
     extension: "extension",
   };
@@ -645,19 +497,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
   const handleValueRulesTabChange = (tab: string) => {
     setSelectedValueRulesTab(tab);
   };
-
-  // useEffect(() => {
-  //   const params: any = {};
-
-  //   if (tableOfferType) params.offerType = tableOfferType;
-  //   if (tableServiceType) params.serviceId = tableServiceType.id;
-  //   if (tableStatusFilter) params.status = tableStatusFilter;
-  //   if (tableDateTimestamp) params.createdDate = tableDateTimestamp.toString();
-
-  //   if (Object.keys(params).length > 0) {
-  //     fetchOffersList(0, params);
-  //   }
-  // }, [tableOfferType, tableServiceType, tableStatusFilter, tableDateTimestamp]);
 
   useEffect(() => {
     const delayDebounce = setTimeout(() => {
@@ -790,7 +629,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
                   }}
                   label="Target Audience"
                   IconComponent={KeyboardArrowDownIcon}
-                  // onOpen={fetchTargetAudienceOptions}
                   disabled={loadingTargetAudienceOptions || isOfferGenerated}
                   renderValue={() =>
                     audience ? audience.label : <em>None</em>
@@ -1202,7 +1040,6 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
                     target.scrollTop + target.clientHeight >=
                     target.scrollHeight - 10
                   ) {
-                    // When user scrolls to bottom → fetch next page
                     fetchOffersList(page + 1);
                   }
                 }}
@@ -1278,7 +1115,9 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
         className="value-rules-dialog"
       >
         <DialogTitle className="value-rules-dialog-title">
-          <Typography variant="h6">Value & Rules</Typography>
+          <Typography variant="h6" component="span">
+            Value & Rules
+          </Typography>
           <IconButton
             aria-label="close"
             onClick={handleCloseValueRulesDialog}
@@ -1324,11 +1163,14 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
 
             <Button
               className={`nav-button ${
-                selectedValueRulesTab === "walletPoints" ? "active" : ""
+                selectedValueRulesTab === "wallet" ? "active" : ""
               }`}
-              onClick={() => handleValueRulesTabChange("walletPoints")}
+              onClick={() => handleValueRulesTabChange("wallet")}
               disabled={
-                !(isOfferGenerated && offerType?.toLowerCase() === "wallet")
+                !(
+                  isOfferGenerated &&
+                  generatedOffer?.offerType?.toLowerCase() === "wallet"
+                )
               }
             >
               Wallet Points
@@ -1374,18 +1216,48 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
           <Box className="panel-divider" />
 
           <Box className="right-panel">
-            {selectedValueRulesTab === "planPricing" && <PlanPricing />}
+            {selectedValueRulesTab === "planPricing" && (
+              <PlanPricing
+                branchId={branchId}
+                handleCreateOfferRuleApi={handleCreateOfferRuleApi}
+              />
+            )}
             {selectedValueRulesTab === "flatDiscount" && (
-              <FlatDiscountSection />
+              <FlatDiscountSection
+                branchId={branchId}
+                serviceType={generatedOffer?.serviceType}
+                handleCreateOfferRuleApi={handleCreateOfferRuleApi}
+              />
             )}
-            {selectedValueRulesTab === "walletPoints" && (
-              <WalletPointsSection />
+            {selectedValueRulesTab === "wallet" && (
+              <WalletPointsSection
+                serviceTypeName={generatedOffer?.serviceType}
+                targetAudience={audience?.label}
+                handleCreateOfferRuleApi={handleCreateOfferRuleApi}
+              />
             )}
-            {selectedValueRulesTab === "vouchers" && <VoucherSection />}
+            {selectedValueRulesTab === "vouchers" && (
+              <VoucherSection
+                branchId={branchId}
+                serviceTypeName={generatedOffer?.serviceType}
+                targetAudience={audience?.label}
+                handleCreateOfferRuleApi={handleCreateOfferRuleApi}
+              />
+            )}
             {selectedValueRulesTab === "goodiesMerchandise" && (
-              <GoodiesSection />
+              <GoodiesSection
+                branchId={branchId}
+                serviceTypeName={generatedOffer?.serviceType}
+                targetAudience={audience?.label}
+                handleCreateOfferRuleApi={handleCreateOfferRuleApi}
+              />
             )}
-            {selectedValueRulesTab === "extension" && <ExtensionSection />}
+            {selectedValueRulesTab === "extension" && (
+              <ExtensionSection
+                branchId={branchId}
+                handleCreateOfferRuleApi={handleCreateOfferRuleApi}
+              />
+            )}
           </Box>
         </DialogContent>
       </Dialog>

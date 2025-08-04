@@ -115,7 +115,6 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
         setCategoryFilterId("all");
       })
       .catch((error) => {
-        console.error("Error fetching service types:", error);
         showAlert("Error fetching service types", "error");
         setAllServicesData([]);
         setServiceFilterId("");

@@ -1,198 +1,424 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Box,
-  Typography,
   Checkbox,
-  FormControlLabel,
-  TextField,
-  Slider,
   Dialog,
   DialogContent,
+  MenuItem,
+  Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+  Paper,
+  TextField,
   Button,
+} from "@mui/material";
+import RemoveIcon from "@mui/icons-material/Remove";
+import AddIcon from "@mui/icons-material/Add";
+import { apiGet } from "../../../../../../../services/ApiServices";
+import * as API from "../../../../../../../constants/api";
+import CustomAlert from "../../../../../../../components/Alert/CustomAlert";
+import CloseIcon from "@mui/icons-material/Close";
+import IconButton from "@mui/material/IconButton";
+import SendIcon from "@mui/icons-material/Send";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import dayjs, { Dayjs } from "dayjs";
+import { convertDayjsToTimestamp } from "../../../../../../../utils/TimeUtils";
 
-} from '@mui/material';
+import "./FlatDiscountSection.scss";
 
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
+interface OfferRulePayload {
+  pricingConfig: Record<string, any>;
+  flatDiscountConfig: Record<string, any>;
+  walletPoints: number;
+  voucherIds: number[];
+  goodieIds: Record<string, any>;
+  extensionConfig: Record<string, any>;
+  offerLifespan: {
+    startDate: number | null;
+    endDate: number | null;
+  };
+}
 
-import './FlatDiscountSection.scss';
+interface FlatDiscountProps {
+  branchId: number;
+  serviceType?: string;
+  handleCreateOfferRuleApi: (payload: OfferRulePayload) => void;
+}
 
-const FlatDiscountSection: React.FC = () => {
-  const [useActualPrice, setUseActualPrice] = useState(false);
-  const [usePreviousPrice, setUsePreviousPrice] = useState(false);
+const FlatDiscountSection: React.FC<FlatDiscountProps> = ({
+  branchId,
+  serviceType,
+  handleCreateOfferRuleApi,
+}) => {
+  const ptPlansMock = [
+    {
+      id: 1,
+      name: "Transformation",
+      duration: 30,
+      actualAmount: 8000,
+      priceSource: "",
+      discountPercentage: 0,
+    },
+    {
+      id: 2,
+      name: "Fat Loss",
+      duration: 30,
+      actualAmount: 7000,
+      priceSource: "",
+      discountPercentage: 0,
+    },
+    {
+      id: 3,
+      name: "Muscle Building",
+      duration: 30,
+      actualAmount: 9000,
+      priceSource: "",
+      discountPercentage: 0,
+    },
+  ];
+
+  const classPlansMock = [
+    {
+      id: 4,
+      name: "Zumba",
+      duration: 30,
+      actualAmount: 3000,
+      priceSource: "",
+      discountPercentage: 0,
+    },
+    {
+      id: 5,
+      name: "Yoga",
+      duration: 30,
+      actualAmount: 4000,
+      priceSource: "",
+      discountPercentage: 0,
+    },
+    {
+      id: 6,
+      name: "CrossFit",
+      duration: 30,
+      actualAmount: 5000,
+      priceSource: "",
+      discountPercentage: 0,
+    },
+  ];
   const [showLifespanDialog, setShowLifespanDialog] = useState(false);
+  const [planDetails, setPlanDetails] = useState<any[]>([]);
+  const [loadingPlanDetails, setLoadingPlanDetails] = useState(false);
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [endDate, setEndDate] = useState<Dayjs | null>(null);
+  const [selectedPlans, setSelectedPlans] = useState<number[]>([]);
+  const [priceSource, setPriceSource] = useState<Record<number, string>>({});
+  const [discounts, setDiscounts] = useState<Record<number, number>>({});
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
 
-  const [actualPrice] = useState('₹24,000');
-  const [customerPays] = useState('₹21,600');
-  const [discountPercent, setDiscountPercent] = useState(20);
-  const [priceReduction, setPriceReduction] = useState(0);
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
-  const [startDate, setStartDate] = useState<Date | null>(null);
-  const [endDate, setEndDate] = useState<Date | null>(null);
-  
+  const fetchPlanDetails = () => {
+    if (loadingPlanDetails) return;
 
-  const discountMarks = [
-    { value: 0, label: '0%' },
-    { value: 10, label: '10%' },
-    { value: 20, label: '20%' },
-    { value: 30, label: '30%' },
-    { value: 40, label: '40%' },
-    { value: 50, label: '50%' },
-    { value: 60, label: '60%' },
-    { value: 70, label: '70%' },
-    { value: 80, label: '80%' },
-    { value: 90, label: '90%' },
-    { value: 100, label: '100%' },
-  ];
+    setLoadingPlanDetails(true);
 
-  const reductionMarks = [
-    { value: -50, label: '-50' },
-    { value: -40, label: '-40' },
-    { value: -30, label: '-30' },
-    { value: -20, label: '-20' },
-    { value: -10, label: '-10' },
-    { value: 0, label: '0' },
-    { value: 10, label: '+10' },
-    { value: 20, label: '+20' },
-    { value: 30, label: '+30' },
-    { value: 40, label: '+40' },
-    { value: 50, label: '+50' }
-  ];
+    const url = `${API.GET_PRICING_PLANS}?branchId=${branchId}`;
+
+    apiGet(url)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message || "Unknown error";
+
+        if (statusCode === 1000) {
+          const plans = response?.data?.offerPlans || [];
+          const transformedPlans = plans.map((plan: any) => ({
+            id: plan.id,
+            name: plan.planName || "-",
+            duration: plan.planDuration || 0,
+            actualAmount: plan.actualAmount ?? 0,
+            priceSource: "",
+            discountPercentage: 0,
+          }));
+
+          setPlanDetails(transformedPlans);
+        } else {
+          setPlanDetails([]);
+          showAlert(message || "Failed to fetch plan details.", "error");
+        }
+      })
+      .catch(() => {
+        setPlanDetails([]);
+        showAlert(
+          "Error occurred while fetching plan details. Please try again later.",
+          "error"
+        );
+      })
+      .finally(() => {
+        setLoadingPlanDetails(false);
+      });
+  };
+  const handleTogglePlan = (id: number) => {
+    if (serviceType?.toLowerCase().trim() === "classes") {
+      setSelectedPlans((prev) =>
+        prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
+      );
+    }
+  };
+
+  const handlePriceSourceChange = (id: number, value: string) => {
+    setPriceSource((prev) => ({ ...prev, [id]: value }));
+    if (!discounts[id]) setDiscounts((prev) => ({ ...prev, [id]: 0 }));
+  };
+
+  const handleDiscountChange = (id: number, delta: number) => {
+    const source = priceSource[id];
+    const current = discounts[id] || 0;
+    let newDiscount = current + delta;
+    if (source === "actual" && newDiscount < 0) newDiscount = 0;
+    setDiscounts((prev) => ({ ...prev, [id]: newDiscount }));
+  };
+
+  const calculateFinalPrice = (plan: any): string => {
+    if (priceSource[plan.id]?.toLowerCase() === "actual") {
+      return (
+        plan.actualAmount -
+        ((discounts[plan.id] || 0) / 100) * plan.actualAmount
+      ).toString();
+    }
+    return "-";
+  };
+
+  useEffect(() => {
+    const type = serviceType?.toLowerCase().trim();
+    if (branchId && type === "membership renewal") {
+      fetchPlanDetails();
+    } else if (type === "pt renewal" || type === "pt session") {
+      setPlanDetails(ptPlansMock);
+    } else if (type === "classes") {
+      setPlanDetails(classPlansMock);
+    } else {
+      setPlanDetails([]);
+    }
+  }, [serviceType, branchId]);
+
+  const handleSendFlatDiscountData = () => {
+    const payload: OfferRulePayload = {
+      pricingConfig: {
+        plans: (serviceType?.toLowerCase().trim() === "classes" ? planDetails.filter((plan) => selectedPlans.includes(plan.id)) : planDetails),
+      },
+      flatDiscountConfig: {},
+      walletPoints: 0,
+      voucherIds: [],
+      goodieIds: {},
+      extensionConfig: {},
+      offerLifespan: {
+        startDate: startDate ? convertDayjsToTimestamp(startDate) : null,
+        endDate: endDate ? convertDayjsToTimestamp(endDate) : null,
+      },
+    };
+
+    handleCreateOfferRuleApi(payload);
+
+    setStartDate(null);
+    setEndDate(null);
+    setShowLifespanDialog(false);
+  };
+
+  const showCheckbox = serviceType?.toLowerCase().trim() === "classes";
 
   return (
-    <Box className="flat-discount-section">
-
-      <FormControlLabel
-        control={
-          <Checkbox
-            checked={useActualPrice}
-            onChange={(e) => setUseActualPrice(e.target.checked)}
-          />
-        }
-        label="Use Actual Price"
-        className="checkbox-label"
+    <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
       />
+      <Box className="flat-discount-section">
+        <TableContainer component={Paper} className="discount-table">
+          <Table>
+            <TableHead>
+              <TableRow>
+                {showCheckbox && <TableCell></TableCell>}
+                <TableCell>Category</TableCell>
+                <TableCell>Base Price</TableCell>
+                <TableCell>Price Source</TableCell>
+                <TableCell align="center">Discount</TableCell>
+                <TableCell>Final Price</TableCell>
+              </TableRow>
+            </TableHead>
 
-      {useActualPrice && (
-        <Box className="discount-block">
-          <Box className="input-row">
-            <Typography className="input-label">Actual Price</Typography>
-            <TextField
-              value={actualPrice}
-              variant="outlined"
-              size="small"
-              InputProps={{ readOnly: true }}
-              className="readonly-field"
-            />
-          </Box>
+            <TableBody>
+              {planDetails.map((plan) => (
+                <TableRow key={plan.id}>
+                  {showCheckbox && (
+                    <TableCell>
+                      <Checkbox
+                        checked={selectedPlans.includes(plan.id)}
+                        onChange={() => handleTogglePlan(plan.id)}
+                      />
+                    </TableCell>
+                  )}
+                  <TableCell>{plan.name}</TableCell>
+                  <TableCell>{plan.actualAmount}</TableCell>
+                  <TableCell>
+                    <Select
+                      size="small"
+                      variant="standard"
+                      displayEmpty
+                      value={priceSource[plan.id] || ""}
+                      onChange={(e) =>
+                        handlePriceSourceChange(plan.id, e.target.value)
+                      }
+                      className="price-source-dropdown"
+                    >
+                      <MenuItem value="">Select</MenuItem>
+                      <MenuItem value="actual">Actual</MenuItem>
+                      <MenuItem value="previous">Previous</MenuItem>
+                    </Select>
+                  </TableCell>
+                  <TableCell align="center">
+                    <Box className="quantity-box">
+                      <IconButton
+                        size="small"
+                        onClick={() => handleDiscountChange(plan.id, -1)}
+                        disabled={!priceSource[plan.id]}
+                      >
+                        <RemoveIcon />
+                      </IconButton>
+                      <Typography className="quantity-value">
+                        {discounts[plan.id] || 0}
+                      </Typography>
+                      <IconButton
+                        size="small"
+                        onClick={() => handleDiscountChange(plan.id, 1)}
+                        disabled={!priceSource[plan.id]}
+                      >
+                        <AddIcon />
+                      </IconButton>
+                    </Box>
+                  </TableCell>
+                  <TableCell>{calculateFinalPrice(plan)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
 
-          <Typography className="slider-title">Discount Range</Typography>
-          <Slider
-            value={discountPercent}
-            onChange={(_, val) => setDiscountPercent(val as number)}
-            marks={discountMarks}
-            min={0}
-            max={100}
-            className="blue-slider"
-          />
-
-          <Box className="input-row">
-            <Typography className="input-label">Customer Pays</Typography>
-            <TextField
-              value={customerPays}
-              variant="outlined"
-              size="small"
-              InputProps={{ readOnly: true }}
-              className="readonly-field"
-            />
-          </Box>
+        <Box className="flat-next-btn-container">
+          <Button
+            className="next-button"
+            onClick={() => setShowLifespanDialog(true)}
+          >
+            Next →
+          </Button>
         </Box>
-      )}
-
-      <div className="divider" />
-
-      <FormControlLabel
-        control={
-          <Checkbox
-            checked={usePreviousPrice}
-            onChange={(e) => setUsePreviousPrice(e.target.checked)}
-          />
-        }
-        label="Use Previous Plan Price"
-        className="checkbox-label"
-      />
-
-      {usePreviousPrice && (
-        <Box className="discount-block">
-          <Box className="slider-labels">
-            <Typography className="negative-range">Negative Range</Typography>
-            <Typography className="positive-range">Positive Range</Typography>
-          </Box>
-
-          <Typography className="slider-title center-text">Reduction</Typography>
-          <Slider
-            value={priceReduction}
-            onChange={(_, val) => setPriceReduction(val as number)}
-            marks={reductionMarks}
-            min={-50}
-            max={50}
-            className="blue-slider"
-            track={false}
-            valueLabelDisplay="on"
-            valueLabelFormat={(value) => value > 0 ? `+${value}` : `${value}`}
-          />
-        </Box>
-      )}
-
-      <Box className="next-button-wrapper">
-        <button className="next-button" onClick={() => setShowLifespanDialog(true)}>
-          Next →
-        </button>
       </Box>
 
       <Dialog
         open={showLifespanDialog}
-        onClose={() => setShowLifespanDialog(false)}
+        onClose={() => {
+          setShowLifespanDialog(false);
+          setStartDate(null);
+          setEndDate(null);
+        }}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
+        className="offer-lifespan-dialog"
       >
         <Box className="offer-lifespan-card">
           <Box className="card-header">
-            <Typography className="card-title">Set Offer Lifespan</Typography>
+            <Typography className="card-title">Offer Life Span</Typography>
+            <IconButton
+              className="close-icon"
+              onClick={() => {
+                setShowLifespanDialog(false);
+                setStartDate(null);
+                setEndDate(null);
+              }}
+            >
+              <CloseIcon />
+            </IconButton>
           </Box>
 
           <DialogContent className="card-content">
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
               <Box className="date-row">
                 <Typography className="date-label">Start Date</Typography>
                 <DateTimePicker
                   value={startDate}
                   onChange={(newValue) => setStartDate(newValue)}
+                  inputFormat="DD/MM/YYYY hh:mm A"
                   renderInput={(params) => (
-                    <TextField {...params} size="small" variant="outlined" fullWidth />
+                    <TextField
+                      {...params}
+                      placeholder="Set Date/Time"
+                      size="small"
+                      variant="outlined"
+                      fullWidth
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Set Date/Time",
+                      }}
+                    />
                   )}
                 />
               </Box>
 
               <Box className="date-row">
-                <Typography className="date-label">End Date </Typography>
+                <Typography className="date-label">End Date</Typography>
                 <DateTimePicker
                   value={endDate}
                   onChange={(newValue) => setEndDate(newValue)}
+                  inputFormat="DD/MM/YYYY hh:mm A"
                   renderInput={(params) => (
-                    <TextField {...params} size="small" variant="outlined" fullWidth />
+                    <TextField
+                      {...params}
+                      placeholder="Set Date/Time"
+                      size="small"
+                      variant="outlined"
+                      fullWidth
+                      inputProps={{
+                        ...params.inputProps,
+                        placeholder: "Set Date/Time",
+                      }}
+                    />
                   )}
                 />
               </Box>
             </LocalizationProvider>
           </DialogContent>
-          <Box className="save-button-container">
-            <Button onClick={() => setShowLifespanDialog(false)} variant="contained" className="save-button">Save</Button>
+
+          <Box className="send-button-container">
+            <Button
+              variant="contained"
+              className="send-button"
+              endIcon={<SendIcon />}
+              onClick={handleSendFlatDiscountData}
+              disabled={!startDate || !endDate}
+            >
+              Send
+            </Button>
           </Box>
         </Box>
       </Dialog>
-    </Box>
+    </>
   );
 };
 

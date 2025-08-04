@@ -265,7 +265,9 @@ export const GET_APPROVED_OFFER_LIST_API = `${BASE_URL}/offers/list/approved`;
 
 export const GET_OFFERS_UTILIZATION_API = `${BASE_URL}/offers/offers/utilization`;
 
-export const OFFERS_RULES_API = `${BASE_URL}/offers/rules`;
+export const CREATE_OFFER_RULE_API = `${BASE_URL}/offer-rules/create`;
+
+export const CREATE_OFFER_CODE_API = `${BASE_URL}/offers/create`;
 
 export const offers_rule = (ruleId: number) =>
   `${BASE_URL}/offers/rules/${ruleId}`;
@@ -275,10 +277,3 @@ export const GET_OFFERS_LIST_API = `${BASE_URL}/offers/list`;
 export const GENERATE_OFFER_CODE_API = `${BASE_URL}/offers/generate-offer`;
 
 export const GET_TARGET_AUDIENCE_API = `${BASE_URL}/offers/service-type/target-audiences`;
-
-// export function get_sentiment_counts_api(params: URLSearchParams): string {
-//   throw new Error("Function not implemented.");
-// }
-// export function get_type_options_api(branchId: number, serviceFilter: string): string {
-//   throw new Error("Function not implemented.");
-// }

@@ -13,7 +13,8 @@ import {
   IconButton,
   InputAdornment,
 } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
+import CloseIcon from "@mui/icons-material/Close";
+import searchGif from "../../../../../../assets/media/gif/search.gif";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
@@ -22,7 +23,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
-
+import { convertDayjsToTimestamp } from "../../../../../../utils/TimeUtils";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
@@ -31,7 +32,8 @@ import "./OfferConsolePreview.scss";
 interface OfferCardProps {
   name: string;
   createdOn: string;
-  schedule: string;
+  lifespan_start: string;
+  lifespan_end: string;
   activePeriod: string;
   status: string;
   audience: string;
@@ -50,8 +52,8 @@ interface OfferConsolePreviewProps {
 const OfferCard: React.FC<OfferCardProps> = ({
   name,
   createdOn,
-  schedule,
-  activePeriod,
+  lifespan_start,
+  lifespan_end,
   status,
   audience,
   count,
@@ -69,15 +71,15 @@ const OfferCard: React.FC<OfferCardProps> = ({
         </Box>
 
         <Box className="detail-item">
-          <span className="detail-label">Schedule</span>
+          <span className="detail-label">Start date</span>
           <span className="detail-colon">:</span>
-          <span className="detail-value">{schedule}</span>
+          <span className="detail-value">{lifespan_start}</span>
         </Box>
 
         <Box className="detail-item">
-          <span className="detail-label">Active Period</span>
+          <span className="detail-label">End date</span>
           <span className="detail-colon">:</span>
-          <span className="detail-value">{activePeriod}</span>
+          <span className="detail-value">{lifespan_end}</span>
         </Box>
 
         <Box className="detail-item">
@@ -100,12 +102,12 @@ const OfferCard: React.FC<OfferCardProps> = ({
       </Box>
     </CardContent>
     <Box className="offer-card-actions">
-      <Button className="preview-button" startIcon={<VisibilityIcon />}>
+      {/* <Button className="preview-button" startIcon={<VisibilityIcon />}>
         Preview Offer
-      </Button>
-      <IconButton className="delete-button">
+      </Button> */}
+      {/* <IconButton className="delete-button">
         <DeleteIcon />
-      </IconButton>
+      </IconButton> */}
     </Box>
   </Card>
 );
@@ -143,105 +145,71 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
       .catch(() => setServiceTypes([]));
   }, [branchId]);
 
-  const fetchOffers = () => {
+  const fetchOffers = ({
+    search,
+    serviceTypeId,
+    date,
+  }: { search?: string; serviceTypeId?: string; date?: string } = {}) => {
     const queryParams = new URLSearchParams();
     queryParams.append("branchId", String(branchId));
+    queryParams.append("isActive", "true");
 
-    if (searchTerm) queryParams.append("search", searchTerm);
-    if (selectedServiceType)
-      queryParams.append("serviceTypeId", selectedServiceType);
-    if (dateFilter) queryParams.append("date", dateFilter.format("YYYY-MM-DD"));
+    if (search) queryParams.append("search", search);
+    if (serviceTypeId) queryParams.append("serviceTypeId", serviceTypeId);
+    if (date) queryParams.append("createdDate", date);
 
     apiGet(`${API.GET_APPROVED_OFFER_LIST_API}?${queryParams.toString()}`)
       .then((res) => {
-        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-          setOffers(res.data);
+        const statusCode = res?.status?.code;
+        const message = res?.status?.message || "Unknown response";
+
+        if (statusCode === 1000) {
+          const rawResults = res?.data?.results || [];
+
+          const transformedOffers: OfferCardProps[] = rawResults.map(
+            (item: any) => ({
+              name: item.offer_name || "-",
+              createdOn: item.created_on || "-",
+              lifespan_start: item.lifespan_start,
+              lifespan_end: item.lifespan_end,
+              activePeriod: item.last_used_date
+                ? `Last Used: ${item.last_used_date}`
+                : "-",
+              status: item.status || "-",
+              audience: item.target_audience?.label || "-",
+              count: item.usage_count ?? 0,
+            })
+          );
+
+          setOffers(transformedOffers);
+        } else {
+          setOffers([]);
+          showAlert(message || "Failed to fetch offers.", "error");
         }
       })
-      .catch(() => setOffers([]));
+      .catch(() => {
+        setOffers([]);
+        showAlert(
+          "Error occurred while fetching offers. Please try again later.",
+          "error"
+        );
+      });
   };
 
   useEffect(() => {
-    fetchOffers();
+    const delayDebounce = setTimeout(() => {
+      const params: any = {};
+      if (searchTerm.trim()) params.search = searchTerm.trim();
+      if (selectedServiceType) params.serviceTypeId = selectedServiceType;
+      if (dateFilter)
+        params.date = convertDayjsToTimestamp(dateFilter).toString();
+
+      fetchOffers(params);
+    }, 300);
+
+    return () => clearTimeout(delayDebounce);
   }, [searchTerm, selectedServiceType, dateFilter]);
 
-  // useEffect(() => {
-  //   const mockOffers: OfferCardProps[] = [
-  //     {
-  //       name: "Offer Name-1",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-2",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-3",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-4",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-1",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-2",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-3",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //     {
-  //       name: "Offer Name-4",
-  //       createdOn: "29-06-25 / 9:00 AM",
-  //       schedule: "24-06-25",
-  //       activePeriod: "30-06-25",
-  //       status: "Active",
-  //       audience: "All PT Clients",
-  //       count: 100,
-  //     },
-  //   ];
-  //   setOffers(mockOffers);
-  // }, []);
 
   return (
     <Box className="offer-console-preview-page">
@@ -260,19 +228,33 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
           <Box className="header-actions">
             <Box className="search-input-wrapper">
               <TextField
+                placeholder="Search"
                 variant="outlined"
                 size="small"
-                placeholder="Search"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="search-input"
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchIcon fontSize="small" />
+                      <img
+                        src={searchGif}
+                        alt="search"
+                        className="search-icon"
+                      />
+                    </InputAdornment>
+                  ),
+                  endAdornment: searchTerm && (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() => setSearchTerm("")}
+                        size="small"
+                      >
+                        <CloseIcon />
+                      </IconButton>
                     </InputAdornment>
                   ),
                 }}
+                className="search-input"
               />
             </Box>
 
@@ -280,6 +262,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
               <DatePicker
                 value={dateFilter}
                 onChange={(newDate) => setDateFilter(newDate)}
+                inputFormat="DD/MM/YYYY"
                 renderInput={(params) => (
                   <TextField
                     {...params}
@@ -317,9 +300,6 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
               label="Service Type"
               IconComponent={KeyboardArrowDownIcon}
             >
-              <MenuItem value="">
-                <em>None</em>
-              </MenuItem>
               {serviceTypes.map((type) => (
                 <MenuItem key={type.id} value={type.id}>
                   {type.name}
@@ -331,9 +311,13 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
 
         <Box className="offer-cards-grid">
           <Box className="scroll-container">
-            {offers.map((offer, index) => (
-              <OfferCard key={index} {...offer} />
-            ))}
+            {offers.length > 0 ? (
+              offers.map((offer, index) => <OfferCard key={index} {...offer} />)
+            ) : (
+              <Typography variant="body1" className="no-offer-message">
+                No offers to display
+              </Typography>
+            )}
           </Box>
         </Box>
       </Box>

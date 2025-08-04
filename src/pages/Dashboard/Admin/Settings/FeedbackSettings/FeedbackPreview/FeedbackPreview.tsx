@@ -32,7 +32,6 @@ const FeedbackPreview: React.FC<FeedbackPreviewProps> = ({ feedback, onClose }) 
   const details = [
     { label: "Service Type", value: feedback.serviceType },
     { label: "Type", value: feedback.serviceCategory },
-    // { label: "Feedback Name", value: feedback.feedbackName },
     { label: "Feedback Purpose", value: feedback.feedbackPurpose || "---" },
     { label: "Created On", value: dayjs(feedback.createdAt).format('DD-MM-YY / h:mm A') },
     { label: "Schedule", value: feedback.triggerCondition },

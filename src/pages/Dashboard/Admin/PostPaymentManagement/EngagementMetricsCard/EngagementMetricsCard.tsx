@@ -131,7 +131,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
         }
       })
       .catch((error) => {
-        console.error("Error fetching engagement data:", error);
         showAlert("An error occurred while fetching engagement data.", "error");
         setEngagementData(getInitialData());
       })

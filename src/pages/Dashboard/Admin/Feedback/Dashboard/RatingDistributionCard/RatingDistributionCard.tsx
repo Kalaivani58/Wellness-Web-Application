@@ -134,7 +134,6 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload?.length) {
-      console.log("inside tooltip", payload);
       const data = payload[0].payload;
       return (
         <Box className="custom-tooltip">
