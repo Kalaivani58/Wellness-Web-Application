@@ -1,25 +1,37 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Typography,
   Paper,
+  IconButton,
+  Snackbar,
+  Alert,
 } from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Campaign from "../../../../../../../src/assets/media/gif/Campaign.gif";
-import { IconButton } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert"; 
 import "./CampaignBasedOffersCard.scss";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
 
-const CampaignBasedOffersCard: React.FC = () => {
-  const totalOffersCreated = 150;
-  const activeOffers = 120;
-  const expiredOffers = 30;
-  const offersApproved = 100; 
-  const offersRejected = 20;
+interface CampaignBasedOffersCardProps {
+  branchId: number;
+  serviceId?: number;
+  month?: number;
+}
 
-  
-  const offersRedeemed = offersApproved; 
-  const totalOffersIssued = totalOffersCreated;
-  const conversionRate = ((offersRedeemed / totalOffersIssued) * 100).toFixed(0);
+const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
+  branchId,
+  serviceId,
+  month,
+}) => {
+  const [totalOffersCreated, setTotalOffersCreated] = useState(0);
+  const [activeOffers, setActiveOffers] = useState(0);
+  const [expiredOffers, setExpiredOffers] = useState(0);
+  const [offersApproved, setOffersApproved] = useState(0);
+  const [offersRejected, setOffersRejected] = useState(0);
+  const [conversionRate, setConversionRate] = useState(0);
+  const [alertOpen, setAlertOpen] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
 
   const campaignData = [
     { name: "DIWALI10", reach: 200, redemptions: 80 },
@@ -28,140 +40,172 @@ const CampaignBasedOffersCard: React.FC = () => {
     { name: "PONGAL05", reach: 250, redemptions: 120 },
   ];
 
-  const maxValue = 350;
-  const maxChartHeightPx = 220;
+  useEffect(() => {
+    if (!branchId || !serviceId || !month) return;
 
-  const yAxisLabels = [0, 100, 200, 300];
+    const query = new URLSearchParams({
+      branchId: branchId.toString(),
+      serviceId: serviceId.toString(),
+      month: month.toString(),
+    });
+
+    apiGet(`${API.GET_OFFERS_METRICS_BASE_API}?${query.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && res.data) {
+          const d = res.data;
+          setTotalOffersCreated(d.total_created ?? 0);
+          setActiveOffers(d.active ?? 0);
+          setExpiredOffers(d.expired ?? 0);
+          setOffersApproved(d.approved ?? 0);
+          setOffersRejected(d.rejected ?? 0);
+          setConversionRate(Math.round(d.conversion_rate ?? 0));
+        } else {
+          setAlertMessage("No campaign data found.");
+          setAlertOpen(true);
+        }
+      })
+      .catch(() => {
+        setAlertMessage("Failed to fetch campaign metrics.");
+        setAlertOpen(true);
+      });
+  }, [branchId, serviceId, month]);
 
   const radius = 20;
   const strokeWidth = 4;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset =
-    circumference - (parseFloat(conversionRate) / 100) * circumference;
+    circumference - (conversionRate / 100) * circumference;
+
+  const maxValue = 350;
+  const maxChartHeightPx = 220;
+  const yAxisLabels = [0, 100, 200, 300];
 
   return (
-    <Paper elevation={3} className="campaign-offers-card">
-      <Box className="card-header">
-        <Box className="icon-container">
-          <img src={Campaign} alt="Campaign Icon" className="Campaign-icon" />
+    <>
+      <Paper elevation={3} className="campaign-offers-card">
+        <Box className="card-header">
+          <Box className="icon-container">
+            <img src={Campaign} alt="Campaign Icon" className="Campaign-icon" />
+          </Box>
+          <Typography className="card-title">Campaign Based Offers</Typography>
+          <IconButton className="more-options-button" size="small">
+            <MoreVertIcon fontSize="small" />
+          </IconButton>
         </Box>
-        <Typography className="card-title">
-          Campaign Based Offers
-        </Typography>
-           <IconButton className="more-options-button" size="small">
-          <MoreVertIcon fontSize="small" />
-        </IconButton>
-      </Box>
 
-      <Box className="card-body">
-      
-        <Box className="left-section">
-          <Box className="metric-card full-width">
-            <Typography className="metric-label">Total Offer Created</Typography>
-            <Typography className="metric-value">{totalOffersCreated}</Typography>
-          </Box>
+        <Box className="card-body">
+          <Box className="left-section">
+            <Box className="metric-card full-width">
+              <Typography className="metric-label">Total Offer Created</Typography>
+              <Typography className="metric-value">{totalOffersCreated}</Typography>
+            </Box>
 
-          <Box className="metrics-grid">
-            <Box className="metric-card">
-              <Typography className="metric-label">Active Offers</Typography>
-              <Typography className="metric-value">{activeOffers}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Expired Offers</Typography>
-              <Typography className="metric-value">{expiredOffers}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Offers Approved</Typography>
-              <Typography className="metric-value">{offersApproved}</Typography>
-            </Box>
-            <Box className="metric-card">
-              <Typography className="metric-label">Offers Rejected</Typography>
-              <Typography className="metric-value">{offersRejected}</Typography>
-            </Box>
-          </Box>
-
-    
-          <Box className="conversion-rate">
-            <Box className="progress-circle-wrapper">
-              <svg className="progress-circle-svg" viewBox="0 0 40 40">
-                <circle
-                  className="progress-circle-bg"
-                  cx="20"
-                  cy="20"
-                  r={radius}
-                  strokeWidth={strokeWidth}
-                />
-                <circle
-                  className="progress-circle-fg"
-                  cx="20"
-                  cy="20"
-                  r={radius}
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                />
-              </svg>
-              <Box className="progress-text-container">
-                <Typography
-                  className="progress-percentage"
-                  style={{ fontSize: "0.65rem" }}
-                >
-                  {conversionRate}%
-                </Typography>
+            <Box className="metrics-grid">
+              <Box className="metric-card">
+                <Typography className="metric-label">Active Offers</Typography>
+                <Typography className="metric-value">{activeOffers}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Expired Offers</Typography>
+                <Typography className="metric-value">{expiredOffers}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Offers Approved</Typography>
+                <Typography className="metric-value">{offersApproved}</Typography>
+              </Box>
+              <Box className="metric-card">
+                <Typography className="metric-label">Offers Rejected</Typography>
+                <Typography className="metric-value">{offersRejected}</Typography>
               </Box>
             </Box>
-            <Typography className="progress-label">Offer Conversion Rate</Typography>
-          </Box>
-        </Box>
 
-   
-        <Box className="right-section">
-          <Box className="bar-chart-container">
-            <Box className="y-axis">
-              {yAxisLabels.slice().reverse().map((label, index) => (
-                <Box key={index} className="y-axis-line">
-                  <Typography className="y-axis-label">{label}</Typography>
-                  <Box className="y-line" />
+            <Box className="conversion-rate">
+              <Box className="progress-circle-wrapper">
+                <svg className="progress-circle-svg" viewBox="0 0 40 40">
+                  <circle
+                    className="progress-circle-bg"
+                    cx="20"
+                    cy="20"
+                    r={radius}
+                    strokeWidth={strokeWidth}
+                  />
+                  <circle
+                    className="progress-circle-fg"
+                    cx="20"
+                    cy="20"
+                    r={radius}
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={circumference}
+                    strokeDashoffset={strokeDashoffset}
+                  />
+                </svg>
+                <Box className="progress-text-container">
+                  <Typography className="progress-percentage">{conversionRate}%</Typography>
                 </Box>
-              ))}
+              </Box>
+              <Typography className="progress-label">Offer Conversion Rate</Typography>
             </Box>
+          </Box>
 
-            <Box className="bars-wrapper">
-              {campaignData.map((data, idx) => (
-                <Box key={idx} className="bar-group">
-                  <Box className="bar-pair">
-                    <Box
-                      className="bar reach-bar"
-                      style={{
-                        height: `${(data.reach / maxValue) * maxChartHeightPx}px`,
-                      }}
-                    />
-                    <Box
-                      className="bar redemptions-bar"
-                      style={{
-                        height: `${(data.redemptions / maxValue) * maxChartHeightPx}px`,
-                      }}
-                    />
+          <Box className="right-section">
+            <Box className="bar-chart-container">
+              <Box className="y-axis">
+                {yAxisLabels.slice().reverse().map((label, index) => (
+                  <Box key={index} className="y-axis-line">
+                    <Typography className="y-axis-label">{label}</Typography>
+                    <Box className="y-line" />
                   </Box>
-                  <Typography className="bar-label">{data.name}</Typography>
-                </Box>
-              ))}
-            </Box>
-          </Box>
+                ))}
+              </Box>
 
-          <Box className="chart-legend">
-            <Box className="legend-item">
-              <Box className="legend-color reach-color" />
-              <Typography>Reach</Typography>
+              <Box className="bars-wrapper">
+                {campaignData.map((data, idx) => (
+                  <Box key={idx} className="bar-group">
+                    <Box className="bar-pair">
+                      <Box
+                        className="bar reach-bar"
+                        style={{
+                          height: `${(data.reach / maxValue) * maxChartHeightPx}px`,
+                        }}
+                      />
+                      <Box
+                        className="bar redemptions-bar"
+                        style={{
+                          height: `${(data.redemptions / maxValue) * maxChartHeightPx}px`,
+                        }}
+                      />
+                    </Box>
+                    <Typography className="bar-label">{data.name}</Typography>
+                  </Box>
+                ))}
+              </Box>
             </Box>
-            <Box className="legend-item">
-              <Box className="legend-color redemptions-color" />
-              <Typography>Redemptions</Typography>
+
+            <Box className="chart-legend">
+              <Box className="legend-item">
+                <Box className="legend-color reach-color" />
+                <Typography>Reach</Typography>
+              </Box>
+              <Box className="legend-item">
+                <Box className="legend-color redemptions-color" />
+                <Typography>Redemptions</Typography>
+              </Box>
             </Box>
           </Box>
         </Box>
-      </Box>
-    </Paper>
+      </Paper>
+
+      <Snackbar
+        open={alertOpen}
+        autoHideDuration={4000}
+        onClose={() => setAlertOpen(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity="error" onClose={() => setAlertOpen(false)}>
+          {alertMessage}
+        </Alert>
+      </Snackbar>
+    </>
   );
 };
 
