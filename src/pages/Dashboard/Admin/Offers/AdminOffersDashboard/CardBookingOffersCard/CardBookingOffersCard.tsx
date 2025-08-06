@@ -1,15 +1,9 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  Paper,
-  IconButton,
-  Snackbar,
-  Alert,
-} from "@mui/material";
+import { Box, Typography, Paper, IconButton } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import booking from "../../../../../../../src/assets/media/gif/booking.gif";
 import "./CardBookingOffersCard.scss";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 
@@ -54,8 +48,19 @@ const OfferConversionRate: React.FC<{ rate: number }> = ({ rate }) => {
   return (
     <Box className="offer-conversion-container">
       <Box className="progress-circle-wrapper">
-        <svg className="progress-circle-svg" width="40" height="40" viewBox="0 0 40 40">
-          <circle className="progress-circle-bg" cx="20" cy="20" r={radius} strokeWidth={strokeWidth} />
+        <svg
+          className="progress-circle-svg"
+          width="40"
+          height="40"
+          viewBox="0 0 40 40"
+        >
+          <circle
+            className="progress-circle-bg"
+            cx="20"
+            cy="20"
+            r={radius}
+            strokeWidth={strokeWidth}
+          />
           <circle
             className="progress-circle-fg"
             cx="20"
@@ -67,7 +72,9 @@ const OfferConversionRate: React.FC<{ rate: number }> = ({ rate }) => {
           />
         </svg>
         <Box className="progress-text-container">
-          <Typography className="progress-percentage">{displayValue}%</Typography>
+          <Typography className="progress-percentage">
+            {displayValue}%
+          </Typography>
         </Box>
       </Box>
       <Typography className="progress-label">Offer Conversion Rate</Typography>
@@ -87,9 +94,20 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
   const [offersRejected, setOffersRejected] = useState(0);
   const [conversionRate, setConversionRate] = useState(0);
   const [classData, setClassData] = useState<ClassMetric[]>([]);
-
-  const [alertOpen, setAlertOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const maxVal = 250;
   const axisLabels = [50, 100, 150, 200, 250];
@@ -114,39 +132,55 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
           setOffersRejected(d.rejected ?? 0);
           setConversionRate(Math.round(d.conversion_rate ?? 0));
         } else {
-          setAlertMessage("No card booking data found.");
-          setAlertOpen(true);
+          showAlert("No card booking data found.", "error");
         }
       })
       .catch(() => {
-        setAlertMessage("Failed to fetch card booking offer metrics.");
-        setAlertOpen(true);
+        showAlert("Failed to fetch card booking offer metrics.", "error");
       });
 
     apiGet(`${API.GET_OFFERS_METRICS_CLASS_BOOKING}?${query.toString()}`)
       .then((res) => {
-        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-          const colors = ["#F87171", "#4ADE80", "#60A5FA", "#FBBF24"];
-          const mappedData = res.data.map((item: any, i: number) => ({
-            name: item.name,
-            withOffer: item.with_offer,
-            withoutOffer: item.without_offer,
-            color: colors[i % colors.length],
-          }));
+        if (
+          res?.status?.code === 1000 &&
+          Array.isArray(res.data?.service_category_stats)
+        ) {
+          const colors = [
+            "#F87171",
+            "#4ADE80",
+            "#60A5FA",
+            "#FBBF24",
+            "#A78BFA",
+            "#F472B6",
+          ];
+
+          const mappedData = res.data.service_category_stats.map(
+            (item: any, i: number) => ({
+              name: item.category_name,
+              withOffer: item.with_offer,
+              withoutOffer: item.without_offer,
+              color: colors[i % colors.length],
+            })
+          );
+
           setClassData(mappedData);
         } else {
-          setAlertMessage("No class metrics found.");
-          setAlertOpen(true);
+          showAlert("No class metrics found.", "error");
         }
       })
       .catch(() => {
-        setAlertMessage("Failed to fetch class booking data.");
-        setAlertOpen(true);
+        showAlert("Failed to fetch class booking data.", "error");
       });
   }, [branchId, serviceId, month]);
 
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper elevation={0} className="card-booking-offers-card">
         <Box className="card-header">
           <Box className="icon-container">
@@ -161,8 +195,12 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
         <Box className="card-body-content">
           <Box className="left-section">
             <Box className="metric-card full-width">
-              <Typography className="metric-label">Total Offer Created</Typography>
-              <Typography className="metric-value">{totalOffersCreated}</Typography>
+              <Typography className="metric-label">
+                Total Offer Created
+              </Typography>
+              <Typography className="metric-value">
+                {totalOffersCreated}
+              </Typography>
             </Box>
             <Box className="metrics-grid">
               <Box className="metric-card">
@@ -171,15 +209,25 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
               </Box>
               <Box className="metric-card">
                 <Typography className="metric-label">Expired Offers</Typography>
-                <Typography className="metric-value">{expiredOffers}</Typography>
+                <Typography className="metric-value">
+                  {expiredOffers}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Approved</Typography>
-                <Typography className="metric-value">{offersApproved}</Typography>
+                <Typography className="metric-label">
+                  Offers Approved
+                </Typography>
+                <Typography className="metric-value">
+                  {offersApproved}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Rejected</Typography>
-                <Typography className="metric-value">{offersRejected}</Typography>
+                <Typography className="metric-label">
+                  Offers Rejected
+                </Typography>
+                <Typography className="metric-value">
+                  {offersRejected}
+                </Typography>
               </Box>
             </Box>
             <OfferConversionRate rate={conversionRate} />
@@ -187,7 +235,9 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
 
           <Box className="right-section scrollable-y">
             <Box className="chart-headers">
-              <Typography className="chart-header-title">Without Offer</Typography>
+              <Typography className="chart-header-title">
+                Without Offer
+              </Typography>
               <Typography className="chart-header-title">With Offer</Typography>
             </Box>
             <Box className="butterfly-chart">
@@ -197,13 +247,13 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
                     <div key={`grid-left-${i}`} className="grid-line" />
                   ))}
                 </Box>
-                {classData.map(item => (
+                {classData.map((item) => (
                   <Box key={item.name} className="bar-container">
                     <Box
                       className="bar left-bar"
                       style={{
                         width: `${(item.withoutOffer / maxVal) * 100}%`,
-                        backgroundColor: item.color
+                        backgroundColor: item.color,
                       }}
                     ></Box>
                   </Box>
@@ -211,8 +261,10 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
               </Box>
 
               <Box className="chart-categories">
-                {classData.map(item => (
-                  <Typography key={item.name} className="category-label">{item.name}</Typography>
+                {classData.map((item) => (
+                  <Typography key={item.name} className="category-label">
+                    {item.name}
+                  </Typography>
                 ))}
               </Box>
 
@@ -222,13 +274,13 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
                     <div key={`grid-right-${i}`} className="grid-line" />
                   ))}
                 </Box>
-                {classData.map(item => (
+                {classData.map((item) => (
                   <Box key={item.name} className="bar-container">
                     <Box
                       className="bar right-bar"
                       style={{
                         width: `${(item.withOffer / maxVal) * 100}%`,
-                        backgroundColor: item.color
+                        backgroundColor: item.color,
                       }}
                     ></Box>
                   </Box>
@@ -238,31 +290,30 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
 
             <Box className="x-axis-labels-container">
               <Box className="x-axis-labels left">
-                {axisLabels.slice().reverse().map((label, index) => (
-                  <Typography key={`x-left-${index}`} className="x-axis-label">{label}</Typography>
-                ))}
+                {axisLabels
+                  .slice()
+                  .reverse()
+                  .map((label, index) => (
+                    <Typography
+                      key={`x-left-${index}`}
+                      className="x-axis-label"
+                    >
+                      {label}
+                    </Typography>
+                  ))}
               </Box>
               <Box className="x-axis-labels center" />
               <Box className="x-axis-labels right">
                 {axisLabels.map((label, index) => (
-                  <Typography key={`x-right-${index}`} className="x-axis-label">{label}</Typography>
+                  <Typography key={`x-right-${index}`} className="x-axis-label">
+                    {label}
+                  </Typography>
                 ))}
               </Box>
             </Box>
           </Box>
         </Box>
       </Paper>
-
-      <Snackbar
-        open={alertOpen}
-        autoHideDuration={5000}
-        onClose={() => setAlertOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert severity="error" onClose={() => setAlertOpen(false)}>
-          {alertMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 };

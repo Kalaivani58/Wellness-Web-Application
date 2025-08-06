@@ -4,10 +4,9 @@ import {
   Typography,
   Card,
   IconButton,
-  Snackbar,
-  Alert,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./PreSaleOffersCard.scss";
 import presale from "../../../../../../../src/assets/media/gif/presales.gif";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -38,13 +37,24 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
   const [conversionRate, setConversionRate] = useState(0);
   const [animatedValue, setAnimatedValue] = useState(0);
   const [chartData, setChartData] = useState<OfferBreakdownItem[]>([]);
-  const [alertOpen, setAlertOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const Y_AXIS_VALUES = [200, 150, 100, 50, 0];
-  const X_AXIS_LABELS = ["Basic", "Prime", "Pro", "Elite"];
 
-  const handleAlertClose = () => setAlertOpen(false);
+  const [xAxisLabels, setXAxisLabels] = useState<string[]>([]);
 
   useEffect(() => {
     if (!branchId || !serviceId || !month) return;
@@ -66,13 +76,11 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
           setOffersRejected(data.rejected ?? 0);
           setConversionRate(Math.round(data.conversion_rate ?? 0));
         } else {
-          setAlertMessage("Failed to load pre-sale offer metrics.");
-          setAlertOpen(true);
+          showAlert("Failed to load pre-sale offer metrics.", "error");
         }
       })
       .catch(() => {
-        setAlertMessage("An error occurred while fetching pre-sale data.");
-        setAlertOpen(true);
+        showAlert("An error occurred while fetching pre-sale data.", "error");
       });
   }, [branchId, serviceId, month]);
 
@@ -87,14 +95,28 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
 
     apiGet(`${API.GET_OFFERS_METRICS_PRE_SALES}?${queryParams.toString()}`)
       .then((res) => {
-        if (res?.status?.code === 1000 && res.data?.offer_breakdown) {
-          setChartData(res.data.offer_breakdown);
+        if (res?.status?.code === 1000 && res.data?.plan_wise_stats) {
+          const stats = res.data.plan_wise_stats;
+
+          const transformed: OfferBreakdownItem[] = stats.map((item: any) => ({
+            label: item.plan_name,
+            with_offer: item.with_offer,
+            without_offer: item.without_offer,
+          }));
+
+          setChartData(transformed);
+
+          setXAxisLabels(stats.map((item: any) => item.plan_name));
         } else {
           setChartData([]);
+          setXAxisLabels([]);
+          showAlert("Error fetching pre-sale offer data.", "error");
         }
       })
       .catch(() => {
         setChartData([]);
+        setXAxisLabels([]);
+        showAlert("Error fetching pre-sale offer data.", "error");
       });
   }, [branchId, serviceId, month]);
 
@@ -124,10 +146,14 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
 
   const SCALE = 1.5;
 
-  
-
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Card elevation={3} className="pre-sale-card">
         <Box className="card-header">
           <Box className="icon-container">
@@ -142,8 +168,12 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
         <Box className="card-body">
           <Box className="left-section">
             <Box className="metric-card full-width">
-              <Typography className="metric-label">Total Offers Created</Typography>
-              <Typography className="metric-value">{totalOffersCreated}</Typography>
+              <Typography className="metric-label">
+                Total Offers Created
+              </Typography>
+              <Typography className="metric-value">
+                {totalOffersCreated}
+              </Typography>
             </Box>
 
             <Box className="metrics-grid">
@@ -153,15 +183,25 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
               </Box>
               <Box className="metric-card">
                 <Typography className="metric-label">Expired Offers</Typography>
-                <Typography className="metric-value">{expiredOffers}</Typography>
+                <Typography className="metric-value">
+                  {expiredOffers}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Approved</Typography>
-                <Typography className="metric-value">{offersApproved}</Typography>
+                <Typography className="metric-label">
+                  Offers Approved
+                </Typography>
+                <Typography className="metric-value">
+                  {offersApproved}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Rejected</Typography>
-                <Typography className="metric-value">{offersRejected}</Typography>
+                <Typography className="metric-label">
+                  Offers Rejected
+                </Typography>
+                <Typography className="metric-value">
+                  {offersRejected}
+                </Typography>
               </Box>
             </Box>
 
@@ -186,10 +226,14 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
                   />
                 </svg>
                 <Box className="progress-text-container">
-                  <Typography className="progress-percentage">{animatedValue}%</Typography>
+                  <Typography className="progress-percentage">
+                    {animatedValue}%
+                  </Typography>
                 </Box>
               </Box>
-              <Typography className="progress-label">Offer Conversion Rate</Typography>
+              <Typography className="progress-label">
+                Offer Conversion Rate
+              </Typography>
             </Box>
           </Box>
 
@@ -198,7 +242,9 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
               <Box className="bar-chart-container">
                 <Box className="y-axis-labels">
                   {Y_AXIS_VALUES.map((val) => (
-                    <Typography key={val} className="y-axis-label">{val}</Typography>
+                    <Typography key={val} className="y-axis-label">
+                      {val}
+                    </Typography>
                   ))}
                 </Box>
 
@@ -209,7 +255,7 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
                 </Box>
 
                 <Box className="bar-chart">
-                  {X_AXIS_LABELS.map((label, idx) => {
+                  {xAxisLabels.map((label, idx) => {
                     const data = chartData.find((item) =>
                       item.label.toLowerCase().includes(label.toLowerCase())
                     );
@@ -218,15 +264,21 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
 
                     return (
                       <Box key={idx} className="bar-group">
-                        <Box className="bar without-offers" style={{ height: `${withoutOffer * SCALE}px` }} />
-                        <Box className="bar with-offers" style={{ height: `${withOffer * SCALE}px` }} />
+                        <Box
+                          className="bar without-offers"
+                          style={{ height: `${withoutOffer * SCALE}px` }}
+                        />
+                        <Box
+                          className="bar with-offers"
+                          style={{ height: `${withOffer * SCALE}px` }}
+                        />
                       </Box>
                     );
                   })}
                 </Box>
 
                 <Box className="x-axis-labels">
-                  {X_AXIS_LABELS.map((label, idx) => (
+                  {xAxisLabels.map((label, idx) => (
                     <Typography key={idx} className="x-axis-label">
                       {label}
                     </Typography>
@@ -248,17 +300,6 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
           </Box>
         </Box>
       </Card>
-
-      <Snackbar
-        open={alertOpen}
-        autoHideDuration={5000}
-        onClose={handleAlertClose}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert onClose={handleAlertClose} severity="error">
-          {alertMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 };

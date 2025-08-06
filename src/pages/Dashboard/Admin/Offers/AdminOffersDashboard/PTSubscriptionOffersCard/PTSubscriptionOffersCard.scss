@@ -147,7 +147,10 @@
     .right-section {
       flex: 1;
       flex-direction: column;
-      @include flexBox($align-items: center, $justify-content: flex-start); // ✅ FIXED HERE
+      @include flexBox(
+        $align-items: center,
+        $justify-content: flex-start
+      ); // ✅ FIXED HERE
       margin-right: 0.625rem;
 
       .chart-header {
@@ -259,7 +262,7 @@
                 stroke-width: 1;
                 stroke-dasharray: 4 2;
                 opacity: 0.8;
-                transform: translateY(-0.5rem);
+                // transform: translateY(-0.5rem);
               }
 
               .line {
@@ -297,16 +300,19 @@
 
           .x-axis-labels {
             display: flex;
-            justify-content: space-around;
-            width: 100%;
-            padding-top: 0.5rem;
+            justify-content: space-between;
+            padding-top: 1rem;
             margin-left: 0.5rem;
+
 
             .x-axis-label {
               font-size: 0.65rem;
               color: #6b7280;
               text-align: center;
-              flex: 1;
+              width: 56px; 
+              white-space: nowrap; 
+              overflow: hidden;
+              text-overflow: ellipsis; 
             }
           }
         }

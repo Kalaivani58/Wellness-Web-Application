@@ -8,6 +8,7 @@ import {
   Alert,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./MembershipRenewalCard.scss";
 import membership from "../../../../../../../src/assets/media/gif/membership.gif";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -31,13 +32,24 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
   const [offersRejected, setOffersRejected] = useState(0);
   const [conversionRate, setConversionRate] = useState(0);
   const [animatedValue, setAnimatedValue] = useState(0);
-  const [alertOpen, setAlertOpen] = useState(false);
-  const [alertMessage, setAlertMessage] = useState("");
   const [membershipChartData, setMembershipChartData] = useState<
     { label: string; withOffer: number; withoutOffer: number }[]
   >([]);
+  const [membershipPlans, setMembershipPlans] = useState<string[]>([]);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
 
-  const handleAlertClose = () => setAlertOpen(false);
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   useEffect(() => {
     if (!branchId || !serviceId || !month) return;
@@ -59,13 +71,11 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
           setOffersRejected(data.rejected ?? 0);
           setConversionRate(Math.round(data.conversion_rate ?? 0));
         } else {
-          setAlertMessage("No data found for Membership Renewals.");
-          setAlertOpen(true);
+          showAlert("No data found for Membership Renewals.", "error");
         }
       })
       .catch(() => {
-        setAlertMessage("Failed to fetch Membership Renewal data.");
-        setAlertOpen(true);
+        showAlert("Failed to fetch Membership Renewal data.", "error");
       });
   }, [branchId, serviceId, month]);
 
@@ -75,17 +85,17 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
     const stepTime = 10;
     const increment = conversionRate / (duration / stepTime);
 
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= conversionRate) {
-      current = conversionRate;
-      clearInterval(timer);
-    }
-    setAnimatedValue(Math.round(current));
-  }, stepTime);
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= conversionRate) {
+        current = conversionRate;
+        clearInterval(timer);
+      }
+      setAnimatedValue(Math.round(current));
+    }, stepTime);
 
-  return () => clearInterval(timer);
-}, [conversionRate]);
+    return () => clearInterval(timer);
+  }, [conversionRate]);
 
   useEffect(() => {
     if (!branchId || !serviceId || !month) return;
@@ -96,21 +106,36 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
       month: month.toString(),
     });
 
-    apiGet(`${API.GET_OFFERS_METRICS_MEMBERSHIP_RENEWAL}?${queryParams.toString()}`)
+    apiGet(
+      `${API.GET_OFFERS_METRICS_MEMBERSHIP_RENEWAL}?${queryParams.toString()}`
+    )
       .then((res) => {
-        if (res?.status?.code === 1000 && Array.isArray(res?.data)) {
-          const formatted = res.data.map((item: any) => ({
-            label: item.label ?? "N/A",
+        if (
+          res?.status?.code === 1000 &&
+          Array.isArray(res?.data?.plan_wise_stats)
+        ) {
+          const stats = res.data.plan_wise_stats;
+
+          // ✅ Transform API data
+          const formatted = stats.map((item: any) => ({
+            label: item.plan_name ?? "N/A",
             withOffer: item.with_offer ?? 0,
             withoutOffer: item.without_offer ?? 0,
           }));
+
+          // ✅ Extract X-axis labels dynamically
+          const planLabels = stats.map((item: any) => item.plan_name ?? "N/A");
+
           setMembershipChartData(formatted);
+          setMembershipPlans(planLabels);
         } else {
           setMembershipChartData([]);
+          setMembershipPlans([]);
         }
       })
       .catch(() => {
         setMembershipChartData([]);
+        setMembershipPlans([]);
       });
   }, [branchId, serviceId, month]);
 
@@ -122,17 +147,26 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
 
   const SCALE = 200 / 500;
 
-
-  const plans = ["Basic", "Prime", "Pro", "Elite"];
-
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper elevation={2} className="membership-renewal-card">
         <Box className="card-header">
           <Box className="icon-container">
-            <img src={membership} alt="Membership Icon" className="membership-icon" />
+            <img
+              src={membership}
+              alt="Membership Icon"
+              className="membership-icon"
+            />
           </Box>
-          <Typography className="card-title">Membership Renewal Offers</Typography>
+          <Typography className="card-title">
+            Membership Renewal Offers
+          </Typography>
           <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
           </IconButton>
@@ -141,8 +175,12 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
         <Box className="card-body">
           <Box className="left-section">
             <Box className="metric-card full-width">
-              <Typography className="metric-label">Total Offer Created</Typography>
-              <Typography className="metric-value">{totalOffersCreated}</Typography>
+              <Typography className="metric-label">
+                Total Offer Created
+              </Typography>
+              <Typography className="metric-value">
+                {totalOffersCreated}
+              </Typography>
             </Box>
 
             <Box className="metrics-grid">
@@ -152,15 +190,25 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
               </Box>
               <Box className="metric-card">
                 <Typography className="metric-label">Expired Offers</Typography>
-                <Typography className="metric-value">{expiredOffers}</Typography>
+                <Typography className="metric-value">
+                  {expiredOffers}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Approved</Typography>
-                <Typography className="metric-value">{offersApproved}</Typography>
+                <Typography className="metric-label">
+                  Offers Approved
+                </Typography>
+                <Typography className="metric-value">
+                  {offersApproved}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Rejected</Typography>
-                <Typography className="metric-value">{offersRejected}</Typography>
+                <Typography className="metric-label">
+                  Offers Rejected
+                </Typography>
+                <Typography className="metric-value">
+                  {offersRejected}
+                </Typography>
               </Box>
             </Box>
 
@@ -185,26 +233,31 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
                   />
                 </svg>
                 <Box className="progress-text-container">
-                  <Typography className="progress-percentage">{animatedValue}%</Typography>
+                  <Typography className="progress-percentage">
+                    {animatedValue}%
+                  </Typography>
                 </Box>
               </Box>
-              <Typography className="progress-label">Offer Conversion Rate</Typography>
+              <Typography className="progress-label">
+                Offer Conversion Rate
+              </Typography>
             </Box>
           </Box>
 
           <Box className="right-section">
             <Box className="scroll-wrapper">
               <Box className="bar-chart-container">
-           
                 <Box className="y-axis-labels">
                   {[500, 400, 300, 200, 100, 0].map((val) => (
-                    <Typography key={val} className="y-axis-label">{val}</Typography>
+                    <Typography key={val} className="y-axis-label">
+                      {val}
+                    </Typography>
                   ))}
                 </Box>
 
-          
                 <Box className="bar-chart">
-                  {plans.map((plan, idx) => {
+                  {membershipPlans.map((plan, idx) => {
+
                     const match = membershipChartData.find((item) =>
                       item.label.toLowerCase().includes(plan.toLowerCase())
                     );
@@ -226,9 +279,8 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
                   })}
                 </Box>
 
-       
                 <Box className="x-axis-labels">
-                  {plans.map((label, idx) => (
+                  {membershipPlans.map((label, idx) => (
                     <Typography key={idx} className="x-axis-label">
                       {label}
                     </Typography>
@@ -250,17 +302,6 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
           </Box>
         </Box>
       </Paper>
-
-      <Snackbar
-        open={alertOpen}
-        autoHideDuration={5000}
-        onClose={handleAlertClose}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert onClose={handleAlertClose} severity="error">
-          {alertMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 };
