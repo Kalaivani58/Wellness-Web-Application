@@ -41,8 +41,8 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
   const [alertOpen, setAlertOpen] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
 
- 
   const Y_AXIS_VALUES = [200, 150, 100, 50, 0];
+  const X_AXIS_LABELS = ["Basic", "Prime", "Pro", "Elite"];
 
   const handleAlertClose = () => setAlertOpen(false);
 
@@ -85,7 +85,7 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
       month: month.toString(),
     });
 
-    apiGet(`${API.GET_OFFERS_METRICS_PT_RENEWAL}?${queryParams.toString()}`)
+    apiGet(`${API.GET_OFFERS_METRICS_PRE_SALES}?${queryParams.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && res.data?.offer_breakdown) {
           setChartData(res.data.offer_breakdown);
@@ -123,6 +123,8 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
     circumference - (conversionRate / 100) * circumference;
 
   const SCALE = 1.5;
+
+  
 
   return (
     <>
@@ -207,12 +209,27 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
                 </Box>
 
                 <Box className="bar-chart">
-                  {chartData.map((data, idx) => (
-                    <Box key={idx} className="bar-group">
-                      <Box className="bar without-offers" style={{ height: `${data.without_offer * SCALE}px` }} />
-                      <Box className="bar with-offers" style={{ height: `${data.with_offer * SCALE}px` }} />
-                      <Typography className="bar-label">{data.label}</Typography>
-                    </Box>
+                  {X_AXIS_LABELS.map((label, idx) => {
+                    const data = chartData.find((item) =>
+                      item.label.toLowerCase().includes(label.toLowerCase())
+                    );
+                    const withOffer = data?.with_offer ?? 0;
+                    const withoutOffer = data?.without_offer ?? 0;
+
+                    return (
+                      <Box key={idx} className="bar-group">
+                        <Box className="bar without-offers" style={{ height: `${withoutOffer * SCALE}px` }} />
+                        <Box className="bar with-offers" style={{ height: `${withOffer * SCALE}px` }} />
+                      </Box>
+                    );
+                  })}
+                </Box>
+
+                <Box className="x-axis-labels">
+                  {X_AXIS_LABELS.map((label, idx) => (
+                    <Typography key={idx} className="x-axis-label">
+                      {label}
+                    </Typography>
                   ))}
                 </Box>
               </Box>

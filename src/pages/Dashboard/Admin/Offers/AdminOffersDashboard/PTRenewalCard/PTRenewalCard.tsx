@@ -100,6 +100,7 @@ const PTRenewalCard: React.FC<PTRenewalCardProps> = ({ branchId, serviceId, mont
       branchId: branchId.toString(),
       serviceId: serviceId.toString(),
       month: month.toString(),
+      filter: activeFilter, 
     });
 
     apiGet(`${API.GET_OFFERS_METRICS_PT_RENEWAL}?${queryParams.toString()}`)
@@ -111,7 +112,7 @@ const PTRenewalCard: React.FC<PTRenewalCardProps> = ({ branchId, serviceId, mont
         }
       })
       .catch(() => setPTRenewalData([]));
-  }, [branchId, serviceId, month]);
+  }, [branchId, serviceId, month, activeFilter]); 
 
   return (
     <Paper elevation={2} className="pt-renewal-card">
@@ -126,7 +127,6 @@ const PTRenewalCard: React.FC<PTRenewalCardProps> = ({ branchId, serviceId, mont
       </Box>
 
       <Box className="card-body-content">
-     
         <Box className="left-section">
           <Box className="metric-card full-width">
             <Typography className="metric-label">Total Offer Created</Typography>
@@ -190,7 +190,7 @@ const PTRenewalCard: React.FC<PTRenewalCardProps> = ({ branchId, serviceId, mont
               <Typography className="label-with-offer">With Offer</Typography>
             </Box>
             <Box className="time-filters">
-              {["D", "W", "1M", "3M"].map((key) => (
+              {["D", "W", "M"].map((key) => (
                 <Button
                   key={key}
                   size="small"

@@ -75,18 +75,17 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
     const stepTime = 10;
     const increment = conversionRate / (duration / stepTime);
 
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= conversionRate) {
-        current = conversionRate;
-        clearInterval(timer);
-      }
-      setAnimatedValue(Math.round(current));
-    }, stepTime);
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= conversionRate) {
+      current = conversionRate;
+      clearInterval(timer);
+    }
+    setAnimatedValue(Math.round(current));
+  }, stepTime);
 
-    return () => clearInterval(timer);
-  }, [conversionRate]);
-
+  return () => clearInterval(timer);
+}, [conversionRate]);
 
   useEffect(() => {
     if (!branchId || !serviceId || !month) return;
@@ -121,8 +120,10 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
   const strokeDashoffset =
     circumference - (conversionRate / 100) * circumference;
 
-  const chartData = membershipChartData;
   const SCALE = 200 / 500;
+
+
+  const plans = ["Basic", "Prime", "Pro", "Elite"];
 
   return (
     <>
@@ -138,7 +139,6 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
         </Box>
 
         <Box className="card-body">
-
           <Box className="left-section">
             <Box className="metric-card full-width">
               <Typography className="metric-label">Total Offer Created</Typography>
@@ -185,36 +185,53 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
                   />
                 </svg>
                 <Box className="progress-text-container">
-                  <Typography className="progress-percentage">{conversionRate}%</Typography>
+                  <Typography className="progress-percentage">{animatedValue}%</Typography>
                 </Box>
               </Box>
               <Typography className="progress-label">Offer Conversion Rate</Typography>
             </Box>
           </Box>
 
-  
           <Box className="right-section">
             <Box className="scroll-wrapper">
               <Box className="bar-chart-container">
+           
                 <Box className="y-axis-labels">
                   {[500, 400, 300, 200, 100, 0].map((val) => (
                     <Typography key={val} className="y-axis-label">{val}</Typography>
                   ))}
                 </Box>
 
+          
                 <Box className="bar-chart">
-                  {chartData.map((item, idx) => (
-                    <Box key={idx} className="bar-group">
-                      <Box
-                        className="bar without-offers"
-                        style={{ height: `${item.withoutOffer * SCALE}px` }}
-                      />
-                      <Box
-                        className="bar with-offers"
-                        style={{ height: `${item.withOffer * SCALE}px` }}
-                      />
-                      <Typography className="bar-label">{item.label}</Typography>
-                    </Box>
+                  {plans.map((plan, idx) => {
+                    const match = membershipChartData.find((item) =>
+                      item.label.toLowerCase().includes(plan.toLowerCase())
+                    );
+                    const withOffer = match?.withOffer ?? 0;
+                    const withoutOffer = match?.withoutOffer ?? 0;
+
+                    return (
+                      <Box key={idx} className="bar-group">
+                        <Box
+                          className="bar without-offers"
+                          style={{ height: `${withoutOffer * SCALE}px` }}
+                        />
+                        <Box
+                          className="bar with-offers"
+                          style={{ height: `${withOffer * SCALE}px` }}
+                        />
+                      </Box>
+                    );
+                  })}
+                </Box>
+
+       
+                <Box className="x-axis-labels">
+                  {plans.map((label, idx) => (
+                    <Typography key={idx} className="x-axis-label">
+                      {label}
+                    </Typography>
                   ))}
                 </Box>
               </Box>

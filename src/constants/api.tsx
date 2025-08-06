@@ -280,6 +280,8 @@ export const GET_TARGET_AUDIENCE_API = `${BASE_URL}/offers/service-type/target-a
 
 export const GET_OFFERS_METRICS_BASE_API = `${BASE_URL}/offers/metrics/basic`;
 
+export const GET_OFFERS_METRICS_PRE_SALES = `${BASE_URL}/offers/metrics/pre-sales`;
+
 export const GET_OFFERS_METRICS_MEMBERSHIP_RENEWAL =  `${BASE_URL}/offers/metrics/offers/membership-renewal`;
 
 export const GET_OFFERS_METRICS_PT_SUBSCRIPTION =   `${BASE_URL}/offers/metrics/pt-subscription`;
