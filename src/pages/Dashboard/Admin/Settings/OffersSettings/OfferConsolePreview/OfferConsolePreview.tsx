@@ -23,7 +23,10 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
-import { convertDayjsToTimestamp } from "../../../../../../utils/TimeUtils";
+import {
+  convertDayjsToTimestamp,
+  parseAndFormatUTCDateTime,
+} from "../../../../../../utils/TimeUtils";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
@@ -32,8 +35,8 @@ import "./OfferConsolePreview.scss";
 interface OfferCardProps {
   name: string;
   createdOn: string;
-  lifespan_start: string;
-  lifespan_end: string;
+  lifespan_start: number;
+  lifespan_end: number;
   activePeriod: string;
   status: string;
   audience: string;
@@ -47,6 +50,7 @@ interface ServiceType {
 
 interface OfferConsolePreviewProps {
   branchId: number;
+  isOfferCreated?: boolean;
 }
 
 const OfferCard: React.FC<OfferCardProps> = ({
@@ -73,13 +77,17 @@ const OfferCard: React.FC<OfferCardProps> = ({
         <Box className="detail-item">
           <span className="detail-label">Start date</span>
           <span className="detail-colon">:</span>
-          <span className="detail-value">{lifespan_start}</span>
+          <span className="detail-value">
+            {parseAndFormatUTCDateTime(lifespan_start).date}
+          </span>
         </Box>
 
         <Box className="detail-item">
           <span className="detail-label">End date</span>
           <span className="detail-colon">:</span>
-          <span className="detail-value">{lifespan_end}</span>
+          <span className="detail-value">
+            {parseAndFormatUTCDateTime(lifespan_end).date}
+          </span>
         </Box>
 
         <Box className="detail-item">
@@ -114,6 +122,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
 
 const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
   branchId,
+  isOfferCreated,
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
@@ -141,9 +150,28 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setServiceTypes(res.data);
         }
+        else {
+          setServiceTypes([]);
+          showAlert("Failed to fetch service types.", "error");
+        }
       })
-      .catch(() => setServiceTypes([]));
+      .catch(() => {
+        setServiceTypes([]);
+        showAlert(
+          "Error occurred while fetching service types. Please try again later.",
+          "error"
+        );
+      });
   }, [branchId]);
+
+  useEffect(() => {
+    if (isOfferCreated) {
+      setSearchTerm("");
+      setDateFilter(null);
+      setSelectedServiceType("");
+      fetchOffers();
+    }
+  }, [isOfferCreated]);
 
   const fetchOffers = ({
     search,
@@ -209,7 +237,6 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm, selectedServiceType, dateFilter]);
-
 
   return (
     <Box className="offer-console-preview-page">

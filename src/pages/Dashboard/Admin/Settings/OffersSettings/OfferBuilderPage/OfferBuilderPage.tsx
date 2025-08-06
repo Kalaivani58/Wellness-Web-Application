@@ -40,7 +40,10 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
-import { convertDayjsToTimestamp } from "../../../../../../utils/TimeUtils";
+import {
+  convertDayjsToTimestamp,
+  parseAndFormatUTCDateTime,
+} from "../../../../../../utils/TimeUtils";
 
 import "./OfferBuilderPage.scss";
 
@@ -50,7 +53,7 @@ import VoucherSection from "./VoucherSection/VoucherSection";
 import GoodiesSection from "./GoodiesSection/GoodiesSection";
 import ExtensionSection from "./ExtensionSection/ExtensionSection";
 import PlanPricing from "./PlanPricing/PlanPricing";
-
+import { useUserContext } from "../../../../../../context/UserContext";
 import { apiGet, apiPost } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
@@ -58,13 +61,14 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 interface Offer {
   id: number;
   service: string;
-  type: TargetAudience;
+  targetAudience: TargetAudience;
   offerType: string;
   offerCode: string;
   offerName: string;
   createdOn: string;
   initiatedBy: string;
-  offerLifeSpan: string;
+  life_span_start: number;
+  life_span_end: number;
   status: string;
 }
 
@@ -87,6 +91,7 @@ interface TargetAudience {
 
 interface OfferBuilderPageProps {
   branchId: number;
+  setIsOfferCreated: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 type OfferTypeKey =
@@ -109,13 +114,16 @@ interface OfferRulePayload {
     endDate: number | null;
   };
 }
-const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
+const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({
+  branchId,
+  setIsOfferCreated,
+}) => {
   const [serviceType, setServiceType] = useState<ServiceTypes | null>(null);
   const [audience, setAudience] = useState<TargetAudience | null>(null);
   const [offerType, setOfferType] = useState("");
   const [offerPurpose, setOfferPurpose] = useState("");
   const [tableStatusFilter, setTableStatusFilter] = useState("");
-
+  const { userRole } = useUserContext();
   const [searchTerm, setSearchTerm] = useState("");
   const [tableDateFilter, setTableDateFilter] = useState<Dayjs | null>(null);
   const [tableDateTimestamp, setTableDateTimestamp] = useState<number | null>(
@@ -219,6 +227,30 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
       });
   };
 
+  const shouldShowValueRulesButton = (): boolean => {
+    if (userRole?.toLowerCase().trim() === "md" || !generatedOffer) return false;
+
+    const { serviceType, offerType } = generatedOffer;
+
+    const matchedService = serviceTypes.find(
+      (s) => s.name.toLowerCase().trim() === serviceType.toLowerCase().trim()
+    );
+
+    if (!matchedService) return false;
+
+    const roleMap: Record<string, string | null> = {
+      discount: matchedService.discountRole,
+      extension: matchedService.extensionRole,
+      voucher: matchedService.voucherRole,
+      wallet: matchedService.walletRole,
+      goodie: matchedService.goodieRole,
+    };
+
+    const matchedRole = roleMap[offerType.toLowerCase().trim()];
+
+    return matchedRole === userRole?.toLowerCase().trim();
+  };
+
   useEffect(() => {
     if (branchId) {
       fetchServiceTypes(branchId, "offer");
@@ -227,7 +259,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
     }
   }, [branchId]);
 
-  const handleCreateOfferRuleApi = (payload: OfferRulePayload) => {
+  const handleCreateOfferRuleApi = (payload?: OfferRulePayload) => {
     const url = API.CREATE_OFFER_CODE_API;
 
     const finalPayload = {
@@ -237,17 +269,19 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
       serviceId:
         serviceTypes.find((s) => s.name === generatedOffer?.serviceType)?.id ||
         null,
-      targetAudience: audience ? audience.value : "",
+      targetAudience: audience ? audience : "",
       offerType: generatedOffer?.offerType.toLowerCase() || "",
       purpose: offerPurpose.trim(),
-      pricingConfig: payload.pricingConfig,
-      flatDiscountConfig: payload.flatDiscountConfig,
-      walletPoints: payload.walletPoints,
-      voucherIds: payload.voucherIds,
-      goodieIds: payload.goodieIds,
-      extensionConfig: payload.extensionConfig,
-      lifespanStart: payload.offerLifespan.startDate,
-      lifespanEnd: payload.offerLifespan.endDate,
+      pricingConfig: payload ? payload.pricingConfig : {},
+      flatDiscountConfig: payload ? payload.flatDiscountConfig : {},
+      walletPoints: payload ? payload.walletPoints : 0,
+      voucherIds: payload ? payload.voucherIds : [],
+      goodieIds: payload ? payload.goodieIds : {},
+      extensionConfig: payload ? payload.extensionConfig : {},
+      lifespanStart: payload ? payload.offerLifespan.startDate : null,
+      lifespanEnd: payload ? payload.offerLifespan.endDate : null,
+      status: userRole === "md" ? "Approved" : "Pending",
+      approvedAt : userRole === "md" ? dayjs().format("DD/MM/YYYY HH:mm") : null,
     };
 
     apiPost(url, finalPayload)
@@ -256,7 +290,21 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
         const message: string = response?.status?.message || "Unknown response";
 
         if (statusCode === 1000) {
-          return;
+          handleCloseValueRulesDialog();
+          setHasMore(true);
+          setSearchTerm("");
+          setServiceType(null);
+          setAudience(null);
+          setOfferType("");
+          setOfferPurpose("");
+          setTableDateFilter(null);
+          setTableOfferType("");
+          setTableServiceType(null);
+          setTableStatusFilter("");
+          setIsOfferGenerated(false);
+          setGeneratedOffer(null);
+          setIsOfferCreated(true);
+          fetchOffersList(0, { branchId });
         } else {
           showAlert(message || "Failed to create offer rule.", "error");
         }
@@ -420,13 +468,14 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
           const transformedOffers: Offer[] = results.map((item: any) => ({
             id: item.id,
             service: item.service,
-            type: item.type || "-",
+            targetAudience: item.target_aaudience || "-",
             offerType: item.offer_type || "-",
             offerCode: item.offer_code || "-",
             offerName: item.offer_name || "-",
             createdOn: item.created_on || "-",
             initiatedBy: item.initiated_by || "-",
-            offerLifeSpan: item.offer_life_span,
+            life_span_start: item.life_span_start || 0,
+            life_span_end: item.life_span_end || 0,
             status: item.status || "-",
           }));
 
@@ -839,15 +888,15 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
                 className="styled-button"
                 startIcon={<AddIcon />}
                 onClick={handleOpenValueRulesDialog}
-                disabled={!isOfferGenerated}
+                disabled={!isOfferGenerated || !shouldShowValueRulesButton()}
               >
                 Value & Rules
               </Button>
-
               <Button
                 variant="contained"
                 className="styled-button"
                 startIcon={<SendIcon />}
+                disabled={!isOfferGenerated || shouldShowValueRulesButton()}
               >
                 Send For Approval
               </Button>
@@ -1065,15 +1114,24 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({ branchId }) => {
                       <TableRow key={offer.id}>
                         <TableCell>{index + 1}</TableCell>
                         <TableCell>{offer.service}</TableCell>
-                        <TableCell>{offer.type.label}</TableCell>
+                        <TableCell>{offer.targetAudience.label}</TableCell>
                         <TableCell>{offer.offerType}</TableCell>
                         <TableCell>{offer.offerCode}</TableCell>
                         <TableCell>{offer.offerName}</TableCell>
                         <TableCell>{offer.createdOn}</TableCell>
                         <TableCell>{offer.initiatedBy}</TableCell>
                         <TableCell>
-                          {offer.offerLifeSpan ? offer.offerLifeSpan : "---"}
+                          {offer.life_span_start && offer.life_span_end
+                            ? `${
+                                parseAndFormatUTCDateTime(offer.life_span_start)
+                                  .date
+                              } - ${
+                                parseAndFormatUTCDateTime(offer.life_span_end)
+                                  .date
+                              }`
+                            : "---"}
                         </TableCell>
+
                         <TableCell>
                           <Box
                             display="flex"
