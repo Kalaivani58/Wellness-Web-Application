@@ -20,6 +20,25 @@ interface PTSubscriptionOffersCardProps {
   month: number;
 }
 
+// Helper object to generate labels based on the active filter
+const X_AXIS_LABEL_GENERATORS: { [key: string]: (dataLength?: number) => string[] } = {
+  D: () => {
+    const labels: string[] = [];
+    const today = new Date();
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - i);
+      labels.push(
+        date.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+      );
+    }
+    return labels;
+  },
+  W: () => Array.from({ length: 7 }, (_, i) => `Day ${i + 1}`),
+  M: (dataLength = 0) => Array.from({ length: dataLength }, (_, i) => `Week ${i + 1}`),
+};
+
+
 const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
   branchId,
   serviceId,
@@ -38,6 +57,7 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
 
   const [offerDrivenData, setOfferDrivenData] = useState<number[]>([]);
   const [nonOfferData, setNonOfferData] = useState<number[]>([]);
+  const [xAxisLabels, setXAxisLabels] = useState<string[]>([]);
 
   const CHART_HEIGHT_PX = 210;
   const MAX_Y_AXIS_VALUE = 600;
@@ -99,6 +119,7 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
       branchId: branchId.toString(),
       serviceId: serviceId.toString(),
       month: month.toString(),
+      filter: activeFilter,
     });
 
     apiGet(`${API.GET_OFFERS_METRICS_PT_SUBSCRIPTION}?${queryParams.toString()}`)
@@ -117,7 +138,16 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
         setOfferDrivenData([]);
         setNonOfferData([]);
       });
-  }, [branchId, serviceId, month]);
+  }, [branchId, serviceId, month, activeFilter]);
+
+  // Effect to generate X-Axis labels based on the active filter and data length
+  useEffect(() => {
+    const generator = X_AXIS_LABEL_GENERATORS[activeFilter];
+    if (generator) {
+      setXAxisLabels(generator(offerDrivenData.length));
+    }
+  }, [activeFilter, offerDrivenData.length]);
+
 
   const radius = 18;
   const strokeWidth = 4;
@@ -125,7 +155,8 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
   const strokeDashoffset = circumference - (conversionRate / 100) * circumference;
 
   const generatePolylinePoints = (data: number[]) => {
-    const width = data.length * 56 || 280;
+    if (data.length === 0) return "";
+    const width = data.length * 56;
     return data
       .map((v, i) => {
         const x = ((i + 0.5) / data.length) * width;
@@ -136,7 +167,8 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
   };
 
   const generateShadedAreaPath = () => {
-    const width = offerDrivenData.length * 56 || 280;
+    if (offerDrivenData.length === 0 || nonOfferData.length === 0) return "M 0 0 Z";
+    const width = offerDrivenData.length * 56;
     let path = `M ${(0.5 / offerDrivenData.length) * width},${
       CHART_HEIGHT_PX - (offerDrivenData[0] / MAX_Y_AXIS_VALUE) * CHART_HEIGHT_PX
     }`;
@@ -222,7 +254,7 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
           <Box className="right-section">
             <Box className="chart-header">
               <Box className="time-filters">
-                {["D", "W", "1M", "3M"].map((k) => (
+                {["D", "W", "M"].map((k) => (
                   <Button
                     key={k}
                     size="small"
@@ -247,12 +279,11 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
 
                 <Box className="chart-area">
                   <svg
-                    width={`${Math.max(offerDrivenData.length * 56, 280)}px`}
+                    width={`${Math.max(xAxisLabels.length * 56, 280)}px`}
                     height="200"
-                    viewBox={`0 0 ${Math.max(offerDrivenData.length * 56, 280)} 200`}
+                    viewBox={`0 0 ${Math.max(xAxisLabels.length * 56, 280)} 200`}
                     preserveAspectRatio="none"
                   >
-                  
                     {Y_AXIS_VALUES.map((val) => {
                       const y = CHART_HEIGHT_PX - (val / MAX_Y_AXIS_VALUE) * CHART_HEIGHT_PX;
                       return (
@@ -260,7 +291,7 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
                           key={val}
                           x1="0"
                           y1={y}
-                          x2={Math.max(offerDrivenData.length * 56, 280)}
+                          x2={Math.max(xAxisLabels.length * 56, 280)}
                           y2={y}
                           className="grid-line-svg"
                           stroke="#d1d5db"
@@ -282,9 +313,9 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
                 </Box>
 
                 <Box className="x-axis-labels">
-                  {(offerDrivenData.length ? offerDrivenData : Array(5)).map((_, i) => (
-                    <Typography key={i} className="x-axis-label">
-                      Week {i + 1}
+                  {xAxisLabels.map((label, index) => (
+                    <Typography key={index} className="x-axis-label">
+                      {label}
                     </Typography>
                   ))}
                 </Box>

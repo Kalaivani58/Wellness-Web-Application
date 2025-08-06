@@ -103,7 +103,6 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
       month: month.toString(),
     });
 
-
     apiGet(`${API.GET_OFFERS_METRICS_BASE_API}?${query.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && res.data) {
@@ -124,12 +123,10 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
         setAlertOpen(true);
       });
 
-
     apiGet(`${API.GET_OFFERS_METRICS_CLASS_BOOKING}?${query.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-    
-          const colors = ["#F87171", "#4ADE80", "#60A5FA", "#FBBF24", "#A78BFA", "#F472B6"];
+          const colors = ["#F87171", "#4ADE80", "#60A5FA", "#FBBF24"];
           const mappedData = res.data.map((item: any, i: number) => ({
             name: item.name,
             withOffer: item.with_offer,
@@ -162,7 +159,6 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
         </Box>
 
         <Box className="card-body-content">
-     
           <Box className="left-section">
             <Box className="metric-card full-width">
               <Typography className="metric-label">Total Offer Created</Typography>
@@ -189,7 +185,6 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
             <OfferConversionRate rate={conversionRate} />
           </Box>
 
-       
           <Box className="right-section scrollable-y">
             <Box className="chart-headers">
               <Typography className="chart-header-title">Without Offer</Typography>
