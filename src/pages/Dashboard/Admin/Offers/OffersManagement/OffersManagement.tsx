@@ -58,25 +58,6 @@ interface Props {
   branchId: number;
 }
 
-const mapOfferTypeToApi = (label: string): string => {
-  const mapping: Record<string, string> = {
-    "% Discount": "discount",
-    "Wallet Points": "wallet",
-    "Fixed Amount": "voucher",
-    "Free Trial": "extension",
-    Cashback: "goodie",
-  };
-  return mapping[label] || "";
-};
-
-const mapStatusToApi = (label: string): string => {
-  const mapping: Record<string, string> = {
-    Active: "approved",
-    Pending: "pending",
-    Expired: "rejected",
-  };
-  return mapping[label] || "";
-};
 
 const OffersManagement: React.FC<Props> = ({ branchId }) => {
   const offerTypes = ["Extension", "Discount", "Voucher", "Wallet", "Goodie"];

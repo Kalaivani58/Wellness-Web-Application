@@ -14,12 +14,7 @@ import {
   TableRow,
   InputAdornment,
 } from "@mui/material";
-import {
-  Sort,
-  LocalOffer,
-  AccessTime,
-  Category,
-} from "@mui/icons-material";
+import { Sort, LocalOffer, AccessTime, Category } from "@mui/icons-material";
 import { apiGet } from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
 import "./OfferUtilizationData.scss";
@@ -33,13 +28,20 @@ interface OfferUtilizationDataProps {
   branchId: number | null;
 }
 
+interface TargetAudience {
+  id: number;
+  service_name: string;
+  value: string;
+  label: string;
+}
+
 interface UtilizationRecord {
   sNo: number;
   memberName: string;
-  memberId: string;
+  memberId: number;
   service: string;
-  targetAudience: string;
-  offerUsed: string;
+  targetAudience: TargetAudience;
+  offerType: string;
   dateOfUsage: string;
   value: string;
   finalPayment: string;
@@ -49,7 +51,6 @@ interface ServiceType {
   id: number;
   name: string;
 }
-
 
 const offerTypeMapping: { [key: string]: string } = {
   "% Discount": "discount",
@@ -67,8 +68,13 @@ const sortOptions = [
   { label: "Member ID (High → Low)", sortBy: "member_id", sortDir: "desc" },
 ];
 
-const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId }) => {
-  const [utilizationData, setUtilizationData] = useState<UtilizationRecord[]>([]);
+const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
+  branchId,
+}) => {
+  const [utilizationData, setUtilizationData] = useState<UtilizationRecord[]>(
+    []
+  );
+  const offerTypes = ["Extension", "Discount", "Voucher", "Wallet", "Goodie"];
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOption, setSortOption] = useState(sortOptions[0]);
   const [offerUsedFilter, setOfferUsedFilter] = useState("");
@@ -81,54 +87,75 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
 
     const params = new URLSearchParams({
       branch_id: branchId.toString(),
-      status: "approved",
-      search: searchTerm,
-      sort_by: sortOption.sortBy,
-      sort_dir: sortOption.sortDir,
-      limit: "100",
-      offset: "0",
+      limit: "10",
     });
 
-    if (offerUsedFilter && offerTypeMapping[offerUsedFilter]) {
-      params.append("offer_type", offerTypeMapping[offerUsedFilter]);
+    if (searchTerm?.trim()) {
+      params.append("search", searchTerm.trim());
+    }
+
+    if (sortOption?.sortBy) {
+      params.append("sort_by", sortOption.sortBy);
+    }
+
+    if (sortOption?.sortDir) {
+      params.append("sort_dir", sortOption.sortDir);
+    }
+
+    if (offerUsedFilter) {
+      params.append("offer_type", offerUsedFilter?.toLowerCase().trim());
     }
 
     if (dateFilter) {
-      params.append("created_date", dateFilter.format("YYYY-MM-DD"));
+      params.append("date_of_usage", dateFilter.format("YYYY-MM-DD"));
     }
 
     if (serviceTypeFilter) {
       params.append("service_type_id", serviceTypeFilter);
     }
-
-    apiGet(`${API.GET_OFFERS_UTILIZATION_API}?${params.toString()}`).then((res) => {
-      if (res?.status?.code === 1000 && Array.isArray(res.data.results)) {
-        const transformed = res.data.results.map((item: any, index: number) => ({
-          sNo: index + 1,
-          memberName: item.member_name || "-",
-          memberId: item.member_id || "-",
-          service: item.service || "-",
-          targetAudience: item.target_audience || "-",
-          offerUsed: item.offer_code || "-",
-          dateOfUsage: item.created_date?.split("T")[0] || "-",
-          value: item.value || "-",
-          finalPayment: item.final_payment || "-",
-        }));
-        setUtilizationData(transformed);
-      } else {
-        setUtilizationData([]);
+    apiGet(`${API.GET_OFFERS_UTILIZATION_API}?${params.toString()}`).then(
+      (res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data.results)) {
+          const transformed = res.data.results.map(
+            (item: any, index: number) => ({
+              sNo: index + 1,
+              memberName: item.member_name || "-",
+              memberId: item.member_id || "-",
+              service: item.service || "-",
+              targetAudience: item.target_audience || "-",
+              offerType: item.offer_type || "-",
+              dateOfUsage: item.date_of_usage || "-",
+              value: item.value || "-",
+              finalPayment: item.final_payment || "-",
+            })
+          );
+          setUtilizationData(transformed);
+        } else {
+          setUtilizationData([]);
+        }
       }
-    });
+    );
   };
 
   useEffect(() => {
-    fetchData();
-  }, [branchId, searchTerm, sortOption, offerUsedFilter, dateFilter, serviceTypeFilter]);
+    const delayDebounce = setTimeout(() => {
+      fetchData();
+    }, 300);
+
+    return () => clearTimeout(delayDebounce);
+  }, [
+    branchId,
+    searchTerm,
+    sortOption,
+    offerUsedFilter,
+    dateFilter,
+    serviceTypeFilter,
+  ]);
 
   useEffect(() => {
     if (!branchId) return;
 
-    apiGet(API.get_service_types_api(branchId,"offer")).then((res) => {
+    apiGet(API.get_service_types_api(branchId, "offer")).then((res) => {
       if (res?.status?.code === 1000 && Array.isArray(res.data)) {
         const types = res.data.map((item: any) => ({
           id: item.id,
@@ -158,24 +185,35 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
           </Box>
 
           <Box className="dropdown-group">
-         
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={sortOption.label}
                 onChange={(e) =>
                   setSortOption(
-                    sortOptions.find((opt) => opt.label === e.target.value) || sortOptions[0]
+                    sortOptions.find((opt) => opt.label === e.target.value) ||
+                      sortOptions[0]
                   )
                 }
                 displayEmpty
-                renderValue={() => (
-                  <Box display="flex" alignItems="center" gap={0.5}>
-                    <Sort fontSize="small" />
-                    <Typography variant="body2" color="textSecondary">
-                      Sort
-                    </Typography>
-                  </Box>
-                )}
+                renderValue={(selected) => {
+                  if (!selected) {
+                    return (
+                      <Box display="flex" alignItems="center" gap={0.5}>
+                        <Sort fontSize="small" />
+                        <Typography variant="body2" color="textSecondary">
+                          Sort
+                        </Typography>
+                      </Box>
+                    );
+                  }
+
+                  return (
+                    <Box display="flex" alignItems="center" gap={0.5}>
+                      <Sort fontSize="small" />
+                      <Typography variant="body2">{selected}</Typography>
+                    </Box>
+                  );
+                }}
               >
                 {sortOptions.map((opt) => (
                   <MenuItem key={opt.label} value={opt.label}>
@@ -185,15 +223,15 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
               </Select>
             </FormControl>
 
-        
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DatePicker
                 value={dateFilter}
                 onChange={(newDate) => setDateFilter(newDate)}
+                inputFormat="DD/MM/YYYY"
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    placeholder="Select Date"
+                    placeholder="Date of Usage"
                     size="small"
                     className="filter-select date-picker-input"
                     InputProps={{
@@ -210,22 +248,35 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
               />
             </LocalizationProvider>
 
-   
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={serviceTypeFilter}
                 onChange={(e) => setServiceTypeFilter(e.target.value)}
                 displayEmpty
-                renderValue={() => (
-                  <Box display="flex" alignItems="center" gap={0.5}>
-                    <Category fontSize="small" />
-                    <Typography variant="body2" color="textSecondary">
-                      Service Type
-                    </Typography>
-                  </Box>
-                )}
+                renderValue={(selected) => {
+                  if (!selected) {
+                    return (
+                      <Box display="flex" alignItems="center" gap={0.5}>
+                        <Category fontSize="small" />
+                        <Typography variant="body2" color="textSecondary">
+                          Service Type
+                        </Typography>
+                      </Box>
+                    );
+                  }
+                  const selectedService = serviceTypes.find(
+                    (s) => s.id.toString() === selected
+                  );
+                  return (
+                    <Box display="flex" alignItems="center" gap={0.5}>
+                      <Category fontSize="small" />
+                      <Typography variant="body2">
+                        {selectedService?.name || "Service Type"}
+                      </Typography>
+                    </Box>
+                  );
+                }}
               >
-                <MenuItem value="">All Services</MenuItem>
                 {serviceTypes.map((type) => (
                   <MenuItem key={type.id} value={type.id.toString()}>
                     {type.name}
@@ -234,25 +285,34 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
               </Select>
             </FormControl>
 
-      
             <FormControl size="small" className="filter-dropdown">
               <Select
                 value={offerUsedFilter}
                 onChange={(e) => setOfferUsedFilter(e.target.value)}
                 displayEmpty
-                renderValue={() => (
-                  <Box display="flex" alignItems="center" gap={0.5}>
-                    <LocalOffer fontSize="small" />
-                    <Typography variant="body2" color="textSecondary">
-                      Offer Used
-                    </Typography>
-                  </Box>
-                )}
+                renderValue={(selected) => {
+                  if (!selected) {
+                    return (
+                      <Box display="flex" alignItems="center" gap={0.5}>
+                        <LocalOffer fontSize="small" />
+                        <Typography variant="body2" color="textSecondary">
+                          Offer Type
+                        </Typography>
+                      </Box>
+                    );
+                  }
+
+                  return (
+                    <Box display="flex" alignItems="center" gap={0.5}>
+                      <LocalOffer fontSize="small" />
+                      <Typography variant="body2">{selected}</Typography>
+                    </Box>
+                  );
+                }}
               >
-                <MenuItem value="">All Offers</MenuItem>
-                {Object.keys(offerTypeMapping).map((label) => (
-                  <MenuItem key={label} value={label}>
-                    {label}
+                {offerTypes.map((type, index) => (
+                  <MenuItem key={index} value={type}>
+                    {type}
                   </MenuItem>
                 ))}
               </Select>
@@ -260,7 +320,6 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
           </Box>
         </Box>
 
-  
         <TableContainer className="table-container">
           <Table>
             <TableHead>
@@ -283,8 +342,8 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({ branchId })
                   <TableCell>{record.memberName}</TableCell>
                   <TableCell>{record.memberId}</TableCell>
                   <TableCell>{record.service}</TableCell>
-                  <TableCell>{record.targetAudience}</TableCell>
-                  <TableCell>{record.offerUsed}</TableCell>
+                  <TableCell>{record.targetAudience.label}</TableCell>
+                  <TableCell>{record.offerType}</TableCell>
                   <TableCell>{record.dateOfUsage}</TableCell>
                   <TableCell>{record.value}</TableCell>
                   <TableCell>{record.finalPayment}</TableCell>
