@@ -248,7 +248,7 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
             <Box className="scroll-wrapper">
               <Box className="bar-chart-container">
                 <Box className="y-axis-labels">
-                  {[500, 400, 300, 200, 100, 0].map((val) => (
+                  {[0,100,200,300,400,500].map((val) => (
                     <Typography key={val} className="y-axis-label">
                       {val}
                     </Typography>

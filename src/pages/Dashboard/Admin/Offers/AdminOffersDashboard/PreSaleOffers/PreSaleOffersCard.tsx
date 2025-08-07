@@ -52,7 +52,7 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
     setAlertSeverity(severity);
   };
 
-  const Y_AXIS_VALUES = [200, 150, 100, 50, 0];
+  const Y_AXIS_VALUES = [0,50,100,150];
 
   const [xAxisLabels, setXAxisLabels] = useState<string[]>([]);
 
