@@ -186,10 +186,10 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
   ]);
 
   const getStatusColor = (status: string) => {
-    switch (status) {
+    switch (status.toLowerCase()) {
       case "active":
         return "success";
-      case "expired":
+      case "inactive":
         return "error";
     }
   };
@@ -254,7 +254,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      placeholder="Select Date"
+                      placeholder="Created On"
                       size="small"
                       className="filter-select date-picker-input"
                       
@@ -313,7 +313,7 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                   )}
                 >
                   <MenuItem value="Active">Active</MenuItem>
-                  <MenuItem value="Expired">Expired</MenuItem>
+                  <MenuItem value="Inactive">Inactive</MenuItem>
                 </Select>
               </FormControl>
             </Box>
@@ -357,10 +357,10 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                       <TableCell>{offer.lastUsed || "-"}</TableCell>
                       <TableCell>
                         <Chip
-                          label={offer.status ? "Active" : "Expired"}
+                          label={offer.status ? "Active" : "Inactive"}
                           color={
                             getStatusColor(
-                              offer.status ? "Actual" : "Expired"
+                              offer.status ? "Active" : "Inactive"
                             ) as any
                           }
                           size="small"
