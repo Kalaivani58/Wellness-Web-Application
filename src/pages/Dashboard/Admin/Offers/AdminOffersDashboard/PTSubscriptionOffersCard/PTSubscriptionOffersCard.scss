@@ -230,7 +230,9 @@
             position: absolute;
             left: 0;
             top: 0;
-            height: 12rem;
+            right: 0.5rem;
+            height: 9.5rem;
+            margin-top:  1.5rem;
             display: flex;
             flex-direction: column-reverse;
             justify-content: space-between;
@@ -302,7 +304,7 @@
             display: flex;
             justify-content: space-between;
             padding-top: 1rem;
-            margin-left: 0.5rem;
+            
 
 
             .x-axis-label {
