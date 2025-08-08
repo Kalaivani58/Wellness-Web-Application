@@ -22,7 +22,7 @@ import SendIcon from "@mui/icons-material/Send";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import dayjs, { Dayjs } from "dayjs";
+import { Dayjs } from "dayjs";
 import { convertDayjsToTimestamp } from "../../../../../../../utils/TimeUtils";
 import "./PlanPricing.scss";
 
@@ -79,33 +79,65 @@ const PlanPricing: React.FC<PlanPricingProps> = ({
     setAlertSeverity(severity);
   };
 
+ 
   const handleStdPercentChange = (
     _event: Event,
     newValue: number | number[]
   ) => {
-    setStdPercent(newValue as number);
+    const newStdPercent = newValue as number;
+    setStdPercent(newStdPercent);
 
     if (!currentPlan) return;
 
     const price = currentPlan.actualAmount;
-    const discountedPrice = price * (1 - (newValue as number) / 100);
+    const discountedPrice = price * (1 - newStdPercent / 100);
 
     setInitialOffer(`₹${discountedPrice.toLocaleString("en-IN")}`);
+
+    const [_, currentMax] = finalRange;
+    const newMin = newStdPercent;
+    let newMax = currentMax;
+
+
+    if (newMax < newMin + 3) {
+      newMax = newMin + 3;
+    }
+
+    const maxSliderValue = 50;
+    if (newMax > maxSliderValue) {
+      newMax = maxSliderValue;
+    }
+
+    setFinalRange([newMin, newMax]);
   };
+
 
   const handleFinalRangeChange = (
     _event: Event,
     newValue: number | number[]
   ) => {
-    setFinalRange(newValue as number[]);
+    const newRange = newValue as number[];
+    let [min, max] = newRange;
+
+    min = stdPercent;
+
+    if (max < min + 3) {
+      max = min + 3;
+    }
+
+    const maxSliderValue = 50;
+    if (max > maxSliderValue) {
+      max = maxSliderValue;
+    }
+    
+    const finalUpdatedRange = [min, max];
+    setFinalRange(finalUpdatedRange);
 
     if (!currentPlan) return;
 
     const price = currentPlan.actualAmount;
-    const [min, max] = newValue as number[];
-
-    const minPrice = price * (1 - min / 100);
-    const maxPrice = price * (1 - max / 100);
+    const minPrice = price * (1 - finalUpdatedRange[0] / 100);
+    const maxPrice = price * (1 - finalUpdatedRange[1] / 100);
 
     setFinalRangeMinPrice(`₹${minPrice.toLocaleString("en-IN")}`);
     setFinalRangeMaxPrice(`₹${maxPrice.toLocaleString("en-IN")}`);
@@ -118,7 +150,7 @@ const PlanPricing: React.FC<PlanPricingProps> = ({
 
   const finalRangeMarks = Array.from({ length: 11 }, (_, i) => ({
     value: i * 5,
-    label: `${i * 5}%`,
+    label: `${i * 10}%`,
   }));
 
   const fetchPlanDetails = () => {

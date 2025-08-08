@@ -2,14 +2,12 @@ import React, { useState, useEffect } from "react";
 import {
   Box,
   Typography,
-  Select,
   Table,
   TableHead,
   TableBody,
   TableRow,
   TableCell,
   TableContainer,
-  MenuItem,
   TextField,
   Paper,
   Dialog,
@@ -169,45 +167,7 @@ const ExtensionSection: React.FC<ExtensionSectionProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      {/* <Paper elevation={2} className="extension-card">
-        <Box className="section-block">
-          <Typography className="section-title">Plan Basics</Typography>
-
-          <Box className="field-row">
-            <Typography className="field-label">Plan Name</Typography>
-            <TextField
-              size="small"
-              variant="outlined"
-              value="6 Months"
-              InputProps={{ readOnly: true }}
-              className="compact-input"
-            />
-          </Box>
-
-          <Box className="field-row">
-            <Typography className="field-label">Extension Duration</Typography>
-            <Select
-              size="small"
-              value={extensionDuration}
-              onChange={(e) => setExtensionDuration(Number(e.target.value))}
-              className="compact-input"
-            >
-              <MenuItem value={1}>1 month</MenuItem>
-              <MenuItem value={2}>2 months</MenuItem>
-              <MenuItem value={3}>3 months</MenuItem>
-            </Select>
-          </Box>
-        </Box>
-
-        <Box className="extension-next-btn">
-          <Button
-            className="next-button"
-            onClick={() => setShowLifespanDialog(true)}
-          >
-            Next →
-          </Button>
-        </Box>
-      </Paper> */}
+     
       <Box className="extension-section">
         <TableContainer component={Paper} className="extension-table-container">
           <Table>

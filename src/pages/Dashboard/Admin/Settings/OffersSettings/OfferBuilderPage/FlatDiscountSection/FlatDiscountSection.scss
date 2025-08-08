@@ -94,9 +94,7 @@
     .card-header {
       background: #2eb088;
       padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+   @include flexBox($align-items: center, $justify-content: space-between);
 
       .card-title {
         font-size: 1rem;
@@ -118,9 +116,7 @@
       background-color: #fff;
 
       .date-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+          @include flexBox($align-items: center, $justify-content: space-between);
         padding: 10px 12px;
 
         &.outlined {
@@ -152,8 +148,7 @@
     }
 
     .send-button-container {
-      display: flex;
-      justify-content: flex-end;
+         @include flexBox( $justify-content: flex-end);
       padding: 12px 16px;
 
       .send-button {

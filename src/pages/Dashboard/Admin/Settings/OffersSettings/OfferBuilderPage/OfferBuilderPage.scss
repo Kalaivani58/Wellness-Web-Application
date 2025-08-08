@@ -186,10 +186,7 @@
 
     .bottom-actions {
       margin-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-
-      align-items: center;
+       @include flexBox($align-items: center, $justify-content: space-between);
     }
 
     .styled-button {
@@ -270,8 +267,7 @@
             width: 180px;
             height: 32px; 
             font-size: 0.75rem; 
-            display: flex;
-            align-items: center;
+            @include flexBox($align-items: center);
 
             input {
               padding: 4px 8px;
@@ -475,8 +471,7 @@
   .save-button-container {
     background-color: #00b386;
     padding: 0.875rem 1.25rem;
-    display: flex;
-    justify-content: flex-end;
+       @include flexBox( $justify-content: flex-end);
     border-top: 0.0625rem solid #008f70;
 
     .save-button {

@@ -116,14 +116,14 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
         ) {
           const stats = res.data.plan_wise_stats;
 
-          // ✅ Transform API data
+      
           const formatted = stats.map((item: any) => ({
             label: item.plan_name ?? "N/A",
             withOffer: item.with_offer ?? 0,
             withoutOffer: item.without_offer ?? 0,
           }));
 
-          // ✅ Extract X-axis labels dynamically
+        
           const planLabels = stats.map((item: any) => item.plan_name ?? "N/A");
 
           setMembershipChartData(formatted);

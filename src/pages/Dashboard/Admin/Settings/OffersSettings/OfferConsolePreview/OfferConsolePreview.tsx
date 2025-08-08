@@ -9,20 +9,17 @@ import {
   InputLabel,
   Card,
   CardContent,
-  Button,
   IconButton,
   InputAdornment,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import searchGif from "../../../../../../assets/media/gif/search.gif";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import DeleteIcon from "@mui/icons-material/Delete";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { KeyboardArrowDown as KeyboardArrowDownIcon } from "@mui/icons-material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import dayjs, { Dayjs } from "dayjs";
+import { Dayjs } from "dayjs";
 import {
   convertDayjsToTimestamp,
   parseAndFormatUTCDateTime,
@@ -110,12 +107,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
       </Box>
     </CardContent>
     <Box className="offer-card-actions">
-      {/* <Button className="preview-button" startIcon={<VisibilityIcon />}>
-        Preview Offer
-      </Button> */}
-      {/* <IconButton className="delete-button">
-        <DeleteIcon />
-      </IconButton> */}
+    
     </Box>
   </Card>
 );

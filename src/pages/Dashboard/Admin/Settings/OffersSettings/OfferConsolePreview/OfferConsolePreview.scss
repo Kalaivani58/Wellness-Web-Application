@@ -171,9 +171,7 @@
         }
 
         .offer-card-actions {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+            @include flexBox($align-items: center, $justify-content: space-between);
           padding: 0 0.625rem 0.625rem;
           background: transparent;
 
