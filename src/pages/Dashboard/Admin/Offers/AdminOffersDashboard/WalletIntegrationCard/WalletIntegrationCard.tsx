@@ -4,14 +4,13 @@ import {
   Typography,
   Paper,
   IconButton,
-  Snackbar,
-  Alert,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import wallet from "../../../../../../../src/assets/media/gif/wallet.gif";
 import "./WalletIntegrationCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 
 interface WalletIntegrationCardProps {
   branchId: number;
@@ -30,8 +29,20 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
   const [offersApproved, setOffersApproved] = useState(0);
   const [offersRejected, setOffersRejected] = useState(0);
   const [conversionRate, setConversionRate] = useState(0);
-  const [alertOpen, setAlertOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const progressData = [
     { label: "Pre-Sale", value: 200, maxValue: 800 },
@@ -39,8 +50,6 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
     { label: "PT Session", value: 100, maxValue: 800 },
     { label: "PT Renewal", value: 200, maxValue: 800 },
   ];
-
-  
 
   useEffect(() => {
     if (!branchId || !serviceId || !month) return;
@@ -62,17 +71,13 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
           setOffersRejected(d.rejected ?? 0);
           setConversionRate(Math.round(d.conversion_rate ?? 0));
         } else {
-          setAlertMessage("No wallet data found.");
-          setAlertOpen(true);
+          showAlert("No wallet data found.", "error");
         }
       })
       .catch(() => {
-        setAlertMessage("Failed to fetch wallet metrics.");
-        setAlertOpen(true);
+        showAlert("Failed to fetch wallet metrics.", "error");
       });
   }, [branchId, serviceId, month]);
-
-
 
   const radius = 18;
   const strokeWidth = 4;
@@ -82,6 +87,12 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
 
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper elevation={3} className="wallet-integration-card">
         <Box className="card-header">
           <Box className="icon-container">
@@ -94,7 +105,6 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
         </Box>
 
         <Box className="card-body">
-   
           <Box className="left-section">
             <Box className="metric-card full-width">
               <Typography className="metric-label">Total Offer Created</Typography>
@@ -175,17 +185,6 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
           </Box>
         </Box>
       </Paper>
-
-      <Snackbar
-        open={alertOpen}
-        autoHideDuration={4000}
-        onClose={() => setAlertOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert severity="error" onClose={() => setAlertOpen(false)}>
-          {alertMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 };

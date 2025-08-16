@@ -1,0 +1,49 @@
+.condition-status-card {
+  border-radius: 16px;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
+ border: 0.01rem solid rgb(116, 116, 116);
+  background-color: #fff;
+  height: 25.5rem;
+
+  .MuiCardHeader-title {
+    font-weight: 600;
+    color: #212121;
+    font-size: 1rem;
+  }
+
+  .MuiCardHeader-avatar {
+    margin-right: 12px;
+  }
+
+  .header-icon-container-condition {
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e3f2fd;
+    border: 1px solid #bbdefb;
+  }
+
+  .chart-box-status {
+    margin-top: 16px;
+  }
+
+
+  .recharts-cartesian-axis-tick-value {
+
+    fill: #78909c;
+    font-size: 0.7rem; 
+  }
+
+
+  .recharts-legend-item-text {
+
+    fill: #78909c;
+    font-size: 0.8rem;
+  }
+
+  .recharts-legend-wrapper {
+    padding-top: 20px !important;
+  }
+}

@@ -23,6 +23,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { Dayjs } from "dayjs";
+import CustomAlert from "../../../../../components/Alert/CustomAlert";
 
 interface OfferUtilizationDataProps {
   branchId: number | null;
@@ -81,6 +82,20 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
   const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
   const [serviceTypeFilter, setServiceTypeFilter] = useState("");
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const fetchData = () => {
     if (!branchId) return;
@@ -113,8 +128,8 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
     if (serviceTypeFilter) {
       params.append("service_type_id", serviceTypeFilter);
     }
-    apiGet(`${API.GET_OFFERS_UTILIZATION_API}?${params.toString()}`).then(
-      (res) => {
+    apiGet(`${API.GET_OFFERS_UTILIZATION_API}?${params.toString()}`)
+      .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data.results)) {
           const transformed = res.data.results.map(
             (item: any, index: number) => ({
@@ -132,9 +147,16 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
           setUtilizationData(transformed);
         } else {
           setUtilizationData([]);
+          showAlert("Failed to fetch offer utilization data.", "error");
         }
-      }
-    );
+      })
+      .catch(() => {
+        setUtilizationData([]);
+        showAlert(
+          "Error occurred while fetching offer utilization data. Please try again later.",
+          "error"
+        );
+      });
   };
 
   useEffect(() => {
@@ -155,21 +177,36 @@ const OfferUtilizationData: React.FC<OfferUtilizationDataProps> = ({
   useEffect(() => {
     if (!branchId) return;
 
-    apiGet(API.get_service_types_api(branchId, "offer")).then((res) => {
-      if (res?.status?.code === 1000 && Array.isArray(res.data)) {
-        const types = res.data.map((item: any) => ({
-          id: item.id,
-          name: item.name || "Unnamed",
-        }));
-        setServiceTypes(types);
-      } else {
+    apiGet(API.get_service_types_api(branchId, "offer"))
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+          const types = res.data.map((item: any) => ({
+            id: item.id,
+            name: item.name || "Unnamed",
+          }));
+          setServiceTypes(types);
+        } else {
+          setServiceTypes([]);
+          showAlert("Failed to fetch service types.", "error");
+        }
+      })
+      .catch(() => {
         setServiceTypes([]);
-      }
-    });
+        showAlert(
+          "Error occurred while fetching service types. Please try again later.",
+          "error"
+        );
+      });
   }, [branchId]);
 
   return (
     <Box className="offer-utilization-data">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Box className="content-card">
         <Box className="filters-row">
           <Box className="search-input-wrapper">

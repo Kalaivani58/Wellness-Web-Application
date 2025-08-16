@@ -28,6 +28,7 @@ import {
   Settings,
   Window,
   PersonAdd,
+  Store,
 } from "@mui/icons-material";
 import { LocalOffer as LocalOfferIcon } from "@mui/icons-material"; 
 import "./CustomSidebar.scss";
@@ -143,6 +144,12 @@ const Sidebar: React.FC<SidebarProps> = ({
       setActiveItem(null);
       setActiveSubItem("Lost Leads");
       setOpenItems((prev) => ({ ...prev, "Members": true }));
+    } else if (p.includes("/admin-dashboard/vendor-management")) {
+      setActiveItem("Vendor Management");
+      setActiveSubItem(null);
+    } else if (p.includes("/admin-dashboard/inventory")) {
+      setActiveItem("Inventory");
+      setActiveSubItem(null);
     } else if (p.includes("/admin-dashboard/feedback")) {
       setActiveItem("Feedback");
       setActiveSubItem(null);
@@ -199,6 +206,10 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Payment />;
       case "lost leads":
         return <People />;
+      case "vendor management":
+        return <Store />;
+      case "inventory":
+        return <Store />;
       case "message":
         return <Message />;
       case "settings":

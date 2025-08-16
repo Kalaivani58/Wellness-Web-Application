@@ -4,14 +4,13 @@ import {
   Typography,
   Paper,
   IconButton,
-  Snackbar,
-  Alert,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Campaign from "../../../../../../../src/assets/media/gif/Campaign.gif";
 import "./CampaignBasedOffersCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 
 interface CampaignBasedOffersCardProps {
   branchId: number;
@@ -30,8 +29,20 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
   const [offersApproved, setOffersApproved] = useState(0);
   const [offersRejected, setOffersRejected] = useState(0);
   const [conversionRate, setConversionRate] = useState(0);
-  const [alertOpen, setAlertOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const campaignData = [
     { name: "DIWALI10", reach: 200, redemptions: 80 },
@@ -60,13 +71,11 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
           setOffersRejected(d.rejected ?? 0);
           setConversionRate(Math.round(d.conversion_rate ?? 0));
         } else {
-          setAlertMessage("No campaign data found.");
-          setAlertOpen(true);
+          showAlert("No campaign data found.", "error");
         }
       })
       .catch(() => {
-        setAlertMessage("Failed to fetch campaign metrics.");
-        setAlertOpen(true);
+        showAlert("Failed to fetch campaign metrics.", "error");
       });
   }, [branchId, serviceId, month]);
 
@@ -82,6 +91,12 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
 
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper elevation={3} className="campaign-offers-card">
         <Box className="card-header">
           <Box className="icon-container">
@@ -194,17 +209,6 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
           </Box>
         </Box>
       </Paper>
-
-      <Snackbar
-        open={alertOpen}
-        autoHideDuration={4000}
-        onClose={() => setAlertOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert severity="error" onClose={() => setAlertOpen(false)}>
-          {alertMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 };

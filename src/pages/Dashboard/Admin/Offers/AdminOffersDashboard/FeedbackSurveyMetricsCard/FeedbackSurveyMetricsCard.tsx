@@ -4,8 +4,6 @@ import {
   Typography,
   Paper,
   IconButton,
-  Snackbar,
-  Alert,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import feedback from "../../../../../../../src/assets/media/gif/feedback.gif";
@@ -13,6 +11,7 @@ import survey from "../../../../../../../src/assets/media/gif/survey.gif";
 import "./FeedbackSurveyMetricsCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 
 interface FeedbackSurveyMetricsCardProps {
   branchId: number;
@@ -72,8 +71,20 @@ const FeedbackSurveyMetricsCard: React.FC<FeedbackSurveyMetricsCardProps> = ({
     rate: 0,
   });
 
-  const [alertOpen, setAlertOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
   const fetchOfferStats = (
     offerType: string,
@@ -102,13 +113,11 @@ const FeedbackSurveyMetricsCard: React.FC<FeedbackSurveyMetricsCardProps> = ({
             rate: Math.round(d.conversion_rate ?? 0),
           });
         } else {
-          setAlertMessage(`No ${offerType} data found.`);
-          setAlertOpen(true);
+          showAlert(`No ${offerType} data found.`, "error");
         }
       })
       .catch(() => {
-        setAlertMessage(`Failed to fetch ${offerType} metrics.`);
-        setAlertOpen(true);
+        showAlert(`Failed to fetch ${offerType} metrics.`, "error");
       });
   };
 
@@ -119,6 +128,12 @@ const FeedbackSurveyMetricsCard: React.FC<FeedbackSurveyMetricsCardProps> = ({
 
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper elevation={3} className="feedback-survey-card">
     
         <Box className="section left-section">
@@ -160,7 +175,7 @@ const FeedbackSurveyMetricsCard: React.FC<FeedbackSurveyMetricsCardProps> = ({
 
         <Box className="divider" />
 
-     
+      
         <Box className="section right-section">
           <Box className="card-header">
             <Box className="icon-container">
@@ -201,18 +216,6 @@ const FeedbackSurveyMetricsCard: React.FC<FeedbackSurveyMetricsCardProps> = ({
           </Box>
         </Box>
       </Paper>
-
-
-      <Snackbar
-        open={alertOpen}
-        autoHideDuration={4000}
-        onClose={() => setAlertOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert severity="error" onClose={() => setAlertOpen(false)}>
-          {alertMessage}
-        </Alert>
-      </Snackbar>
     </>
   );
 };

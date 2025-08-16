@@ -1,0 +1,76 @@
+.schedule-card {
+  border-radius: 12px;
+  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) !important;
+  background-color: #fff;
+  width: 97%;
+  max-width: 100%;
+  margin: 2rem auto;
+  padding: 1rem;
+  overflow: hidden;
+ border: 0.01rem solid rgb(116, 116, 116);
+
+  .schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .search-field {
+    .MuiOutlinedInput-root {
+      border-radius: 8px;
+    }
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 16px;
+  }
+
+  .filter-button {
+    border-color: #bdbdbd !important;
+    color: #424242 !important;
+    text-transform: none !important;
+    border-radius: 8px !important;
+  }
+
+  .schedule-table-container {
+    box-shadow: none !important;
+
+    .MuiTableCell-root {
+      border-bottom: 1px solid #e0e0e0;
+      color: #424242;
+      text-align: center; 
+    }
+
+    .MuiTableCell-head {
+      font-weight: 600;
+      color: #616161;
+      text-align: center; 
+    }
+  }
+
+  .priority-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 8px;
+    white-space: nowrap;
+
+    .priority-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    &.high .priority-dot {
+      background-color: #66bb6a;
+    }
+    &.medium .priority-dot {
+      background-color: #ffa726;
+    }
+    &.low .priority-dot {
+      background-color: #ef5350;
+    }
+  }
+}

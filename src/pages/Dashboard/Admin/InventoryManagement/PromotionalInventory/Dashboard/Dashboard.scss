@@ -1,0 +1,23 @@
+// This is the main container for all the cards.
+.dashboard-content {
+  // 1. Use CSS Grid for the layout.
+  display: grid;
+
+  // 2. Create responsive columns.
+  // - auto-fit: Creates as many columns as will fit in the available space.
+  // - minmax(400px, 1fr): Each column will be at least 400px wide,
+  //   and will expand equally to fill any extra space.
+   grid-template-columns: repeat(3, 1fr);
+
+  // 3. Add space between the cards (works for both rows and columns).
+  gap: 24px;
+  
+  // Add some top margin to space it from the title.
+  margin-top: 20px;
+}
+
+// Style for the main "Dashboard" title.
+.dashboard-title {
+  font-weight: 600;
+  color: #333;
+}

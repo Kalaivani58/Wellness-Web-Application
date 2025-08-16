@@ -1,0 +1,109 @@
+.inventory-management {
+  padding: 1rem;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap; 
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1rem;
+
+      .title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .date {
+        color: #666;
+      font-size: 1rem;
+      font-weight: bold;
+      margin: 0;
+      }
+    }
+
+    .branch-selector-container {
+      position: relative;
+      display: inline-block;
+      margin-right: 1rem;
+      margin-top: 1rem;
+
+      .branch-label {
+        position: absolute;
+        top: -0.75rem;
+        left: 0.75rem;
+        background-color: #f8f9fa;
+        padding: 0 0.25rem;
+        font-size: 0.75rem;
+        color: #6c757d;
+        z-index: 1;
+      }
+
+      .branch-selector {
+        min-width: 13rem;
+        height: 2.5rem;
+        background-color: #fff;
+        border: 1px solid #e1e5e9;
+        border-radius: 0.25rem;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+
+        .MuiSelect-select {
+          padding: 0.5rem 0.75rem;
+          color: #495057;
+        }
+
+        &:hover {
+          border-color: #b0bec5;
+        }
+
+        &.Mui-focused {
+          border-color: #2196f3;
+        }
+      }
+    }
+  }
+
+  .tab-navigation {
+      display: flex;
+    gap: 0;
+    margin-bottom: 0;
+    border-bottom: 0.0625rem solid #dee2e6;
+
+    .tab {
+       background: rgb(247, 248, 249);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      color: #6c757d;
+      cursor: pointer;
+      border-bottom: 0.1875rem solid transparent;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: #34495e;
+      }
+
+      &.active {
+      border-bottom-color: #28a745;
+        background-color: rgb(247, 248, 249);
+        color: #2ead84 !important;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .tab-content {
+    padding: 16px 0;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+}

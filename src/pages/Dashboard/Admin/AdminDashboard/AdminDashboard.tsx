@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday, People, Window, LocalOffer } from "@mui/icons-material";
+import { Settings, CalendarToday, People, Window, LocalOffer, Store,  } from "@mui/icons-material";
+import InventoryIcon from '@mui/icons-material/Inventory';
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import "./AdminDashboard.scss";
@@ -63,6 +64,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         },
       ],
     },
+        {
+      label: "Feedback",
+      icon: <CalendarToday />,
+      onClick: () => {setActiveContent(ActiveContent.FEEDBACK); navigate("feedback")},
+    },
+
     {
       label: "Offers",
       icon: <LocalOffer />,
@@ -71,10 +78,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         navigate("offers/offers-management");
       },
     },
+    
     {
-      label: "Feedback",
-      icon: <CalendarToday />,
-      onClick: () => {setActiveContent(ActiveContent.FEEDBACK); navigate("feedback")},
+      label: "Inventory",
+      icon: <InventoryIcon />,
+      onClick: () => {
+        setActiveContent(ActiveContent.INVENTORY_MANAGEMENT);
+        navigate("inventory");
+      },
+    },
+
+    {
+      label: "Vendor Management",
+      icon: <Store />,
+      onClick: () => {
+        setActiveContent(ActiveContent.VENDOR_MANAGEMENT);
+        navigate("vendor-management");
+      },
     },
     {
       label: "Settings",

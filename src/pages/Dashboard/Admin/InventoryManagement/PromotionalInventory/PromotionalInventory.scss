@@ -1,0 +1,17 @@
+.promotional-inventory-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .dashboard-title {
+     font-size: 1.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 0;
+  }
+
+  .dashboard-content {
+    display: grid;
+    gap: 24px;
+  }
+}

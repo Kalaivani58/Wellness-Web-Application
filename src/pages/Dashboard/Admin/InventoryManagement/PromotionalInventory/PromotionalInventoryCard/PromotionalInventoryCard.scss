@@ -1,0 +1,88 @@
+.promo-inventory-card {
+  border-radius: 12px;
+  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) !important;
+  background-color: #fff;
+  width: 97%;
+  max-width: 100%;
+  margin: 2rem auto;
+  padding: 1rem;
+  overflow: hidden;
+ border: 0.01rem solid rgb(116, 116, 116);
+
+
+  .promo-inventory-title {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #37474f;
+  }
+
+  .promo-table-container {
+    box-shadow: none !important;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow-x: auto;
+
+    .promo-table-header {
+     background-color: rgb(46,172,136);
+
+      .MuiTableCell-root {
+        color: white;
+        font-weight: 600;
+        border-bottom: none;
+        white-space: nowrap;
+        text-align: center;
+      }
+    }
+
+    .MuiTableCell-root {
+      border-bottom: 1px solid #eeeeee;
+      text-align: center;
+    }
+
+    .promo-item-image {
+      width: 30px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .promo-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      text-transform: capitalize;
+      justify-content: center;
+
+      .promo-status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      &.active .promo-status-dot {
+        background-color: #66bb6a;
+      }
+      &.inactive .promo-status-dot {
+        background-color: #ef5350;
+      }
+    }
+  }
+
+  .promo-add-button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+
+    .promo-add-button {
+      background-color: rgb(46,172,136);
+      text-transform: none !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+
+      &:hover {
+        background-color: #00897b !important;
+      }
+    }
+  }
+}

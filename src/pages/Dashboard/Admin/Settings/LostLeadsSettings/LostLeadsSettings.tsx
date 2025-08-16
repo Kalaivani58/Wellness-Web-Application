@@ -6,15 +6,12 @@ import {
   Typography,
   Switch,
   Button,
-  IconButton,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
   TextField,
 } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
 import "./LostLeadsSettings.scss";
 import { apiGet, apiPost, apiPut, apiDelete } from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
