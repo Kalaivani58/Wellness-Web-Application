@@ -1,0 +1,51 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.notifications-card-container-md {
+  max-width: 37.5rem;
+  border-radius: 0.75rem !important;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  padding: 1rem;
+  background-color: #f9fafb;
+  margin-right: 0.5rem;
+
+  .notifications-inner-card-md {
+    border: 0.0625rem solid #eef2f6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    height: 17.1rem;
+
+    .notifications-header-md {
+      background-color: #2ead83;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+
+      .header-title-md {
+        font-weight: 600;
+      }
+    }
+
+    .notifications-body-md {
+      .notification-row-md {
+        @include flexBox($align-items: center, $justify-content: space-between);
+        padding: 0.5rem 1.25rem;
+
+        &:not(:last-child) {
+          border-bottom: 0.0625rem solid #eef2f6;
+        }
+
+        .row-label {
+          color: #333;
+        }
+
+        .MuiCheckbox-root {
+          &.Mui-checked {
+            color: #2ead83;
+          }
+        }
+      }
+    }
+  }
+}

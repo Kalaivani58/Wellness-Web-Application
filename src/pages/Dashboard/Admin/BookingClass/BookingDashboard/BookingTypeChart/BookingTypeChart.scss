@@ -1,0 +1,84 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+
+.booking-type-card {
+  border-radius: 1rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  font-family: sans-serif;
+  max-width: 29rem;
+  height: 25rem;
+  margin: auto;
+  background-color: #fff;
+
+  .MuiCardHeader-root {
+    padding-bottom: 0.5rem;
+  }
+
+  .MuiCardHeader-title {
+    font-size: 1.2rem;
+  }
+
+  .card-header-avatar-container {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+        @include flexBox($justify-content: center, $align-items: center);
+    border: 0.0625rem solid #ddd;
+    background-color: #fff;
+  }
+
+  .card-header-title {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .booking-type-chart-container {
+         @include flexBox($justify-content: center, $align-items: center);
+    gap: 2rem;
+    padding: 1rem;
+    height: 13.75rem;
+
+    .pie-chart-wrapper {
+      position: relative;
+      width: 10rem;
+      height: 10rem;
+          @include flexBox($justify-content: center, $align-items: center);
+
+      .pie-chart-center-text {
+        position: absolute;
+        text-align: center;
+        pointer-events: none;
+
+        .MuiTypography-body2 {
+          font-size: 0.8rem;
+        }
+
+        .MuiTypography-h5 {
+          font-size: 1.75rem;
+        }
+      }
+    }
+
+    .legend-container {
+        @include flexBox($direction: column);
+      gap: 0.75rem;
+
+      .legend-item {
+           @include flexBox( $align-items: center);
+        gap: 0.5rem;
+
+        .legend-color-dot {
+          width: 0.75rem;
+          height: 0.75rem;
+          border-radius: 50%;
+        }
+
+        .MuiTypography-body2 {
+          font-size: 0.875rem;
+        }
+      }
+    }
+  }
+}

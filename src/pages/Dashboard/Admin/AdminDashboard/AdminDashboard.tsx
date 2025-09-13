@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday, People, Window, LocalOffer, Store,  } from "@mui/icons-material";
+import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet,Beenhere } from "@mui/icons-material";
+
+
+
 import InventoryIcon from '@mui/icons-material/Inventory';
 import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
@@ -64,30 +67,45 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         },
       ],
     },
-        {
+  
+    {
       label: "Feedback",
       icon: <CalendarToday />,
       onClick: () => {setActiveContent(ActiveContent.FEEDBACK); navigate("feedback")},
     },
-
     {
-      label: "Offers",
+      label: "Offers Management",
       icon: <LocalOffer />,
       onClick: () => {
         setActiveContent(ActiveContent.OFFERS_MANAGEMENT);
         navigate("offers/offers-management");
       },
     },
+      {
+      label: "Tasks Management",
+      icon: <Assignment />,
+      onClick: () => {
     
+         setActiveContent(ActiveContent.TASKS_MANAGEMENT); 
+        navigate("tasks");
+      },
+    },
     {
-      label: "Inventory",
+      label: "Survey Management",
+      icon: <Poll />,
+      onClick: () => {
+        setActiveContent(ActiveContent.SURVEY_MANAGEMENT);
+        navigate("survey");
+      },
+    },
+    {
+      label: "Inventory Management",
       icon: <InventoryIcon />,
       onClick: () => {
         setActiveContent(ActiveContent.INVENTORY_MANAGEMENT);
         navigate("inventory");
       },
     },
-
     {
       label: "Vendor Management",
       icon: <Store />,
@@ -95,7 +113,43 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         setActiveContent(ActiveContent.VENDOR_MANAGEMENT);
         navigate("vendor-management");
       },
+      
     },
+     {
+      label: "Wallet Management",
+      icon: <AccountBalanceWallet />,
+      onClick: () => {
+        setActiveContent(ActiveContent.WALLET_MANAGEMENT);
+        navigate("wallet");
+      },
+    },
+    {
+      label: "Remainder Management",
+      icon: <AccessAlarm />,
+      onClick: () => {
+        setActiveContent(ActiveContent.REMAINDER_MANAGEMENT);
+        navigate("remainder");
+      },
+      
+    },
+      {
+      label: "Booking Class",
+      icon: <Beenhere />,
+      onClick: () => {
+        setActiveContent(ActiveContent.BOOKING_CLASS);
+        navigate("Booking-class");
+      },
+    },
+
+       {
+      label: "Engagement Management",
+      icon: <Beenhere />,
+      onClick: () => {
+        setActiveContent(ActiveContent.ENGAGEMENT_MANAGEMENT);
+        navigate("Engagement-Management");
+      },
+    },
+
     {
       label: "Settings",
       icon: <Settings />,

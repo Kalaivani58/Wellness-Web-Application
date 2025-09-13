@@ -8,7 +8,7 @@ import {
   CircularProgress,
 } from "@mui/material";
 import Renewal from "../../../../../../../src/assets/media/gif/Renewal.gif";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+//import MoreVertIcon from "@mui/icons-material/MoreVert";
 import "./PTRenewalCard.scss";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -159,9 +159,9 @@ const PTRenewalCard: React.FC<PTRenewalCardProps> = ({
             <img src={Renewal} alt="Renewal Icon" className="Renewal-icon" />
           </Box>
           <Typography className="card-title">PT Renewal Offers</Typography>
-          <IconButton className="more-options-button" size="small">
+          {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>
+          </IconButton>              may be used in the future */}   
         </Box>
 
         <Box className="card-body-content">

@@ -1,0 +1,194 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.wallet-redeem-settings-wrapper {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+ 
+
+  .MuiCardContent-root {
+    padding: 1.5rem;
+   @include flexBox($direction: column);
+    gap: 1.5rem;
+  }
+
+  .wrapper-header,
+  .list-section-header {
+    .MuiTypography-root {
+      font-weight: 600;
+      color: #111827;
+      font-size: 1.125rem;
+    }
+  }
+  
+  .list-section-header {
+      margin-top: 0.5rem;
+  }
+
+  .inner-card {
+    border-radius: 0.75rem;
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    overflow: visible;
+    font-size: 0.8rem;
+    
+    .card-header {
+      display: grid;
+      background-color: #27ab83;
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border-top-left-radius: 0.75rem;
+      border-top-right-radius: 0.75rem;
+      grid-template-columns: 2fr repeat(5, 1fr);
+      gap: 1rem;
+      align-items: center;
+
+      .header-title, .header-cell {
+        font-weight: 600;
+        text-align: center;
+      }
+      .header-title {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      border: 1px solid #e5e7eb;
+      border-top: none;
+      border-bottom-left-radius: 0.75rem;
+      border-bottom-right-radius: 0.75rem;
+    }
+
+    .add-item-form {
+      display: grid;
+      grid-template-columns: 2fr repeat(5, 1fr);
+      gap: 1rem;
+      align-items: center;
+      justify-items: center;
+      
+      .MuiInputBase-root {
+        font-size: 0.8rem;
+      }
+
+      .date-picker-input {
+        width: 100%;
+        .MuiInputBase-input {
+            padding-left: 0.25rem;
+        }
+        .MuiSvgIcon-root {
+            color: #9ca3af;
+        }
+      }
+    }
+
+    .card-footer {
+        position: relative;
+    }
+    
+    .add-button {
+      background-color: #10b981;
+      color: #ffffff;
+      text-transform: none;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      position: absolute;
+      right: -0.75rem;
+      bottom: -4rem;
+      z-index: 10;
+      &:hover { background-color: #059669; }
+    }
+  }
+
+  .rules-card {
+      width: 45%;
+      .card-body {
+         @include flexBox($direction: column);
+          gap: 1rem;
+      }
+      .config-row {
+            @include flexBox($align-items: center, $justify-content: space-between);
+          padding-bottom: 1rem;
+          
+          &:not(:last-child) {
+            border-bottom: 1px solid #f3f4f6;
+          }
+      }
+      .rules-input {
+          width: 4rem;
+      }
+  }
+
+  .table-container {
+    padding: 0 !important;
+  }
+  
+  .redeem-items-table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      tbody tr {
+        display: grid;
+        grid-template-columns: 2fr repeat(5, 1fr);
+        gap: 1rem;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid #f3f4f6;
+        }
+      }
+
+      td {
+        text-align: center;
+        vertical-align: middle;
+        
+        .cell-content {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 2.25rem;
+               @include flexBox($align-items: center, $justify-content: center);
+        }
+      }
+  }
+
+  .custom-switch {
+    width: 2.625rem;
+    height: 1.625rem;
+    padding: 0;
+    display: inline-flex;
+    justify-content: center;
+
+    .MuiSwitch-switchBase {
+       padding: 0.1rem;
+      &.Mui-checked {
+        transform: translateX(1rem);
+        color: #ffffff;
+        & + .MuiSwitch-track {
+          background-color: #10b981;
+          opacity: 1;
+        }
+      }
+    }
+    .MuiSwitch-thumb {
+      background-color: #ffffff;
+      box-shadow: none;
+        margin-top: 0.10rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    }
+    .MuiSwitch-track {
+      background-color: #d1d5db;
+      opacity: 1;
+      border-radius: 1rem;
+    }
+  }
+}

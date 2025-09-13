@@ -1,6 +1,6 @@
 .dashboard-page {
   font-weight: 600;
-  font-size: small;
+  font-size: 0.875rem;
   color: #333;
   margin-top: -1.5rem;
 
@@ -10,7 +10,7 @@
 
   .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(21.875rem, 1fr));
     gap: 1.5rem;
   }
 }

@@ -1,0 +1,122 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+
+.attendance-card {
+  border-radius: 1rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  font-family: sans-serif;
+  max-width: 29rem;
+  height: 24rem;
+  margin: auto;
+  background-color: #fff;
+  padding-bottom: 1rem;
+  .MuiCardHeader-action {
+       @include flexBox( $align-items: center);
+  }
+  .card-header-avatar-container {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+        @include flexBox($justify-content: center, $align-items: center);
+    border: 0.0625rem solid #ddd;
+    background-color: #fff;
+    margin-top: -2rem;
+  }
+  .card-header-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: -2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+  .filter-select {
+    margin-top: 2.5rem;
+    .MuiOutlinedInput-notchedOutline {
+      border-color: #d1d5db;
+      border-radius: 0.5rem;
+    }
+    &:hover .MuiOutlinedInput-notchedOutline {
+      border-color: #9ca3af;
+    }
+    .MuiSelect-select {
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+  }
+  .chart-layout-container {
+    display: flex;
+    height: 17rem;
+    padding: 0 1rem;
+    .y-axis-container {
+      height: 100%;
+      width: var(--y-axis-width);
+    }
+    .scrollable-chart-container {
+      flex: 1;
+      overflow-x: auto;
+      overflow-y: hidden;
+      .recharts-xAxis .recharts-text {
+        font-size: 0.75rem;
+        fill: #6b7280;
+      }
+      &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+    }
+  }
+  .legend-wrapper {
+         @include flexBox($justify-content: center);
+    gap: 1.5rem;
+    padding: 1rem 1rem 0 1rem;
+    margin-top: -1rem;
+    .legend-item {
+        @include flexBox( $align-items: center);
+      gap: 0.5rem;
+      .legend-dot {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+      }
+      .legend-dot-attended {
+        background-color: #2dd4bf;
+      }
+      .legend-dot-noshow {
+        background-color: #f87171;
+      }
+    }
+  }
+}
+
+.custom-tooltip {
+  background-color: #fff;
+  border: 0.063rem solid #ccc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+  .label {
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+    color: #374151;
+  }
+  .intro-attended {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #2dd4bf;
+  }
+  .intro-noshow {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #f87171;
+  }
+}

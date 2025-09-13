@@ -24,8 +24,12 @@ import Feedback from "./pages/Dashboard/Admin/Feedback/Feedback";
 import Offer from "./pages/Dashboard/Admin/Offers/Offers";
 import VendorManagement from "./pages/Dashboard/Admin/VendorManagement/VendorManagement";
 import InventoryManagement from "./pages/Dashboard/Admin/InventoryManagement/InventoryManagement";
-
-
+import Tasks from "./pages/Dashboard/Admin/Tasks/Tasks";
+import Survey from "./pages/Dashboard/Admin/Survey/Survey";
+import Remainder from "./pages/Dashboard/Admin/Remainder/Remainder";
+import Wallet from "./pages/Dashboard/Admin/Wallet/Wallet";
+import BookingClass from "./pages/Dashboard/Admin/BookingClass/BookingClass";
+import EngagementManagement from "./pages/Dashboard/Admin/EngagementManagement/EngagementManagement";
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
   redirectTo,
@@ -173,13 +177,19 @@ const AppRoutes: React.FC = () => {
             />
             <Route path="lost-leads" element={<LostLeadsManagement />} />
             <Route path="post-payment-management" element={<PostPaymentManagement />} />
-         
             <Route path="feedback" element={<Feedback />} />
             <Route path="offers/*" element={<Offer />} />
+            <Route path="survey/*" element={<Survey />} />
             <Route path="vendor-management" element={<VendorManagement />} />
             <Route path="inventory" element={<InventoryManagement />} />
+            <Route path="tasks/" element={<Tasks />} />
+            <Route path="remainder/" element={<Remainder />} />
+            <Route path="wallet" element={<Wallet />} />
+             <Route path="Booking-class" element={<BookingClass />} />
+                <Route path="Engagement-Management" element={<EngagementManagement/>} />
+
             <Route path="admin-settings" element={<AdminSettings />} />
-            <Route path="" element={<Navigate to="Admin" />} />
+            <Route path="" element={<Navigate to="dashboard" replace />} />
           </Route>
         )}
       </Route>

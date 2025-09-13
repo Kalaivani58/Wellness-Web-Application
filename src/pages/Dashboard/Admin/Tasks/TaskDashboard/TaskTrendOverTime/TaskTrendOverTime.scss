@@ -1,0 +1,197 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.task-trend-card-over {
+  border-radius: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 0.2rem;
+  background-color: #fff;
+  height: 25.8rem;
+  display: flex;
+
+  .icon-container-action {
+    width: 2.188rem;
+    height: 2.188rem;
+    background-color: #f3f4f6;
+    border-radius: 0.375rem;
+    border: 0.063rem solid rgb(108, 108, 108);
+    @include flexBox($align-items: center, $justify-content: center);
+    margin-right: 0.5rem;
+    color: blue;
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+  }
+
+  .gif-icon-action {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+  }
+
+  .MuiCardContent-root {
+    @include flexBox($direction: column);
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .card-header-over {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 0.75rem;
+    margin-left: -0.5rem;
+  }
+
+  .card-title-section-over {
+    @include flexBox($align-items: center);
+    gap: 0.6rem;
+  }
+
+  .title-icon-over {
+    color: #007aff;
+    background-color: #e6f2ff;
+    border-radius: 0.375rem;
+    padding: 0.375rem;
+    @include flexBox($align-items: center, $justify-content: center);
+    font-size: 1.2rem;
+  }
+
+  .card-title-over {
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-actions-over {
+    @include flexBox($align-items: center);
+    gap: 0.75rem;
+  }
+
+  .toggle-buttons-over {
+    display: flex;
+    border: 0.063rem solid #e5e7eb;
+    border-radius: 5rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(160, 178, 174, 0.4),
+      0 0.125rem 0.25rem rgba(160, 178, 174, 0.2);
+    margin-right: 1.5rem;
+    height: 1.3rem;
+
+    .toggle-button-over {
+      min-width: 1.875rem;
+      padding: 0.125rem 0.313rem;
+      font-size: 0.6rem;
+      color: #6b7280;
+      border: none;
+      cursor: pointer;
+      border-radius: 20rem;
+      background-color: transparent;
+
+      &.active {
+        background-color: #10b981;
+        color: #fff;
+      }
+    }
+  }
+
+  .card-subheader-over {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1rem;
+  }
+
+  .total-tasks-over {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .more-button-action {
+    margin-right: 1rem;
+  }
+
+  .feedback-dropdown-over {
+    .MuiOutlinedInput-root {
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      min-width: 7.5rem;
+      margin-right: 2rem;
+    }
+    .MuiSelect-select {
+      padding-top: 0.375rem;
+      padding-bottom: 0.375rem;
+    }
+  }
+
+  .chart-layout-container {
+    display: flex;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+    height: 15rem;
+  }
+
+  .y-axis-container-over {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 0.5rem;
+    flex-shrink: 0;
+    height: 88%;
+    margin-top: -0.4rem;
+  }
+
+  .y-axis-label-over {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-align: right;
+  }
+
+  .chart-container-over {
+    flex-grow: 1;
+    overflow-x: auto;
+    position: relative;
+
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+
+  .chart-wrapper-over {
+    min-width: 600px;
+    height: 100%;
+    position: relative;
+    padding-right: 1.25rem;
+  }
+
+  .legend-container-over {
+    @include flexBox($align-items: center, $justify-content: center);
+    gap: 2rem;
+    margin-top: auto;
+  }
+
+  .legend-item-over {
+    @include flexBox($align-items: center);
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .legend-color-over {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+
+    &.created {
+      background-color: #ffb366;
+    }
+    &.resolved {
+      background-color: #106084ff;
+    }
+  }
+}

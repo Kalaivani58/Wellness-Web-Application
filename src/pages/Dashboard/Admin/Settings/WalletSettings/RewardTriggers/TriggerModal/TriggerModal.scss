@@ -1,0 +1,104 @@
+
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+.modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100rem;
+  max-width: 90%;
+  outline: none;
+
+  .modal-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    @include flexBox($direction: column);
+    height: 22rem;
+
+    .modal-header {
+          @include flexBox($justify-content: space-between, $align-items: center);
+      padding-bottom: 1rem;
+
+      .modal-title {
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+    }
+
+    .modal-card-content {
+      flex-grow: 1;
+    }
+
+    .inner-card {
+      background-color: rgb(232, 244, 240);
+      border-radius: 0.8rem;
+      padding: 1.5rem;
+      box-shadow: none;
+      border: 1px solid #e0e0e0;
+      height: 100%;
+ @include flexBox($direction: column);
+
+      .vendor-table-card {
+        border-radius: 0.6rem;
+        border: 1px solid #d1d5db;
+        background-color: #ffffff;
+        overflow: hidden;
+
+        .vendor-modal-table {
+          width: 100%;
+          border-collapse: collapse;
+
+          th, td {
+            padding: 0.75rem;
+            text-align: center;
+            border-right: 1px solid #e8e8e8;
+            &:last-child { border-right: none; }
+          }
+          
+          th {
+            font-weight: 600;
+            font-size: 0.875rem;
+            background-color: #f9fafb;
+          }
+
+          td {
+            .MuiOutlinedInput-root { background-color: #ffffff; }
+            .MuiSelect-select { padding: 0.5rem 1rem; }
+          }
+        }
+      }
+    }
+
+    .modal-footer-pro {
+        @include flexBox($align-items: center, $justify-content: flex-end);
+      padding-top: 1rem;
+      gap: 1rem;
+         
+    
+      
+
+      .cancel-btn {
+        border-radius: 0.5rem;
+        text-transform: none;
+        border-color: #d1d1d1;
+        color: #555;
+        margin-top: -8rem;
+        margin-right: 1rem;
+              
+      }
+
+      .save-btn {
+        background-color: #27ab83;
+        border-radius: 0.5rem;
+        text-transform: none;
+                margin-top: -8rem;
+                margin-right: 2rem;
+        color: white;
+        &:hover { background-color: #059669; }
+      }
+    }
+  }
+}

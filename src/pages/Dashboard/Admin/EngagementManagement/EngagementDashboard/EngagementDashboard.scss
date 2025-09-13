@@ -1,0 +1,33 @@
+.engagement-dashboard-wrapper {
+  .engagement-dashboard-row {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+
+    &.top-row {
+      & > * {
+        flex: 1;
+        min-width: 0; 
+      }
+    }
+
+    &.bottom-row {
+      width: calc(66.66% - (1.25rem * 1 / 3)); 
+      & > * {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
+
+  & > .engagement-dashboard-row > * {
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+    }
+  }
+}

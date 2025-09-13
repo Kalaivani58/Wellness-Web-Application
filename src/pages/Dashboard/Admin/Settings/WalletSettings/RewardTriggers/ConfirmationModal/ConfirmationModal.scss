@@ -1,0 +1,66 @@
+
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.modal-container-del-pro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 35rem;
+  max-width: 100%;
+  outline: none;
+
+  .modal-card-del-pro {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+
+    .modal-header-del-pro {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 1rem;
+
+      .modal-title-del-pro {
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+    }
+
+    .MuiCardContent-root {
+      padding: 0.5rem 0;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .modal-footer-del-pro {
+         @include flexBox($justify-content: flex-end, $align-items: center);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding: 0;
+
+      .MuiButton-root {
+        text-transform: none;
+        border-radius: 0.375rem;
+        font-weight: 600;
+        padding: 0.375rem 1.5rem;
+      }
+
+      .cancel-btn {
+        border-color: #cccccc;
+        color: #555555;
+        &:hover {
+          background-color: #f5f5f5;
+          border-color: #aaaaaa;
+        }
+      }
+
+      .save-btn {
+        box-shadow: none;
+        &:hover {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+}

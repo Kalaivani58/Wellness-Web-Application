@@ -13,11 +13,12 @@ import {
   InputAdornment,
   Button,
 } from '@mui/material';
-import { Search, FilterList, AccessTime } from '@mui/icons-material';
+import { FilterList, AccessTime } from '@mui/icons-material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { Dayjs } from 'dayjs';
+import searchGif from "../../../../../../assets/media/gif/search.gif";
+import dayjs, { Dayjs } from 'dayjs';
 import './MaintenanceSchedule.scss';
 
 
@@ -63,7 +64,7 @@ const PriorityIndicator = ({ priority }: { priority: string }) => {
 };
 
 const MaintenanceSchedule: React.FC = () => {
-  const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(null);
+ const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(dayjs());
 
   return (
     <Card className="schedule-card">
@@ -76,7 +77,7 @@ const MaintenanceSchedule: React.FC = () => {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <Search />
+                <img src={searchGif} alt="search" className="search-icon-label2" />
               </InputAdornment>
             ),
           }}
@@ -93,13 +94,15 @@ const MaintenanceSchedule: React.FC = () => {
             <DateTimePicker
               value={selectedDateTime}
               onChange={(newDate) => setSelectedDateTime(newDate)}
+
               inputFormat="DD/MM/YYYY "
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  placeholder="Select Date & Time"
                   size="small"
-                  className="filter-select date-picker-input"
+                  className="date-select"
+
+                  placeholder="Select Date & Time"
                   InputProps={{
                     ...params.InputProps,
                     startAdornment: (

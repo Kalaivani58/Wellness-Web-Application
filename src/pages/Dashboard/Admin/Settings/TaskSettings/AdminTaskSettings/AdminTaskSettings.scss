@@ -1,0 +1,14 @@
+.admin-task-settings-container {
+  padding: 20px;
+
+  .cards-row-container {
+    display: flex;
+    gap: 20px; 
+    margin-top: 20px; 
+    align-items: flex-start; 
+
+    .card-item {
+      flex: 1; 
+    }
+  }
+}

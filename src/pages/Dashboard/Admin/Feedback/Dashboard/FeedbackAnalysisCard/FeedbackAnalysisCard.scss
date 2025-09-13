@@ -19,9 +19,7 @@
     flex-direction: column;
 
     &.loading-content {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+     @include flexBox($align-items: center, $justify-content: center);
       height: 100%;
     }
   }

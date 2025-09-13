@@ -1,0 +1,63 @@
+
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.participation-rate-card {
+
+  border-radius: 1rem; 
+ box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  font-family: sans-serif;
+  max-width: 29rem;
+  min-height: 24rem;
+  margin: auto;
+  background-color: #fff;
+  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+
+  .MuiCardHeader-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1e293b;
+  }
+
+  .MuiCardHeader-avatar {
+    margin-right: 0.75rem;
+  }
+
+  .header-icon-container-prc {
+    background-color: #eef2ff;
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    color: #4f46e5;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .chart-placeholder-icon {
+      font-size: 1.2rem;
+    }
+  }
+
+  .chart-container-prc {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .inner-content-circle-prc {
+    filter: drop-shadow(0px 0px 10px rgba(79, 70, 229, 0.35));
+  }
+
+  .chart-label-text-prc {
+    fill: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .chart-value-text-prc {
+    fill: #1f2937;
+    font-size: 1.6rem;
+    font-weight: 600;
+    
+  }
+}

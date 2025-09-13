@@ -5,7 +5,7 @@ import {
   Card,
   IconButton,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+//import MoreVertIcon from "@mui/icons-material/MoreVert";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./PreSaleOffersCard.scss";
 import presale from "../../../../../../../src/assets/media/gif/presales.gif";
@@ -160,9 +160,9 @@ const PreSaleOffersCard: React.FC<PreSaleOffersCardProps> = ({
             <img src={presale} alt="Pre-Sale Icon" className="presale-icon" />
           </Box>
           <Typography className="card-title">Pre-Sale Based Offers</Typography>
-          <IconButton className="more-options-button" size="small">
+           {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>
+          </IconButton>              may be used in the future */}   
         </Box>
 
         <Box className="card-body">

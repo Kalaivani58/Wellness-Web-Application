@@ -8,6 +8,7 @@ import {
   Typography
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
+import dayjs from "dayjs"; // 
 import PromotionalManagement from "./PromotionalManagement/PromotionalManagement";
 import OperationalManagement from "./OperationalManagement/OperationalManagement";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
@@ -72,10 +73,7 @@ const VendorManagement: React.FC = () => {
       });
   };
 
-  const currentDate = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric"
-  });
+ const today = dayjs().format("MMMM, DD");
 
   return (
     <Box className="vendor-management">
@@ -89,7 +87,9 @@ const VendorManagement: React.FC = () => {
       <Box className="header">
         <Box className="header-left">
           <Typography className="title">Vendor Management</Typography>
-          <Typography className="date">{currentDate}</Typography>
+        <Typography variant="subtitle2" className="today-date">
+              {today}
+            </Typography>
         </Box>
 
         <Box className="branch-selector-container">

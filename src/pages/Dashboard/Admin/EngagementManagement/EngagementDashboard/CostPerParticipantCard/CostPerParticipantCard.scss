@@ -1,0 +1,106 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.cost-participant-card {
+  border-radius: 1rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  font-family: sans-serif;
+  max-width: 29rem;
+  height: 24rem;
+  margin: auto;
+  background-color: #fff;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+
+  .MuiCardHeader-title {
+     font-weight: 600;
+  font-size: 1rem;
+    color: #1e293b;
+
+  }
+
+  .MuiCardHeader-subheader {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-left: 2rem;
+    margin-top: 1rem;
+    white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+    
+  }
+
+  .MuiCardHeader-avatar {
+    margin-right: 0.75rem;
+    margin-top: -2rem;
+  }
+
+  .header-icon-container-cpp {
+    background-color: #f0fdf4;
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    color: #22c55e;
+    @include flexBox($align-items: center, $justify-content: center);
+  }
+
+
+  .chart-layout-container-cpp {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+    margin-top: -0.5rem;
+  }
+
+  .y-axis-container-cpp {
+    width: 3.75rem; 
+    flex-shrink: 0;
+  }
+
+  .chart-scroll-container-cpp {
+    flex-grow: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.25rem;
+    }
+  }
+
+  .chart-box-cpp {
+
+    min-width: 650px;
+    height: 100%;
+  }
+
+  .percentage-down {
+    color: #ef4444;
+  }
+
+  .percentage-up {
+    color: #22c55e;
+  }
+
+  .custom-tooltip-cpp {
+    background-color: #fff;
+    color: #000000;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    .tooltip-label {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+  }
+}

@@ -1,0 +1,150 @@
+@use "../../../../../../../../styles/mixins" as *;
+@use "../../../../../../../../styles/variables" as *;
+
+.risk-task-modal-container {
+  @include flexBox($align-items: center, $justify-content: center);
+
+  .risk-task-modal-content {
+    background: #f4f8f7;
+    border-radius: 1rem;
+    width: 59.375rem;
+    max-width: 90%;
+    padding: 1.5rem;
+    outline: none;
+    box-shadow: 0 0.5rem 1.875rem rgba(0, 0, 0, 0.12);
+
+    .risk-task-header {
+      @include flexBox($align-items: center, $justify-content: space-between);
+      margin-bottom: 1.5rem;
+
+      .title {
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+    }
+
+    .risk-task-body {
+      display: flex;
+      gap: 1.5rem;
+
+      .details-left-panel {
+        flex: 0 0 20rem;
+        background-color: #e8f5e9 !important;
+        border-radius: 0.75rem !important;
+        box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+        border: 0.0313rem solid rgb(116, 116, 116);
+        padding: 0.5rem !important;
+        height: fit-content;
+
+        .panel-title {
+          font-weight: 600;
+          font-size: 1.1rem;
+          margin-bottom: 1rem;
+          text-decoration: underline;
+          text-underline-offset: 0.25rem;
+        }
+
+        .details-grid {
+          display: grid;
+          grid-template-columns: max-content auto;
+          gap: 0.75rem 0.5rem;
+          align-items: center;
+        }
+
+        .detail-label {
+          font-weight: 600;
+          font-size: 0.9rem;
+          color: #333;
+        }
+
+        .detail-value {
+          font-size: 0.9rem;
+          color: #555;
+        }
+
+        .rating-title {
+          margin-top: 1.5rem;
+          border-top: 0.0625rem solid #d0d0d0;
+          padding-top: 1rem;
+          text-decoration: none;
+        }
+
+        .rating-section {
+          @include flexBox($align-items: center);
+          gap: 0.5rem;
+        }
+      }
+
+      .details-right-panel {
+        flex: 1;
+      }
+    }
+
+    .sub-tasks-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 0.75rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+
+      th,
+      td {
+        text-align: center;
+        padding: 0.875rem 0.5rem;
+        font-size: 0.85rem;
+        border: none;
+      }
+
+      thead {
+        th {
+          font-weight: 600;
+          color: #333;
+          font-size: 0.9rem;
+          border-bottom: 0.0625rem solid #77e0b5;
+        }
+      }
+
+      tbody {
+        td {
+          color: #555;
+        }
+      }
+
+      thead th:nth-child(2),
+      tbody td:nth-child(2),
+      thead th:nth-child(4),
+      tbody td:nth-child(4) {
+        background-color: #f3f4f7;
+      }
+    }
+
+    .risk-task-footer {
+      @include flexBox($justify-content: flex-end);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+
+      .cancel-btn,
+      .send-btn {
+        text-transform: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+      }
+
+      .cancel-btn {
+        border-color: #ccc;
+        color: #333;
+      }
+
+      .send-btn {
+        background-color: #00b074;
+        color: #fff;
+
+        &:hover {
+          background-color: #008f5d;
+        }
+      }
+    }
+  }
+}

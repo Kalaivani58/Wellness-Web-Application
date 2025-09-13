@@ -5,7 +5,7 @@ import {
   Paper,
   IconButton,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+//import MoreVertIcon from "@mui/icons-material/MoreVert";
 import feedback from "../../../../../../../src/assets/media/gif/feedback.gif";
 import survey from "../../../../../../../src/assets/media/gif/survey.gif";
 import "./FeedbackSurveyMetricsCard.scss";
@@ -182,9 +182,9 @@ const FeedbackSurveyMetricsCard: React.FC<FeedbackSurveyMetricsCardProps> = ({
               <img src={survey} alt="Survey Icon" className="feedbacksurvey-icon" />
             </Box>
             <Typography className="card-title">Survey Offers</Typography>
-            <IconButton className="more-options-button" size="small">
-              <MoreVertIcon fontSize="small" />
-            </IconButton>
+             {/* <IconButton className="more-options-button" size="small">
+            <MoreVertIcon fontSize="small" />
+          </IconButton>              may be used in the future */}   
           </Box>
 
           <Box className="metrics-grid">

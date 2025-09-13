@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -15,11 +15,17 @@ import {
   Box,
   Link,
   InputAdornment,
+  Modal,
+  Fade,
+  Backdrop,
 } from "@mui/material";
 import searchGif from "../../../../../assets/media/gif/search.gif";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
+import CloseIcon from "@mui/icons-material/Close";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./PromotionalManagement.scss";
 
 interface VendorData {
@@ -32,14 +38,334 @@ interface VendorData {
   status: boolean;
 }
 
+const initialVendorState: Omit<VendorData, "id"> = {
+  vendorName: "",
+  contactPerson: "",
+  contactInfo: "",
+  mailId: "",
+  suppliedItems: [],
+  status: true,
+};
+
+const AddVendorModal: React.FC<{
+  open: boolean;
+  onClose: () => void;
+  onSave: (vendor: VendorData) => void;
+  vendorToEdit: VendorData | null;
+}> = ({ open, onClose, onSave, vendorToEdit }) => {
+  const [formData, setFormData] = useState<Omit<VendorData, "id"> | VendorData>(
+    initialVendorState
+  );
+  const [suppliedItemsText, setSuppliedItemsText] = useState("");
+
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+
+  useEffect(() => {
+    if (vendorToEdit) {
+      setFormData(vendorToEdit);
+      setSuppliedItemsText(vendorToEdit.suppliedItems.join(", "));
+    } else {
+      setFormData(initialVendorState);
+      setSuppliedItemsText("");
+    }
+
+    setErrors({});
+  }, [vendorToEdit, open]);
+
+  const validate = (): boolean => {
+    const tempErrors: { [key: string]: string } = {};
+
+    if (!formData.vendorName)
+      tempErrors.vendorName = "Vendor name is required.";
+
+    if (!formData.contactPerson)
+      tempErrors.contactPerson = "Contact person is required.";
+
+    if (!/^\d{10}$/.test(formData.contactInfo)) {
+      tempErrors.contactInfo = "Contact number must be exactly 10 digits.";
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.mailId)) {
+      tempErrors.mailId = " email format required.";
+    }
+    if (!suppliedItemsText.trim()) {
+      tempErrors.suppliedItems = "Supplied items are required.";
+    }
+    setErrors(tempErrors);
+
+    return Object.keys(tempErrors).length === 0;
+  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+
+ 
+    if (value.trim() && errors[name]) {
+      setErrors((prev) => {
+        const newErrors = { ...prev };
+        delete newErrors[name];
+        return newErrors;
+      });
+    }
+
+    if (name === "contactInfo") {
+      if (value.length > 10) {
+        setErrors((prev) => ({
+          ...prev,
+          contactInfo: "Contact number must be exactly 10 digits.",
+        }));
+      } else {
+
+        setErrors((prev) => {
+          const newErrors = { ...prev };
+          if (
+            newErrors.contactInfo ===
+            "Contact number must be exactly 10 digits."
+          ) {
+            delete newErrors.contactInfo;
+          }
+          return newErrors;
+        });
+      }
+    }
+  };
+
+
+  const handleItemsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    setSuppliedItemsText(value);
+    const items = value
+      .split(",")
+      .map((item) => item.trim())
+      .filter((item) => item);
+    setFormData((prev) => ({ ...prev, suppliedItems: items }));
+    if (value.trim() && errors.suppliedItems) {
+      setErrors((prev) => {
+        const newErrors = { ...prev };
+        delete newErrors.suppliedItems;
+        return newErrors;
+      });
+    }
+  };
+
+  const handleStatusChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, status: e.target.checked }));
+  };
+
+  const handleSave = () => {
+    if (validate()) {
+      const finalVendor: VendorData = {
+        ...initialVendorState,
+        ...formData,
+        id: (formData as VendorData).id || Date.now(),
+      };
+      onSave(finalVendor);
+    }
+  };
+
+  const isEditMode = vendorToEdit !== null;
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      closeAfterTransition
+      slots={{ backdrop: Backdrop }}
+      slotProps={{
+        backdrop: { timeout: 500 },
+      }}
+    >
+      <Fade in={open}>
+        <Box className="modal-container">
+          <Card className="modal-card">
+            <Box className="modal-header">
+              <Typography variant="h6" className="modal-title">
+                {isEditMode ? "Edit Vendor" : "Add Vendor"}
+              </Typography>
+              <IconButton onClick={onClose} size="small">
+                <CloseIcon />
+              </IconButton>
+            </Box>
+            <CardContent className="modal-card-content">
+              <Card className="inner-card">
+                <CardContent className="inner-card-content">
+                  <Box className="vendor-table-card">
+                    <Table className="vendor-modal-table">
+                      <TableHead>
+                        <TableRow className="vendor-table-header">
+                          <TableCell>Vendor Name</TableCell>
+                          <TableCell>Contact Person</TableCell>
+                          <TableCell>Contact Info</TableCell>
+                          <TableCell>Mail ID</TableCell>
+                          <TableCell>
+                            Supplied Items (comma-separated)
+                          </TableCell>
+                          <TableCell>Status</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow className="vendor-table-body">
+                          <TableCell>
+                            <TextField
+                              size="small"
+                              name="vendorName"
+                              value={formData.vendorName}
+                              onChange={handleChange}
+                              error={!!errors.vendorName}
+                              helperText={errors.vendorName}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <TextField
+                              size="small"
+                              name="contactPerson"
+                              value={formData.contactPerson}
+                              onChange={handleChange}
+                              error={!!errors.contactPerson}
+                              helperText={errors.contactPerson}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <TextField
+                              className="contact-info-field"
+                              size="small"
+                              name="contactInfo"
+                              type="number"
+                              value={formData.contactInfo}
+                              onChange={handleChange}
+                              error={!!errors.contactInfo}
+                              helperText={errors.contactInfo}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <TextField
+                              size="small"
+                              name="mailId"
+                              type="email"
+                              value={formData.mailId}
+                              onChange={handleChange}
+                              error={!!errors.mailId}
+                              helperText={errors.mailId}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <TextField
+                              size="small"
+                              name="suppliedItems"
+                              value={suppliedItemsText}
+                              onChange={handleItemsChange}
+                              error={!!errors.suppliedItems}
+                              helperText={errors.suppliedItems}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <Switch
+                              checked={formData.status}
+                              onChange={handleStatusChange}
+                              name="status"
+                            />
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </Box>
+                </CardContent>
+                <Box className="modal-footer-pro">
+                  <Button
+                    variant="outlined"
+                    onClick={onClose}
+                    className="cancel-btn"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="contained"
+                    endIcon={<CheckCircleIcon />}
+                    className="save-btn"
+                    onClick={handleSave}
+                  >
+                    {isEditMode ? "Update" : "Save"}
+                  </Button>
+                </Box>
+              </Card>
+            </CardContent>
+          </Card>
+        </Box>
+      </Fade>
+    </Modal>
+  );
+};
+
+const DeleteConfirmationModal: React.FC<{
+  open: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+}> = ({ open, onClose, onConfirm }) => (
+  <Modal
+    open={open}
+    onClose={onClose}
+    closeAfterTransition
+    slots={{ backdrop: Backdrop }}
+    slotProps={{ backdrop: { timeout: 500 } }}
+  >
+    <Fade in={open}>
+      <Box className="modal-container-del-pro">
+        <Card className="modal-card-del-pro">
+          <Box className="modal-header-del-pro">
+            <Typography variant="h6" className="modal-title-del-pro">
+              Confirm Deletion
+            </Typography>
+            <IconButton onClick={onClose} size="small">
+              <CloseIcon />
+            </IconButton>
+          </Box>
+          <CardContent>
+            <Typography>
+              Are you sure you want to delete this vendor?
+            </Typography>
+          </CardContent>
+          <Box className="modal-footer-del-pro">
+            <Button
+              variant="outlined"
+              onClick={onClose}
+              className="cancel-btn"
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              className="save-btn"
+              onClick={onConfirm}
+            >
+              Delete
+            </Button>
+          </Box>
+        </Card>
+      </Box>
+    </Fade>
+  </Modal>
+);
+
 const PromotionalManagement: React.FC = () => {
   const [search, setSearch] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingVendor, setEditingVendor] = useState<VendorData | null>(null);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [vendorIdToDelete, setVendorIdToDelete] = useState<number | null>(null);
+
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("success");
+
   const [vendors, setVendors] = useState<VendorData[]>([
     {
       id: 1,
       vendorName: "FitBrand Co.",
       contactPerson: "Arjun Mehta",
-      contactInfo: "+91-9876543210",
+      contactInfo: "9876543210",
       mailId: "fitbrand@xyz.com",
       suppliedItems: ["Shaker Bottle", "Gym T-Shirt"],
       status: true,
@@ -48,7 +374,7 @@ const PromotionalManagement: React.FC = () => {
       id: 2,
       vendorName: "VouchSafe",
       contactPerson: "Ananya Rao",
-      contactInfo: "+91-9876543210",
+      contactInfo: "9876543211",
       mailId: "ananya@vouchsafe.com",
       suppliedItems: ["₹200 Voucher"],
       status: true,
@@ -57,111 +383,189 @@ const PromotionalManagement: React.FC = () => {
       id: 3,
       vendorName: "GymPromoWorks",
       contactPerson: "Ravi Shah",
-      contactInfo: "+91-9876543210",
+      contactInfo: "9876543212",
       mailId: "promos@gpw.com",
       suppliedItems: ["Gym Cap", "Gift Card"],
       status: true,
     },
   ]);
 
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const handleOpenModal = (vendor: VendorData | null = null) => {
+    setEditingVendor(vendor);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingVendor(null);
+  };
+
+  const handleSaveVendor = (vendorToSave: VendorData) => {
+    const exists = vendors.some((v) => v.id === vendorToSave.id);
+    if (exists) {
+      setVendors(
+        vendors.map((v) => (v.id === vendorToSave.id ? vendorToSave : v))
+      );
+      showAlert("Vendor updated successfully!", "success");
+    } else {
+      setVendors([...vendors, vendorToSave]);
+      showAlert("Vendor added successfully!", "success");
+    }
+    handleCloseModal();
+  };
+
+  const handleDeleteVendor = (id: number) => {
+    setVendorIdToDelete(id);
+    setDeleteModalOpen(true);
+  };
+
+  const confirmDelete = () => {
+    if (vendorIdToDelete !== null) {
+      setVendors(vendors.filter((vendor) => vendor.id !== vendorIdToDelete));
+      showAlert("Vendor deleted successfully!", "success");
+      setDeleteModalOpen(false);
+      setVendorIdToDelete(null);
+    }
+  };
+
   const filteredVendors = vendors.filter((vendor) =>
-    vendor.vendorName.toLowerCase().includes(search.toLowerCase())
+    Object.values(vendor).some((value) =>
+      String(value).toLowerCase().includes(search.toLowerCase())
+    )
   );
 
   return (
-    <Card className="promo-card">
-      <CardContent>
-        <Typography variant="h6" className="promo-title">
-          Vendor Management - Items
-        </Typography>
+    <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+      <Card className="promo-card">
+        <CardContent className="promo-card-content">
+          <Box>
+            <Typography variant="h6" className="promo-title">
+              Vendor Management - Items
+            </Typography>
 
-        <TextField
-          placeholder="Search"
-          size="small"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="search-bar"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <img src={searchGif} alt="search" className="search-icon" />
-              </InputAdornment>
-            ),
-          }}
-        />
+            <Box className="promo-header">
+              <TextField
+                placeholder="Search"
+                size="small"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="search-bar"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <img
+                        src={searchGif}
+                        alt="search"
+                        className="search-icon"
+                      />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Box>
+          </Box>
 
-        <Table className="promo-table">
-          <TableHead>
-            <TableRow>
-              <TableCell>S.No</TableCell>
-              <TableCell>Vendor Name</TableCell>
-              <TableCell>Contact Person</TableCell>
-              <TableCell>Contact Info</TableCell>
-              <TableCell>Mail ID</TableCell>
-              <TableCell>Supplied Items</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Actions</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {filteredVendors.map((vendor, index) => (
-              <TableRow key={vendor.id}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell>{vendor.vendorName}</TableCell>
-                <TableCell>{vendor.contactPerson}</TableCell>
-                <TableCell>{vendor.contactInfo}</TableCell>
-                <TableCell>
-                  <Link
-                    href={`mailto:${vendor.mailId}`}
-                    underline="hover"
-                    className="promo-email"
-                  >
-                    {vendor.mailId}
-                  </Link>
-                </TableCell>
-                <TableCell>
-                  {vendor.suppliedItems.map((item, i) => (
-                    <Typography key={i} variant="body2">
-                      {`${i + 1}. ${item}`}
-                    </Typography>
-                  ))}
-                </TableCell>
-                <TableCell>
-                  <Switch
-                    checked={vendor.status}
-                    onChange={() =>
-                      setVendors((prev) =>
-                        prev.map((v) =>
-                          v.id === vendor.id ? { ...v, status: !v.status } : v
-                        )
-                      )
-                    }
-                  />
-                </TableCell>
-                <TableCell>
-                  <IconButton size="small" color="error">
-                    <DeleteIcon />
-                  </IconButton>
-                  <IconButton size="small" color="primary">
-                    <EditIcon />
-                  </IconButton>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+          <Box className="promo-table-container">
+            <Table className="promo-table" stickyHeader>
+              <TableHead>
+                <TableRow>
+                  <TableCell>S.No</TableCell>
+                  <TableCell>Vendor Name</TableCell>
+                  <TableCell>Contact Person</TableCell>
+                  <TableCell>Contact Info</TableCell>
+                  <TableCell>Mail ID</TableCell>
+                  <TableCell>Supplied Items</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {filteredVendors.map((vendor, index) => (
+                  <TableRow key={vendor.id}>
+                    <TableCell>{index + 1}</TableCell>
+                    <TableCell>{vendor.vendorName}</TableCell>
+                    <TableCell>{vendor.contactPerson}</TableCell>
+                    <TableCell>{vendor.contactInfo}</TableCell>
+                    <TableCell>
+                      <Link
+                        href={`mailto:${vendor.mailId}`}
+                        underline="hover"
+                        className="promo-email"
+                      >
+                        {vendor.mailId}
+                      </Link>
+                    </TableCell>
+                    <TableCell>
+                      {vendor.suppliedItems.map((item, i) => (
+                        <Typography key={i} variant="body2">
+                          {`${i + 1}. ${item}`}
+                        </Typography>
+                      ))}
+                    </TableCell>
+                    <TableCell>
+                      <Switch checked={vendor.status} disabled />
+                    </TableCell>
+                    <TableCell>
+                      <IconButton
+                        size="small"
+                        color="error"
+                        onClick={() => handleDeleteVendor(vendor.id)}
+                      >
+                        <DeleteIcon />
+                      </IconButton>
+                      <IconButton
+                        size="small"
+                        color="primary"
+                        onClick={() => handleOpenModal(vendor)}
+                      >
+                        <EditIcon />
+                      </IconButton>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Box>
 
-        <Box className="promo-footer">
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            className="add-btn"
-          >
-            Add
-          </Button>
-        </Box>
-      </CardContent>
-    </Card>
+          <Box className="promo-footer">
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              className="add-btn"
+              onClick={() => handleOpenModal(null)}
+            >
+              Add
+            </Button>
+          </Box>
+        </CardContent>
+      </Card>
+      <AddVendorModal
+        open={isModalOpen}
+        onClose={handleCloseModal}
+        onSave={handleSaveVendor}
+        vendorToEdit={editingVendor}
+      />
+      <DeleteConfirmationModal
+        open={deleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        onConfirm={confirmDelete}
+      />
+    </>
   );
 };
 

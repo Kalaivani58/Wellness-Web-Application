@@ -1,34 +1,38 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+
 .maintenance-card {
-    border-radius: 16px;
+  border-radius: 1rem;
   box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
- border: 0.01rem solid rgb(116, 116, 116);
+  border: 0.01rem solid rgb(116, 116, 116);
   background-color: #fff;
 
-
   .MuiCardHeader-title {
-  font-weight: 600;
+    font-weight: 600;
     color: #212121;
     font-size: 1rem;
   }
 
   .MuiCardHeader-avatar {
-    margin-right: 12px;
+    margin-right: 0.75rem;
   }
 
   .header-icon-container {
     background-color: #fff3e0;
-    border-radius: 8px;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+     @include flexBox($align-items: center, $justify-content: center);
   }
 
   .chart-box {
-    margin-top: 16px;
-    .recharts-text.recharts-cartesian-axis-tick-value {
-    
+    margin-top: 1rem;
+
+
+    .recharts-text {
+      &.recharts-cartesian-axis-tick-value {
         fill: #78909c;
+      }
     }
   }
 }

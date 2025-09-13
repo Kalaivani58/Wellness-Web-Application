@@ -1,21 +1,22 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
 .stock-usage-card {
-    border-radius: 12px;
-  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174) !important;
- border-radius: 1px solid black;
+  border-radius: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 0.2rem;
   background-color: #fff;
   height: 25.8rem;
- border: 0.01rem solid rgb(116, 116, 116);
-  
 
   .MuiCardHeader-root {
-    padding: 16px;
+    padding: 1rem;
   }
 
   .card-header-avatar {
     background-color: #e3f2fd;
     color: #1e88e5;
-       margin-top: -1rem;
+    margin-top: -1rem;
   }
 
   .card-header-title {
@@ -24,66 +25,121 @@
     font-size: 1.1rem;
     margin-top: -1rem;
   }
- 
 
   .card-header-action {
-    display: flex;
-    align-items: flex-start; 
-    gap: 8px;
+    @include flexBox($align-items: flex-start);
+    gap: 0.5rem;
 
     .time-toggle {
-      margin-top: 35px; 
+      margin-top: 2.1875rem;
       margin-right: -2rem;
-      transform: scale(0.9); 
+      transform: scale(0.9);
       transform-origin: top right;
+      display: flex;
+      border: 0.063rem solid #e5e7eb;
+      border-radius: 5rem;
+      box-shadow: 0 0.25rem 0.5rem rgba(160, 178, 174, 0.4),
+        0 0.125rem 0.25rem rgba(160, 178, 174, 0.2);
 
       .MuiToggleButtonGroup-grouped {
-        padding: 3px 8px; 
-        border: 1px solid #ccc;
-        color: #666;
-        font-weight: 500;
-        font-size: 0.7rem;
-
-        &:not(:first-of-type) {
-          border-left: 0;
-          margin-left: 0;
-        }
-
-        &:first-of-type {
-          border-top-left-radius: 16px;
-          border-bottom-left-radius: 16px;
-        }
-
-        &:last-of-type {
-          border-top-right-radius: 16px;
-          border-bottom-right-radius: 16px;
-        }
+        min-width: 1.875rem;
+        padding: 0.125rem 0.313rem;
+        font-size: 0.6rem;
+        color: #6b7280;
+        border: none;
+        cursor: pointer;
+        border-radius: 20rem;
+        background-color: transparent;
 
         &.Mui-selected {
-          background-color: #2e7d32;
+          background-color: #10b981;
           color: #fff;
-
-          &:hover {
-            background-color: #215a24;
-          }
         }
       }
     }
   }
 
   .MuiCardContent-root {
-    padding: 0 12px 12px 12px;
+    padding: 0 0.75rem 0.75rem 0.75rem;
+  }
+
+  .chart-layout-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .y-axis-container {
+    flex-shrink: 0;
+    width: 2.5rem;
+  }
+
+  .chart-scroll-container {
+    flex-grow: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+
+  .chart-wrapper {
+    min-width: 37.5rem;
+  }
+
+  .custom-legend-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    padding-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .custom-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend-icon {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+
+    &.shaker {
+      background-color: #2ecc71;
+    }
+    &.tshirt {
+      background-color: #3498db;
+    }
+    &.voucher {
+      background-color: #f39c12;
+    }
+  }
+
+  .legend-label {
+    color: #333;
+    font-size: 0.75rem;
   }
 
   .recharts-cartesian-axis-tick-value {
-    font-size: 10px;
+    font-size: 0.625rem;
     fill: #666;
   }
 
   .recharts-legend-item-text {
-    color: #333 !important;
-    font-size: 12px;
-    padding-right: 5px;
+    color: #333;
+    font-size: 0.75rem;
+    padding-right: 0.3125rem;
     text-align: center;
   }
 }

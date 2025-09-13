@@ -1,0 +1,224 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.reminder-builder-container-rem-builde {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+
+  .builder-title-rem-builde {
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+
+  .config-grid-rem-builde {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .config-inputs-rem-builde {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .config-description-rem-builde {
+           @include flexBox($direction: column);
+   
+  }
+
+  .custom-select-rem-builde {
+    background-color: #27ab83;
+    color: #fff;
+    border-radius: 0.5rem;
+    height: 3.5rem;
+
+    .MuiSelect-select {
+      color: #fff;
+      padding-top: 0.875rem;
+      padding-bottom: 0.875rem;
+    }
+
+    .MuiSelect-icon {
+      color: #fff;
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border: none;
+    }
+  }
+
+  .config-dropdown-trigger-rem-builde {
+    background-color: #27ab83;
+    color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.6875rem 1.125rem;
+    text-transform: none;
+    font-size: 1rem;
+    font-weight: 400;
+    justify-content: space-between;
+    box-shadow: none;
+    height: 3.5rem;
+
+    &:hover {
+      background-color: #229470;
+    }
+  }
+
+ .description-field-rem-builde {
+  flex-grow: 1;
+  height: 9.3rem;
+
+  .MuiOutlinedInput-root {
+    border-radius: 0.5rem;
+    background-color: #fff;
+    height: 90%; // occupy full height
+    align-items: flex-start;
+
+    textarea {
+      height: 100%;
+      resize: none; // prevent manual resize
+      overflow-y: auto; // enable vertical scroll
+      padding-right: 0.5rem; // space for scrollbar
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border-color: #dde2e7;
+    }
+
+    &.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: #27ab83;
+      border-width: 0.125rem;
+    }
+  }
+}
+
+
+  .generate-button-container-rem-builde {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 0.75rem;
+
+    .generate-btn-rem-builde {
+      background-color: rgb(46, 171, 131);
+      color: #fff;
+      border-radius: 0.5rem;
+      text-transform: none;
+      padding: 0.625rem 1.25rem;
+      box-shadow: none;
+
+      &:hover {
+        background-color: #555;
+      }
+    }
+  }
+
+  .reminders-table-container-rem-builde {
+    border: 0.0625rem solid #dde2e7;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+
+    .MuiTableHead-root {
+      background-color: #27ab83;
+
+      .MuiTableCell-root {
+        color: #fff;
+        font-weight: 600;
+        border-bottom: none;
+      }
+    }
+
+    .MuiTableBody-root {
+      .MuiTableRow-root:hover {
+        background-color: #f7f7f7;
+      }
+    }
+
+    .MuiTableCell-root {
+      border-bottom: 0.0625rem solid #dde2e7;
+    }
+  }
+
+  .editing-row-rem-builde {
+    background-color: #f0f4f8;
+
+    .MuiTextField-root {
+      .MuiOutlinedInput-root {
+        background-color: #fff;
+      }
+    }
+  }
+
+  .footer-actions-rem-builde {
+    @include flexBox($justify-content: flex-end);
+
+    .send-btn-rem-builde {
+      background-color: #27ab83;
+      color: #fff;
+      border-radius: 0.5rem;
+      padding: 0.625rem 1.5rem;
+      text-transform: none;
+      box-shadow: none;
+
+      &:hover {
+        background-color: #229470;
+      }
+    }
+  }
+}
+
+.config-popover-paper-rem-builde {
+  border-radius: 0.75rem;
+  margin-top: 0.5rem;
+  border: none;
+  box-shadow: 0 0.3125rem 1.5625rem rgba(0, 0, 0, 0.15);
+  background-color: #ffffff;
+}
+
+.config-popover-content-rem-builde {
+  padding: 1rem;
+         @include flexBox($direction: column);
+  gap: 0.75rem;
+  width: 30rem;
+}
+
+.reminder-config-row-rem-builder {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.5fr;
+  gap: 0.75rem;
+  align-items: center;
+  border: 0.0625rem solid #e0e0e0;
+  border-radius: 0.625rem;
+  padding: 0.5rem;
+  background-color: #fff;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+  .before-after-text {
+    text-align: center;
+    color: #333;
+    font-weight: 500;
+    padding: 0 0.5rem;
+  }
+
+  .config-row-item-rem-builde {
+    .MuiOutlinedInput-root {
+      border-radius: 0.375rem;
+      background-color: #fff;
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border-color: #dde2e7;
+    }
+  }
+
+  input {
+    text-align: center;
+  }
+}

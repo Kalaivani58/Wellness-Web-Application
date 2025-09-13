@@ -1,125 +1,148 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
 .most-issued-card {
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
-  padding: 32px 16px 32px 16px;
+  padding: 2rem 1rem;
   margin-top: 0.2rem;
   background-color: #fff;
-  height: 22rem;
- border: 0.01rem solid rgb(116, 116, 116);
-
+  border: 0.01rem solid rgb(116, 116, 116);
 
   .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 2.5rem;
 
     .title-container {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+      @include flexBox($align-items: center);
+      gap: 1rem;
 
       .title-icon {
         color: #666;
-        font-size: 24px;
-           margin-top: -2rem;
+        font-size: 1.5rem;
+        margin-top: -2rem;
       }
 
       .card-title {
-         font-size: 1.1rem;
-    font-weight: 600;
+        font-size: 1.1rem;
+        font-weight: 600;
         color: #333;
         margin-top: -2rem;
       }
     }
 
     .options-icon {
- 
       color: #999;
       margin-top: -2.5rem;
+
       &:hover {
         background-color: rgba(0, 0, 0, 0.04);
       }
     }
   }
 
+
   .chart-container {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    grid-template-rows: repeat(4, auto) auto;
-    gap: 2.6rem 0;
+    display: flex;
+    flex-direction: column;
+    height: 17rem;
+  }
+
+
+  .chart-body {
+    flex-grow: 1;
+    overflow-y: auto;
     position: relative;
+    display: grid;
+    grid-template-columns: 9.375rem 1fr;
+    gap: 2.6rem 0;
+    padding-right: 0.5rem;
 
-    .chart-grid-lines {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 10px;
-      height: 100%;
-      background: repeating-linear-gradient(
-        to right,
-        #e0e0e0,
-        #e0e0e0 1px,
-        transparent 1px,
-        transparent 9.9%
-      );
-      pointer-events: none;
-      grid-column: 2;
-      grid-row: 1 / span 4;
-      margin-bottom: 32px;
+    &::-webkit-scrollbar {
+      width: 0.375rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    &::-webkit-scrollbar-thumb {
+   background-color: #d1d5db;
+      border-radius: 0.188rem;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+  }
+
+
+  .chart-grid-lines-container {
+    position: absolute;
+    top: 0;
+    left: 9.375rem;
+    right: 0.5rem;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+
+    .grid-line {
+      width: 0.063rem;
+height: 30rem;
+      background-color: #e0e0e0;
+    }
+  }
+
+  .chart-item {
+    display: contents;
+    align-items: center;
+
+    .item-name {
+      grid-column: 1;
+      font-size: 1rem;
+      color: #333;
     }
 
-    .chart-item {
-      display: contents;
-      align-items: center;
+    .chart-bar-container {
+      grid-column: 2;
+      height: 1.9rem;
+      background-color: transparent;
+      border-radius: 0.25rem;
+      position: relative;
+      z-index: 2;
 
-      .item-name {
-        grid-column: 1;
-        font-size: 16px;
-        color: #333;
-      }
-
-      .chart-bar-container {
-        grid-column: 2;
-        height: 31px;
-        background-color: transparent;
-        border-radius: 4px;
-        position: relative;
-        z-index: 2;
-
-        .chart-bar {
-          height: 100%;
-          background-color: #71c6e4;
-          border-radius: 4px;
-          transition: width 0.5s ease-in-out;
-        }
+      .chart-bar {
+        height: 100%;
+        background-color: #71c6e4;
+        border-radius: 0.25rem;
+        transition: width 0.5s ease-in-out;
       }
     }
+  }
 
-    .chart-axis {
+  
+  .chart-axis {
+    display: grid;
+    grid-template-columns: 9.375rem 1fr;
+    flex-shrink: 0;
+    padding-top: 0.5rem;
+
+    .axis-labels-wrapper {
       grid-column: 2;
-      display: flex;
-      justify-content: space-between;
-      margin-top: -40px;
+      @include flexBox($justify-content: space-between);
       width: 100%;
+      margin-left: -0.1rem;
+    }
 
-      .axis-label {
-        font-size: 10px;
-        margin-top: 0.5rem;
-        color: #666;
-        text-align: center;
-        flex: 1;
-        position: relative;
-        transform: translateX(-29%);
-      }
+    .axis-label {
+      font-size: 0.625rem;
+      color: #666;
+      text-align: center;
 
-      .axis-label:first-child {
-        transform: translateX(0);
+      &:first-child {
         text-align: left;
       }
 
-      .axis-label:last-child {
-        transform: translateX(0);
+      &:last-child {
         text-align: right;
       }
     }

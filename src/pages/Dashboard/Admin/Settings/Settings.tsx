@@ -13,12 +13,14 @@ import LostLeadsSettings from "./LostLeadsSettings/LostLeadsSettings";
 import FeedbackSettings from "./FeedbackSettings/FeedbackSettings";
 import PlansAndOffersSettings from "./PlansAndOffersSettings/PlansAndOffersSettings";
 import OffersSettings from "./OffersSettings/OffersSettings";
+import TaskSettings from "./TaskSettings/TaskSettings";
+import SurveySettings from "./SurveySettings/SurveySettings";
+import RemainderSettings from "./RemainderSettings/RemainderSettings";
+import WalletSettings from "./WalletSettings/WalletSettings";
+import BookingSettings from "./BookingSettings/BookingSettings";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-
-
-
 
 interface Branch {
   branch_id: number;
@@ -129,7 +131,13 @@ const AdminSettings: React.FC = () => {
         <Tab label="Lost-Leads" className="tab" />
         <Tab label="Feedback" className="tab" />
         <Tab label="Plans" className="tab" />
-        <Tab label="Offers" className="tab" /> 
+        <Tab label="Offers" className="tab" />
+        <Tab label="Tasks" className="tab" /> 
+        <Tab label="Surveys" className="tab" /> 
+        <Tab label="Reminders" className="tab" />
+           <Tab label="Wallet" className="tab" />
+             <Tab label="Booking" className="tab" />
+           
       </Tabs>
 
       <Box>
@@ -146,7 +154,22 @@ const AdminSettings: React.FC = () => {
           <PlansAndOffersSettings branchId={selectedBranchId} />
         )}
         {tabValue === 5 && selectedBranchId !== null && (
-          <OffersSettings branchId={selectedBranchId} /> 
+          <OffersSettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 7 && selectedBranchId !== null && (
+          <SurveySettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 6 && selectedBranchId !== null && (
+          <TaskSettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 8 && selectedBranchId !== null && (
+          <RemainderSettings branchId={selectedBranchId} />
+        )}
+         {tabValue === 9 && selectedBranchId !== null && (
+          <WalletSettings branchId={selectedBranchId} />
+        )}
+         {tabValue === 10 && selectedBranchId !== null && (
+          <BookingSettings branchId={selectedBranchId} />
         )}
       </Box>
     </Box>

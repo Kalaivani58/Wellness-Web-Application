@@ -1,49 +1,92 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
 .condition-status-card {
-  border-radius: 16px;
+  border-radius: 1rem;
   box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
- border: 0.01rem solid rgb(116, 116, 116);
+  border: 0.01rem solid rgb(116, 116, 116);
   background-color: #fff;
-  height: 25.5rem;
+  height: 27rem;
 
-  .MuiCardHeader-title {
-    font-weight: 600;
-    color: #212121;
-    font-size: 1rem;
-  }
-
-  .MuiCardHeader-avatar {
-    margin-right: 12px;
+  .MuiCardHeader {
+    &-title {
+      font-weight: 600;
+      color: #212121;
+      font-size: 1rem;
+    }
+    &-avatar {
+      margin-right: 0.75rem;
+    }
   }
 
   .header-icon-container-condition {
-    border-radius: 8px;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    @include flexBox($align-items: center, $justify-content: center);
     background-color: #e3f2fd;
-    border: 1px solid #bbdefb;
+    border: 0.0625rem solid #bbdefb;
   }
 
-  .chart-box-status {
-    margin-top: 16px;
+  .chart-layout-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
   }
 
-
-  .recharts-cartesian-axis-tick-value {
-
-    fill: #78909c;
-    font-size: 0.7rem; 
+  .y-axis-container {
+    flex-shrink: 0;
+    width: 2.5rem;
   }
 
+  .chart-scroll-container {
+    flex-grow: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
 
-  .recharts-legend-item-text {
-
-    fill: #78909c;
-    font-size: 0.8rem;
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+    &::-webkit-scrollbar-thumb {
+   background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+  
+  .chart-wrapper {
+      min-width: 37.5rem;
   }
 
-  .recharts-legend-wrapper {
-    padding-top: 20px !important;
+  .custom-legend-wrapper {
+    @include flexBox($justify-content: center, $align-items: center);
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem 1rem 1rem;
+    gap: 1rem;
+
+    .legend-item {
+      @include flexBox($align-items: center);
+      color: #78909c;
+      font-size: 0.75rem;
+
+      .legend-icon {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+      }
+    }
+  }
+
+  .recharts {
+    &-wrapper {
+      position: relative;
+    }
+
+    &-cartesian-axis-tick-value {
+      fill: #78909c;
+      font-size: 0.7rem;
+    }
   }
 }

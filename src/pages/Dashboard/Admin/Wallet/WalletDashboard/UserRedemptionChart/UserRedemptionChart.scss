@@ -1,0 +1,92 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.user-redemption-card {
+  border-radius: 0.75rem;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 0.2rem;
+  background-color: #fff;
+  height: 22rem;
+
+  .MuiCardContent-root {
+    padding: 0.75rem;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .card-header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 0.5rem;
+
+    .card-title {
+      @include flexBox($align-items: center);
+      gap: 0.75rem;
+      color: #212121;
+
+      .MuiTypography-root {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .card-icon-wrapper {
+    @include flexBox($align-items: center, $justify-content: center);
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    padding: 0.3rem;
+    border: 0.0625rem solid #e0e0e0;
+
+    .rotate-gif-icon {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+    }
+  }
+
+  // New layout styles
+  .chart-layout-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+  }
+
+  .chart-scroll-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: auto;
+
+    &::-webkit-scrollbar {
+      width: 0.4rem;
+    }
+    &::-webkit-scrollbar-thumb {
+       background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+
+  .fixed-x-axis-container {
+    flex-shrink: 0;
+    height: 1.875rem; // 30px
+  }
+
+  // General Recharts styling
+  .recharts-wrapper {
+    font-size: 0.75rem;
+
+    .recharts-cartesian-axis-tick-value {
+      fill: #6b7280;
+      font-size: 0.7rem;
+    }
+
+    .recharts-cartesian-grid-vertical {
+      line {
+        stroke: #e5e7eb;
+      }
+    }
+  }
+}

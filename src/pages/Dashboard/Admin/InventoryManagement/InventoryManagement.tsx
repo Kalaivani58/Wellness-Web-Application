@@ -8,6 +8,7 @@ import {
   Typography
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
+import dayjs from "dayjs"; 
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
@@ -25,7 +26,7 @@ const InventoryManagement: React.FC = () => {
     "promotional"
   );
   const [branches, setBranches] = useState<Branch[]>([]);
-  const [branchId, setBranchId] = useState<number | null>(null);
+  const [branchId, setBranchId] = useState<number | "">(""); // ✅ FIX
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -72,10 +73,7 @@ const InventoryManagement: React.FC = () => {
       });
   };
 
-  const currentDate = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric"
-  });
+  const today = dayjs().format("MMMM DD"); 
 
   return (
     <Box className="inventory-management">
@@ -89,29 +87,31 @@ const InventoryManagement: React.FC = () => {
       <Box className="header">
         <Box className="header-left">
           <Typography className="title">Inventory Management</Typography>
-          <Typography className="date">{currentDate}</Typography>
+          <Typography variant="subtitle2" className="today-date">
+            {today}
+          </Typography>
         </Box>
 
-     <Box className="branch-selector-container">
-              <Typography className="branch-label">Branches</Typography>
-              <FormControl className="branch-selector">
-                <Select
-                  value={branchId ?? ""}
-                  onChange={(event: SelectChangeEvent<number>) =>
-                    setBranchId(Number(event.target.value))
-                  }
-                  displayEmpty
-                  IconComponent={ExpandMore}
-                  className="branch-dropdown"
-                >
-                  {branches.map((branch) => (
-                    <MenuItem key={branch.branch_id} value={branch.branch_id}>
-                      {branch.name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
+        <Box className="branch-selector-container">
+          <Typography className="branch-label">Branches</Typography>
+          <FormControl className="branch-selector">
+            <Select
+              value={branchId}
+              onChange={(event: SelectChangeEvent<string>) =>
+                setBranchId(Number(event.target.value)) 
+              }
+              displayEmpty
+              IconComponent={ExpandMore}
+              className="branch-dropdown"
+            >
+              {branches.map((branch) => (
+                <MenuItem key={branch.branch_id} value={branch.branch_id}>
+                  {branch.name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Box>
       </Box>
 
       <Box className="tab-navigation">
@@ -130,11 +130,11 @@ const InventoryManagement: React.FC = () => {
       </Box>
 
       <Box className="tab-content">
-        {activeTab === "promotional" && branchId !== null && (
-          <PromotionalInventory branchId={branchId} />
+        {activeTab === "promotional" && branchId !== "" && (
+          <PromotionalInventory branchId={Number(branchId)} />
         )}
-        {activeTab === "operational" && branchId !== null && (
-          <OperationalInventory branchId={branchId} />
+        {activeTab === "operational" && branchId !== "" && (
+          <OperationalInventory branchId={Number(branchId)} />
         )}
       </Box>
     </Box>

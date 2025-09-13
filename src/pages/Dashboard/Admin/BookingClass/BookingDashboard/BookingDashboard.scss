@@ -1,0 +1,43 @@
+// BookingDashboard.scss
+.booking-dashboard {
+  display: flex;
+  gap: 1rem; // Space between the two cards
+  flex-wrap: wrap; // Makes it responsive
+
+  /* The generic rule for all children has been replaced by the specific rules below */
+  > :first-child {
+    flex: 2 1 0%; /* Assigns 2 parts of the flexible space to the first card */
+    min-width: 400px; 
+  }
+
+  > :nth-child(2) {
+    flex: 1 1 0%; /* Assigns 1 part of the flexible space to the second card */
+    min-width: 300px;
+  }
+  
+}
+
+.booking-dashboard-middle {
+  display: flex;
+  gap: 1rem; // Space between the three cards
+  margin-top: 1rem; // Space between the top row and this row
+  flex-wrap: wrap; // Allows cards to stack on smaller screens
+
+  > * {
+    flex: 1; // Each of the 3 components takes equal width
+    min-width: 300px; // Prevents shrinking too much
+  }
+}
+
+
+.booking-dashboard-bottom {
+  display: flex;
+  gap: 1rem; // Space between the three cards
+  margin-top: 1rem; // Space between the top row and this row
+  flex-wrap: wrap; // Allows cards to stack on smaller screens
+
+  > * {
+    flex: 1; // Each of the 3 components takes equal width
+    min-width: 300px; // Prevents shrinking too much
+  }
+}

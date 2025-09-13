@@ -1,0 +1,20 @@
+.md-task-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+ 
+
+  .top-section {
+    width: 100%;
+  }
+
+  .grid-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+
+    .grid-card {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,194 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.survey-console-page {
+  .survey-console-container {
+     max-width: 90rem;
+    background-color: #fff;
+    border-radius: 0.75rem;
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174) !important;
+    border: 0.01rem solid rgb(116, 116, 116);
+    padding: 1.875rem;
+    @include flexBox($direction: column);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+
+    .header-section {
+      @include flexBox($direction: column);
+      gap: 0.9375rem;
+      margin-bottom: 1.5rem;
+
+      @media (min-width: 48rem) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+      }
+
+      .page-title {
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 1.6rem;
+      }
+
+      .header-actions {
+        @include flexBox($direction: column);
+        gap: 0.625rem;
+
+        @media (min-width: 48rem) {
+          flex-direction: row;
+          align-items: center;
+          gap: 0.9375rem;
+        }
+
+        .search-input {
+          .MuiOutlinedInput-root {
+            border-radius: 0.5rem;
+            background-color: #fff;
+          }
+        }
+        .search-icon-survey {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+
+        .date-filter-button {
+          border-color: #cbd5e0;
+          color: #4a5568;
+          text-transform: none;
+          border-radius: 0.5rem;
+          background-color: #fff;
+
+          &:hover {
+            background-color: #f7fafc;
+          }
+        }
+      }
+    }
+
+    .survey-type-filter {
+      margin-bottom: 0.625rem;
+      width: 100%;
+      max-width: 15rem;
+
+      .survey-type-dropdown {
+        .MuiOutlinedInput-root {
+          border-radius: 0.5rem;
+        }
+      }
+    }
+
+    .survey-cards-grid {
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      padding-bottom: 0.625rem;
+      padding-top: 1.25rem;
+
+      .scroll-container {
+        display: inline-flex;
+        gap: 1.5rem;
+      }
+
+      .survey-card {
+        flex: 0 0 auto;
+        width: 21.7rem;
+        background-color: #e6f7f2;
+        border: 0.0625rem solid #2ead84;
+        border-radius: 0.75rem;
+        box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
+      @include flexBox($direction: column);
+        height: auto;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+          transform: translateY(-0.3125rem);
+          box-shadow: 0 0.25rem 0.75rem rgba(46, 173, 132, 0.2);
+        }
+
+        .survey-card-content {
+          padding: 1.25rem;
+          flex-grow: 1;
+        }
+
+        .survey-name {
+          color: #1a202c;
+          font-weight: 700;
+          font-size: 1.1rem;
+          margin-bottom: 1rem;
+        }
+
+        .survey-details {
+       @include flexBox($direction: column);
+          gap: 0.5rem;
+        
+          .detail-item {
+            display: grid;
+            grid-template-columns: 5.5rem 0.625rem 1fr;
+            align-items: baseline;
+            font-size: 0.9rem;
+
+            .detail-label {
+              font-weight: 500;
+              color: #4a5568;
+              white-space: normal;
+            }
+
+            .detail-colon {
+              text-align: center;
+              font-weight: 500;
+              color: #4a5568;
+            }
+
+            .detail-value {
+              font-weight: 600;
+              color: #2d3748;
+              white-space: normal;
+            }
+          }
+        }
+
+        .survey-card-actions {
+          @include flexBox($align-items: center, $justify-content: space-between);
+          padding: 0 1.25rem 1.25rem;
+
+          .preview-button {
+            background-color: #fff;
+            color: #2d3748;
+            border: 0.0625rem solid #2ead84;
+            text-transform: none;
+            border-radius: 0.375rem;
+            padding: 0.3125rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            &:hover {
+              background-color: #2ead84;
+              color: #fff;
+            }
+          }
+
+          .delete-button {
+            color: #e53e3e;
+
+            &:hover {
+              background-color: rgba(229, 62, 62, 0.1);
+            }
+          }
+        }
+      }
+
+      &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #83d2b9;
+        border-radius: 0.25rem;
+      }
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 0.25rem;
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ import {
   Button,
   IconButton,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+//import MoreVertIcon from "@mui/icons-material/MoreVert";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import subcription from "../../../../../../../src/assets/media/gif/subcription.gif";
 import "./PTSubscriptionOffersCard.scss";
@@ -208,9 +208,9 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
             />
           </Box>
           <Typography className="card-title">PT Subscription Offers</Typography>
-          <IconButton className="more-options-button" size="small">
+          {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>
+          </IconButton>              may be used in the future */}   
         </Box>
 
         <Box className="card-body">

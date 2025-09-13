@@ -1,5 +1,9 @@
+
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
 .schedule-card {
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) !important;
   background-color: #fff;
   width: 97%;
@@ -7,68 +11,76 @@
   margin: 2rem auto;
   padding: 1rem;
   overflow: hidden;
- border: 0.01rem solid rgb(116, 116, 116);
+  border: 0.01rem solid rgb(116, 116, 116);
 
   .schedule-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+       @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.5rem;
   }
 
   .search-field {
+       @include flexBox($align-items: center);
+
     .MuiOutlinedInput-root {
-      border-radius: 8px;
+      border-radius: 0.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .search-icon-label2 {
+      width: 1.875rem;
+      height: 1.875rem;
+      object-fit: contain;
+      margin-right: 0.375rem;
     }
   }
 
   .filter-buttons {
     display: flex;
-    gap: 16px;
+    gap: 1rem;
   }
 
   .filter-button {
     border-color: #bdbdbd !important;
     color: #424242 !important;
     text-transform: none !important;
-    border-radius: 8px !important;
+    border-radius: 0.5rem !important;
   }
 
   .schedule-table-container {
     box-shadow: none !important;
 
     .MuiTableCell-root {
-      border-bottom: 1px solid #e0e0e0;
+      border-bottom: 0.063rem solid #e0e0e0;
       color: #424242;
-      text-align: center; 
+      text-align: center;
     }
 
     .MuiTableCell-head {
       font-weight: 600;
       color: #616161;
-      text-align: center; 
+      text-align: center;
     }
   }
 
   .priority-indicator {
-    display: flex;
-    align-items: center;
-    justify-content: center; 
-    gap: 8px;
+       @include flexBox($align-items: center, $justify-content: center);
+    gap: 0.5rem;
     white-space: nowrap;
 
     .priority-dot {
-      width: 10px;
-      height: 10px;
+      width: 0.625rem;
+      height: 0.625rem;
       border-radius: 50%;
     }
 
     &.high .priority-dot {
       background-color: #66bb6a;
     }
+
     &.medium .priority-dot {
       background-color: #ffa726;
     }
+
     &.low .priority-dot {
       background-color: #ef5350;
     }

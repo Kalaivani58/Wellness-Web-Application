@@ -1,27 +1,40 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
+import { format, subDays, startOfWeek, addDays } from 'date-fns';
 
 import { Card, CardContent, CardHeader, Box, IconButton, Typography, ToggleButtonGroup, ToggleButton, Avatar } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import LoopIcon from '@mui/icons-material/Loop'; 
+import LoopIcon from '@mui/icons-material/Loop';
 
-
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Legend } from 'recharts';
-
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine, Tooltip } from 'recharts';
 
 import './StockUsageCard.scss';
 
 
-const data = [
-  { day: 1, shaker: 120, tshirt: 45, voucher: 190 },
-  { day: 2, shaker: 140, tshirt: 70, voucher: 200 },
-  { day: 3, shaker: 30, tshirt: 25, voucher: 95 },
-  { day: 4, shaker: 180, tshirt: 110, voucher: 210 },
-  { day: 5, shaker: 30, tshirt: 25, voucher: 135 },
-  { day: 6, shaker: 160, tshirt: 110, voucher: 200 },
-  { day: 7, shaker: 190, tshirt: 90, voucher: 220 },
+const dailyData = [
+  { shaker: 120, tshirt: 45, voucher: 190 },
+  { shaker: 140, tshirt: 70, voucher: 200 },
+  { shaker: 30, tshirt: 25, voucher: 95 },
+  { shaker: 180, tshirt: 110, voucher: 210 },
+  { shaker: 30, tshirt: 25, voucher: 135 },
+  { shaker: 160, tshirt: 110, voucher: 200 },
+  { shaker: 190, tshirt: 90, voucher: 220 },
 ];
 
+
+const monthlyData = [
+  { week: 'Week 1', shaker: 110, tshirt: 65, voucher: 180 },
+  { week: 'Week 2', shaker: 130, tshirt: 80, voucher: 210 },
+  { week: 'Week 3', shaker: 90, tshirt: 50, voucher: 150 },
+  { week: 'Week 4', shaker: 150, tshirt: 100, voucher: 220 },
+  { week: 'Week 5', shaker: 125, tshirt: 75, voucher: 190 },
+];
+
+const legendItems = [
+    { key: 'shaker', color: '#2ecc71', name: 'Gym Shaker Bottle' },
+    { key: 'tshirt', color: '#3498db', name: 'Gym T-Shirt' },
+    { key: 'voucher', color: '#f39c12', name: '₹200 Voucher' },
+];
 
 interface CustomDotProps {
   cx?: number;
@@ -42,6 +55,40 @@ const CustomizedDot: React.FC<CustomDotProps> = ({ cx, cy, stroke }) => {
 
 const StockUsageCard: React.FC = () => {
   const [timePeriod, setTimePeriod] = useState<string>('D');
+  const [chartData, setChartData] = useState<any[]>([]);
+
+  useEffect(() => {
+    const today = new Date();
+    let newData: any[] = [];
+
+    switch (timePeriod) {
+      case 'M':
+        newData = monthlyData.map(d => ({ ...d, label: d.week }));
+        break;
+      case 'W':
+        { const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 });
+        newData = dailyData.map((dataPoint, index) => {
+          const day = addDays(startOfThisWeek, index);
+          return {
+            ...dataPoint,
+            label: format(day, 'yyyy/MM/dd'),
+          };
+        });
+        break; }
+      case 'D':
+      default:
+        newData = [...Array(7)].map((_, index) => {
+          const day = subDays(today, 6 - index);
+          return {
+            ...dailyData[index],
+            label: format(day, 'yyyy/MM/dd'),
+          };
+        });
+        break;
+    }
+    setChartData(newData);
+  }, [timePeriod]);
+
 
   const handleTimePeriodChange = (
     event: React.MouseEvent<HTMLElement>,
@@ -51,15 +98,10 @@ const StockUsageCard: React.FC = () => {
       setTimePeriod(newTimePeriod);
     }
   };
+  
+  const yAxisDomain = [0, 350];
+  const yAxisTicks = [0, 50, 100, 150, 200, 250,300,350];
 
-  const formatLegendText = (value: string) => {
-    const legendMap: { [key: string]: string } = {
-      shaker: 'Gym Shaker Bottle',
-      tshirt: 'Gym T-Shirt',
-      voucher: '₹200 Voucher',
-    };
-    return legendMap[value] || value;
-  };
 
   return (
     <Card className="stock-usage-card">
@@ -94,60 +136,55 @@ const StockUsageCard: React.FC = () => {
         }
       />
       <CardContent>
-        <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={data} margin={{ top: 10, right: 17, left: 10, bottom: -10 }}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis 
-              dataKey="day" 
-              axisLine={false} 
-              tickLine={false} 
-              type="number" 
-              domain={[1, 7]}
-               ticks={[1, 2, 3, 4, 5, 6, 7]}
-            />
-            <YAxis 
-              domain={[0, 250]} 
-              axisLine={false} 
-              tickLine={false} 
-              ticks={[0, 50, 100, 150, 200, 250]}
-            />
-            <Legend 
-            
-              verticalAlign="bottom" 
-              align="center" 
-              iconType="circle"
-              wrapperStyle={{ paddingTop: '30px' }}
-              formatter={formatLegendText}
-           
-            />
-            <Line 
-              type="monotone" 
-              dataKey="shaker" 
-              stroke="#2ecc71" 
-              strokeWidth={2} 
-              dot={<CustomizedDot />}
-              activeDot={{ r: 6 }} 
-            />
-            <Line 
-              type="monotone" 
-              dataKey="tshirt" 
-              stroke="#3498db" 
-              strokeWidth={2} 
-              dot={<CustomizedDot />}
-              activeDot={{ r: 6 }}
-            />
-            <Line 
-              type="monotone" 
-              dataKey="voucher" 
-              stroke="#f39c12" 
-              strokeWidth={2} 
-              dot={<CustomizedDot />}
-              activeDot={{ r: 6 }}
-            />
+        <Box className="chart-layout-container">
+       
+          <Box className="y-axis-container">
+            <ResponsiveContainer width="100%" height={280}>
+              <LineChart data={chartData} margin={{ top: 10, right: 40, left: -20, bottom:41 }}>
+                <YAxis
+                  domain={yAxisDomain}
+                  axisLine={false}
+                  tickLine={false}
+                  ticks={yAxisTicks}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </Box>
+          
+          <Box className="chart-scroll-container">
+            <Box className="chart-wrapper">
+              <ResponsiveContainer width="200%" height={280}>
+                <LineChart data={chartData} margin={{ top: 10, right: 17, left: 30, bottom: 10 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <ReferenceLine y={0} stroke="#888888" strokeWidth={1.5} />
+                  <XAxis dataKey="label" axisLine={false} tickLine={false} />
+                  <YAxis
+                    domain={yAxisDomain}
+                    axisLine={false}
+                    tickLine={false}
+                    ticks={yAxisTicks}
+                    hide={true}
+                  />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="shaker" name="Gym Shaker Bottle" stroke="#2ecc71" strokeWidth={2} dot={<CustomizedDot />} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="tshirt" name="Gym T-Shirt" stroke="#3498db" strokeWidth={2} dot={<CustomizedDot />} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="voucher" name="₹200 Voucher" stroke="#f39c12" strokeWidth={2} dot={<CustomizedDot />} activeDot={{ r: 6 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </Box>
+          </Box>
+        </Box>
 
-            
-          </LineChart>
-        </ResponsiveContainer>
+
+        <Box className="custom-legend-container">
+          {legendItems.map((item) => (
+            <Box key={item.name} className="custom-legend-item">
+              <Box className={`legend-icon ${item.key}`} />
+              <Typography variant="body2" className="legend-label">{item.name}</Typography>
+            </Box>
+          ))}
+        </Box>
+
       </CardContent>
     </Card>
   );

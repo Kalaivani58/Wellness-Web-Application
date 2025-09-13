@@ -29,8 +29,9 @@ import {
   Window,
   PersonAdd,
   Store,
+  Assignment,
 } from "@mui/icons-material";
-import { LocalOffer as LocalOfferIcon } from "@mui/icons-material"; 
+import { LocalOffer as LocalOfferIcon } from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
 import * as API from "../../constants/Api";
@@ -128,41 +129,41 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   useEffect(() => {
     const p = location.pathname;
+    setActiveItem(null);
+    setActiveSubItem(null);
 
     if (p.includes("/admin-dashboard/admin-settings")) {
       setActiveItem("Settings");
-      setActiveSubItem(null);
     } else if (p.includes("/admin-dashboard/pre-payment-management")) {
-      setActiveItem(null);
       setActiveSubItem("Pre-Payment Members");
       setOpenItems((prev) => ({ ...prev, "Members": true }));
     } else if (p.includes("/admin-dashboard/post-payment-management")) {
-      setActiveItem(null);
       setActiveSubItem("Post-Payment Members");
       setOpenItems((prev) => ({ ...prev, "Members": true }));
     } else if (p.includes("/admin-dashboard/lost-leads")) {
-      setActiveItem(null);
       setActiveSubItem("Lost Leads");
       setOpenItems((prev) => ({ ...prev, "Members": true }));
     } else if (p.includes("/admin-dashboard/vendor-management")) {
       setActiveItem("Vendor Management");
-      setActiveSubItem(null);
     } else if (p.includes("/admin-dashboard/inventory")) {
       setActiveItem("Inventory");
-      setActiveSubItem(null);
     } else if (p.includes("/admin-dashboard/feedback")) {
       setActiveItem("Feedback");
-      setActiveSubItem(null);
     } else if (p.includes("/admin-dashboard/offers")) {
       setActiveItem("Offers");
-      setActiveSubItem(null);
-    } else if (p.includes("/admin-dashboard")) {
+    }else if (p.includes("/admin-dashboard/tasks")) { 
+      setActiveItem("Tasks");
+    } else if (p.includes("/admin-dashboard/survey")) {
+      setActiveItem("Survey");
+        } else if (p.includes("/admin-dashboard/remainder")) {
+      setActiveItem("Remainder");
+      } else if (p.includes("/admin-dashboard/wallet")) {
+      setActiveItem("Wallet");
+        } else if (p.includes("/admin-dashboard/Engagement")) {
+      setActiveItem("Engagement");
+    } else if (p.includes("/admin-dashboard/dashboard")) {
       setActiveItem("Dashboard");
-      setActiveSubItem(null);
-    } else {
-      setActiveItem(null);
-      setActiveSubItem(null);
-    }
+    } 
   }, [location.pathname]);
 
   const handleConfirmLogout = () => {
@@ -200,6 +201,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Window />;
       case "members":
         return <PersonAdd />;
+    
       case "pre-payment members":
         return <Payment />;
       case "post-payment members":
@@ -208,7 +210,9 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <People />;
       case "vendor management":
         return <Store />;
-      case "inventory":
+      case "remainder management":
+        return <Store />;
+      case "inventory management":
         return <Store />;
       case "message":
         return <Message />;
@@ -216,8 +220,21 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Settings />;
       case "feedback":
         return <People />;
-      case "offers":
+          case "tasks management":
+        return <Assignment />;
+      case "reminder management":
         return <LocalOfferIcon />;
+      case "survey management":
+        return <LocalOfferIcon />;
+      case "offers management":
+        return <LocalOfferIcon />;
+         case "Engagement Management":
+        return <LocalOfferIcon />;
+      case "wallet":
+        return <LocalOfferIcon />;
+          case "Booking Class":
+        return <LocalOfferIcon />;
+        
       default:
         return null;
     }
@@ -241,9 +258,6 @@ const Sidebar: React.FC<SidebarProps> = ({
       />
       <Box className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
         <Box className="search-container">
-          
-          
-        
         </Box>
 
         <Typography variant="subtitle2" className="menu-category">

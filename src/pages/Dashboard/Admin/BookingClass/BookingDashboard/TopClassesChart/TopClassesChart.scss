@@ -1,0 +1,104 @@
+.top-classes-card {
+  border-radius: 1rem;
+  box-shadow: 0.125rem 0.125rem rgb(160, 178, 174);
+  border: 0.00625rem solid rgb(116, 116, 116);
+  font-family: sans-serif;
+  max-width: 29rem;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+
+  .MuiCardHeader-root {
+    padding-bottom: 0.5rem;
+  }
+
+  .MuiCardHeader-title {
+    font-size: 1.2rem;
+  }
+
+  .card-header-avatar-container {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.0625rem solid #ddd;
+    background-color: #fff;
+  }
+
+  .card-header-title {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .top-chart-content-area {
+    height: 15rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chart-layout-container-top-classes {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+    padding: 0 0 1rem 0;
+  }
+
+  .chart-scroll-container-top-classes {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    .recharts-yAxis .recharts-text {
+      font-size: 0.875rem;
+      fill: #374151;
+    }
+
+    &::-webkit-scrollbar {
+      width: 0.4rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #a8a8a8;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+
+  .chart-wrapper-top-classes {
+    min-height: 100%;
+  }
+
+  .fixed-x-axis-container-top-classes {
+    flex-shrink: 0;
+    height: 1.875rem;
+    .recharts-xAxis .recharts-text {
+      fill: #6b7280;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.top-classes-custom-tooltip {
+  background-color: #fff;
+  border: 0.063rem solid #ccc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+
+  .label {
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+    color: #374151;
+  }
+  .intro {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #38bdf8;
+  }
+}

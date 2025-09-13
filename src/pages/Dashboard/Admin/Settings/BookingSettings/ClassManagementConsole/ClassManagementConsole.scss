@@ -1,0 +1,211 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.class-management-card {
+  border-radius: 0.75rem;
+  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174);
+  background-color: #fff;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 0.0625rem solid rgb(116, 116, 116);
+
+  .console-title {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #37474f;
+  }
+
+  .console-filters {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    @include flexBox($justify-content: space-between, $align-items: center);
+
+    .right-filters {
+      gap: 1rem;
+      @include flexBox($align-items: center);
+    }
+  }
+
+  .console-table-container {
+    box-shadow: none;
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    max-height: 25rem;
+
+    .console-table-header {
+      background-color: rgb(46, 171, 131);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      .MuiTableCell-root {
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+
+    .MuiTableCell-root {
+      text-align: center;
+      vertical-align: middle;
+      padding: 0.75rem;
+    }
+
+    .class-table-image {
+      width: 3.75rem;
+      height: 2.5rem;
+      object-fit: cover;
+      border-radius: 0.25rem;
+    }
+  }
+}
+
+.class-edit-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90rem;
+  max-width: 95%;
+  outline: none;
+
+  .class-edit-modal-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 1rem;
+    @include flexBox($direction: column);
+
+    .class-edit-modal-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      padding-bottom: 1rem;
+
+      .class-edit-modal-title {
+        font-weight: 600;
+      }
+    }
+
+    .class-edit-inner-card {
+      background-color: rgb(232, 244, 240);
+      border-radius: 0.8rem;
+      box-shadow: 0.25rem 0.25rem rgb(160, 178, 174);
+      border: 0.0625rem solid rgb(116, 116, 116);
+      padding: 1rem;
+
+      .class-fields-table-container {
+        border: 0.0625rem solid #e0e0e0;
+        border-radius: 0.6rem;
+        overflow-x: auto;
+        background-color: #fff;
+
+        .class-fields-table {
+          width: 100%;
+          border-collapse: collapse;
+
+          th,
+          td {
+            border-right: 0.0625rem solid #e8e8e8;
+            text-align: center;
+            padding: 1rem 0.75rem;
+            white-space: nowrap;
+            vertical-align: top;
+
+            &:last-child {
+              border-right: none;
+            }
+          }
+
+          th {
+            background-color: #ffffff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.6rem;
+          }
+
+          td {
+            font-size: 0.8rem;
+            line-height: 1.4;
+
+            .MuiInputBase-root,
+            .MuiSelect-root {
+              width: 7.5rem;
+            }
+          }
+        }
+      }
+
+      .class-edit-modal-footer {
+        @include flexBox($justify-content: flex-end);
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+
+        .cancel-btn-alt {
+          border-radius: 0.5rem;
+          text-transform: none;
+          border-color: #d1d1d1;
+          color: #555;
+        }
+
+        .save-btn-alt {
+          background-color: #00b074;
+          border-radius: 0.5rem;
+          text-transform: none;
+
+          &:hover {
+            background-color: #00965e;
+          }
+        }
+      }
+    }
+  }
+}
+
+.description-cell-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  .format-icon-button {
+    padding: 0.125rem;
+    margin-top: 0.125rem;
+    margin-right: -6rem;
+  }
+}
+
+.description-popover-content {
+  padding: 1rem;
+  width: 21.875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.delete-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28rem;
+
+  .delete-modal-card {
+    padding: 1rem;
+    border-radius: 0.75rem;
+  }
+
+  .delete-modal-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .delete-modal-title {
+    font-weight: 600;
+  }
+
+  .delete-modal-footer {
+    @include flexBox($justify-content: flex-end);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}

@@ -1,0 +1,173 @@
+import React, { useState } from 'react';
+import { 
+  Card, CardContent, Typography, Box, IconButton, Switch, Button 
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import AddIcon from '@mui/icons-material/Add';
+import './RewardTriggers.scss';
+import TriggerModal, { Trigger } from './TriggerModal/TriggerModal';
+import ConfirmationModal from './ConfirmationModal/ConfirmationModal';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
+
+const initialTriggers: Omit<Trigger, 'id'>[] = [
+  { name: 'First Class Attended', type: 'Activity', points: 50, active: true, cap: 100, expiry: '90 days' },
+  { name: 'Member Referral Success', type: 'Referral', points: 100, active: true, cap: 100, expiry: '60 days' },
+];
+
+const startingTriggers = initialTriggers.map((t, i) => ({ ...t, id: i + 1 }));
+
+const RewardTriggers = () => {
+  const [triggers, setTriggers] = useState<Trigger[]>(startingTriggers);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'add' | 'edit'>('add');
+  const [currentTarget, setCurrentTarget] = useState<Trigger | null>(null);
+
+
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<'error' | 'warning' | 'info' | 'success'>('success');
+
+  const showAlert = (message: string, severity: 'error' | 'warning' | 'info' | 'success') => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const handleToggleActive = (id: number) => {
+    setTriggers(triggers.map(trigger =>
+      trigger.id === id ? { ...trigger, active: !trigger.active } : trigger
+    ));
+    showAlert('Trigger status updated!', 'success');
+  };
+  
+  const handleCloseModals = () => {
+    setIsModalOpen(false);
+    setIsDeleteModalOpen(false);
+    setCurrentTarget(null);
+  };
+
+  const handleOpenAddModal = () => {
+    setModalMode('add');
+    setCurrentTarget(null);
+    setIsModalOpen(true);
+  };
+  
+  const handleOpenEditModal = (trigger: Trigger) => {
+    setModalMode('edit');
+    setCurrentTarget(trigger);
+    setIsModalOpen(true);
+  };
+
+  const handleOpenDeleteModal = (trigger: Trigger) => {
+    setCurrentTarget(trigger);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleSaveTrigger = (formData: Trigger) => {
+    if (modalMode === 'add') {
+      const newTrigger = { ...formData, id: new Date().getTime() };
+      setTriggers([...triggers, newTrigger]);
+      showAlert('Trigger added successfully!', 'success');
+    } else {
+      setTriggers(triggers.map(t => t.id === formData.id ? formData : t));
+      showAlert('Trigger updated successfully!', 'success');
+    }
+    handleCloseModals();
+  };
+  
+  const handleDeleteConfirm = () => {
+    if (currentTarget) {
+      setTriggers(triggers.filter(t => t.id !== currentTarget.id));
+      showAlert('Trigger deleted successfully!', 'success');
+    }
+    handleCloseModals();
+  };
+
+  const tableHeaders = ["Reward Name", "Trigger Type", "Points", "Active", "Cap", "Expiry", "Action"];
+
+  return (
+    <Card className="reward-triggers-wrapper">
+      <CardContent>
+        <CustomAlert
+          message={alertMessage}
+          severity={alertSeverity}
+          isVisible={isAlertVisible}
+          onClose={() => setIsAlertVisible(false)}
+        />
+
+        <Box className="wrapper-header">
+          <Typography variant="h6" component="div">
+            Reward Triggers
+          </Typography>
+        </Box>
+        
+        <Card className="table-card">
+          <Box className="table-header">
+            {tableHeaders.map(header => (
+              <Typography key={header} className="header-cell">
+                {header}
+              </Typography>
+            ))}
+          </Box>
+          <Box className="table-scroll-container">
+            <table className="triggers-table">
+              <tbody>
+                {triggers.map((trigger) => (
+                  <tr key={trigger.id}>
+                    <td>{trigger.name}</td>
+                    <td>{trigger.type}</td>
+                    <td>{trigger.points}</td>
+                    <td>
+                      <Switch
+                        disableRipple
+                        classes={{
+                          root: 'custom-switch-root',
+                          switchBase: 'custom-switch-base',
+                          thumb: 'custom-switch-thumb',
+                          track: 'custom-switch-track',
+                          checked: 'Mui-checked',
+                        }}
+                        checked={trigger.active}
+                        onChange={() => handleToggleActive(trigger.id!)}
+                      />
+                    </td>
+                    <td>{trigger.cap}</td>
+                    <td>{trigger.expiry}</td>
+                    <td>
+                      <IconButton size="small" onClick={() => handleOpenEditModal(trigger)}><EditIcon /></IconButton>
+                      <IconButton size="small" onClick={() => handleOpenDeleteModal(trigger)}><DeleteIcon /></IconButton>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Box>
+        </Card>
+        
+        <Box className="card-footer">
+          <Button className="add-button" startIcon={<AddIcon />} onClick={handleOpenAddModal}>
+            Add
+          </Button>
+        </Box>
+      </CardContent>
+      <TriggerModal
+        open={isModalOpen}
+        onClose={handleCloseModals}
+        onSave={handleSaveTrigger}
+        mode={modalMode}
+        triggerData={currentTarget}
+      />
+      <ConfirmationModal
+        open={isDeleteModalOpen}
+        onClose={handleCloseModals}
+        onConfirm={handleDeleteConfirm}
+        title="Delete Trigger"
+        message="Are you sure you want to delete this reward trigger?"
+      />
+    </Card>
+  );
+};
+
+export default RewardTriggers;

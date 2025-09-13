@@ -1,0 +1,215 @@
+import React, { useState } from 'react';
+import {
+    Card,
+    CardContent,
+    Box,
+    TextField,
+    InputAdornment,
+    Select,
+    MenuItem,
+    FormControl,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    Avatar,
+} from '@mui/material';
+import {
+
+    FilterList,
+    CheckBoxOutlineBlank,
+    AccessTime
+} from '@mui/icons-material';
+
+
+import './SurveyTable.scss';
+import searchGif from '../../../../../../../src/assets/media/gif/search.gif';
+import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+
+
+const tableData = [
+    {
+        sno: 1,
+        avatar: '',
+        memberName: 'Nithish',
+        memberId: '848392',
+        serviceType: 'PT session',
+        category: 'Customer',
+        surveyName: 'Cricket Training Camp',
+        confidenceLevel: 'High',
+        submissionDate: '16/05/2025',
+        status: 'Pending',
+    },
+    {
+        sno: 2,
+        avatar: '',
+        memberName: 'Kalaivani',
+        memberId: '848393',
+        serviceType: 'Classes',
+        category: 'Customer',
+        surveyName: 'Fitness Workshop',
+        confidenceLevel: '---',
+        submissionDate: '---',
+        status: 'Pending',
+    },
+    {
+        sno: 3,
+        avatar: '',
+        memberName: 'Mithun',
+        memberId: 'EM_501',
+        serviceType: 'PT session',
+        category: 'Employee',
+        surveyName: 'Yoga Bootcamp',
+        confidenceLevel: 'Medium',
+        submissionDate: '16/05/2025',
+        status: 'Completed',
+    },
+];
+
+const StatusDisplay = ({ status }: { status: string }) => (
+    <Box className={`status-cell ${status.toLowerCase()}`}>
+        <span className="status-dot"></span>
+        {status}
+    </Box>
+);
+
+const SurveyTable = () => {
+    const [category, setCategory] = useState('default');
+    const [serviceType, setServiceType] = useState('default');
+    const [status, setStatus] = useState('default');
+    const [search, setSearch] = useState('');
+
+    const [dateFilter, setDateFilter] = useState<string | null>('');
+
+    return (
+        <Card className="survey-table-card">
+            <CardContent>
+
+                <Box className="table-header">
+                    <TextField
+                        placeholder="Search"
+                        size="small"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="search-bar"
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position="start">
+                                    <img
+                                        src={searchGif}
+                                        alt="search"
+                                        className="search-icon"
+                                    />
+                                </InputAdornment>
+                            ),
+                        }}
+                    />
+
+
+                    <Box className="filters-container">
+                        <FormControl size="small" className="filter-select">
+                            <Select value={category} onChange={(e) => setCategory(e.target.value)} displayEmpty>
+                                <MenuItem value="default" disabled>
+                                    <FilterList fontSize="small" /> Category
+                                </MenuItem>
+                                <MenuItem value="customer">Customer</MenuItem>
+                                <MenuItem value="employee">Employee</MenuItem>
+                            </Select>
+                        </FormControl>
+
+
+                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                            <DatePicker
+                                value={dateFilter}
+                                onChange={(newDate) => setDateFilter(newDate)}
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label="Select Date"
+                                        placeholder="Select Date"
+                                        size="small"
+                                        className="filter-select date-picker-input"
+
+                                    />
+                                )}
+                            />
+
+                        </LocalizationProvider>
+
+
+
+                        <FormControl size="small" className="filter-select">
+                            <Select value={serviceType} onChange={(e) => setServiceType(e.target.value)} displayEmpty>
+                                <MenuItem value="default" disabled>
+                                    <FilterList fontSize="small" /> Service Type
+                                </MenuItem>
+                                <MenuItem value="membership">Membership</MenuItem>
+                                <MenuItem value="pt-session">PT Session</MenuItem>
+                                <MenuItem value="classes">Classes</MenuItem>
+                                <MenuItem value="campaign">Campaign</MenuItem>
+                                <MenuItem value="engagement">Engagement Session</MenuItem>
+                            </Select>
+                        </FormControl>
+
+
+                        <FormControl size="small" className="filter-select">
+                            <Select value={status} onChange={(e) => setStatus(e.target.value)} displayEmpty>
+                                <MenuItem value="default" disabled>
+                                    <CheckBoxOutlineBlank fontSize="small" /> Status
+                                </MenuItem>
+                                <MenuItem value="pending">Pending</MenuItem>
+                                <MenuItem value="completed">Completed</MenuItem>
+                            </Select>
+                        </FormControl>
+                    </Box>
+                </Box>
+
+
+                <TableContainer>
+                    <Table>
+                        <TableHead className="table-head">
+                            <TableRow>
+                                <TableCell>S.No</TableCell>
+                                <TableCell>Member Name</TableCell>
+                                <TableCell>Member ID</TableCell>
+                                <TableCell>Service Type</TableCell>
+                                <TableCell>Category</TableCell>
+                                <TableCell>Survey Name</TableCell>
+                                <TableCell>Confidence Level</TableCell>
+                                <TableCell>Submission Date</TableCell>
+                                <TableCell>Status</TableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {tableData.map((row) => (
+                                <TableRow key={row.sno}>
+                                    <TableCell>{row.sno}</TableCell>
+                                    <TableCell>
+                                        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                                            <Avatar sx={{ width: 24, height: 24, mr: 1, fontSize: '0.8rem' }}>
+                                                {row.memberName.charAt(0)}
+                                            </Avatar>
+                                            {row.memberName}
+                                        </Box>
+                                    </TableCell>
+                                    <TableCell>{row.memberId}</TableCell>
+                                    <TableCell>{row.serviceType}</TableCell>
+                                    <TableCell>{row.category}</TableCell>
+                                    <TableCell>{row.surveyName}</TableCell>
+                                    <TableCell>{row.confidenceLevel}</TableCell>
+                                    <TableCell>{row.submissionDate}</TableCell>
+                                    <TableCell><StatusDisplay status={row.status} /></TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </CardContent>
+        </Card>
+    );
+};
+
+export default SurveyTable;

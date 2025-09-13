@@ -7,7 +7,7 @@ import {
   Snackbar,
   Alert,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+// import MoreVertIcon from "@mui/icons-material/MoreVert";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./MembershipRenewalCard.scss";
 import membership from "../../../../../../../src/assets/media/gif/membership.gif";
@@ -167,9 +167,9 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
           <Typography className="card-title">
             Membership Renewal Offers
           </Typography>
-          <IconButton className="more-options-button" size="small">
+           {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>
+          </IconButton>              may be used in the future */}   
         </Box>
 
         <Box className="card-body">

@@ -12,12 +12,13 @@ import {
   TextField,
   InputAdornment,
 } from '@mui/material';
-import { Search, AccessTime } from '@mui/icons-material';
+import { AccessTime } from '@mui/icons-material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import { Dayjs } from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs'; // Import dayjs
 import './PromotionalIssuedCard.scss';
+import searchGif from "../../../../../../assets/media/gif/search.gif";
 
 const issuedData = [
   {
@@ -53,7 +54,8 @@ const issuedData = [
 ];
 
 const PromotionalIssuedCard: React.FC = () => {
-  const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(null);
+
+  const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(dayjs());
 
   return (
     <Card className="issued-inventory-card">
@@ -66,24 +68,25 @@ const PromotionalIssuedCard: React.FC = () => {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <Search />
+                <img src={searchGif} alt="search" className="search-icon-label" />
               </InputAdornment>
             ),
           }}
         />
 
-       
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DateTimePicker
             value={selectedDateTime}
             onChange={(newDate) => setSelectedDateTime(newDate)}
-            inputFormat="DD/MM/YYYY "
+    
+            inputFormat="DD/MM/YYYY hh:mm A"
             renderInput={(params) => (
               <TextField
                 {...params}
-                placeholder="Select Date & Time"
                 size="small"
                 className="date-select"
+
+                placeholder="Select Date & Time"
                 InputProps={{
                   ...params.InputProps,
                   startAdornment: (
@@ -98,7 +101,6 @@ const PromotionalIssuedCard: React.FC = () => {
           />
         </LocalizationProvider>
       </Box>
-
 
       <TableContainer component={Paper} className="issued-table-container">
         <Table aria-label="issued inventory table">

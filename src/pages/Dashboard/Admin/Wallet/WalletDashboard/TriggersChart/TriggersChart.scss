@@ -1,0 +1,126 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.triggers-chart-card {
+  border-radius: 0.75rem;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 0.2rem;
+  background-color: #fff;
+  height: 22rem;
+ @include flexBox($direction: column);
+
+  .MuiCardContent-root {
+    padding: 1.25rem;
+  }
+
+  .card-icon-wrapper {
+   @include flexBox($align-items: center, $justify-content: center);
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    padding: 0.3rem;
+
+    .cup-gif-icon {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+    }
+  }
+
+  .card-header {
+      @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.5rem;
+
+    .card-title {
+         @include flexBox($align-items: center);
+      gap: 0.75rem;
+      color: #212121;
+
+      .MuiTypography-root {
+        font-weight: 600;
+        font-size: 1rem; 
+      }
+    }
+
+    .card-icon-wrapper {
+      border: 0.0625rem solid #e0e0e0;
+      border-radius: 0.375rem;
+      padding: 0.25rem;
+       @include flexBox($align-items: center, $justify-content: center);
+
+      .MuiSvgIcon-root {
+        color: #f97316; 
+      }
+    }
+  }
+
+  .MuiTypography-root {
+    font-weight: 600;
+  }
+
+
+  .chart-container {
+    display: flex;
+    height: 65%;
+    width: 100%;
+  }
+
+  .fixed-y-axis {
+    flex-shrink: 0;
+    width: 3.75rem;
+    z-index: 2;
+    background-color: #fff;
+  }
+
+  .chart-scroll-container {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-left: -0.063rem; 
+
+    &::-webkit-scrollbar {
+      height: 0.4rem;
+      width: 0.4rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.2rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.2rem;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
+  }
+
+  .recharts-wrapper {
+    font-size: 0.75rem;
+
+    .recharts-cartesian-axis-tick-value,
+    .recharts-label {
+      fill: #6b7280;
+    }
+
+    .recharts-yAxis {
+      .recharts-cartesian-axis-tick:first-of-type {
+        .recharts-cartesian-axis-tick-value {
+          fill: #111827;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .recharts-cartesian-grid-line {
+      stroke: #e5e7eb;
+    }
+
+    .recharts-cartesian-grid-horizontal {
+      line:last-of-type {
+        stroke-width: 1.5;
+        stroke: #d1d5db;
+      }
+    }
+  }
+}

@@ -3,9 +3,8 @@ import {
   Box,
   Typography,
   Paper,
-  IconButton,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+//import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Campaign from "../../../../../../../src/assets/media/gif/Campaign.gif";
 import "./CampaignBasedOffersCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -103,9 +102,9 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
             <img src={Campaign} alt="Campaign Icon" className="Campaign-icon" />
           </Box>
           <Typography className="card-title">Campaign Based Offers</Typography>
-          <IconButton className="more-options-button" size="small">
+          {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>
+          </IconButton>              may be used in the future */}          
         </Box>
 
         <Box className="card-body">

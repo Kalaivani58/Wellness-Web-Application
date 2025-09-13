@@ -1,0 +1,40 @@
+.remainder-dashboard-wrapper {
+  .remainder-dashboard-row {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+
+    &.top-row {
+      & > * {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    &.bottom-row {
+      width: calc(65% + 0.625rem);
+
+      & > *:nth-child(1) {
+        flex: 1;
+        min-width: 0;
+      }
+
+      & > *:nth-child(2) {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
+
+  & > .remainder-dashboard-row > * {
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+    padding: 1.25rem;
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+    }
+  }
+}

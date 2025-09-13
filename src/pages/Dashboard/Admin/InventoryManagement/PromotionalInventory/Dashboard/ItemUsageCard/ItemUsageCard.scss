@@ -1,80 +1,115 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
 .item-usage-card {
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
- border: 0.01rem solid rgb(116, 116, 116);
+  border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 0.2rem;
   background-color: #fff;
   height: 26rem;
+  display: flex;
+  flex-direction: column;
 
   .MuiCardHeader-root {
-    padding: 16px 24px;
+    padding: 1rem 1.5rem;
     align-items: flex-start;
   }
 
   .card-header-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
+    @include flexBox($align-items: center, $justify-content: center);
+    width: 2.5rem;
+    height: 2.5rem;
     background-color: #eef2f6;
-    border-radius: 8px;
-    margin-left: -1rem;
-
+    border-radius: 0.5rem;
+    
     .MuiSvgIcon-root {
       color: #5a6a85;
     }
   }
 
   .card-header-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #333;
-
-    
+    .MuiCardHeader-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
   }
 
   .card-header-action {
-    display: flex;
-    align-items: flex-start; 
-    gap: 8px;
-    margin-right: -8px;
+    @include flexBox($align-items: center);
+    gap: 0.5rem;
+    margin-top: 0;
 
-    .select-item {
-      margin-top: 50px; 
-      margin-right: -30px;
-      .MuiOutlinedInput-notchedOutline {
-        border-color: #ccc;
-      }
-      &:hover .MuiOutlinedInput-notchedOutline {
-        border-color: #888;
+    .card-header-select {
+      .MuiOutlinedInput-root {
+        border-radius: 0.5rem;
       }
       .MuiSelect-select {
-        padding-top: 8px;
-        padding-bottom: 8px;
-        font-size: 0.875rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        font-size: 0.9rem;
       }
     }
   }
 
   .item-usage-card-content {
-    padding: 10px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1rem 1rem 1rem !important;
+    overflow: hidden;
+  }
+  
+
+  .chart-layout-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
   }
 
-  .bar-chart {
-    .bar-label {
-      font-size: 12px;
-      fill: #333;
-      margin-top: 2rem;
-      font-weight: 500;
+
+  .y-axis-container {
+    flex-shrink: 0; 
+    width: 2.5rem; 
+    height: 100%;
+  }
+  
+  .chart-scroll-container {
+    flex-grow: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    &::-webkit-scrollbar {
+      height: 0.5rem;
     }
+    &::-webkit-scrollbar-thumb {
+   background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+  
+  .chart-wrapper {
+      min-width: 37.5rem;
+      height: 100%;
   }
 
   .bar {
-    .recharts-bar-rectangle {
-      path {
-        fill: #a9bfff;
-      }
+    fill: #8c73e1;
+    transition: fill 0.3s ease;
+
+    &:hover {
+      fill: #735ab1;
     }
+  }
+
+  .recharts-text.recharts-label {
+    font-size: 0.8rem;
+    fill: #fff;
+    font-weight: bold;
   }
 }

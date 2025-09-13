@@ -1,0 +1,21 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables.scss" as *;
+
+.reminder-settings-page {
+  padding: 1.5rem;
+  background-color: #f7fafc; 
+
+  .settings-section {
+    margin-bottom: 2rem;
+  }
+
+  .settings-grid {
+    margin-bottom: 2rem;
+  }
+
+  .right-column-stack {
+             @include flexBox($direction: column);
+    gap: 2rem;
+    height: 100%;
+  }
+}

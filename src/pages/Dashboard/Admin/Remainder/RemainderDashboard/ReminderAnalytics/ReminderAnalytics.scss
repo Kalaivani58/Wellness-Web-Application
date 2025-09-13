@@ -1,0 +1,95 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.analytics-card-rem-ana {
+  border-radius: 0.6rem;
+  padding: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174)!important;
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 2rem;
+  height: 20rem;
+    overflow-x: auto;
+  overflow-y: auto;
+
+  .MuiCardContent-root {
+    padding: 0.75rem !important; 
+  }
+
+  .card-header-rem-ana {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 1rem; 
+  }
+
+  .card-title-rem-ana {
+  @include flexBox($align-items: center);
+    gap: 0.5rem;
+   
+
+    .title-icon-container-rem-ana {
+      display: inline-flex;
+      padding: 0.4rem;
+      border-radius: 0.375rem;
+      border: 0.0625rem solid #e2e8f0;
+      color: #4f46e5;
+    }
+
+.header-gif-rem-ana {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+  }
+ .title-text-rem-ana{
+   font-weight: 600;
+   font-size: 1.1rem; 
+   color: #1e293b;
+   margin: 0;
+ }
+  .stats-grid-rem-ana {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem; 
+    margin-top: 3rem;
+  }
+
+  .stat-card-rem-ana {
+    border-radius: 0.5rem;
+    border: 0.063rem solid #e2e8f0;
+    background-color: #fff;
+
+    .stat-content-rem-ana {
+      @include flexBox($align-items: center);
+      gap: 0.5rem; 
+      padding: 0.6rem; 
+    }
+
+    .stat-icon-container-rem-ana {
+      display: inline-flex;
+      padding: 0.4rem;
+      border-radius: 50%;
+      background-color: #fff7ed;
+      color: #f97316;
+
+      .MuiSvgIcon-root {
+        font-size: 0.8rem; 
+      }
+    }
+
+    .stat-text-rem-ana {
+       @include flexBox($direction: column);
+      line-height: 1.2;
+    }
+
+    .stat-label-rem-ana {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .stat-value-rem-ana {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+  }
+}

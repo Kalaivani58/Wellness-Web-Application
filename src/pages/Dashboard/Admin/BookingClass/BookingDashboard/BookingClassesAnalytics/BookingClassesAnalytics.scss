@@ -1,0 +1,264 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+
+.booking-analytics-card {
+  border-radius: 1rem;
+  box-shadow: 0.125rem 0.125rem rgb(160, 178, 174);
+  border: 0.00625rem solid rgb(116, 116, 116);
+  background-color: #fff;
+  max-width: 59.5rem;
+
+  .card-header-avatar {
+    background-color: #f3f4f6;
+    color: #4b5563;
+  }
+
+  .card-header-title {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .main-layout-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .layout-item {
+      width: 100%;
+     @include flexBox($direction: column);
+
+      @media (min-width: 37.5rem) {
+        flex: 1 1 calc(50% - 0.5rem);
+        max-width: calc(50% - 0.5rem);
+      }
+
+      .stats-container {
+         @include flexBox($direction: column);
+        gap: 1rem;
+        height: 100%;
+
+        .inner-stats-container {
+          display: flex;
+          gap: 1rem;
+
+          .inner-stat-item {
+            width: 100%;
+
+            @media (min-width: 37.5rem) {
+              flex: 1 1 calc(50% - 0.5rem);
+              max-width: calc(50% - 0.5rem);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .stat-item {
+       @include flexBox( $align-items: center);
+    background-color: #f9fafb;
+    border: 0.0625rem solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    position: relative;
+    flex-grow: 1;
+
+    .stat-icon {
+      margin-right: 0.75rem;
+      background-color: var(--icon-bg-color);
+      color: var(--icon-color);
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    .stat-text {
+       @include flexBox($direction: column);
+
+      .stat-label {
+        color: #6b7280;
+        font-size: 0.75rem;
+      }
+
+      .stat-value {
+        font-weight: 600;
+        color: #111827;
+        font-size: 1.1rem;
+      }
+    }
+
+    .stat-action-container {
+      margin-left: auto;
+      align-self: flex-end;
+
+      .reason-link {
+        color: #3b82f6;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .occupancy-meter-container {
+    position: relative;
+      @include flexBox($justify-content: center, $align-items: center);
+    background-color: #f9fafb;
+    border: 0.0625rem solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    height: 100%;
+
+    .occupancy-meter {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+
+    .meter-track {
+      fill: none;
+      stroke: #e5e7eb;
+    }
+
+    .meter-progress {
+      fill: none;
+      stroke: #4d82f5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease-in-out;
+    }
+
+    .meter-value-node {
+      fill: #111827;
+    }
+
+    .meter-needle-left,
+    .meter-needle-right {
+      fill: #4b5563;
+    }
+
+    .meter-pivot {
+      fill: #4d82f5;
+    }
+
+    .meter-pivot-inner {
+      fill: #fff;
+    }
+
+    .occupancy-text {
+      text-align: center;
+      margin-left: 1rem;
+
+      .occupancy-label {
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      .occupancy-value {
+        font-weight: 700;
+        color: #111827;
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+.cancellation-reason-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  min-width: 80rem;
+  max-width: 90%;
+  outline: none;
+
+  .modal-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+   @include flexBox($direction: column);
+    .modal-header {
+        @include flexBox($justify-content: space-between, $align-items: center);
+      padding: 0 0.5rem 1rem 0.5rem;
+
+      .modal-title {
+        font-weight: 600;
+        font-size: 1.25rem;
+        color: #374151;
+      }
+
+      .modal-close-button {
+        color: #6b7280;
+      }
+    }
+
+    .modal-card-content {
+      flex-grow: 1;
+      background-color: rgb(232, 244, 240);
+      border-radius: 0.8rem;
+      padding: 1.5rem;
+      min-height: 20rem;
+        box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+    }
+
+    .reason-table-card {
+      border-radius: 0.6rem;
+      border: 0.0625rem solid #d1d5db;
+      background-color: #ffffff;
+      overflow: hidden;
+      box-shadow: none;
+
+      .reason-modal-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th, td {
+          padding: 0.75rem;
+          text-align: center;
+          border-right: 0.0625rem solid #e8e8e8;
+          &:last-child {
+            border-right: none;
+          }
+        }
+
+        th {
+          font-weight: 600;
+          font-size: 0.875rem;
+          background-color: #fff;
+          color: #374151;
+          border-bottom: 0.0625rem solid #e5e7eb;
+        }
+
+        td {
+          color: #4b5563;
+          font-size: 0.875rem;
+        }
+
+        th.dark-column,
+        td.dark-column {
+          background-color: #f3f4f6;
+        }
+
+        tbody tr:last-child td {
+          border-bottom: 0;
+        }
+      }
+    }
+
+    .modal-footer-pro {
+         @include flexBox($justify-content: flex-end, $align-items: center);
+      padding: 1.5rem 0.5rem 0.5rem 0.5rem;
+      gap: 1rem;
+
+      .cancel-btn {
+        border-radius: 0.5rem;
+        text-transform: none;
+        border-color: #d1d1d1;
+        color: #555;
+        background-color: #fff;
+        margin-top: -7rem;
+      }
+    }
+  }
+}

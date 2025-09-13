@@ -1,0 +1,9 @@
+.tasks-dashboard {
+   display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    background-color: rgb(248,249,250);
+    box-shadow: none;
+}
+

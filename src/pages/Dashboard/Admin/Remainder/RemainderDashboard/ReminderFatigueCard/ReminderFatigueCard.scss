@@ -1,0 +1,100 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.reminder-fatigue-card-fatigue {
+  border-radius: 0.6rem;
+  padding: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 2rem;
+  height: 20rem;
+
+  .card-header-fatigue {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-top: -3rem;
+    margin-left: -1rem;
+  }
+
+  .card-title-container-fatigue {
+    @include flexBox($align-items: center);
+    gap: 0.5rem;
+  }
+
+  .icon-container-fatigue {
+    @include flexBox($align-items: center, $justify-content: center);
+    padding: 0.5rem;
+    border: 0.063rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    color: #5f6368;
+  }
+  .gif-icon-fatigue {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+
+  .card-title-fatigue {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .card-controls-fatigue {
+    @include flexBox($align-items: center);
+    gap: 0.5rem;
+ 
+  }
+
+  .service-select-form-fatigue {
+    .MuiInputBase-root {
+      height: 2.25rem;
+      border-radius: 0.375rem;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+      margin-right: -3rem;
+    }
+  }
+
+  .more-button-fatigue {
+    color: #888;
+    
+    margin-right: -1rem;
+  }
+
+
+  .chart-layout-container-fatigue {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+    margin-top: 1rem;
+    margin-left: -2rem;
+  }
+
+  .chart-scroll-container-fatigue {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    &::-webkit-scrollbar {
+      width: 0.4rem;
+    }
+    &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  }
+
+  .chart-wrapper-fatigue {
+    min-height: 100%;
+  }
+
+  .fixed-x-axis-container-fatigue {
+    flex-shrink: 0;
+    height: 1.875rem; 
+  }
+}
