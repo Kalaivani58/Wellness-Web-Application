@@ -18,6 +18,7 @@ import SurveySettings from "./SurveySettings/SurveySettings";
 import RemainderSettings from "./RemainderSettings/RemainderSettings";
 import WalletSettings from "./WalletSettings/WalletSettings";
 import BookingSettings from "./BookingSettings/BookingSettings";
+import EngagementSettings from "./EngagementSettings/EngagementSettings";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
@@ -137,6 +138,7 @@ const AdminSettings: React.FC = () => {
         <Tab label="Reminders" className="tab" />
            <Tab label="Wallet" className="tab" />
              <Tab label="Booking" className="tab" />
+                     <Tab label="Engagement" className="tab" />
            
       </Tabs>
 
@@ -170,6 +172,10 @@ const AdminSettings: React.FC = () => {
         )}
          {tabValue === 10 && selectedBranchId !== null && (
           <BookingSettings branchId={selectedBranchId} />
+        )}
+
+            {tabValue === 11 && selectedBranchId !== null && (
+          <EngagementSettings branchId={selectedBranchId} />
         )}
       </Box>
     </Box>

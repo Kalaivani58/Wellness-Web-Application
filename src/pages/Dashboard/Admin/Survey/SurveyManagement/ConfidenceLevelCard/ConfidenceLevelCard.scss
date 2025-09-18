@@ -38,17 +38,19 @@
 
   .card-header {
     @include flexBox($align-items: center, $justify-content: space-between);
-    margin-bottom: 1rem;
+    margin-top: -1rem;
+    margin-left: -1rem;
 
     .card-title-container {
       @include flexBox($align-items: center);
       gap: 0.625rem;
-
-      h6 {
+   
+       .header-title{
         font-weight: 600;
         font-size: 1rem;
         color: #1e293b;
-      }
+       }
+     
     }
 
     .card-icon-wrapper {

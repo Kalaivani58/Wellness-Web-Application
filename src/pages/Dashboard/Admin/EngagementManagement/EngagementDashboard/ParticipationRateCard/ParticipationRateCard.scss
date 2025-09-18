@@ -25,17 +25,22 @@
   .MuiCardHeader-avatar {
     margin-right: 0.75rem;
   }
-
-  .header-icon-container-prc {
-    background-color: #eef2ff;
+ .icon-Participation-action {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
-    padding: 0.6rem;
-    color: #4f46e5;
     @include flexBox($align-items: center, $justify-content: center);
 
-    .chart-placeholder-icon {
-      font-size: 1.2rem;
+    .MuiSvgIcon-root {
+      font-size: 1rem;
     }
+  }
+
+  .gif-Participation-action {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
   }
 
   .chart-container-prc {

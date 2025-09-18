@@ -11,7 +11,7 @@ import {
   Button,
   SelectChangeEvent,
 } from '@mui/material';
-import { MoreVert, ShowChart } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   AreaChart,
   Area,
@@ -98,9 +98,9 @@ const SurveyTrendCard = () => {
             </Box>
             <Typography variant="h6">Survey Trend</Typography>
           </Box>
-          <IconButton size="small">
+          {/* <IconButton size="small">
             <MoreVert />
-          </IconButton>
+          </IconButton> */}
         </Box>
 
         <Box className="card-controls">
@@ -130,21 +130,20 @@ const SurveyTrendCard = () => {
         </Box>
 
         <Box className="chart-body-wrapper">
-          {/* Fixed Y-Axis */}
           <Box className="y-axis-container">
             <AreaChart
               width={45}
-              height={180}
+              height={210}
               data={data}
-              margin={{ top: 10, right: 0, left: -10, bottom: -13 }}
+              margin={{ top: 10, right: 0, left: -10, bottom: 20 }}
             >
               <YAxis {...yAxisProps} />
+              <XAxis dataKey="name" hide={true} />
             </AreaChart>
           </Box>
 
-    
           <Box className="scrollable-chart-container">
-            <ResponsiveContainer width={width} height={180}>
+            <ResponsiveContainer width={width} height={210}>
               <AreaChart data={data} margin={{ top: 10, right: 20, left: 19, bottom: -13 }}>
                 <defs>
                   <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
@@ -154,6 +153,7 @@ const SurveyTrendCard = () => {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} interval={0} />
+                <YAxis {...yAxisProps} hide={true} />
                 <Tooltip contentStyle={{ borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', border: 'none' }} />
                 <Area type="monotone" dataKey="value" stroke={chartColors.stroke} strokeWidth={2.5} fillOpacity={1} fill="url(#chartGradient)" />
               </AreaChart>

@@ -11,8 +11,7 @@ import {
     SelectChangeEvent,
 } from '@mui/material';
 import {
-    MoreVert as MoreVertIcon,
-    Description as DescriptionIcon,
+    // MoreVert as MoreVertIcon,
     Send as SendIcon,
     People as PeopleIcon,
 } from '@mui/icons-material';
@@ -122,7 +121,7 @@ const SurveyOverviewCard = () => {
             </Box>
                             <Typography variant="h6" >Survey Overview</Typography>
                         </Box>
-                        <IconButton size="small"><MoreVertIcon /></IconButton>
+                        {/* <IconButton size="small"><MoreVertIcon /></IconButton> */}
                     </Box>
         
                     <Box className="filter-section-sv">

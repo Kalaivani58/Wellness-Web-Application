@@ -1,7 +1,8 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
-import { MoreVert, Star, ListAlt } from '@mui/icons-material';
+import { Card, CardHeader, Box, Typography } from '@mui/material';
+import { MoreVert, Star } from '@mui/icons-material';
 import './EquipmentRatingsCard.scss';
+import Equipment from '../../../../../../../assets/media/gif/Equipment.gif';
 
 
 const equipmentData = [
@@ -20,15 +21,15 @@ const EquipmentRatingsCard: React.FC = () => {
     <Card className="ratings-card">
       <CardHeader
         avatar={
-          <Box className="header-icon-container">
-            <ListAlt />
-          </Box>
+          <Box className="icon-Equipment-action">
+              <img src={Equipment} alt="Equipment icon" className="gif-Equipment-action" />
+            </Box>
         }
-        action={
-          <IconButton aria-label="settings">
-            <MoreVert />
-          </IconButton>
-        }
+        // action={
+        //   <IconButton aria-label="settings">
+        //     <MoreVert />
+        //   </IconButton>
+        // }
         title="Equipment Ratings Overview"
         titleTypographyProps={{ variant: 'h6', component: 'h2' }}
       />

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box } from '@mui/material';
-import { MoreVert, ReceiptLong } from '@mui/icons-material';
+import { Card, CardHeader, Box } from '@mui/material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   ComposedChart,
   Line,
@@ -14,8 +14,8 @@ import {
 } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import './BudgetVarianceChart.scss';
+import budget from '../../../../../../assets/media/gif/budget.gif';
 
-// Mock data remains the same
 const data = [
   { name: 'Yoga', planned: 2800, actual: 3200 },
   { name: 'Cricket Match', planned: 3200, actual: 2400 },
@@ -66,9 +66,9 @@ const BudgetVarianceChart: React.FC = () => {
     <Card className="budget-variance-card">
       <CardHeader
         avatar={
-          <Box className="header-icon-container-bvc">
-            <ReceiptLong />
-          </Box>
+          <Box className="icon-budget-action">
+              <img src={budget} alt="budget icon" className="gif-budget-action" />
+            </Box>
         }
         // action={<IconButton><MoreVert /></IconButton>}
         title="Budget Variance"

@@ -19,12 +19,23 @@
     }
   }
 
-  .header-icon-container-condition {
+  .icon-Condition-action {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
-    padding: 0.5rem;
     @include flexBox($align-items: center, $justify-content: center);
-    background-color: #e3f2fd;
-    border: 0.0625rem solid #bbdefb;
+   
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+  }
+
+  .gif-Condition-action {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
   }
 
   .chart-layout-container {

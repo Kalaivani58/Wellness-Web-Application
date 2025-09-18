@@ -1,6 +1,6 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box } from '@mui/material';
-import { MoreVert } from '@mui/icons-material';
+import { Card, CardHeader, Box } from '@mui/material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   BarChart,
   Bar,
@@ -11,6 +11,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import './EquipmentConditionStatus.scss';
+import Condition from '../../../../../../../assets/media/gif/Condition.gif';
 
 const conditionData = [
   {
@@ -61,73 +62,72 @@ const conditionData = [
     'Item Not Found': 3,
     "Decommissioned": 2,
   },
-  
+
 
 
 ];
 
 
 const PowerIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" >
-        <path d="M18 13V19H6V13H4V21H20V13H18ZM12 3L16 9H13V15H11V9H8L12 3Z" fill="#2962FF"/>
-        <path d="M3 11H1V22H23V11H21V20H3V11Z" fill="#2962FF" fillOpacity="0.5"/>
-    </svg>
+  <Box className="icon-Condition-action">
+    <img src={Condition} alt="Condition icon" className="gif-Condition-action" />
+  </Box>
 );
 
 
 const EquipmentConditionStatus: React.FC = () => {
 
-    const yAxisDomain = [0, 25];
-    const yAxisTicks = [0, 5, 10, 15, 20, 25];
+  const yAxisDomain = [0, 25];
+  const yAxisTicks = [0, 5, 10, 15, 20, 25];
 
-    return (
-        <Card className="condition-status-card">
-          <CardHeader
-            avatar={<Box className="header-icon-container-condition"><PowerIcon /></Box>}
-            action={<IconButton aria-label="settings"><MoreVert /></IconButton>}
-            title="Equipment Condition Status"
-            titleTypographyProps={{ variant: 'h6', component: 'h2' }}
-          />
-          <Box className="chart-layout-container">
-            <Box className="y-axis-container">
-                <ResponsiveContainer width="100%" height={250}>
-                    <BarChart data={conditionData} margin={{ top: 10, right: 0, left: -20, bottom: 25 }}>
-                        <YAxis tickLine={false} axisLine={false} domain={yAxisDomain} ticks={yAxisTicks}/>
-                    </BarChart>
-                </ResponsiveContainer>
-            </Box>
-            <Box className="chart-scroll-container">
-              <Box className="chart-wrapper">
-                <ResponsiveContainer width="300%" height={250}>
-                    <BarChart
-                        data={conditionData}
-                        margin={{ top: 10, right: -10, left: 0, bottom: -5 }}
-                        barGap={10}
-                        barCategoryGap="20%"
-                    >
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                        <XAxis dataKey="name" tickLine={false} axisLine={false} />
-                        <YAxis tickLine={false} axisLine={false} domain={yAxisDomain} ticks={yAxisTicks} hide={true}/>
-                        <Tooltip cursor={{fill: 'transparent'}} />
-                        <Bar dataKey="Good condition" fill="#81c784" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
-                        <Bar dataKey="Needs Maintenance" fill="#ffd54f" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
-                        <Bar dataKey="Replacement Required" fill="#ffb74d" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
-                        <Bar dataKey="Item Not Found" fill="#e0e0e0" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
-                        <Bar dataKey="Decommissioned" fill="#e57373" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
-                    </BarChart>
-                </ResponsiveContainer>
-              </Box>
-            </Box>
+  return (
+    <Card className="condition-status-card">
+      <CardHeader
+        avatar={<Box className="header-icon-container-condition"><PowerIcon /></Box>}
+        // action={<IconButton aria-label="settings"><MoreVert /></IconButton>}
+        title="Equipment Condition Status"
+        titleTypographyProps={{ variant: 'h6', component: 'h2' }}
+      />
+      <Box className="chart-layout-container">
+        <Box className="y-axis-container">
+          <ResponsiveContainer width="100%" height={250}>
+            <BarChart data={conditionData} margin={{ top: 10, right: 0, left: -20, bottom: 25 }}>
+              <YAxis tickLine={false} axisLine={false} domain={yAxisDomain} ticks={yAxisTicks} />
+            </BarChart>
+          </ResponsiveContainer>
+        </Box>
+        <Box className="chart-scroll-container">
+          <Box className="chart-wrapper">
+            <ResponsiveContainer width="300%" height={250}>
+              <BarChart
+                data={conditionData}
+                margin={{ top: 10, right: -10, left: 0, bottom: -5 }}
+                barGap={10}
+                barCategoryGap="20%"
+              >
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="name" tickLine={false} axisLine={false} />
+                <YAxis tickLine={false} axisLine={false} domain={yAxisDomain} ticks={yAxisTicks} hide={true} />
+                <Tooltip cursor={{ fill: 'transparent' }} />
+                <Bar dataKey="Good condition" fill="#81c784" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
+                <Bar dataKey="Needs Maintenance" fill="#ffd54f" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
+                <Bar dataKey="Replacement Required" fill="#ffb74d" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
+                <Bar dataKey="Item Not Found" fill="#e0e0e0" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
+                <Bar dataKey="Decommissioned" fill="#e57373" radius={[4, 4, 0, 0]} background={{ fill: '#f0f0f0', radius: 4 }} />
+              </BarChart>
+            </ResponsiveContainer>
           </Box>
-          <Box className="custom-legend-wrapper">
-            <Box className="legend-item"><span className="legend-icon" style={{backgroundColor: '#81c784'}}></span>Good condition</Box>
-            <Box className="legend-item"><span className="legend-icon" style={{backgroundColor: '#ffd54f'}}></span>Needs Maintenance</Box>
-            <Box className="legend-item"><span className="legend-icon" style={{backgroundColor: '#ffb74d'}}></span>Replacement Required</Box>
-            <Box className="legend-item"><span className="legend-icon" style={{backgroundColor: '#e0e0e0'}}></span>Item Not Found</Box>
-            <Box className="legend-item"><span className="legend-icon" style={{backgroundColor: '#e57373'}}></span>Decommissioned</Box>
-          </Box>
-        </Card>
-    );
+        </Box>
+      </Box>
+      <Box className="custom-legend-wrapper">
+        <Box className="legend-item"><span className="legend-icon" style={{ backgroundColor: '#81c784' }}></span>Good condition</Box>
+        <Box className="legend-item"><span className="legend-icon" style={{ backgroundColor: '#ffd54f' }}></span>Needs Maintenance</Box>
+        <Box className="legend-item"><span className="legend-icon" style={{ backgroundColor: '#ffb74d' }}></span>Replacement Required</Box>
+        <Box className="legend-item"><span className="legend-icon" style={{ backgroundColor: '#e0e0e0' }}></span>Item Not Found</Box>
+        <Box className="legend-item"><span className="legend-icon" style={{ backgroundColor: '#e57373' }}></span>Decommissioned</Box>
+      </Box>
+    </Card>
+  );
 };
 
 export default EquipmentConditionStatus;

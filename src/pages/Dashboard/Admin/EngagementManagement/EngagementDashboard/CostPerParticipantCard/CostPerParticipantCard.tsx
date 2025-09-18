@@ -1,9 +1,10 @@
 import React from 'react';
 import { Card, CardHeader, IconButton, Box } from '@mui/material';
-import { MoreVert, MonetizationOn } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, TooltipProps } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import './CostPerParticipantCard.scss';
+import cost from '../../../../../../assets/media/gif/cost.gif';
 
 const data = [
   { month: 'Jan', cost: 150 },
@@ -41,9 +42,9 @@ const CostPerParticipantCard: React.FC = () => {
     <Card className="cost-participant-card">
       <CardHeader
         avatar={
-          <Box className="header-icon-container-cpp">
-            <MonetizationOn />
-          </Box>
+          <Box className="icon-cost-action">
+              <img src={cost} alt="cost icon" className="gif-cost-action" />
+            </Box>
         }
         // action={<IconButton><MoreVert /></IconButton>}
         title="Cost per Participant"

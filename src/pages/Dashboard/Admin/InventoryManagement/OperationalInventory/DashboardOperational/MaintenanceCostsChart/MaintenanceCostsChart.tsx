@@ -1,9 +1,10 @@
 import React from 'react';
 import { Card, CardHeader, IconButton, Box } from '@mui/material';
-import { MoreVert } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, TooltipProps } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import './MaintenanceCostsChart.scss';
+import maintenance from '../../../../../../../assets/media/gif/maintenance.gif';
 
 
 const data = [
@@ -22,15 +23,9 @@ const data = [
 ];
 
 const RupeeIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="#FFD54F" />
-    <path
-      // d="M10 7H15.5M10 11H14.5M10 15H15.5M12.5 7C12.5 9.5 10 9.5 10 12C10 14.5 12.5 14.5 12.5 17"
-      stroke="#6D4C41"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-  </svg>
+  <Box className="icon-maintenance-action">
+    <img src={maintenance} alt="maintenance icon" className="gif-maintenance-action" />
+  </Box>
 );
 
 
@@ -56,7 +51,7 @@ const MaintenanceCostsChart: React.FC = () => {
     <Card className="maintenance-card">
       <CardHeader
         avatar={<Box className="header-icon-container"><RupeeIcon /></Box>}
-        action={<IconButton><MoreVert /></IconButton>}
+        // action={<IconButton><MoreVert /></IconButton>}
         title="Maintenance Costs Over Months"
       />
       <Box className="chart-box">

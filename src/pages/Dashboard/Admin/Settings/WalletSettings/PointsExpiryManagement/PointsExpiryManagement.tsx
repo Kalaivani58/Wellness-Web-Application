@@ -36,11 +36,11 @@ const PointsExpiryManagement = () => {
                 focusVisibleClassName=".Mui-focusVisible"
                 disableRipple
                 classes={{
-                    root: 'custom-switch-root',
-                    switchBase: 'custom-switch-base',
-                    thumb: 'custom-switch-thumb',
-                    track: 'custom-switch-track',
-                    checked: 'Mui-checked',
+                  root: 'custom-switch-root',
+                  switchBase: 'custom-switch-base',
+                  thumb: 'custom-switch-thumb',
+                  track: 'custom-switch-track',
+                  checked: 'Mui-checked',
                 }}
                 checked={notifyEnabled}
                 onChange={handleToggle}

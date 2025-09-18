@@ -11,11 +11,11 @@ interface WalletSettingsProps {
 const WalletSettings: React.FC<WalletSettingsProps> = ({ branchId }) => {
   return (
     <>
-  <RewardTriggers  />
-  <PointsExpiryManagement />
-  <WalletRedeemSettings/>
- 
-  </>
+      <RewardTriggers />
+      <PointsExpiryManagement />
+      <WalletRedeemSettings />
+
+    </>
   )
 };
 

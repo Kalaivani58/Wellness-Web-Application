@@ -1,10 +1,10 @@
 import React from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import Box from '@mui/material/Box';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import './ReminderTypeSplit.scss';
 import { IconButton } from '@mui/material';
-import directionGif from '../../../../../../assets/media/gif/direction.gif';
+import dashboard from '../../../../../../assets/media/gif/dashboard.gif';
 
 const data = [
   { name: 'Action-Oriented', value: 60, color: '#5B7CFA' },
@@ -41,13 +41,13 @@ const ReminderTypeSplit: React.FC = () => {
         <Box className="header-left-split">
           <Box className="icon-container-split">
      
-            <img src={directionGif} alt="Reminder Type" className="header-gif-split" />
+            <img src={dashboard} alt="Reminder Type" className="header-gif-split" />
           </Box>
           <h3 className="card-title-split">Reminder Type Split</h3>
         </Box>
-        <IconButton size="small">
+        {/* <IconButton size="small">
           <MoreVertIcon />
-        </IconButton>
+        </IconButton> */}
       </Box>
 
 

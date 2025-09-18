@@ -1,6 +1,6 @@
-
 @use "../../../../../../../styles/mixins" as *;
 @use "../../../../../../../styles/variables" as *;
+
 .modal-container {
   position: absolute;
   top: 50%;
@@ -19,7 +19,7 @@
     height: 22rem;
 
     .modal-header {
-          @include flexBox($justify-content: space-between, $align-items: center);
+      @include flexBox($justify-content: space-between, $align-items: center);
       padding-bottom: 1rem;
 
       .modal-title {
@@ -39,7 +39,7 @@
       box-shadow: none;
       border: 1px solid #e0e0e0;
       height: 100%;
- @include flexBox($direction: column);
+      @include flexBox($direction: column);
 
       .vendor-table-card {
         border-radius: 0.6rem;
@@ -51,13 +51,17 @@
           width: 100%;
           border-collapse: collapse;
 
-          th, td {
+          th,
+          td {
             padding: 0.75rem;
             text-align: center;
             border-right: 1px solid #e8e8e8;
-            &:last-child { border-right: none; }
+
+            &:last-child {
+              border-right: none;
+            }
           }
-          
+
           th {
             font-weight: 600;
             font-size: 0.875rem;
@@ -65,20 +69,25 @@
           }
 
           td {
-            .MuiOutlinedInput-root { background-color: #ffffff; }
-            .MuiSelect-select { padding: 0.5rem 1rem; }
+            .MuiOutlinedInput-root {
+              background-color: #ffffff;
+            }
+
+            .MuiSelect-select {
+              padding: 0.5rem 1rem;
+            }
           }
         }
       }
     }
 
     .modal-footer-pro {
-        @include flexBox($align-items: center, $justify-content: flex-end);
+      @include flexBox($align-items: center, $justify-content: flex-end);
       padding-top: 1rem;
       gap: 1rem;
-         
-    
-      
+
+
+
 
       .cancel-btn {
         border-radius: 0.5rem;
@@ -87,17 +96,20 @@
         color: #555;
         margin-top: -8rem;
         margin-right: 1rem;
-              
+
       }
 
       .save-btn {
         background-color: #27ab83;
         border-radius: 0.5rem;
         text-transform: none;
-                margin-top: -8rem;
-                margin-right: 2rem;
+        margin-top: -8rem;
+        margin-right: 2rem;
         color: white;
-        &:hover { background-color: #059669; }
+
+        &:hover {
+          background-color: #059669;
+        }
       }
     }
   }

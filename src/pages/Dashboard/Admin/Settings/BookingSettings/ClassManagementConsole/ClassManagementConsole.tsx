@@ -20,19 +20,17 @@ import {
   Select,
   MenuItem,
   InputAdornment,
-  FormControl,
   SelectChangeEvent,
   Popover,
 } from '@mui/material';
 import { Edit, Delete, Send as SendIcon, TextFormat } from '@mui/icons-material';
-import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { Dayjs } from "dayjs";
 import searchGif from "../../../../../../assets/media/gif/search.gif";
 
-import CustomAlert from "../../../../../../components/Alert/CustomAlert"; 
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import './ClassManagementConsole.scss';
 
 
@@ -50,8 +48,8 @@ interface ClassItem {
 
 
 const initialClassData: ClassItem[] = [
-  { id: 1, name: 'Yoga', description: 'A gentle yoga class to start the day', maxCapacity: 25, duration: '60 minutes', mode: 'Offline', price: null, image: 'https://i.imgur.com/O4q2s8s.jpeg', eligibility: 'All Members' },
-  { id: 2, name: 'HIIT Express', description: 'Quick 30-min high-intensity session', maxCapacity: 50, duration: '30 minutes', mode: 'Online', price: 250, image: 'https://i.imgur.com/5zP1N9M.jpeg', eligibility: 'All Members' },
+  { id: 1, name: 'Yoga', description: 'A gentle yoga class to start the day', maxCapacity: 25, duration: '60 minutes', mode: 'Offline', price: null,    image: "../../../../../../../src/assets/media/images/shaker.png", eligibility: 'All Members' },
+  { id: 2, name: 'HIIT Express', description: 'Quick 30-min high-intensity session', maxCapacity: 50, duration: '30 minutes', mode: 'Online', price: 250,   image: "../../../../../../../src/assets/media/images/voucher.jpeg", eligibility: 'All Members' },
 ];
 
 
@@ -87,7 +85,7 @@ const AddEditClassModal: React.FC<{
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
-  
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -103,7 +101,7 @@ const AddEditClassModal: React.FC<{
   const handleCloseDescEditor = () => {
     setDescPopoverAnchor(null);
   };
-  
+
   const handleSave = () => { onSave(formData); };
 
   const isEditMode = itemToEdit !== null;
@@ -142,8 +140,8 @@ const AddEditClassModal: React.FC<{
                           <TableCell><TextField size="small" name="name" value={formData.name} onChange={handleChange} /></TableCell>
                           <TableCell>
                             <Box className="description-cell-content">
-                                <TextField size="small" name="description" value={formData.description} onChange={handleChange} />
-                                <IconButton size="small" onClick={handleOpenDescEditor} className="format-icon-button"><TextFormat fontSize="small"/></IconButton>
+                              <TextField size="small" name="description" value={formData.description} onChange={handleChange} />
+                              <IconButton size="small" onClick={handleOpenDescEditor} className="format-icon-button"><TextFormat fontSize="small" /></IconButton>
                             </Box>
                           </TableCell>
                           <TableCell><TextField size="small" name="maxCapacity" type="number" value={formData.maxCapacity} onChange={handleChange} /></TableCell>
@@ -181,7 +179,7 @@ const AddEditClassModal: React.FC<{
               </Card>
             </CardContent>
           </Card>
-          
+
           <Popover open={isDescEditorOpen} anchorEl={descPopoverAnchor} onClose={handleCloseDescEditor}
             anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
           >
@@ -301,22 +299,22 @@ const ClassManagementConsole: React.FC = () => {
       <CustomAlert message={alertMessage} severity={alertSeverity} isVisible={isAlertVisible} onClose={() => setIsAlertVisible(false)} />
       <Card className="class-management-card">
         <Typography variant="h6" component="h2" className="console-title">Class Management Console</Typography>
-        
+
         <Box className="console-filters">
-            <TextField className="console" variant="outlined" size="small" placeholder="Search..." InputProps={{ startAdornment: <InputAdornment position="start"><img src={searchGif} alt="Search" style={{ width: 20, height: 20 }} /></InputAdornment> }} />
-            <Box className="right-filters">
-                <DatePicker
-                  label="Select Date"
-                  value={dateFilter}
-                  onChange={(newDate) => setDateFilter(newDate)}
-                  renderInput={(params) => <TextField {...params} size="small" />}
-                />
-                <Select size="small" defaultValue="all" variant="outlined">
-                    <MenuItem value="all">Mode</MenuItem>
-                    <MenuItem value="Online">Online</MenuItem>
-                    <MenuItem value="Offline">Offline</MenuItem>
-                </Select>
-            </Box>
+          <TextField className="console" variant="outlined" size="small" placeholder="Search..." InputProps={{ startAdornment: <InputAdornment position="start"><img src={searchGif} alt="Search" style={{ width: 20, height: 20 }} /></InputAdornment> }} />
+          <Box className="right-filters">
+            <DatePicker
+              label="Select Date"
+              value={dateFilter}
+              onChange={(newDate) => setDateFilter(newDate)}
+              renderInput={(params) => <TextField {...params} size="small" />}
+            />
+            <Select size="small" defaultValue="all" variant="outlined">
+              <MenuItem value="all">Mode</MenuItem>
+              <MenuItem value="Online">Online</MenuItem>
+              <MenuItem value="Offline">Offline</MenuItem>
+            </Select>
+          </Box>
         </Box>
 
         <TableContainer component={Paper} className="console-table-container">
@@ -351,7 +349,7 @@ const ClassManagementConsole: React.FC = () => {
           </Table>
         </TableContainer>
       </Card>
-      
+
       <AddEditClassModal open={isModalOpen} onClose={handleCloseModal} onSave={handleSaveClass} itemToEdit={editingClass} />
       <DeleteConfirmationModal open={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} onConfirm={confirmDelete} />
     </LocalizationProvider>

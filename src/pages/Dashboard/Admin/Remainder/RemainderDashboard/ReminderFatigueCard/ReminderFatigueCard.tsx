@@ -9,7 +9,7 @@ import {
   Box,
   FormControl,
 } from '@mui/material';
-import { MoreVert } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   ResponsiveContainer,
   BarChart,
@@ -80,9 +80,9 @@ const ReminderFatigueCard = () => {
                 <MenuItem value="service2">Service 2</MenuItem>
               </Select>
             </FormControl>
-            <IconButton size="small" className="more-button-fatigue">
+            {/* <IconButton size="small" className="more-button-fatigue">
               <MoreVert />
-            </IconButton>
+            </IconButton> */}
           </Box>
         </Box>
 

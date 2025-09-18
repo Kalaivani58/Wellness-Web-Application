@@ -43,7 +43,7 @@ const SlaRulesCard: React.FC = () => {
             >
               <MenuItem value="Feedback">Feedback</MenuItem>
               <MenuItem value="Inventory">Inventory</MenuItem>
-   
+
             </Select>
           </FormControl>
         </Box>

@@ -1,0 +1,67 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.outer-container-card {
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 16px ;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  max-width: 600px;
+  margin-bottom: 2rem;
+   margin-top: 2rem;
+}
+
+
+.buffer-policy-card {
+  border-radius: 8px ;
+  border: 1px solid #e0e0e0; 
+
+
+  .card-header {
+    background-color:rgb(46,171,131); 
+    color: #ffffff; 
+    padding: 12px 16px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+
+    .MuiTypography-h6 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+
+  .card-content-area {
+    padding: 16px ;
+    background-color: #ffffff;
+  }
+
+  .content-row {
+    @include flexBox($justify-content: space-between, $align-items: center);
+  }
+
+
+  .buffer-input {
+    width: 60px;
+
+    .MuiOutlinedInput-root {
+      height: 38px;
+      border-radius: 4px;
+
+      fieldset {
+        border-color: #e0e0e0; 
+      }
+
+      &:hover fieldset {
+        border-color: #c7c7c7; 
+      }
+    }
+
+ 
+    .MuiInputBase-input {
+      text-align: center;
+      padding: 8px;
+    }
+  }
+}

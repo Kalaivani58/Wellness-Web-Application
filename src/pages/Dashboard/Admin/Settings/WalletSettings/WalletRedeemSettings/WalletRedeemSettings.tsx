@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
-import { Card, CardContent, Typography, Box, IconButton, Switch, Button, TextField } from '@mui/material';
+import {
+    Card, CardContent, Typography, Box, IconButton, Switch, Button, TextField, Modal, Fade, Backdrop,
+    Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper
+} from '@mui/material';
 import { LocalizationProvider, DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { Dayjs } from 'dayjs';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
+import CloseIcon from '@mui/icons-material/Close';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 import './WalletRedeemSettings.scss';
 
 const initialRedeemItems = [
@@ -14,10 +19,89 @@ const initialRedeemItems = [
     { id: 3, name: '₹200 Voucher', points: 100, validity: '01/05/2025 - 31/12/2025', maxQty: 100, active: false },
 ];
 
+interface RedeemItem {
+    id: number;
+    name: string;
+    points: number;
+    validity: string;
+    maxQty: string | number;
+    active: boolean;
+}
+
+const DeleteConfirmationModal: React.FC<{
+    open: boolean;
+    onClose: () => void;
+    onConfirm: () => void;
+}> = ({ open, onClose, onConfirm }) => (
+    <Modal
+        open={open}
+        onClose={onClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{ backdrop: { timeout: 500 } }}
+    >
+        <Fade in={open}>
+            <Box className="modal-container-del-pro">
+                <Card className="modal-card-del-pro">
+                    <Box className="modal-header-del-pro">
+                        <Typography variant="h6" className="modal-title-del-pro">
+                            Confirm Deletion
+                        </Typography>
+                        <IconButton onClick={onClose} size="small">
+                            <CloseIcon />
+                        </IconButton>
+                    </Box>
+                    <CardContent>
+                        <Typography>
+                            Are you sure you want to delete this redeem item?
+                        </Typography>
+                    </CardContent>
+                    <Box className="modal-footer-del-pro">
+                        <Button
+                            variant="outlined"
+                            onClick={onClose}
+                            className="cancel-btn"
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="error"
+                            className="save-btn"
+                            onClick={onConfirm}
+                        >
+                            Delete
+                        </Button>
+                    </Box>
+                </Card>
+            </Box>
+        </Fade>
+    </Modal>
+);
+
+
 const WalletRedeemSettings = () => {
-    const [redeemItems, setRedeemItems] = useState(initialRedeemItems);
+    const [redeemItems, setRedeemItems] = useState<RedeemItem[]>(initialRedeemItems);
     const [appRedemption, setAppRedemption] = useState(true);
-    const [validityDate, setValidityDate] = useState<Dayjs | null>(null);
+
+    const [newItemName, setNewItemName] = useState('');
+    const [newItemPoints, setNewItemPoints] = useState<string | number>('');
+    const [newItemStartDate, setNewItemStartDate] = useState<Dayjs | null>(null);
+    const [newItemEndDate, setNewItemEndDate] = useState<Dayjs | null>(null);
+    const [newItemMaxQty, setNewItemMaxQty] = useState<string | number>('');
+    const [newItemActive, setNewItemActive] = useState(true);
+
+    const [isAlertVisible, setIsAlertVisible] = useState(false);
+    const [alertMessage, setAlertMessage] = useState("");
+    const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("success");
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+    const [itemIdToDelete, setItemIdToDelete] = useState<number | null>(null);
+
+    const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
+        setAlertMessage(message);
+        setAlertSeverity(severity);
+        setIsAlertVisible(true);
+    };
 
     const handleToggle = (id: number) => {
         setRedeemItems(redeemItems.map(item =>
@@ -25,112 +109,169 @@ const WalletRedeemSettings = () => {
         ));
     };
 
+    const handleDeleteItem = (id: number) => {
+        setItemIdToDelete(id);
+        setDeleteModalOpen(true);
+    };
+
+    const confirmDelete = () => {
+        if (itemIdToDelete !== null) {
+            setRedeemItems(items => items.filter(item => item.id !== itemIdToDelete));
+            showAlert("Redeem item deleted successfully!", "success");
+            setDeleteModalOpen(false);
+            setItemIdToDelete(null);
+        }
+    };
+
+    const handleReset = () => {
+        setNewItemName('');
+        setNewItemPoints('');
+        setNewItemStartDate(null);
+        setNewItemEndDate(null);
+        setNewItemMaxQty('');
+        setNewItemActive(true);
+    };
+
+    const handleAddItem = () => {
+        if (!newItemName || !newItemPoints || !newItemStartDate || !newItemEndDate || !newItemMaxQty) {
+            showAlert("Please fill all the fields to add an item.", "error");
+            return;
+        }
+
+        const newItem = {
+            id: Date.now(),
+            name: newItemName,
+            points: Number(newItemPoints),
+            validity: `${newItemStartDate.format('DD/MM/YYYY')} - ${newItemEndDate.format('DD/MM/YYYY')}`,
+            maxQty: newItemMaxQty,
+            active: newItemActive,
+        };
+
+        setRedeemItems(prevItems => [...prevItems, newItem]);
+        showAlert("Redeem item added successfully!", "success");
+
+        handleReset();
+    };
+
     return (
-        <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <Card className="wallet-redeem-settings-wrapper">
-                <CardContent>
-                    <Box className="wrapper-header">
-                        <Typography variant="h6" component="div">
-                            Wallet Redeem Settings
-                        </Typography>
-                    </Box>
+        <>
+            <CustomAlert
+                message={alertMessage}
+                severity={alertSeverity}
+                isVisible={isAlertVisible}
+                onClose={() => setIsAlertVisible(false)}
+            />
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <Card className="wallet-redeem-settings-wrapper">
+                    <CardContent>
+                        <Box className="wrapper-header">
+                            <Typography variant="h6" component="div">
+                                Wallet Redeem Settings
+                            </Typography>
+                        </Box>
 
-                    <Card className="inner-card">
-                        <Box className="card-header">
-                            <span className="header-cell">Redeem Option</span>
-                            <span className="header-cell">Points Required</span>
-                            <span className="header-cell">Validity Period</span>
-                            <span className="header-cell">Max Quantity</span>
-                            <span className="header-cell">Active</span>
-                            <span className="header-cell">Reset</span>
-                        </Box>
-                        <Box className="card-body add-item-form">
-                            <TextField variant="outlined" size="small" placeholder="Enter Name" />
-                            <TextField variant="outlined" size="small" placeholder="Enter Number" type="number" />
-                          <DatePicker
-                                value={validityDate}
-                                onChange={(newValue) => setValidityDate(newValue)}
-                            renderInput={(params) => (
-                                <TextField
-                                    {...params}
-                                    size="small"
-                                    placeholder="Set Validity"
-                                    className="date-picker-input"
-                                    InputProps={{
-                                        ...params.InputProps,
-                                       
-                                    }}
-                                />
-                            )}
-                            />
-                            <TextField variant="outlined" size="small" placeholder="Enter Number" type="number" />
-                            <Switch defaultChecked className="custom-switch" />
-                            <IconButton><RefreshIcon /></IconButton>
-                        </Box>
-                        <Box className="card-footer">
-                            <Button className="add-button" startIcon={<AddIcon />}>Add</Button>
-                        </Box>
-                    </Card>
-
-                    <Card className="inner-card rules-card">
-                        <Box className="card-header">
-                            <Typography className="header-title">Redemption Rules</Typography>
-                        </Box>
-                        <Box className="card-body">
-                            <Box className="config-row">
-                                <Typography>Max Redemptions per Member / Month</Typography>
-                                <TextField variant="outlined" size="small" type="number" defaultValue={2} className="rules-input" />
+                        <Card className="inner-card">
+                            <Box className="card-header">
+                                <span className="header-cell">Redeem Option</span>
+                                <span className="header-cell">Points Required</span>
+                                <span className="header-cell">Validity Period</span>
+                                <span className="header-cell">Max Quantity</span>
+                                <span className="header-cell">Active</span>
+                                <span className="header-cell">Reset</span>
                             </Box>
-                            <Box className="config-row">
-                                <Typography>Allow Redemption in App Only</Typography>
-                                <Switch checked={appRedemption} onChange={(e) => setAppRedemption(e.target.checked)} className="custom-switch" />
+                            <Box className="card-body add-item-form">
+                                <TextField value={newItemName} onChange={(e) => setNewItemName(e.target.value)} variant="outlined" size="small" placeholder="Enter Name" />
+                                <TextField value={newItemPoints} onChange={(e) => setNewItemPoints(e.target.value)} variant="outlined" size="small" placeholder="Enter Number" type="number" />
+                                <Box className="date-picker-container">
+                                    <DatePicker
+                                        value={newItemStartDate}
+                                        onChange={(newValue) => setNewItemStartDate(newValue)}
+                                        renderInput={(params) => (
+                                            <TextField {...params} size="small" placeholder="Select Date " className="date-picker-input" />
+                                        )}
+                                    />
+                                    -
+                                    <DatePicker
+                                        value={newItemEndDate}
+                                        onChange={(newValue) => setNewItemEndDate(newValue)}
+                                        renderInput={(params) => (
+                                            <TextField {...params} size="small" placeholder="Select Date " className="date-picker-input" />
+                                        )}
+                                    />
+                                </Box>
+                                <TextField value={newItemMaxQty} onChange={(e) => setNewItemMaxQty(e.target.value)} variant="outlined" size="small" placeholder="Enter Number" type="number" />
+                                <Switch checked={newItemActive} onChange={(e) => setNewItemActive(e.target.checked)} className="custom-switch" />
+                                <IconButton onClick={handleReset}><RefreshIcon /></IconButton>
                             </Box>
-                        </Box>
-                    </Card>
+                            <Box className="card-footer">
+                                <Button className="add-button" startIcon={<AddIcon />} onClick={handleAddItem}>Add</Button>
+                            </Box>
+                        </Card>
 
-                    <Box className="list-section-header">
-                        <Typography variant="h6" component="div">
-                            Redeem Items List
-                        </Typography>
-                    </Box>
-                    <Card className="inner-card">
-                        <Box className="card-header">
-                            <span className="header-cell">Redeem Option</span>
-                            <span className="header-cell">Points Required</span>
-                            <span className="header-cell">Validity Period</span>
-                            <span className="header-cell">Max Quantity</span>
-                            <span className="header-cell">Active</span>
-                            <span className="header-cell">Delete</span>
+                        <Card className="inner-card rules-card">
+                            <Box className="card-header">
+                                <Typography className="header-title">Redemption Rules</Typography>
+                            </Box>
+                            <Box className="card-body">
+                                <Box className="config-row">
+                                    <Typography>Max Redemptions per Member / Month</Typography>
+                                    <TextField variant="outlined" size="small" type="number" defaultValue={2} className="rules-input" />
+                                </Box>
+                                <Box className="config-row">
+                                    <Typography>Allow Redemption in App Only</Typography>
+                                    <Switch checked={appRedemption} onChange={(e) => setAppRedemption(e.target.checked)} className="custom-switch" />
+                                </Box>
+                            </Box>
+                        </Card>
+
+                        <Box className="list-section-header">
+                            <Typography variant="h6" component="div">
+                                Redeem Items List
+                            </Typography>
                         </Box>
-                        <Box className="card-body table-container">
-                            <table className="redeem-items-table">
-                                <tbody>
+                        <TableContainer component={Paper} className="table-container">
+                            <Table className="redeem-items-table">
+                                <TableHead>
+                                    <TableRow className="table-header-row">
+                                        <TableCell>Redeem Option</TableCell>
+                                        <TableCell>Points Required</TableCell>
+                                        <TableCell>Validity Period</TableCell>
+                                        <TableCell>Max Quantity</TableCell>
+                                        <TableCell>Active</TableCell>
+                                        <TableCell>Delete</TableCell>
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody>
                                     {redeemItems.map((item) => (
-                                        <tr key={item.id}>
-                                            <td><Box className="cell-content">{item.name}</Box></td>
-                                            <td><Box className="cell-content">{item.points}</Box></td>
-                                            <td><Box className="cell-content">{item.validity}</Box></td>
-                                            <td><Box className="cell-content">{item.maxQty}</Box></td>
-                                            <td>
+                                        <TableRow key={item.id}>
+                                            <TableCell><Box className="cell-content">{item.name}</Box></TableCell>
+                                            <TableCell><Box className="cell-content">{item.points}</Box></TableCell>
+                                            <TableCell><Box className="cell-content">{item.validity}</Box></TableCell>
+                                            <TableCell><Box className="cell-content">{item.maxQty}</Box></TableCell>
+                                            <TableCell>
                                                 <Switch
                                                     checked={item.active}
                                                     onChange={() => handleToggle(item.id)}
                                                     className="custom-switch"
                                                 />
-                                            </td>
-                                            <td>
-                                                <IconButton size="small"><DeleteIcon /></IconButton>
-                                            </td>
-                                        </tr>
+                                            </TableCell>
+                                            <TableCell>
+                                                <IconButton size="small" onClick={() => handleDeleteItem(item.id)}><DeleteIcon /></IconButton>
+                                            </TableCell>
+                                        </TableRow>
                                     ))}
-                                </tbody>
-                            </table>
-                        </Box>
-                    </Card>
-
-                </CardContent>
-            </Card>
-        </LocalizationProvider>
+                                </TableBody>
+                            </Table>
+                        </TableContainer>
+                    </CardContent>
+                </Card>
+            </LocalizationProvider>
+            <DeleteConfirmationModal
+                open={deleteModalOpen}
+                onClose={() => setDeleteModalOpen(false)}
+                onConfirm={confirmDelete}
+            />
+        </>
     );
 };
 

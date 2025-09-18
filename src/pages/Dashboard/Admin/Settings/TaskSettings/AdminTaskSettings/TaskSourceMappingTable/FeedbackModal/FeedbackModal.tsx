@@ -91,7 +91,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ open, onClose, taskData }
     <>
       <Modal open={open} onClose={onClose} className="feedback-modal-container">
         <Box className="feedback-modal-content">
-     
+
           <Box className="modal-header">
             <Typography variant="h6" className="modal-title">Task Details</Typography>
             <IconButton onClick={onClose} size="small">
@@ -101,9 +101,9 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ open, onClose, taskData }
 
           <Divider />
 
-       
+
           <div className="modal-body-flex">
-          
+
             <div className="details-section">
               <Box className="details-box">
                 <Typography variant="h6" className="details-title">Details</Typography>
@@ -133,7 +133,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ open, onClose, taskData }
               </Box>
             </div>
 
-          
+
             <div className="questions-section">
               <TableContainer className="questions-table-container">
                 <Table>
@@ -160,7 +160,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ open, onClose, taskData }
             </div>
           </div>
 
-   
+
           <Box className="modal-footer">
             <Button variant="outlined" className="cancel-button" onClick={onClose}>Cancel</Button>
             <Button variant="contained" className="resolved-button" endIcon={<CheckCircle />}>Mark as Resolved</Button>

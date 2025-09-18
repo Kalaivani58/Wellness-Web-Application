@@ -33,11 +33,22 @@
     backdrop-filter: blur(0.3125rem);
   }
 
-  .header-avatar-box {
-    background-color: #E8F5E9;
+ .icon-ratingscore-action {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
-    padding: 0.375rem;
-         @include flexBox($justify-content: center, $align-items: center);
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+  }
+
+  .gif-ratingscore-action {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
   }
 
   .card-header-title {

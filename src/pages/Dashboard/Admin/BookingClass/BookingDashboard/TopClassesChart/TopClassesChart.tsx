@@ -1,8 +1,9 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography, CardContent } from '@mui/material';
+import { Card, CardHeader, Box, Typography, CardContent } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine, Tooltip } from 'recharts';
 import './TopClassesChart.scss';
+import booknow from '../../../../../../assets/media/gif/booknow.gif';
 
 const chartData = [
   { name: 'CrossFit', bookings: 1450 },
@@ -16,12 +17,9 @@ const chartData = [
 ];
 
 const TopClassesIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" >
-    <path d="M9.84375 12H20.25" stroke="#E53935" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M3.75 12H5.25" stroke="#E53935" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M18.75 17.25L14.1562 12L18.75 6.75" stroke="#E53935" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M3.75 4.5V19.5" stroke="#E53935" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Box className="icon-booknow-action">
+    <img src={booknow} alt="booknow icon" className="gif-booknow-action" />
+  </Box>
 );
 
 const LollipopBar = (props: any) => {
@@ -47,15 +45,15 @@ const LollipopBar = (props: any) => {
 };
 
 const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-        return (
-            <Box className="top-classes-custom-tooltip">
-                <p className="label">{`${label}`}</p>
-                <p className="intro">{`Bookings: ${payload[0].value.toLocaleString()}`}</p>
-            </Box>
-        );
-    }
-    return null;
+  if (active && payload && payload.length) {
+    return (
+      <Box className="top-classes-custom-tooltip">
+        <p className="label">{`${label}`}</p>
+        <p className="intro">{`Bookings: ${payload[0].value.toLocaleString()}`}</p>
+      </Box>
+    );
+  }
+  return null;
 };
 
 
@@ -75,7 +73,7 @@ const TopClassesChart = () => {
       <CardHeader
         avatar={<Box className="card-header-avatar-container"> <TopClassesIcon /> </Box>}
         title={<Typography variant="h6" component="div" className="card-header-title"> Top 5 Most Booked Classes </Typography>}
-        // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>}  may be used in the future
+      // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>}  may be used in the future
       />
       <CardContent className="top-chart-content-area">
         <Box className="chart-layout-container-top-classes">

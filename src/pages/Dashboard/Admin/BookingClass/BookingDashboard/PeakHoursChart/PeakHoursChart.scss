@@ -17,13 +17,22 @@
     padding-bottom: 0.5rem;
   }
 
-  .peak-hours-avatar-container {
+ .icon-peakbooking-action {
     width: 2.5rem;
     height: 2.5rem;
+    border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
-      @include flexBox($justify-content: center, $align-items: center);
-    border: 0.0625rem solid #ddd;
-    background-color: #fff;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+  }
+
+  .gif-peakbooking-action {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
   }
 
   .peak-hours-title {

@@ -25,7 +25,6 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
 import {
-  Search as SearchIcon,
   Tune as TuneIcon,
   SwapVert as SwapVertIcon,
   Sync as SyncIcon,

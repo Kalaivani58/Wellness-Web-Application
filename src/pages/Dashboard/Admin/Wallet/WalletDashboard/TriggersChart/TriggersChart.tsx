@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import './TriggersChart.scss';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
-import CupGif from '../../../../../../assets/media/gif/cup.gif';
+import trophy from '../../../../../../assets/media/gif/trophy.gif';
 
 const chartData = [
   { name: 'First Class', points: 3800 },
@@ -33,10 +33,10 @@ const TriggersChart = () => {
       <CardContent>
         <Box className="card-header">
           <Box className="card-title">
-            <Box className="card-icon-wrapper">
-              <img src={CupGif} alt="Cup Icon" className="cup-gif-icon" />
+            <Box className="card-trophy-wrapper">
+              <img src={trophy} alt="trophy Icon" className="cup-trophy-icon" />
             </Box>
-            <Typography variant="h6" component="div">
+            <Typography variant="h6" >
               Top 5 Triggers Generating Rewards
             </Typography>
           </Box>

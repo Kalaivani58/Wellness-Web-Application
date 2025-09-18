@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, Box, IconButton, Select, MenuItem, Typography, SelectChangeEvent } from '@mui/material';
-import ListAltIcon from '@mui/icons-material/ListAlt';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { Card, CardContent, CardHeader, Box,  Select, MenuItem, SelectChangeEvent } from '@mui/material';
+
+// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine } from 'recharts';
 import './ItemUsageCard.scss';
+import cornerselection from '../../../../../../../assets/media/gif/cornerselection.gif';
 
 const chartData = [
   { service: 'Pre-Sale', count: 56 },
@@ -52,9 +53,9 @@ const ItemUsageCard: React.FC = () => {
     <Card className="item-usage-card">
       <CardHeader
         avatar={
-          <Box className="card-header-avatar">
-            <ListAltIcon />
-          </Box>
+         <Box className="icon-cornerselection-action">
+              <img src={cornerselection} alt="cornerselection icon" className="gif-cornerselection-action" />
+            </Box>
         }
         title="Item Usage"
         className="card-header-title"
@@ -70,9 +71,9 @@ const ItemUsageCard: React.FC = () => {
               <MenuItem value="item2">Item 2</MenuItem>
               <MenuItem value="item3">Item 3</MenuItem>
             </Select>
-            <IconButton aria-label="settings">
+            {/* <IconButton aria-label="settings">
               <MoreVertIcon />
-            </IconButton>
+            </IconButton> */}
           </Box>
         }
       />

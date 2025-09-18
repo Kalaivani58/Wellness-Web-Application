@@ -3,6 +3,7 @@ import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import './BookingTypeChart.scss';
+import plan from '../../../../../../assets/media/gif/plan.gif';
 
 const data = [
     { name: 'Individual bookings', value: 200 },
@@ -15,12 +16,9 @@ const totalBookings = data.reduce((sum, entry) => sum + entry.value, 0);
 
 
 const BookingTypeIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" >
-        <path d="M7.5 4.5H16.5" stroke="#374151" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M7.5 19.5H16.5" stroke="#374151" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4.5 7.5V16.5" stroke="#374151" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M19.5 7.5V16.5" stroke="#374151" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <Box className="icon-plan-action">
+        <img src={plan} alt="plan icon" className="gif-plan-action" />
+    </Box>
 );
 
 
@@ -31,7 +29,7 @@ const BookingTypeChart = () => {
             <CardHeader
                 avatar={<Box className="card-header-avatar-container"> <BookingTypeIcon /> </Box>}
                 title={<Typography variant="h6" component="div" className="card-header-title"> Plan-based vs Individual Bookings </Typography>}
-                // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>} may be used in the future
+            // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>} may be used in the future
             />
             <Box className="booking-type-chart-container">
 

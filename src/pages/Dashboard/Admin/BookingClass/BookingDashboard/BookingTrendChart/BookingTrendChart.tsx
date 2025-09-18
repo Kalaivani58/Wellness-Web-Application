@@ -1,8 +1,9 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
+import { Card, CardHeader, Box, Typography } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import './BookingTrendChart.scss';
+import hashtags from '../../../../../../assets/media/gif/hashtags.gif';
 
 const data = [
   { name: 'Jan', bookings: 29 },
@@ -20,10 +21,9 @@ const data = [
 ];
 
 const BookingTrendIcon = () => (
-  <svg viewBox="0 0 24 24" className="booking-trend-icon">
-    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
-    <path d="M12 6V12L16 14" />
-  </svg>
+  <Box className="icon-hashtags-action">
+              <img src={hashtags} alt="hashtags icon" className="gif-hashtags-action" />
+            </Box>
 );
 
 const CustomizedDot = (props: any) => {
@@ -64,7 +64,7 @@ const BookingTrendChart = () => {
           </Box>
         }
         title={
-          <Typography variant="h6" component="div" className="card-header-title">
+          <Typography variant="h6"  className="card-header-title">
             Booking Trend Over Months
           </Typography>
         }

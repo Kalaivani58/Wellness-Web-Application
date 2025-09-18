@@ -31,9 +31,11 @@
           color: #ffffff;
           border-color: #ffffff;
         }
+
         &:hover .MuiOutlinedInput-notchedOutline {
           border-color: #ffffff;
         }
+
         .MuiSvgIcon-root,
         .MuiSelect-select {
           color: #ffffff;
@@ -76,42 +78,42 @@
         }
 
         .MuiSwitch-root {
-      width: 2.625rem;
-      height: 1.625rem;
-      padding: 0;
-      display: inline-flex;
-    }
+          width: 2.625rem;
+          height: 1.625rem;
+          padding: 0;
+          display: inline-flex;
+        }
 
-    .MuiSwitch-switchBase {
-      padding: 0.1rem;
+        .MuiSwitch-switchBase {
+          padding: 0.1rem;
 
-      &.Mui-checked {
-        transform: translateX(1rem);
-        color: #ffffff;
+          &.Mui-checked {
+            transform: translateX(1rem);
+            color: #ffffff;
 
-        & + .MuiSwitch-track {
-          background-color: #10b981;
+            &+.MuiSwitch-track {
+              background-color: #10b981;
+              opacity: 1;
+              border: none;
+            }
+          }
+        }
+
+        .MuiSwitch-thumb {
+          background-color: #ffffff;
+          box-shadow: none;
+          margin-top: 0.10rem;
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+
+        .MuiSwitch-track {
+          background-color: #d1d5db;
           opacity: 1;
-          border: none;
+          border-radius: 1rem;
         }
       }
     }
 
-    .MuiSwitch-thumb {
-      background-color: #ffffff;
-      box-shadow: none;
-      margin-top: 0.10rem;
-      width: 1.2rem;
-      height: 1.2rem;
-    }
-
-    .MuiSwitch-track {
-      background-color: #d1d5db;
-      opacity: 1;
-      border-radius: 1rem;
-    }
   }
 }
-
-    }
-  }

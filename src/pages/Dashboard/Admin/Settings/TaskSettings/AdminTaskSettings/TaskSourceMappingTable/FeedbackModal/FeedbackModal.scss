@@ -39,9 +39,9 @@
           .details-title {
             font-weight: 600;
             margin-bottom: 12px;
-               text-decoration: underline;
-          text-underline-offset: 4px;
-          color: #333;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            color: #333;
           }
 
           .detail-label,
@@ -150,7 +150,7 @@
     }
 
     .sub-task-outer-card {
-   background-color: #e8f5e9;
+      background-color: #e8f5e9;
       border-radius: 12px;
       height: 10rem;
       padding: 24px;
@@ -175,7 +175,7 @@
       }
 
       .sub-task-table-header-row {
-     
+
         border-bottom: 1px solid #e0e0e0;
 
         .MuiTableCell-root {
@@ -185,21 +185,21 @@
 
           &:nth-child(2),
           &:nth-child(4) {
-        color: #555;
-               background-color: rgb(243,244,247);
+            color: #555;
+            background-color: rgb(243, 244, 247);
           }
         }
       }
 
       .sub-task-table-body-row {
-        
+
         .MuiTableCell-root {
           color: #333;
 
           &:nth-child(2),
           &:nth-child(4) {
-            background-color: rgb(243,244,247);
-               color: #555;
+            background-color: rgb(243, 244, 247);
+            color: #555;
           }
         }
       }

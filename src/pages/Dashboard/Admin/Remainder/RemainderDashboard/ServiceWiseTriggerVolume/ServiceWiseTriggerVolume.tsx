@@ -10,7 +10,7 @@ import {
   Tooltip
 } from 'recharts';
 import Box from '@mui/material/Box';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import Typography from '@mui/material/Typography';
 import serviceTools from '../../../../../../assets/media/gif/service-tools.gif';
 import './ServiceWiseTriggerVolume.scss';
@@ -55,9 +55,9 @@ const ServiceWiseTriggerVolume: React.FC = () => {
             Service-wise Trigger Volume
           </Typography>
         </Box>
-        <button className="more-button-service-volume">
+        {/* <Box className="more-button-service-volume">
           <MoreVertIcon />
-        </button>
+        </Box> */}
       </Box>
       <Box className="chart-content-service-volume">
         <Box className="chart-layout-container">

@@ -266,6 +266,7 @@ const SessionSchedule: React.FC = () => {
             <FormControl size="small" className="filter-dropdown-session">
               <Select value={status} onChange={(e) => setStatus(e.target.value)} displayEmpty>
                 <MenuItem value="All" disabled>Status</MenuItem>
+                 <MenuItem value="Approved">Planned</MenuItem>
                 <MenuItem value="Approved">Approved</MenuItem>
                 <MenuItem value="Pending">Pending</MenuItem>
                 <MenuItem value="Rejected">Rejected</MenuItem>
