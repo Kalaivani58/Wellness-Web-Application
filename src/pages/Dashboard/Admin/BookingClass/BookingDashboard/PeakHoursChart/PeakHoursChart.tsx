@@ -1,7 +1,8 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
+import { Card, CardHeader, Box, Typography } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import './PeakHoursChart.scss';
+import peakbooking from '../../../../../../assets/media/gif/peakbooking.gif';
 
 
 const timeLabels = [
@@ -36,12 +37,9 @@ const legendColors = [
 
 
 const HeaderIcon = () => (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" >
-        <circle cx="12" cy="12" r="10" stroke="#FBBF24" strokeWidth="1.5" />
-        <path d="M12 6V12L16 14" stroke="#FBBF24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4" stroke="#FBBF24" strokeWidth="1.5" strokeLinecap="round" />
-        <text x="12" y="14" textAnchor="middle" fontSize="6" fill="#FBBF24" fontWeight="bold">24</text>
-    </svg>
+    <Box className="icon-peakbooking-action">
+        <img src={peakbooking} alt="peakbooking icon" className="gif-peakbooking-action" />
+    </Box>
 );
 
 
@@ -53,7 +51,7 @@ const PeakHoursChart = () => {
             <CardHeader
                 avatar={<Box className="peak-hours-avatar-container"> <HeaderIcon /> </Box>}
                 title={<Typography variant="h6" component="div" className="peak-hours-title"> Peak Booking Hours </Typography>}
-                // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>}  may be used in the future
+            // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>}  may be used in the future
             />
             <Box className="chart-body-container">
 

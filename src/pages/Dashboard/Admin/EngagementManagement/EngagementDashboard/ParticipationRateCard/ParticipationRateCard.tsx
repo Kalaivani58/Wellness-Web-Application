@@ -1,12 +1,13 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box } from '@mui/material';
-import { MoreVert } from '@mui/icons-material';
+import { Card, CardHeader, Box } from '@mui/material';
+// import { MoreVert } from '@mui/icons-material';
 import { PieChart, Pie, Cell, ResponsiveContainer, Text } from 'recharts';
 import './ParticipationRateCard.scss';
+import Participation from '../../../../../../assets/media/gif/Participation.gif';
 
 const ChartIcon = () => (
-  <Box className="header-icon-container-prc">
-    <span className="chart-placeholder-icon">📊</span>
+  <Box className="icon-Participation-action">
+    <img src={Participation} alt="Participation icon" className="gif-Participation-action" />
   </Box>
 );
 
@@ -15,7 +16,7 @@ const data = {
   invited: 650,
 };
 
-const COLORS = ['#4f46e5', '#e9e9e9']; 
+const COLORS = ['#4f46e5', '#e9e9e9'];
 
 interface CustomLabelProps {
   cx: number;
@@ -114,6 +115,7 @@ const ParticipationRateCard: React.FC = () => {
     <Card className="participation-rate-card">
       <CardHeader
         avatar={<ChartIcon />}
+
         // action={
         //   <IconButton>
         //     <MoreVert />
@@ -124,35 +126,35 @@ const ParticipationRateCard: React.FC = () => {
       <Box className="chart-container-prc">
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
-       
+
             <Pie
               data={pieData}
               cx="50%"
               cy="50%"
               startAngle={START_ANGLE}
-              
+
               endAngle={END_ANGLE}
               innerRadius={85}
               outerRadius={100}
               dataKey="value"
               stroke="none"
-             
+
             >
               <Cell fill={COLORS[0]} />
               <Cell fill={COLORS[1]} />
             </Pie>
 
-  
+
             <Pie
               data={[{ value: 1 }]}
               cx="50%"
               cy="50%"
               outerRadius={85}
-            
+
               fill="transparent"
               labelLine={false}
               label={({ cx, cy, outerRadius }) => {
- 
+
                 if (
                   typeof cx !== 'number' ||
                   typeof cy !== 'number' ||

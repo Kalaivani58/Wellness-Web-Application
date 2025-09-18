@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet,Beenhere } from "@mui/icons-material";
-
+import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet,Beenhere,CalendarMonth } from "@mui/icons-material";
 
 
 import InventoryIcon from '@mui/icons-material/Inventory';
@@ -143,7 +142,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
        {
       label: "Engagement Management",
-      icon: <Beenhere />,
+      icon: <CalendarMonth />,
       onClick: () => {
         setActiveContent(ActiveContent.ENGAGEMENT_MANAGEMENT);
         navigate("Engagement-Management");

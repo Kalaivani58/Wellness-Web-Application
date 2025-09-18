@@ -21,8 +21,8 @@ import {
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
-import DescriptionIcon from '@mui/icons-material/Description';
 import CloseIcon from '@mui/icons-material/Close';
+import bookingclass from '../../../../../../assets/media/gif/bookingclass.gif';
 
 import './BookingClassesAnalytics.scss';
 
@@ -169,7 +169,11 @@ const BookingClassesAnalytics: React.FC = () => {
     <>
       <Card className="booking-analytics-card">
         <CardHeader
-          avatar={<Avatar className="card-header-avatar"><DescriptionIcon /></Avatar>}
+          avatar={
+            <Box className="icon-bookingclass-action">
+              <img src={bookingclass} alt="bookingclass icon" className="gif-bookingclass-action" />
+            </Box>
+          }
           title={<Typography variant="h6" className="card-header-title">Booking Classes Analytics</Typography>}
           // action=
           // {

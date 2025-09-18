@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card, CardHeader, Box, Typography, Select, MenuItem, SelectChangeEvent } from '@mui/material';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import './AttendanceChart.scss';
+import att from '../../../../../../assets/media/gif/att.gif';
 
 const planBasedData = [
     { name: 'Yoga', attended: 30, noShow: 25 },
@@ -11,7 +12,7 @@ const planBasedData = [
     { name: 'CrossFit', attended: 28, noShow: 27 },
     { name: 'Spin Class', attended: 45, noShow: 10 },
     { name: 'Body Pump', attended: 38, noShow: 15 },
-    
+
 ];
 
 const individualData = [
@@ -25,12 +26,9 @@ const individualData = [
 ];
 
 const AttendanceIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17.364 17.364C15.8692 18.8588 13.7684 19.75 11.5 19.75C9.23159 19.75 7.13081 18.8588 5.63604 17.364C4.14127 15.8692 3.25 13.7684 3.25 11.5C3.25 9.23159 4.14127 7.13081 5.63604 5.63604C7.13081 4.14127 9.23159 3.25 11.5 3.25C13.7684 3.25 15.8692 4.14127 17.364 5.63604C18.8588 7.13081 19.75 9.23159 19.75 11.5" stroke="#3B82F6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M14.75 11.5C14.75 13.2949 13.2949 14.75 11.5 14.75C9.70507 14.75 8.25 13.2949 8.25 11.5C8.25 9.70507 9.70507 8.25 11.5 8.25C13.2949 8.25 14.75 9.70507 14.75 11.5Z" stroke="#3B82F6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M16.5 20.75C16.5 19.3444 18.1556 18.25 20 18.25C21.8444 18.25 23.5 19.3444 23.5 20.75" stroke="#3B82F6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M20 15.25C21.2426 15.25 22.25 16.2574 22.25 17.5C22.25 18.7426 21.2426 19.75 20 19.75C18.7574 19.75 17.75 18.7426 17.75 17.5C17.75 16.2574 18.7574 15.25 20 15.25Z" stroke="#3B82F6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <Box className="icon-att-action">
+        <img src={att} alt="att icon" className="gif-att-action" />
+    </Box>
 );
 
 const CustomYAxisTick = (props: any) => {
@@ -71,7 +69,7 @@ const AttendanceChart = () => {
 
     const yAxisWidth = 50;
     const yAxisDomain = [0, 70];
-    const yAxisTicks = [0, 10, 20, 30, 40, 50, 60,70];
+    const yAxisTicks = [0, 10, 20, 30, 40, 50, 60, 70];
     const chartMargin = { top: 10, right: 20, left: -50, bottom: 30 };
     const yAxisStyle = { '--y-axis-width': `${yAxisWidth}px` } as React.CSSProperties;
 
@@ -79,7 +77,7 @@ const AttendanceChart = () => {
         <Card className="attendance-card">
             <CardHeader
                 avatar={<Box className="card-header-avatar-container"> <AttendanceIcon /> </Box>}
-                title={<Typography variant="h6" component="div" className="card-header-title"> Attendance vs No-show </Typography>}
+                title={<Typography variant="h6" className="card-header-title"> Attendance vs No-show </Typography>}
                 action={
                     <>
                         <Select value={filter} onChange={handleFilterChange} className="filter-select">
@@ -91,7 +89,7 @@ const AttendanceChart = () => {
             />
             <Box className="chart-layout-container">
                 <Box className="y-axis-container" style={yAxisStyle}>
-                     <BarChart width={yAxisWidth} height={230} data={[{}]} margin={{ ...chartMargin, left: -30 }}>
+                    <BarChart width={yAxisWidth} height={230} data={[{}]} margin={{ ...chartMargin, left: -30 }}>
                         <YAxis type="number" domain={yAxisDomain} ticks={yAxisTicks} axisLine={false} tickLine={false} tick={<CustomYAxisTick />} />
                     </BarChart>
                 </Box>

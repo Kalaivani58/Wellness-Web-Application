@@ -56,7 +56,7 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
       } else {
         setFormData(initialFormState);
       }
-  
+
       setErrors({});
     }
   }, [triggerData, mode, open]);

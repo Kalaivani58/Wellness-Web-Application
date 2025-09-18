@@ -12,6 +12,12 @@
   background-color: #fff;
   padding-bottom: 1rem;
 
+  .card-content-session {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
   .card-header-session {
     @include flexBox($justify-content: space-between, $align-items: center);
   }
@@ -21,13 +27,22 @@
     gap: 0.75rem;
   }
 
-  .icon-container-session {
-    @include flexBox($align-items: center, $justify-content: center);
-    padding: 0.5rem;
-    border: 1px solid #e0e0e0;
+  .icon-Attended-action {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
-    color: #5f6368;
-    background-color: #f8f9fa;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+  }
+
+  .gif-Attended-action {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
   }
 
   .card-title-session {
@@ -45,14 +60,12 @@
     color: #888;
   }
 
-
   .chart-layout-container-session,
   .chart-scroll-container-session,
   .chart-wrapper-session,
   .fixed-x-axis-container-session {
     font-size: 0.8rem; 
   }
-
 
   .chart-layout-container-session {
     display: flex;
@@ -61,7 +74,6 @@
     overflow: hidden;
     margin-top: 1.5rem;
   }
-
 
   .chart-scroll-container-session {
     flex-grow: 1;
@@ -83,7 +95,6 @@
   .chart-wrapper-session {
     min-height: 100%;
   }
-
 
   .fixed-x-axis-container-session {
     flex-shrink: 0;

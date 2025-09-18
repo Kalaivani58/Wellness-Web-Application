@@ -3,7 +3,7 @@
 
 .session-schedule-card {
   border-radius: 0.75rem;
- box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 2rem;
   background-color: #ffffff;
@@ -20,8 +20,8 @@
         background-color: #fff;
       }
       .search-gif-session {
-        width: 20px;
-        height: 20px;
+        width: 1.25rem;
+        height: 1.25rem;
       }
     }
 
@@ -29,34 +29,45 @@
       display: flex;
       gap: 0.75rem;
       align-items: center;
-      
+
       .filter-button-session {
         text-transform: none;
         color: #334155;
         border-color: #cbd5e1;
         border-radius: 0.5rem;
       }
-      
+
       .filter-dropdown-session {
         .MuiOutlinedInput-root {
           border-radius: 0.5rem;
           color: #334155;
         }
         .MuiSelect-select {
-          padding-top: 8.5px;
-          padding-bottom: 8.5px;
+          padding-top: 0.53125rem;
+          padding-bottom: 0.53125rem;
         }
       }
     }
   }
 
   .session-table-container {
-    max-height: 400px;
+    max-height: 25rem;
     overflow-y: auto;
-    &::-webkit-scrollbar { width: 6px; }
-    &::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-    &::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
-    &::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+    &::-webkit-scrollbar {
+      width: 0.375rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.625rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 0.625rem;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
   }
 
   .MuiTableHead-root .MuiTableCell-root {
@@ -64,7 +75,7 @@
     color: #475569;
     background-color: #fff;
   }
-  
+
   .MuiTableBody-root .MuiTableRow-root {
     &:hover {
       background-color: #f9fafb;
@@ -74,21 +85,29 @@
   .MuiTableCell-root {
     text-align: center;
     padding: 1rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 0.0625rem solid #e2e8f0;
   }
-  
+
   .status-indicator-cell {
     @include flexBox($justify-content: center, $align-items: center);
     gap: 0.5rem;
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 0.5rem;
+      height: 0.5rem;
       border-radius: 50%;
-      &.pending { background-color: #f59e0b; }
-      &.approved { background-color: #10b981; }
-      &.rejected { background-color: #ef4444; }
+
+      &.pending {
+        background-color: #f59e0b;
+      }
+      &.approved {
+        background-color: #10b981;
+      }
+      &.rejected {
+        background-color: #ef4444;
+      }
     }
+
     .status-text {
       font-weight: 500;
     }
@@ -124,33 +143,34 @@
       padding: 1.5rem;
       margin: -1.5rem -1.5rem 1rem -1.5rem;
       border-radius: 1rem 1rem 0 0;
-    
+
       .modal-title-session-edit {
         font-weight: 600;
         font-size: 1.2rem;
       }
+
       .close-btn-session-edit {
         position: absolute;
         top: 1rem;
         right: 1rem;
-         color: rgb(0, 0, 0);
+        color: rgb(0, 0, 0);
       }
     }
 
     .details-card-session-edit {
-        background-color: rgb(234,246,242);
+      background-color: rgb(234, 246, 242);
       border-radius: 0.8rem;
-     box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
-  border: 0.01rem solid rgb(116, 116, 116);
+      box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+      border: 0.01rem solid rgb(116, 116, 116);
       padding: 1.5rem;
-      height:10rem ;
+      height: 10rem;
       margin-top: 1rem;
     }
 
     .form-layout-card {
       background-color: #ffffff;
       border-radius: 0.75rem;
-      border: 1px solid #e2e8f0;
+      border: 0.0625rem solid #e2e8f0;
       overflow: hidden;
 
       .MuiTableHead-root .MuiTableCell-root {
@@ -159,8 +179,8 @@
         font-size: 0.9rem;
 
         &:nth-child(odd) {
-            background-color: #ebf1f3;
-                color: #334155;
+          background-color: #ebf1f3;
+          color: #334155;
         }
       }
 
@@ -168,9 +188,8 @@
         padding: 0.8rem;
         border-bottom: none;
 
-    
         &:nth-child(odd) {
-            background-color: #ebf1f3;
+          background-color: #ebf1f3;
         }
       }
     }
@@ -186,10 +205,12 @@
         border-color: #d1d1d1;
         color: #555;
       }
+
       .save-btn-session-edit {
         background-color: #00b074;
         border-radius: 0.5rem;
         text-transform: none;
+
         &:hover {
           background-color: #00965e;
         }
@@ -210,11 +231,12 @@
     background-color: #ffffff;
     border-radius: 0.75rem;
     padding: 1.5rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.15);
 
     .modal-header-session-del {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 1rem;
+
       .modal-title-session-del {
         font-weight: 600;
         font-size: 1.25rem;
@@ -225,6 +247,7 @@
       @include flexBox($justify-content: flex-end);
       gap: 0.75rem;
       margin-top: 1.5rem;
+
       .cancel-btn-session-del,
       .delete-btn-session-del {
         text-transform: none;

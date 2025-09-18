@@ -3,10 +3,9 @@ import {
   Card,
   CardContent,
   Typography,
-  IconButton,
   Box,
 } from '@mui/material';
-import { MoreVert, TrendingUp } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   ResponsiveContainer,
   BarChart,
@@ -17,6 +16,7 @@ import {
   Tooltip,
 } from 'recharts';
 import './MostAttendedSessionCard.scss';
+import Attended from '../../../../../../assets/media/gif/Attended.gif';
 
 
 const data = [
@@ -33,7 +33,6 @@ const RoundedBar = (props: any) => {
   const { fill, x, y, width, height } = props;
   const radius = 8; 
 
-
   const path = `M${x},${y}h${width - radius}a${radius},${radius},0,0,1,${radius},${radius}v${
     height - 2 * radius
   }a${radius},${radius},0,0,1,-${radius},${radius}h-${width - radius}Z`;
@@ -48,11 +47,11 @@ const MostAttendedSessionCard = () => {
 
   return (
     <Card className="most-attended-card-session">
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <CardContent className="card-content-session">
         <Box className="card-header-session">
           <Box className="card-title-container-session">
-            <Box className="icon-container-session">
-              <TrendingUp />
+            <Box className="icon-Attended-action">
+              <img src={Attended} alt="Attended icon" className="gif-Attended-action" />
             </Box>
             <Typography variant="h6" className="card-title-session">
               Most Attended Session

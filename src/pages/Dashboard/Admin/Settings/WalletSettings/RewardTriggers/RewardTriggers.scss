@@ -6,11 +6,11 @@
   border-radius: 1rem;
   box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
   border: 0.0313rem solid rgb(116, 116, 116);
- @include flexBox($direction: column);
+  @include flexBox($direction: column);
 
   .MuiCardContent-root {
     padding: 1.5rem;
-   @include flexBox($direction: column);
+    @include flexBox($direction: column);
     gap: 1rem;
   }
 
@@ -30,7 +30,7 @@
 
     .table-header {
       display: flex;
-    background-color: #27ab83;
+      background-color: #27ab83;
       color: #ffffff;
       padding: 0.75rem 0;
 
@@ -47,10 +47,22 @@
       max-height: 18rem;
       overflow-y: auto;
 
-      &::-webkit-scrollbar { width: 0.4rem; }
-      &::-webkit-scrollbar-track { background: #f1f1f1; }
-      &::-webkit-scrollbar-thumb { background: #ccc; border-radius: 0.2rem; }
-      &::-webkit-scrollbar-thumb:hover { background: #aaa; }
+      &::-webkit-scrollbar {
+        width: 0.4rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 0.2rem;
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: #aaa;
+      }
     }
 
     .triggers-table {
@@ -72,23 +84,23 @@
             border-bottom: 1px solid #e5e7eb;
           }
         }
-        
+
         td {
-            .MuiSvgIcon-root {
-                font-size: 1.25rem;
-                color: #6b7280;
-            }
+          .MuiSvgIcon-root {
+            font-size: 1.25rem;
+            color: #6b7280;
+          }
         }
       }
     }
   }
 
   .card-footer {
-  @include flexBox($justify-content: flex-end);
+    @include flexBox($justify-content: flex-end);
   }
 
   .add-button {
- background-color: #27ab83;
+    background-color: #27ab83;
     color: #ffffff;
     text-transform: none;
     border-radius: 0.375rem;
@@ -113,7 +125,7 @@
       transform: translateX(1rem);
       color: #ffffff;
 
-      & + .custom-switch-track {
+      &+.custom-switch-track {
         background-color: #10b981;
         opacity: 1;
         border: none;
@@ -130,7 +142,7 @@
   }
 
   .custom-switch-track {
-  background-color: #d1d5db;
+    background-color: #d1d5db;
     opacity: 1;
     border-radius: 1rem;
   }

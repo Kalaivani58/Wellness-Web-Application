@@ -1,7 +1,8 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
-import { MoreVert, Star, Assessment } from '@mui/icons-material';
+import { Card, CardHeader, Box, Typography } from '@mui/material';
+import { MoreVert, Star, } from '@mui/icons-material';
 import './FeedbackScoreCard.scss';
+import feedbackscore from '../../../../../../assets/media/gif/feedbackscore.gif';
 
 const eventData = [
   { name: 'Yoga', value: 4.1 },
@@ -20,9 +21,9 @@ const FeedbackScoreCard: React.FC = () => {
     <Card className="event-ratings-card">
       <CardHeader
         avatar={
-          <Box className="header-icon-container">
-            <Assessment />
-          </Box>
+        <Box className="icon-feedbackscore-action">
+              <img src={feedbackscore} alt="feedbackscore icon" className="gif-feedbackscore-action" />
+            </Box>
         }
         // action={
         //   <IconButton aria-label="settings">

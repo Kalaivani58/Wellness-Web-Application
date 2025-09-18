@@ -14,13 +14,14 @@
     padding: 1.25rem;
   }
 
-  .card-icon-wrapper {
+  .card-trophy-wrapper {
    @include flexBox($align-items: center, $justify-content: center);
-    background: #f9fafb;
+    background: #fff;
+    border: 0.01rem solid rgb(200, 192, 192);
     border-radius: 0.5rem;
     padding: 0.3rem;
 
-    .cup-gif-icon {
+    .cup-trophy-icon {
       width: 2rem;
       height: 2rem;
       object-fit: contain;
@@ -77,6 +78,8 @@
     overflow-x: auto;
     overflow-y: hidden;
     margin-left: -0.063rem; 
+    height: 15rem;
+
 
     &::-webkit-scrollbar {
       height: 0.4rem;

@@ -16,16 +16,24 @@
     align-items: flex-start;
   }
 
-  .card-header-avatar {
-    @include flexBox($align-items: center, $justify-content: center);
+   .icon-cornerselection-action {
     width: 2.5rem;
     height: 2.5rem;
-    background-color: #eef2f6;
+    border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
-    
+    @include flexBox($align-items: center, $justify-content: center);
+    margin-top: -0.5rem;
+   
+
     .MuiSvgIcon-root {
-      color: #5a6a85;
+      font-size: 1rem;
     }
+  }
+
+  .gif-cornerselection-action {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
   }
 
   .card-header-title {

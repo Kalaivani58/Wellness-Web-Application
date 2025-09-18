@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  Card, CardContent, Typography, Box, IconButton, Switch, Button 
+import {
+  Card, CardContent, Typography, Box, IconButton, Switch, Button
 } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -41,7 +41,7 @@ const RewardTriggers = () => {
     ));
     showAlert('Trigger status updated!', 'success');
   };
-  
+
   const handleCloseModals = () => {
     setIsModalOpen(false);
     setIsDeleteModalOpen(false);
@@ -53,7 +53,7 @@ const RewardTriggers = () => {
     setCurrentTarget(null);
     setIsModalOpen(true);
   };
-  
+
   const handleOpenEditModal = (trigger: Trigger) => {
     setModalMode('edit');
     setCurrentTarget(trigger);
@@ -76,7 +76,7 @@ const RewardTriggers = () => {
     }
     handleCloseModals();
   };
-  
+
   const handleDeleteConfirm = () => {
     if (currentTarget) {
       setTriggers(triggers.filter(t => t.id !== currentTarget.id));
@@ -102,7 +102,7 @@ const RewardTriggers = () => {
             Reward Triggers
           </Typography>
         </Box>
-        
+
         <Card className="table-card">
           <Box className="table-header">
             {tableHeaders.map(header => (
@@ -145,7 +145,7 @@ const RewardTriggers = () => {
             </table>
           </Box>
         </Card>
-        
+
         <Box className="card-footer">
           <Button className="add-button" startIcon={<AddIcon />} onClick={handleOpenAddModal}>
             Add

@@ -9,7 +9,7 @@ import {
   MenuItem,
   FormControl,
 } from '@mui/material';
-import { MoreVert, AssignmentTurnedIn } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   BarChart,
   Bar,
@@ -46,13 +46,13 @@ const ConfidenceLevelCard = () => {
               <img src={confidence} alt="midnight icon" className="gif-icon-action" />
             </Box>
             </Box>
-            <Typography variant="h6" >
+            <Typography variant="h6" className='header-title' >
               Confidence Level Distribution
             </Typography>
           </Box>
-          <IconButton size="small">
+          {/* <IconButton size="small">
             <MoreVert />
-          </IconButton>
+          </IconButton> */}
         </Box>
 
         <Box className="card-controls">

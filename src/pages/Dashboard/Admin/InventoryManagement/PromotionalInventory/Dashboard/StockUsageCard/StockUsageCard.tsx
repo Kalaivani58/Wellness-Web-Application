@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 
 import { format, subDays, startOfWeek, addDays } from 'date-fns';
 
-import { Card, CardContent, CardHeader, Box, IconButton, Typography, ToggleButtonGroup, ToggleButton, Avatar } from '@mui/material';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import LoopIcon from '@mui/icons-material/Loop';
+import { Card, CardContent, CardHeader, Box,  Typography, ToggleButtonGroup, ToggleButton } from '@mui/material';
+// import MoreVertIcon from '@mui/icons-material/MoreVert';
+
 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine, Tooltip } from 'recharts';
 
 import './StockUsageCard.scss';
+import stock from '../../../../../../../assets/media/gif/stock.gif';
 
 
 const dailyData = [
@@ -99,17 +100,17 @@ const StockUsageCard: React.FC = () => {
     }
   };
   
-  const yAxisDomain = [0, 350];
-  const yAxisTicks = [0, 50, 100, 150, 200, 250,300,350];
+  const yAxisDomain = [0, 250];
+  const yAxisTicks = [0, 50, 100, 150, 200, 250];
 
 
   return (
     <Card className="stock-usage-card">
       <CardHeader
         avatar={
-          <Avatar className="card-header-avatar">
-            <LoopIcon />
-          </Avatar>
+           <Box className="icon-stock-action">
+              <img src={stock} alt="stock icon" className="gif-stock-action" />
+            </Box>
         }
         title={
           <Typography variant="h6" className="card-header-title">
@@ -129,9 +130,9 @@ const StockUsageCard: React.FC = () => {
               <ToggleButton value="W" aria-label="Week">W</ToggleButton>
               <ToggleButton value="M" aria-label="Month">M</ToggleButton>
             </ToggleButtonGroup>
-            <IconButton aria-label="settings">
+            {/* <IconButton aria-label="settings">
               <MoreVertIcon />
-            </IconButton>
+            </IconButton> */}
           </Box>
         }
       />

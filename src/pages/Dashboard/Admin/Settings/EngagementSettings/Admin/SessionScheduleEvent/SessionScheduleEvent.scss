@@ -1,0 +1,95 @@
+@use "../../../../../../../styles/mixins" as *;     
+@use "../../../../../../../styles/variables" as *;  
+
+.event-listing-card {
+  border-radius: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 2rem;
+  background-color: #ffffff;
+  padding: 1.25rem;
+
+  .event-listing-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 1.5rem;
+
+    .search-input-listing {
+      .MuiOutlinedInput-root {
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        background-color: #fff;
+      }
+      .search-gif-listing {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+
+    .filters-container-listing {
+     
+      gap: 0.75rem;
+        @include flexBox($align-items: center);
+      .filter-button-listing {
+        text-transform: none;
+        color: #334155;
+        border-color: #cbd5e1;
+        border-radius: 0.5rem;
+      }
+      
+      .filter-dropdown-listing {
+        .MuiOutlinedInput-root {
+          border-radius: 0.5rem;
+          color: #334155;
+        }
+        .MuiSelect-select {
+          padding-top: 0.53125rem;
+          padding-bottom: 0.53125rem;
+        }
+      }
+    }
+  }
+
+  .event-listing-table-container {
+    max-height: 25rem;
+    overflow-y: auto;
+    &::-webkit-scrollbar { width: 0.375rem; }
+    &::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 0.625rem; }
+    &::-webkit-scrollbar-thumb { background: #ccc; border-radius: 0.625rem; }
+    &::-webkit-scrollbar-thumb:hover { background: #aaa; }
+  }
+
+  .MuiTableHead-root .MuiTableCell-root {
+    font-weight: 600;
+    color: #475569;
+    background-color: #fff;
+  }
+  
+  .MuiTableBody-root .MuiTableRow-root {
+    &:hover {
+      background-color: #f9fafb;
+    }
+  }
+
+  .MuiTableCell-root {
+    text-align: center;
+    padding: 1rem;
+    border-bottom: 0.0625rem solid #e2e8f0;
+  }
+  
+  .status-indicator-cell {
+    @include flexBox($justify-content: center, $align-items: center);
+    gap: 0.5rem;
+
+    .status-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      &.pending { background-color: #f59e0b; }
+      &.approved { background-color: #10b981; }
+      &.rejected { background-color: #ef4444; }
+    }
+    .status-text {
+      font-weight: 500;
+    }
+  }
+}

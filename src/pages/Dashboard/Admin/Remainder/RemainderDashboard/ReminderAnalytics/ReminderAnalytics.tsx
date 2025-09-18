@@ -6,12 +6,12 @@ import {
   Box,
   Typography,
 } from '@mui/material';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import AssignmentTurnedInOutlinedIcon from '@mui/icons-material/AssignmentTurnedInOutlined';
 import MarkEmailUnreadOutlinedIcon from '@mui/icons-material/MarkEmailUnreadOutlined';
-import AnalyticsGif from '../../../../../../assets/media/gif/analytics-1.gif'; 
+import remainder from '../../../../../../assets/media/gif/remainder.gif'; 
 
 import './ReminderAnalytics.scss';
 
@@ -30,15 +30,15 @@ const ReminderAnalytics = () => {
         <Box className="card-header-rem-ana">
           <Box className="card-title-rem-ana">
             <span className="title-icon-container-rem-ana">
-              <img src={AnalyticsGif} alt="Analytics" className="header-gif-rem-ana" />
+              <img src={remainder} alt="Analytics" className="header-gif-rem-ana" />
             </span>
             <Typography variant="h6" className="title-text-rem-ana">
               Reminder Analytics
             </Typography>
           </Box>
-          <IconButton size="small">
+          {/* <IconButton size="small">
             <MoreVertIcon />
-          </IconButton>
+          </IconButton> */}
         </Box>
 
     

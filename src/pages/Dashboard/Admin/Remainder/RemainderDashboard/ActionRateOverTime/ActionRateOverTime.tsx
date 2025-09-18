@@ -8,7 +8,7 @@ import {
   Box,
   ToggleButtonGroup,
 } from '@mui/material';
-import { MoreVert } from '@mui/icons-material';
+// import { MoreVert } from '@mui/icons-material';
 import {
   ResponsiveContainer,
   ScatterChart,
@@ -108,9 +108,9 @@ const ActionRateOverTime = () => {
               <ToggleButton value="W" aria-label="week">W</ToggleButton>
               <ToggleButton value="M" aria-label="month">M</ToggleButton>
             </ToggleButtonGroup>
-            <IconButton size="small" className="more-button-action">
+            {/* <IconButton size="small" className="more-button-action">
               <MoreVert />
-            </IconButton>
+            </IconButton> */}
           </Box>
         </Box>
         <Box className="chart-layout-container">

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
+import { Card, CardHeader, Box, Typography } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import './BookingPatternChart.scss';
+import pattern from '../../../../../../assets/media/gif/pattern.gif';
 
 const chartData = [
   { name: 'Yoga', bookings: 48 },
@@ -18,12 +19,9 @@ const chartData = [
 ];
 
 const BookingPatternIcon = () => (
-  <svg viewBox="0 0 24 24" className="booking-pattern-icon">
-    <path d="M10 3H4C3.44772 3 3 3.44772 3 4V10C3 10.5523 3.44772 11 4 11H10C10.5523 11 11 10.5523 11 10V4C11 3.44772 10.5523 3 10 3Z" />
-    <path d="M20 13H14C13.4477 13 13 13.4477 13 14V20C13 20.5523 13.4477 21 14 21H20C20.5523 21 21 20.5523 21 20V14C21 13.4477 20.5523 13 20 13Z" />
-    <path d="M7 11V16C7 16.5304 7.21071 17.0391 7.58579 17.4142C7.96086 17.7893 8.46957 18 9 18H13" />
-    <path d="M17 3V8C17 8.53043 16.7893 9.03914 16.4142 9.41421C16.0391 9.78929 15.5304 10 15 10H11" />
-  </svg>
+  <Box className="icon-pattern-action">
+    <img src={pattern} alt="pattern icon" className="gif-pattern-action" />
+  </Box>
 );
 
 const DashedBar = (props: any) => {
@@ -53,15 +51,15 @@ const CustomYAxisTick = (props: any) => {
 };
 
 const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-        return (
-            <Box className="booking-custom-tooltip">
-                <p className="label">{label}</p>
-                <p className="intro">{`Bookings: ${payload[0].value}`}</p>
-            </Box>
-        );
-    }
-    return null;
+  if (active && payload && payload.length) {
+    return (
+      <Box className="booking-custom-tooltip">
+        <p className="label">{label}</p>
+        <p className="intro">{`Bookings: ${payload[0].value}`}</p>
+      </Box>
+    );
+  }
+  return null;
 };
 
 const BookingPatternChart = () => {
@@ -85,11 +83,11 @@ const BookingPatternChart = () => {
             Booking pattern
           </Typography>
         }
-        // action={
-        //   <IconButton aria-label="settings">
-        //     <MoreVertIcon />
-        //   </IconButton>
-        //   may be used in the future}
+      // action={
+      //   <IconButton aria-label="settings">
+      //     <MoreVertIcon />
+      //   </IconButton>
+      //   may be used in the future}
       />
       <Box className="chart-container">
         <Box className="y-axis-container">
@@ -103,7 +101,7 @@ const BookingPatternChart = () => {
               axisLine={false}
               tickLine={false}
               domain={[0, 70]}
-              ticks={[0, 10, 20, 30, 40, 50, 60,70]}
+              ticks={[0, 10, 20, 30, 40, 50, 60, 70]}
               width={yAxisWidth}
               tick={<CustomYAxisTick />}
             />
@@ -115,7 +113,7 @@ const BookingPatternChart = () => {
             width={scrollableChartWidth}
             height={chartHeight}
             data={chartData}
-            margin={chartMargin} 
+            margin={chartMargin}
             barCategoryGap="40%"
           >
             <CartesianGrid strokeDasharray="3 3" horizontal vertical={false} />
@@ -127,7 +125,7 @@ const BookingPatternChart = () => {
               interval={0}
               className="x-axis"
             />
-            <YAxis hide domain={[0, 70]} ticks={[0, 10, 20, 30, 40, 50, 60,70]} />
+            <YAxis hide domain={[0, 70]} ticks={[0, 10, 20, 30, 40, 50, 60, 70]} />
             <Tooltip cursor={false} content={<CustomTooltip />} />
             <Bar dataKey="bookings" fill={barColor} shape={<DashedBar />} barSize={20} />
           </BarChart>

@@ -1,9 +1,11 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, Box, Typography, IconButton } from '@mui/material';
+import { Card, CardContent, CardHeader, Box, Typography } from '@mui/material';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import StarIcon from '@mui/icons-material/Star';
 import './FeedbackChart.scss';
+import ratingscore from '../../../../../../assets/media/gif/ratingscore.gif';
+
 
 
 const chartData = [
@@ -18,12 +20,9 @@ const averageScore = 4.2;
 
 
 const SmileyIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-    <circle cx="12" cy="12" r="10" fill="#4CAF50" />
-    <path d="M8 9.5C8 10.3284 8.67157 11 9.5 11C10.3284 11 11 10.3284 11 9.5C11 8.67157 10.3284 8 9.5 8C8.67157 8 8 8.67157 8 9.5Z" fill="white" />
-    <path d="M13 9.5C13 10.3284 13.6716 11 14.5 11C15.3284 11 16 10.3284 16 9.5C16 8.67157 15.3284 8 14.5 8C13.6716 8 13 8.67157 13 9.5Z" fill="white" />
-    <path d="M16 14C16 14 14.5 16 12 16C9.5 16 8 14 8 14" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
+  <Box className="icon-ratingscore-action">
+    <img src={ratingscore} alt="ratingscore icon" className="gif-ratingscore-action" />
+  </Box>
 );
 
 const FeedbackChart = () => {
@@ -41,11 +40,11 @@ const FeedbackChart = () => {
               Feedback Rating Comparison
             </Typography>
           }
-          // action={
-          //   <IconButton aria-label="settings">
-          //     <MoreVertIcon />
-          //   </IconButton>
-          // }  may be used in the future
+        // action={
+        //   <IconButton aria-label="settings">
+        //     <MoreVertIcon />
+        //   </IconButton>
+        // }  may be used in the future
         />
         <CardContent>
           <Box className="chart-layout-box">
