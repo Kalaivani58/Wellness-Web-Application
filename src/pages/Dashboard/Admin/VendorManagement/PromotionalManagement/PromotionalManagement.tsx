@@ -27,6 +27,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./PromotionalManagement.scss";
+import {
+  apiGet,
+  apiPost,
+  apiPut,
+  apiDelete,
+} from "../../../../../services/ApiServices";
+import * as API from "../../../../../constants/api";
+import { useDebounce } from "use-debounce";
 
 interface VendorData {
   id: number;
@@ -46,6 +54,10 @@ const initialVendorState: Omit<VendorData, "id"> = {
   suppliedItems: [],
   status: true,
 };
+
+interface PromotionalManagementProps {
+  branchId: number | null;
+}
 
 const AddVendorModal: React.FC<{
   open: boolean;
@@ -99,7 +111,6 @@ const AddVendorModal: React.FC<{
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
 
- 
     if (value.trim() && errors[name]) {
       setErrors((prev) => {
         const newErrors = { ...prev };
@@ -115,7 +126,6 @@ const AddVendorModal: React.FC<{
           contactInfo: "Contact number must be exactly 10 digits.",
         }));
       } else {
-
         setErrors((prev) => {
           const newErrors = { ...prev };
           if (
@@ -129,7 +139,6 @@ const AddVendorModal: React.FC<{
       }
     }
   };
-
 
   const handleItemsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
@@ -325,11 +334,7 @@ const DeleteConfirmationModal: React.FC<{
             </Typography>
           </CardContent>
           <Box className="modal-footer-del-pro">
-            <Button
-              variant="outlined"
-              onClick={onClose}
-              className="cancel-btn"
-            >
+            <Button variant="outlined" onClick={onClose} className="cancel-btn">
               Cancel
             </Button>
             <Button
@@ -347,48 +352,22 @@ const DeleteConfirmationModal: React.FC<{
   </Modal>
 );
 
-const PromotionalManagement: React.FC = () => {
+const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
+  branchId,
+}) => {
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVendor, setEditingVendor] = useState<VendorData | null>(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [vendorIdToDelete, setVendorIdToDelete] = useState<number | null>(null);
-
+  const [debouncedSearchQuery] = useDebounce(search, 500);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("success");
 
-  const [vendors, setVendors] = useState<VendorData[]>([
-    {
-      id: 1,
-      vendorName: "FitBrand Co.",
-      contactPerson: "Arjun Mehta",
-      contactInfo: "9876543210",
-      mailId: "fitbrand@xyz.com",
-      suppliedItems: ["Shaker Bottle", "Gym T-Shirt"],
-      status: true,
-    },
-    {
-      id: 2,
-      vendorName: "VouchSafe",
-      contactPerson: "Ananya Rao",
-      contactInfo: "9876543211",
-      mailId: "ananya@vouchsafe.com",
-      suppliedItems: ["₹200 Voucher"],
-      status: true,
-    },
-    {
-      id: 3,
-      vendorName: "GymPromoWorks",
-      contactPerson: "Ravi Shah",
-      contactInfo: "9876543212",
-      mailId: "promos@gpw.com",
-      suppliedItems: ["Gym Cap", "Gift Card"],
-      status: true,
-    },
-  ]);
+  const [vendors, setVendors] = useState<VendorData[]>([]);
 
   const showAlert = (
     message: string,
@@ -412,15 +391,12 @@ const PromotionalManagement: React.FC = () => {
   const handleSaveVendor = (vendorToSave: VendorData) => {
     const exists = vendors.some((v) => v.id === vendorToSave.id);
     if (exists) {
-      setVendors(
-        vendors.map((v) => (v.id === vendorToSave.id ? vendorToSave : v))
-      );
-      showAlert("Vendor updated successfully!", "success");
+      handleUpdateVendorItem(vendorToSave);
+      // showAlert("Vendor updated successfully!", "success");
     } else {
-      setVendors([...vendors, vendorToSave]);
-      showAlert("Vendor added successfully!", "success");
+      handleCreateVendorItem(vendorToSave);
+      // showAlert("Vendor added successfully!", "success");
     }
-    handleCloseModal();
   };
 
   const handleDeleteVendor = (id: number) => {
@@ -430,11 +406,111 @@ const PromotionalManagement: React.FC = () => {
 
   const confirmDelete = () => {
     if (vendorIdToDelete !== null) {
-      setVendors(vendors.filter((vendor) => vendor.id !== vendorIdToDelete));
-      showAlert("Vendor deleted successfully!", "success");
+
+      apiDelete(`${API.DELETE_VENDOR_ITEM_API}/${vendorIdToDelete}`)
+        .then((res) => {
+          if (res?.status?.code === 1000) {
+            fetchVendorItems();
+          } else {
+            showAlert(
+              res?.status?.message || "Failed to delete vendor item.",
+              "error"
+            );
+          }
+        })
+        .catch(() => {
+          showAlert(
+            "Error occurred while deleting vendor item. Please try again later.",
+            "error"
+          );
+        });
       setDeleteModalOpen(false);
       setVendorIdToDelete(null);
     }
+  };
+
+  const handleCreateVendorItem = (vendorData: VendorData) => {
+     const payload = {
+    ...vendorData,
+    branchId, 
+  };
+    apiPost(`${API.CREATE_VENDOR_ITEM_API}`, payload)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          handleCloseModal();
+          fetchVendorItems();
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create vendor item.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while creating vendor item. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const handleUpdateVendorItem = (vendorData: VendorData) => {
+    const params = new URLSearchParams();
+    params.append("vendor_id", vendorData.id.toString());
+
+    const { id, ...updatedData } = vendorData;
+    const vendor_id = id;
+
+    apiPut(`${API.UPDATE_VENDOR_ITEM_API}/${vendor_id}`, updatedData)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          handleCloseModal();
+          fetchVendorItems();
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to update vendor item.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while updating vendor item. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const fetchVendorItems = () => {
+    if (branchId === null) return;
+
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+    params.append("search", debouncedSearchQuery);
+    params.append("limit", "10");
+
+    apiGet(`${API.GET_VENDOR_ITEMS_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data.vendors)) {
+          setVendors(res.data.vendors);
+        } else if (res?.status?.code === 4002) {
+          setVendors([]);
+          return;
+        } else {
+          setVendors([]);
+          showAlert(
+            res?.status?.message || "Failed to fetch vendor items.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        setVendors([]);
+        showAlert(
+          "Error occurred while fetching vendor items. Please try again later.",
+          "error"
+        );
+      });
   };
 
   const filteredVendors = vendors.filter((vendor) =>
@@ -442,6 +518,10 @@ const PromotionalManagement: React.FC = () => {
       String(value).toLowerCase().includes(search.toLowerCase())
     )
   );
+
+  useEffect(() => {
+    fetchVendorItems();
+  }, [branchId, debouncedSearchQuery]);
 
   return (
     <>
@@ -473,6 +553,13 @@ const PromotionalManagement: React.FC = () => {
                         alt="search"
                         className="search-icon"
                       />
+                    </InputAdornment>
+                  ),
+                  endAdornment: search && (
+                    <InputAdornment position="end">
+                      <IconButton onClick={() => setSearch("")} size="small">
+                        <CloseIcon />
+                      </IconButton>
                     </InputAdornment>
                   ),
                 }}

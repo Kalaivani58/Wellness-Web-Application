@@ -161,13 +161,20 @@ const Login: React.FC = () => {
       return;
     }
 
-    apiPost(API.LOGIN_API, { email, password })
+    const params = new URLSearchParams();
+    params.append("username", email.trim());
+    params.append("password", password.trim());
+
+    apiPost(API.LOGIN_API, params, {
+      "Content-Type": "application/x-www-form-urlencoded",
+    })
       .then((data) => {
         switch (data.status.code) {
           case 1000:
             setOldPasswordError("");
             showAlert("Login successful", "success");
-            const { access_token, role, roleId, name, userId } = data.data;
+            const access_token = data.access_token;
+            const { role, roleId, name, userId } = data.data;
 
             storeUserData(
               {
@@ -651,23 +658,21 @@ const Login: React.FC = () => {
                         fullWidth
                         error={Boolean(oldPasswordError)}
                         helperText={oldPasswordError}
-                        slotProps={{
-                          input: {
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <IconButton
-                                  onClick={togglePasswordVisibility}
-                                  edge="end"
-                                >
-                                  {showPassword ? (
-                                    <Visibility />
-                                  ) : (
-                                    <VisibilityOff />
-                                  )}
-                                </IconButton>
-                              </InputAdornment>
-                            ),
-                          },
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={togglePasswordVisibility}
+                                edge="end"
+                              >
+                                {showPassword ? (
+                                  <Visibility />
+                                ) : (
+                                  <VisibilityOff />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          ),
                         }}
                       />
                     </div>
@@ -725,11 +730,9 @@ const Login: React.FC = () => {
                         fullWidth
                         error={Boolean(otpError)}
                         helperText={otpError}
-                        slotProps={{
-                          input: {
-                            inputProps: {
-                              maxLength: 6,
-                            },
+                        InputProps={{
+                          inputProps: {
+                            maxLength: 6,
                           },
                         }}
                       />
@@ -796,23 +799,21 @@ const Login: React.FC = () => {
                         fullWidth
                         error={Boolean(newPasswordError)}
                         helperText={newPasswordError}
-                        slotProps={{
-                          input: {
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <IconButton
-                                  onClick={toggleNewPasswordVisibility}
-                                  edge="end"
-                                >
-                                  {showNewPassword ? (
-                                    <Visibility />
-                                  ) : (
-                                    <VisibilityOff />
-                                  )}
-                                </IconButton>
-                              </InputAdornment>
-                            ),
-                          },
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={toggleNewPasswordVisibility}
+                                edge="end"
+                              >
+                                {showNewPassword ? (
+                                  <Visibility />
+                                ) : (
+                                  <VisibilityOff />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          ),
                         }}
                       />
                     </div>
@@ -827,23 +828,21 @@ const Login: React.FC = () => {
                         label="Confirm Password"
                         variant="outlined"
                         fullWidth
-                        slotProps={{
-                          input: {
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <IconButton
-                                  onClick={toggleConfirmPasswordVisibility}
-                                  edge="end"
-                                >
-                                  {showConfirmNewPassword ? (
-                                    <Visibility />
-                                  ) : (
-                                    <VisibilityOff />
-                                  )}
-                                </IconButton>
-                              </InputAdornment>
-                            ),
-                          },
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={toggleConfirmPasswordVisibility}
+                                edge="end"
+                              >
+                                {showConfirmNewPassword ? (
+                                  <Visibility />
+                                ) : (
+                                  <VisibilityOff />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          ),
                         }}
                         error={!passwordMatch}
                         helperText={

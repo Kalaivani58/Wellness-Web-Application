@@ -8,7 +8,7 @@ import {
   Typography
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
-import dayjs from "dayjs"; // 
+import dayjs from "dayjs"; 
 import PromotionalManagement from "./PromotionalManagement/PromotionalManagement";
 import OperationalManagement from "./OperationalManagement/OperationalManagement";
 import CustomAlert from "../../../../components/Alert/CustomAlert";

@@ -1,6 +1,6 @@
 export const BASE_URL = "https://wellness-backend-13yq.onrender.com";
 
-//export const BASE_URL = "http://127.0.0.1:8000";
+// export const BASE_URL = "https://p3xrdbfz-8000.inc1.devtunnels.ms";
 
 export const GENERATE_QR_API = `${BASE_URL}/generate-qr`;
 
@@ -290,3 +290,18 @@ export const GET_OFFERS_METRICS_PT_RENEWAL =   `${BASE_URL}/offers/metrics/pt-re
 
 export const GET_OFFERS_METRICS_CLASS_BOOKING =   `${BASE_URL}/offers/metrics/class-booking`;
 
+export const GET_VENDOR_ITEMS_API = `${BASE_URL}/post-payment/vendor-items/list`;
+
+export const CREATE_VENDOR_ITEM_API = `${BASE_URL}/post-payment/vendor-items/create`;
+
+export const UPDATE_VENDOR_ITEM_API = `${BASE_URL}/post-payment/vendor-items/update`;
+
+export const DELETE_VENDOR_ITEM_API = `${BASE_URL}/post-payment/vendor-items/delete`;
+
+export const GET_VENDOR_EQUIPMENTS_API = `${BASE_URL}/post-payment/vendor-equipment/list`;
+
+export const CREATE_VENDOR_EQUIPMENT_API = `${BASE_URL}/post-payment/vendor-equipment/create`;
+
+export const UPDATE_VENDOR_EQUIPMENT_API = `${BASE_URL}/post-payment/vendor-equipment/update`;
+
+export const DELETE_VENDOR_EQUIPMENT_API = `${BASE_URL}/post-payment/vendor-equipment/delete`;

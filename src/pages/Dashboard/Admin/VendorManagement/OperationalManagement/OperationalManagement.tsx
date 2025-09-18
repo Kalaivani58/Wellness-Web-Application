@@ -22,6 +22,7 @@ import {
   MenuItem,
   FormControl,
   FormHelperText,
+  SelectChangeEvent,
 } from "@mui/material";
 import searchGif from "../../../../../assets/media/gif/search.gif";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -31,6 +32,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./OperationalManagement.scss";
+import { useDebounce } from "use-debounce";
+import {
+  apiGet,
+  apiPost,
+  apiPut,
+  apiDelete,
+} from "../../../../../services/ApiServices";
+import * as API from "../../../../../constants/api";
 
 interface EquipmentVendor {
   id: number;
@@ -42,6 +51,10 @@ interface EquipmentVendor {
   suppliedEquipment: string[];
   warrantySupport: boolean;
   status: boolean;
+}
+
+interface OperationalManagementProps {
+  branchId: number | null;
 }
 
 const initialVendorState: Omit<EquipmentVendor, "id"> = {
@@ -100,11 +113,9 @@ const AddEquipmentVendorModal: React.FC<{
     return Object.keys(tempErrors).length === 0;
   };
 
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-
 
     if (value.trim() && errors[name]) {
       setErrors((prev) => {
@@ -121,7 +132,6 @@ const AddEquipmentVendorModal: React.FC<{
           contactInfo: "Contact number must be 10 digits.",
         }));
       } else {
-
         setErrors((prev) => {
           const newErrors = { ...prev };
           if (newErrors.contactInfo === "Contact number must be 10 digits.") {
@@ -133,9 +143,7 @@ const AddEquipmentVendorModal: React.FC<{
     }
   };
 
-  const handleSelectChange = (
-    e: React.ChangeEvent<{ name?: string; value: unknown }>
-  ) => {
+  const handleSelectChange = (e: SelectChangeEvent<string>) => {
     const value = e.target.value as string;
     setFormData((prev) => ({ ...prev, category: value }));
     if (value) {
@@ -147,7 +155,6 @@ const AddEquipmentVendorModal: React.FC<{
     }
   };
 
-
   const handleEquipmentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
     setSuppliedEquipmentText(value);
@@ -156,7 +163,6 @@ const AddEquipmentVendorModal: React.FC<{
       .map((item) => item.trim())
       .filter((item) => item);
     setFormData((prev) => ({ ...prev, suppliedEquipment: items }));
-
 
     if (value.trim() && errors.suppliedEquipment) {
       setErrors((prev) => {
@@ -167,7 +173,7 @@ const AddEquipmentVendorModal: React.FC<{
     }
   };
 
-  const handleWarrantyChange = (e: React.ChangeEvent<{ value: unknown }>) => {
+  const handleWarrantyChange = (e: SelectChangeEvent<string>) => {
     setFormData((prev) => ({
       ...prev,
       warrantySupport: e.target.value === "Yes",
@@ -386,11 +392,7 @@ const DeleteConfirmationModal: React.FC<{
             </Typography>
           </CardContent>
           <Box className="modal-footer-del">
-            <Button
-              variant="outlined"
-              onClick={onClose}
-              className="cancel-btn"
-            >
+            <Button variant="outlined" onClick={onClose} className="cancel-btn">
               Cancel
             </Button>
             <Button
@@ -408,13 +410,15 @@ const DeleteConfirmationModal: React.FC<{
   </Modal>
 );
 
-const OperationalManagement: React.FC = () => {
+const OperationalManagement: React.FC<OperationalManagementProps> = ({
+  branchId,
+}) => {
   const [search, setSearch] = useState("");
+  const [debouncedSearchQuery] = useDebounce(search, 500);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVendor, setEditingVendor] = useState<EquipmentVendor | null>(
     null
   );
-
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [vendorIdToDelete, setVendorIdToDelete] = useState<number | null>(null);
 
@@ -424,41 +428,7 @@ const OperationalManagement: React.FC = () => {
     "error" | "warning" | "info" | "success"
   >("success");
 
-  const [vendors, setVendors] = useState<EquipmentVendor[]>([
-    {
-      id: 1,
-      vendorName: "Life Fitness India",
-      contactPerson: "Arvind Rao",
-      contactInfo: "9876543210",
-      mailId: "arvind@lifefitness.in",
-      category: "Cardio",
-      suppliedEquipment: ["Treadmills", "Bikes"],
-      warrantySupport: true,
-      status: true,
-    },
-    {
-      id: 2,
-      vendorName: "VouchSafe",
-      contactPerson: "Ananya Rao",
-      contactInfo: "9876543211",
-      mailId: "ananya@vouchsafe.com",
-      category: "Weights",
-      suppliedEquipment: ["Dumbbells", "Bench Press"],
-      warrantySupport: false,
-      status: true,
-    },
-    {
-      id: 3,
-      vendorName: "GymPromoWorks",
-      contactPerson: "Ravi Shah",
-      contactInfo: "9876543212",
-      mailId: "promos@gpw.com",
-      category: "Accessories",
-      suppliedEquipment: ["Yoga Mats", "Foam Rollers"],
-      warrantySupport: true,
-      status: true,
-    },
-  ]);
+  const [vendors, setVendors] = useState<EquipmentVendor[]>([]);
 
   const showAlert = (
     message: string,
@@ -482,13 +452,11 @@ const OperationalManagement: React.FC = () => {
   const handleSaveVendor = (vendorToSave: EquipmentVendor) => {
     const exists = vendors.some((v) => v.id === vendorToSave.id);
     if (exists) {
-      setVendors(
-        vendors.map((v) => (v.id === vendorToSave.id ? vendorToSave : v))
-      );
-      showAlert("Vendor updated successfully!", "success");
+      handleUpdateVendorEquipment(vendorToSave);
+      // showAlert("Vendor updated successfully!", "success");
     } else {
-      setVendors([...vendors, vendorToSave]);
-      showAlert("Vendor added successfully!", "success");
+      handleCreateVendorEquipment(vendorToSave);
+      // showAlert("Vendor added successfully!", "success");
     }
     handleCloseModal();
   };
@@ -500,11 +468,110 @@ const OperationalManagement: React.FC = () => {
 
   const confirmDelete = () => {
     if (vendorIdToDelete !== null) {
-      setVendors(vendors.filter((vendor) => vendor.id !== vendorIdToDelete));
-      showAlert("Vendor deleted successfully!", "success");
+      apiDelete(`${API.DELETE_VENDOR_EQUIPMENT_API}/${vendorIdToDelete}`)
+        .then((res) => {
+          if (res?.status?.code === 1000) {
+            fetchVendorEquipments();
+          } else {
+            showAlert(
+              res?.status?.message || "Failed to delete vendor item.",
+              "error"
+            );
+          }
+        })
+        .catch(() => {
+          showAlert(
+            "Error occurred while deleting vendor item. Please try again later.",
+            "error"
+          );
+        });
       setDeleteModalOpen(false);
       setVendorIdToDelete(null);
     }
+  };
+
+  const handleCreateVendorEquipment = (vendorData: EquipmentVendor) => {
+    const payload = {
+      ...vendorData,
+      branchId,
+    };
+    apiPost(`${API.CREATE_VENDOR_EQUIPMENT_API}`, payload)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          handleCloseModal();
+          fetchVendorEquipments();
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create vendor item.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while creating vendor item. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const handleUpdateVendorEquipment = (vendorData: EquipmentVendor) => {
+    const params = new URLSearchParams();
+    params.append("vendor_id", vendorData.id.toString());
+
+    const { id, ...updatedData } = vendorData;
+    const vendor_id = id;
+
+    apiPut(`${API.UPDATE_VENDOR_EQUIPMENT_API}/${vendor_id}`, updatedData)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          handleCloseModal();
+          fetchVendorEquipments();
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to update vendor item.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while updating vendor item. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const fetchVendorEquipments = () => {
+    if (branchId === null) return;
+
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+    params.append("search", debouncedSearchQuery);
+    params.append("limit", "10");
+
+    apiGet(`${API.GET_VENDOR_EQUIPMENTS_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data.vendors)) {
+          setVendors(res.data.vendors);
+        } else if (res?.status?.code === 4002) {
+          setVendors([]);
+          return;
+        } else {
+          setVendors([]);
+          showAlert(
+            res?.status?.message || "Failed to fetch vendor items.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        setVendors([]);
+        showAlert(
+          "Error occurred while fetching vendor items. Please try again later.",
+          "error"
+        );
+      });
   };
 
   const filteredVendors = vendors.filter((vendor) =>
@@ -512,6 +579,10 @@ const OperationalManagement: React.FC = () => {
       String(value).toLowerCase().includes(search.toLowerCase())
     )
   );
+
+  useEffect(() => {
+    fetchVendorEquipments();
+  }, [branchId, debouncedSearchQuery]);
 
   return (
     <>
@@ -538,6 +609,13 @@ const OperationalManagement: React.FC = () => {
                 startAdornment: (
                   <InputAdornment position="start">
                     <img src={searchGif} alt="search" className="search-icon" />
+                  </InputAdornment>
+                ),
+                endAdornment: search && (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setSearch("")} size="small">
+                      <CloseIcon />
+                    </IconButton>
                   </InputAdornment>
                 ),
               }}
