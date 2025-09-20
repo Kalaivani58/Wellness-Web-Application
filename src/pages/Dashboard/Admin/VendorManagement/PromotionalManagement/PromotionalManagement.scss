@@ -91,7 +91,7 @@
     .MuiSwitch-thumb {
       background-color: #ffffff;
       box-shadow: none;
-      margin-top: 0.10rem;
+      margin-top: 0.1rem;
       width: 1.2rem;
       height: 1.2rem;
     }
@@ -104,22 +104,20 @@
   }
 }
 
+.promo-footer {
+  @include flexBox($justify-content: flex-end);
+  margin-top: 1rem;
 
-  .promo-footer {
-    @include flexBox($justify-content: flex-end);
-    margin-top: 1rem;
+  .add-btn {
+    background-color: rgb(46, 172, 136);
+    text-transform: none;
+    border-radius: 0.375rem;
 
-    .add-btn {
-      background-color: rgb(46, 172, 136);
-      text-transform: none;
-      border-radius: 0.375rem;
-
-      &:hover {
-        background-color: #00965e;
-      }
+    &:hover {
+      background-color: #00965e;
     }
   }
-
+}
 
 .modal-container {
   position: absolute;
@@ -138,7 +136,7 @@
     height: 30rem;
 
     .modal-header {
-     @include flexBox($justify-content: start, $align-items: start);
+      @include flexBox($justify-content: start, $align-items: start);
       padding-bottom: 1rem;
       position: relative;
 
@@ -218,71 +216,69 @@
         }
       }
 
-    .MuiSwitch-root {
-      width: 2.625rem;
-      height: 1.625rem;
-      padding: 0;
-      display: inline-flex;
-    }
-
-    .MuiSwitch-switchBase {
-      padding: 0.1rem;
-
-      &.Mui-checked {
-        transform: translateX(1rem);
-        color: #ffffff;
-
-        & + .MuiSwitch-track {
-          background-color: #10b981;
-          opacity: 1;
-          border: none;
-        }
+      .MuiSwitch-root {
+        width: 2.625rem;
+        height: 1.625rem;
+        padding: 0;
+        display: inline-flex;
       }
-    }
 
-    .MuiSwitch-thumb {
-      background-color: #ffffff;
-      box-shadow: none;
-      margin-top: 0.10rem;
-      width: 1.2rem;
-      height: 1.2rem;
-    }
+      .MuiSwitch-switchBase {
+        padding: 0.1rem;
 
-    .MuiSwitch-track {
-      background-color: #d1d5db;
-      opacity: 1;
-      border-radius: 1rem;
-    }
-  }
-}
+        &.Mui-checked {
+          transform: translateX(1rem);
+          color: #ffffff;
 
-
-      .modal-footer-pro {
-            @include flexBox($justify-content: flex-end);
-        padding-bottom: 1rem;
-        gap: 1rem;
-        margin-top: auto;
-        margin-right: 1rem;
-
-        .cancel-btn {
-          border-radius: 0.5rem;
-          text-transform: none;
-          border-color: #d1d1d1;
-          color: #555;
-        }
-
-        .save-btn {
-          background-color: #00b074;
-          border-radius: 0.5rem;
-          text-transform: none;
-
-          &:hover {
-            background-color: #00965e;
+          & + .MuiSwitch-track {
+            background-color: #10b981;
+            opacity: 1;
+            border: none;
           }
         }
       }
+
+      .MuiSwitch-thumb {
+        background-color: #ffffff;
+        box-shadow: none;
+        margin-top: 0.1rem;
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+
+      .MuiSwitch-track {
+        background-color: #d1d5db;
+        opacity: 1;
+        border-radius: 1rem;
+      }
     }
-  
+  }
+
+  .modal-footer-pro {
+    @include flexBox($justify-content: flex-end);
+    padding-bottom: 1rem;
+    gap: 1rem;
+    margin-top: auto;
+    margin-right: 1rem;
+
+    .cancel-btn {
+      border-radius: 0.5rem;
+      text-transform: none;
+      border-color: #d1d1d1;
+      color: #555;
+    }
+
+    .save-btn {
+      background-color: #00b074;
+      border-radius: 0.5rem;
+      text-transform: none;
+
+      &:hover {
+        background-color: #00965e;
+      }
+    }
+  }
+}
 
 .contact-info-field {
   input::-webkit-outer-spin-button,
@@ -290,8 +286,8 @@
     -webkit-appearance: none;
     margin: 0;
   }
-
 }
+
 .modal-container-del-pro {
   position: absolute;
   top: 50%;
@@ -308,7 +304,7 @@
     padding: 1rem 1.5rem 1.5rem 1.5rem;
 
     .modal-header-del-pro {
-        @include flexBox($justify-content: space-between, $align-items: center);
+      @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 1rem;
 
       .modal-title-del-pro {
@@ -324,10 +320,10 @@
     }
 
     .modal-footer-del-pro {
-            @include flexBox($justify-content: flex-end);
+      @include flexBox($justify-content: flex-end);
       gap: 0.75rem;
       margin-top: 1.5rem;
-      padding: 0; 
+      padding: 0;
 
       .MuiButton-root {
         text-transform: none;
@@ -347,10 +343,10 @@
       }
 
       .save-btn {
-         box-shadow: none;
-         &:hover {
-           box-shadow: none;
-         }
+        box-shadow: none;
+        &:hover {
+          box-shadow: none;
+        }
       }
     }
   }

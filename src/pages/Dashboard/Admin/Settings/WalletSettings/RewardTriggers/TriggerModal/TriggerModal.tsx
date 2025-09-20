@@ -94,7 +94,7 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal open={open} onClose={onClose} className="trigger-modal">
       <Box className="modal-container">
         <Card className="modal-card">
           <Box className="modal-header">

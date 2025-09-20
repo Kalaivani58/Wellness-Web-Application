@@ -16,9 +16,14 @@ import { AccessTime } from '@mui/icons-material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import dayjs, { Dayjs } from 'dayjs'; // Import dayjs
+import dayjs, { Dayjs } from 'dayjs';
 import './PromotionalIssuedCard.scss';
 import searchGif from "../../../../../../assets/media/gif/search.gif";
+
+
+interface PromotionalIssuedCardProps {
+  branchId: number | null;
+}
 
 const issuedData = [
   {
@@ -53,7 +58,7 @@ const issuedData = [
   },
 ];
 
-const PromotionalIssuedCard: React.FC = () => {
+const PromotionalIssuedCard: React.FC<PromotionalIssuedCardProps> = ({branchId}) => {
 
   const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(dayjs());
 

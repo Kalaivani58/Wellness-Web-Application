@@ -22,139 +22,177 @@ import {
   TextField,
   FormControl,
   FormHelperText,
+  Autocomplete,
 } from "@mui/material";
 import { Edit, Delete, Add } from "@mui/icons-material";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./PromotionalInventoryCard.scss";
+import {
+  apiGet,
+  apiPost,
+  apiDelete,
+  apiPut,
+} from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import { useDebounce } from "use-debounce";
 
 interface InventoryItem {
+  id: number;
   itemName: string;
   sku: string;
   offerType: "Goodie" | "Voucher" | "Coupon" | "";
   image: string | File;
   description: string;
+  vendorId: number | null;
   vendor: string;
-  contactInfo: string;
-  mailId: string;
+  contactInfo?: string;
+  mailId?: string;
   stock: number;
   threshold: number;
-  status: "Active" | "Inactive";
+  status: boolean;
 }
 
-const mockVendorData = [
-  {
-    vendorName: "FitBrand",
-    contactInfo: "9876543210",
-    mailId: "fitbrand@xyz.com",
-  },
-  {
-    vendorName: "VouchSafe",
-    contactInfo: "9876543211",
-    mailId: "ananya@vouchsafe.com",
-  },
-  {
-    vendorName: "GymPromoWorks",
-    contactInfo: "9876543212",
-    mailId: "promos@gpw.com",
-  },
-];
+interface VendorData {
+  id: number;
+  vendorName: string;
+  contactPerson: string;
+  contactInfo: string;
+  mailId: string;
+  suppliedItems: string[];
+  status: boolean;
+}
 
-const initialInventoryData: InventoryItem[] = [
-  {
-    itemName: "Gym Shaker Bottle",
-    sku: "SKU-GYM-SH01",
-    offerType: "Goodie",
-    image: "../../../../../../../src/assets/media/images/shaker.png",
-    description: "Branded Bottle",
-    vendor: "FitBrand",
-    contactInfo: "9876543210",
-    mailId: "fitbrand@xyz.com",
-    stock: 120,
-    threshold: 20,
-    status: "Active",
-  },
-  {
-    itemName: "₹200 Voucher",
-    sku: "SKU-PRT-P02",
-    offerType: "Voucher",
-    image: "../../../../../../../src/assets/media/images/voucher.jpeg",
-    description: "Redeem on class",
-    vendor: "VouchSafe",
-    contactInfo: "9876543211",
-    mailId: "ananya@vouchsafe.com",
-    stock: 80,
-    threshold: 10,
-    status: "Inactive",
-  },
-  {
-    itemName: "Gym T-Shirt",
-    sku: "SKU-TSH-L-01",
-    offerType: "Goodie",
-    image: "../../../../../../../src/assets/media/images/goodies.png",
-    description: "XL Dry Fit",
-    vendor: "FitBrand",
-    contactInfo: "9876543210",
-    mailId: "fitbrand@xyz.com",
-    stock: 60,
-    threshold: 15,
-    status: "Active",
-  },
-];
+interface PromotionalInventoryCardProps {
+  branchId: number | null;
+}
 
-const StatusIndicator = ({ status }: { status: string }) => {
-  const statusClass = status.toLowerCase();
-  return (
-    <Box className={`promo-status-indicator ${statusClass}`}>
-      <span className="promo-status-dot" />
-      {status}
-    </Box>
-  );
-};
+// const mockVendorData = [
+//   {
+//     vendorName: "FitBrand",
+//     contactInfo: "9876543210",
+//     mailId: "fitbrand@xyz.com",
+//   },
+//   {
+//     vendorName: "VouchSafe",
+//     contactInfo: "9876543211",
+//     mailId: "ananya@vouchsafe.com",
+//   },
+//   {
+//     vendorName: "GymPromoWorks",
+//     contactInfo: "9876543212",
+//     mailId: "promos@gpw.com",
+//   },
+// ];
+
+// const initialInventoryData: InventoryItem[] = [
+//   {
+//     itemName: "Gym Shaker Bottle",
+//     sku: "SKU-GYM-SH01",
+//     offerType: "Goodie",
+//     image: "../../../../../../../src/assets/media/images/shaker.png",
+//     description: "Branded Bottle",
+//     vendor: "FitBrand",
+//     contactInfo: "9876543210",
+//     mailId: "fitbrand@xyz.com",
+//     stock: 120,
+//     threshold: 20,
+//     status: "Active",
+//   },
+//   {
+//     itemName: "₹200 Voucher",
+//     sku: "SKU-PRT-P02",
+//     offerType: "Voucher",
+//     image: "../../../../../../../src/assets/media/images/voucher.jpeg",
+//     description: "Redeem on class",
+//     vendor: "VouchSafe",
+//     contactInfo: "9876543211",
+//     mailId: "ananya@vouchsafe.com",
+//     stock: 80,
+//     threshold: 10,
+//     status: "Inactive",
+//   },
+//   {
+//     itemName: "Gym T-Shirt",
+//     sku: "SKU-TSH-L-01",
+//     offerType: "Goodie",
+//     image: "../../../../../../../src/assets/media/images/goodies.png",
+//     description: "XL Dry Fit",
+//     vendor: "FitBrand",
+//     contactInfo: "9876543210",
+//     mailId: "fitbrand@xyz.com",
+//     stock: 60,
+//     threshold: 15,
+//     status: "Active",
+//   },
+// ];
 
 const AddInventoryItemModal: React.FC<{
   open: boolean;
   onClose: () => void;
   onSave: (item: InventoryItem) => void;
   itemToEdit: InventoryItem | null;
-}> = ({ open, onClose, onSave, itemToEdit }) => {
-  const initialFormState: InventoryItem = {
+  branchId: number | null;
+}> = ({ open, onClose, onSave, itemToEdit, branchId }) => {
+  const initialFormState: Omit<InventoryItem, "id"> = {
     itemName: "",
     sku: "",
     offerType: "",
     image: "",
     description: "",
+    vendorId: null,
     vendor: "",
     contactInfo: "",
     mailId: "",
     stock: 0,
     threshold: 0,
-    status: "Active",
+    status: true,
   };
 
-  const [formData, setFormData] = useState<InventoryItem>(initialFormState);
+  const [searchVendor, setSearchVendor] = useState("");
+  const [debouncedSearchQuery] = useDebounce(searchVendor, 500);
+  const [formData, setFormData] = useState<
+    Omit<InventoryItem, "id"> | InventoryItem
+  >(initialFormState);
   const [fileName, setFileName] = useState<string>("");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [vendors, setVendors] = useState<VendorData[]>([]);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("success");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    if (severity !== "error") {
+      setIsAlertVisible(true);
+      setAlertMessage(message);
+      setAlertSeverity(severity);
+    }
+  };
 
   useEffect(() => {
-    const vendorDetails = mockVendorData.find(
-      (v) => v.vendorName.toLowerCase() === formData.vendor.toLowerCase()
-    );
+    const vendorDetails = vendors.find((v) => v.id === formData.vendorId);
     if (vendorDetails) {
       setFormData((prev) => ({
         ...prev,
+        vendor: vendorDetails.vendorName,
         contactInfo: vendorDetails.contactInfo,
         mailId: vendorDetails.mailId,
       }));
     } else {
       setFormData((prev) => ({
         ...prev,
+        vendor: "",
         contactInfo: "",
         mailId: "",
       }));
     }
-  }, [formData.vendor]);
+  }, [formData.vendorId]);
 
   useEffect(() => {
     if (itemToEdit) {
@@ -169,6 +207,49 @@ const AddInventoryItemModal: React.FC<{
     }
     setErrors({});
   }, [itemToEdit, open]);
+
+  const fetchVendorItems = () => {
+    if (branchId === null) return;
+
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+    params.append("search", debouncedSearchQuery);
+    // params.append("limit", "10");
+
+    apiGet(`${API.GET_VENDOR_ITEMS_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data.vendors)) {
+          const uniqueVendors = res.data.vendors.filter(
+            (vendor: any, index: number, self: any[]) =>
+              index === self.findIndex((v) => v.id === vendor.id)
+          );
+          console.log("Fetched Vendors:", uniqueVendors);
+          setVendors(uniqueVendors);
+        } else if (res?.status?.code === 4002) {
+          setVendors([]);
+          return;
+        } else {
+          setVendors([]);
+          showAlert(
+            res?.status?.message || "Failed to fetch vendor items.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        setVendors([]);
+        showAlert(
+          "Error occurred while fetching vendor items. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  useEffect(() => {
+    if (open && branchId !== null) {
+      fetchVendorItems();
+    }
+  }, [branchId, debouncedSearchQuery, open]);
 
   const validate = (): boolean => {
     const tempErrors: { [key: string]: string } = {};
@@ -241,250 +322,274 @@ const AddInventoryItemModal: React.FC<{
     }
   };
 
+  const handleStatusChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, status: e.target.checked }));
+  };
+
   const handleSave = () => {
     if (validate()) {
-      onSave(formData);
+      const finalInventoryItem: InventoryItem = {
+        ...initialFormState,
+        ...formData,
+        id: (formData as InventoryItem).id || Date.now(),
+      };
+      onSave(finalInventoryItem);
     }
   };
 
   const isEditMode = itemToEdit !== null;
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      closeAfterTransition
-      slots={{ backdrop: Backdrop }}
-      slotProps={{ backdrop: { timeout: 500 } }}
-    >
-      <Fade in={open}>
-        <Box className="modal-container">
-          <Card className="modal-card">
-            <Box className="modal-header">
-              <Typography variant="h6" className="modal-title">
-                {isEditMode ? "Edit Promotional Item" : "Add Promotional Item"}
-              </Typography>
-              <IconButton onClick={onClose} size="small">
-                <CloseIcon />
-              </IconButton>
-            </Box>
-            <CardContent>
-              <Card className="inner-card">
-                <CardContent>
-                  <Box className="vendor-table-card">
-                    <Table className="vendor-modal-table">
-                      <TableHead>
-                        <TableRow>
-                          <TableCell>Item Name</TableCell>
-                          <TableCell>SKU</TableCell>
-                          <TableCell>Image/Video</TableCell>
-                          <TableCell>Offer Type</TableCell>
-                          <TableCell>Description</TableCell>
-                          <TableCell>Vendor</TableCell>
-                          <TableCell>Contact Info</TableCell>
-                          <TableCell>Mail ID</TableCell>
-                          <TableCell>Stock</TableCell>
-                          <TableCell>Threshold</TableCell>
-                          <TableCell>Status</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        <TableRow>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="itemName"
-                              value={formData.itemName}
-                              onChange={handleChange}
-                              error={!!errors.itemName}
-                              helperText={errors.itemName}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="sku"
-                              value={formData.sku}
-                              onChange={handleChange}
-                              error={!!errors.sku}
-                              helperText={errors.sku}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              className="image-upload-cell-pro-inv"
-                              variant="outlined"
-                              component="label"
-                              size="small"
-                            >
-                              Choose
-                              <input
-                                type="file"
-                                hidden
-                                onChange={handleFileChange}
-                                accept="image/*,video/*"
+    <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
+      <Modal
+        open={open}
+        onClose={onClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{ backdrop: { timeout: 500 } }}
+        className="promotional-inventory-modal"
+      >
+        <Fade in={open}>
+          <Box className="modal-container">
+            <Card className="modal-card">
+              <Box className="modal-header">
+                <Typography variant="h6" className="modal-title">
+                  {isEditMode
+                    ? "Edit Promotional Item"
+                    : "Add Promotional Item"}
+                </Typography>
+                <IconButton onClick={onClose} size="small">
+                  <CloseIcon />
+                </IconButton>
+              </Box>
+              <CardContent>
+                <Card className="inner-card">
+                  <CardContent>
+                    <Box className="vendor-table-card">
+                      <Table className="vendor-modal-table">
+                        <TableHead>
+                          <TableRow>
+                            <TableCell>Item Name</TableCell>
+                            <TableCell>SKU</TableCell>
+                            <TableCell>Image/Video</TableCell>
+                            <TableCell>Offer Type</TableCell>
+                            <TableCell>Description</TableCell>
+                            <TableCell>Vendor</TableCell>
+                            <TableCell>Contact Info</TableCell>
+                            <TableCell>Mail ID</TableCell>
+                            <TableCell>Stock</TableCell>
+                            <TableCell>Threshold</TableCell>
+                            <TableCell>Status</TableCell>
+                          </TableRow>
+                        </TableHead>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="itemName"
+                                value={formData.itemName}
+                                onChange={handleChange}
+                                error={!!errors.itemName}
+                                helperText={errors.itemName}
                               />
-                            </Button>
-                            {fileName && (
-                              <Typography variant="body2">{fileName}</Typography>
-                            )}
-                            {errors.image && (
-                              <Typography
-                                color="error"
-                                variant="caption"
-                                display="block"
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="sku"
+                                value={formData.sku}
+                                onChange={handleChange}
+                                error={!!errors.sku}
+                                helperText={errors.sku}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                className="image-upload-cell-pro-inv"
+                                variant="outlined"
+                                component="label"
+                                size="small"
                               >
-                                {errors.image}
-                              </Typography>
-                            )}
-                          </TableCell>
-                          <TableCell>
-                            <FormControl
-                              fullWidth
-                              size="small"
-                              error={!!errors.offerType}
-                            >
-                              <Select
-                                name="offerType"
-                                value={formData.offerType}
-                                onChange={handleSelectChange}
-                                displayEmpty
-                              >
-                                <MenuItem value="" disabled>
-                                  Select...
-                                </MenuItem>
-                                <MenuItem value="Goodie">Goodie</MenuItem>
-                                <MenuItem value="Voucher">Voucher</MenuItem>
-                                <MenuItem value="Coupon">Coupon</MenuItem>
-                              </Select>
-                              {errors.offerType && (
-                                <FormHelperText>
-                                  {errors.offerType}
-                                </FormHelperText>
+                                Choose
+                                <input
+                                  type="file"
+                                  hidden
+                                  onChange={handleFileChange}
+                                  accept="image/*,video/*"
+                                />
+                              </Button>
+                              {fileName && (
+                                <Typography variant="body2">
+                                  {fileName}
+                                </Typography>
                               )}
-                            </FormControl>
-                          </TableCell>
-                      
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="description"
-                              value={formData.description}
-                              onChange={handleChange}
-                              error={!!errors.description}
-                              helperText={errors.description}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <FormControl
-                              fullWidth
-                              size="small"
-                              error={!!errors.vendor}
-                            >
-                              <Select
-                                name="vendor"
-                                value={formData.vendor}
-                                onChange={handleSelectChange}
-                                displayEmpty
+                              {errors.image && (
+                                <Typography
+                                  color="error"
+                                  variant="caption"
+                                  display="block"
+                                >
+                                  {errors.image}
+                                </Typography>
+                              )}
+                            </TableCell>
+                            <TableCell>
+                              <FormControl
+                                fullWidth
+                                size="small"
+                                error={!!errors.offerType}
                               >
-                                <MenuItem value="" disabled>
-                                  Select...
-                                </MenuItem>
-                                {mockVendorData.map((v) => (
-                                  <MenuItem
-                                    key={v.vendorName}
-                                    value={v.vendorName}
-                                  >
-                                    {v.vendorName}
+                                <Select
+                                  name="offerType"
+                                  value={formData.offerType}
+                                  onChange={(e) =>
+                                    handleSelectChange(
+                                      e as React.ChangeEvent<{
+                                        name?: string;
+                                        value: unknown;
+                                      }>
+                                    )
+                                  }
+                                  displayEmpty
+                                >
+                                  <MenuItem value="" disabled>
+                                    Select...
                                   </MenuItem>
-                                ))}
-                              </Select>
-                              {errors.vendor && (
-                                <FormHelperText>{errors.vendor}</FormHelperText>
-                              )}
-                            </FormControl>
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="contactInfo"
-                              value={formData.contactInfo}
-                              disabled
-                              placeholder="Auto Fill"
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="mailId"
-                              value={formData.mailId}
-                              disabled
-                              placeholder="Auto Fill"
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="stock"
-                              type="number"
-                              value={formData.stock}
-                              onChange={handleChange}
-                              error={!!errors.stock}
-                              helperText={errors.stock}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="threshold"
-                              type="number"
-                              value={formData.threshold}
-                              onChange={handleChange}
-                              error={!!errors.threshold}
-                              helperText={errors.threshold}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <Switch
-                              checked={formData.status === "Active"}
-                              onChange={(e) =>
-                                setFormData((prev) => ({
-                                  ...prev,
-                                  status: e.target.checked
-                                    ? "Active"
-                                    : "Inactive",
-                                }))
-                              }
-                            />
-                          </TableCell>
-                        </TableRow>
-                      </TableBody>
-                    </Table>
+                                  <MenuItem value="Goodie">Goodie</MenuItem>
+                                  <MenuItem value="Voucher">Voucher</MenuItem>
+                                </Select>
+                                {errors.offerType && (
+                                  <FormHelperText>
+                                    {errors.offerType}
+                                  </FormHelperText>
+                                )}
+                              </FormControl>
+                            </TableCell>
+
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="description"
+                                value={formData.description}
+                                onChange={handleChange}
+                                error={!!errors.description}
+                                helperText={errors.description}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <Autocomplete
+                                size="small"
+                                options={vendors}
+                                getOptionLabel={(option) => option.vendorName}
+                                value={
+                                  vendors.find(
+                                    (v) => v.id === formData.vendorId
+                                  ) || null
+                                }
+                                onChange={(_, newValue) => {
+                                  handleSelectChange({
+                                    target: {
+                                      name: "vendorId",
+                                      value: newValue ? newValue.id : "",
+                                    },
+                                  } as React.ChangeEvent<{ name?: string; value: unknown }>);
+                                  setSearchVendor(
+                                    newValue ? newValue.vendorName : ""
+                                  );
+                                }}
+                                renderInput={(params) => (
+                                  <TextField
+                                    {...params}
+                                    placeholder="Select..."
+                                    error={!!errors.vendor}
+                                    helperText={errors.vendor}
+                                  />
+                                )}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="contactInfo"
+                                value={formData.contactInfo}
+                                disabled
+                                placeholder="Auto Fill"
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="mailId"
+                                value={formData.mailId}
+                                disabled
+                                placeholder="Auto Fill"
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="stock"
+                                type="number"
+                                value={formData.stock}
+                                onChange={handleChange}
+                                error={!!errors.stock}
+                                helperText={errors.stock}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="threshold"
+                                type="number"
+                                value={formData.threshold}
+                                onChange={handleChange}
+                                error={!!errors.threshold}
+                                helperText={errors.threshold}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <Switch
+                                checked={formData.status}
+                                onChange={handleStatusChange}
+                                name="status"
+                              />
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </Box>
+                  </CardContent>
+                  <Box className="modal-footer-pro-inv">
+                    <Button
+                      variant="outlined"
+                      onClick={onClose}
+                      className="cancel-btn"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      variant="contained"
+                      endIcon={<CheckCircleIcon />}
+                      className="save-btn"
+                      onClick={handleSave}
+                    >
+                      {isEditMode ? "Update" : "Save"}
+                    </Button>
                   </Box>
-                </CardContent>
-                <Box className="modal-footer-pro-inv">
-                  <Button
-                    variant="outlined"
-                    onClick={onClose}
-                    className="cancel-btn"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    variant="contained"
-                    endIcon={<CheckCircleIcon />}
-                    className="save-btn"
-                    onClick={handleSave}
-                  >
-                    {isEditMode ? "Update" : "Save"}
-                  </Button>
-                </Box>
-              </Card>
-            </CardContent>
-          </Card>
-        </Box>
-      </Fade>
-    </Modal>
+                </Card>
+              </CardContent>
+            </Card>
+          </Box>
+        </Fade>
+      </Modal>
+    </>
   );
 };
 
@@ -512,9 +617,7 @@ const DeleteConfirmationModal: React.FC<{
             </IconButton>
           </Box>
           <CardContent>
-            <Typography>
-              Are you sure you want to delete this item?
-            </Typography>
+            <Typography>Are you sure you want to delete this item?</Typography>
           </CardContent>
           <Box className="modal-footer-del-pro-inv">
             <Button variant="outlined" onClick={onClose} className="cancel-btn">
@@ -535,13 +638,14 @@ const DeleteConfirmationModal: React.FC<{
   </Modal>
 );
 
-const PromotionalInventoryCard: React.FC = () => {
-  const [inventory, setInventory] =
-    useState<InventoryItem[]>(initialInventoryData);
+const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
+  branchId,
+}) => {
+  const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<InventoryItem | null>(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [itemSkuToDelete, setItemSkuToDelete] = useState<string | null>(null);
+  const [itemIdToDelete, setItemIdToDelete] = useState<number | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -570,38 +674,51 @@ const PromotionalInventoryCard: React.FC = () => {
   };
 
   const handleSaveItem = (itemToSave: InventoryItem) => {
-    const exists = inventory.some(
-      (item) => item.sku === itemToSave.sku && itemToSave.sku !== editingItem?.sku
-    );
-    if (exists) {
-      return;
-    }
+    const exists = inventory.some((item) => item.sku === itemToSave.sku);
 
-    if (editingItem) {
-      setInventory(
-        inventory.map((item) =>
-          item.sku === editingItem.sku ? itemToSave : item
-        )
-      );
-      showAlert("Item updated successfully!", "success");
+    if (exists) {
+      // setInventory(
+      //   inventory.map((item) =>
+      //     item.sku === editingItem.sku ? itemToSave : item
+      //   )
+      // );
+      handleUpdateInventoryItem(itemToSave.id, itemToSave);
+
+      // showAlert("Item updated successfully!", "success");
     } else {
-      setInventory([...inventory, itemToSave]);
-      showAlert("Item added successfully!", "success");
+      // setInventory([...inventory, itemToSave]);
+      handleCreateInventoryItem(itemToSave);
+      // showAlert("Item added successfully!", "success");
     }
-    handleCloseModal();
   };
 
-  const handleDeleteItem = (sku: string) => {
-    setItemSkuToDelete(sku);
+  const handleDeleteItem = (id: number) => {
+    setItemIdToDelete(id);
     setDeleteModalOpen(true);
   };
 
   const confirmDelete = () => {
-    if (itemSkuToDelete) {
-      setInventory(inventory.filter((item) => item.sku !== itemSkuToDelete));
-      showAlert("Item deleted successfully!", "success");
+    if (itemIdToDelete !== null) {
+      apiDelete(`${API.DELETE_INVENTORY_ITEM_API}/${itemIdToDelete}`)
+        .then((res) => {
+          if (res?.status?.code === 1000) {
+            // showAlert("Inventory item deleted successfully!", "success");
+            fetchInventoryItems();
+          } else {
+            showAlert(
+              res?.status?.message || "Failed to delete inventory item.",
+              "error"
+            );
+          }
+        })
+        .catch(() => {
+          showAlert(
+            "Error occurred while deleting inventory item. Please try again later.",
+            "error"
+          );
+        });
       setDeleteModalOpen(false);
-      setItemSkuToDelete(null);
+      setItemIdToDelete(null);
     }
   };
 
@@ -625,6 +742,126 @@ const PromotionalInventoryCard: React.FC = () => {
     }
     return null;
   };
+
+  const handleCreateInventoryItem = (itemData: InventoryItem) => {
+    const params = new URLSearchParams();
+    params.append("itemName", itemData.itemName);
+    params.append("sku", itemData.sku);
+    params.append("offerType", itemData.offerType.toLowerCase());
+    params.append("description", itemData.description);
+    params.append("vendorId", itemData.vendorId?.toString() || "");
+    params.append("stock", itemData.stock.toString());
+    params.append("thresholdAlert", itemData.threshold.toString()); 
+    params.append("status", itemData.status ? "true" : "false");
+
+    const formData = new FormData();
+    if (itemData.image instanceof File) {
+      formData.append("file", itemData.image); 
+    }
+
+    apiPost(`${API.CREATE_INVENTORY_ITEM_API}?${params.toString()}`, formData, {
+      "Content-Type": "multipart/form-data",
+    })
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Inventory item created successfully!", "success");
+          handleCloseModal();
+          fetchInventoryItems();
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create inventory item.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while creating inventory item. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const handleUpdateInventoryItem = (
+    itemId: number,
+    itemData: InventoryItem
+  ) => {
+    const formData = new FormData();
+
+    formData.append("itemName", itemData.itemName);
+    formData.append("sku", itemData.sku);
+    formData.append("offerType", itemData.offerType);
+    formData.append("description", itemData.description);
+    formData.append("vendorId", itemData.vendorId?.toString() || "");
+    formData.append("stock", itemData.stock.toString());
+    formData.append("threshold", itemData.threshold.toString());
+    formData.append("status", itemData.status ? "true" : "false");
+
+    if (itemData.image instanceof File) {
+      formData.append("image", itemData.image);
+    } else if (typeof itemData.image === "string" && itemData.image.trim()) {
+      formData.append("image", itemData.image);
+    }
+
+    apiPut(`${API.UPDATE_INVENTORY_ITEM_API}/${itemId}`, formData, {
+      "Content-Type": "multipart/form-data",
+    })
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Inventory item updated successfully!", "success");
+          handleCloseModal();
+          fetchInventoryItems();
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to update inventory item.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while updating inventory item. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const fetchInventoryItems = () => {
+    if (!branchId) {
+      showAlert("Branch ID is required to fetch inventory items.", "error");
+      return;
+    }
+
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+    // params.append("search", search || "");
+
+    apiGet(`${API.GET_INVENTORY_ITEMS_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data.items)) {
+          setInventory(res.data.items);
+        } else {
+          setInventory([]);
+          showAlert(
+            res?.status?.message || "Failed to fetch inventory items.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        setInventory([]);
+        showAlert(
+          "Error occurred while fetching inventory items. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  useEffect(() => {
+    if (branchId !== null) {
+      fetchInventoryItems();
+    }
+  }, [branchId]);
 
   return (
     <>
@@ -660,7 +897,7 @@ const PromotionalInventoryCard: React.FC = () => {
             </TableHead>
             <TableBody>
               {inventory.map((row) => (
-                <TableRow key={row.sku}>
+                <TableRow key={row.id}>
                   <TableCell component="th" scope="row">
                     {row.itemName}
                   </TableCell>
@@ -672,7 +909,7 @@ const PromotionalInventoryCard: React.FC = () => {
                   <TableCell>{row.stock}</TableCell>
                   <TableCell>{row.threshold}</TableCell>
                   <TableCell>
-                    <StatusIndicator status={row.status} />
+                    <Switch checked={row.status} disabled />
                   </TableCell>
                   <TableCell>
                     <IconButton
@@ -683,7 +920,7 @@ const PromotionalInventoryCard: React.FC = () => {
                     </IconButton>
                     <IconButton
                       size="small"
-                      onClick={() => handleDeleteItem(row.sku)}
+                      onClick={() => handleDeleteItem(row.id)}
                     >
                       <Delete fontSize="small" />
                     </IconButton>
@@ -709,6 +946,7 @@ const PromotionalInventoryCard: React.FC = () => {
         onClose={handleCloseModal}
         onSave={handleSaveItem}
         itemToEdit={editingItem}
+        branchId={branchId}
       />
       <DeleteConfirmationModal
         open={deleteModalOpen}
