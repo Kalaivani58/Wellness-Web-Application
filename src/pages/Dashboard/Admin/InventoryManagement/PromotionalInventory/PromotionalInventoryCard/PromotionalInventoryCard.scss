@@ -143,6 +143,7 @@
               padding: 0.5rem;
               white-space: nowrap;
               vertical-align: top;
+              min-width: 8rem;
 
               &:last-child {
                 border-right: none;
@@ -161,6 +162,7 @@
               position: sticky;
               top: 0;
               z-index: 1;
+              font-weight: bold;
 
               &:nth-child(even) {
                 background-color: #f7f8fa;

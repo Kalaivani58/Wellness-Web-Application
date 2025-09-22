@@ -10,9 +10,11 @@ import './Dashboard.scss'
 
 interface DashboardProps {
   branchId: number;
+  isDataChanged: boolean;
+    setIsDataChanged: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ branchId }) => {
+const Dashboard: React.FC<DashboardProps> = ({ branchId,  isDataChanged , setIsDataChanged }) => {
   return (
     <>
     
@@ -23,9 +25,9 @@ const Dashboard: React.FC<DashboardProps> = ({ branchId }) => {
 
       <Box className="dashboard-content">
   
-        <MostIssuedItemsCard />
-        <ItemUsageCard />
-        <StockUsageCard />
+        <MostIssuedItemsCard branchId={branchId} isDataChanged = {isDataChanged} setIsDataChanged={setIsDataChanged}/>
+        <ItemUsageCard branchId={branchId} isDataChanged = {isDataChanged} setIsDataChanged={setIsDataChanged}/>
+        <StockUsageCard branchId={branchId} isDataChanged = {isDataChanged} setIsDataChanged={setIsDataChanged}/>
       </Box>
     </>
   );

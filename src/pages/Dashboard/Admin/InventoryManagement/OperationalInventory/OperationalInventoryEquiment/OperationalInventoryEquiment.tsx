@@ -21,6 +21,7 @@ import {
   MenuItem,
   TextField,
   SelectChangeEvent,
+  Autocomplete,
 } from "@mui/material";
 import { Edit, Delete, Add } from "@mui/icons-material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -29,65 +30,105 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { StaticDatePicker } from "@mui/x-date-pickers/StaticDatePicker";
 import dayjs, { Dayjs } from "dayjs";
+import {
+  getStartOfDayTimestamp,
+  parseAndFormatUTCDateTime,
+} from "../../../../../../utils/TimeUtils";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./OperationalInventoryEquiment.scss";
+import {
+  apiGet,
+  apiDelete,
+  apiPost,
+  apiPut,
+} from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import { useDebounce } from "use-debounce";
+
+interface OperationalInventoryEquimentProps {
+  branchId: number | null;
+  setIsDataChanged: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+interface VendorData {
+  id: number;
+  vendorName: string;
+  contactPerson: string;
+  contactInfo: string;
+  mailId: string;
+  category: string;
+  suppliedEquipment: string[];
+  warrantySupport: boolean;
+  status: boolean;
+}
 
 interface EquipmentItem {
   id: number;
-  name: string;
+  equipmentName: string;
   category: string;
-  image: string | File;
-  vendor: string;
-  purchaseDate: Dayjs | null;
-  warrantyExpiry: Dayjs | null;
-  maintenanceSchedule: Dayjs | null;
+  fileUrl: string | File;
+  vendorId: number | null;
+  vendorName: string;
+  contactInfo?: string;
+  mailId?: string;
+  purchaseDate: Dayjs | null | number;
+  warrantyExpiry: Dayjs | null | number;
+  maintenanceSchedule: Dayjs | null | number;
   area: string;
   stock: number;
-  status: "Active" | "Maintenance" | "Not Found" | "Inactive";
+  status: string;
 }
 
-const initialInventoryData: EquipmentItem[] = [
-  {
-    id: 1,
-    name: "Treadmill Pro",
-    category: "Cardio",
-    image: "../../../../../../../src/assets/media/images/treadmill.jpeg",
-    vendor: "Life Fitness",
-    purchaseDate: dayjs("2025-06-15"),
-    warrantyExpiry: dayjs("2025-09-15"),
-    maintenanceSchedule: dayjs("2026-09-15"),
-    area: "Floor 1",
-    stock: 5,
-    status: "Active",
-  },
-  {
-    id: 2,
-    name: "Dumbbells Set",
-    category: "Weights",
-    image: "../../../../../../../src/assets/media/images/Dumbbells Set.jpeg",
-    vendor: "Rogue",
-    purchaseDate: dayjs("2025-06-15"),
-    warrantyExpiry: dayjs("2025-09-15"),
-    maintenanceSchedule: dayjs("2026-09-15"),
-    area: "Floor 2",
-    stock: 20,
-    status: "Maintenance",
-  },
-  {
-    id: 3,
-    name: "Yoga Mats",
-    category: "Accessories",
-    image: "../../../../../../../src/assets/media/images/Yoga Mats.jpeg",
-    vendor: "Reebok",
-    purchaseDate: dayjs("2025-06-15"),
-    warrantyExpiry: dayjs("2025-09-15"),
-    maintenanceSchedule: dayjs("2026-09-15"),
-    area: "Floor 2",
-    stock: 20,
-    status: "Not Found",
-  },
-];
+const statusMap: Record<string, string> = {
+  Active: "Active",
+  Maintenance: "Maintenance",
+  "Not Found": "NotFound",
+  "Replacement Required": "ReplacementRequired",
+  Decommissioned: "Decommissioned",
+};
+
+// const initialInventoryData: EquipmentItem[] = [
+//   {
+//     id: 1,
+//     name: "Treadmill Pro",
+//     category: "Cardio",
+//     image: "../../../../../../../src/assets/media/images/treadmill.jpeg",
+//     vendor: "Life Fitness",
+//     purchaseDate: dayjs("2025-06-15"),
+//     warrantyExpiry: dayjs("2025-09-15"),
+//     maintenanceSchedule: dayjs("2026-09-15"),
+//     area: "Floor 1",
+//     stock: 5,
+//     status: "Active",
+//   },
+//   {
+//     id: 2,
+//     name: "Dumbbells Set",
+//     category: "Weights",
+//     image: "../../../../../../../src/assets/media/images/Dumbbells Set.jpeg",
+//     vendor: "Rogue",
+//     purchaseDate: dayjs("2025-06-15"),
+//     warrantyExpiry: dayjs("2025-09-15"),
+//     maintenanceSchedule: dayjs("2026-09-15"),
+//     area: "Floor 2",
+//     stock: 20,
+//     status: "Maintenance",
+//   },
+//   {
+//     id: 3,
+//     name: "Yoga Mats",
+//     category: "Accessories",
+//     image: "../../../../../../../src/assets/media/images/Yoga Mats.jpeg",
+//     vendor: "Reebok",
+//     purchaseDate: dayjs("2025-06-15"),
+//     warrantyExpiry: dayjs("2025-09-15"),
+//     maintenanceSchedule: dayjs("2026-09-15"),
+//     area: "Floor 2",
+//     stock: 20,
+//     status: "Not Found",
+//   },
+// ];
 
 const StatusIndicator = ({ status }: { status: string }) => {
   const statusClass = status.toLowerCase().replace(" ", "-");
@@ -104,13 +145,16 @@ const AddEquipmentModal: React.FC<{
   onClose: () => void;
   onSave: (item: EquipmentItem) => void;
   itemToEdit: EquipmentItem | null;
-}> = ({ open, onClose, onSave, itemToEdit }) => {
-  const initialFormState: EquipmentItem = {
-    id: 0,
-    name: "",
+  branchId: number | null;
+}> = ({ open, onClose, onSave, itemToEdit, branchId }) => {
+  const initialFormState: Omit<EquipmentItem, "id"> = {
+    equipmentName: "",
     category: "",
-    image: "",
-    vendor: "",
+    fileUrl: "",
+    vendorId: null,
+    vendorName: "",
+    contactInfo: "",
+    mailId: "",
     purchaseDate: null,
     warrantyExpiry: null,
     maintenanceSchedule: null,
@@ -119,25 +163,63 @@ const AddEquipmentModal: React.FC<{
     status: "Active",
   };
 
-  const [formData, setFormData] = useState<EquipmentItem>(initialFormState);
+  const [formData, setFormData] = useState<
+    Omit<EquipmentItem, "id"> | EquipmentItem
+  >(initialFormState);
   const [fileName, setFileName] = useState<string>("");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [activePicker, setActivePicker] = useState<string | null>(null);
+  const [searchVendor, setSearchVendor] = useState("");
+  const [debouncedSearchQuery] = useDebounce(searchVendor, 500);
+  const [vendors, setVendors] = useState<VendorData[]>([]);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("success");
 
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    if (severity !== "error") {
+      setIsAlertVisible(true);
+      setAlertMessage(message);
+      setAlertSeverity(severity);
+    }
+  };
 
   const categories = ["Cardio", "Weights", "Accessories"];
-  const vendors = ["Life Fitness", "Rogue", "Reebok", "Precor", "Technogym"];
   const areas = ["Floor 1", "Floor 2", "Studio A", "Studio B", "Outdoor Area"];
-  const statuses: EquipmentItem["status"][] = ["Active", "Maintenance", "Not Found", "Inactive"];
+  const statuses = Object.keys(statusMap);
+
+  useEffect(() => {
+    const vendorDetails = vendors.find((v) => v.id === formData.vendorId);
+    if (vendorDetails) {
+      setFormData((prev) => ({
+        ...prev,
+        vendorName: vendorDetails.vendorName,
+        contactInfo: vendorDetails.contactInfo,
+        mailId: vendorDetails.mailId,
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        vendorName: "",
+        contactInfo: "",
+        mailId: "",
+      }));
+    }
+  }, [formData.vendorId]);
 
   useEffect(() => {
     if (itemToEdit) {
       setFormData(itemToEdit);
-      if (itemToEdit.image && typeof itemToEdit.image === "string") {
-        setFileName(itemToEdit.image.split("/").pop() || "image");
-      } else if (itemToEdit.image instanceof File) {
-        setFileName(itemToEdit.image.name);
+      if (itemToEdit.fileUrl && typeof itemToEdit.fileUrl === "string") {
+        setFileName(itemToEdit.fileUrl.split("/").pop() || "image");
+      } else if (itemToEdit.fileUrl instanceof File) {
+        setFileName(itemToEdit.fileUrl.name);
       }
     } else {
       setFormData(initialFormState);
@@ -148,10 +230,11 @@ const AddEquipmentModal: React.FC<{
 
   const validate = (): boolean => {
     const tempErrors: { [key: string]: string } = {};
-    if (!formData.name.trim()) tempErrors.name = "Name is required.";
+    if (!formData.equipmentName.trim())
+      tempErrors.equipmentName = "Name is required.";
     if (!formData.category) tempErrors.category = "Category is required.";
-    if (!formData.image) tempErrors.image = "Image/Video is required.";
-    if (!formData.vendor) tempErrors.vendor = "Vendor is required.";
+    if (!formData.fileUrl) tempErrors.fileUrl = "Image/Video is required.";
+    if (!formData.vendorName) tempErrors.vendorName = "Vendor is required.";
     if (!formData.purchaseDate)
       tempErrors.purchaseDate = "Purchase date is required.";
     if (!formData.warrantyExpiry)
@@ -159,7 +242,8 @@ const AddEquipmentModal: React.FC<{
     if (!formData.maintenanceSchedule)
       tempErrors.maintenanceSchedule = "Maintenance schedule is required.";
     if (!formData.area) tempErrors.area = "Area is required.";
-    if (formData.stock <= 0) tempErrors.stock = "Stock must be a positive number.";
+    if (formData.stock <= 0)
+      tempErrors.stock = "Stock must be a positive number.";
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
@@ -184,14 +268,14 @@ const AddEquipmentModal: React.FC<{
       const isVideo = file.type.startsWith("video/");
       if (isImage || isVideo) {
         setFileName(file.name);
-        setFormData((prev) => ({ ...prev, image: file }));
-        if (errors.image) {
-          setErrors((prev) => ({ ...prev, image: "" }));
+        setFormData((prev) => ({ ...prev, fileUrl: file }));
+        if (errors.fileUrl) {
+          setErrors((prev) => ({ ...prev, fileUrl: "" }));
         }
       } else {
         setErrors((prev) => ({
           ...prev,
-          image: "Only image and video files are supported.",
+          fileUrl: "Only image and video files are supported.",
         }));
       }
     }
@@ -199,7 +283,12 @@ const AddEquipmentModal: React.FC<{
 
   const handleSave = () => {
     if (validate()) {
-      onSave(formData);
+      const finalEquipmentItem: EquipmentItem = {
+        ...initialFormState,
+        ...formData,
+        id: (formData as EquipmentItem).id || Date.now(),
+      };
+      onSave(finalEquipmentItem);
     }
   };
 
@@ -226,14 +315,60 @@ const AddEquipmentModal: React.FC<{
 
   const getPickerValue = () => {
     if (!activePicker) return null;
-    return formData[activePicker as keyof EquipmentItem] as Dayjs | null;
+    return (formData as EquipmentItem)[
+      activePicker as keyof EquipmentItem
+    ] as Dayjs | null;
   };
+
+  const fetchVendorEquipments = () => {
+    if (branchId === null) return;
+
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+    params.append("search", debouncedSearchQuery);
+    params.append("limit", "10");
+
+    apiGet(`${API.GET_VENDOR_EQUIPMENTS_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data.vendors)) {
+          setVendors(res.data.vendors);
+        } else if (res?.status?.code === 4002) {
+          setVendors([]);
+          return;
+        } else {
+          setVendors([]);
+          showAlert(
+            res?.status?.message || "Failed to fetch vendor items.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        setVendors([]);
+        showAlert(
+          "Error occurred while fetching vendor items. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  useEffect(() => {
+    if (open && branchId !== null) {
+      fetchVendorEquipments();
+    }
+  }, [branchId, debouncedSearchQuery, open]);
 
   const isPickerOpen = Boolean(anchorEl);
   const isEditMode = itemToEdit !== null;
 
   return (
     <>
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Modal
         open={open}
         onClose={onClose}
@@ -259,10 +394,12 @@ const AddEquipmentModal: React.FC<{
                       <Table className="vendor-modal-table-opr-inv">
                         <TableHead>
                           <TableRow>
+                            <TableCell>Vendor</TableCell>
+                            <TableCell>Contact Info</TableCell>
+                            <TableCell>Mail ID</TableCell>
                             <TableCell>Equipment Name</TableCell>
                             <TableCell>Category</TableCell>
                             <TableCell>Image/Video</TableCell>
-                            <TableCell>Vendor</TableCell>
                             <TableCell>Purchase Date</TableCell>
                             <TableCell>Warranty Expiry</TableCell>
                             <TableCell>Maintenance Schedule</TableCell>
@@ -274,16 +411,85 @@ const AddEquipmentModal: React.FC<{
                         <TableBody>
                           <TableRow>
                             <TableCell>
-                              <TextField
+                              <Autocomplete
                                 size="small"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                error={!!errors.name}
-                                helperText={errors.name}
-                                required
+                                options={vendors}
+                                getOptionLabel={(option) => option.vendorName}
+                                value={
+                                  vendors.find(
+                                    (v) => v.id === formData.vendorId
+                                  ) || null
+                                }
+                                onChange={(_, newValue) => {
+                                  handleChange({
+                                    target: {
+                                      name: "vendorId",
+                                      value: newValue ? newValue.id : "",
+                                    },
+                                  } as unknown as React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>);
+
+                                  setSearchVendor(
+                                    newValue ? newValue.vendorName : ""
+                                  );
+                                }}
+                                renderInput={(params) => (
+                                  <TextField
+                                    {...params}
+                                    placeholder="Select..."
+                                    error={!!errors.vendorName}
+                                    helperText={errors.vendorName}
+                                  />
+                                )}
                               />
                             </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="contactInfo"
+                                value={formData.contactInfo}
+                                disabled
+                                placeholder="Auto Fill"
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="mailId"
+                                value={formData.mailId}
+                                disabled
+                                placeholder="Auto Fill"
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <Autocomplete
+                                size="small"
+                                options={
+                                  vendors.find(
+                                    (v) => v.id === formData.vendorId
+                                  )?.suppliedEquipment || []
+                                }
+                                value={formData.equipmentName || null}
+                                onChange={(_, newValue) => {
+                                  handleChange({
+                                    target: {
+                                      name: "equipmentName",
+                                      value: newValue || "",
+                                    },
+                                  } as React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>);
+                                }}
+                                renderInput={(params) => (
+                                  <TextField
+                                    {...params}
+                                    placeholder="Select..."
+                                    error={!!errors.equipmentName}
+                                    helperText={errors.equipmentName}
+                                    required
+                                  />
+                                )}
+                                disabled={!formData.vendorId} 
+                              />
+                            </TableCell>
+
                             <TableCell className="category-cell-opr-inv">
                               <Select
                                 name="category"
@@ -331,48 +537,21 @@ const AddEquipmentModal: React.FC<{
                                 />
                               </Button>
                               {fileName && (
-                                <Typography variant="body2">{fileName}</Typography>
+                                <Typography variant="body2">
+                                  {fileName}
+                                </Typography>
                               )}
-                              {errors.image && (
+                              {errors.fileUrl && (
                                 <Typography
                                   color="error"
                                   variant="caption"
                                   display="block"
                                 >
-                                  {errors.image}
+                                  {errors.fileUrl}
                                 </Typography>
                               )}
                             </TableCell>
-                            <TableCell>
-                              <Select
-                                name="vendor"
-                                value={formData.vendor}
-                                onChange={handleChange}
-                                displayEmpty
-                                fullWidth
-                                size="small"
-                                error={!!errors.vendor}
-                                required
-                              >
-                                <MenuItem value="" disabled>
-                                  Select
-                                </MenuItem>
-                                {vendors.map((vendor) => (
-                                  <MenuItem key={vendor} value={vendor}>
-                                    {vendor}
-                                  </MenuItem>
-                                ))}
-                              </Select>
-                              {errors.vendor && (
-                                <Typography
-                                  color="error"
-                                  variant="caption"
-                                  display="block"
-                                >
-                                  {errors.vendor}
-                                </Typography>
-                              )}
-                            </TableCell>
+
                             <TableCell
                               onClick={(e) =>
                                 handlePickerOpen(e, "purchaseDate")
@@ -381,8 +560,16 @@ const AddEquipmentModal: React.FC<{
                             >
                               <Box className="date-picker-content-opr-inv">
                                 <CalendarTodayIcon fontSize="small" />
-                                {formData.purchaseDate
-                                  ? formData.purchaseDate.format("DD/MM/YYYY")
+                                {isEditMode
+                                  ? formData.purchaseDate
+                                    ? parseAndFormatUTCDateTime(
+                                        Number(formData.purchaseDate)
+                                      ).date
+                                    : "Select Date"
+                                  : formData.purchaseDate
+                                  ? dayjs(formData.purchaseDate).format(
+                                      "DD/MM/YYYY"
+                                    )
                                   : "Select Date"}
                               </Box>
                               {errors.purchaseDate && (
@@ -403,8 +590,14 @@ const AddEquipmentModal: React.FC<{
                             >
                               <Box className="date-picker-content-opr-inv">
                                 <CalendarTodayIcon fontSize="small" />
-                                {formData.warrantyExpiry
-                                  ? formData.warrantyExpiry.format(
+                                {isEditMode
+                                  ? formData.warrantyExpiry
+                                    ? parseAndFormatUTCDateTime(
+                                        Number(formData.warrantyExpiry)
+                                      ).date
+                                    : "Select Date"
+                                  : formData.warrantyExpiry
+                                  ? dayjs(formData.warrantyExpiry).format(
                                       "DD/MM/YYYY"
                                     )
                                   : "Select Date"}
@@ -427,12 +620,19 @@ const AddEquipmentModal: React.FC<{
                             >
                               <Box className="date-picker-content-opr-inv">
                                 <CalendarTodayIcon fontSize="small" />
-                                {formData.maintenanceSchedule
-                                  ? formData.maintenanceSchedule.format(
+                                {isEditMode
+                                  ? formData.maintenanceSchedule
+                                    ? parseAndFormatUTCDateTime(
+                                        Number(formData.maintenanceSchedule)
+                                      ).date
+                                    : "Select Date"
+                                  : formData.maintenanceSchedule
+                                  ? dayjs(formData.maintenanceSchedule).format(
                                       "DD/MM/YYYY"
                                     )
                                   : "Select Date"}
                               </Box>
+
                               {errors.maintenanceSchedule && (
                                 <Typography
                                   color="error"
@@ -544,7 +744,7 @@ const AddEquipmentModal: React.FC<{
             onAccept={handlePickerClose}
             minDate={
               activePicker === "warrantyExpiry"
-                ? formData.purchaseDate || undefined
+                ? dayjs(formData.purchaseDate) || undefined
                 : undefined
             }
           />
@@ -581,11 +781,7 @@ const DeleteConfirmationModal: React.FC<{
             <Typography>Are you sure you want to delete this item?</Typography>
           </CardContent>
           <Box className="modal-footer-del-opr-inv">
-            <Button
-              variant="outlined"
-              onClick={onClose}
-              className="cancel-btn"
-            >
+            <Button variant="outlined" onClick={onClose} className="cancel-btn">
               Cancel
             </Button>
             <Button
@@ -603,14 +799,14 @@ const DeleteConfirmationModal: React.FC<{
   </Modal>
 );
 
-const OperationalInventoryEquiment: React.FC = () => {
-  const [inventory, setInventory] =
-    useState<EquipmentItem[]>(initialInventoryData);
+const OperationalInventoryEquiment: React.FC<
+  OperationalInventoryEquimentProps
+> = ({ branchId, setIsDataChanged }) => {
+  const [inventory, setInventory] = useState<EquipmentItem[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<EquipmentItem | null>(null);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [itemIdToDelete, setItemIdToDelete] = useState<number | null>(null);
-
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -637,18 +833,18 @@ const OperationalInventoryEquiment: React.FC = () => {
   };
 
   const handleSaveItem = (itemToSave: EquipmentItem) => {
-    if (editingItem) {
-      setInventory(
-        inventory.map((item) =>
-          item.id === editingItem.id ? itemToSave : item
-        )
-      );
-      showAlert("Equipment updated successfully!", "success");
+    const exists = inventory.some(
+      (item) =>
+        item.equipmentName.toLowerCase() ===
+        itemToSave.equipmentName.toLowerCase()
+    );
+    if (exists) {
+      handleUpdateInventoryEquipment(itemToSave.id, itemToSave);
+      // showAlert("Equipment updated successfully!", "success");
     } else {
-      setInventory([...inventory, { ...itemToSave, id: Date.now() }]);
-      showAlert("Equipment added successfully!", "success");
+      handleCreateInventoryEquipment(itemToSave);
+      // showAlert("Equipment added successfully!", "success");
     }
-    handleCloseModal();
   };
 
   const handleDeleteItem = (id: number) => {
@@ -658,27 +854,235 @@ const OperationalInventoryEquiment: React.FC = () => {
 
   const confirmDelete = () => {
     if (itemIdToDelete !== null) {
-      setInventory(inventory.filter((item) => item.id !== itemIdToDelete));
-      showAlert("Equipment deleted successfully!", "success");
+      apiDelete(`${API.DELETE_INVENTORY_EQUIPMENT_API}/${itemIdToDelete}`)
+        .then((res) => {
+          if (res?.status?.code === 1000) {
+            // showAlert("Inventory item deleted successfully!", "success");
+            fetchInventoryEquipments();
+            setIsDataChanged(true);
+          } else {
+            showAlert(
+              res?.status?.message || "Failed to delete inventory item.",
+              "error"
+            );
+          }
+        })
+        .catch(() => {
+          showAlert(
+            "Error occurred while deleting inventory item. Please try again later.",
+            "error"
+          );
+        });
       setDeleteModalOpen(false);
       setItemIdToDelete(null);
     }
   };
 
+  const handleCreateInventoryEquipment = (equipmentData: EquipmentItem) => {
+    const params = new URLSearchParams();
+    params.append("vendorId", equipmentData.vendorId?.toString() || "0");
+    params.append(
+      "maintenanceSchedule",
+      equipmentData.maintenanceSchedule
+        ? getStartOfDayTimestamp(
+            dayjs(equipmentData.maintenanceSchedule)
+          ).toString()
+        : "0"
+    );
+    params.append("area", equipmentData.area || "");
+    params.append(
+      "purchaseDate",
+      equipmentData.purchaseDate
+        ? getStartOfDayTimestamp(dayjs(equipmentData.purchaseDate)).toString()
+        : "0"
+    );
+    params.append(
+      "warrantyExpiry",
+      equipmentData.warrantyExpiry
+        ? getStartOfDayTimestamp(dayjs(equipmentData.warrantyExpiry)).toString()
+        : "0"
+    );
+    params.append(
+      "status",
+      equipmentData.status ? statusMap[equipmentData.status] : "Active"
+    );
+
+    params.append("stock", equipmentData.stock?.toString() || "0");
+    params.append("equipmentName", equipmentData.equipmentName || "");
+    params.append("branchId", branchId?.toString() || "0");
+    params.append("category", equipmentData.category || "");
+
+    // File goes in FormData
+    const formData = new FormData();
+    if (equipmentData.fileUrl instanceof File) {
+      formData.append("file", equipmentData.fileUrl);
+    } else if (
+      typeof equipmentData.fileUrl === "string" &&
+      equipmentData.fileUrl.trim()
+    ) {
+      formData.append("file", equipmentData.fileUrl);
+    }
+
+    apiPost(
+      `${API.CREATE_INVENTORY_EQUIPMENT_API}?${params.toString()}`,
+      formData,
+      {
+        "Content-Type": "multipart/form-data",
+      }
+    )
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          handleCloseModal();
+          fetchInventoryEquipments();
+          setIsDataChanged(true);
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create equipment.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while creating equipment. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  const handleUpdateInventoryEquipment = (
+    equipment_Id: number,
+    equipmentData: EquipmentItem
+  ) => {
+    const params = new URLSearchParams();
+    params.append("vendorId", equipmentData.vendorId?.toString() || "0");
+    params.append(
+      "maintenanceSchedule",
+      equipmentData.maintenanceSchedule
+        ? getStartOfDayTimestamp(
+            dayjs(equipmentData.maintenanceSchedule)
+          ).toString()
+        : "0"
+    );
+    params.append("area", equipmentData.area || "");
+    params.append(
+      "purchaseDate",
+      equipmentData.purchaseDate
+        ? getStartOfDayTimestamp(dayjs(equipmentData.purchaseDate)).toString()
+        : "0"
+    );
+    params.append(
+      "warrantyExpiry",
+      equipmentData.warrantyExpiry
+        ? getStartOfDayTimestamp(dayjs(equipmentData.warrantyExpiry)).toString()
+        : "0"
+    );
+    params.append(
+      "status",
+      equipmentData.status ? statusMap[equipmentData.status] : "Active"
+    );
+
+    params.append("stock", equipmentData.stock?.toString() || "0");
+    params.append("equipmentName", equipmentData.equipmentName || "");
+    params.append("branchId", branchId?.toString() || "0");
+    params.append("category", equipmentData.category || "");
+    params.append("equipment_Id", equipment_Id?.toString() || "0");
+
+    const formData = new FormData();
+    if (equipmentData.fileUrl instanceof File) {
+      formData.append("file", equipmentData.fileUrl);
+    }
+
+    apiPut(
+      `${
+        API.UPDATE_INVENTORY_EQUIPMENT_API
+      }/${equipment_Id}?${params.toString()}`,
+      formData,
+      {
+        "Content-Type": "multipart/form-data",
+      }
+    )
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          handleCloseModal();
+          fetchInventoryEquipments();
+          setIsDataChanged(true);
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create equipment.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert(
+          "Error occurred while creating equipment. Please try again later.",
+          "error"
+        );
+      });
+  };
+
   const renderMedia = (item: EquipmentItem) => {
-    if (typeof item.image === "string") {
-      return <img src={item.image} alt={item.name} className="item-image" />;
-    } else if (item.image instanceof File) {
-      const isVideo = item.image.type.startsWith("video/");
-      const url = URL.createObjectURL(item.image);
+    if (typeof item.fileUrl === "string") {
+      return (
+        <img
+          src={item.fileUrl}
+          alt={item.equipmentName}
+          className="item-image"
+        />
+      );
+    } else if (item.fileUrl instanceof File) {
+      const isVideo = item.fileUrl.type.startsWith("video/");
+      const url = URL.createObjectURL(item.fileUrl);
       return isVideo ? (
         <video src={url} className="item-image" controls />
       ) : (
-        <img src={url} alt={item.name} className="item-image" />
+        <img src={url} alt={item.equipmentName} className="item-image" />
       );
     }
     return null;
   };
+
+  const fetchInventoryEquipments = () => {
+    if (branchId === null) return;
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+
+    apiGet(`${API.GET_INVENTORY_EQUIPMENTS_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          setInventory(
+            (res.data.items as EquipmentItem[]).map((item) => ({
+              ...item,
+              status:
+                Object.keys(statusMap).find(
+                  (label) =>
+                    statusMap[label].toLowerCase() === item.status.toLowerCase()
+                ) || item.status,
+            }))
+          );
+        } else {
+          setInventory([]);
+          showAlert(
+            res?.status?.message || "Failed to fetch inventory equipments.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        setInventory([]);
+        showAlert(
+          "Error occurred while fetching inventory equipments. Please try again later.",
+          "error"
+        );
+      });
+  };
+
+  useEffect(() => {
+    if (branchId !== null) {
+      fetchInventoryEquipments();
+    }
+  }, [branchId]);
 
   return (
     <>
@@ -712,18 +1116,21 @@ const OperationalInventoryEquiment: React.FC = () => {
             <TableBody>
               {inventory.map((row) => (
                 <TableRow key={row.id}>
-                  <TableCell>{row.name}</TableCell>
+                  <TableCell>{row.equipmentName}</TableCell>
                   <TableCell>{row.category}</TableCell>
                   <TableCell>{renderMedia(row)}</TableCell>
-                  <TableCell>{row.vendor}</TableCell>
+                  <TableCell>{row.vendorName}</TableCell>
                   <TableCell>
-                    {row.purchaseDate?.format("DD/MM/YYYY")}
+                    {parseAndFormatUTCDateTime(Number(row.purchaseDate)).date}
                   </TableCell>
                   <TableCell>
-                    {row.warrantyExpiry?.format("DD/MM/YYYY")}
+                    {parseAndFormatUTCDateTime(Number(row.warrantyExpiry)).date}
                   </TableCell>
                   <TableCell>
-                    {row.maintenanceSchedule?.format("DD/MM/YYYY")}
+                    {
+                      parseAndFormatUTCDateTime(Number(row.maintenanceSchedule))
+                        .date
+                    }
                   </TableCell>
                   <TableCell>{row.area}</TableCell>
                   <TableCell>{row.stock}</TableCell>
@@ -765,6 +1172,7 @@ const OperationalInventoryEquiment: React.FC = () => {
         onClose={handleCloseModal}
         onSave={handleSaveItem}
         itemToEdit={editingItem}
+        branchId={branchId}
       />
       <DeleteConfirmationModal
         open={deleteModalOpen}

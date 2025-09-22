@@ -43,14 +43,14 @@ interface InventoryItem {
   itemName: string;
   sku: string;
   offerType: "Goodie" | "Voucher" | "Coupon" | "";
-  image: string | File;
+  fileUrl: string | File;
   description: string;
   vendorId: number | null;
-  vendor: string;
+  vendorName: string;
   contactInfo?: string;
   mailId?: string;
   stock: number;
-  threshold: number;
+  thresholdAlert: number;
   status: boolean;
 }
 
@@ -66,6 +66,7 @@ interface VendorData {
 
 interface PromotionalInventoryCardProps {
   branchId: number | null;
+  setIsDataChanged: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 // const mockVendorData = [
@@ -139,14 +140,14 @@ const AddInventoryItemModal: React.FC<{
     itemName: "",
     sku: "",
     offerType: "",
-    image: "",
+    fileUrl: "",
     description: "",
     vendorId: null,
-    vendor: "",
+    vendorName: "",
     contactInfo: "",
     mailId: "",
     stock: 0,
-    threshold: 0,
+    thresholdAlert: 0,
     status: true,
   };
 
@@ -180,14 +181,14 @@ const AddInventoryItemModal: React.FC<{
     if (vendorDetails) {
       setFormData((prev) => ({
         ...prev,
-        vendor: vendorDetails.vendorName,
+        vendorName: vendorDetails.vendorName,
         contactInfo: vendorDetails.contactInfo,
         mailId: vendorDetails.mailId,
       }));
     } else {
       setFormData((prev) => ({
         ...prev,
-        vendor: "",
+        vendorName: "",
         contactInfo: "",
         mailId: "",
       }));
@@ -195,10 +196,11 @@ const AddInventoryItemModal: React.FC<{
   }, [formData.vendorId]);
 
   useEffect(() => {
+    console.log("Item to Edit:", itemToEdit);
     if (itemToEdit) {
       setFormData(itemToEdit);
-      if (itemToEdit.image && typeof itemToEdit.image === "string") {
-        const imageName = itemToEdit.image.split("/").pop() || "image";
+      if (itemToEdit.fileUrl && typeof itemToEdit.fileUrl === "string") {
+        const imageName = itemToEdit.fileUrl.split("/").pop() || "image";
         setFileName(imageName);
       }
     } else {
@@ -256,14 +258,14 @@ const AddInventoryItemModal: React.FC<{
     if (!formData.itemName.trim())
       tempErrors.itemName = "Item name is required.";
     if (!formData.sku.trim()) tempErrors.sku = "SKU is required.";
-    if (!formData.image) tempErrors.image = "Image/Video is required.";
+    if (!formData.fileUrl) tempErrors.fileUrl = "Image/Video is required.";
     if (!formData.offerType) tempErrors.offerType = "Offer type is required.";
     if (!formData.description.trim())
       tempErrors.description = "Description is required.";
-    if (!formData.vendor) tempErrors.vendor = "Vendor is required.";
+    if (!formData.vendorName) tempErrors.vendorName = "Vendor is required.";
     if (formData.stock <= 0) tempErrors.stock = "Stock must be positive.";
-    if (formData.threshold <= 0)
-      tempErrors.threshold = "Threshold must be positive.";
+    if (formData.thresholdAlert <= 0)
+      tempErrors.thresholdAlert = "Threshold must be positive.";
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
@@ -309,14 +311,14 @@ const AddInventoryItemModal: React.FC<{
       const isVideo = file.type.startsWith("video/");
       if (isImage || isVideo) {
         setFileName(file.name);
-        setFormData((prev) => ({ ...prev, image: file }));
-        if (errors.image) {
-          setErrors((prev) => ({ ...prev, image: "" }));
+        setFormData((prev) => ({ ...prev, fileUrl: file }));
+        if (errors.fileUrl) {
+          setErrors((prev) => ({ ...prev, fileUrl: "" }));
         }
       } else {
         setErrors((prev) => ({
           ...prev,
-          image: "Only image and video files are supported.",
+          fileUrl: "Only image and video files are supported.",
         }));
       }
     }
@@ -375,14 +377,14 @@ const AddInventoryItemModal: React.FC<{
                       <Table className="vendor-modal-table">
                         <TableHead>
                           <TableRow>
+                            <TableCell>Vendor</TableCell>
+                            <TableCell>Contact Info</TableCell>
+                            <TableCell>Mail ID</TableCell>
                             <TableCell>Item Name</TableCell>
                             <TableCell>SKU</TableCell>
                             <TableCell>Image/Video</TableCell>
                             <TableCell>Offer Type</TableCell>
                             <TableCell>Description</TableCell>
-                            <TableCell>Vendor</TableCell>
-                            <TableCell>Contact Info</TableCell>
-                            <TableCell>Mail ID</TableCell>
                             <TableCell>Stock</TableCell>
                             <TableCell>Threshold</TableCell>
                             <TableCell>Status</TableCell>
@@ -391,15 +393,83 @@ const AddInventoryItemModal: React.FC<{
                         <TableBody>
                           <TableRow>
                             <TableCell>
-                              <TextField
+                              <Autocomplete
                                 size="small"
-                                name="itemName"
-                                value={formData.itemName}
-                                onChange={handleChange}
-                                error={!!errors.itemName}
-                                helperText={errors.itemName}
+                                options={vendors}
+                                getOptionLabel={(option) => option.vendorName}
+                                value={
+                                  vendors.find(
+                                    (v) => v.id === formData.vendorId
+                                  ) || null
+                                }
+                                onChange={(_, newValue) => {
+                                  handleSelectChange({
+                                    target: {
+                                      name: "vendorId",
+                                      value: newValue ? newValue.id : "",
+                                    },
+                                  } as React.ChangeEvent<{ name?: string; value: unknown }>);
+                                  setSearchVendor(
+                                    newValue ? newValue.vendorName : ""
+                                  );
+                                }}
+                                renderInput={(params) => (
+                                  <TextField
+                                    {...params}
+                                    placeholder="Select..."
+                                    error={!!errors.vendorName}
+                                    helperText={errors.vendorName}
+                                  />
+                                )}
                               />
                             </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="contactInfo"
+                                value={formData.contactInfo}
+                                disabled
+                                placeholder="Auto Fill"
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="mailId"
+                                value={formData.mailId}
+                                disabled
+                                placeholder="Auto Fill"
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <Autocomplete
+                                size="small"
+                                options={
+                                  vendors.find(
+                                    (v) => v.id === formData.vendorId
+                                  )?.suppliedItems || []
+                                }
+                                value={formData.itemName || null}
+                                onChange={(_, newValue) => {
+                                  handleSelectChange({
+                                    target: {
+                                      name: "itemName",
+                                      value: newValue || "",
+                                    },
+                                  } as React.ChangeEvent<{ name?: string; value: unknown }>);
+                                }}
+                                renderInput={(params) => (
+                                  <TextField
+                                    {...params}
+                                    placeholder="Select..."
+                                    error={!!errors.itemName}
+                                    helperText={errors.itemName}
+                                  />
+                                )}
+                                disabled={!formData.vendorId}
+                              />
+                            </TableCell>
+
                             <TableCell>
                               <TextField
                                 size="small"
@@ -430,13 +500,13 @@ const AddInventoryItemModal: React.FC<{
                                   {fileName}
                                 </Typography>
                               )}
-                              {errors.image && (
+                              {errors.fileUrl && (
                                 <Typography
                                   color="error"
                                   variant="caption"
                                   display="block"
                                 >
-                                  {errors.image}
+                                  {errors.fileUrl}
                                 </Typography>
                               )}
                             </TableCell>
@@ -448,7 +518,9 @@ const AddInventoryItemModal: React.FC<{
                               >
                                 <Select
                                   name="offerType"
-                                  value={formData.offerType}
+                                  value={
+                                    formData.offerType?.toLowerCase() || ""
+                                  }
                                   onChange={(e) =>
                                     handleSelectChange(
                                       e as React.ChangeEvent<{
@@ -462,8 +534,8 @@ const AddInventoryItemModal: React.FC<{
                                   <MenuItem value="" disabled>
                                     Select...
                                   </MenuItem>
-                                  <MenuItem value="Goodie">Goodie</MenuItem>
-                                  <MenuItem value="Voucher">Voucher</MenuItem>
+                                  <MenuItem value="goodie">Goodie</MenuItem>
+                                  <MenuItem value="voucher">Voucher</MenuItem>
                                 </Select>
                                 {errors.offerType && (
                                   <FormHelperText>
@@ -484,55 +556,6 @@ const AddInventoryItemModal: React.FC<{
                               />
                             </TableCell>
                             <TableCell>
-                              <Autocomplete
-                                size="small"
-                                options={vendors}
-                                getOptionLabel={(option) => option.vendorName}
-                                value={
-                                  vendors.find(
-                                    (v) => v.id === formData.vendorId
-                                  ) || null
-                                }
-                                onChange={(_, newValue) => {
-                                  handleSelectChange({
-                                    target: {
-                                      name: "vendorId",
-                                      value: newValue ? newValue.id : "",
-                                    },
-                                  } as React.ChangeEvent<{ name?: string; value: unknown }>);
-                                  setSearchVendor(
-                                    newValue ? newValue.vendorName : ""
-                                  );
-                                }}
-                                renderInput={(params) => (
-                                  <TextField
-                                    {...params}
-                                    placeholder="Select..."
-                                    error={!!errors.vendor}
-                                    helperText={errors.vendor}
-                                  />
-                                )}
-                              />
-                            </TableCell>
-                            <TableCell>
-                              <TextField
-                                size="small"
-                                name="contactInfo"
-                                value={formData.contactInfo}
-                                disabled
-                                placeholder="Auto Fill"
-                              />
-                            </TableCell>
-                            <TableCell>
-                              <TextField
-                                size="small"
-                                name="mailId"
-                                value={formData.mailId}
-                                disabled
-                                placeholder="Auto Fill"
-                              />
-                            </TableCell>
-                            <TableCell>
                               <TextField
                                 size="small"
                                 name="stock"
@@ -546,12 +569,12 @@ const AddInventoryItemModal: React.FC<{
                             <TableCell>
                               <TextField
                                 size="small"
-                                name="threshold"
+                                name="thresholdAlert"
                                 type="number"
-                                value={formData.threshold}
+                                value={formData.thresholdAlert}
                                 onChange={handleChange}
-                                error={!!errors.threshold}
-                                helperText={errors.threshold}
+                                error={!!errors.thresholdAlert}
+                                helperText={errors.thresholdAlert}
                               />
                             </TableCell>
                             <TableCell>
@@ -640,6 +663,7 @@ const DeleteConfirmationModal: React.FC<{
 
 const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
   branchId,
+  setIsDataChanged,
 }) => {
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -704,6 +728,7 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
           if (res?.status?.code === 1000) {
             // showAlert("Inventory item deleted successfully!", "success");
             fetchInventoryItems();
+            setIsDataChanged(true);
           } else {
             showAlert(
               res?.status?.message || "Failed to delete inventory item.",
@@ -723,17 +748,17 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
   };
 
   const renderMedia = (item: InventoryItem) => {
-    if (typeof item.image === "string") {
+    if (typeof item.fileUrl === "string") {
       return (
         <img
-          src={item.image}
+          src={item.fileUrl}
           alt={item.itemName}
           className="promo-item-image"
         />
       );
-    } else if (item.image instanceof File) {
-      const isVideo = item.image.type.startsWith("video/");
-      const url = URL.createObjectURL(item.image);
+    } else if (item.fileUrl instanceof File) {
+      const isVideo = item.fileUrl.type.startsWith("video/");
+      const url = URL.createObjectURL(item.fileUrl);
       return isVideo ? (
         <video src={url} className="promo-item-image" controls />
       ) : (
@@ -750,13 +775,14 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
     params.append("offerType", itemData.offerType.toLowerCase());
     params.append("description", itemData.description);
     params.append("vendorId", itemData.vendorId?.toString() || "");
+    params.append("branchId", branchId?.toString() || "");
     params.append("stock", itemData.stock.toString());
-    params.append("thresholdAlert", itemData.threshold.toString()); 
+    params.append("thresholdAlert", itemData.thresholdAlert.toString());
     params.append("status", itemData.status ? "true" : "false");
 
     const formData = new FormData();
-    if (itemData.image instanceof File) {
-      formData.append("file", itemData.image); 
+    if (itemData.fileUrl instanceof File) {
+      formData.append("file", itemData.fileUrl);
     }
 
     apiPost(`${API.CREATE_INVENTORY_ITEM_API}?${params.toString()}`, formData, {
@@ -764,9 +790,9 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
     })
       .then((res) => {
         if (res?.status?.code === 1000) {
-          showAlert("Inventory item created successfully!", "success");
           handleCloseModal();
           fetchInventoryItems();
+          setIsDataChanged(true);
         } else {
           showAlert(
             res?.status?.message || "Failed to create inventory item.",
@@ -786,31 +812,55 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
     itemId: number,
     itemData: InventoryItem
   ) => {
+    // const formData = new FormData();
+
+    // formData.append("itemName", itemData.itemName);
+    // formData.append("sku", itemData.sku);
+    // formData.append("offerType", itemData.offerType);
+    // formData.append("description", itemData.description);
+    // formData.append("vendorId", itemData.vendorId?.toString() || "");
+    // formData.append("branchId", branchId?.toString() || "");
+    // formData.append("stock", itemData.stock.toString());
+    // formData.append("thresholdAlert", itemData.thresholdAlert.toString());
+    // formData.append("status", itemData.status ? "true" : "false");
+
+    // if (itemData.fileUrl instanceof File) {
+    //   formData.append("fileUrl", itemData.fileUrl);
+    // } else if (
+    //   typeof itemData.fileUrl === "string" &&
+    //   itemData.fileUrl.trim()
+    // ) {
+    //   formData.append("fileUrl", itemData.fileUrl);
+    // }
+
+    const params = new URLSearchParams();
+    params.append("itemName", itemData.itemName);
+    params.append("sku", itemData.sku);
+    params.append("offerType", itemData.offerType.toLowerCase());
+    params.append("description", itemData.description);
+    params.append("vendorId", itemData.vendorId?.toString() || "");
+    params.append("branchId", branchId?.toString() || "");
+    params.append("stock", itemData.stock.toString());
+    params.append("thresholdAlert", itemData.thresholdAlert.toString());
+    params.append("status", itemData.status ? "true" : "false");
+
     const formData = new FormData();
-
-    formData.append("itemName", itemData.itemName);
-    formData.append("sku", itemData.sku);
-    formData.append("offerType", itemData.offerType);
-    formData.append("description", itemData.description);
-    formData.append("vendorId", itemData.vendorId?.toString() || "");
-    formData.append("stock", itemData.stock.toString());
-    formData.append("threshold", itemData.threshold.toString());
-    formData.append("status", itemData.status ? "true" : "false");
-
-    if (itemData.image instanceof File) {
-      formData.append("image", itemData.image);
-    } else if (typeof itemData.image === "string" && itemData.image.trim()) {
-      formData.append("image", itemData.image);
+    if (itemData.fileUrl instanceof File) {
+      formData.append("file", itemData.fileUrl);
     }
 
-    apiPut(`${API.UPDATE_INVENTORY_ITEM_API}/${itemId}`, formData, {
-      "Content-Type": "multipart/form-data",
-    })
+    apiPut(
+      `${API.UPDATE_INVENTORY_ITEM_API}/${itemId}?${params.toString()}`,
+      formData,
+      {
+        "Content-Type": "multipart/form-data",
+      }
+    )
       .then((res) => {
         if (res?.status?.code === 1000) {
-          showAlert("Inventory item updated successfully!", "success");
           handleCloseModal();
           fetchInventoryItems();
+          setIsDataChanged(true);
         } else {
           showAlert(
             res?.status?.message || "Failed to update inventory item.",
@@ -902,15 +952,33 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
                     {row.itemName}
                   </TableCell>
                   <TableCell>{row.sku}</TableCell>
-                  <TableCell>{row.offerType}</TableCell>
+                  <TableCell>
+                    {row.offerType
+                      ? row.offerType.charAt(0).toUpperCase() +
+                        row.offerType.slice(1)
+                      : ""}
+                  </TableCell>
+
                   <TableCell>{renderMedia(row)}</TableCell>
                   <TableCell>{row.description}</TableCell>
-                  <TableCell>{row.vendor}</TableCell>
+                  <TableCell>{row.vendorName}</TableCell>
                   <TableCell>{row.stock}</TableCell>
-                  <TableCell>{row.threshold}</TableCell>
+                  <TableCell>{row.thresholdAlert}</TableCell>
                   <TableCell>
-                    <Switch checked={row.status} disabled />
+                    <Box display="flex" alignItems="center">
+                      <Box
+                        sx={{
+                          width: 10,
+                          height: 10,
+                          borderRadius: "50%",
+                          bgcolor: row.status ? "green" : "red",
+                          mr: 1,
+                        }}
+                      />
+                      <span>{row.status ? "Active" : "Inactive"}</span>
+                    </Box>
                   </TableCell>
+
                   <TableCell>
                     <IconButton
                       size="small"

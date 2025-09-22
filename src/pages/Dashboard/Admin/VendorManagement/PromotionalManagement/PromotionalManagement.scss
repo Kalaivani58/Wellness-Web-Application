@@ -134,6 +134,8 @@
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
     padding: 1rem;
     height: 30rem;
+    display: flex;
+    flex-direction: column;
 
     .modal-header {
       @include flexBox($justify-content: start, $align-items: start);
@@ -162,7 +164,6 @@
       margin-top: 1rem;
       border: 0.063rem solid rgb(116, 116, 116);
       height: 22rem;
-      width: 80rem !important;
       display: flex;
       flex-direction: column;
 
@@ -175,9 +176,10 @@
         border: 0.0625rem solid #e8e8e8;
         margin: 1rem;
         background-color: #ffffff;
+        overflow-x: auto;
 
         .vendor-modal-table {
-          min-width: 50rem;
+          width: 100%;
 
           .vendor-table-header {
             th {

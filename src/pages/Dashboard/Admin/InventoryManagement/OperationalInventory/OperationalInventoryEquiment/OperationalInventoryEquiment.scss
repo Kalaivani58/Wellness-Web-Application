@@ -145,12 +145,10 @@
       padding: 1rem;
       height: 20rem;
 
-        .image-upload-cell-opr-inv {
+      .image-upload-cell-opr-inv {
         height: 2.3rem;
-              
-            
-          }
- 
+      }
+
       .vendor-table-card-opr-inv {
         border: 0.063rem solid #e0e0e0;
         border-radius: 0.6rem;
@@ -168,6 +166,7 @@
             padding: 1rem 0.75rem;
             white-space: nowrap;
             vertical-align: middle;
+            min-width: 8rem;
 
             &:last-child {
               border-right: none;

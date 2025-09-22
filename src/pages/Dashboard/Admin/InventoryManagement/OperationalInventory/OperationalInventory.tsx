@@ -10,11 +10,12 @@ interface OperationalInventoryProps {
 }
 
 const OperationalInventory: React.FC<OperationalInventoryProps> = ({branchId}) => {
+  const [isDataChanged, setIsDataChanged] = React.useState(false);
   return (
     <Box className="operational-inventory-container">
-      <DashboardOperational/>
-      <OperationalInventoryEquiment/>
-      <MaintenanceSchedule/>
+      <DashboardOperational branchId={branchId} isDataChanged = {isDataChanged} setIsDataChanged={setIsDataChanged}/>
+      <OperationalInventoryEquiment branchId={branchId} setIsDataChanged={setIsDataChanged}/>
+      <MaintenanceSchedule branchId={branchId}/>
      
     </Box>
   );
