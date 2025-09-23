@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
+import { Card, CardContent, Typography, Box } from '@mui/material';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import './RedemptionPreferenceChart.scss';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
@@ -21,9 +21,9 @@ const CustomTooltip = ({ active, payload }: any) => {
     if (name === 'background') return null;
 
     return (
-      <Box className="custom-tooltip">
-        <Typography className="tooltip-label">{`${name} : ${value.toLocaleString()}`}</Typography>
-        <Typography className={`tooltip-percentage tooltip-percentage--${name.toLowerCase()}`}>{`${percentage}%`}</Typography>
+      <Box className="red-custom-tooltip">
+        <Typography className="red-tooltip-label">{`${name} : ${value.toLocaleString()}`}</Typography>
+        <Typography className={`red-tooltip-percentage tooltip-percentage--${name.toLowerCase()}`}>{`${percentage}%`}</Typography>
       </Box>
     );
   }
@@ -32,20 +32,20 @@ const CustomTooltip = ({ active, payload }: any) => {
 
 const RedemptionPreferenceChart = () => {
   return (
-    <Card className="redemption-preference-card">
+    <Card className="red--preference-card">
       <CardContent>
-        <Box className="card-header">
-          <Box className="card-title">
-            <Box className="card-icon-wrapper">
-              <img src={DumbbellsGif} alt="Dumbbells Icon" className="redemption-gif-icon" />
+        <Box className="red-card-header">
+          <Box className="red-card-title">
+            <Box className="red-card-icon-wrapper">
+              <img src={DumbbellsGif} alt="Dumbbells Icon" className="red--gif-icon" />
             </Box>
             <Typography variant="h6">Redemption Preference</Typography>
           </Box>
           {/* <IconButton size="small"><MoreVertIcon /></IconButton>         may be used for future */}
         </Box>
         
-        <Box className="chart-area-container">
-          <Box className="donut-chart-wrapper">
+        <Box className="red-chart-area-container">
+          <Box className="red-donut-chart-wrapper">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
@@ -85,16 +85,16 @@ const RedemptionPreferenceChart = () => {
 
               </PieChart>
             </ResponsiveContainer>
-            <Box className="chart-center-text">
-                <Typography className="total-points-value">{totalPoints.toLocaleString()}</Typography>
-                <Typography className="total-points-label">Points</Typography>
+            <Box className="red-chart-center-text">
+                <Typography className="red-total-points-value">{totalPoints.toLocaleString()}</Typography>
+                <Typography className="red-total-points-label">Points</Typography>
             </Box>
           </Box>
 
-          <Box className="legend-container">
+          <Box className="red-legend-container">
             {data.map((entry) => (
-                <Box className="legend-item" key={entry.name}>
-                    <span className={`legend-dot legend-dot--${entry.name.toLowerCase()}`}></span>
+                <Box className="red-legend-item" key={entry.name}>
+                    <span className={`red-legend-dot red-legend-dot--${entry.name.toLowerCase()}`}></span>
                     <Typography>{entry.name}</Typography>
                 </Box>
             ))}

@@ -5,7 +5,6 @@
   border-radius: 1rem;
   box-shadow: 0.125rem 0.125rem rgb(160, 178, 174);
   border: 0.00625rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   margin: auto;
   position: relative;
@@ -46,11 +45,11 @@
   .top-chart-content-area {
     height: 15rem;
     padding: 0;
-      @include flexBox($direction: column);
+    @include flexBox($direction: column);
   }
 
   .chart-layout-container-top-classes {
-     @include flexBox($direction: column);
+    @include flexBox($direction: column);
     flex-grow: 1;
     overflow: hidden;
     padding: 0 0 1rem 0;
@@ -69,10 +68,12 @@
     &::-webkit-scrollbar {
       width: 0.4rem;
     }
+
     &::-webkit-scrollbar-thumb {
       background: #a8a8a8;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
     }
@@ -85,6 +86,7 @@
   .fixed-x-axis-container-top-classes {
     flex-shrink: 0;
     height: 1.875rem;
+
     .recharts-xAxis .recharts-text {
       fill: #6b7280;
       font-size: 0.75rem;
@@ -104,6 +106,7 @@
     margin: 0 0 0.25rem 0;
     color: #374151;
   }
+
   .intro {
     margin: 0;
     font-size: 0.875rem;

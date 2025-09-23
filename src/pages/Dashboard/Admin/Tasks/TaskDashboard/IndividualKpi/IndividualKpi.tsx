@@ -13,9 +13,9 @@ const kpiData = [
   { name: 'John Doe', value: 65, color: '#ffcc00', resolvedTasks: 10, avgTime: '3.5h', rating: 3.8 },
   { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
   { name: 'Alex Ray', value: 40, color: '#ff3b30', resolvedTasks: 5, avgTime: '5h', rating: 3.2 },
-   { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
-    { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
-     { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
+  { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
+  { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
+  { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
 ];
 
 const IndividualKpi: React.FC = () => {
@@ -59,14 +59,14 @@ const IndividualKpi: React.FC = () => {
       <CardContent>
         <Box className="card-header-kpi">
           <Box className="card-title-section-kpi">
-             <Box className="icon-container-action">
+            <Box className="icon-container-action-kpi">
               <img src={todo} alt="midnight icon" className="gif-icon-action" />
             </Box>
-            <Typography variant="h6" component="div" className="card-title-kpi">
+            <Typography variant="h6" className="card-title-kpi">
               Individual KPI
             </Typography>
           </Box>
-           {/* <IconButton size="small"><MoreVertIcon /></IconButton>         may be used for future */}
+          {/* <IconButton size="small"><MoreVertIcon /></IconButton>         may be used for future */}
         </Box>
 
         <Typography color="text.secondary" className="total-tasks-kpi">

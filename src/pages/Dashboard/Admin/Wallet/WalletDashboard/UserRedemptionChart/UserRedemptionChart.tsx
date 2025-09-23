@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
+import { Card, CardContent, Typography, Box } from '@mui/material';
 import {
   BarChart,
   Bar,
@@ -11,7 +11,6 @@ import {
   ReferenceLine,
 } from 'recharts';
 import './UserRedemptionChart.scss';
-// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import RotateGif from '../../../../../../assets/media/gif/rotate.gif';
 
 const chartData = [
@@ -22,10 +21,9 @@ const chartData = [
     { name: 'Arun', points: 1600 },
     { name: 'Vijay', points: 1500 },
     { name: 'Ajith', points: 1200 },
-        { name: 'kamal', points: 2200 },
-            { name: 'surya', points: 4200 },
-                { name: 'vijay', points: 3200 },
-
+    { name: 'kamal', points: 2200 },
+    { name: 'surya', points: 4200 },
+    { name: 'vijay', points: 3200 },
 ].reverse();
 
 
@@ -63,22 +61,24 @@ const UserRedemptionChart = () => {
 
   return (
     <Card className="user-redemption-card">
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-        <Box className="card-header">
-          <Box className="card-title">
-            <Box className="card-icon-wrapper">
+      <CardContent>
+        <Box className="redemption-card-header">
+          <Box className="redemption-card-title">
+            <Box className="redemption-card-icon-wrapper">
               <img src={RotateGif} alt="Rotate Icon" className="rotate-gif-icon" />
             </Box>
             <Typography variant="h6">
               Top Users by Redemption
             </Typography>
           </Box>
-          {/* <IconButton size="small"><MoreVertIcon /></IconButton>         may be used for future */}
         </Box>
 
-        <Box className="chart-layout-container">
-          <Box className="chart-scroll-container">
-            <Box style={{ height: `${calculatedChartHeight}px` }}>
+        <Box className="redemption-chart-layout-container">
+          <Box className="redemption-chart-scroll-container">
+            <Box
+              className="chart-dynamic-height-container"
+              style={{ '--calculated-chart-height': `${calculatedChartHeight}px` }}
+            >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={chartData}
@@ -101,7 +101,7 @@ const UserRedemptionChart = () => {
               </ResponsiveContainer>
             </Box>
           </Box>
-          <Box className="fixed-x-axis-container">
+          <Box className="redemption-fixed-x-axis-container">
             <ResponsiveContainer width="100%" height="100%">
                <BarChart
                     data={chartData}

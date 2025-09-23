@@ -1,25 +1,30 @@
 import React from 'react';
 import { Card, CardHeader, IconButton, Box } from '@mui/material';
-// import { MoreVert } from '@mui/icons-material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, TooltipProps } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import './CostPerParticipantCard.scss';
 import cost from '../../../../../../assets/media/gif/cost.gif';
 
-const data = [
-  { month: 'Jan', cost: 150 },
-  { month: 'Feb', cost: 380 },
-  { month: 'Mar', cost: 280 },
-  { month: 'Apr', cost: 620 },
-  { month: 'May', cost: 210 },
-  { month: 'Jun', cost: 220 },
-  { month: 'Jul', cost: 810 },
-  { month: 'Aug', cost: 380 },
-  { month: 'Sep', cost: 380 },
-  { month: 'Oct', cost: 380 },
-  { month: 'Nov', cost: 380 },
-  { month: 'Dec', cost: 380 }
+const rawData = [
+  { month: 'Jan', totalCost: 75000, attendees: 500 },
+  { month: 'Feb', totalCost: 114000, attendees: 300 },
+  { month: 'Mar', totalCost: 84000, attendees: 300 },
+  { month: 'Apr', totalCost: 124000, attendees: 200 },
+  { month: 'May', totalCost: 84000, attendees: 400 },
+  { month: 'Jun', totalCost: 66000, attendees: 300 },
+  { month: 'Jul', totalCost: 81000, attendees: 100 },
+  { month: 'Aug', totalCost: 76000, attendees: 200 },
+  { month: 'Sep', totalCost: 38000, attendees: 100 },
+  { month: 'Oct', totalCost: 38000, attendees: 100 },
+  { month: 'Nov', totalCost: 38000, attendees: 100 },
+  { month: 'Dec', totalCost: 38000, attendees: 100 }
 ];
+
+const data = rawData.map(item => ({
+  ...item,
+  cost: item.totalCost / item.attendees,
+}));
+
 
 const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
@@ -46,7 +51,6 @@ const CostPerParticipantCard: React.FC = () => {
               <img src={cost} alt="cost icon" className="gif-cost-action" />
             </Box>
         }
-        // action={<IconButton><MoreVert /></IconButton>}
         title="Cost per Participant"
         subheader={
           <span className={isNegative ? 'percentage-down' : 'percentage-up'}>
@@ -55,7 +59,7 @@ const CostPerParticipantCard: React.FC = () => {
         }
       />
       <Box className="chart-layout-container-cpp">
-    
+
         <Box className="y-axis-container-cpp">
           <ResponsiveContainer width="100%" height={270}>
             <LineChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 35 }}>

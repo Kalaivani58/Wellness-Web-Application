@@ -4,7 +4,6 @@ import {
     CardContent,
     Typography,
     Box,
-    IconButton,
     Select,
     MenuItem,
     FormControl,
@@ -116,7 +115,7 @@ const SurveyOverviewCard = () => {
                 <Box className="card-header-sv">
                     <Box className="header-top-sv">
                         <Box className="header-title-sv">
-                          <Box className="icon-container-action">
+                          <Box className="icon-container-action-sv">
               <img src={surveyover} alt="midnight icon" className="gif-icon-action" />
             </Box>
                             <Typography variant="h6" >Survey Overview</Typography>

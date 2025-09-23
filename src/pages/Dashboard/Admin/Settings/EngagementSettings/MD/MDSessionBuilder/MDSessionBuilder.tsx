@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Box,
   TextField,
@@ -13,8 +13,9 @@ import {
   Popover,
   styled,
   Chip,
+  Tooltip, 
 } from '@mui/material';
-import { LocalizationProvider, StaticDatePicker } from '@mui/x-date-pickers';
+import { LocalizationProvider, StaticDatePicker, PickersDay } from '@mui/x-date-pickers'; 
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
@@ -47,15 +48,62 @@ const MDSessionBuilder = () => {
   const [endDate, setEndDate] = useState<Dayjs | null>(null);
   const [startDatePickerAnchor, setStartDatePickerAnchor] = useState<null | HTMLElement>(null);
   const [endDatePickerAnchor, setEndDatePickerAnchor] = useState<null | HTMLElement>(null);
-  
+  const [mdBufferDays, setMdBufferDays] = useState<number>(1); 
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [uploadError, setUploadError] = useState<string>('');
 
-  // MD can select any date - no buffer restrictions
-  const minSelectableDate = useMemo(() => {
-    return dayjs().startOf('day'); // Start from today
+ 
+  useEffect(() => {
+    const handleBufferDaysChange = (event: CustomEvent) => {
+      const newBufferDays = parseInt(event.detail) || 1;
+      setMdBufferDays(newBufferDays);
+    };
+
+    const savedBufferDays = localStorage.getItem('mdBufferDays');
+    if (savedBufferDays) {
+      setMdBufferDays(parseInt(savedBufferDays) || 1);
+    }
+
+    window.addEventListener('bufferDaysChanged', handleBufferDaysChange as EventListener);
+
+    return () => {
+      window.removeEventListener('bufferDaysChanged', handleBufferDaysChange as EventListener);
+    };
   }, []);
+
+
+  const { minSelectableDate, bufferStartDate, bufferEndDate } = useMemo(() => {
+    const today = dayjs().startOf('day');
+    return {
+      minSelectableDate: today.add(mdBufferDays, 'day'),
+      bufferStartDate: today,
+      bufferEndDate: today.add(mdBufferDays - 1, 'day'),
+    };
+  }, [mdBufferDays]);
+  
+
+  const shouldDisableDate = (date: Dayjs) => {
+    return date.isBetween(bufferStartDate, bufferEndDate, null, '[]');
+  };
+
+
+  const renderDay = (date: Dayjs, _selectedDates: Array<Dayjs | null>, pickersDayProps: any) => {
+    const isDisabled = shouldDisableDate(date);
+    
+    if (isDisabled) {
+      return (
+        <Tooltip title="Not available – falls within MD-defined restriction" arrow>
+          <span>
+            <PickersDay {...pickersDayProps} />
+          </span>
+        </Tooltip>
+      );
+    }
+    
+    return <PickersDay {...pickersDayProps} />;
+  };
+
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setUploadError('');
@@ -115,6 +163,8 @@ const MDSessionBuilder = () => {
                   value={startDate}
                   onChange={(newValue) => { setStartDate(newValue); handleCloseStartDatePicker(); }}
                   minDate={minSelectableDate}
+                  shouldDisableDate={shouldDisableDate} 
+                  renderDay={renderDay} 
                 />
               </Popover>
               <Button onClick={handleEndDateClick} className="date-picker-button" disabled={!startDate}>
@@ -125,7 +175,13 @@ const MDSessionBuilder = () => {
                 </Box>
               </Button>
                <Popover open={Boolean(endDatePickerAnchor)} anchorEl={endDatePickerAnchor} onClose={handleCloseEndDatePicker} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
-                <StaticDatePicker value={endDate} onChange={(newValue) => { setEndDate(newValue); handleCloseEndDatePicker(); }} minDate={startDate || minSelectableDate} />
+                <StaticDatePicker 
+                    value={endDate} 
+                    onChange={(newValue) => { setEndDate(newValue); handleCloseEndDatePicker(); }} 
+                    minDate={startDate || minSelectableDate} 
+                    shouldDisableDate={shouldDisableDate}
+                    renderDay={renderDay} 
+                />
               </Popover>
               <TextField label="Session Name"  />
               <TextField label="Session Description"  multiline  />
@@ -163,7 +219,7 @@ const MDSessionBuilder = () => {
                     </Box>
                 )}
                 {uploadError && (
-                  <Typography color="error" variant="caption" sx={{ mt: 1 }}>
+                  <Typography color="error" variant="caption" >
                     {uploadError}
                   </Typography>
                 )}

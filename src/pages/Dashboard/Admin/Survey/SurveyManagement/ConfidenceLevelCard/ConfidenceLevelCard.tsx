@@ -4,7 +4,6 @@ import {
   CardContent,
   Typography,
   Box,
-  IconButton,
   Select,
   MenuItem,
   FormControl,
@@ -39,14 +38,14 @@ const ConfidenceLevelCard = () => {
     <Card className="confidence-level-card">
       <CardContent>
    
-        <Box className="card-header">
-          <Box className="card-title-container">
-            <Box className="card-icon-wrapper">
-             <Box className="icon-container-action">
+        <Box className="confidence-card-header">
+          <Box className="confidence-card-title-container">
+            <Box className="confidence-card-icon-wrapper">
+             <Box className="confidence-icon-container-action">
               <img src={confidence} alt="midnight icon" className="gif-icon-action" />
             </Box>
             </Box>
-            <Typography variant="h6" className='header-title' >
+            <Typography variant="h6" className='confidence-header-title' >
               Confidence Level Distribution
             </Typography>
           </Box>
@@ -55,8 +54,8 @@ const ConfidenceLevelCard = () => {
           </IconButton> */}
         </Box>
 
-        <Box className="card-controls">
-          <FormControl size="small" className="filter-select">
+        <Box className="confidence-card-controls">
+          <FormControl size="small" className="confidence-filter-select">
             <Select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -67,7 +66,7 @@ const ConfidenceLevelCard = () => {
               <MenuItem value="employee">Employee</MenuItem>
             </Select>
           </FormControl>
-          <FormControl size="small" className="filter-select">
+          <FormControl size="small" className="confidence-filter-select">
             <Select
               value={serviceType}
               onChange={(e) => setServiceType(e.target.value)}
@@ -83,7 +82,7 @@ const ConfidenceLevelCard = () => {
           </FormControl>
         </Box>
 
-      <Box className="chart-container">
+      <Box className="confidence-chart-container">
   <ResponsiveContainer width="100%" height={220}>
     <BarChart
       data={chartData}

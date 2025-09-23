@@ -2,7 +2,7 @@
 @use "../../../../../../styles/variables" as *;
 
 
-.booking-chart-card {
+.booking-chart-card-pattern {
   border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
@@ -11,7 +11,7 @@
   margin: auto;
   background-color: #fff;
 
-   .icon-pattern-action {
+   .icon-pattern-action-pattern {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
@@ -23,18 +23,18 @@
     }
   }
 
-  .gif-pattern-action {
+  .gif-pattern-action-pattern {
     width: 80%;
     height: 80%;
     object-fit: contain;
   }
 
-  .card-header-title {
+  .card-header-title-pattern {
     font-size: 1rem;
     font-weight: 600;
   }
 
-  .booking-pattern-icon {
+  .booking-pattern-icon-pattern {
     width: 1.5rem;
     height: 1.5rem;
     stroke: #e53935;
@@ -44,16 +44,16 @@
     fill: none;
   }
 
-  .chart-container {
+  .chart-container-pattern {
       @include flexBox($direction: row);
     height: 20rem; 
 
-    .y-axis-container {
+    .y-axis-container-pattern {
       width: 2.5rem;
      
     }
 
-    .chart-scroll-container {
+    .chart-scroll-container-pattern {
       flex: 1;
       overflow-x: auto;
       overflow-y: hidden;
@@ -72,34 +72,34 @@
     }
   }
 
-  .y-axis-tick {
+  .y-axis-tick-pattern {
     fill: #6b7280;
     font-size: 0.75rem;
     text-anchor: end;
     dominant-baseline: middle;
   }
 
-  .x-axis {
+  .x-axis-pattern {
     font-size: 0.75rem;
     fill: #6b7280;
     height: 20rem;
   }
 }
 
-.booking-custom-tooltip {
+.booking-custom-tooltip-pattern {
   background-color: #fff;
   border: 0.063rem solid #ccc;
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
 
-  .label {
+  .label-pattern {
     font-weight: 600;
     margin: 0 0 0.25rem 0;
     color: #374151;
   }
 
-  .intro {
+  .intro-pattern {
     margin: 0;
     font-size: 0.875rem;
     color: #3B82F6;

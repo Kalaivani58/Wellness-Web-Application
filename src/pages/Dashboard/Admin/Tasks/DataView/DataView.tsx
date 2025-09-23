@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { 
-  Box, 
-  Paper, 
-  TextField, 
+import {
+  Box,
+  Paper,
+  TextField,
   InputAdornment,
   Button,
   Table,
@@ -83,39 +83,39 @@ const DataView: React.FC<TasksDataViewProps> = ({ branchId }) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box className="tasks-data-view-container">
-        <Paper className="card-container" elevation={0}>
-          <Box className="toolbar">
+        <Paper className="taskes-data-card-container" elevation={0}>
+          <Box className="taskes-data-toolbar">
             <TextField
               placeholder="Search"
               size="small"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="search"
+              className="taskes-data-search"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <img src={searchGif} alt="search" className="search-icon" />
+                    <img src={searchGif} alt="search" className="taskes-data-search-icon" />
                   </InputAdornment>
                 ),
               }}
             />
-            <Box className="filters">
-                <DatePicker
-              value={selectedDate}
-              onChange={(newDate) => setSelectedDate(newDate)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Select Date"
-                  placeholder="Select Date"
-                  size="small"
-                  className="filter-select date-picker-input"
+            <Box className="taskes-data-filters">
+              <DatePicker
+                value={selectedDate}
+                onChange={(newDate) => setSelectedDate(newDate)}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Select Date"
+                    placeholder="Select Date"
+                    size="small"
+                    className="taskes-data-filter-select date-picker-input"
 
-                />
-              )}
-            />
+                  />
+                )}
+              />
 
-              <Button className="filter-button" endIcon={<ExpandMore />} onClick={handleServiceTypeClick}>
+              <Button className="taskes-data-filter-button" endIcon={<ExpandMore />} onClick={handleServiceTypeClick}>
                 {selectedServiceType}
               </Button>
               <Menu anchorEl={serviceTypeAnchorEl} open={Boolean(serviceTypeAnchorEl)} onClose={handleMenuClose}>
@@ -124,7 +124,7 @@ const DataView: React.FC<TasksDataViewProps> = ({ branchId }) => {
                 ))}
               </Menu>
 
-              <Button className="filter-button" endIcon={<ExpandMore />} onClick={handleStatusClick}>
+              <Button className="taskes-data-filter-button" endIcon={<ExpandMore />} onClick={handleStatusClick}>
                 {selectedStatus}
               </Button>
               <Menu anchorEl={statusAnchorEl} open={Boolean(statusAnchorEl)} onClose={handleMenuClose}>
@@ -136,7 +136,7 @@ const DataView: React.FC<TasksDataViewProps> = ({ branchId }) => {
           </Box>
 
           <TableContainer>
-            <Table className="table">
+            <Table className="taskes-data-table">
               <TableHead>
                 <TableRow>
                   <TableCell>S.No</TableCell>
@@ -157,8 +157,8 @@ const DataView: React.FC<TasksDataViewProps> = ({ branchId }) => {
                     <TableCell>{task.description}</TableCell>
                     <TableCell>{task.due}</TableCell>
                     <TableCell>
-                      <Box className="status-cell">
-                        <Box className={`status-dot ${getStatusDotClass(task.status)}`} />
+                      <Box className="taskes-data-status-cell">
+                        <Box className={`taskes-data-status-dot ${getStatusDotClass(task.status)}`} />
                         {task.status}
                       </Box>
                     </TableCell>

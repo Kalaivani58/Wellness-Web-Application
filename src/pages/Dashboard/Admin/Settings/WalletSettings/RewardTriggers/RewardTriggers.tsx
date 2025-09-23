@@ -97,22 +97,22 @@ const RewardTriggers = () => {
           onClose={() => setIsAlertVisible(false)}
         />
 
-        <Box className="wrapper-header">
+        <Box className="reward-wrapper-header">
           <Typography variant="h6" component="div">
             Reward Triggers
           </Typography>
         </Box>
 
-        <Card className="table-card">
-          <Box className="table-header">
+        <Card className="reward-table-card">
+          <Box className="reward-table-header">
             {tableHeaders.map(header => (
-              <Typography key={header} className="header-cell">
+              <Typography key={header} className="reward-header-cell">
                 {header}
               </Typography>
             ))}
           </Box>
-          <Box className="table-scroll-container">
-            <table className="triggers-table">
+          <Box className="reward-table-scroll-container">
+            <table className="reward-triggers-table">
               <tbody>
                 {triggers.map((trigger) => (
                   <tr key={trigger.id}>
@@ -146,8 +146,8 @@ const RewardTriggers = () => {
           </Box>
         </Card>
 
-        <Box className="card-footer">
-          <Button className="add-button" startIcon={<AddIcon />} onClick={handleOpenAddModal}>
+        <Box className="reward-card-footer">
+          <Button className="reward-add-button" startIcon={<AddIcon />} onClick={handleOpenAddModal}>
             Add
           </Button>
         </Box>

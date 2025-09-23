@@ -11,14 +11,14 @@
   max-width: 37.5rem;
 
   .survey-card-content-sv {
-    padding: 0 !important;
+    padding: 0 ;
 
     &:last-child {
-      padding-bottom: 0 !important;
+      padding-bottom: 0 ;
     }
   }
 
-  .icon-container-action {
+  .icon-container-action-sv {
     width: 2.188rem;
     height: 2.188rem;
     background-color: #f3f4f6;
@@ -61,7 +61,7 @@
         background-color: #eaf3fe;
         border-radius: 0.375rem;
         padding: 0.25rem;
-        font-size: 1.5rem !important;
+        font-size: 1.5rem ;
       }
     }
 
@@ -108,7 +108,7 @@
           border: 0.0625rem solid #eef2f7;
 
           .stat-icon-sv {
-            font-size: 1.5rem !important;
+            font-size: 1.5rem ;
             color: #4a90e2;
 
             &.received-sv {

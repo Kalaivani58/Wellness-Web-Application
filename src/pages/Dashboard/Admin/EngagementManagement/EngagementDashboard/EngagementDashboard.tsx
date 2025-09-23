@@ -8,9 +8,9 @@ import { Box } from '@mui/material'
 import './EngagementDashboard.scss'
 
 const EngagementDashboard = () => {
-    return (
+  return (
     <Box className="engagement-dashboard-wrapper">
- 
+
       <Box className="engagement-dashboard-row top-row">
         <ParticipationRateCard />
         <FeedbackScoreCard />
@@ -21,7 +21,7 @@ const EngagementDashboard = () => {
         <CostPerParticipantCard />
         <BudgetVarianceChart />
       </Box>
-      
+
     </Box>
   );
 }

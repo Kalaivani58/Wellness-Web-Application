@@ -1,114 +1,151 @@
 @use "../../../../../../../styles/mixins" as *;
 @use "../../../../../../../styles/variables" as *;
 
-.trigger-modal {
-  .modal-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100rem;
-    max-width: 90%;
-    outline: none;
+.tri-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100rem;
+  max-width: 90%;
+  outline: none;
 
-    .modal-card {
-      background-color: #ffffff;
-      border-radius: 1rem;
-      box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+  .tri-modal-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    @include flexBox($direction: column);
+    height: 22rem;
+
+    .tri-modal-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      padding-bottom: 1rem;
+
+      .tri-modal-title {
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+    }
+
+    .tri-modal-card-content {
+      flex-grow: 1;
+    }
+
+    .tri-inner-card {
+      background-color: rgb(232, 244, 240);
+      border-radius: 0.8rem;
       padding: 1.5rem;
+      box-shadow: none;
+      border: 1px solid #e0e0e0;
+      height: 90%;
       @include flexBox($direction: column);
-      height: 22rem;
 
-      .modal-header {
-        @include flexBox($justify-content: space-between, $align-items: center);
-        padding-bottom: 1rem;
+      .tri-vendor-table-card {
+        border-radius: 0.6rem;
+        border: 1px solid #d1d5db;
+        background-color: #ffffff;
+        overflow: hidden;
 
-        .modal-title {
-          font-weight: 600;
-          font-size: 1.25rem;
-        }
-      }
+        .tri-vendor-modal-table {
+          width: 100%;
+          border-collapse: collapse;
 
-      .modal-card-content {
-        flex-grow: 1;
-      }
+          th,
+          td {
+            padding: 0.75rem;
+            text-align: center;
+            border-right: 1px solid #e8e8e8;
 
-      .inner-card {
-        background-color: rgb(232, 244, 240);
-        border-radius: 0.8rem;
-        padding: 1.5rem;
-        box-shadow: none;
-        border: 1px solid #e0e0e0;
-        height: 100%;
-        @include flexBox($direction: column);
-
-        .vendor-table-card {
-          border-radius: 0.6rem;
-          border: 1px solid #d1d5db;
-          background-color: #ffffff;
-          overflow: hidden;
-
-          .vendor-modal-table {
-            width: 100%;
-            border-collapse: collapse;
-
-            th,
-            td {
-              padding: 0.75rem;
-              text-align: center;
-              border-right: 1px solid #e8e8e8;
-
-              &:last-child {
-                border-right: none;
-              }
-            }
-
-            th {
-              font-weight: 600;
-              font-size: 0.875rem;
-              background-color: #f9fafb;
-            }
-
-            td {
-              .MuiOutlinedInput-root {
-                background-color: #ffffff;
-              }
-
-              .MuiSelect-select {
-                padding: 0.5rem 1rem;
-              }
+            &:last-child {
+              border-right: none;
             }
           }
-        }
-      }
 
-      .modal-footer-pro {
-        @include flexBox($align-items: center, $justify-content: flex-end);
-        padding-top: 1rem;
-        gap: 1rem;
+          th {
+            font-weight: 600;
+            font-size: 0.875rem;
+            background-color: #f9fafb;
+          }
 
-        .cancel-btn {
-          border-radius: 0.5rem;
-          text-transform: none;
-          border-color: #d1d1d1;
-          color: #555;
-          margin-top: -8rem;
-          margin-right: 1rem;
-        }
+          td {
+            .MuiOutlinedInput-root {
+              background-color: #ffffff;
+            }
 
-        .save-btn {
-          background-color: #27ab83;
-          border-radius: 0.5rem;
-          text-transform: none;
-          margin-top: -8rem;
-          margin-right: 2rem;
-          color: white;
-
-          &:hover {
-            background-color: #059669;
+            .MuiSelect-select {
+              padding: 0.5rem 1rem;
+            }
           }
         }
       }
     }
+
+    .tri-modal-footer-pro {
+      @include flexBox($align-items: center, $justify-content: flex-end);
+      padding-top: 1rem;
+      gap: 1rem;
+
+
+
+
+      .tri-cancel-btn {
+        border-radius: 0.5rem;
+        text-transform: none;
+        border-color: #d1d1d1;
+        color: #555;
+        margin-top: -8rem;
+        margin-right: 1rem;
+
+      }
+
+      .tri-save-btn {
+        background-color: #27ab83;
+        border-radius: 0.5rem;
+        text-transform: none;
+        margin-top: -8rem;
+        margin-right: 2rem;
+        color: white;
+
+        &:hover {
+          background-color: #059669;
+        }
+      }
+    }
+  }
+  .custom-switch-root {
+    width: 2.625rem;
+    height: 1.625rem;
+    padding: 0;
+    display: inline-flex;
+  }
+
+  .custom-switch-base {
+    padding: 0.1rem;
+
+    &.Mui-checked {
+      transform: translateX(1rem);
+      color: #ffffff;
+
+      &+.custom-switch-track {
+        background-color: #10b981;
+        opacity: 1;
+        border: none;
+      }
+    }
+  }
+
+  .custom-switch-thumb {
+    background-color: #ffffff;
+    box-shadow: none;
+    margin-top: 0.10rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .custom-switch-track {
+    background-color: #d1d5db;
+    opacity: 1;
+    border-radius: 1rem;
   }
 }

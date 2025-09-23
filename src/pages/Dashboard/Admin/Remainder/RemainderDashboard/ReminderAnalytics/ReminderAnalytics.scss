@@ -4,26 +4,26 @@
 .analytics-card-rem-ana {
   border-radius: 0.6rem;
   padding: 0.75rem;
-  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174)!important;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174) !important;
   border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 2rem;
   height: 20rem;
-    overflow-x: auto;
+  overflow-x: auto;
   overflow-y: auto;
 
   .MuiCardContent-root {
-    padding: 0.75rem !important; 
+    padding: 0.75rem ;
   }
 
   .card-header-rem-ana {
     @include flexBox($justify-content: space-between, $align-items: center);
-    margin-bottom: 1rem; 
+    margin-bottom: 1rem;
   }
 
   .card-title-rem-ana {
-  @include flexBox($align-items: center);
+    @include flexBox($align-items: center);
     gap: 0.5rem;
-   
+
 
     .title-icon-container-rem-ana {
       display: inline-flex;
@@ -33,23 +33,25 @@
       color: #4f46e5;
     }
 
-.header-gif-rem-ana {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
-}
+    .header-gif-rem-ana {
+      width: 1.5rem;
+      height: 1.5rem;
+      object-fit: contain;
+    }
 
   }
- .title-text-rem-ana{
-   font-weight: 600;
-   font-size: 1.1rem; 
-   color: #1e293b;
-   margin: 0;
- }
+
+  .title-text-rem-ana {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #1e293b;
+    margin: 0;
+  }
+
   .stats-grid-rem-ana {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem; 
+    gap: 0.75rem;
     margin-top: 3rem;
   }
 
@@ -60,8 +62,8 @@
 
     .stat-content-rem-ana {
       @include flexBox($align-items: center);
-      gap: 0.5rem; 
-      padding: 0.6rem; 
+      gap: 0.5rem;
+      padding: 0.6rem;
     }
 
     .stat-icon-container-rem-ana {
@@ -72,12 +74,12 @@
       color: #f97316;
 
       .MuiSvgIcon-root {
-        font-size: 0.8rem; 
+        font-size: 0.8rem;
       }
     }
 
     .stat-text-rem-ana {
-       @include flexBox($direction: column);
+      @include flexBox($direction: column);
       line-height: 1.2;
     }
 

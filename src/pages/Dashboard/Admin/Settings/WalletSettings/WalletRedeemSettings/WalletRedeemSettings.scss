@@ -1,7 +1,7 @@
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
-.wallet-redeem-settings-wrapper {
+.wr-wallet-redeem-settings-wrapper {
   background-color: #ffffff;
   border-radius: 1rem;
   box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
@@ -15,8 +15,8 @@
     gap: 1.5rem;
   }
 
-  .wrapper-header,
-  .list-section-header {
+  .wr-wrapper-header,
+  .wr-list-section-header {
     .MuiTypography-root {
       font-weight: 600;
       color: #111827;
@@ -24,20 +24,18 @@
     }
   }
 
-  .list-section-header {
+  .wr-list-section-header {
     margin-top: 0.5rem;
   }
 
-  .inner-card {
+  .wr-inner-card {
     border-radius: 0.75rem;
     box-shadow: none;
     border: 1px solid #e5e7eb;
     overflow: visible;
     font-size: 0.8rem;
 
-
-
-    .card-header {
+    .wr-card-header {
       display: grid;
       background-color: #27ab83;
       color: #ffffff;
@@ -48,19 +46,19 @@
       gap: 1rem;
       align-items: center;
 
-      .header-title,
-      .header-cell {
+      .wr-header-title,
+      .wr-header-cell {
         font-weight: 600;
         text-align: center;
       }
 
-      .header-title {
+      .wr-header-title {
         grid-column: 1 / -1;
         text-align: left;
       }
     }
 
-    .card-body {
+    .wr-card-body {
       padding: 1.5rem;
       border: 1px solid #e5e7eb;
       border-top: none;
@@ -68,7 +66,7 @@
       border-bottom-right-radius: 0.75rem;
     }
 
-    .add-item-form {
+    .wr-add-item-form {
       display: grid;
       grid-template-columns: 2fr 1fr 2.5fr 1fr 1fr 1fr;
       gap: 1rem;
@@ -79,14 +77,14 @@
         font-size: 0.8rem;
       }
 
-      .date-picker-container {
+      .wr-date-picker-container {
         display: flex;
         align-items: center;
         gap: 0.5rem;
         width: 100%;
       }
 
-      .date-picker-input {
+      .wr-date-picker-input {
         width: 100%;
 
         .MuiInputBase-input {
@@ -99,11 +97,11 @@
       }
     }
 
-    .card-footer {
+    .wr-card-footer {
       position: relative;
     }
 
-    .add-button {
+    .wr-add-button {
       background-color: #10b981;
       color: #ffffff;
       text-transform: none;
@@ -120,15 +118,15 @@
     }
   }
 
-  .rules-card {
+  .wr-rules-card {
     width: 45%;
 
-    .card-body {
+    .wr-card-body {
       @include flexBox($direction: column);
       gap: 1rem;
     }
 
-    .config-row {
+    .wr-config-row {
       @include flexBox($align-items: center, $justify-content: space-between);
       padding-bottom: 1rem;
 
@@ -137,12 +135,12 @@
       }
     }
 
-    .rules-input {
+    .wr-rules-input {
       width: 4rem;
     }
   }
 
-  .table-container {
+  .wr-table-container {
     box-shadow: none;
     border: 1px solid #e5e7eb;
     border-radius: 0.75rem;
@@ -164,8 +162,8 @@
     }
   }
 
-  .redeem-items-table {
-    .table-header-row {
+  .wr-redeem-items-table {
+    .wr-table-header-row {
       background-color: #27ab83;
 
       .MuiTableCell-root {
@@ -181,7 +179,7 @@
       padding: 0.75rem;
     }
 
-    .cell-content {
+    .wr-cell-content {
       border: 1px solid #e5e7eb;
       border-radius: 0.375rem;
       padding: 0.5rem;
@@ -192,7 +190,7 @@
     }
   }
 
-  .custom-switch {
+  .wr-custom-switch {
     width: 2.625rem;
     height: 1.625rem;
     padding: 0;
@@ -229,8 +227,7 @@
   }
 }
 
-
-.modal-container-del-pro {
+.wr-modal-container-del-pro {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -239,17 +236,17 @@
   max-width: 90%;
   outline: none;
 
-  .modal-card-del-pro {
+  .wr-modal-card-del-pro {
     background-color: #ffffff;
     border-radius: 0.75rem;
     box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
     padding: 1rem 1.5rem 1.5rem 1.5rem;
 
-    .modal-header-del-pro {
+    .wr-modal-header-del-pro {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 1rem;
 
-      .modal-title-del-pro {
+      .wr-modal-title-del-pro {
         font-weight: 600;
         font-size: 1.25rem;
       }
@@ -261,7 +258,7 @@
       color: #333;
     }
 
-    .modal-footer-del-pro {
+    .wr-modal-footer-del-pro {
       @include flexBox($justify-content: flex-end);
       gap: 0.75rem;
       margin-top: 1.5rem;
@@ -274,7 +271,7 @@
         padding: 0.375rem 1.5rem;
       }
 
-      .cancel-btn {
+      .wr-cancel-btn {
         border-color: #cccccc;
         color: #555555;
 
@@ -284,7 +281,7 @@
         }
       }
 
-      .save-btn {
+      .wr-save-btn {
         box-shadow: none;
 
         &:hover {

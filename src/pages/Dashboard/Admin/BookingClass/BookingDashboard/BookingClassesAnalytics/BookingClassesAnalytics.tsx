@@ -105,16 +105,16 @@ const CancellationReasonModal: React.FC<{ open: boolean; handleClose: () => void
   return (
     <Modal open={open} onClose={handleClose}>
       <Box className="cancellation-reason-modal-container">
-        <Card className="modal-card">
-          <Box className="modal-header">
-            <Typography variant="h6" component="h2" className="modal-title">
+        <Card className="modal-card-bookingclass">
+          <Box className="modal-header-bookingclass">
+            <Typography variant="h6" component="h2" className="modal-title-bookingclass">
               Reason
             </Typography>
-            <IconButton onClick={handleClose} className="modal-close-button">
+            <IconButton onClick={handleClose} className="modal-close-button-bookingclass">
               <CloseIcon />
             </IconButton>
           </Box>
-          <Box className="modal-card-content">
+          <Box className="modal-card-content-bookingclass">
             <Card className="reason-table-card">
               <TableContainer>
                 <Table className="reason-modal-table">
@@ -145,7 +145,7 @@ const CancellationReasonModal: React.FC<{ open: boolean; handleClose: () => void
             </Card>
           </Box>
           <Box className="modal-footer-pro">
-            <Button variant="outlined" onClick={handleClose} className="cancel-btn">
+            <Button variant="outlined" onClick={handleClose} className="cancel-btn-bk">
               Cancel
             </Button>
           </Box>

@@ -50,7 +50,7 @@ const PeakHoursChart = () => {
         <Card className="peak-hours-card">
             <CardHeader
                 avatar={<Box className="peak-hours-avatar-container"> <HeaderIcon /> </Box>}
-                title={<Typography variant="h6" component="div" className="peak-hours-title"> Peak Booking Hours </Typography>}
+                title={<Typography variant="h6"  className="peak-hours-title"> Peak Booking Hours </Typography>}
             // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>}  may be used in the future
             />
             <Box className="chart-body-container">

@@ -19,8 +19,8 @@ const chartData = [
 ];
 
 const BookingPatternIcon = () => (
-  <Box className="icon-pattern-action">
-    <img src={pattern} alt="pattern icon" className="gif-pattern-action" />
+  <Box className="icon-pattern-action-pattern">
+    <img src={pattern} alt="pattern icon" className="gif-pattern-action-pattern" />
   </Box>
 );
 
@@ -45,7 +45,7 @@ const CustomYAxisTick = (props: any) => {
   const { x, y, payload } = props;
   return (
     <g transform={`translate(${x},${y})`}>
-      <text className="y-axis-tick">{payload.value}</text>
+      <text className="y-axis-tick-pattern">{payload.value}</text>
     </g>
   );
 };
@@ -53,9 +53,9 @@ const CustomYAxisTick = (props: any) => {
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <Box className="booking-custom-tooltip">
-        <p className="label">{label}</p>
-        <p className="intro">{`Bookings: ${payload[0].value}`}</p>
+      <Box className="booking-custom-tooltip-pattern">
+        <p className="label-pattern">{label}</p>
+        <p className="intro-pattern">{`Bookings: ${payload[0].value}`}</p>
       </Box>
     );
   }
@@ -71,15 +71,15 @@ const BookingPatternChart = () => {
   const chartMargin = { top: 20, right: 20, left: 10, bottom: 10 };
 
   return (
-    <Card className="booking-chart-card">
+    <Card className="booking-chart-card-pattern">
       <CardHeader
         avatar={
-          <Box className="card-header-avatar-container">
+          <Box className="card-header-avatar-containe-patternr">
             <BookingPatternIcon />
           </Box>
         }
         title={
-          <Typography variant="h6" className="card-header-title">
+          <Typography variant="h6" className="card-header-title-pattern">
             Booking pattern
           </Typography>
         }
@@ -89,8 +89,8 @@ const BookingPatternChart = () => {
       //   </IconButton>
       //   may be used in the future}
       />
-      <Box className="chart-container">
-        <Box className="y-axis-container">
+      <Box className="chart-container-pattern">
+        <Box className="y-axis-container-pattern">
           <BarChart
             width={yAxisWidth}
             height={chartHeight}
@@ -108,7 +108,7 @@ const BookingPatternChart = () => {
           </BarChart>
         </Box>
 
-        <Box className="chart-scroll-container">
+        <Box className="chart-scroll-container-pattern">
           <BarChart
             width={scrollableChartWidth}
             height={chartHeight}
@@ -123,7 +123,7 @@ const BookingPatternChart = () => {
               tickLine={false}
               dy={10}
               interval={0}
-              className="x-axis"
+              className="x-axis-pattern"
             />
             <YAxis hide domain={[0, 70]} ticks={[0, 10, 20, 30, 40, 50, 60, 70]} />
             <Tooltip cursor={false} content={<CustomTooltip />} />

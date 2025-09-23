@@ -1,4 +1,4 @@
-@use "../../../../../../../styles/mixins" as *;     
+@use "../../../../../../../styles/mixins" as *;
 @use "../../../../../../../styles/variables" as *;
 
 .md-session-builder-container {
@@ -9,14 +9,14 @@
   border: 0.01rem solid rgb(116, 116, 116);
 
   .builder-title {
-    margin-bottom: 2rem !important;
-    font-weight: 600 !important;
+    margin-bottom: 2rem;
+    font-weight: 600;
     color: #333;
   }
 
   .form-layout-container {
     @include flexBox($justify-content: space-between);
-    gap: 2rem;
+    gap: 4rem;
 
     .form-column {
       flex: 1;
@@ -26,7 +26,7 @@
       .MuiTextField-root,
       .date-picker-button,
       .media-upload-container {
-        margin-bottom: 1.5rem !important;
+        margin-bottom: 1.5rem;
         width: 100%;
       }
 
@@ -108,7 +108,7 @@
           }
 
           .MuiOutlinedInput-notchedOutline {
-            border-color: transparent !important;
+            border-color: transparent;
           }
         }
       }
