@@ -106,6 +106,8 @@ const AppRoutes: React.FC = () => {
                 setUsername
               );
 
+              console.log("user data", { roleId, name, id });
+
               const roleToRoute: { [key: string]: string } = {
                 "finance manager": "/dashboard/finance-dashboard",
                 "center manager": "/dashboard/center-manager-dashboard",

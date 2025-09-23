@@ -113,11 +113,7 @@
 
     .pro-modal-header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1rem;
-      position: relative;
-    }
+      flex-direction: column;
 
     .pro-inner-card {
       background-color: rgb(232, 244, 240);
@@ -151,6 +147,7 @@
               background-color: #f7f8fa;
             }
           }
+        }
 
           .image-upload-cell-pro-inv {
             height: 2.5rem !important;
@@ -168,8 +165,42 @@
           }
         }
       }
+    }
+  }
+  .modal-container-del-pro-inv {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28rem;
+    max-width: 90%;
+    outline: none;
 
-      .modal-footer-pro-inv {
+    .modal-card-del-pro-inv {
+      background-color: #ffffff;
+      border-radius: 0.75rem;
+      box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
+      padding: 1rem 1.5rem 1.5rem 1.5rem;
+
+      .modal-header-del-pro-inv {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+
+        .modal-title-del-pro-inv {
+          font-weight: 600;
+          font-size: 1.25rem;
+        }
+      }
+
+      .MuiCardContent-root {
+        padding: 0.5rem 0;
+        font-size: 1rem;
+        color: #333;
+      }
+
+      .modal-footer-del-pro-inv {
         display: flex;
         justify-content: flex-end;
         padding: 1rem;
@@ -179,17 +210,25 @@
         .cancel-btn {
           border-radius: 0.5rem;
           text-transform: none;
-          border-color: #d1d1d1;
-          color: #555;
+          border-radius: 0.375rem;
+          font-weight: 600;
+          padding: 0.375rem 1.5rem;
+        }
+
+        .cancel-btn {
+          border-color: #cccccc;
+          color: #555555;
+
+          &:hover {
+            background-color: #f5f5f5;
+            border-color: #aaaaaa;
+          }
         }
 
         .save-btn {
-          background-color: #00b074;
-          border-radius: 0.5rem;
-          text-transform: none;
-
+          box-shadow: none;
           &:hover {
-            background-color: #00965e;
+            box-shadow: none;
           }
         }
       }

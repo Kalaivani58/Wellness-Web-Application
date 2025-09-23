@@ -340,7 +340,7 @@ const DeleteConfirmationModal: React.FC<{
             <Button
               variant="contained"
               color="error"
-              className="save-btn-proman"
+              className="save-btn"
               onClick={onConfirm}
             >
               Delete

@@ -1,14 +1,15 @@
 import React from 'react';
 import { Box } from '@mui/material';
-
 import "./OperationalInventory.scss";
-
-
 import DashboardOperational from './DashboardOperational/DashboardOperational';
 import OperationalInventoryEquiment from './OperationalInventoryEquiment/OperationalInventoryEquiment';
 import MaintenanceSchedule from './MaintenanceSchedule/MaintenanceSchedule';
 
-const OperationalInventory: React.FC = () => {
+interface OperationalInventoryProps {
+  branchId: number;
+}
+
+const OperationalInventory: React.FC<OperationalInventoryProps> = ({branchId}) => {
   return (
     <Box className="operational-inventory-container">
       <DashboardOperational/>
