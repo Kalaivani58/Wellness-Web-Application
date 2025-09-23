@@ -1,3 +1,4 @@
+
 @use "../../../../styles/mixins" as *;
 @use "../../../../styles/variables" as *;
 
@@ -7,7 +8,7 @@
   min-height: 100vh;
 
   .header {
-    @include flexBox($align-items: center, $justify-content: space-between);
+     @include flexBox($align-items: center, $justify-content: space-between);
     margin-bottom: 1.5rem;
 
     .header-left {
@@ -22,7 +23,7 @@
       margin: 0;
     }
 
-    .today-date {
+   .today-date {
       color: #666;
       font-size: 1rem;
       font-weight: bold;

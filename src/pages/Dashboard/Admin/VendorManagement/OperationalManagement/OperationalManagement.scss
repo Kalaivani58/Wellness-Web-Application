@@ -24,7 +24,7 @@
     .operational-search-bar {
       width: 15rem;
 
-      .search-icon-opr {
+      .search-icon {
         width: 1.875rem;
         height: 1.875rem;
       }
@@ -86,7 +86,7 @@
         transform: translateX(1rem);
         color: #ffffff;
 
-        &+.MuiSwitch-track {
+        & + .MuiSwitch-track {
           background-color: #10b981;
           opacity: 1;
           border: none;
@@ -97,7 +97,7 @@
     .MuiSwitch-thumb {
       background-color: #ffffff;
       box-shadow: none;
-      margin-top: 0.10rem;
+      margin-top: 0.1rem;
       width: 1.2rem;
       height: 1.2rem;
     }
@@ -113,7 +113,7 @@
     @include flexBox($justify-content: flex-end);
     margin-top: 1rem;
 
-    .add-btn-opr {
+    .add-btn {
       background-color: #00b074;
       text-transform: none;
       border-radius: 0.375rem;
@@ -130,15 +130,18 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 80rem;
-  max-width: 90%;
+  width: 62.5rem;
+  max-width: 100%;
   outline: none;
 
-  .modal-card-opr {
+  .modal-card {
     background-color: #ffffff;
     border-radius: 1rem;
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
     padding: 1rem;
+    height: 30rem;
+    display: flex;
+    flex-direction: column;
 
     .modal-header-opr {
       display: flex;
@@ -151,7 +154,7 @@
         font-weight: 600;
       }
 
-      .close-btn-opr {
+      .close-btn {
         position: absolute;
         top: 1rem;
         right: 1rem;
@@ -167,8 +170,9 @@
       margin-top: 1rem;
       border: 0.063rem solid rgb(116, 116, 116);
       padding-bottom: 1rem;
-      width: 76rem;
-      height: 25rem;
+      height: 22rem;
+      display: flex;
+      flex-direction: column;
 
       .MuiSwitch-root {
         width: 2.625rem;
@@ -184,7 +188,7 @@
           transform: translateX(1rem);
           color: #ffffff;
 
-          &+.MuiSwitch-track {
+          & + .MuiSwitch-track {
             background-color: #10b981;
             opacity: 1;
             border: none;
@@ -195,7 +199,7 @@
       .MuiSwitch-thumb {
         background-color: #ffffff;
         box-shadow: none;
-        margin-top: 0.10rem;
+        margin-top: 0.1rem;
         width: 1.2rem;
         height: 1.2rem;
       }
@@ -266,14 +270,14 @@
       gap: 1rem;
       margin-top: 7.5rem;
 
-      .cancel-btn-opr {
+      .cancel-btn {
         border-radius: 0.5rem;
         text-transform: none;
         border-color: #d1d1d1;
         color: #555;
       }
 
-      .save-btn-opr {
+      .save-btn {
         background-color: #00b074;
         border-radius: 0.5rem;
         text-transform: none;
@@ -294,7 +298,7 @@
   }
 }
 
-.modal-container-del-opr {
+.modal-container-del {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -303,19 +307,19 @@
   max-width: 90%;
   outline: none;
 
-  .modal-card-del-opr {
+  .modal-card-del {
     background-color: #ffffff;
     border-radius: 0.75rem;
     box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
     padding: 1rem 1.5rem 1.5rem 1.5rem;
 
-    .modal-header-del-opr {
+    .modal-header-del {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
 
-      .modal-title-del-opr {
+      .modal-title-del {
         font-weight: 600;
         font-size: 1.25rem;
       }
@@ -327,7 +331,7 @@
       color: #333;
     }
 
-    .modal-footer-del-opr {
+    .modal-footer-del {
       display: flex;
       justify-content: flex-end;
       gap: 0.75rem;
@@ -341,7 +345,7 @@
         padding: 0.375rem 1.5rem;
       }
 
-      .cancel-btn-opr {
+      .cancel-btn {
         border-color: #cccccc;
         color: #555555;
 
@@ -351,7 +355,7 @@
         }
       }
 
-      .save-btn-opr{
+      .save-btn {
         box-shadow: none;
 
         &:hover {

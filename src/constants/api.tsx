@@ -312,11 +312,17 @@ export const CREATE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/create
 
 export const UPDATE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/update`;
 
-export const DELETE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/update`;
+export const DELETE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/delete`;
 
 export const GET_INVENTORY_ISSUED_ITEMS_API = `${BASE_URL}/inventory/promo-inv/promo-issues/list`;
 
-export const GET_INVENTORY_EQUIPMENTS_API = `${BASE_URL}/inventory/ops-inv/list`;
+export const GET_MOST_ISSUED_ITEMS_API = `${BASE_URL}/inventory/promo-inv/analytics/most-issued-items`;
+
+export const GET_ITEM_USAGE_BY_SERVICE_API = `${BASE_URL}/inventory/promo-inv/analytics/item-usage-by-service`;
+
+export const GET_STOCK_USAGE_OVER_TIME_API = `${BASE_URL}/inventory/promo-inv/analytics/stock-usage-over-time`;
+
+export const GET_INVENTORY_EQUIPMENTS_API = `${BASE_URL}/inventory/ops-inv/equipment/list`;
 
 export const CREATE_INVENTORY_EQUIPMENT_API = `${BASE_URL}/inventory/ops-inv/create`; 
 
@@ -324,4 +330,10 @@ export const UPDATE_INVENTORY_EQUIPMENT_API = `${BASE_URL}/inventory/ops-inv/upd
 
 export const DELETE_INVENTORY_EQUIPMENT_API = `${BASE_URL}/inventory/ops-inv/delete`;
 
-export const GET_INVENTORY_ISSUED_EQUIPMENTS_API = `${BASE_URL}/inventory/ops-inv/usage/list`;
+export const GET_INVENTORY_ISSUED_EQUIPMENTS_API = `${BASE_URL}/inventory/ops-inv/issue/list`;
+
+export const GET_EQUIPMENT_RATINGS_API = `${BASE_URL}/inventory/promo-inv/analytics/stock-usage-over-time`;
+
+export const GET_MAINTENANCE_COSTS_API = `${BASE_URL}/inventory/ops-inv/analytics/maintenance-cost-over-months`;
+
+export const GET_EQUIPMENT_CONDITION_STATUS_API = `${BASE_URL}/inventory/ops-inv/analytics/equipment-condition-status`;

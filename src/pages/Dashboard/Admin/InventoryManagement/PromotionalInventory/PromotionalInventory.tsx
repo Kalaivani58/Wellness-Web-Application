@@ -12,10 +12,11 @@ interface PromotionalInventoryProps {
 const PromotionalInventory: React.FC<PromotionalInventoryProps> = ({
   branchId,
 }) => {
+  const [isDataChanged, setIsDataChanged] = React.useState(false);
   return (
     <Box className="promotional-inventory-container">
-      <Dashboard branchId={branchId} />
-      <PromotionalInventoryCard branchId={branchId} />
+      <Dashboard branchId={branchId} isDataChanged = {isDataChanged} setIsDataChanged={setIsDataChanged}/>
+      <PromotionalInventoryCard branchId={branchId} setIsDataChanged={setIsDataChanged} />
       <PromotionalIssuedCard branchId={branchId} />
     </Box>
   );

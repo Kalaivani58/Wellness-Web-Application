@@ -95,10 +95,10 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
 
   return (
     <Modal open={open} onClose={onClose} className="trigger-modal">
-      <Box className="modal-container">
-        <Card className="modal-card">
-          <Box className="modal-header">
-            <Typography variant="h6" className="modal-title">
+      <Box className="tri-modal-container">
+        <Card className="tri-modal-card">
+          <Box className="tri-modal-header">
+            <Typography variant="h6" className="tri-modal-title">
               {mode === 'add' ? 'Add Reward Trigger' : 'Edit Reward Trigger'}
             </Typography>
             <IconButton onClick={onClose}><CloseIcon /></IconButton>

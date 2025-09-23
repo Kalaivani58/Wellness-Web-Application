@@ -1,38 +1,38 @@
 @use "../../../../../styles/mixins" as *;
 @use "../../../../../styles/variables" as *;
 
-.proman-card {
+.promo-card {
   border-radius: 0.6rem;
   padding: 0.5rem;
   box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
   margin-top: 2rem;
   border: 0.0313rem solid rgb(116, 116, 116);
 
-  .proman-card-content {
+  .promo-card-content {
     display: flex;
     flex-direction: column;
     height: 25rem;
     padding: 1rem;
   }
 
-  .proman-title {
+  .promo-title {
     font-weight: 600;
     margin-bottom: 0.5rem;
     text-align: start;
   }
 
-  .proman-header {
+  .promo-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1rem;
 
-    .search-bar-proman {
+    .search-bar {
       margin-left: auto;
       display: block;
       margin-top: -2.5rem;
 
-      .search-icon-proman {
+      .search-icon {
         width: 1.875rem;
         height: 1.875rem;
       }
@@ -44,17 +44,17 @@
     background-color: #fff;
   }
 
-  .proman-email {
+  .promo-email {
     color: blue;
     text-decoration: underline;
   }
 
-  .proman-table-container {
+  .promo-table-container {
     overflow-y: auto;
     flex-grow: 1;
   }
 
-  .proman-table {
+  .promo-table {
     th,
     td {
       font-size: 0.9rem;
@@ -102,45 +102,47 @@
       border-radius: 1rem;
     }
   }
+}
 
-  .proman-footer {
-    @include flexBox($justify-content: flex-end);
-    margin-top: 1rem;
+.promo-footer {
+  @include flexBox($justify-content: flex-end);
+  margin-top: 1rem;
 
-    .add-btn-proman {
-      background-color: rgb(46, 172, 136);
-      text-transform: none;
-      border-radius: 0.375rem;
+  .add-btn {
+    background-color: rgb(46, 172, 136);
+    text-transform: none;
+    border-radius: 0.375rem;
 
-      &:hover {
-        background-color: #00965e;
-      }
+    &:hover {
+      background-color: #00965e;
     }
   }
 }
 
-.modal-container-proman {
+.modal-container {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 84rem;
+  width: 62.5rem;
   max-width: 100%;
   outline: none;
 
-  .modal-card-proman {
+  .modal-card {
     background-color: #ffffff;
     border-radius: 1rem;
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
     padding: 1rem;
     height: 30rem;
+    display: flex;
+    flex-direction: column;
 
-    .modal-header-proman {
+    .modal-header {
       @include flexBox($justify-content: start, $align-items: start);
       padding-bottom: 1rem;
       position: relative;
 
-      .modal-title-proman {
+      .modal-title {
         font-weight: 600;
       }
 
@@ -150,36 +152,36 @@
       }
     }
 
-    .modal-card-content-proman {
+    .modal-card-content {
       flex-grow: 1;
       padding: 0 1rem;
     }
 
-    .inner-card-proman {
+    .inner-card {
       background-color: rgb(232, 244, 240);
       border-radius: 0.8rem;
       box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
       margin-top: 1rem;
       border: 0.063rem solid rgb(116, 116, 116);
       height: 22rem;
-      width: 80rem !important;
       display: flex;
       flex-direction: column;
 
-      .inner-card-content-proman {
+      .inner-card-content {
         flex-grow: 1;
       }
 
-      .vendor-table-card-proman {
+      .vendor-table-card {
         border-radius: 0.6rem;
         border: 0.0625rem solid #e8e8e8;
         margin: 1rem;
         background-color: #ffffff;
+        overflow-x: auto;
 
-        .vendor-modal-table-proman {
-          min-width: 50rem;
+        .vendor-modal-table {
+          width: 100%;
 
-          .vendor-table-header-proman {
+          .vendor-table-header {
             th {
               border-right: 0.0625rem solid #e8e8e8;
               text-align: center;
@@ -196,7 +198,7 @@
             }
           }
 
-          .vendor-table-body-proman {
+          .vendor-table-body {
             td {
               border-right: 0.0625rem solid #e8e8e8;
               text-align: center;
@@ -252,35 +254,35 @@
         border-radius: 1rem;
       }
     }
+  }
 
-    .modal-footer-proman {
-      @include flexBox($justify-content: flex-end);
-      padding-bottom: 1rem;
-      gap: 1rem;
-      margin-top: auto;
-      margin-right: 1rem;
+  .modal-footer-pro {
+    @include flexBox($justify-content: flex-end);
+    padding-bottom: 1rem;
+    gap: 1rem;
+    margin-top: auto;
+    margin-right: 1rem;
 
-      .cancel-btn-proman {
-        border-radius: 0.5rem;
-        text-transform: none;
-        border-color: #d1d1d1;
-        color: #555;
-      }
+    .cancel-btn {
+      border-radius: 0.5rem;
+      text-transform: none;
+      border-color: #d1d1d1;
+      color: #555;
+    }
 
-      .save-btn-proman {
-        background-color: #00b074;
-        border-radius: 0.5rem;
-        text-transform: none;
+    .save-btn {
+      background-color: #00b074;
+      border-radius: 0.5rem;
+      text-transform: none;
 
-        &:hover {
-          background-color: #00965e;
-        }
+      &:hover {
+        background-color: #00965e;
       }
     }
   }
 }
 
-.contact-info-field-proman {
+.contact-info-field {
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -288,7 +290,7 @@
   }
 }
 
-.modal-container-del-proman {
+.modal-container-del-pro {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -297,17 +299,17 @@
   max-width: 90%;
   outline: none;
 
-  .modal-card-del-proman {
+  .modal-card-del-pro {
     background-color: #ffffff;
     border-radius: 0.75rem;
     box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
     padding: 1rem 1.5rem 1.5rem 1.5rem;
 
-    .modal-header-del-proman {
+    .modal-header-del-pro {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 1rem;
 
-      .modal-title-del-proman {
+      .modal-title-del-pro {
         font-weight: 600;
         font-size: 1.25rem;
       }
@@ -319,7 +321,7 @@
       color: #333;
     }
 
-    .modal-footer-del-proman {
+    .modal-footer-del-pro {
       @include flexBox($justify-content: flex-end);
       gap: 0.75rem;
       margin-top: 1.5rem;
@@ -332,7 +334,7 @@
         padding: 0.375rem 1.5rem;
       }
 
-      .cancel-btn-proman {
+      .cancel-btn {
         border-color: #cccccc;
         color: #555555;
 
@@ -342,9 +344,8 @@
         }
       }
 
-      .save-btn-proman {
+      .save-btn {
         box-shadow: none;
-
         &:hover {
           box-shadow: none;
         }

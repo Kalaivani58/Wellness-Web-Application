@@ -3,7 +3,7 @@
 
 .item-usage-card {
   border-radius: 0.75rem;
-  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
   border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 0.2rem;
   background-color: #fff;
@@ -16,14 +16,14 @@
     align-items: flex-start;
   }
 
-  .icon-cornerselection-action {
+   .icon-cornerselection-action {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
     @include flexBox($align-items: center, $justify-content: center);
     margin-top: -0.5rem;
-
+   
 
     .MuiSvgIcon-root {
       font-size: 1rem;
@@ -53,7 +53,6 @@
       .MuiOutlinedInput-root {
         border-radius: 0.5rem;
       }
-
       .MuiSelect-select {
         padding-top: 0.5rem;
         padding-bottom: 0.5rem;
@@ -69,7 +68,7 @@
     padding: 0 1rem 1rem 1rem !important;
     overflow: hidden;
   }
-
+  
 
   .chart-layout-container {
     display: flex;
@@ -80,11 +79,11 @@
 
 
   .y-axis-container {
-    flex-shrink: 0;
-    width: 2.5rem;
+    flex-shrink: 0; 
+    width: 2.5rem; 
     height: 100%;
   }
-
+  
   .chart-scroll-container {
     flex-grow: 1;
     overflow-x: auto;
@@ -93,20 +92,18 @@
     &::-webkit-scrollbar {
       height: 0.5rem;
     }
-
     &::-webkit-scrollbar-thumb {
-      background-color: #d1d5db;
+   background-color: #d1d5db;
       border-radius: 0.25rem;
     }
-
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
     }
   }
-
+  
   .chart-wrapper {
-    min-width: 37.5rem;
-    height: 100%;
+      min-width: 37.5rem;
+      height: 100%;
   }
 
   .bar {

@@ -185,23 +185,23 @@ const AddVendorModal: React.FC<{
       }}
     >
       <Fade in={open}>
-        <Box className="modal-container-proman">
-          <Card className="modal-card-proman">
-            <Box className="modal-header-proman">
-              <Typography variant="h6" className="modal-title-proman">
+        <Box className="modal-container">
+          <Card className="modal-card">
+            <Box className="modal-header">
+              <Typography variant="h6" className="modal-title">
                 {isEditMode ? "Edit Vendor" : "Add Vendor"}
               </Typography>
               <IconButton onClick={onClose} size="small">
                 <CloseIcon />
               </IconButton>
             </Box>
-            <CardContent className="modal-card-content-proman">
-              <Card className="inner-card-proman">
-                <CardContent className="inner-card-content-proman">
-                  <Box className="vendor-table-card-proman">
-                    <Table className="vendor-modal-table-proman">
+            <CardContent className="modal-card-content">
+              <Card className="inner-card">
+                <CardContent className="inner-card-content">
+                  <Box className="vendor-table-card">
+                    <Table className="vendor-modal-table">
                       <TableHead>
-                        <TableRow className="vendor-table-header-proman">
+                        <TableRow className="vendor-table-header">
                           <TableCell>Vendor Name</TableCell>
                           <TableCell>Contact Person</TableCell>
                           <TableCell>Contact Info</TableCell>
@@ -213,7 +213,7 @@ const AddVendorModal: React.FC<{
                         </TableRow>
                       </TableHead>
                       <TableBody>
-                        <TableRow className="vendor-table-body-proman">
+                        <TableRow className="vendor-table-body">
                           <TableCell>
                             <TextField
                               size="small"
@@ -236,7 +236,7 @@ const AddVendorModal: React.FC<{
                           </TableCell>
                           <TableCell>
                             <TextField
-                              className="contact-info-field-proman"
+                              className="contact-info-field"
                               size="small"
                               name="contactInfo"
                               type="number"
@@ -279,18 +279,18 @@ const AddVendorModal: React.FC<{
                     </Table>
                   </Box>
                 </CardContent>
-                <Box className="modal-footer-proman">
+                <Box className="modal-footer-pro">
                   <Button
                     variant="outlined"
                     onClick={onClose}
-                    className="cancel-btn-proman"
+                    className="cancel-btn"
                   >
                     Cancel
                   </Button>
                   <Button
                     variant="contained"
                     endIcon={<CheckCircleIcon />}
-                    className="save-btn-proman"
+                    className="save-btn"
                     onClick={handleSave}
                   >
                     {isEditMode ? "Update" : "Save"}
@@ -318,10 +318,10 @@ const DeleteConfirmationModal: React.FC<{
     slotProps={{ backdrop: { timeout: 500 } }}
   >
     <Fade in={open}>
-      <Box className="modal-container-del-proman">
-        <Card className="modal-card-del-proman">
-          <Box className="modal-header-del-proman">
-            <Typography variant="h6" className="modal-title-del-proman">
+      <Box className="modal-container-del-pro">
+        <Card className="modal-card-del-pro">
+          <Box className="modal-header-del-pro">
+            <Typography variant="h6" className="modal-title-del-pro">
               Confirm Deletion
             </Typography>
             <IconButton onClick={onClose} size="small">
@@ -333,8 +333,8 @@ const DeleteConfirmationModal: React.FC<{
               Are you sure you want to delete this vendor?
             </Typography>
           </CardContent>
-          <Box className="modal-footer-del-proman">
-            <Button variant="outlined" onClick={onClose} className="cancel-btn-proman">
+          <Box className="modal-footer-del-pro">
+            <Button variant="outlined" onClick={onClose} className="cancel-btn">
               Cancel
             </Button>
             <Button
@@ -531,27 +531,27 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Card className="proman-card">
-        <CardContent className="proman-card-content">
+      <Card className="promo-card">
+        <CardContent className="promo-card-content">
           <Box>
-            <Typography variant="h6" className="proman-title">
+            <Typography variant="h6" className="promo-title">
               Vendor Management - Items
             </Typography>
 
-            <Box className="proman-header">
+            <Box className="promo-header">
               <TextField
                 placeholder="Search"
                 size="small"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="search-bar-proman"
+                className="search-bar"
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
                       <img
                         src={searchGif}
                         alt="search"
-                        className="search-icon-proman"
+                        className="search-icon"
                       />
                     </InputAdornment>
                   ),
@@ -567,8 +567,8 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
             </Box>
           </Box>
 
-          <Box className="proman-table-container">
-            <Table className="proman-table" stickyHeader>
+          <Box className="promo-table-container">
+            <Table className="promo-table" stickyHeader>
               <TableHead>
                 <TableRow>
                   <TableCell>S.No</TableCell>
@@ -592,7 +592,7 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
                       <Link
                         href={`mailto:${vendor.mailId}`}
                         underline="hover"
-                        className="proman-email"
+                        className="promo-email"
                       >
                         {vendor.mailId}
                       </Link>
@@ -629,11 +629,11 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
             </Table>
           </Box>
 
-          <Box className="proman-footer">
+          <Box className="promo-footer">
             <Button
               variant="contained"
               startIcon={<AddIcon />}
-              className="add-btn-proman"
+              className="add-btn"
               onClick={() => handleOpenModal(null)}
             >
               Add

@@ -207,12 +207,12 @@ const AddEquipmentVendorModal: React.FC<{
     >
       <Fade in={open}>
         <Box className="modal-container-opr">
-          <Card className="modal-card-opr">
+          <Card className="modal-card">
             <Box className="modal-header-opr">
               <Typography variant="h6" className="modal-title-opr">
                 {isEditMode ? "Edit Equipment Vendor" : "Add Equipment Vendor"}
               </Typography>
-              <IconButton onClick={onClose} size="small" className="close-btn-opr">
+              <IconButton onClick={onClose} size="small" className="close-btn">
                 <CloseIcon />
               </IconButton>
             </Box>
@@ -341,14 +341,14 @@ const AddEquipmentVendorModal: React.FC<{
                   <Button
                     variant="outlined"
                     onClick={onClose}
-                    className="cancel-btn-opr"
+                    className="cancel-btn"
                   >
                     Cancel
                   </Button>
                   <Button
                     variant="contained"
                     endIcon={<CheckCircleIcon />}
-                    className="save-btn-opr"
+                    className="save-btn"
                     onClick={handleSave}
                   >
                     {isEditMode ? "Update" : "Save"}
@@ -376,10 +376,10 @@ const DeleteConfirmationModal: React.FC<{
     slotProps={{ backdrop: { timeout: 500 } }}
   >
     <Fade in={open}>
-      <Box className="modal-container-del-opr">
-        <Card className="modal-card-del-opr">
-          <Box className="modal-header-del-opr">
-            <Typography variant="h6" className="modal-title-del-opr">
+      <Box className="modal-container-del">
+        <Card className="modal-card-del">
+          <Box className="modal-header-del">
+            <Typography variant="h6" className="modal-title-del">
               Confirm Deletion
             </Typography>
             <IconButton onClick={onClose} size="small">
@@ -391,14 +391,14 @@ const DeleteConfirmationModal: React.FC<{
               Are you sure you want to delete this vendor?
             </Typography>
           </CardContent>
-          <Box className="modal-footer-del-opr">
-            <Button variant="outlined" onClick={onClose} className="cancel-btn-opr">
+          <Box className="modal-footer-del">
+            <Button variant="outlined" onClick={onClose} className="cancel-btn">
               Cancel
             </Button>
             <Button
               variant="contained"
               color="error"
-              className="save-btn-opr"
+              className="save-btn"
               onClick={onConfirm}
             >
               Delete
@@ -608,7 +608,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <img src={searchGif} alt="search" className="search-icon-opr" />
+                    <img src={searchGif} alt="search" className="search-icon" />
                   </InputAdornment>
                 ),
                 endAdornment: search && (
@@ -694,7 +694,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
             <Button
               variant="contained"
               startIcon={<AddIcon />}
-              className="add-btn-opr"
+              className="add-btn"
               onClick={() => handleOpenModal(null)}
             >
               Add
