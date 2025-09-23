@@ -5,17 +5,16 @@
   border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   height: 24rem;
   margin: auto;
   background-color: #fff;
   padding: 1rem;
-   @include flexBox($direction: column);
+  @include flexBox($direction: column);
 
   .MuiCardHeader-title {
-     font-weight: 600;
-  font-size: 1rem;
+    font-weight: 600;
+    font-size: 1rem;
     color: #1e293b;
     margin-top: -0.4rem;
 
@@ -27,9 +26,9 @@
     margin-left: 2rem;
     margin-top: 0.5rem;
     white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-    
+    overflow: hidden;
+    text-overflow: ellipsis;
+
   }
 
   .MuiCardHeader-avatar {
@@ -37,7 +36,7 @@
     margin-top: -2rem;
   }
 
-   .icon-cost-action {
+  .icon-cost-action {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
@@ -51,7 +50,7 @@
 
   .gif-cost-action {
     width: 90%;
-    height:90%;
+    height: 90%;
     object-fit: contain;
   }
 
@@ -63,7 +62,7 @@
   }
 
   .y-axis-container-cpp {
-    width: 3.75rem; 
+    width: 3.75rem;
     flex-shrink: 0;
   }
 
@@ -75,10 +74,12 @@
     &::-webkit-scrollbar {
       height: 0.5rem;
     }
+
     &::-webkit-scrollbar-thumb {
       background-color: #d1d5db;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
       border-radius: 0.25rem;

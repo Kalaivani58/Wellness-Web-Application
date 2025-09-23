@@ -3,7 +3,7 @@ import SessionSchedule from './SessionSchedule/SessionSchedule'
 
 const EngagementDataStructure = () => {
     return (
-       <SessionSchedule/>
+        <SessionSchedule />
     )
 }
 

@@ -1,4 +1,3 @@
-
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
@@ -14,12 +13,12 @@
   border: 0.01rem solid rgb(116, 116, 116);
 
   .schedule-header {
-       @include flexBox($align-items: center, $justify-content: space-between);
+    @include flexBox($align-items: center, $justify-content: space-between);
     margin-bottom: 1.5rem;
   }
 
   .search-field {
-       @include flexBox($align-items: center);
+    @include flexBox($align-items: center);
 
     .MuiOutlinedInput-root {
       border-radius: 0.5rem;
@@ -63,7 +62,7 @@
   }
 
   .priority-indicator {
-       @include flexBox($align-items: center, $justify-content: center);
+    @include flexBox($align-items: center, $justify-content: center);
     gap: 0.5rem;
     white-space: nowrap;
 

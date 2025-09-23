@@ -13,14 +13,14 @@
     padding: 1rem;
   }
 
-.icon-stock-action {
+  .icon-stock-action {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
     @include flexBox($align-items: center, $justify-content: center);
     margin-top: -0.5rem;
-   
+
 
     .MuiSvgIcon-root {
       font-size: 1rem;
@@ -46,7 +46,7 @@
 
     .time-toggle {
       margin-top: 2.1875rem;
-     
+
       transform: scale(0.9);
       transform-origin: top right;
       display: flex;
@@ -96,10 +96,12 @@
     &::-webkit-scrollbar {
       height: 0.5rem;
     }
+
     &::-webkit-scrollbar-thumb {
       background-color: #d1d5db;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
     }
@@ -132,9 +134,11 @@
     &.shaker {
       background-color: #2ecc71;
     }
+
     &.tshirt {
       background-color: #3498db;
     }
+
     &.voucher {
       background-color: #f39c12;
     }

@@ -1,7 +1,7 @@
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
-.inventory-card {
+.inventory-card-opr-inv {
   border-radius: 0.75rem;
   box-shadow: 0.25rem 0.25rem rgb(160, 178, 174);
   background-color: #fff;
@@ -12,14 +12,14 @@
   overflow: hidden;
   border: 0.063rem solid rgb(116, 116, 116);
 
-  .inventory-title {
+  .inventory-title-opr-inv {
     margin-bottom: 1.25rem;
     font-weight: 600;
     color: #37474f;
     text-align: start;
   }
 
-  .table-container {
+  .table-container-opr-inv {
     box-shadow: none !important;
     border: 0.063rem solid #e0e0e0;
     border-radius: 0.75rem;
@@ -27,7 +27,7 @@
     max-height: 19rem;
     overflow-y: auto;
 
-    .table-header {
+    .table-header-opr-inv {
       background-color: rgb(46, 172, 136);
       position: sticky;
       top: 0;
@@ -52,7 +52,7 @@
       vertical-align: middle;
     }
 
-    .item-image {
+    .item-image-opr-inv {
       width: 3rem;
       height: 3rem;
       object-fit: cover;
@@ -90,11 +90,11 @@
     }
   }
 
-  .add-button-container {
+  .add-button-container-opr-inv {
     @include flexBox($justify-content: flex-end);
     margin-top: 1.25rem;
 
-    .add-button {
+    .add-button-opr-inv {
       background-color: rgb(46, 172, 136);
       text-transform: none !important;
       border-radius: 0.5rem !important;
@@ -145,12 +145,12 @@
       padding: 1rem;
       height: 20rem;
 
-        .image-upload-cell-opr-inv {
+      .image-upload-cell-opr-inv {
         height: 2.3rem;
-              
-            
-          }
- 
+
+
+      }
+
       .vendor-table-card-opr-inv {
         border: 0.063rem solid #e0e0e0;
         border-radius: 0.6rem;
@@ -172,6 +172,7 @@
             &:last-child {
               border-right: none;
             }
+
             &:nth-child(even) {
               background-color: #f7f8fa;
             }
@@ -196,10 +197,8 @@
               cursor: pointer;
 
               .date-picker-content-opr-inv {
-                @include flexBox(
-                  $align-items: center,
-                  $justify-content: center
-                );
+                @include flexBox($align-items: center,
+                  $justify-content: center);
                 gap: 0.4rem;
                 font-size: 0.8rem;
               }
@@ -235,6 +234,7 @@
     }
   }
 }
+
 .modal-container-del-opr-inv {
   position: absolute;
   top: 50%;
@@ -294,6 +294,7 @@
 
       .save-btn {
         box-shadow: none;
+
         &:hover {
           box-shadow: none;
         }

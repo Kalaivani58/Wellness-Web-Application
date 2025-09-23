@@ -667,14 +667,14 @@ const OperationalInventoryEquiment: React.FC = () => {
 
   const renderMedia = (item: EquipmentItem) => {
     if (typeof item.image === "string") {
-      return <img src={item.image} alt={item.name} className="item-image" />;
+      return <img src={item.image} alt={item.name} className="item-image-opr-inv" />;
     } else if (item.image instanceof File) {
       const isVideo = item.image.type.startsWith("video/");
       const url = URL.createObjectURL(item.image);
       return isVideo ? (
-        <video src={url} className="item-image" controls />
+        <video src={url} className="item-image-opr-inv" controls />
       ) : (
-        <img src={url} alt={item.name} className="item-image" />
+        <img src={url} alt={item.name} className="item-image-opr-inv" />
       );
     }
     return null;
@@ -688,14 +688,14 @@ const OperationalInventoryEquiment: React.FC = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Card className="inventory-card">
-        <Typography variant="h6" component="h2" className="inventory-title">
+      <Card className="inventory-card-opr-inv">
+        <Typography variant="h6" component="h2" className="inventory-title-opr-inv">
           Operational Inventory - Equipment
         </Typography>
-        <TableContainer component={Paper} className="table-container">
+        <TableContainer component={Paper} className="table-container-opr-inv">
           <Table aria-label="operational inventory table">
             <TableHead>
-              <TableRow className="table-header">
+              <TableRow className="table-header-opr-inv">
                 <TableCell>Equipment Name</TableCell>
                 <TableCell>Category</TableCell>
                 <TableCell>Image/Video</TableCell>
@@ -749,11 +749,11 @@ const OperationalInventoryEquiment: React.FC = () => {
             </TableBody>
           </Table>
         </TableContainer>
-        <Box className="add-button-container">
+        <Box className="add-button-container-opr-inv">
           <Button
             variant="contained"
             startIcon={<Add />}
-            className="add-button"
+            className="add-button-opr-inv"
             onClick={() => handleOpenModal()}
           >
             Add

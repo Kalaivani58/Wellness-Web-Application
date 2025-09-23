@@ -4,7 +4,7 @@
 
 .maintenance-card {
   border-radius: 1rem;
-  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   background-color: #fff;
 
@@ -18,13 +18,13 @@
     margin-right: 0.75rem;
   }
 
- .icon-maintenance-action {
+  .icon-maintenance-action {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
     @include flexBox($align-items: center, $justify-content: center);
-   
+
 
     .MuiSvgIcon-root {
       font-size: 1rem;

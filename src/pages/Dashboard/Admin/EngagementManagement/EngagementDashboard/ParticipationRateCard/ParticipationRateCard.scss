@@ -1,13 +1,10 @@
-
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
 .participation-rate-card {
-
-  border-radius: 1rem; 
- box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border-radius: 1rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   min-height: 24rem;
   margin: auto;
@@ -25,7 +22,8 @@
   .MuiCardHeader-avatar {
     margin-right: 0.75rem;
   }
- .icon-Participation-action {
+
+  .icon-Participation-action {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
@@ -63,6 +61,6 @@
     fill: #1f2937;
     font-size: 1.6rem;
     font-weight: 600;
-    
+
   }
 }

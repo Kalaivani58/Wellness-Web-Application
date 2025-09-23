@@ -3,7 +3,7 @@
 
 .issued-inventory-card {
   border-radius: 0.75rem;
-  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) !important;
+  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174) ;
   background-color: #fff;
   width: 97%;
   max-width: 100%;
@@ -13,11 +13,11 @@
   border: 0.01rem solid rgb(116, 116, 116);
 
   .issued-header {
-       @include flexBox($align-items: center, $justify-content: space-between);
+    @include flexBox($align-items: center, $justify-content: space-between);
     margin-bottom: 1.5rem;
 
     .search-field {
-         @include flexBox($align-items: center);
+      @include flexBox($align-items: center);
 
       .MuiOutlinedInput-root {
         border-radius: 0.5rem;

@@ -14,7 +14,7 @@
     gap: 1rem;
   }
 
-  .wrapper-header {
+  .reward-wrapper-header {
     .MuiTypography-root {
       font-weight: 600;
       color: #111827;
@@ -22,19 +22,19 @@
     }
   }
 
-  .table-card {
+  .reward-table-card {
     border-radius: 0.75rem;
     box-shadow: none;
     border: 1px solid #e5e7eb;
     overflow: hidden;
 
-    .table-header {
+    .reward-table-header {
       display: flex;
       background-color: #27ab83;
       color: #ffffff;
       padding: 0.75rem 0;
 
-      .header-cell {
+      .reward-header-cell {
         flex: 1;
         padding: 0 1.25rem;
         text-align: center;
@@ -43,7 +43,7 @@
       }
     }
 
-    .table-scroll-container {
+    .reward-table-scroll-container {
       max-height: 18rem;
       overflow-y: auto;
 
@@ -65,7 +65,7 @@
       }
     }
 
-    .triggers-table {
+    .reward-triggers-table {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
@@ -95,11 +95,11 @@
     }
   }
 
-  .card-footer {
+  .reward-card-footer {
     @include flexBox($justify-content: flex-end);
   }
 
-  .add-button {
+  .reward-add-button {
     background-color: #27ab83;
     color: #ffffff;
     text-transform: none;

@@ -20,7 +20,7 @@ import {
 
     FilterList,
     CheckBoxOutlineBlank,
-    AccessTime
+   
 } from '@mui/icons-material';
 
 
@@ -70,8 +70,8 @@ const tableData = [
 ];
 
 const StatusDisplay = ({ status }: { status: string }) => (
-    <Box className={`status-cell ${status.toLowerCase()}`}>
-        <span className="status-dot"></span>
+    <Box className={`survey-table-status-cell ${status.toLowerCase()}`}>
+        <span className="survey-table-status-dot"></span>
         {status}
     </Box>
 );
@@ -88,20 +88,20 @@ const SurveyTable = () => {
         <Card className="survey-table-card">
             <CardContent>
 
-                <Box className="table-header">
+                <Box className="survey-table-header">
                     <TextField
                         placeholder="Search"
                         size="small"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="search-bar"
+                        className="survey-table-search-bar"
                         InputProps={{
                             startAdornment: (
                                 <InputAdornment position="start">
                                     <img
                                         src={searchGif}
                                         alt="search"
-                                        className="search-icon"
+                                        className="survey-table-search-icon"
                                     />
                                 </InputAdornment>
                             ),
@@ -109,8 +109,8 @@ const SurveyTable = () => {
                     />
 
 
-                    <Box className="filters-container">
-                        <FormControl size="small" className="filter-select">
+                    <Box className="survey-table-filters-container">
+                        <FormControl size="small" className="survey-table-filter-select">
                             <Select value={category} onChange={(e) => setCategory(e.target.value)} displayEmpty>
                                 <MenuItem value="default" disabled>
                                     <FilterList fontSize="small" /> Category
@@ -131,7 +131,7 @@ const SurveyTable = () => {
                                         label="Select Date"
                                         placeholder="Select Date"
                                         size="small"
-                                        className="filter-select date-picker-input"
+                                        className="survey-table-filter-select date-picker-input"
 
                                     />
                                 )}
@@ -141,7 +141,7 @@ const SurveyTable = () => {
 
 
 
-                        <FormControl size="small" className="filter-select">
+                        <FormControl size="small" className="survey-table-filter-select">
                             <Select value={serviceType} onChange={(e) => setServiceType(e.target.value)} displayEmpty>
                                 <MenuItem value="default" disabled>
                                     <FilterList fontSize="small" /> Service Type
@@ -155,7 +155,7 @@ const SurveyTable = () => {
                         </FormControl>
 
 
-                        <FormControl size="small" className="filter-select">
+                        <FormControl size="small" className="survey-table-filter-select">
                             <Select value={status} onChange={(e) => setStatus(e.target.value)} displayEmpty>
                                 <MenuItem value="default" disabled>
                                     <CheckBoxOutlineBlank fontSize="small" /> Status
@@ -170,7 +170,7 @@ const SurveyTable = () => {
 
                 <TableContainer>
                     <Table>
-                        <TableHead className="table-head">
+                        <TableHead className="survey-table-head">
                             <TableRow>
                                 <TableCell>S.No</TableCell>
                                 <TableCell>Member Name</TableCell>
@@ -189,7 +189,7 @@ const SurveyTable = () => {
                                     <TableCell>{row.sno}</TableCell>
                                     <TableCell>
                                         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                                            <Avatar sx={{ width: 24, height: 24, mr: 1, fontSize: '0.8rem' }}>
+                                            <Avatar sx={{ width: '1.5rem', height: '1.5rem', mr: '0.5rem', fontSize: '0.8rem' }}>
                                                 {row.memberName.charAt(0)}
                                             </Avatar>
                                             {row.memberName}

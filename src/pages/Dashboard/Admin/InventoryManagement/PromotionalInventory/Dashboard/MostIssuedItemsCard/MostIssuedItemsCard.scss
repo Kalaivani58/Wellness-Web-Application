@@ -3,7 +3,7 @@
 
 .most-issued-card {
   border-radius: 0.75rem;
-  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
   padding: 2rem 1rem;
   margin-top: 0.2rem;
   background-color: #fff;
@@ -54,6 +54,7 @@
 
     .options-icon {
       color: #999;
+
       &:hover {
         background-color: rgba(0, 0, 0, 0.04);
       }
@@ -75,10 +76,12 @@
     &::-webkit-scrollbar {
       width: 0.4rem;
     }
+
     &::-webkit-scrollbar-thumb {
       background-color: #d1d5db;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
     }

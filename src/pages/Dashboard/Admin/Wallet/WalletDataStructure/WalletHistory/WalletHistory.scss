@@ -15,7 +15,7 @@
     @include flexBox($justify-content: space-between, $align-items: center);
     margin-bottom: 0.75rem;
 
-    .search-field {
+    .wallet-search-field {
       .MuiOutlinedInput-root {
         border-radius: 0.5rem;
         font-size: 0.9rem;
@@ -33,17 +33,17 @@
       object-fit: contain;
     }
 
-    .filter-controls {
+    .wallet-filter-controls {
       @include flexBox($align-items: center);
       gap: 0.75rem;
 
-      .date-picker-input {
+      .wallet-date-picker-input {
         .MuiOutlinedInput-notchedOutline {
           border-color: #e0e0e0;
         }
       }
 
-      .filter-dropdown {
+      .wallet-filter-dropdown {
         min-width: 9.375rem;
 
         .MuiSelect-select {
@@ -123,7 +123,7 @@
     gap: 0.25rem;
   }
 
-  .status-cell {
+  .wallet-status-cell {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -132,20 +132,20 @@
     font-weight: 400;
     color: #212529;
 
-    .status-dot {
+    .wallet-status-dot {
       width: 0.5rem;
       height: 0.5rem;
       border-radius: 50%;
     }
 
-    .status-text {
+    .wallet-status-text {
       font-size: inherit;
     }
 
     &.status-redeemed {
       color: #27ae60;
 
-      .status-dot {
+      .wallet-status-dot {
         background-color: #27ae60;
       }
     }
@@ -153,7 +153,7 @@
     &.status-pending {
       color: #f39c12;
 
-      .status-dot {
+      .wallet-status-dot {
         background-color: #f39c12;
       }
     }
@@ -161,7 +161,7 @@
     &.status-expired {
       color: #e74c3c;
 
-      .status-dot {
+      .wallet-status-dot {
         background-color: #e74c3c;
       }
     }
@@ -222,7 +222,7 @@
         text-align: center;
         font-size: 0.9rem;
         padding: 0.75rem;
-        border-bottom: 1px solid #dee2e6;
+        border-bottom: 0.0625rem solid #dee2e6;
         background-color: #ffffff;
 
         &:nth-child(even) {
@@ -233,10 +233,10 @@
       .MuiTableBody-root .MuiTableCell-root {
         padding: 0.8rem;
         border-bottom: none;
-        background-color: #ffffff; 
+        background-color: #ffffff;
 
         &:nth-child(even) {
-          background-color: #f8f9fa; 
+          background-color: #f8f9fa;
         }
       }
 
@@ -292,7 +292,7 @@
   }
 }
 
-.modal-container-del {
+.wallet-modal-container-del {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -301,17 +301,17 @@
   max-width: 90%;
   outline: none;
 
-  .modal-card-del {
+  .wallet-modal-card-del {
     background-color: #ffffff;
     border-radius: 0.75rem;
     box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
     padding: 1rem 1.5rem 1.5rem 1.5rem;
 
-    .modal-header-del {
+    .wallet-modal-header-del {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 1rem;
 
-      .modal-title-del {
+      .wallet-modal-title-del {
         font-weight: 600;
         font-size: 1.25rem;
       }
@@ -323,7 +323,7 @@
       color: #333;
     }
 
-    .modal-footer-del {
+    .wallet-modal-footer-del {
       @include flexBox($justify-content: flex-end);
       gap: 0.75rem;
       margin-top: 1.5rem;
@@ -336,7 +336,7 @@
         padding: 0.375rem 1.5rem;
       }
 
-      .cancel-btn {
+      .wallet-cancel-btn {
         border-color: #cccccc;
         color: #555555;
 
@@ -346,7 +346,7 @@
         }
       }
 
-      .delete-btn {
+      .wallet-delete-btn {
         &:hover {
           background-color: #c82333;
         }

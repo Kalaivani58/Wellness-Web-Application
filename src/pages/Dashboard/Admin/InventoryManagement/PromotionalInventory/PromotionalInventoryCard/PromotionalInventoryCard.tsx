@@ -258,10 +258,10 @@ const AddInventoryItemModal: React.FC<{
       slotProps={{ backdrop: { timeout: 500 } }}
     >
       <Fade in={open}>
-        <Box className="modal-container">
-          <Card className="modal-card">
-            <Box className="modal-header">
-              <Typography variant="h6" className="modal-title">
+        <Box className="pro-modal-container">
+          <Card className="pro-modal-card">
+            <Box className="pro-modal-header">
+              <Typography variant="h6" className="pro-modal-title">
                 {isEditMode ? "Edit Promotional Item" : "Add Promotional Item"}
               </Typography>
               <IconButton onClick={onClose} size="small">
@@ -269,10 +269,10 @@ const AddInventoryItemModal: React.FC<{
               </IconButton>
             </Box>
             <CardContent>
-              <Card className="inner-card">
+              <Card className="pro-inner-card">
                 <CardContent>
-                  <Box className="vendor-table-card">
-                    <Table className="vendor-modal-table">
+                  <Box className="pro-vendor-table-card">
+                    <Table className="pro-vendor-modal-table">
                       <TableHead>
                         <TableRow>
                           <TableCell>Item Name</TableCell>
@@ -364,7 +364,6 @@ const AddInventoryItemModal: React.FC<{
                               )}
                             </FormControl>
                           </TableCell>
-                      
                           <TableCell>
                             <TextField
                               size="small"
@@ -446,6 +445,7 @@ const AddInventoryItemModal: React.FC<{
                           </TableCell>
                           <TableCell>
                             <Switch
+                              className="custom-promo-switch"
                               checked={formData.status === "Active"}
                               onChange={(e) =>
                                 setFormData((prev) => ({

@@ -75,7 +75,7 @@ const InventoryModal: React.FC<InventoryModalProps> = ({ open, onClose, taskData
     <>
       <Modal open={open} onClose={onClose} className="inventory-modal-container">
         <Box className="inventory-modal-content">
-          <Box className="modal-header">
+          <Box className="inventory-modal-header">
             <Typography variant="h6" className="modal-title">Task Details</Typography>
             <IconButton onClick={onClose} size="small"><Close /></IconButton>
           </Box>
@@ -122,8 +122,8 @@ const InventoryModal: React.FC<InventoryModalProps> = ({ open, onClose, taskData
               </TableContainer>
             </div>
           </div>
-          <Box className="modal-footer">
-            {/* Cancel button now closes the modal */}
+          <Box className="inventory-modal-footer">
+       
             <Button variant="outlined" className="cancel-button" onClick={onClose}>
               Cancel
             </Button>

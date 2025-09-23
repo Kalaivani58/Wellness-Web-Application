@@ -13,7 +13,7 @@
     padding: 24px;
     outline: none;
 
-    .modal-header {
+    .inventory-modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -72,7 +72,7 @@
       }
     }
 
-    .modal-footer {
+    .inventory-modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 12px;

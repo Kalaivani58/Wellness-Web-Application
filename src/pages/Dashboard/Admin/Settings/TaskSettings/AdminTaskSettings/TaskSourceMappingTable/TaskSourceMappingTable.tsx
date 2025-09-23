@@ -94,16 +94,16 @@ const TaskSourceMappingTable: React.FC = () => {
   };
 
   return (
-    <Box className="task-source-mapping-container">
-      <Card className="card-container">
+    <Box className="tasks-source-mapping-container">
+      <Card className="tasks-card-container">
         <CardContent>
-          <Box className="header">
-            <Typography variant="h6" className="title">Task Source Mapping Table</Typography>
-            <Box className="filters">
+          <Box className="tasks-header">
+            <Typography variant="h6" className="tasks-title">Task Source Mapping Table</Typography>
+            <Box className="tasks-filters">
               {['service', 'area', 'category', 'status'].map(menu => (
                 <Button
                   key={menu}
-                  className="filter-button"
+                  className="tasks-filter-button"
                   endIcon={<ArrowDropDown />}
                   startIcon={getIcon(menu)}
                   onClick={(e) => handleClick(e, menu as keyof typeof filterOptions)}
@@ -114,24 +114,24 @@ const TaskSourceMappingTable: React.FC = () => {
             </Box>
           </Box>
 
-          <Box className="toolbar">
+          <Box className="tasks-toolbar">
             <TextField
               size="small"
               placeholder="Search"
               variant="outlined"
-              className="search-input"
+              className="tasks-search-input"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <img src={searchGif} alt="search" className="images" />
+                    <img src={searchGif} alt="search" className="tasks-images" />
                   </InputAdornment>
                 ),
               }}
             />
           </Box>
 
-          <TableContainer className="table-container-wrapper">
-            <Table className="table">
+          <TableContainer className="tasks-table-container-wrapper">
+            <Table className="tasks-table">
               <TableHead>
                 <TableRow>
                   <TableCell>S.No</TableCell>
@@ -158,7 +158,7 @@ const TaskSourceMappingTable: React.FC = () => {
                         component="button"
                         variant="body2"
                         onClick={() => handleOpenModal(row)}
-                        className="task-id-link"
+                        className="tasks-id-link"
                       >
                         {row.taskId}
                       </MuiLink>
@@ -172,7 +172,7 @@ const TaskSourceMappingTable: React.FC = () => {
                     <TableCell>{row.escalation}</TableCell>
                     <TableCell>
                       <Switch
-                        className="status-switch"
+                        className="tasks-status-switch"
                         checked={row.autoReopen}
                         size="small"
                         onChange={() => handleToggle(index)}

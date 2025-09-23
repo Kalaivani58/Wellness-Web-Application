@@ -6,7 +6,6 @@
   border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   height: 25rem;
   margin: auto;
@@ -20,7 +19,7 @@
     font-size: 1.2rem;
   }
 
- .icon-plan-action {
+  .icon-plan-action {
     width: 2.5rem;
     height: 2.5rem;
     border: 0.063rem solid #e0e0e0;
@@ -32,30 +31,30 @@
     }
   }
 
-  .gif-plan-action {
+  .gif-plan-action{
     width: 80%;
     height: 80%;
     object-fit: contain;
   }
 
-  .card-header-title {
+  .card-header-title-booking-type {
     font-weight: 600;
     font-size: 1rem;
   }
 
   .booking-type-chart-container {
-         @include flexBox($justify-content: center, $align-items: center);
+    @include flexBox($justify-content: center, $align-items: center);
     gap: 2rem;
     padding: 1rem;
     height: 13.75rem;
 
-    .pie-chart-wrapper {
+    .pie-chart-wrapper-booking-type {
       position: relative;
       width: 10rem;
       height: 10rem;
-          @include flexBox($justify-content: center, $align-items: center);
+      @include flexBox($justify-content: center, $align-items: center);
 
-      .pie-chart-center-text {
+      .pie-chart-center-text-booking-type {
         position: absolute;
         text-align: center;
         pointer-events: none;
@@ -70,15 +69,15 @@
       }
     }
 
-    .legend-container {
-        @include flexBox($direction: column);
+    .legend-container-booking-type {
+      @include flexBox($direction: column);
       gap: 0.75rem;
 
-      .legend-item {
-           @include flexBox( $align-items: center);
+      .legend-item-booking-type {
+        @include flexBox($align-items: center);
         gap: 0.5rem;
 
-        .legend-color-dot {
+        .legend-color-dot-booking-type{
           width: 0.75rem;
           height: 0.75rem;
           border-radius: 50%;

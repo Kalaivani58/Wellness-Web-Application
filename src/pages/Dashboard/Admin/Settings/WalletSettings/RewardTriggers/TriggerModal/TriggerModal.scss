@@ -1,7 +1,7 @@
 @use "../../../../../../../styles/mixins" as *;
 @use "../../../../../../../styles/variables" as *;
 
-.modal-container {
+.tri-modal-container {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -10,7 +10,7 @@
   max-width: 90%;
   outline: none;
 
-  .modal-card {
+  .tri-modal-card {
     background-color: #ffffff;
     border-radius: 1rem;
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
@@ -18,36 +18,36 @@
     @include flexBox($direction: column);
     height: 22rem;
 
-    .modal-header {
+    .tri-modal-header {
       @include flexBox($justify-content: space-between, $align-items: center);
       padding-bottom: 1rem;
 
-      .modal-title {
+      .tri-modal-title {
         font-weight: 600;
         font-size: 1.25rem;
       }
     }
 
-    .modal-card-content {
+    .tri-modal-card-content {
       flex-grow: 1;
     }
 
-    .inner-card {
+    .tri-inner-card {
       background-color: rgb(232, 244, 240);
       border-radius: 0.8rem;
       padding: 1.5rem;
       box-shadow: none;
       border: 1px solid #e0e0e0;
-      height: 100%;
+      height: 90%;
       @include flexBox($direction: column);
 
-      .vendor-table-card {
+      .tri-vendor-table-card {
         border-radius: 0.6rem;
         border: 1px solid #d1d5db;
         background-color: #ffffff;
         overflow: hidden;
 
-        .vendor-modal-table {
+        .tri-vendor-modal-table {
           width: 100%;
           border-collapse: collapse;
 
@@ -81,7 +81,7 @@
       }
     }
 
-    .modal-footer-pro {
+    .tri-modal-footer-pro {
       @include flexBox($align-items: center, $justify-content: flex-end);
       padding-top: 1rem;
       gap: 1rem;
@@ -89,7 +89,7 @@
 
 
 
-      .cancel-btn {
+      .tri-cancel-btn {
         border-radius: 0.5rem;
         text-transform: none;
         border-color: #d1d1d1;
@@ -99,7 +99,7 @@
 
       }
 
-      .save-btn {
+      .tri-save-btn {
         background-color: #27ab83;
         border-radius: 0.5rem;
         text-transform: none;
@@ -112,5 +112,40 @@
         }
       }
     }
+  }
+  .custom-switch-root {
+    width: 2.625rem;
+    height: 1.625rem;
+    padding: 0;
+    display: inline-flex;
+  }
+
+  .custom-switch-base {
+    padding: 0.1rem;
+
+    &.Mui-checked {
+      transform: translateX(1rem);
+      color: #ffffff;
+
+      &+.custom-switch-track {
+        background-color: #10b981;
+        opacity: 1;
+        border: none;
+      }
+    }
+  }
+
+  .custom-switch-thumb {
+    background-color: #ffffff;
+    box-shadow: none;
+    margin-top: 0.10rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .custom-switch-track {
+    background-color: #d1d5db;
+    opacity: 1;
+    border-radius: 1rem;
   }
 }

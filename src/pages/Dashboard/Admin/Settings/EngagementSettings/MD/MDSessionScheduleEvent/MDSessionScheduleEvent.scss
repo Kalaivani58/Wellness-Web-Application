@@ -19,6 +19,7 @@
         font-size: 0.9rem;
         background-color: #fff;
       }
+
       .md-search-gif-listing {
         width: 1.25rem;
         height: 1.25rem;
@@ -26,9 +27,9 @@
     }
 
     .md-filters-container-listing {
- 
+
       gap: 0.75rem;
-  @include flexBox( $align-items: center);
+      @include flexBox($align-items: center);
 
       .md-filter-button-listing {
         text-transform: none;
@@ -42,6 +43,7 @@
           border-radius: 0.5rem;
           color: #334155;
         }
+
         .MuiSelect-select {
           padding-top: 0.53125rem;
           padding-bottom: 0.53125rem;
@@ -60,7 +62,7 @@
     color: #475569;
     background-color: #fff;
   }
-  
+
   .MuiTableCell-root {
     text-align: center;
   }
@@ -69,6 +71,7 @@
     .accept-icon {
       color: #10b981;
     }
+
     .reject-icon {
       color: #ef4444;
     }
@@ -78,6 +81,7 @@
     color: #10b981;
     font-weight: 500;
   }
+
   .status-text-rejected {
     color: #ef4444;
     font-weight: 500;
@@ -141,6 +145,7 @@
         font-weight: 600;
         color: #334155;
         font-size: 0.9rem;
+
         &:nth-child(odd) {
           background-color: #ebf1f3;
         }
@@ -149,6 +154,7 @@
       .MuiTableBody-root .MuiTableCell-root {
         padding: 0.8rem;
         border-bottom: none;
+
         &:nth-child(odd) {
           background-color: #ebf1f3;
         }
@@ -172,6 +178,7 @@
         border-radius: 0.5rem;
         text-transform: none;
         color: #fff;
+
         &:hover {
           background-color: #00965e;
         }

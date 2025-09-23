@@ -19,7 +19,7 @@ import {
   IconButton,
   SelectChangeEvent,
 } from "@mui/material";
-import { AccessTime, Edit, CheckCircleOutline, HighlightOff, Close } from "@mui/icons-material"; // Re-added CheckCircleOutline and HighlightOff
+import { AccessTime, Edit, CheckCircleOutline, HighlightOff, Close } from "@mui/icons-material";
 import { LocalizationProvider, StaticDatePicker, DatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
@@ -87,7 +87,7 @@ const EditEventModal: React.FC<{ open: boolean; onClose: () => void; session: Se
                     <TableCell>Est. Attendance</TableCell>
                     <TableCell>Exp. Budget</TableCell>
                     <TableCell>Payable</TableCell>
-                    <TableCell>Status</TableCell> {/* Status is still editable in the modal */}
+                    <TableCell>Status</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -160,12 +160,12 @@ const MDSessionScheduleEvent: React.FC = () => {
     setEditModalOpen(true);
   };
 
-  // Function to handle direct Accept/Reject actions in the table
+
   const handleTableStatusChange = (sessionId: number, newStatus: "Approved" | "Rejected") => {
     setSessions(sessions.map(s => s.id === sessionId ? { ...s, status: newStatus } : s));
     showAlert(`Session status updated to ${newStatus}!`);
   };
-  
+
   const handleSaveSession = (updatedSession: Session) => {
     setSessions(sessions.map(s => s.id === updatedSession.id ? updatedSession : s));
     setEditModalOpen(false);
@@ -193,7 +193,7 @@ const MDSessionScheduleEvent: React.FC = () => {
           <Table stickyHeader>
             <TableHead>
               <TableRow>
-                <TableCell>S.No</TableCell><TableCell>Start Date</TableCell><TableCell>End Date</TableCell><TableCell>Session Name</TableCell><TableCell>Location</TableCell><TableCell>Estimated Attendance</TableCell><TableCell>Expected Budget</TableCell><TableCell>Payable</TableCell><TableCell>Accept/Reject</TableCell><TableCell>Edit</TableCell> {/* Reverted to Accept/Reject header */}
+                <TableCell>S.No</TableCell><TableCell>Start Date</TableCell><TableCell>End Date</TableCell><TableCell>Session Name</TableCell><TableCell>Location</TableCell><TableCell>Estimated Attendance</TableCell><TableCell>Expected Budget</TableCell><TableCell>Payable</TableCell><TableCell>Accept/Reject</TableCell><TableCell>Edit</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -208,15 +208,15 @@ const MDSessionScheduleEvent: React.FC = () => {
                   <TableCell>₹{row.expectedBudget.toLocaleString()}</TableCell>
                   <TableCell>{row.payable}</TableCell>
                   <TableCell>
-                    {/* Re-added Accept/Reject icons for Pending status */}
+
                     {row.status === 'Pending' ? (
                       <Box className="action-cell-icons">
                         <IconButton size="small" onClick={() => handleTableStatusChange(row.id, 'Approved')}><CheckCircleOutline className="accept-icon" /></IconButton>
                         <IconButton size="small" onClick={() => handleTableStatusChange(row.id, 'Rejected')}><HighlightOff className="reject-icon" /></IconButton>
                       </Box>
                     ) : (
-                       // Display current status for Approved/Rejected sessions
-                       <Typography className={`status-text-${row.status.toLowerCase()}`}>{row.status}</Typography>
+
+                      <Typography className={`status-text-${row.status.toLowerCase()}`}>{row.status}</Typography>
                     )}
                   </TableCell>
                   <TableCell>

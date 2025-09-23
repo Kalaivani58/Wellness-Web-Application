@@ -95,18 +95,18 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
 
   return (
     <Modal open={open} onClose={onClose}>
-      <Box className="modal-container">
-        <Card className="modal-card">
-          <Box className="modal-header">
-            <Typography variant="h6" className="modal-title">
+      <Box className="tri-modal-container">
+        <Card className="tri-modal-card">
+          <Box className="tri-modal-header">
+            <Typography variant="h6" className="tri-modal-title">
               {mode === 'add' ? 'Add Reward Trigger' : 'Edit Reward Trigger'}
             </Typography>
             <IconButton onClick={onClose}><CloseIcon /></IconButton>
           </Box>
-          <Box className="modal-card-content">
-            <Card className="inner-card">
-              <Box className="vendor-table-card">
-                <table className="vendor-modal-table">
+          <Box className="tri-modal-card-content">
+            <Card className="tri-inner-card">
+              <Box className="tri-vendor-table-card">
+                <table className="tri-vendor-modal-table">
                   <thead>
                     <tr>
                       <th>Name</th>
@@ -167,7 +167,18 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
                         />
                       </td>
                       <td>
-                        <Switch checked={formData.active} onChange={handleSwitchChange} />
+                        <Switch
+                          disableRipple
+                          classes={{
+                            root: 'custom-switch-root',
+                            switchBase: 'custom-switch-base',
+                            thumb: 'custom-switch-thumb',
+                            track: 'custom-switch-track',
+                            checked: 'Mui-checked',
+                          }}
+                          checked={formData.active}
+                          onChange={handleSwitchChange}
+                        />
                       </td>
                       <td>
                         <TextField
@@ -204,9 +215,9 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
               </Box>
             </Card>
           </Box>
-          <Box className="modal-footer-pro">
-            <Button variant="outlined" className="cancel-btn" onClick={onClose}>Cancel</Button>
-            <Button variant="contained" className="save-btn" startIcon={<CheckIcon />} onClick={handleSave}>Save</Button>
+          <Box className="tri-modal-footer-pro">
+            <Button variant="outlined" className="tri-cancel-btn" onClick={onClose}>Cancel</Button>
+            <Button variant="contained" className="tri-save-btn" startIcon={<CheckIcon />} onClick={handleSave}>Save</Button>
           </Box>
         </Card>
       </Box>

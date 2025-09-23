@@ -3,7 +3,7 @@ import {
   Card,
   CardContent,
   Typography,
-  IconButton,
+  
   Select,
   MenuItem,
   Box,
@@ -24,14 +24,14 @@ import './ReminderFatigueCard.scss';
 import up from '../../../../../../assets/media/gif/up.gif';
 
 const data = [
-    { name: 'Ignored > 1', value: 390 },
-    { name: 'Ignored > 3', value: 210 },
-    { name: 'Ignored > 5', value: 60 },
-    { name: 'Ignored > 7', value: 45 },
-    { name: 'Ignored > 10', value: 30 },
-    { name: 'Ignored > 12', value: 25 },
-    { name: 'Ignored > 15', value: 55 },
-    { name: 'Ignored > 20', value: 50 },
+  { name: 'Ignored > 1', value: 390 },
+  { name: 'Ignored > 3', value: 210 },
+  { name: 'Ignored > 5', value: 60 },
+  { name: 'Ignored > 7', value: 45 },
+  { name: 'Ignored > 10', value: 30 },
+  { name: 'Ignored > 12', value: 25 },
+  { name: 'Ignored > 15', value: 55 },
+  { name: 'Ignored > 20', value: 50 },
 ];
 
 const RoundedBar = (props: any) => {
@@ -57,7 +57,7 @@ const ReminderFatigueCard = () => {
 
   return (
     <Card className="reminder-fatigue-card-fatigue">
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <CardContent className="card-content-fatigue">
         <Box className="card-header-fatigue">
           <Box className="card-title-container-fatigue">
             <Box className="icon-container-fatigue">
@@ -108,7 +108,6 @@ const ReminderFatigueCard = () => {
             </Box>
           </Box>
 
-     
           <Box className="fixed-x-axis-container-fatigue">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} layout="vertical" margin={{ top: 0, right: 20, left: 95, bottom: 0 }}>

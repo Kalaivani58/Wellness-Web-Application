@@ -45,9 +45,9 @@ const CustomYAxisTick = (props: any) => {
 const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         return (
-            <Box className="custom-tooltip">
-                <p className="label">{label}</p>
-                <p className="intro-attended">
+            <Box className="custom-tooltip-att">
+                <p className="label-att">{label}</p>
+                <p className="intro-attended-att">
                     {`Attended: ${payload[0].value}`}
                 </p>
                 <p className="intro-noshow">
@@ -76,24 +76,24 @@ const AttendanceChart = () => {
     return (
         <Card className="attendance-card">
             <CardHeader
-                avatar={<Box className="card-header-avatar-container"> <AttendanceIcon /> </Box>}
-                title={<Typography variant="h6" className="card-header-title"> Attendance vs No-show </Typography>}
+                avatar={<Box className="card-header-avatar-container-att"> <AttendanceIcon /> </Box>}
+                title={<Typography variant="h6" className="card-header-title-att"> Attendance vs No-show </Typography>}
                 action={
                     <>
-                        <Select value={filter} onChange={handleFilterChange} className="filter-select">
+                        <Select value={filter} onChange={handleFilterChange} className="filter-select-att">
                             <MenuItem value="plan">Plan Based</MenuItem>
                             <MenuItem value="individual">Individual</MenuItem>
                         </Select>
                     </>
                 }
             />
-            <Box className="chart-layout-container">
-                <Box className="y-axis-container" style={yAxisStyle}>
+            <Box className="chart-layout-container-att">
+                <Box className="y-axis-container-att" style={yAxisStyle}>
                     <BarChart width={yAxisWidth} height={230} data={[{}]} margin={{ ...chartMargin, left: -30 }}>
                         <YAxis type="number" domain={yAxisDomain} ticks={yAxisTicks} axisLine={false} tickLine={false} tick={<CustomYAxisTick />} />
                     </BarChart>
                 </Box>
-                <Box className="scrollable-chart-container">
+                <Box className="scrollable-chart-container-att">
                     <BarChart width={1000} height={260} data={chartData} margin={chartMargin} barCategoryGap="40%">
                         <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#d1d5db" />
                         <XAxis dataKey="name" axisLine={false} tickLine={false} dy={10} interval={0} />
@@ -104,13 +104,13 @@ const AttendanceChart = () => {
                     </BarChart>
                 </Box>
             </Box>
-            <Box className="legend-wrapper">
-                <Box className="legend-item">
-                    <Box className="legend-dot legend-dot-attended" />
+            <Box className="legend-wrapper-att">
+                <Box className="legend-item-att">
+                    <Box className="legend-dot-att legend-dot-attended" />
                     <Typography variant="body2">Attended</Typography>
                 </Box>
-                <Box className="legend-item">
-                    <Box className="legend-dot legend-dot-noshow" />
+                <Box className="legend-item-att">
+                    <Box className="legend-dot-att legend-dot-noshow" />
                     <Typography variant="body2">No-show</Typography>
                 </Box>
             </Box>
