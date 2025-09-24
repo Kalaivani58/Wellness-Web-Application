@@ -26,7 +26,6 @@ interface CustomLabelProps {
   totalAttended: number;
 }
 
-
 const InnerCircleContent: React.FC<CustomLabelProps> = ({
   cx,
   cy,
@@ -106,10 +105,6 @@ const ParticipationRateCard: React.FC = () => {
   const blueSegmentEndAngle =
     START_ANGLE - (participationPercentage / 100) * TOTAL_ARC_ANGLE;
 
-  const pieData = [
-    { name: 'Attended', value: attended },
-    { name: 'Not Attended', value: invited - attended },
-  ];
 
   return (
     <Card className="participation-rate-card">
@@ -127,21 +122,33 @@ const ParticipationRateCard: React.FC = () => {
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
 
+        
             <Pie
-              data={pieData}
+              data={[{ value: invited }]}
               cx="50%"
               cy="50%"
               startAngle={START_ANGLE}
-
               endAngle={END_ANGLE}
               innerRadius={85}
               outerRadius={100}
               dataKey="value"
               stroke="none"
+            >
+              <Cell fill={COLORS[1]} />
+            </Pie>
 
+            <Pie
+              data={[{ value: attended }]}
+              cx="50%"
+              cy="50%"
+              startAngle={START_ANGLE}
+              endAngle={blueSegmentEndAngle}
+              innerRadius={85}
+              outerRadius={100}
+              dataKey="value"
+              stroke="none"
             >
               <Cell fill={COLORS[0]} />
-              <Cell fill={COLORS[1]} />
             </Pie>
 
 
@@ -150,11 +157,9 @@ const ParticipationRateCard: React.FC = () => {
               cx="50%"
               cy="50%"
               outerRadius={85}
-
               fill="transparent"
               labelLine={false}
               label={({ cx, cy, outerRadius }) => {
-
                 if (
                   typeof cx !== 'number' ||
                   typeof cy !== 'number' ||
@@ -162,7 +167,6 @@ const ParticipationRateCard: React.FC = () => {
                 ) {
                   return null;
                 }
-
                 return (
                   <InnerCircleContent
                     cx={cx}

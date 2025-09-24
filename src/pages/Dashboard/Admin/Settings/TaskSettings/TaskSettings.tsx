@@ -1,6 +1,6 @@
 import React from 'react';
 import AdminTaskSettings from './AdminTaskSettings/AdminTaskSettings';
- import MDTaskSettings from './MDTaskSettings/MDTaskSettings';
+import MDTaskSettings from './MDTaskSettings/MDTaskSettings';
 
 interface TaskSettingsProps {
   branchId: number;
@@ -8,7 +8,7 @@ interface TaskSettingsProps {
 
 const useUserRole = () => {
 
-  return 'md'; 
+  return 'md';
 };
 
 const TaskSettings: React.FC<TaskSettingsProps> = ({ branchId }) => {
@@ -23,7 +23,7 @@ const TaskSettings: React.FC<TaskSettingsProps> = ({ branchId }) => {
   }
 
 
-  return null; 
+  return null;
 };
 
 export default TaskSettings;

@@ -10,7 +10,6 @@ import {
   FormControl,
 } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
-import InsightsIcon from '@mui/icons-material/Insights';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -166,7 +165,7 @@ const TaskTrendOverTime: React.FC = () => {
       <CardContent>
         <Box className="card-header-over">
           <Box className="card-title-section-over">
-         <Box className="icon-container-action">
+         <Box className="icon-container-action-over">
               <img src={task} alt="midnight icon" className="gif-icon-action" />
             </Box>
 

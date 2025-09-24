@@ -26,7 +26,7 @@ const InventoryManagement: React.FC = () => {
     "promotional"
   );
   const [branches, setBranches] = useState<Branch[]>([]);
-  const [branchId, setBranchId] = useState<number | "">(""); // ✅ FIX
+  const [branchId, setBranchId] = useState<number | "">("");
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<

@@ -20,23 +20,23 @@ const averageScore = 4.2;
 
 
 const SmileyIcon = () => (
-  <Box className="icon-ratingscore-action">
-    <img src={ratingscore} alt="ratingscore icon" className="gif-ratingscore-action" />
+  <Box className="feedback-rating-icon-ratingscore-action">
+    <img src={ratingscore} alt="ratingscore icon" className="feedback-rating-gif-ratingscore-action" />
   </Box>
 );
 
 const FeedbackChart = () => {
   return (
     <Card className="feedback-rating-card">
-      <Box className="card-content-wrapper">
+      <Box className="feedback-rating-card-content-wrapper">
         <CardHeader
           avatar={
-            <Box className="header-avatar-box">
+            <Box className="feedback-rating-header-avatar-box">
               <SmileyIcon />
             </Box>
           }
           title={
-            <Typography variant="h6" className="card-header-title">
+            <Typography variant="h6" className="feedback-rating-card-header-title">
               Feedback Rating Comparison
             </Typography>
           }
@@ -47,8 +47,8 @@ const FeedbackChart = () => {
         // }  may be used in the future
         />
         <CardContent>
-          <Box className="chart-layout-box">
-            <Box className="chart-container">
+          <Box className="feedback-rating-chart-layout-box">
+            <Box className="feedback-rating-chart-container">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart cx="50%" cy="50%" outerRadius="65%" data={chartData}>
                   <PolarGrid stroke="#d1d5db" />
@@ -71,23 +71,23 @@ const FeedbackChart = () => {
               </ResponsiveContainer>
             </Box>
 
-            <Box className="info-container">
-              <Box className="average-score-box">
-                <Typography className="average-score-text" color="text.secondary">
+            <Box className="feedback-rating-info-container">
+              <Box className="feedback-rating-average-score-box">
+                <Typography className="feedback-rating-average-score-text" color="text.secondary">
                   Average Feedback Score
                 </Typography>
-                <Box className="average-score-display">
-                  <StarIcon className="star-icon" />
-                  <Typography className="average-score-value" fontWeight={700}>
+                <Box className="feedback-rating-average-score-display">
+                  <StarIcon className="feedback-rating-star-icon" />
+                  <Typography className="feedback-rating-average-score-value" fontWeight={700}>
                     {averageScore}
                   </Typography>
                 </Box>
               </Box>
 
-              <Box className="legend-box">
-                <Box className="legend-dot" />
-                <StarIcon className="star-icon" />
-                <Typography className="legend-text" color="text.secondary">
+              <Box className="feedback-rating-legend-box">
+                <Box className="feedback-rating-legend-dot" />
+                <StarIcon className="feedback-rating-star-icon" />
+                <Typography className="feedback-rating-legend-text" color="text.secondary">
                   Rating
                 </Typography>
               </Box>

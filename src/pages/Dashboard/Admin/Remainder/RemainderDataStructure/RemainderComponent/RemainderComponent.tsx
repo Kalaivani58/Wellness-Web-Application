@@ -57,8 +57,8 @@ const remindersData: Reminder[] = [
 ];
 
 const StatusDisplay: React.FC<{ status: Reminder['status'] }> = ({ status }) => (
-  <Box className={`status-cell ${status.toLowerCase()}`}>
-    <span className="status-dot" />
+  <Box className={`rem-status-cell ${status.toLowerCase()}`}>
+    <span className="rem-status-dot" />
     <Typography variant="body2" component="span">{status}</Typography>
   </Box>
 );
@@ -101,14 +101,14 @@ const EditReminderModal: React.FC<EditModalProps> = ({ open, onClose, reminder, 
 
   return (
     <Modal open={open} onClose={onClose}>
-      <Box className="modal-container-remainder-edit">
-        <Box className="modal-card-remainder-edit">
-          <Box className="modal-header-remainder-edit">
-            <Typography className="modal-title-remainder-edit">Edit Reminder</Typography>
-            <IconButton onClick={onClose} className="close-btn-remainder-edit"><CloseIcon /></IconButton>
+      <Box className="rem-modal-container-remainder-edit">
+        <Box className="rem-modal-card-remainder-edit">
+          <Box className="rem-modal-header-remainder-edit">
+            <Typography className="rem-modal-title-remainder-edit">Edit Reminder</Typography>
+            <IconButton onClick={onClose} className="rem-close-btn-remainder-edit"><CloseIcon /></IconButton>
           </Box>
-          <Box className="inner-card-remainder-edit">
-            <Box className="form-content-card">
+          <Box className="rem-inner-card-remainder-edit">
+            <Box className="rem-form-content-card">
               <TableContainer>
                 <Table>
                   <TableHead>
@@ -152,9 +152,9 @@ const EditReminderModal: React.FC<EditModalProps> = ({ open, onClose, reminder, 
               </TableContainer>
             </Box>
           </Box>
-          <Box className="modal-footer-remainder-edit">
-            <Button variant="outlined" className="cancel-btn-remainder-edit" onClick={onClose}>Cancel</Button>
-            <Button variant="contained" className="save-btn-remainder-edit" onClick={handleUpdateClick}>Update</Button>
+          <Box className="rem-modal-footer-remainder-edit">
+            <Button variant="outlined" className="rem-cancel-btn-remainder-edit" onClick={onClose}>Cancel</Button>
+            <Button variant="contained" className="rem-save-btn-remainder-edit" onClick={handleUpdateClick}>Update</Button>
           </Box>
         </Box>
       </Box>
@@ -170,16 +170,16 @@ interface DeleteModalProps {
 
 const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, onConfirm }) => (
   <Modal open={open} onClose={onClose}>
-    <Box className="modal-container-del">
-      <Box className="modal-card-del">
-        <Box className="modal-header-del">
-          <Typography className="modal-title-del">Confirm Deletion</Typography>
+    <Box className="rem-modal-container-del">
+      <Box className="rem-modal-card-del">
+        <Box className="rem-modal-header-del">
+          <Typography className="rem-modal-title-del">Confirm Deletion</Typography>
           <IconButton onClick={onClose} size="small"><CloseIcon /></IconButton>
         </Box>
         <Typography>Are you sure you want to delete this reminder?</Typography>
-        <Box className="modal-footer-del">
-          <Button variant="outlined" className="cancel-btn" onClick={onClose}>Cancel</Button>
-          <Button variant="contained" color="error" className="delete-btn" onClick={onConfirm}>Delete</Button>
+        <Box className="rem-modal-footer-del">
+          <Button variant="outlined" className="rem-cancel-btn" onClick={onClose}>Cancel</Button>
+          <Button variant="contained" color="error" className="rem-delete-btn" onClick={onConfirm}>Delete</Button>
         </Box>
       </Box>
     </Box>
@@ -205,7 +205,7 @@ const RemainderComponent = () => {
     setAlertSeverity(severity);
     setIsAlertVisible(true);
   };
-  
+
   const handleEditClick = (reminder: Reminder) => {
     setSelectedReminder(reminder);
     setEditModalOpen(true);
@@ -238,25 +238,25 @@ const RemainderComponent = () => {
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Box className="remainder-page-container">
-        <Card className="remainder-table-card">
+      <Box className="rem-remainder-page-container">
+        <Card className="rem-remainder-table-card">
           <CardContent>
-            <Box className="table-header">
+            <Box className="rem-table-header">
               <TextField
-          variant="outlined"
-          size="small"
-          placeholder="Search"
-          className="search-field"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <img src={searchGif} alt="search" className="search-icon-remainder" />
-              </InputAdornment>
-            ),
-          }}
-        />
-              <Box className="filters-container">
-                <FormControl variant="outlined" className="filter-select">
+                variant="outlined"
+                size="small"
+                placeholder="Search"
+                className="rem-search-field"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <img src={searchGif} alt="search" className="rem-search-icon-remainder" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+              <Box className="rem-filters-container">
+                <FormControl variant="outlined" className="rem-filter-select">
                   <Select
                     value={serviceType}
                     onChange={(e) => setServiceType(e.target.value)}
@@ -291,11 +291,11 @@ const RemainderComponent = () => {
                       },
                     }}
                   />
-                  <Box >
+                  <Box>
                     <Button onClick={() => setDate(null)}>Clear</Button>
                   </Box>
                 </Dialog>
-                <FormControl variant="outlined" className="filter-select">
+                <FormControl variant="outlined" className="rem-filter-select">
                   <Select
                     value={reminderType}
                     onChange={(e) => setReminderType(e.target.value)}
@@ -311,7 +311,7 @@ const RemainderComponent = () => {
                     <MenuItem value="Action-Oriented">Action-Oriented</MenuItem>
                   </Select>
                 </FormControl>
-                <FormControl variant="outlined" className="filter-select">
+                <FormControl variant="outlined" className="rem-filter-select">
                   <Select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
@@ -329,38 +329,38 @@ const RemainderComponent = () => {
               </Box>
             </Box>
 
-            <TableContainer className="table-scroll-container">
+            <TableContainer className="rem-table-scroll-container">
               <Table>
-                <TableHead className="table-head">
+                <TableHead className="rem-table-head">
                   <TableRow>
-                    <TableCell className="table-cell">S.No</TableCell>
-                    <TableCell className="table-cell">Reminder Name</TableCell>
-                    <TableCell className="table-cell">Service</TableCell>
-                    <TableCell className="table-cell">Target Audience</TableCell>
-                    <TableCell className="table-cell">Reminder Type</TableCell>
-                    <TableCell className="table-cell">Mode</TableCell>
-                    <TableCell className="table-cell">Trigger Date</TableCell>
-                    <TableCell className="table-cell">Expiry Date</TableCell>
-                    <TableCell className="table-cell">Status</TableCell>
-                    <TableCell className="table-cell">Action</TableCell>
+                    <TableCell className="rem-table-cell">S.No</TableCell>
+                    <TableCell className="rem-table-cell">Reminder Name</TableCell>
+                    <TableCell className="rem-table-cell">Service</TableCell>
+                    <TableCell className="rem-table-cell">Target Audience</TableCell>
+                    <TableCell className="rem-table-cell">Reminder Type</TableCell>
+                    <TableCell className="rem-table-cell">Mode</TableCell>
+                    <TableCell className="rem-table-cell">Trigger Date</TableCell>
+                    <TableCell className="rem-table-cell">Expiry Date</TableCell>
+                    <TableCell className="rem-table-cell">Status</TableCell>
+                    <TableCell className="rem-table-cell">Action</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {reminders.map((row) => (
                     <TableRow key={row.id}>
-                      <TableCell className="table-cell">{row.id}</TableCell>
-                      <TableCell className="table-cell">{row.name}</TableCell>
-                      <TableCell className="table-cell">{row.service}</TableCell>
-                      <TableCell className="table-cell">{row.audience}</TableCell>
-                      <TableCell className="table-cell">{row.type}</TableCell>
-                      <TableCell className="table-cell">{row.mode}</TableCell>
-                      <TableCell className="table-cell">{row.triggerDate}</TableCell>
-                      <TableCell className="table-cell">{row.expiryDate}</TableCell>
-                      <TableCell className="table-cell">
+                      <TableCell className="rem-table-cell">{row.id}</TableCell>
+                      <TableCell className="rem-table-cell">{row.name}</TableCell>
+                      <TableCell className="rem-table-cell">{row.service}</TableCell>
+                      <TableCell className="rem-table-cell">{row.audience}</TableCell>
+                      <TableCell className="rem-table-cell">{row.type}</TableCell>
+                      <TableCell className="rem-table-cell">{row.mode}</TableCell>
+                      <TableCell className="rem-table-cell">{row.triggerDate}</TableCell>
+                      <TableCell className="rem-table-cell">{row.expiryDate}</TableCell>
+                      <TableCell className="rem-table-cell">
                         <StatusDisplay status={row.status} />
                       </TableCell>
-                      <TableCell className="table-cell action-cell">
-                        <Box className="action-icon-container">
+                      <TableCell className="rem-table-cell rem-action-cell">
+                        <Box className="rem-action-icon-container">
                           <IconButton size="small" onClick={() => handleEditClick(row)}>
                             <EditOutlinedIcon fontSize="small" />
                           </IconButton>

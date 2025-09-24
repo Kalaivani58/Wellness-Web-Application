@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
+import { Card, CardContent, Typography, Box } from '@mui/material';
 import {
   LineChart,
   Line,
@@ -37,8 +37,8 @@ const MonthlyActivityChart = () => {
   return (
     <Card className="monthly-activity-card">
       <CardContent>
-        <Box className="card-header">
-          <Box className="card-title">
+        <Box className="monthly-card-header">
+          <Box className="monthly-card-title">
             <Box className="Monthly_Points_Activity_box">
               <img src={recurring} alt="Monthly_Points_Activity" className="Monthly_Points_Activity_icon" />
             </Box>
@@ -49,22 +49,22 @@ const MonthlyActivityChart = () => {
           {/* <IconButton size="small"><MoreVertIcon /></IconButton>         may be used for future */}
         </Box>
 
-        <Box className="y-axis-label">
+        <Box className="monthly-y-axis-label">
           <Typography variant="caption">Points</Typography>
         </Box>
         
-        <Box className="chart-container">
+        <Box className="monthly-chart-container">
     
-          <Box className="fixed-y-axis">
-            <Box className="y-tick">5000</Box>
-            <Box className="y-tick">4000</Box>
-            <Box className="y-tick">3000</Box>
-            <Box className="y-tick">2000</Box>
-            <Box className="y-tick">1000</Box>
-            <Box className="y-tick">0</Box>
+          <Box className="monthly-fixed-y-axis">
+            <Box className="monthly-y-tick">5000</Box>
+            <Box className="monthly-y-tick">4000</Box>
+            <Box className="monthly-y-tick">3000</Box>
+            <Box className="monthly-y-tick">2000</Box>
+            <Box className="monthly-y-tick">1000</Box>
+            <Box className="monthly-y-tick">0</Box>
           </Box>
 
-          <Box className="chart-scroll-container">
+          <Box className="monthly-chart-scroll-container">
             <Box style={{ width: `${calculatedChartWidth}px`, height: '100%' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
@@ -103,13 +103,13 @@ const MonthlyActivityChart = () => {
         </Box>
         
 
-        <Box className="fixed-legend">
-          <Box className="legend-item">
-            <Box className="legend-dot awarded"></Box>
+        <Box className="monthly-fixed-legend">
+          <Box className="monthly-legend-item">
+            <Box className="monthly-legend-dot awarded"></Box>
             <Typography variant="caption">Points Awarded</Typography>
           </Box>
-          <Box className="legend-item">
-            <Box className="legend-dot redeemed"></Box>
+          <Box className="monthly-legend-item">
+            <Box className="monthly-legend-dot redeemed"></Box>
             <Typography variant="caption">Points Redeemed</Typography>
           </Box>
         </Box>

@@ -1,104 +1,104 @@
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
-.wallet-analytics-card {
+.stat-wallet-analytics-card {
   border-radius: 0.75rem;
   box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
   border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 0.2rem;
   background-color: #fff;
   height: 22rem;
- @include flexBox($direction: column);
+  @include flexBox($direction: column);
 
   .MuiCardContent-root {
-    padding: 1rem; 
+    padding: 1rem;
   }
 
-  .wallet-icon-box {
+  .stat-wallet-icon-box {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 0.5rem;
     overflow: hidden;
-   @include flexBox($align-items: center, $justify-content: center);
-    background: #f9fafb; 
+    @include flexBox($align-items: center, $justify-content: center);
+    background: #f9fafb;
     border: 0.063rem solid #e5e7eb;
 
-    .wallet-icon {
+    .stat-wallet-icon {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
   }
 
-  .card-header {
-      @include flexBox($align-items: center, $justify-content: space-between);
-    margin-bottom: 1rem; 
+  .stat-card-header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1rem;
 
-    .card-title {
-         @include flexBox($align-items: center);
+    .stat-card-title {
+      @include flexBox($align-items: center);
       gap: 0.5rem;
       color: #212121;
 
       .MuiTypography-root {
         font-weight: 600;
-        font-size: 0.95rem; 
+        font-size: 0.95rem;
       }
     }
   }
 
-  .stats-container {
+  .stat-stats-container {
     display: flex;
     flex-wrap: wrap;
     margin-top: 4rem;
 
-    .stat-item {
+    .stat-stat-item {
       flex-basis: 50%;
-      padding: 0.25rem; 
+      padding: 0.25rem;
       box-sizing: border-box;
 
-      .stat-box {
-        border: 0.05rem solid #ddd; 
-        border-radius: 0.5rem; 
-        padding: 0.75rem; 
+      .stat-stat-box {
+        border: 0.05rem solid #ddd;
+        border-radius: 0.5rem;
+        padding: 0.75rem;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
         box-sizing: border-box;
 
-        &.conversion-rate {
+        &.stat-conversion-rate {
           border: none;
           flex-direction: row;
           align-items: center;
           justify-content: center;
           gap: 0.5rem;
-          padding: 0.25rem 0.75rem; 
+          padding: 0.25rem 0.75rem;
 
-          .progress-label {
+          .stat-progress-label {
             font-size: 0.8rem;
             color: #6b7280;
           }
         }
 
-        .stat-header {
-             @include flexBox($align-items: center);
+        .stat-stat-header {
+          @include flexBox($align-items: center);
           gap: 0.4rem;
           margin-bottom: 0.2rem;
 
           .MuiTypography-root {
-            font-size: 0.7rem; 
+            font-size: 0.7rem;
             color: #616161;
           }
 
           .MuiSvgIcon-root {
             color: #616161;
-            font-size: 0.9rem; 
+            font-size: 0.9rem;
           }
         }
 
-        .stat-value {
-          font-weight: 600 !important;
-          font-size: 1.1rem !important; 
+        .stat-stat-value {
+          font-weight: 600 ;
+          font-size: 1.1rem ;
           color: #212121;
           line-height: 1.2;
         }
@@ -106,30 +106,30 @@
     }
   }
 
-  .progress-circle-wrapper {
+  .stat-progress-circle-wrapper {
     position: relative;
-    width: 3rem; 
+    width: 3rem;
     height: 3rem;
 
-    .progress-circle-svg {
+    .stat-progress-circle-svg {
       width: 100%;
       height: 100%;
       transform: rotate(-90deg);
     }
 
-    .progress-circle-bg {
+    .stat-progress-circle-bg {
       fill: none;
       stroke: #e5e7eb;
     }
 
-    .progress-circle-fg {
+    .stat-progress-circle-fg {
       fill: none;
       stroke: #f59e0b;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.4s ease;
     }
 
-    .progress-text-container {
+    .stat-progress-text-container {
       position: absolute;
       top: 0;
       left: 0;
@@ -137,8 +137,8 @@
       height: 100%;
       @include flexBox($align-items: center, $justify-content: center);
 
-      .progress-percentage {
-        font-size: 0.9rem; 
+      .stat-progress-percentage {
+        font-size: 0.9rem;
         font-weight: 600;
         color: #111827;
       }

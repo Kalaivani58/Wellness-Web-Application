@@ -1,8 +1,8 @@
-.task-source-mapping-container {
+.tasks-source-mapping-container {
   padding: 16px;
   background-color: #f8f9fa;
 
-  .card-container {
+  .tasks-card-container {
     background-color: #ffffff;
     border-radius: 12px;
     box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
@@ -13,37 +13,37 @@
     }
   }
 
-  .images {
+  .tasks-images {
     width: 25px;
     height: 25px;
   }
 
-  .header,
-  .toolbar,
-  .table-container-wrapper {
+  .tasks-header,
+  .tasks-toolbar,
+  .tasks-table-container-wrapper {
     margin-bottom: 16px;
   }
 
-  .header {
+  .tasks-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding-bottom: 12px;
 
-    .title {
+    .tasks-title {
       font-size: 1.5rem;
       font-weight: 600;
       color: #212121;
     }
 
-    .filters {
+    .tasks-filters {
       display: flex;
       gap: 8px;
     }
   }
 
-  .toolbar {
-    .search-field {
+  .tasks-toolbar {
+    .tasks-search-field {
       width: 100%;
       max-width: 250px;
 
@@ -54,7 +54,7 @@
     }
   }
 
-  .filter-button {
+  .tasks-filter-button {
     background-color: #fff;
     border: 1px solid #e0e0e0;
     color: #333;
@@ -67,13 +67,13 @@
     }
   }
 
-  .table-container-wrapper {
+  .tasks-table-container-wrapper {
     overflow-x: hidden;
     max-height: 18rem;
     overflow-y: auto;
   }
 
-  .table {
+  .tasks-table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
@@ -99,12 +99,12 @@
       font-size: 0.8rem;
     }
 
-    .task-id-link {
+    .tasks-id-link {
       color: #1976d2;
       font-weight: 500;
     }
 
-    // --- Custom Toggle Switch Styles (from your snippet) ---
+ 
     .MuiSwitch-root {
       width: 2.625rem;
       height: 1.625rem;

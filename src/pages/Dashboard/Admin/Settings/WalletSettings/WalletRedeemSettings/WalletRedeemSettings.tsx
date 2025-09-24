@@ -41,10 +41,10 @@ const DeleteConfirmationModal: React.FC<{
         slotProps={{ backdrop: { timeout: 500 } }}
     >
         <Fade in={open}>
-            <Box className="modal-container-del-pro">
-                <Card className="modal-card-del-pro">
-                    <Box className="modal-header-del-pro">
-                        <Typography variant="h6" className="modal-title-del-pro">
+            <Box className="wr-modal-container-del-pro">
+                <Card className="wr-modal-card-del-pro">
+                    <Box className="wr-modal-header-del-pro">
+                        <Typography variant="h6" className="wr-modal-title-del-pro">
                             Confirm Deletion
                         </Typography>
                         <IconButton onClick={onClose} size="small">
@@ -56,18 +56,18 @@ const DeleteConfirmationModal: React.FC<{
                             Are you sure you want to delete this redeem item?
                         </Typography>
                     </CardContent>
-                    <Box className="modal-footer-del-pro">
+                    <Box className="wr-modal-footer-del-pro">
                         <Button
                             variant="outlined"
                             onClick={onClose}
-                            className="cancel-btn"
+                            className="wr-cancel-btn"
                         >
                             Cancel
                         </Button>
                         <Button
                             variant="contained"
                             color="error"
-                            className="save-btn"
+                            className="wr-save-btn"
                             onClick={onConfirm}
                         >
                             Delete
@@ -162,32 +162,32 @@ const WalletRedeemSettings = () => {
                 onClose={() => setIsAlertVisible(false)}
             />
             <LocalizationProvider dateAdapter={AdapterDayjs}>
-                <Card className="wallet-redeem-settings-wrapper">
+                <Card className="wr-wallet-redeem-settings-wrapper">
                     <CardContent>
-                        <Box className="wrapper-header">
+                        <Box className="wr-wrapper-header">
                             <Typography variant="h6" component="div">
                                 Wallet Redeem Settings
                             </Typography>
                         </Box>
 
-                        <Card className="inner-card">
-                            <Box className="card-header">
-                                <span className="header-cell">Redeem Option</span>
-                                <span className="header-cell">Points Required</span>
-                                <span className="header-cell">Validity Period</span>
-                                <span className="header-cell">Max Quantity</span>
-                                <span className="header-cell">Active</span>
-                                <span className="header-cell">Reset</span>
+                        <Card className="wr-inner-card">
+                            <Box className="wr-card-header">
+                                <span className="wr-header-cell">Redeem Option</span>
+                                <span className="wr-header-cell">Points Required</span>
+                                <span className="wr-header-cell">Validity Period</span>
+                                <span className="wr-header-cell">Max Quantity</span>
+                                <span className="wr-header-cell">Active</span>
+                                <span className="wr-header-cell">Reset</span>
                             </Box>
-                            <Box className="card-body add-item-form">
+                            <Box className="wr-card-body wr-add-item-form">
                                 <TextField value={newItemName} onChange={(e) => setNewItemName(e.target.value)} variant="outlined" size="small" placeholder="Enter Name" />
                                 <TextField value={newItemPoints} onChange={(e) => setNewItemPoints(e.target.value)} variant="outlined" size="small" placeholder="Enter Number" type="number" />
-                                <Box className="date-picker-container">
+                                <Box className="wr-date-picker-container">
                                     <DatePicker
                                         value={newItemStartDate}
                                         onChange={(newValue) => setNewItemStartDate(newValue)}
                                         renderInput={(params) => (
-                                            <TextField {...params} size="small" placeholder="Select Date " className="date-picker-input" />
+                                            <TextField {...params} size="small" placeholder="Select Date " className="wr-date-picker-input" />
                                         )}
                                     />
                                     -
@@ -195,44 +195,44 @@ const WalletRedeemSettings = () => {
                                         value={newItemEndDate}
                                         onChange={(newValue) => setNewItemEndDate(newValue)}
                                         renderInput={(params) => (
-                                            <TextField {...params} size="small" placeholder="Select Date " className="date-picker-input" />
+                                            <TextField {...params} size="small" placeholder="Select Date " className="wr-date-picker-input" />
                                         )}
                                     />
                                 </Box>
                                 <TextField value={newItemMaxQty} onChange={(e) => setNewItemMaxQty(e.target.value)} variant="outlined" size="small" placeholder="Enter Number" type="number" />
-                                <Switch checked={newItemActive} onChange={(e) => setNewItemActive(e.target.checked)} className="custom-switch" />
+                                <Switch checked={newItemActive} onChange={(e) => setNewItemActive(e.target.checked)} className="wr-custom-switch" />
                                 <IconButton onClick={handleReset}><RefreshIcon /></IconButton>
                             </Box>
-                            <Box className="card-footer">
-                                <Button className="add-button" startIcon={<AddIcon />} onClick={handleAddItem}>Add</Button>
+                            <Box className="wr-card-footer">
+                                <Button className="wr-add-button" startIcon={<AddIcon />} onClick={handleAddItem}>Add</Button>
                             </Box>
                         </Card>
 
-                        <Card className="inner-card rules-card">
-                            <Box className="card-header">
-                                <Typography className="header-title">Redemption Rules</Typography>
+                        <Card className="wr-inner-card wr-rules-card">
+                            <Box className="wr-card-header">
+                                <Typography className="wr-header-title">Redemption Rules</Typography>
                             </Box>
-                            <Box className="card-body">
-                                <Box className="config-row">
+                            <Box className="wr-card-body">
+                                <Box className="wr-config-row">
                                     <Typography>Max Redemptions per Member / Month</Typography>
-                                    <TextField variant="outlined" size="small" type="number" defaultValue={2} className="rules-input" />
+                                    <TextField variant="outlined" size="small" type="number" defaultValue={2} className="wr-rules-input" />
                                 </Box>
-                                <Box className="config-row">
+                                <Box className="wr-config-row">
                                     <Typography>Allow Redemption in App Only</Typography>
-                                    <Switch checked={appRedemption} onChange={(e) => setAppRedemption(e.target.checked)} className="custom-switch" />
+                                    <Switch checked={appRedemption} onChange={(e) => setAppRedemption(e.target.checked)} className="wr-custom-switch" />
                                 </Box>
                             </Box>
                         </Card>
 
-                        <Box className="list-section-header">
+                        <Box className="wr-list-section-header">
                             <Typography variant="h6" component="div">
                                 Redeem Items List
                             </Typography>
                         </Box>
-                        <TableContainer component={Paper} className="table-container">
-                            <Table className="redeem-items-table">
+                        <TableContainer component={Paper} className="wr-table-container">
+                            <Table className="wr-redeem-items-table">
                                 <TableHead>
-                                    <TableRow className="table-header-row">
+                                    <TableRow className="wr-table-header-row">
                                         <TableCell>Redeem Option</TableCell>
                                         <TableCell>Points Required</TableCell>
                                         <TableCell>Validity Period</TableCell>
@@ -244,15 +244,15 @@ const WalletRedeemSettings = () => {
                                 <TableBody>
                                     {redeemItems.map((item) => (
                                         <TableRow key={item.id}>
-                                            <TableCell><Box className="cell-content">{item.name}</Box></TableCell>
-                                            <TableCell><Box className="cell-content">{item.points}</Box></TableCell>
-                                            <TableCell><Box className="cell-content">{item.validity}</Box></TableCell>
-                                            <TableCell><Box className="cell-content">{item.maxQty}</Box></TableCell>
+                                            <TableCell><Box className="wr-cell-content">{item.name}</Box></TableCell>
+                                            <TableCell><Box className="wr-cell-content">{item.points}</Box></TableCell>
+                                            <TableCell><Box className="wr-cell-content">{item.validity}</Box></TableCell>
+                                            <TableCell><Box className="wr-cell-content">{item.maxQty}</Box></TableCell>
                                             <TableCell>
                                                 <Switch
                                                     checked={item.active}
                                                     onChange={() => handleToggle(item.id)}
-                                                    className="custom-switch"
+                                                    className="wr-custom-switch"
                                                 />
                                             </TableCell>
                                             <TableCell>

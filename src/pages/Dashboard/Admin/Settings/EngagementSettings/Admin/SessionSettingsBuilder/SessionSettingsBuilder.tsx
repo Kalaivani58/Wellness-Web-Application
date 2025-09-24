@@ -47,20 +47,20 @@ const SessionSettingsBuilder = () => {
   const [endDate, setEndDate] = useState<Dayjs | null>(null);
   const [startDatePickerAnchor, setStartDatePickerAnchor] = useState<null | HTMLElement>(null);
   const [endDatePickerAnchor, setEndDatePickerAnchor] = useState<null | HTMLElement>(null);
-  const [mdBufferDays, setMdBufferDays] = useState<number>(5);
+  const [mdBufferDays, setMdBufferDays] = useState<number>(1);
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [uploadError, setUploadError] = useState<string>('');
 
   useEffect(() => {
     const handleBufferDaysChange = (event: CustomEvent) => {
-      const newBufferDays = parseInt(event.detail) || 5;
+      const newBufferDays = parseInt(event.detail) || 1;
       setMdBufferDays(newBufferDays);
     };
 
     const savedBufferDays = localStorage.getItem('mdBufferDays');
     if (savedBufferDays) {
-      setMdBufferDays(parseInt(savedBufferDays) || 5);
+      setMdBufferDays(parseInt(savedBufferDays) || 1);
     }
 
     window.addEventListener('bufferDaysChanged', handleBufferDaysChange as EventListener);

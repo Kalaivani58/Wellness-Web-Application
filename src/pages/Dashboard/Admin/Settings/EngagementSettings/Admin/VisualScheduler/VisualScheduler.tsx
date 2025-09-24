@@ -153,7 +153,7 @@ const WeekView: React.FC<ViewProps> = ({ currentDate, events, onEventClick }) =>
         const [hour, minute] = time.split(':').map(Number);
         return (hour - 7) * 60 + minute;
     };
-    
+
     const formatAmPm = (hour: number) => {
         if (hour === 12) return '12 pm';
         if (hour > 12) return `${hour - 12} pm`;
@@ -185,7 +185,7 @@ const WeekView: React.FC<ViewProps> = ({ currentDate, events, onEventClick }) =>
                         const height = Math.max(bottom - top, 60);
                         const duration = differenceInCalendarDays(event.endDate, event.startDate) + 1;
                         return (
-                            <EventPill key={event.id} event={event} onClick={onEventClick} style={{ position: 'absolute', gridColumn: `${dayIndex + 1} / span ${duration}`, top: `${top}px`, height: `${height}px`, left: '4px', right: '4px', zIndex: 1 }} />
+                            <EventPill key={event.id} event={event} onClick={onEventClick} style={{ position: 'absolute', gridColumn: `${dayIndex + 1} / span ${duration}`, top: `${top}px`, height: `${height}px`, left: '0.25rem', right: '0.25rem', zIndex: 1 }} />
                         );
                     })}
                 </Box>

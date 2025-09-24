@@ -10,7 +10,6 @@ import {
   FormControl,
 } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
-import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
 import './TasksByServiceModule.scss';
 import clipboardgear from '../../../../../../assets/media/gif/clipboard-gear.gif';
 
@@ -51,7 +50,7 @@ const TasksByServiceModule: React.FC = () => {
       
         <Box className="card-header-by-service-module">
           <Box className="card-title-section-by-service-module">
-             <Box className="icon-container-action">
+             <Box className="icon-container-action-service-module">
               <img src={clipboardgear} alt="midnight icon" className="gif-icon-action" />
             </Box>
             <Typography variant="h6" component="div" className="card-title-title-by-service-module">

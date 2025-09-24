@@ -27,13 +27,13 @@ const BookingTypeChart = () => {
     return (
         <Card className="booking-type-card">
             <CardHeader
-                avatar={<Box className="card-header-avatar-container"> <BookingTypeIcon /> </Box>}
-                title={<Typography variant="h6" component="div" className="card-header-title"> Plan-based vs Individual Bookings </Typography>}
+                avatar={<Box className="card-header-avatar-container-booking-type"> <BookingTypeIcon /> </Box>}
+                title={<Typography variant="h6"  className="card-header-title-booking-type"> Plan-based vs Individual Bookings </Typography>}
             // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>} may be used in the future
             />
             <Box className="booking-type-chart-container">
 
-                <Box className="pie-chart-wrapper">
+                <Box className="pie-chart-wrapper-booking-type">
                     <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                             <Pie
@@ -53,7 +53,7 @@ const BookingTypeChart = () => {
                         </PieChart>
                     </ResponsiveContainer>
 
-                    <Box className="pie-chart-center-text">
+                    <Box className="pie-chart-center-text-booking-type">
                         <Typography variant="body2" color="textSecondary">
                             Total Booking
                         </Typography>
@@ -63,10 +63,10 @@ const BookingTypeChart = () => {
                     </Box>
                 </Box>
 
-                <Box className="legend-container">
+                <Box className="legend-container-booking-type">
                     {data.map((entry, index) => (
-                        <Box key={entry.name} className="legend-item">
-                            <Box className="legend-color-dot" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
+                        <Box key={entry.name} className="legend-item-booking-type">
+                            <Box className="legend-color-dot-booking-type" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                             <Typography variant="body2">{entry.name}</Typography>
                         </Box>
                     ))}

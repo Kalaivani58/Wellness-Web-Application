@@ -290,18 +290,50 @@ export const GET_OFFERS_METRICS_PT_RENEWAL =   `${BASE_URL}/offers/metrics/pt-re
 
 export const GET_OFFERS_METRICS_CLASS_BOOKING =   `${BASE_URL}/offers/metrics/class-booking`;
 
-export const GET_VENDOR_ITEMS_API = `${BASE_URL}/post-payment/vendor-items/list`;
+export const GET_VENDOR_ITEMS_API = `${BASE_URL}/vendor-management/vendor-items/list`;
 
-export const CREATE_VENDOR_ITEM_API = `${BASE_URL}/post-payment/vendor-items/create`;
+export const CREATE_VENDOR_ITEM_API = `${BASE_URL}/vendor-management/vendor-items/create`;
 
-export const UPDATE_VENDOR_ITEM_API = `${BASE_URL}/post-payment/vendor-items/update`;
+export const UPDATE_VENDOR_ITEM_API = `${BASE_URL}/vendor-management/vendor-items/update`;
 
-export const DELETE_VENDOR_ITEM_API = `${BASE_URL}/post-payment/vendor-items/delete`;
+export const DELETE_VENDOR_ITEM_API = `${BASE_URL}/vendor-management/vendor-items/delete`;
 
-export const GET_VENDOR_EQUIPMENTS_API = `${BASE_URL}/post-payment/vendor-equipment/list`;
+export const GET_VENDOR_EQUIPMENTS_API = `${BASE_URL}/vendor-management/vendor-equipment/list`;
 
-export const CREATE_VENDOR_EQUIPMENT_API = `${BASE_URL}/post-payment/vendor-equipment/create`;
+export const CREATE_VENDOR_EQUIPMENT_API = `${BASE_URL}/vendor-management/vendor-equipment/create`;
 
-export const UPDATE_VENDOR_EQUIPMENT_API = `${BASE_URL}/post-payment/vendor-equipment/update`;
+export const UPDATE_VENDOR_EQUIPMENT_API = `${BASE_URL}/vendor-management/vendor-equipment/update`;
 
-export const DELETE_VENDOR_EQUIPMENT_API = `${BASE_URL}/post-payment/vendor-equipment/delete`;
+export const DELETE_VENDOR_EQUIPMENT_API = `${BASE_URL}/vendor-management/vendor-equipment/delete`;
+
+export const GET_INVENTORY_ITEMS_API = `${BASE_URL}/inventory/promo-inv/promo-items/list`;
+
+export const CREATE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/create`;
+
+export const UPDATE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/update`;
+
+export const DELETE_INVENTORY_ITEM_API = `${BASE_URL}/inventory/promo-inv/delete`;
+
+export const GET_INVENTORY_ISSUED_ITEMS_API = `${BASE_URL}/inventory/promo-inv/promo-issues/list`;
+
+export const GET_MOST_ISSUED_ITEMS_API = `${BASE_URL}/inventory/promo-inv/analytics/most-issued-items`;
+
+export const GET_ITEM_USAGE_BY_SERVICE_API = `${BASE_URL}/inventory/promo-inv/analytics/item-usage-by-service`;
+
+export const GET_STOCK_USAGE_OVER_TIME_API = `${BASE_URL}/inventory/promo-inv/analytics/stock-usage-over-time`;
+
+export const GET_INVENTORY_EQUIPMENTS_API = `${BASE_URL}/inventory/ops-inv/equipment/list`;
+
+export const CREATE_INVENTORY_EQUIPMENT_API = `${BASE_URL}/inventory/ops-inv/create`; 
+
+export const UPDATE_INVENTORY_EQUIPMENT_API = `${BASE_URL}/inventory/ops-inv/update`;
+
+export const DELETE_INVENTORY_EQUIPMENT_API = `${BASE_URL}/inventory/ops-inv/delete`;
+
+export const GET_INVENTORY_ISSUED_EQUIPMENTS_API = `${BASE_URL}/inventory/ops-inv/issue/list`;
+
+export const GET_EQUIPMENT_RATINGS_API = `${BASE_URL}/inventory/promo-inv/analytics/stock-usage-over-time`;
+
+export const GET_MAINTENANCE_COSTS_API = `${BASE_URL}/inventory/ops-inv/analytics/maintenance-cost-over-months`;
+
+export const GET_EQUIPMENT_CONDITION_STATUS_API = `${BASE_URL}/inventory/ops-inv/analytics/equipment-condition-status`;

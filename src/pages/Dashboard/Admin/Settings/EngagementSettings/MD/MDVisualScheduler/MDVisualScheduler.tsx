@@ -1,5 +1,5 @@
 import React, { useState, useRef, useLayoutEffect } from 'react';
-import { Box, Stack, Typography, IconButton, Tooltip } from '@mui/material';
+import { Box, Stack, Typography, IconButton, Tooltip, Button } from '@mui/material';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import {
@@ -23,7 +23,7 @@ import {
 } from 'date-fns';
 import './MDVisualScheduler.scss';
 
-// INTERFACE & DATA SETUP
+
 interface CalendarEvent {
     id: number;
     title: string;
@@ -31,8 +31,8 @@ interface CalendarEvent {
     startDate: Date;
     endDate: Date;
     status: 'Approved' | 'Pending' | 'Rejected';
-    startTime?: string; // For Week View
-    endTime?: string;   // For Week View
+    startTime?: string;
+    endTime?: string;
 }
 
 type ViewMode = 'Week' | 'Month' | 'Year';
@@ -49,7 +49,7 @@ const plannedEvents: CalendarEvent[] = [
     { id: 5, title: 'New Year Party Plan', target: 'Committee', startDate: new Date('2025-10-24'), endDate: new Date('2025-10-24'), status: 'Approved', startTime: '15:00', endTime: '16:00' },
 ];
 
-// REUSABLE COMPONENTS
+
 interface SlidingToggleButtonProps<T extends string> {
     options: T[];
     value: T;
@@ -71,9 +71,9 @@ const SlidingToggleButton = <T extends string>({ options, value, onChange }: Sli
         <Box className="md-sliding-toggle-container" ref={containerRef}>
             <Box className="md-slider" style={sliderStyle} />
             {options.map((option) => (
-                <button key={option} className={`md-option-button ${value === option ? 'md-active' : ''}`} onClick={() => onChange(option)}>
+                <Button key={option} className={`md-option-button ${value === option ? 'md-active' : ''}`} onClick={() => onChange(option)} disableRipple>
                     {option}
-                </button>
+                </Button>
             ))}
         </Box>
     );
@@ -88,18 +88,18 @@ interface EventPillProps {
 const EventPill: React.FC<EventPillProps> = ({ event, onClick, style }) => {
     return (
         <Box className={`md-event-pill md-status-${event.status.toLowerCase()}`} style={style} onClick={() => onClick?.(event)}>
-            <Box className="md-event-title">{event.title}</Box>
-            <Box className="md-event-details">Target: <span className="md-event-blue-text">{event.target}</span></Box>
-            <Box className="md-event-details">
-                <span className="md-event-blue-text">
+            <Typography component="div" className="md-event-title">{event.title}</Typography>
+            <Typography component="div" className="md-event-details">Target: <Typography component="span" className="md-event-blue-text">{event.target}</Typography></Typography>
+            <Typography component="div" className="md-event-details">
+                <Typography component="span" className="md-event-blue-text">
                     {format(event.startDate, 'MMM dd')} - {format(event.endDate, 'MMM dd')}
-                </span>
-            </Box>
+                </Typography>
+            </Typography>
         </Box>
     );
 };
 
-// HEADER COMPONENT
+
 interface CalendarHeaderProps {
     currentDate: Date;
     viewMode: ViewMode;
@@ -136,7 +136,7 @@ const CalendarHeader: React.FC<CalendarHeaderProps> = ({ currentDate, viewMode, 
     );
 };
 
-// VIEW COMPONENTS
+
 interface ViewProps {
     currentDate: Date;
     events: CalendarEvent[];
@@ -153,7 +153,7 @@ const WeekView: React.FC<ViewProps> = ({ currentDate, events, onEventClick }) =>
         const [hour, minute] = time.split(':').map(Number);
         return (hour - 7) * 60 + minute;
     };
-    
+
     const formatAmPm = (hour: number) => {
         if (hour === 12) return '12 pm';
         if (hour > 12) return `${hour - 12} pm`;
@@ -185,7 +185,7 @@ const WeekView: React.FC<ViewProps> = ({ currentDate, events, onEventClick }) =>
                         const height = Math.max(bottom - top, 60);
                         const duration = differenceInCalendarDays(event.endDate, event.startDate) + 1;
                         return (
-                            <EventPill key={event.id} event={event} onClick={onEventClick} style={{ position: 'absolute', gridColumn: `${dayIndex + 1} / span ${duration}`, top: `${top}px`, height: `${height}px`, left: '4px', right: '4px', zIndex: 1 }} />
+                            <EventPill key={event.id} event={event} onClick={onEventClick} style={{ position: 'absolute', gridColumn: `${dayIndex + 1} / span ${duration}`, top: `${top}px`, height: `${height}px`, left: '0.25rem', right: '0.25rem', zIndex: 1 }} />
                         );
                     })}
                 </Box>
@@ -208,7 +208,7 @@ const MonthView: React.FC<ViewProps> = ({ currentDate, events, onEventClick }) =
                 const startingEvents = events.filter(event => isSameDay(event.startDate, day)).sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
                 return (
                     <Box key={day.toString()} className={`md-day-cell ${!isSameMonth(day, currentDate) ? 'md-outside-month' : ''} ${isSameDay(day, today) ? 'md-today' : ''}`}>
-                        <span className="md-day-number">{format(day, 'd')}</span>
+                        <Typography component="span" className="md-day-number">{format(day, 'd')}</Typography>
                         <Box className="md-events-container">
                             {startingEvents.map((event, index) => {
                                 const duration = differenceInCalendarDays(event.endDate, event.startDate) + 1;
@@ -235,17 +235,17 @@ const MiniCalendar: React.FC<MiniCalendarProps> = ({ month, events, onMonthClick
         <Box className="md-mini-calendar" onClick={() => onMonthClick(month)}>
             <Box className="md-month-title">{format(month, 'MMMM')}</Box>
             <Box className="md-mini-grid">
-                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => <span key={d} className="md-day-header">{d}</span>)}
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => <Typography component="span" key={d} className="md-day-header">{d}</Typography>)}
                 {days.map((day, i) => {
                     const eventsOnDay = events.filter(e => isSameDay(e.startDate, day));
                     const hasEvents = eventsOnDay.length > 0;
-                    const tooltipContent = hasEvents ? (<div>{eventsOnDay.map(e => <EventPill key={e.id} event={e} />)}</div>) : '';
+                    const tooltipContent = hasEvents ? (<Box>{eventsOnDay.map(e => <EventPill key={e.id} event={e} />)}</Box>) : '';
                     return (
                         <Tooltip title={tooltipContent} key={i} arrow placement="top" componentsProps={{ tooltip: { className: 'md-year-view-tooltip' }, arrow: { className: 'md-year-view-tooltip-arrow' } }}>
-                            <span className={`md-day-cell ${!isSameMonth(day, month) ? 'md-outside-month' : ''} ${hasEvents ? 'md-has-event' : ''}`}>
+                            <Box component="span" className={`md-day-cell ${!isSameMonth(day, month) ? 'md-outside-month' : ''} ${hasEvents ? 'md-has-event' : ''}`}>
                                 {format(day, 'd')}
-                                {hasEvents && <Box className="md-event-dots-container">{eventsOnDay.slice(0, 2).map(e => <div key={e.id} className={`md-event-dot md-status-${e.status.toLowerCase()}`}></div>)}</Box>}
-                            </span>
+                                {hasEvents && <Box className="md-event-dots-container">{eventsOnDay.slice(0, 2).map(e => <Box key={e.id} className={`md-event-dot md-status-${e.status.toLowerCase()}`}></Box>)}</Box>}
+                            </Box>
                         </Tooltip>
                     );
                 })}
@@ -272,7 +272,7 @@ const YearView: React.FC<YearViewProps> = ({ currentDate, events, onMonthClick }
     );
 };
 
-// MAIN COMPONENT
+
 const MDVisualScheduler: React.FC = () => {
     const [currentDate, setCurrentDate] = useState(new Date('2025-09-17'));
     const [viewMode, setViewMode] = useState<ViewMode>('Week');

@@ -2,11 +2,10 @@
 @use "../../../../../../styles/variables" as *;
 
 
-.booking-trend-card {
- border-radius: 1rem;
+.booking-trend-card-hashtags {
+  border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   height: 24rem;
   margin: auto;
@@ -29,12 +28,13 @@
     height: 80%;
     object-fit: contain;
   }
-  .card-header-title {
+
+  .card-header-title-hashtags {
     font-size: 1rem;
     font-weight: 600;
   }
 
-  .booking-trend-icon {
+  .booking-trend-icon-hashtags {
     width: 1.5rem;
     height: 1.5rem;
     stroke: #4b5563;
@@ -44,40 +44,42 @@
     fill: none;
   }
 
-  .chart-container {
-       @include flexBox($direction: row);
+  .chart-container-hashtags {
+    @include flexBox($direction: row);
     overflow-x: auto;
     height: 19rem;
 
-    .y-axis-container {
+    .y-axis-container-hashtags {
       width: 3.125rem;
     }
 
-    .chart-scroll-container {
+    .chart-scroll-container-hashtags {
       flex: 1;
       overflow-x: auto;
 
-        &::-webkit-scrollbar {
+      &::-webkit-scrollbar {
         height: 0.5rem;
       }
+
       &::-webkit-scrollbar-thumb {
         background-color: #d1d5db;
         border-radius: 0.25rem;
       }
+
       &::-webkit-scrollbar-track {
         background-color: transparent;
       }
     }
   }
 
-  .y-axis-tick {
+  .y-axis-tick-hashtags {
     fill: #6b7280;
     font-size: 0.75rem;
     text-anchor: end;
     dominant-baseline: middle;
   }
 
-  .x-axis {
+  .x-axis-hashtags {
     font-size: 0.75rem;
     fill: #6b7280;
   }

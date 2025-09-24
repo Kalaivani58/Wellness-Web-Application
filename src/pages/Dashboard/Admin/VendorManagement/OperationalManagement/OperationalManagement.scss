@@ -97,7 +97,7 @@
     .MuiSwitch-thumb {
       background-color: #ffffff;
       box-shadow: none;
-      margin-top: 0.10rem;
+      margin-top: 0.1rem;
       width: 1.2rem;
       height: 1.2rem;
     }
@@ -130,8 +130,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 80rem;
-  max-width: 90%;
+  width: 62.5rem;
+  max-width: 100%;
   outline: none;
 
   .modal-card {
@@ -139,6 +139,9 @@
     border-radius: 1rem;
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
     padding: 1rem;
+    height: 30rem;
+    display: flex;
+    flex-direction: column;
 
     .modal-header-opr {
       display: flex;
@@ -167,8 +170,9 @@
       margin-top: 1rem;
       border: 0.063rem solid rgb(116, 116, 116);
       padding-bottom: 1rem;
-      width: 76rem;
-      height: 25rem;
+      height: 22rem;
+      display: flex;
+      flex-direction: column;
 
       .MuiSwitch-root {
         width: 2.625rem;
@@ -195,7 +199,7 @@
       .MuiSwitch-thumb {
         background-color: #ffffff;
         box-shadow: none;
-        margin-top: 0.10rem;
+        margin-top: 0.1rem;
         width: 1.2rem;
         height: 1.2rem;
       }

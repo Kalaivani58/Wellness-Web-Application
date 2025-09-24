@@ -1,11 +1,10 @@
-@use "../../../../../../styles/mixins" as *; 
-@use "../../../../../../styles/variables" as *; 
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
 
 .most-attended-card-session {
   border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   height: 24rem;
   margin: auto;
@@ -47,7 +46,7 @@
 
   .card-title-session {
     font-weight: 600;
-    font-size: 1rem; 
+    font-size: 1rem;
     color: #1e293b;
     margin: 0;
   }
@@ -64,7 +63,7 @@
   .chart-scroll-container-session,
   .chart-wrapper-session,
   .fixed-x-axis-container-session {
-    font-size: 0.8rem; 
+    font-size: 0.8rem;
   }
 
   .chart-layout-container-session {
@@ -83,10 +82,12 @@
     &::-webkit-scrollbar {
       width: 0.4rem;
     }
+
     &::-webkit-scrollbar-thumb {
       background-color: #d1d5db;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f5f9;
     }
@@ -98,6 +99,6 @@
 
   .fixed-x-axis-container-session {
     flex-shrink: 0;
-    height: 1.875rem; 
+    height: 1.875rem;
   }
 }

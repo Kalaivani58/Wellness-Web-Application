@@ -34,11 +34,18 @@ const data = [
 
 const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
+    const planned = payload[0].value as number;
+    const actual = payload[1].value as number;
+    const variance = planned - actual;
+
     return (
       <Box className="custom-tooltip-bvc">
         <p className="tooltip-label">{label}</p>
-        <p className="tooltip-item planned">{`Planned: ₹${payload[0].value?.toLocaleString()}`}</p>
-        <p className="tooltip-item actual">{`Actual: ₹${payload[1].value?.toLocaleString()}`}</p>
+        <p className="tooltip-item planned">{`Planned: ₹${planned.toLocaleString()}`}</p>
+        <p className="tooltip-item actual">{`Actual: ₹${actual.toLocaleString()}`}</p>
+        <p className={`tooltip-item variance ${variance < 0 ? 'negative-variance' : 'positive-variance'}`}>
+          {`Variance: ₹${variance.toLocaleString()}`}
+        </p>
       </Box>
     );
   }

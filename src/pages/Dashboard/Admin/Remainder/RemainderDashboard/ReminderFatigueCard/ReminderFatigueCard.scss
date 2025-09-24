@@ -4,10 +4,16 @@
 .reminder-fatigue-card-fatigue {
   border-radius: 0.6rem;
   padding: 0.75rem;
-  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174) !important;
   border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 2rem;
   height: 20rem;
+
+  .card-content-fatigue {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
 
   .card-header-fatigue {
     @include flexBox($justify-content: space-between, $align-items: center);
@@ -27,6 +33,7 @@
     border-radius: 0.5rem;
     color: #5f6368;
   }
+
   .gif-icon-fatigue {
     width: 1.5rem;
     height: 1.5rem;
@@ -43,7 +50,6 @@
   .card-controls-fatigue {
     @include flexBox($align-items: center);
     gap: 0.5rem;
- 
   }
 
   .service-select-form-fatigue {
@@ -52,16 +58,13 @@
       border-radius: 0.375rem;
       font-size: 0.9rem;
       margin-top: 4rem;
-   
     }
   }
 
   .more-button-fatigue {
     color: #888;
-    
     margin-right: -1rem;
   }
-
 
   .chart-layout-container-fatigue {
     display: flex;
@@ -80,10 +83,12 @@
     &::-webkit-scrollbar {
       width: 0.4rem;
     }
+
     &::-webkit-scrollbar-thumb {
-        background-color: #d1d5db;
+      background-color: #d1d5db;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
     }
@@ -95,6 +100,6 @@
 
   .fixed-x-axis-container-fatigue {
     flex-shrink: 0;
-    height: 1.875rem; 
+    height: 1.875rem;
   }
 }

@@ -113,9 +113,9 @@ const ActionRateOverTime = () => {
             </IconButton> */}
           </Box>
         </Box>
-        <Box className="chart-layout-container">
+        <Box className="chart-layout-container-action">
 
-            <Box className="y-axis-container">
+            <Box className="y-axis-container-action">
                 <ResponsiveContainer width="100%" height={220}>
                     <ScatterChart margin={{ top: 40, right: 0, bottom: 20, left: -10 }}>
                         <YAxis

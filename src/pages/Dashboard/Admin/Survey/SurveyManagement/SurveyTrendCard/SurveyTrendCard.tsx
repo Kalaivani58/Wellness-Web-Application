@@ -4,14 +4,12 @@ import {
   CardContent,
   Typography,
   Box,
-  IconButton,
   Select,
   MenuItem,
   FormControl,
   Button,
   SelectChangeEvent,
 } from '@mui/material';
-// import { MoreVert } from '@mui/icons-material';
 import {
   AreaChart,
   Area,
@@ -23,7 +21,6 @@ import {
 } from 'recharts';
 import './SurveyTrendCard.scss';
 import treand from "../../../../../../../src/assets/media/gif/treand.gif"
-
 
 const dailyData = [
   { name: '12 AM', value: 10 }, { name: '3 AM', value: 15 }, { name: '6 AM', value: 45 },
@@ -43,25 +40,22 @@ const monthlyData = [
   { name: 'Oct', value: 200 }, { name: 'Nov', value: 380 }, { name: 'Dec', value: 300 },
 ];
 
-
 const SurveyTrendCard = () => {
   const [timeRange, setTimeRange] = useState('W');
   const [surveyName, setSurveyName] = useState('membership');
   const [category, setCategory] = useState('customer');
 
-
   const { data, width } = useMemo(() => {
     switch (timeRange) {
       case 'D':
-        return { data: dailyData, width: 500 }; 
+        return { data: dailyData, width: 500 };
       case 'W':
-        return { data: weeklyData, width: 500 }; 
+        return { data: weeklyData, width: 500 };
       case 'M':
       default:
-        return { data: monthlyData, width: 800 }; 
+        return { data: monthlyData, width: 800 };
     }
   }, [timeRange]);
-
 
   const chartColors = useMemo(() => {
     return category === 'customer'
@@ -88,30 +82,26 @@ const SurveyTrendCard = () => {
   return (
     <Card className="survey-trend-card">
       <CardContent>
- 
-        <Box className="card-header">
-          <Box className="card-title-container">
-            <Box className="card-icon-wrapper">
-             <Box className="icon-container-action">
+        <Box className="survey-trend-card-header">
+          <Box className="survey-trend-card-title-container">
+            <Box className="survey-trend-card-icon-wrapper">
+             <Box className="survey-trend-icon-container-action">
               <img src={treand} alt="midnight icon" className="gif-icon-action" />
             </Box>
             </Box>
-            <Typography variant="h6">Survey Trend</Typography>
+            <Typography variant="h6" className="survey-trend-card-title">Survey Trend</Typography>
           </Box>
-          {/* <IconButton size="small">
-            <MoreVert />
-          </IconButton> */}
         </Box>
 
-        <Box className="card-controls">
-          <Box className="time-range-toggle-container">
-            <Button className={`time-range-button ${timeRange === 'D' ? 'active' : ''}`} onClick={() => setTimeRange('D')}>D</Button>
-            <Button className={`time-range-button ${timeRange === 'W' ? 'active' : ''}`} onClick={() => setTimeRange('W')}>W</Button>
-            <Button className={`time-range-button ${timeRange === 'M' ? 'active' : ''}`} onClick={() => setTimeRange('M')}>M</Button>
+        <Box className="survey-trend-card-controls">
+          <Box className="survey-trend-time-range-toggle-container">
+            <Button className={`survey-trend-time-range-button ${timeRange === 'D' ? 'active' : ''}`} onClick={() => setTimeRange('D')}>D</Button>
+            <Button className={`survey-trend-time-range-button ${timeRange === 'W' ? 'active' : ''}`} onClick={() => setTimeRange('W')}>W</Button>
+            <Button className={`survey-trend-time-range-button ${timeRange === 'M' ? 'active' : ''}`} onClick={() => setTimeRange('M')}>M</Button>
           </Box>
 
-          <Box className="filters-container">
-            <FormControl size="small" className="filter-select">
+          <Box className="survey-trend-filters-container">
+            <FormControl size="small" className="survey-trend-filter-select">
               <Select value={surveyName} onChange={(e: SelectChangeEvent) => setSurveyName(e.target.value)}>
                 <MenuItem value="membership">Membership</MenuItem>
                 <MenuItem value="pt_session">PT Session</MenuItem>
@@ -120,7 +110,7 @@ const SurveyTrendCard = () => {
                 <MenuItem value="engagement_session">Engagement Session</MenuItem>
               </Select>
             </FormControl>
-            <FormControl size="small" className="filter-select">
+            <FormControl size="small" className="survey-trend-filter-select">
               <Select value={category} onChange={(e: SelectChangeEvent) => setCategory(e.target.value)}>
                 <MenuItem value="customer">Customer</MenuItem>
                 <MenuItem value="employee">Employee</MenuItem>
@@ -129,8 +119,8 @@ const SurveyTrendCard = () => {
           </Box>
         </Box>
 
-        <Box className="chart-body-wrapper">
-          <Box className="y-axis-container">
+        <Box className="survey-trend-chart-body-wrapper">
+          <Box className="survey-trend-y-axis-container">
             <AreaChart
               width={45}
               height={210}
@@ -142,7 +132,7 @@ const SurveyTrendCard = () => {
             </AreaChart>
           </Box>
 
-          <Box className="scrollable-chart-container">
+          <Box className="survey-trend-scrollable-chart-container">
             <ResponsiveContainer width={width} height={210}>
               <AreaChart data={data} margin={{ top: 10, right: 20, left: 19, bottom: -13 }}>
                 <defs>
@@ -154,7 +144,7 @@ const SurveyTrendCard = () => {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 12 }} interval={0} />
                 <YAxis {...yAxisProps} hide={true} />
-                <Tooltip contentStyle={{ borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', border: 'none' }} />
+                <Tooltip wrapperClassName="survey-trend-tooltip-wrapper" />
                 <Area type="monotone" dataKey="value" stroke={chartColors.stroke} strokeWidth={2.5} fillOpacity={1} fill="url(#chartGradient)" />
               </AreaChart>
             </ResponsiveContainer>

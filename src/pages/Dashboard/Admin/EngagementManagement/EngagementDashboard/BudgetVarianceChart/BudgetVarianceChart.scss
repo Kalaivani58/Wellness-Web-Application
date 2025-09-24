@@ -5,25 +5,24 @@
   border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  font-family: sans-serif;
   max-width: 29rem;
   height: 24rem;
   margin: auto;
   background-color: #fff;
   padding: 1rem;
-   @include flexBox($direction: column);
+  @include flexBox($direction: column);
 
   .MuiCardHeader-title {
-   font-weight: 600;
-  font-size: 1rem;
+    font-weight: 600;
+    font-size: 1rem;
     color: #1e293b;
     margin-top: -1rem;
   }
 
   .MuiCardHeader-avatar {
     margin-right: 0.75rem;
-   margin-top: -1rem;
-      
+    margin-top: -1rem;
+
   }
 
   .icon-budget-action {
@@ -43,24 +42,30 @@
     height: 90%;
     object-fit: contain;
   }
+
   .custom-chart-legend {
     @include flexBox($justify-content: center, $gap: 1.5rem);
     padding: 0.75rem 1rem 0.5rem 1rem;
     margin-top: 0.5rem;
+
     .legend-item {
       @include flexBox($align-items: center, $gap: 0.5rem);
     }
+
     .legend-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
     }
+
     .planned-dot {
       background-color: #5ad0ee;
     }
+
     .actual-dot {
       background-color: #ffb958;
     }
+
     .legend-text {
       font-size: 0.95rem;
       color: #333;
@@ -72,7 +77,7 @@
     display: flex;
     flex-grow: 1;
     overflow: hidden;
-    
+
 
     padding-top: 1rem;
   }
@@ -86,14 +91,16 @@
     flex-grow: 1;
     overflow-x: auto;
     overflow-y: hidden;
-   
+
     &::-webkit-scrollbar {
       height: 0.5rem;
     }
+
     &::-webkit-scrollbar-thumb {
       background-color: #d1d5db;
       border-radius: 0.25rem;
     }
+
     &::-webkit-scrollbar-track {
       background: #f1f1f1;
       border-radius: 0.25rem;
@@ -117,11 +124,14 @@
       font-weight: bold;
       color: #333;
     }
+
     .tooltip-item {
       margin: 0.25rem 0;
+
       &.planned {
         color: #5ad0ee;
       }
+
       &.actual {
         color: #ffb958;
       }

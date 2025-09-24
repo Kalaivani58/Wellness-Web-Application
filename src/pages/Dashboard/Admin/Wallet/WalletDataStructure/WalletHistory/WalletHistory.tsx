@@ -52,9 +52,9 @@ const mockTransactions: Transaction[] = [
 ];
 
 const StatusIndicator: React.FC<{ status: Transaction["status"] }> = ({ status }) => (
-  <Box className={`status-cell status-${status.toLowerCase()}`}>
-    <span className="status-dot"></span>
-    <Typography component="span" className="status-text">{status}</Typography>
+  <Box className={`wallet-status-cell status-${status.toLowerCase()}`}>
+    <span className="wallet-status-dot"></span>
+    <Typography component="span" className="wallet-status-text">{status}</Typography>
   </Box>
 );
 
@@ -166,16 +166,16 @@ interface DeleteModalProps {
 
 const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, onConfirm }) => (
   <Modal open={open} onClose={onClose}>
-    <Box className="modal-container-del">
-      <Box className="modal-card-del">
-        <Box className="modal-header-del">
-          <Typography className="modal-title-del">Confirm Deletion</Typography>
+    <Box className="wallet-modal-container-del">
+      <Box className="wallet-modal-card-del">
+        <Box className="wallet-modal-header-del">
+          <Typography className="wallet-modal-title-del">Confirm Deletion</Typography>
           <IconButton onClick={onClose} size="small"><Close /></IconButton>
         </Box>
         <Typography>Are you sure you want to delete this transaction?</Typography>
-        <Box className="modal-footer-del">
-          <Button variant="outlined" className="cancel-btn" onClick={onClose}>Cancel</Button>
-          <Button variant="contained" color="error" className="delete-btn" onClick={onConfirm}>Delete</Button>
+        <Box className="wallet-modal-footer-del">
+          <Button variant="outlined" className="wallet-cancel-btn" onClick={onClose}>Cancel</Button>
+          <Button variant="contained" color="error" className="wallet-delete-btn" onClick={onConfirm}>Delete</Button>
         </Box>
       </Box>
     </Box>
@@ -247,24 +247,24 @@ const WalletHistory: React.FC = () => {
                   <img src={searchGif} alt="search" className="search-icon-wallet" />
                 </InputAdornment>
               ),
-              className: "search-field",
+              className: "wallet-search-field",
             }}
           />
-          <Box className="filter-controls">
+          <Box className="wallet-filter-controls">
             <DatePicker
               label="Select Date"
               value={dateFilter}
               onChange={(newDate) => setDateFilter(newDate)}
               renderInput={(params) => <TextField {...params} size="small" />}
             />
-            <FormControl size="small" className="filter-dropdown">
+            <FormControl size="small" className="wallet-filter-dropdown">
               <Select value={triggerType} onChange={(e: SelectChangeEvent) => setTriggerType(e.target.value)} displayEmpty>
                 <MenuItem value="">Trigger Type</MenuItem>
                 <MenuItem value="Activity">Activity</MenuItem>
                 <MenuItem value="Referral">Referral</MenuItem>
               </Select>
             </FormControl>
-            <FormControl size="small" className="filter-dropdown">
+            <FormControl size="small" className="wallet-filter-dropdown">
               <Select value={status} onChange={(e: SelectChangeEvent) => setStatus(e.target.value)} displayEmpty>
                 <MenuItem value="">Status</MenuItem>
                 <MenuItem value="Redeemed">Redeemed</MenuItem>

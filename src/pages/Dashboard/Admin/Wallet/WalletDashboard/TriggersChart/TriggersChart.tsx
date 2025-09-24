@@ -31,9 +31,9 @@ const TriggersChart = () => {
   return (
     <Card className="triggers-chart-card">
       <CardContent>
-        <Box className="card-header">
-          <Box className="card-title">
-            <Box className="card-trophy-wrapper">
+        <Box className="triggers-card-header">
+          <Box className="triggers-card-title">
+            <Box className="triggers-card-trophy-wrapper">
               <img src={trophy} alt="trophy Icon" className="cup-trophy-icon" />
             </Box>
             <Typography variant="h6" >
@@ -43,9 +43,9 @@ const TriggersChart = () => {
       {/* <IconButton size="small"><MoreVertIcon /></IconButton>         may be used for future */}
         </Box>
         
-        <Box className="chart-container">
+        <Box className="triggers-chart-container">
     
-          <Box className="fixed-y-axis">
+          <Box className="triggers-fixed-y-axis">
             <Box style={{ width: '60px', height: '240px' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
@@ -65,7 +65,7 @@ const TriggersChart = () => {
           </Box>
 
     
-          <Box className="chart-scroll-container">
+          <Box className="triggers-chart-scroll-container">
             <Box style={{ width: `${calculatedChartWidth}px`, height: '240px' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
