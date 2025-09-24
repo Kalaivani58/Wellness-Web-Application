@@ -39,6 +39,20 @@
         max-height: 28.125rem;
         overflow-y: auto;
 
+        &::-webkit-scrollbar {
+          height: 0.5rem;
+          width: 0.4rem;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: #d1d5db;
+          border-radius: 0.25rem;
+        }
+
+        &::-webkit-scrollbar-track {
+          background-color: transparent;
+        }
+
         .details-title {
           font-weight: 600;
           font-size: 1.1rem;
@@ -123,7 +137,22 @@
         max-height: 28.125rem;
         overflow-y: auto;
 
+        &::-webkit-scrollbar {
+          height: 0.5rem;
+          width: 0.4rem;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: #d1d5db;
+          border-radius: 0.25rem;
+        }
+
+        &::-webkit-scrollbar-track {
+          background-color: transparent;
+        }
+
         .questions-table {
+
           th,
           td {
             padding: 0.75rem 0.5rem;
@@ -212,7 +241,7 @@
     border: none;
     background-color: #fff !important;
 
-    > .MuiCardContent-root:last-child {
+    >.MuiCardContent-root:last-child {
       padding: 1.5rem !important;
     }
   }

@@ -40,7 +40,7 @@ const Survey: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -80,7 +80,6 @@ const Survey: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
 
-      {/* Header Section */}
       <Box className="survey-header">
         <Box className="survey-header-left">
           <Typography className="survey-title">Survey Management</Typography>
@@ -110,8 +109,6 @@ const Survey: React.FC = () => {
           </FormControl>
         </Box>
       </Box>
-
-      {/* Content */}
       <Box className="survey-tab-content">
         {branchId !== null && <SurveyManagement branchId={branchId} />}
       </Box>

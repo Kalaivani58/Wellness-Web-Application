@@ -3,7 +3,6 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import Box from '@mui/material/Box';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import './ReminderTypeSplit.scss';
-import { IconButton } from '@mui/material';
 import dashboard from '../../../../../../assets/media/gif/dashboard.gif';
 
 const data = [

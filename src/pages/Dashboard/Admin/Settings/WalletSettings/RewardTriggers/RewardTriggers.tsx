@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import {
   Card, CardContent, Typography, Box, IconButton, Switch, Button
 } from '@mui/material';

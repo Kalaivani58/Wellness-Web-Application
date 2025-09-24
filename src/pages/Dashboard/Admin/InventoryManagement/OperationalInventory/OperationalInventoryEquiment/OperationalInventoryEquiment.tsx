@@ -22,6 +22,7 @@ import {
   TextField,
   SelectChangeEvent,
   Autocomplete,
+  TextFieldProps,
 } from "@mui/material";
 import { Edit, Delete, Add } from "@mui/icons-material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -742,12 +743,11 @@ const AddEquipmentModal: React.FC<{
             value={getPickerValue()}
             onChange={handleDateChange}
             onAccept={handlePickerClose}
-            minDate={
-              activePicker === "warrantyExpiry"
-                ? dayjs(formData.purchaseDate) || undefined
-                : undefined
-            }
-          />
+            minDate={activePicker === "warrantyExpiry"
+              ? dayjs(formData.purchaseDate) || undefined
+              : undefined} renderInput={function (): React.ReactElement {
+                throw new Error("Function not implemented.");
+              } }          />
         </LocalizationProvider>
       </Popover>
     </>

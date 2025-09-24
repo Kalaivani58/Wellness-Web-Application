@@ -43,7 +43,7 @@ const Tasks: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  }, );
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(

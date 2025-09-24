@@ -11,14 +11,12 @@ import {
   MenuItem,
   FormControl,
   SelectChangeEvent,
-  Dialog,
 } from '@mui/material';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { Dayjs } from 'dayjs';
 import searchGif from '../../../../../../assets/media/gif/search.gif';
 import './ReminderConsole.scss';
@@ -72,10 +70,9 @@ const reminderCardsData = [
 ];
 
 const ReminderConsole = () => {
- const [service, setService] = React.useState("");
+  const [service, setService] = React.useState('');
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [openDatePicker, setOpenDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
 
   const handleServiceChange = (event: SelectChangeEvent<string>) => {
@@ -84,14 +81,6 @@ const ReminderConsole = () => {
 
   const handleDateChange = (newDate: Dayjs | null) => {
     setSelectedDate(newDate);
-  };
-
-  const handleAcceptPicker = () => {
-    setOpenDatePicker(false);
-  };
-
-  const handleClearDate = () => {
-    setSelectedDate(null);
   };
 
   return (
@@ -120,19 +109,16 @@ const ReminderConsole = () => {
                 ),
               }}
             />
-            <Button
-              variant="outlined"
-              className="date-filter-btn"
-              startIcon={<CalendarTodayIcon />}
-              onClick={() => setOpenDatePicker(true)}
-            >
-              {selectedDate
-                ? selectedDate.format('DD/MM/YYYY hh:mm A')
-                : 'Created Date'}
-            </Button>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DateTimePicker
+                label="Created Date"
+                value={selectedDate}
+                onChange={handleDateChange}
+                renderInput={(params) => <TextField {...params} size="small" />}
+              />
+            </LocalizationProvider>
           </Box>
         </Box>
-
 
         <FormControl size="small" className="service-type-filter">
           <Select
@@ -166,10 +152,7 @@ const ReminderConsole = () => {
                   </Typography>
                   <Box className="reminder-details">
                     <DetailItem label="Created On" value={reminder.createdOn} />
-                    <DetailItem
-                      label="Remainder Type"
-                      value={reminder.type}
-                    />
+                    <DetailItem label="Remainder Type" value={reminder.type} />
                     <DetailItem
                       label="Active Period"
                       value={reminder.activePeriod}
@@ -195,40 +178,28 @@ const ReminderConsole = () => {
             ))}
           </Box>
         </Box>
-
-  
-        <Dialog
-          open={openDatePicker}
-          onClose={() => setOpenDatePicker(false)}
-        >
-          <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <StaticDateTimePicker
-              value={selectedDate}
-              onChange={handleDateChange}
-              onAccept={handleAcceptPicker}
-              ampm
-              slotProps={{
-                actionBar: {
-                  actions: ['clear', 'accept'],
-                },
-              }}
-            />
-            <Box>
-            
-              <Button onClick={handleClearDate}>Clear</Button>
-            </Box>
-          </LocalizationProvider>
-        </Dialog>
       </Box>
     </Box>
   );
 };
 
-const DetailItem = ({ label, value }: { label: string; value: string | number }) => (
+const DetailItem = ({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | number;
+}) => (
   <Box className="detail-item">
-    <Typography component="span" className="detail-label">{label}</Typography>
-    <Typography component="span" className="detail-colon">:</Typography>
-    <Typography component="span" className="detail-value">{value}</Typography>
+    <Typography component="span" className="detail-label">
+      {label}
+    </Typography>
+    <Typography component="span" className="detail-colon">
+      :
+    </Typography>
+    <Typography component="span" className="detail-value">
+      {value}
+    </Typography>
   </Box>
 );
 

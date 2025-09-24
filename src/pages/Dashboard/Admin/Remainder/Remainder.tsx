@@ -129,7 +129,7 @@ const Remainder: React.FC = () => {
         </button>
       </Box>
 
-      <Box className="-tab-content">
+      <Box className="tab-content">
         {activeTab === "dataStructure" && branchId !== null && (
           <RemainderDataStructure branchId={branchId} />
         )}

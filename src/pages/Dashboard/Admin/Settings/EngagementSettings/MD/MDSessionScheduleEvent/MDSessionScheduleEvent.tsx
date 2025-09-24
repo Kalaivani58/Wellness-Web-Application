@@ -12,15 +12,14 @@ import {
   FormControl,
   Select,
   MenuItem,
-  Button,
   InputAdornment,
-  Popover,
   Modal,
   IconButton,
   SelectChangeEvent,
+  Button,
 } from "@mui/material";
-import { AccessTime, Edit, CheckCircleOutline, HighlightOff, Close } from "@mui/icons-material";
-import { LocalizationProvider, StaticDatePicker, DatePicker } from "@mui/x-date-pickers";
+import { Edit, CheckCircleOutline, HighlightOff, Close } from "@mui/icons-material";
+import { LocalizationProvider, DatePicker, DateTimePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
 import searchGif from "../../../../../../../assets/media/gif/search.gif";
@@ -139,7 +138,6 @@ const EditEventModal: React.FC<{ open: boolean; onClose: () => void; session: Se
 const MDSessionScheduleEvent: React.FC = () => {
   const [sessions, setSessions] = useState<Session[]>(mockSessions);
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-  const [datePickerAnchorEl, setDatePickerAnchorEl] = useState<null | HTMLElement>(null);
   const [location, setLocation] = useState("All");
   const [status, setStatus] = useState("All");
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -151,9 +149,6 @@ const MDSessionScheduleEvent: React.FC = () => {
     setAlertMessage(message);
     setIsAlertVisible(true);
   };
-
-  const handleDateButtonClick = (event: React.MouseEvent<HTMLElement>) => setDatePickerAnchorEl(event.currentTarget);
-  const handleDatePickerClose = () => setDatePickerAnchorEl(null);
 
   const handleEditClick = (session: Session) => {
     setSelectedSession(session);
@@ -179,12 +174,11 @@ const MDSessionScheduleEvent: React.FC = () => {
         <Box className="md-event-listing-header">
           <TextField placeholder="Search" variant="outlined" size="small" className="md-search-input-listing" InputProps={{ startAdornment: (<InputAdornment position="start"><img src={searchGif} alt="Search" className="md-search-gif-listing" /></InputAdornment>), }} />
           <Box className="md-filters-container-listing">
-            <Button onClick={handleDateButtonClick} className="md-filter-button-listing" variant="outlined" startIcon={<AccessTime />}>
-              {selectedDate ? selectedDate.format("DD/MM/YYYY") : "Select Date"}
-            </Button>
-            <Popover open={Boolean(datePickerAnchorEl)} anchorEl={datePickerAnchorEl} onClose={handleDatePickerClose} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
-              <StaticDatePicker displayStaticWrapperAs="desktop" value={selectedDate} onChange={(newValue) => { setSelectedDate(newValue); handleDatePickerClose(); }} />
-            </Popover>
+            <DateTimePicker
+              value={selectedDate}
+              onChange={(newDate) => setSelectedDate(newDate)}
+              renderInput={(params) => <TextField {...params} size="small" label="Select Date & Time" />}
+            />
             <FormControl size="small" className="md-filter-dropdown-listing"><Select value={location} onChange={(e) => setLocation(e.target.value)} displayEmpty><MenuItem value="All" disabled>Location</MenuItem><MenuItem value="Slam Hall">Slam Hall</MenuItem><MenuItem value="RB Ground">RB Ground</MenuItem></Select></FormControl>
             <FormControl size="small" className="md-filter-dropdown-listing"><Select value={status} onChange={(e) => setStatus(e.target.value)} displayEmpty><MenuItem value="All" disabled>Status</MenuItem><MenuItem value="Approved">Approved</MenuItem><MenuItem value="Pending">Pending</MenuItem><MenuItem value="Rejected">Rejected</MenuItem></Select></FormControl>
           </Box>

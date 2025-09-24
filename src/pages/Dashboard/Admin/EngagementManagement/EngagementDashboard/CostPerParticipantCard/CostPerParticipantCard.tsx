@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box } from '@mui/material';
+import { Card, CardHeader,  Box } from '@mui/material';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, TooltipProps } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import './CostPerParticipantCard.scss';

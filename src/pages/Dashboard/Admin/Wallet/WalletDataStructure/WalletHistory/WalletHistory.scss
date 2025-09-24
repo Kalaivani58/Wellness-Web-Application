@@ -117,9 +117,7 @@
   }
 
   .action-cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  @include flexBox($justify-content: center, $align-items: center);
     gap: 0.25rem;
   }
 

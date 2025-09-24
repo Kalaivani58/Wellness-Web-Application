@@ -127,43 +127,47 @@ const Sidebar: React.FC<SidebarProps> = ({
     setOpenLogoutDialog(true);
   };
 
+
   useEffect(() => {
     const p = location.pathname;
-    setActiveItem(null);
-    setActiveSubItem(null);
 
     if (p.includes("/admin-dashboard/admin-settings")) {
       setActiveItem("Settings");
     } else if (p.includes("/admin-dashboard/pre-payment-management")) {
       setActiveSubItem("Pre-Payment Members");
-      setOpenItems((prev) => ({ ...prev, "Members": true }));
+      setOpenItems((prev) => ({ ...prev, Members: true }));
     } else if (p.includes("/admin-dashboard/post-payment-management")) {
       setActiveSubItem("Post-Payment Members");
-      setOpenItems((prev) => ({ ...prev, "Members": true }));
+      setOpenItems((prev) => ({ ...prev, Members: true }));
     } else if (p.includes("/admin-dashboard/lost-leads")) {
       setActiveSubItem("Lost Leads");
-      setOpenItems((prev) => ({ ...prev, "Members": true }));
+      setOpenItems((prev) => ({ ...prev, Members: true }));
     } else if (p.includes("/admin-dashboard/vendor-management")) {
       setActiveItem("Vendor Management");
     } else if (p.includes("/admin-dashboard/inventory")) {
-      setActiveItem("Inventory");
+      setActiveItem("Inventory Management"); 
     } else if (p.includes("/admin-dashboard/feedback")) {
       setActiveItem("Feedback");
     } else if (p.includes("/admin-dashboard/offers")) {
-      setActiveItem("Offers");
-    }else if (p.includes("/admin-dashboard/tasks")) { 
-      setActiveItem("Tasks");
+      setActiveItem("Offers Management"); 
+    } else if (p.includes("/admin-dashboard/tasks")) {
+      setActiveItem("Tasks Management"); 
+    } else if (p.includes("/admin-dashboard/booking-class")) {
+      setActiveItem("Booking Class");
     } else if (p.includes("/admin-dashboard/survey")) {
-      setActiveItem("Survey");
-        } else if (p.includes("/admin-dashboard/remainder")) {
-      setActiveItem("Remainder");
-      } else if (p.includes("/admin-dashboard/wallet")) {
-      setActiveItem("Wallet");
-        } else if (p.includes("/admin-dashboard/Engagement")) {
-      setActiveItem("Engagement");
+      setActiveItem("Survey Management"); 
+    } else if (p.includes("/admin-dashboard/remainder")) {
+      setActiveItem("Remainder Management"); 
+    } else if (p.includes("/admin-dashboard/wallet")) {
+      setActiveItem("Wallet Management"); 
+    } else if (p.includes("/admin-dashboard/Engagement-Management")) { 
+      setActiveItem("Engagement Management"); 
     } else if (p.includes("/admin-dashboard/dashboard")) {
       setActiveItem("Dashboard");
-    } 
+    } else {
+      setActiveItem(null);
+      setActiveSubItem(null);
+    }
   }, [location.pathname]);
 
   const handleConfirmLogout = () => {
@@ -201,7 +205,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Window />;
       case "members":
         return <PersonAdd />;
-    
+
       case "pre-payment members":
         return <Payment />;
       case "post-payment members":
@@ -220,7 +224,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Settings />;
       case "feedback":
         return <People />;
-          case "tasks management":
+      case "tasks management":
         return <Assignment />;
       case "reminder management":
         return <LocalOfferIcon />;
@@ -228,13 +232,13 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <LocalOfferIcon />;
       case "offers management":
         return <LocalOfferIcon />;
-         case "Engagement Management":
+      case "Engagement Management":
         return <LocalOfferIcon />;
       case "wallet":
         return <LocalOfferIcon />;
-          case "Booking Class":
+      case "Booking Class":
         return <LocalOfferIcon />;
-        
+
       default:
         return null;
     }
