@@ -19,7 +19,7 @@ import {
     Radio,
 } from '@mui/material';
 
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import { Edit } from "@mui/icons-material";
 import CachedOutlinedIcon from '@mui/icons-material/CachedOutlined';
 import CheckIcon from '@mui/icons-material/Check';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
@@ -28,19 +28,18 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import dayjs, { Dayjs } from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
-
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 
 import './SurveyBuilder.scss';
 
 const DragHandleIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" >
-        <circle cx="8" cy="9" r="1.5" fill="#424242"/>
-        <circle cx="12" cy="9" r="1.5" fill="#424242"/>
-        <circle cx="16" cy="9" r="1.5" fill="#424242"/>
-        <circle cx="8" cy="15" r="1.5" fill="#424242"/>
-        <circle cx="12" cy="15" r="1.5" fill="#424242"/>
-        <circle cx="16" cy="15" r="1.5" fill="#424242"/>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="8" cy="9" r="1.5" fill="#424242" />
+        <circle cx="12" cy="9" r="1.5" fill="#424242" />
+        <circle cx="16" cy="9" r="1.5" fill="#424242" />
+        <circle cx="8" cy="15" r="1.5" fill="#424242" />
+        <circle cx="12" cy="15" r="1.5" fill="#424242" />
+        <circle cx="16" cy="15" r="1.5" fill="#424242" />
     </svg>
 );
 
@@ -61,7 +60,6 @@ const SurveyBuilder = () => {
     const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
     const [surveyQuestions, setSurveyQuestions] = useState(initialQuestions);
     const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
-
 
     const handleCategoryChange = (event: SelectChangeEvent) => {
         setCategory(event.target.value as string);
@@ -87,14 +85,6 @@ const SurveyBuilder = () => {
         setEndDate(newValue);
     };
 
-    const handleAcceptPicker = () => {
-        handlePickerClose();
-    };
-
-    const handleClearDate = () => {
-        setEndDate(null);
-    };
-
     const handleQuestionChange = (id: string, newText: string) => {
         setSurveyQuestions(currentQuestions =>
             currentQuestions.map(q =>
@@ -102,7 +92,6 @@ const SurveyBuilder = () => {
             )
         );
     };
-
 
     const open = Boolean(anchorEl);
     const id = open ? 'date-time-popover' : undefined;
@@ -115,6 +104,7 @@ const SurveyBuilder = () => {
                 </Typography>
 
                 <Box className="layout-container">
+
                     <Box className="layout-item item-md-4">
                         <Card className="inner-card builder-card">
                             <FormControl fullWidth className="green-select">
@@ -157,7 +147,7 @@ const SurveyBuilder = () => {
                                 <Typography>Questions Limit</Typography>
                                 <FormControl size="small">
                                     <Select
-                                        value={questionsLimit}
+                                        value={questionsLimit.toString()}
                                         onChange={handleQuestionsLimitChange}
                                     >
                                         {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
@@ -169,6 +159,7 @@ const SurveyBuilder = () => {
                             <Button variant="contained" className="generate-button" startIcon={<AutoAwesomeIcon />}>Generate Questions</Button>
                         </Card>
                     </Box>
+
 
                     <Box className="layout-item item-md-8">
                         <Card className="inner-card questions-card">
@@ -203,7 +194,7 @@ const SurveyBuilder = () => {
                                                 ) : (
                                                     <>
                                                         <IconButton size="small" onClick={() => setEditingQuestionId(q.id)}>
-                                                            <EditOutlinedIcon fontSize="small" />
+                                                            <Edit fontSize="small" />
                                                         </IconButton>
                                                         <IconButton size="small">
                                                             <CachedOutlinedIcon fontSize="small" />
@@ -217,6 +208,7 @@ const SurveyBuilder = () => {
                             </List>
                         </Card>
                     </Box>
+
 
                     <Box className="layout-item item-md-6">
                         <Card className="inner-card confidence-card">
@@ -265,6 +257,7 @@ const SurveyBuilder = () => {
                         </Card>
                     </Box>
 
+
                     <Box className="layout-item item-md-6">
                         <Card className="inner-card trigger-card">
                             <Box className="card-header"><Typography>Trigger Configuration</Typography></Box>
@@ -278,11 +271,11 @@ const SurveyBuilder = () => {
                                         <MenuItem value="" disabled>
                                             When Survey should be Triggered
                                         </MenuItem>
-                                       <MenuItem value="All Members">All Members</MenuItem>
-                                    <MenuItem value="Membership">Membership</MenuItem>
-                                    <MenuItem value="PT Session">PT Session</MenuItem>
-                                    <MenuItem value="Class">Class</MenuItem>
-                                    <MenuItem value="Engagement Session">Engagement Session</MenuItem>
+                                        <MenuItem value="All Members">All Members</MenuItem>
+                                        <MenuItem value="Membership">Membership</MenuItem>
+                                        <MenuItem value="PT Session">PT Session</MenuItem>
+                                        <MenuItem value="Class">Class</MenuItem>
+                                        <MenuItem value="Engagement Session">Engagement Session</MenuItem>
                                     </Select>
                                 </FormControl>
                                 <Box className="date-row">
@@ -330,10 +323,7 @@ const SurveyBuilder = () => {
                                                         </ListItemButton>
                                                     </ListItem>
                                                     <ListItem disablePadding>
-                                                        <ListItemButton
-                                                            selected={true}
-                                                            className="schedule-button"
-                                                        >
+                                                        <ListItemButton selected={true} className="schedule-button">
                                                             <ListItemIcon className="sidebar-list-icon">
                                                                 <Radio
                                                                     edge="start"
@@ -341,29 +331,26 @@ const SurveyBuilder = () => {
                                                                     className="schedule-radio"
                                                                 />
                                                             </ListItemIcon>
-                                                            <ListItemText
-                                                                primary="Schedule"
-                                                                className="schedule-text"
-                                                            />
+                                                            <ListItemText primary="Schedule" className="schedule-text" />
                                                         </ListItemButton>
                                                     </ListItem>
                                                 </List>
                                             </Box>
-                                            <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                                <StaticDateTimePicker
-                                                    value={endDate}
-                                                    onChange={handleDateChange}
-                                                    onAccept={handleAcceptPicker}
-                                                    slotProps={{
-                                                        actionBar: {
-                                                            actions: ['clear', 'accept'],
-                                                            onClear: handleClearDate,
-                                                        },
-                                                    }}
-                                                />
-                                            </LocalizationProvider>
+
+                                            <Box className="datebuilder">
+                                                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                    <DateTimePicker
+                                                        value={endDate}
+                                                        onChange={handleDateChange}
+                                                        renderInput={(params) => (
+                                                            <TextField {...params} size="small" label="Select Date & Time" />
+                                                        )}
+                                                    />
+                                                </LocalizationProvider>
+                                            </Box>
                                         </Box>
                                     </Popover>
+
                                 </Box>
                             </Box>
                         </Card>

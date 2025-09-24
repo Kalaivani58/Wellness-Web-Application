@@ -1,6 +1,9 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+
 .md-task-settings {
-  display: flex;
-  flex-direction: column;
+   @include flexBox($direction: column);
   gap: 1.5rem;
  
 

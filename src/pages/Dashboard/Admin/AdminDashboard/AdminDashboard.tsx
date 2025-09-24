@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet,Beenhere,CalendarMonth } from "@mui/icons-material";
+import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet, Beenhere, CalendarMonth } from "@mui/icons-material";
 
 
 import InventoryIcon from '@mui/icons-material/Inventory';
@@ -37,7 +37,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     {
       label: "Dashboard",
       icon: <Window />,
-      onClick: () => {setActiveContent(ActiveContent.ADMIN_DASHBOARD); navigate("dashboard")},
+      onClick: () => { setActiveContent(ActiveContent.ADMIN_DASHBOARD); navigate("dashboard") },
     },
     {
       label: "Members",
@@ -66,11 +66,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         },
       ],
     },
-  
+
     {
       label: "Feedback",
       icon: <CalendarToday />,
-      onClick: () => {setActiveContent(ActiveContent.FEEDBACK); navigate("feedback")},
+      onClick: () => { setActiveContent(ActiveContent.FEEDBACK); navigate("feedback") },
     },
     {
       label: "Offers Management",
@@ -80,12 +80,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         navigate("offers/offers-management");
       },
     },
-      {
+    {
       label: "Tasks Management",
       icon: <Assignment />,
       onClick: () => {
-    
-         setActiveContent(ActiveContent.TASKS_MANAGEMENT); 
+        setActiveContent(ActiveContent.TASKS_MANAGEMENT);
         navigate("tasks");
       },
     },
@@ -112,9 +111,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         setActiveContent(ActiveContent.VENDOR_MANAGEMENT);
         navigate("vendor-management");
       },
-      
+
     },
-     {
+    {
       label: "Wallet Management",
       icon: <AccountBalanceWallet />,
       onClick: () => {
@@ -129,18 +128,18 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         setActiveContent(ActiveContent.REMAINDER_MANAGEMENT);
         navigate("remainder");
       },
-      
+
     },
-      {
+    {
       label: "Booking Class",
       icon: <Beenhere />,
       onClick: () => {
         setActiveContent(ActiveContent.BOOKING_CLASS);
-        navigate("Booking-class");
+        navigate("booking-class");
       },
     },
 
-       {
+    {
       label: "Engagement Management",
       icon: <CalendarMonth />,
       onClick: () => {
@@ -152,7 +151,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     {
       label: "Settings",
       icon: <Settings />,
-      onClick: () => {setActiveContent(ActiveContent.ADMIN_SETTINGS); navigate("admin-settings")},
+      onClick: () => { setActiveContent(ActiveContent.ADMIN_SETTINGS); navigate("admin-settings") },
     },
   ];
 
@@ -196,7 +195,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <CustomSidebar
             items={sidebarItems}
             isVisible={isSideBarVisible}
-          
+
           />
         </Box>
 

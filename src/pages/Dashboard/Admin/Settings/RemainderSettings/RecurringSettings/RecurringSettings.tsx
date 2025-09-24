@@ -10,15 +10,12 @@ import {
   FormControlLabel,
   Radio,
   TextField,
-  Button,
   FormControl,
-  Dialog,
   SelectChangeEvent,
 } from '@mui/material';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { Dayjs } from 'dayjs';
 import './RecurringSettings.scss';
 
@@ -36,9 +33,7 @@ const serviceTypes = [
 const RecurringSettings = () => {
   const [enableRecurring, setEnableRecurring] = useState(true);
   const [endCondition, setEndCondition] = useState('noEnd');
-  const [openDatePicker, setOpenDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-
   const [serviceType, setServiceType] = useState('all');
   const [repeatInterval, setRepeatInterval] = useState('every_renewal');
 
@@ -52,21 +47,12 @@ const RecurringSettings = () => {
     setSelectedDate(newDate);
   };
 
-  const handleAcceptPicker = () => {
-    setOpenDatePicker(false);
-  };
-
-  const handleClearDate = () => {
-    setSelectedDate(null);
-  };
-
   return (
     <Box className="recurring-settings-container-md">
       <Card className="recurring-settings-card">
         <Box className="recurring-header">
           <Typography variant="h6">Recurring Settings</Typography>
           <FormControl size="small">
-  
             <Select
               value={serviceType}
               onChange={(e: SelectChangeEvent) => setServiceType(e.target.value)}
@@ -105,7 +91,6 @@ const RecurringSettings = () => {
                 <MenuItem value="weekly">Weekly</MenuItem>
                 <MenuItem value="monthly">Monthly</MenuItem>
                 <MenuItem value="onEveryEvent">On Every Event</MenuItem>
-
               </Select>
             </FormControl>
           </Box>
@@ -144,38 +129,15 @@ const RecurringSettings = () => {
                   control={<Radio />}
                   label="End On"
                 />
-                <Button
-                  variant="outlined"
-                  className="set-date-btn"
-                  startIcon={<CalendarTodayIcon />}
-                  disabled={endCondition !== 'endOn'}
-                  onClick={() => setOpenDatePicker(true)}
-                >
-                  {selectedDate
-                    ? selectedDate.format('DD/MM/YYYY hh:mm A')
-                    : 'Set Date/Time'}
-                </Button>
-                <Dialog
-                  open={openDatePicker}
-                  onClose={() => setOpenDatePicker(false)}
-                >
-                  <LocalizationProvider dateAdapter={AdapterDayjs}>
-                    <StaticDateTimePicker
-                      value={selectedDate}
-                      onChange={handleDateChange}
-                      onAccept={handleAcceptPicker}
-                      ampm
-                      slotProps={{
-                        actionBar: {
-                          actions: ['clear', 'accept'],
-                        },
-                      }}
-                    />
-                    <Box >
-                      <Button onClick={handleClearDate}>Clear</Button>
-                    </Box>
-                  </LocalizationProvider>
-                </Dialog>
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <DateTimePicker
+                    label="Set Date/Time"
+                    value={selectedDate}
+                    onChange={handleDateChange}
+                    disabled={endCondition !== 'endOn'}
+                    renderInput={(params) => <TextField {...params} size="small" />}
+                  />
+                </LocalizationProvider>
               </Box>
             </RadioGroup>
           </Box>

@@ -16,21 +16,19 @@ import {
   IconButton,
   Box,
   Typography,
-  Dialog,
   Button,
   Modal,
   SelectChangeEvent,
 } from '@mui/material';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { StaticDateTimePicker } from '@mui/x-date-pickers/StaticDateTimePicker';
+import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import {
   Tune as TuneIcon,
   SwapVert as SwapVertIcon,
   Sync as SyncIcon,
-  CalendarToday as CalendarTodayIcon,
-  DeleteOutline as DeleteOutlineIcon,
-  EditOutlined as EditOutlinedIcon,
+  Delete as DeleteIcon,
+  Edit,
   Close as CloseIcon,
 } from '@mui/icons-material';
 import { Dayjs } from 'dayjs';
@@ -192,7 +190,6 @@ const RemainderComponent = () => {
   const [date, setDate] = useState<Dayjs | null>(null);
   const [reminderType, setReminderType] = useState('all');
   const [status, setStatus] = useState('all');
-  const [openDatePicker, setOpenDatePicker] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [selectedReminder, setSelectedReminder] = useState<Reminder | null>(null);
@@ -241,12 +238,12 @@ const RemainderComponent = () => {
       <Box className="rem-remainder-page-container">
         <Card className="rem-remainder-table-card">
           <CardContent>
-            <Box className="rem-table-header">
+            <Box className="rem-remainder-header">
               <TextField
                 variant="outlined"
                 size="small"
                 placeholder="Search"
-                className="rem-search-field"
+                className="rem-search-input"
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -256,7 +253,7 @@ const RemainderComponent = () => {
                 }}
               />
               <Box className="rem-filters-container">
-                <FormControl variant="outlined" className="rem-filter-select">
+                <FormControl size="small" className="rem-filter-select">
                   <Select
                     value={serviceType}
                     onChange={(e) => setServiceType(e.target.value)}
@@ -272,30 +269,12 @@ const RemainderComponent = () => {
                     <MenuItem value="Membership Renewal">Membership Renewal</MenuItem>
                   </Select>
                 </FormControl>
-                <Button
-                  variant="outlined"
-                  startIcon={<CalendarTodayIcon />}
-                  onClick={() => setOpenDatePicker(true)}
-                >
-                  {date ? date.format('DD/MM/YYYY hh:mm A') : 'Select Date'}
-                </Button>
-                <Dialog open={openDatePicker} onClose={() => setOpenDatePicker(false)}>
-                  <StaticDateTimePicker
-                    value={date}
-                    onChange={(newDate) => setDate(newDate)}
-                    onAccept={() => setOpenDatePicker(false)}
-                    ampm
-                    slotProps={{
-                      actionBar: {
-                        actions: ['clear', 'accept'],
-                      },
-                    }}
-                  />
-                  <Box>
-                    <Button onClick={() => setDate(null)}>Clear</Button>
-                  </Box>
-                </Dialog>
-                <FormControl variant="outlined" className="rem-filter-select">
+                <DateTimePicker
+                  value={date}
+                  onChange={(newDate) => setDate(newDate)}
+                  renderInput={(params) => <TextField {...params} size="small" label="Select Date & Time" />}
+                />
+                <FormControl size="small" className="rem-filter-select">
                   <Select
                     value={reminderType}
                     onChange={(e) => setReminderType(e.target.value)}
@@ -311,7 +290,7 @@ const RemainderComponent = () => {
                     <MenuItem value="Action-Oriented">Action-Oriented</MenuItem>
                   </Select>
                 </FormControl>
-                <FormControl variant="outlined" className="rem-filter-select">
+                <FormControl size="small" className="rem-filter-select">
                   <Select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
@@ -322,8 +301,8 @@ const RemainderComponent = () => {
                     }
                   >
                     <MenuItem value="all">Status</MenuItem>
-                    <MenuItem value="active">Active</MenuItem>
-                    <MenuItem value="expired">Expired</MenuItem>
+                    <MenuItem value="Active">Active</MenuItem>
+                    <MenuItem value="Expired">Expired</MenuItem>
                   </Select>
                 </FormControl>
               </Box>
@@ -346,9 +325,9 @@ const RemainderComponent = () => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {reminders.map((row) => (
+                  {reminders.map((row, index) => (
                     <TableRow key={row.id}>
-                      <TableCell className="rem-table-cell">{row.id}</TableCell>
+                      <TableCell className="rem-table-cell">{index + 1}</TableCell>
                       <TableCell className="rem-table-cell">{row.name}</TableCell>
                       <TableCell className="rem-table-cell">{row.service}</TableCell>
                       <TableCell className="rem-table-cell">{row.audience}</TableCell>
@@ -362,10 +341,10 @@ const RemainderComponent = () => {
                       <TableCell className="rem-table-cell rem-action-cell">
                         <Box className="rem-action-icon-container">
                           <IconButton size="small" onClick={() => handleEditClick(row)}>
-                            <EditOutlinedIcon fontSize="small" />
+                            <Edit fontSize="small" />
                           </IconButton>
                           <IconButton size="small" onClick={() => handleDeleteClick(row)}>
-                            <DeleteOutlineIcon fontSize="small" />
+                            <DeleteIcon fontSize="small" />
                           </IconButton>
                         </Box>
                       </TableCell>

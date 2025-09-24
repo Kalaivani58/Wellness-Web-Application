@@ -13,36 +13,34 @@
     padding: 1rem !important;
   }
 
-  .rem-table-header {
+  .rem-remainder-header {
     @include flexBox($justify-content: space-between, $align-items: center);
     margin-bottom: 1.5rem;
   }
 
   .rem-search-input {
     .MuiOutlinedInput-root {
-      border-radius: 0.5rem;
+    
       font-size: 0.9rem;
-
-      .MuiOutlinedInput-notchedOutline {
-        border-width: 0.0625rem;
-      }
     }
   }
+
   .rem-search-icon-remainder {
-    width: 1.875rem;
-    height: 1.875rem;
+    width: 1.25rem;
+    height: 1.25rem;
     object-fit: contain;
     margin-right: 0.375rem;
   }
-
+  
   .rem-filters-container {
     display: flex;
     gap: 0.75rem;
+    align-items: center;
   }
 
   .rem-filter-select {
     .MuiOutlinedInput-root {
-      border-radius: 0.5rem;
+    
       font-size: 0.85rem;
 
       .MuiOutlinedInput-notchedOutline {

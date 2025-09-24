@@ -743,7 +743,7 @@ const AddEquipmentModal: React.FC<{
             onChange={handleDateChange}
             onAccept={handlePickerClose}
             minDate={activePicker === "warrantyExpiry"
-              ? formData.purchaseDate || undefined
+              ? dayjs(formData.purchaseDate) || undefined
               : undefined} renderInput={function (): React.ReactElement {
                 throw new Error("Function not implemented.");
               } }          />
