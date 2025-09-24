@@ -22,7 +22,6 @@ import {
   TextField,
   SelectChangeEvent,
   Autocomplete,
-  TextFieldProps,
 } from "@mui/material";
 import { Edit, Delete, Add } from "@mui/icons-material";
 import CloseIcon from "@mui/icons-material/Close";

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardHeader, Box, Typography } from "@mui/material";
-import { MoreVert, Star } from "@mui/icons-material";
+import {  Star } from "@mui/icons-material";
 import "./EquipmentRatingsCard.scss";
 import Equipment from "../../../../../../../assets/media/gif/Equipment.gif";
 import { apiGet } from "../../../../../../../services/ApiServices";
@@ -118,7 +118,7 @@ const EquipmentRatingsCard: React.FC<EquipmentRatingsCardProps> = ({
           <Box className="scrollable-chart-container">
             <Box
               className="chart-and-x-axis-wrapper"
-              style={{ width: `${equipmentData.length * 7}rem` }} // Set a dynamic width
+              style={{ width: `${equipmentData.length * 7}rem` }} 
             >
               <Box className="chart-area">
                 {equipmentData.map((item, index) => {
