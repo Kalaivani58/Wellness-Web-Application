@@ -5,7 +5,7 @@ import {
   Select,
   MenuItem,
   SelectChangeEvent,
-  Typography
+  Typography,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
 import dayjs from "dayjs";
@@ -84,7 +84,7 @@ const Survey: React.FC = () => {
         <Box className="survey-header-left">
           <Typography className="survey-title">Survey Management</Typography>
           <Typography variant="subtitle2" className="survey-today-date">
-          {today}
+            {today}
           </Typography>
         </Box>
 

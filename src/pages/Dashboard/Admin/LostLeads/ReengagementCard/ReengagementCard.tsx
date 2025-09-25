@@ -181,10 +181,14 @@ const ReEngagementItemsCard: React.FC = () => {
         (c) => c.channel === selectedChannel
       );
       if (channelData) {
-        return showPercentage ? (channelData.responses / channelData.attempts) * 100 : channelData.err;
+        return showPercentage
+          ? (channelData.responses / channelData.attempts) * 100
+          : channelData.err;
       }
     }
-    return showPercentage ? (engagementData.overallERR / engagementData.totalAttempts) * 100 : engagementData.overallERR;
+    return showPercentage
+      ? (engagementData.overallERR / engagementData.totalAttempts) * 100
+      : engagementData.overallERR;
   };
 
   const getFormattedERR = () => {
@@ -201,21 +205,24 @@ const ReEngagementItemsCard: React.FC = () => {
   };
 
   const calculateTargetPosition = () => {
-    if (engagementData.channels.length === 0 || engagementData.target === 0) return 0;
-    
+    if (engagementData.channels.length === 0 || engagementData.target === 0)
+      return 0;
+
     const unit = 20;
     const targetBlocks = Math.floor(engagementData.target / unit);
-    const maxAttempts = Math.max(...engagementData.channels.map((c) => c.attempts));
+    const maxAttempts = Math.max(
+      ...engagementData.channels.map((c) => c.attempts)
+    );
     const maxBlocks = Math.floor(maxAttempts / unit);
-    
+
     if (maxBlocks === 0) return 0;
-    
+
     const blockWidth = 0.75;
     const blockMargin = 0.1;
-    
+
     const targetPositionInRem = targetBlocks * (blockWidth + blockMargin);
     const iconAreaInRem = 2.0;
-    
+
     return `${iconAreaInRem + targetPositionInRem}rem`;
   };
 
@@ -333,10 +340,10 @@ const ReEngagementItemsCard: React.FC = () => {
           </Box>
 
           <Box className="channel-bars-container">
-            <Box 
+            <Box
               className="target-line"
               sx={{
-                left: calculateTargetPosition()
+                left: calculateTargetPosition(),
               }}
             />
             {engagementData.channels.map((channel) => {
@@ -361,7 +368,8 @@ const ReEngagementItemsCard: React.FC = () => {
                         sx={{
                           backgroundColor: getBarColor(channel.attempts),
                           opacity:
-                            selectedChannel && selectedChannel !== channel.channel
+                            selectedChannel &&
+                            selectedChannel !== channel.channel
                               ? 0.4
                               : 1,
                         }}

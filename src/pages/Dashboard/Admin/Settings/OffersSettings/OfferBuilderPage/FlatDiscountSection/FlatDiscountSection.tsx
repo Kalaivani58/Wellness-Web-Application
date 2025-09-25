@@ -220,7 +220,10 @@ const FlatDiscountSection: React.FC<FlatDiscountProps> = ({
   const handleSendFlatDiscountData = () => {
     const payload: OfferRulePayload = {
       pricingConfig: {
-        plans: (serviceType?.toLowerCase().trim() === "classes" ? planDetails.filter((plan) => selectedPlans.includes(plan.id)) : planDetails),
+        plans:
+          serviceType?.toLowerCase().trim() === "classes"
+            ? planDetails.filter((plan) => selectedPlans.includes(plan.id))
+            : planDetails,
       },
       flatDiscountConfig: {},
       walletPoints: 0,

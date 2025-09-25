@@ -33,7 +33,7 @@ import FunnelStagesAnalytics from "../FunnelStagesAnalytics/FunnelStagesAnalytic
 import { parseAndFormatUTCDateTime } from "../../../../utils/TimeUtils";
 import PhoneIcon from "@mui/icons-material/Phone";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import ssLogoIcon from "../../../../assets/media/images/ss_logo.png"
+import ssLogoIcon from "../../../../assets/media/images/ss_logo.png";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import MessageIcon from "@mui/icons-material/Message";
 import OnCallDetails from "./OnCallDetails/OnCallDetails";
@@ -610,7 +610,11 @@ const PrepaymentManagement = () => {
                               sx={{ color: "green", fontSize: "1rem" }}
                             />
                           ) : (
-                            <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
+                            <img
+                              src={ssLogoIcon}
+                              alt="SS Logo"
+                              className="ss-logo"
+                            />
                           )}
                         </Tooltip>
                       </TableCell>

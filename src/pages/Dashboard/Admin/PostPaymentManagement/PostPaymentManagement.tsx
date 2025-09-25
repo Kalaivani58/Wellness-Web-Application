@@ -29,8 +29,8 @@ import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { useUserContext } from "../../../../context/UserContext";
-import ssLogoIcon from "../../../../assets/media/images/ss_logo.png"
-import FilterListIcon from '@mui/icons-material/FilterList';
+import ssLogoIcon from "../../../../assets/media/images/ss_logo.png";
+import FilterListIcon from "@mui/icons-material/FilterList";
 import AttendanceDistributionCard from "./AttendanceDistributionCard/AttendanceDistributionCard";
 import ActiveIndexCard from "./ActiveIndexCard/ActiveIndexCard";
 import EngagementMetricsCard from "./EngagementMetricsCard/EngagementMetricsCard";
@@ -46,9 +46,9 @@ interface PostPaymentMember {
   membershipStart: string;
   membershipEnd: string;
   membershipType: string;
-  membershipRenewalStatus: 'Yes' | 'No' | '--';
-  ptTaken: 'Yes' | 'No' | '--';
-  ptRenewalStatus: 'Yes' | 'No' | '--';
+  membershipRenewalStatus: "Yes" | "No" | "--";
+  ptTaken: "Yes" | "No" | "--";
+  ptRenewalStatus: "Yes" | "No" | "--";
   payment: string;
   avatarUrl?: string;
 }
@@ -100,7 +100,7 @@ interface ActivityData {
 interface RenewalHistoryEntry {
   id: string;
   date: string;
-  status: 'Up-Coming' | 'Pending' | 'Completed' | 'Overdue';
+  status: "Up-Coming" | "Pending" | "Completed" | "Overdue";
 }
 
 interface PTModalCustomerDetails {
@@ -121,7 +121,7 @@ interface PTSessionSummaryData {
 interface PTRenewalHistoryEntry {
   id: string;
   date: string;
-  status: 'Up-Coming' | 'Pending' | 'Completed' | 'Overdue';
+  status: "Up-Coming" | "Pending" | "Completed" | "Overdue";
 }
 
 interface UpcomingPTSessionData {
@@ -136,7 +136,6 @@ interface PTCancellationRateData {
   trainerCancellations: { value: number; max: number };
 }
 
-
 const PostPaymentManagement = () => {
   const [members, setMembers] = useState<PostPaymentMember[]>([]);
   const [totalMembers, setTotalMembers] = useState<number>(0);
@@ -145,7 +144,8 @@ const PostPaymentManagement = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearchQuery] = useDebounce(searchQuery, 500);
   const { userRole } = useUserContext();
-  const [activityStatusFilter, setActivityStatusFilter] = useState<string>('all');
+  const [activityStatusFilter, setActivityStatusFilter] =
+    useState<string>("all");
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
     entity: undefined,
     branch: [],
@@ -155,9 +155,13 @@ const PostPaymentManagement = () => {
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
-  const [selectedMembershipCustomerId, setSelectedMembershipCustomerId] = useState<string | null>(null);
-  const [isMembershipModalOpen, setIsMembershipModalOpen] = useState<boolean>(false);
-  const [selectedPaymentCustomerId, setSelectedPaymentCustomerId] = useState<string | null>(null);
+  const [selectedMembershipCustomerId, setSelectedMembershipCustomerId] =
+    useState<string | null>(null);
+  const [isMembershipModalOpen, setIsMembershipModalOpen] =
+    useState<boolean>(false);
+  const [selectedPaymentCustomerId, setSelectedPaymentCustomerId] = useState<
+    string | null
+  >(null);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
   const [paymentModalData, setPaymentModalData] = useState<{
     customerDetails: PaymentModalCustomerDetails | null;
@@ -169,8 +173,11 @@ const PostPaymentManagement = () => {
     renewalHistory: RenewalHistoryEntry[];
   } | null>(null);
 
-  const [selectedPTCustomerId, setSelectedPTCustomerId] = useState<string | null>(null);
-  const [isPTDetailsModalOpen, setIsPTDetailsModalOpen] = useState<boolean>(false);
+  const [selectedPTCustomerId, setSelectedPTCustomerId] = useState<
+    string | null
+  >(null);
+  const [isPTDetailsModalOpen, setIsPTDetailsModalOpen] =
+    useState<boolean>(false);
   const [ptDetailsModalData, setPtDetailsModalData] = useState<{
     customerDetails: PTModalCustomerDetails | null;
     sessionSummary: PTSessionSummaryData | null;
@@ -183,18 +190,19 @@ const PostPaymentManagement = () => {
     "error" | "warning" | "info" | "success"
   >("error");
 
-  const showAlert = useCallback((
-    message: string,
-    severity: "error" | "warning" | "info" | "success"
-  ) => {
-    setIsAlertVisible(true);
-    setAlertMessage(message);
-    setAlertSeverity(severity);
-  }, []);
+  const showAlert = useCallback(
+    (message: string, severity: "error" | "warning" | "info" | "success") => {
+      setIsAlertVisible(true);
+      setAlertMessage(message);
+      setAlertSeverity(severity);
+    },
+    []
+  );
 
   useEffect(() => {
     const fetchMembers = () => {
-      const branchId = selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null;
+      const branchId =
+        selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null;
       if (!branchId) {
         setMembers([]);
         setTotalMembers(0);
@@ -204,7 +212,7 @@ const PostPaymentManagement = () => {
 
       setLoading(true);
       let url = `${API.POST_PAYMENT_MEMBERS_LIST_API}?branchId=${branchId}`;
-      if (activityStatusFilter !== 'all') {
+      if (activityStatusFilter !== "all") {
         url += `&status=${activityStatusFilter}`;
       }
       if (debouncedSearchQuery) {
@@ -218,7 +226,10 @@ const PostPaymentManagement = () => {
             setMembers(apiMembers);
             setTotalMembers(response.data.total || apiMembers.length);
           } else {
-            showAlert(response?.status?.message || "Failed to fetch members", "error");
+            showAlert(
+              response?.status?.message || "Failed to fetch members",
+              "error"
+            );
             setMembers([]);
             setTotalMembers(0);
           }
@@ -234,46 +245,64 @@ const PostPaymentManagement = () => {
     };
 
     fetchMembers();
-  }, [selectedFilters.branch, debouncedSearchQuery, activityStatusFilter, refreshData, showAlert]);
+  }, [
+    selectedFilters.branch,
+    debouncedSearchQuery,
+    activityStatusFilter,
+    refreshData,
+    showAlert,
+  ]);
 
   const handleViewMembershipDetails = (member: PostPaymentMember) => {
     const customerDetailsForModal: MembershipModalCustomerDetails = {
       name: member.memberName,
       avatarUrl: member.avatarUrl,
       memberType: member.membershipType,
-      branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+      branchName:
+        branches.find((b) => b.branch_id === selectedFilters.branch[0])?.name ||
+        "---",
     };
 
     setMembershipModalData({
       customerDetails: customerDetailsForModal,
       activityData: null,
-      renewalHistory: []
+      renewalHistory: [],
     });
     setSelectedMembershipCustomerId(member.memberId);
     setIsMembershipModalOpen(true);
   };
   const handleViewPTDetails = async (customerId: string) => {
-    const customer = members.find(m => m.memberId === customerId);
+    const customer = members.find((m) => m.memberId === customerId);
 
     if (!customer) {
-      showAlert(`Could not find details for customer ID: ${customerId}`, "error");
+      showAlert(
+        `Could not find details for customer ID: ${customerId}`,
+        "error"
+      );
       return;
     }
 
-    if (customer.ptTaken !== 'Yes') {
-      showAlert(`${customer.memberName} does not have Personal Training.`, "info");
+    if (customer.ptTaken !== "Yes") {
+      showAlert(
+        `${customer.memberName} does not have Personal Training.`,
+        "info"
+      );
       return;
     }
 
     try {
       setIsPTDetailsModalOpen(true);
       setSelectedPTCustomerId(customerId);
-      const [sessionSummaryRes, upcomingSessionsRes, renewalHistoryRes, cancellationRateRes] = await Promise.all([
+      const [
+        sessionSummaryRes,
+        upcomingSessionsRes,
+        renewalHistoryRes,
+        cancellationRateRes,
+      ] = await Promise.all([
         apiGet(API.getPtSessionSummaryApi(customerId)),
         apiGet(API.getPtUpcomingSessionsApi(customerId)),
         apiGet(API.getPtRenewalHistoryApi(customerId)),
-        apiGet(API.getPtCancellationRateApi(customerId))
-
+        apiGet(API.getPtCancellationRateApi(customerId)),
       ]);
 
       if (
@@ -286,7 +315,9 @@ const PostPaymentManagement = () => {
           name: customer.memberName,
           avatarUrl: customer.avatarUrl,
           ptDashboardTitle: "PT Dashboard",
-          branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+          branchName:
+            branches.find((b) => b.branch_id === selectedFilters.branch[0])
+              ?.name || "---",
         };
 
         setPtDetailsModalData({
@@ -296,29 +327,33 @@ const PostPaymentManagement = () => {
             completed: sessionSummaryRes.data.completed,
             missed: sessionSummaryRes.data.missed,
             upcoming: sessionSummaryRes.data.upcoming,
-            attendanceRate: parseFloat(sessionSummaryRes.data.attendanceRate)
+            attendanceRate: parseFloat(sessionSummaryRes.data.attendanceRate),
           },
-          renewalHistory: renewalHistoryRes.data.ptRenewals.map((renewal: any) => ({
-            id: `renewal-${renewal.date}`,
-            date: dayjs(renewal.date).format('MMM D, YYYY'),
-            status: renewal.status
-          })),
-          upcomingSessions: upcomingSessionsRes.data.upcomingSessions.map((session: any, index: number) => ({
-            id: `session-${index}`,
-            dayDate: session.date,
-            time: session.time
-          })),
+          renewalHistory: renewalHistoryRes.data.ptRenewals.map(
+            (renewal: any) => ({
+              id: `renewal-${renewal.date}`,
+              date: dayjs(renewal.date).format("MMM D, YYYY"),
+              status: renewal.status,
+            })
+          ),
+          upcomingSessions: upcomingSessionsRes.data.upcomingSessions.map(
+            (session: any, index: number) => ({
+              id: `session-${index}`,
+              dayDate: session.date,
+              time: session.time,
+            })
+          ),
           cancellationRate: {
             overallRate: parseFloat(cancellationRateRes.data.cancellationRate),
             clientCancellations: {
               value: cancellationRateRes.data.clientCancellations,
-              max: 100
+              max: 100,
             },
             trainerCancellations: {
               value: cancellationRateRes.data.trainerCancellations,
-              max: 100
-            }
-          }
+              max: 100,
+            },
+          },
         });
       } else {
         showAlert("Failed to fetch PT details", "error");
@@ -335,26 +370,41 @@ const PostPaymentManagement = () => {
       name: member.memberName,
       avatarUrl: member.avatarUrl,
       memberType: member.membershipType,
-      branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+      branchName:
+        branches.find((b) => b.branch_id === selectedFilters.branch[0])?.name ||
+        "---",
     };
 
     setPaymentModalData({
       customerDetails: customerDetailsForModal,
-      paymentHistory: []
+      paymentHistory: [],
     });
     setSelectedPaymentCustomerId(member.memberId);
     setIsPaymentModalOpen(true);
   };
 
   const formatDateRange = (startDateStr: string, endDateStr: string) => {
-    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
-    const startDate = new Date(startDateStr).toLocaleDateString('en-GB', options);
-    const endDate = new Date(endDateStr).toLocaleDateString('en-GB', options);
+    const options: Intl.DateTimeFormatOptions = {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    };
+    const startDate = new Date(startDateStr).toLocaleDateString(
+      "en-GB",
+      options
+    );
+    const endDate = new Date(endDateStr).toLocaleDateString("en-GB", options);
     return (
       <Box className="date-range-box">
-        <Typography variant="body2" className="date-range-text">{startDate}</Typography>
-        <Typography variant="body2" className="date-range-text">-----</Typography>
-        <Typography variant="body2" className="date-range-text">{endDate}</Typography>
+        <Typography variant="body2" className="date-range-text">
+          {startDate}
+        </Typography>
+        <Typography variant="body2" className="date-range-text">
+          -----
+        </Typography>
+        <Typography variant="body2" className="date-range-text">
+          {endDate}
+        </Typography>
       </Box>
     );
   };
@@ -519,31 +569,51 @@ const PostPaymentManagement = () => {
           <ActiveIndexCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
-            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            branchId={
+              selectedFilters.branch.length > 0
+                ? selectedFilters.branch[0]
+                : null
+            }
           />
 
           <AttendanceDistributionCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
-            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            branchId={
+              selectedFilters.branch.length > 0
+                ? selectedFilters.branch[0]
+                : null
+            }
           />
 
           <EngagementMetricsCard
             refreshData={refreshData}
             setRefreshData={setRefreshData}
-            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            branchId={
+              selectedFilters.branch.length > 0
+                ? selectedFilters.branch[0]
+                : null
+            }
           />
         </Box>
 
         <Box className="metrics-row-two">
           <PersonalTrainingMetricsCard
-            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            branchId={
+              selectedFilters.branch.length > 0
+                ? selectedFilters.branch[0]
+                : null
+            }
             refreshData={refreshData}
             setRefreshData={setRefreshData}
           />
 
           <GymFootfall
-            branchId={selectedFilters.branch.length > 0 ? selectedFilters.branch[0] : null}
+            branchId={
+              selectedFilters.branch.length > 0
+                ? selectedFilters.branch[0]
+                : null
+            }
           />
         </Box>
       </Box>
@@ -561,11 +631,7 @@ const PostPaymentManagement = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <img
-                      src={searchGif}
-                      alt="search"
-                      className="search-icon"
-                    />
+                    <img src={searchGif} alt="search" className="search-icon" />
                   </InputAdornment>
                 ),
                 endAdornment: searchQuery && (
@@ -608,15 +674,33 @@ const PostPaymentManagement = () => {
               <TableRow className="headers-row">
                 <TableCell className="indicator-cell" />
                 <TableCell className="indicator-cell" />
-                <TableCell className="column-header" align="left">Member Name</TableCell>
-                <TableCell className="column-header" align="left">Member ID</TableCell>
-                <TableCell className="column-header" align="center">Membership Start & End Date</TableCell>
-                <TableCell className="column-header" align="left">Membership Type</TableCell>
-                <TableCell className="column-header" align="center">Membership</TableCell>
-                <TableCell className="column-header" align="center">Membership Renewal Status</TableCell>
-                <TableCell className="column-header" align="center">PT Taken</TableCell>
-                <TableCell className="column-header" align="center">PT Renewal Status</TableCell>
-                <TableCell className="column-header" align="center">Payment</TableCell>
+                <TableCell className="column-header" align="left">
+                  Member Name
+                </TableCell>
+                <TableCell className="column-header" align="left">
+                  Member ID
+                </TableCell>
+                <TableCell className="column-header" align="center">
+                  Membership Start & End Date
+                </TableCell>
+                <TableCell className="column-header" align="left">
+                  Membership Type
+                </TableCell>
+                <TableCell className="column-header" align="center">
+                  Membership
+                </TableCell>
+                <TableCell className="column-header" align="center">
+                  Membership Renewal Status
+                </TableCell>
+                <TableCell className="column-header" align="center">
+                  PT Taken
+                </TableCell>
+                <TableCell className="column-header" align="center">
+                  PT Renewal Status
+                </TableCell>
+                <TableCell className="column-header" align="center">
+                  Payment
+                </TableCell>
               </TableRow>
             </TableHead>
 
@@ -636,11 +720,19 @@ const PostPaymentManagement = () => {
                         title={"App status unknown"}
                         arrow
                       >
-                        <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
+                        <img
+                          src={ssLogoIcon}
+                          alt="SS Logo"
+                          className="ss-logo"
+                        />
                       </Tooltip>
                     </TableCell>
                     <TableCell className="indicator-cell">
-                      <Tooltip placement="top" title={"WhatsApp available"} arrow>
+                      <Tooltip
+                        placement="top"
+                        title={"WhatsApp available"}
+                        arrow
+                      >
                         <WhatsApp className="whatsapp-icon" />
                       </Tooltip>
                     </TableCell>
@@ -648,71 +740,110 @@ const PostPaymentManagement = () => {
                       <Box className="member-name-cell-box">
                         <Badge
                           overlap="circular"
-                          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                          anchorOrigin={{
+                            vertical: "bottom",
+                            horizontal: "right",
+                          }}
                           variant="dot"
-                          className={`member-avatar-badge ${member.membershipRenewalStatus === 'Yes'
-                            ? 'status-active'
-                            : member.membershipRenewalStatus === 'No'
-                              ? 'status-inactive'
-                              : 'status-transparent'
-                            }`}
+                          className={`member-avatar-badge ${
+                            member.membershipRenewalStatus === "Yes"
+                              ? "status-active"
+                              : member.membershipRenewalStatus === "No"
+                              ? "status-inactive"
+                              : "status-transparent"
+                          }`}
                         >
-                          <Avatar src={member.avatarUrl} className="member-avatar">
+                          <Avatar
+                            src={member.avatarUrl}
+                            className="member-avatar"
+                          >
                             {member.memberName.charAt(0).toUpperCase()}
                           </Avatar>
                         </Badge>
-                        <Typography variant="body2" className="member-name-text">
+                        <Typography
+                          variant="body2"
+                          className="member-name-text"
+                        >
                           {member.memberName}
                         </Typography>
                       </Box>
                     </TableCell>
-                    <TableCell className="column-value" align="left">{member.memberId}</TableCell>
-                    <TableCell className="column-value" align="center">
-                      {formatDateRange(member.membershipStart, member.membershipEnd)}
+                    <TableCell className="column-value" align="left">
+                      {member.memberId}
                     </TableCell>
-                    <TableCell className="column-value" align="left">{member.membershipType}</TableCell>
                     <TableCell className="column-value" align="center">
-                      <Button variant="text" size="small" onClick={() => handleViewMembershipDetails(member)} className="table-action-button">
+                      {formatDateRange(
+                        member.membershipStart,
+                        member.membershipEnd
+                      )}
+                    </TableCell>
+                    <TableCell className="column-value" align="left">
+                      {member.membershipType}
+                    </TableCell>
+                    <TableCell className="column-value" align="center">
+                      <Button
+                        variant="text"
+                        size="small"
+                        onClick={() => handleViewMembershipDetails(member)}
+                        className="table-action-button"
+                      >
                         View
                       </Button>
                     </TableCell>
                     <TableCell className="column-value-status" align="center">
                       <Typography
                         variant="body2"
-                        className={`status-text ${member.membershipRenewalStatus === 'Yes'
-                          ? 'status-yes'
-                          : member.membershipRenewalStatus === 'No'
-                            ? 'status-no'
-                            : 'status-text-neutral'
-                          }`}
+                        className={`status-text ${
+                          member.membershipRenewalStatus === "Yes"
+                            ? "status-yes"
+                            : member.membershipRenewalStatus === "No"
+                            ? "status-no"
+                            : "status-text-neutral"
+                        }`}
                       >
                         {member.membershipRenewalStatus}
                       </Typography>
                     </TableCell>
                     <TableCell className="column-value" align="center">
-                      {member.ptTaken === 'Yes' ? (
-                        <Button variant="text" size="small" onClick={() => handleViewPTDetails(member.memberId)} className="table-action-button">
+                      {member.ptTaken === "Yes" ? (
+                        <Button
+                          variant="text"
+                          size="small"
+                          onClick={() => handleViewPTDetails(member.memberId)}
+                          className="table-action-button"
+                        >
                           View
                         </Button>
                       ) : (
-                        <Typography variant="body2" className="status-text-neutral">{member.ptTaken}</Typography>
+                        <Typography
+                          variant="body2"
+                          className="status-text-neutral"
+                        >
+                          {member.ptTaken}
+                        </Typography>
                       )}
                     </TableCell>
                     <TableCell className="column-value-status" align="center">
                       <Typography
                         variant="body2"
-                        className={`status-text ${member.ptRenewalStatus === 'Yes'
-                          ? 'status-yes'
-                          : member.ptRenewalStatus === 'No'
-                            ? 'status-no'
-                            : 'status-text-neutral'
-                          }`}
+                        className={`status-text ${
+                          member.ptRenewalStatus === "Yes"
+                            ? "status-yes"
+                            : member.ptRenewalStatus === "No"
+                            ? "status-no"
+                            : "status-text-neutral"
+                        }`}
                       >
                         {member.ptRenewalStatus}
                       </Typography>
                     </TableCell>
                     <TableCell className="column-value" align="center">
-                      <Button variant="text" size="small" onClick={() => handleViewPaymentInfo(member)} className="table-action-button">
+                      <Button
+                        variant="text"
+                        size="small"
+                        onClick={() => handleViewPaymentInfo(member)}
+                        className="table-action-button"
+                      >
                         {member.payment}
                       </Button>
                     </TableCell>
@@ -721,7 +852,7 @@ const PostPaymentManagement = () => {
               ) : (
                 <TableRow>
                   <TableCell colSpan={11} align="center">
-                    {searchQuery || activityStatusFilter !== 'all'
+                    {searchQuery || activityStatusFilter !== "all"
                       ? "Data not found for the current filter."
                       : "No members found for the selected branch."}
                   </TableCell>
@@ -736,7 +867,7 @@ const PostPaymentManagement = () => {
           size="large"
           count={Math.ceil(totalMembers / 10)}
           page={1}
-          onChange={() => { }}
+          onChange={() => {}}
           className="pagination"
         />
       </Box>
@@ -777,10 +908,15 @@ const PostPaymentManagement = () => {
           }}
           userId={selectedPTCustomerId ?? undefined}
           customerDetails={{
-            name: members.find(m => m.memberId === selectedPTCustomerId)?.memberName || '',
-            avatarUrl: members.find(m => m.memberId === selectedPTCustomerId)?.avatarUrl,
+            name:
+              members.find((m) => m.memberId === selectedPTCustomerId)
+                ?.memberName || "",
+            avatarUrl: members.find((m) => m.memberId === selectedPTCustomerId)
+              ?.avatarUrl,
             ptDashboardTitle: "PT Dashboard",
-            branchName: branches.find(b => b.branch_id === selectedFilters.branch[0])?.name || "---"
+            branchName:
+              branches.find((b) => b.branch_id === selectedFilters.branch[0])
+                ?.name || "---",
           }}
         />
       )}

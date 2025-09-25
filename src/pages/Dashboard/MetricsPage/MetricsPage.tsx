@@ -25,7 +25,7 @@ import "./MetricsPage.scss";
 import AddMetricPopup from "../AddMetric/AddMetric";
 import CustomAlert from "../../../components/Alert/CustomAlert";
 import { apiGet, apiDelete } from "../../../services/ApiServices";
-import * as API from "../../../constants/Api";
+import * as API from "../../../constants/api";
 import { useMetricContext } from "../../../context/MetricContext";
 import Loader from "../../../components/Loader/Loader";
 import SpinningLoader from "../../../components/SpinningLoader/SpinningLoader";

@@ -5,10 +5,10 @@ import {
   Select,
   MenuItem,
   SelectChangeEvent,
-  Typography
+  Typography,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
-import dayjs from "dayjs"; 
+import dayjs from "dayjs";
 import PromotionalManagement from "./PromotionalManagement/PromotionalManagement";
 import OperationalManagement from "./OperationalManagement/OperationalManagement";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
@@ -73,7 +73,7 @@ const VendorManagement: React.FC = () => {
       });
   };
 
- const today = dayjs().format("MMMM, DD");
+  const today = dayjs().format("MMMM, DD");
 
   return (
     <Box className="vendor-management">
@@ -87,9 +87,9 @@ const VendorManagement: React.FC = () => {
       <Box className="header">
         <Box className="header-left">
           <Typography className="title">Vendor Management</Typography>
-        <Typography variant="subtitle2" className="today-date">
-              {today}
-            </Typography>
+          <Typography variant="subtitle2" className="today-date">
+            {today}
+          </Typography>
         </Box>
 
         <Box className="branch-selector-container">

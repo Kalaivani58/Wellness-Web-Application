@@ -44,7 +44,6 @@ interface IssuedInventoryItem {
   issuedByName: string | null;
 }
 
-
 const PromotionalIssuedCard: React.FC<PromotionalIssuedCardProps> = ({
   branchId,
 }) => {
@@ -151,7 +150,6 @@ const PromotionalIssuedCard: React.FC<PromotionalIssuedCardProps> = ({
                   size="small"
                   className="date-select"
                   placeholder="Select Date"
-                  
                 />
               )}
             />

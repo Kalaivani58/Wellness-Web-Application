@@ -44,9 +44,10 @@ interface StageResponse {
   name: string;
 }
 
-const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
-  { refreshData, setRefreshData }
-) => {
+const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = ({
+  refreshData,
+  setRefreshData,
+}) => {
   const navigate = useNavigate();
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -354,8 +355,9 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
               return (
                 <Tooltip
                   key={index}
-                  title={`${stage.name}: ${showPercentage ? `${percentValue}%` : stage.value
-                    }`}
+                  title={`${stage.name}: ${
+                    showPercentage ? `${percentValue}%` : stage.value
+                  }`}
                   arrow
                 >
                   <Box

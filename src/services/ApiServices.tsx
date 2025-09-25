@@ -55,7 +55,7 @@ const apiCall = async (
 
 export const apiGet = (
   url: string,
-  headers?: Record<string, string | number | null | (string | number)[]>,
+  headers?: Record<string, string | number | null | (string | number)[]>
 ): Promise<any> => apiCall("get", url, undefined, headers);
 
 export const apiPost = (

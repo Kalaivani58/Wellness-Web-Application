@@ -886,10 +886,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                               onOpen: () => setDropdownOpen(true),
                               onClose: () => setDropdownOpen(false),
                             },
-                            inputLabel:{
-                              style:{
+                            inputLabel: {
+                              style: {
                                 fontSize: "0.90rem",
-                                marginLeft: "-0.40rem"
+                                marginLeft: "-0.40rem",
                               },
                             },
                           }}

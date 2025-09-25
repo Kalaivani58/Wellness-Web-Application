@@ -281,7 +281,9 @@ const WinBackRateCard: React.FC = () => {
     }
     const selectedBucket = winBackData.timeBuckets[index];
     setSelectedBucketIndex(index);
-    setMetricsTitle(`Key Metrics - (${getDayRangeDisplay(selectedBucket.days)} Days)`);
+    setMetricsTitle(
+      `Key Metrics - (${getDayRangeDisplay(selectedBucket.days)} Days)`
+    );
     setCurrentMetrics({
       attempts: selectedBucket.attempts,
       avgTimeTaken: selectedBucket.avgTimeTaken,
@@ -466,12 +468,22 @@ const WinBackRateCard: React.FC = () => {
                         />
                         <RechartsTooltip
                           formatter={(value: number | string, name: string) => {
-                            if (name === "winBackRate" && typeof value === "number") {
+                            if (
+                              name === "winBackRate" &&
+                              typeof value === "number"
+                            ) {
                               if (viewMode === "percent") {
-                                return [`${value.toFixed(1)}%`, "Win Back Rate"];
+                                return [
+                                  `${value.toFixed(1)}%`,
+                                  "Win Back Rate",
+                                ];
                               } else {
-                                const chartPoint = chartData.find(point => point.winBackRate === value);
-                                const numericValue = chartPoint ? chartPoint.successfullyReached : 0;
+                                const chartPoint = chartData.find(
+                                  (point) => point.winBackRate === value
+                                );
+                                const numericValue = chartPoint
+                                  ? chartPoint.successfullyReached
+                                  : 0;
                                 return [`${numericValue}`, "Win Back Rate"];
                               }
                             }

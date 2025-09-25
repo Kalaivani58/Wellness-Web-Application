@@ -116,14 +116,12 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
         ) {
           const stats = res.data.plan_wise_stats;
 
-      
           const formatted = stats.map((item: any) => ({
             label: item.plan_name ?? "N/A",
             withOffer: item.with_offer ?? 0,
             withoutOffer: item.without_offer ?? 0,
           }));
 
-        
           const planLabels = stats.map((item: any) => item.plan_name ?? "N/A");
 
           setMembershipChartData(formatted);
@@ -167,9 +165,9 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
           <Typography className="card-title">
             Membership Renewal Offers
           </Typography>
-           {/* <IconButton className="more-options-button" size="small">
+          {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>              may be used in the future */}   
+          </IconButton>              may be used in the future */}
         </Box>
 
         <Box className="card-body">
@@ -257,7 +255,6 @@ const MembershipRenewalCard: React.FC<MembershipRenewalCardProps> = ({
 
                 <Box className="bar-chart">
                   {membershipPlans.map((plan, idx) => {
-
                     const match = membershipChartData.find((item) =>
                       item.label.toLowerCase().includes(plan.toLowerCase())
                     );

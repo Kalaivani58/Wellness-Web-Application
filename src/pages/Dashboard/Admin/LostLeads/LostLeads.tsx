@@ -31,7 +31,7 @@ import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import searchGif from "../../../../assets/media/gif/search.gif";
-import ssLogoIcon from "../../../../assets/media/images/ss_logo.png"
+import ssLogoIcon from "../../../../assets/media/images/ss_logo.png";
 import OnCallDetails from "./OnCallDetails/LostOnCallDetails";
 import LostReasonCard from "./LostReasonCard/LostReasonCard";
 import WinBackRateCard from "./WinBackRateCard/WinBackRateCard";
@@ -512,8 +512,11 @@ const LostLeadsManagement = () => {
                         {lead.appDownloaded ? (
                           <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
                         ) : (
-                  
-                          <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
+                          <img
+                            src={ssLogoIcon}
+                            alt="SS Logo"
+                            className="ss-logo"
+                          />
                         )}
                       </Tooltip>
                     </TableCell>

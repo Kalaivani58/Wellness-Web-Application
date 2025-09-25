@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  Paper,
-} from "@mui/material";
+import { Box, Typography, Paper } from "@mui/material";
 //import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Campaign from "../../../../../../../src/assets/media/gif/Campaign.gif";
 import "./CampaignBasedOffersCard.scss";
@@ -104,14 +100,18 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
           <Typography className="card-title">Campaign Based Offers</Typography>
           {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>              may be used in the future */}          
+          </IconButton>              may be used in the future */}
         </Box>
 
         <Box className="card-body">
           <Box className="left-section">
             <Box className="metric-card full-width">
-              <Typography className="metric-label">Total Offer Created</Typography>
-              <Typography className="metric-value">{totalOffersCreated}</Typography>
+              <Typography className="metric-label">
+                Total Offer Created
+              </Typography>
+              <Typography className="metric-value">
+                {totalOffersCreated}
+              </Typography>
             </Box>
 
             <Box className="metrics-grid">
@@ -121,15 +121,25 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
               </Box>
               <Box className="metric-card">
                 <Typography className="metric-label">Expired Offers</Typography>
-                <Typography className="metric-value">{expiredOffers}</Typography>
+                <Typography className="metric-value">
+                  {expiredOffers}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Approved</Typography>
-                <Typography className="metric-value">{offersApproved}</Typography>
+                <Typography className="metric-label">
+                  Offers Approved
+                </Typography>
+                <Typography className="metric-value">
+                  {offersApproved}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Rejected</Typography>
-                <Typography className="metric-value">{offersRejected}</Typography>
+                <Typography className="metric-label">
+                  Offers Rejected
+                </Typography>
+                <Typography className="metric-value">
+                  {offersRejected}
+                </Typography>
               </Box>
             </Box>
 
@@ -154,22 +164,29 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
                   />
                 </svg>
                 <Box className="progress-text-container">
-                  <Typography className="progress-percentage">{conversionRate}%</Typography>
+                  <Typography className="progress-percentage">
+                    {conversionRate}%
+                  </Typography>
                 </Box>
               </Box>
-              <Typography className="progress-label">Offer Conversion Rate</Typography>
+              <Typography className="progress-label">
+                Offer Conversion Rate
+              </Typography>
             </Box>
           </Box>
 
           <Box className="right-section">
             <Box className="bar-chart-container">
               <Box className="y-axis">
-                {yAxisLabels.slice().reverse().map((label, index) => (
-                  <Box key={index} className="y-axis-line">
-                    <Typography className="y-axis-label">{label}</Typography>
-                    <Box className="y-line" />
-                  </Box>
-                ))}
+                {yAxisLabels
+                  .slice()
+                  .reverse()
+                  .map((label, index) => (
+                    <Box key={index} className="y-axis-line">
+                      <Typography className="y-axis-label">{label}</Typography>
+                      <Box className="y-line" />
+                    </Box>
+                  ))}
               </Box>
 
               <Box className="bars-wrapper">
@@ -179,13 +196,17 @@ const CampaignBasedOffersCard: React.FC<CampaignBasedOffersCardProps> = ({
                       <Box
                         className="bar reach-bar"
                         style={{
-                          height: `${(data.reach / maxValue) * maxChartHeightPx}px`,
+                          height: `${
+                            (data.reach / maxValue) * maxChartHeightPx
+                          }px`,
                         }}
                       />
                       <Box
                         className="bar redemptions-bar"
                         style={{
-                          height: `${(data.redemptions / maxValue) * maxChartHeightPx}px`,
+                          height: `${
+                            (data.redemptions / maxValue) * maxChartHeightPx
+                          }px`,
                         }}
                       />
                     </Box>

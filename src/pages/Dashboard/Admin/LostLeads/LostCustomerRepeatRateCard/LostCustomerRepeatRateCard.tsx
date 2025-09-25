@@ -24,7 +24,7 @@ import {
   ResponsiveContainer,
   ComposedChart,
 } from "recharts";
-import lostCustomerRepeatRateIcon from "../../../../../assets/media/gif/lost_customer_repeat_rate_icon.gif"
+import lostCustomerRepeatRateIcon from "../../../../../assets/media/gif/lost_customer_repeat_rate_icon.gif";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -130,7 +130,10 @@ const formatDayRange = (label: string): string => {
   }
 };
 
-const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({refreshData, setRefreshData}) => {
+const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
+  refreshData,
+  setRefreshData,
+}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [repeatRateData, setRepeatRateData] =
@@ -221,12 +224,12 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
     fetchLostCustomerRepeatRate();
   }, []);
 
-    useEffect(() => {
-      if (refreshData){
-        fetchLostCustomerRepeatRate();
-        setRefreshData(false);
-      }
-    }, [refreshData]);
+  useEffect(() => {
+    if (refreshData) {
+      fetchLostCustomerRepeatRate();
+      setRefreshData(false);
+    }
+  }, [refreshData]);
 
   const fetchLostCustomerRepeatRate = (): void => {
     setLoading(true);
@@ -263,12 +266,13 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
       });
   };
 
-  const getDataKey = (baseKey: "retained" | "lostAgain"):
-    "retained" | "lostAgain" | "retainedPercent" | "lostAgainPercent" =>
+  const getDataKey = (
+    baseKey: "retained" | "lostAgain"
+  ): "retained" | "lostAgain" | "retainedPercent" | "lostAgainPercent" =>
     showPercentage ? (`${baseKey}Percent` as any) : baseKey;
 
   const yMax = React.useMemo<number>(() => {
-    const values = chartData.flatMap(item => [
+    const values = chartData.flatMap((item) => [
       item[getDataKey("retained")] as number,
       item[getDataKey("lostAgain")] as number,
     ]);
@@ -315,7 +319,8 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                 <img
                   src={lostCustomerRepeatRateIcon}
                   alt="Lost Customer Repeat Rate Icon"
-                  className="title-icon" />
+                  className="title-icon"
+                />
               </Box>
               <Typography variant="subtitle1" className="card-title">
                 Lost Customer Repeat Rate
@@ -371,11 +376,11 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
               <Typography variant="body2" className="metric-value positive">
                 {showPercentage
                   ? `${(
-                    ((repeatRateData?.retained ?? 0) /
-                      ((repeatRateData?.retained ?? 0) +
-                        (repeatRateData?.lostAgain ?? 0))) *
-                    100 || 0
-                  ).toFixed(1)}%`
+                      ((repeatRateData?.retained ?? 0) /
+                        ((repeatRateData?.retained ?? 0) +
+                          (repeatRateData?.lostAgain ?? 0))) *
+                        100 || 0
+                    ).toFixed(1)}%`
                   : repeatRateData?.retained || 0}
               </Typography>
             </Box>
@@ -386,11 +391,11 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
               <Typography variant="body2" className="metric-value negative">
                 {showPercentage
                   ? `${(
-                    ((repeatRateData?.lostAgain ?? 0) /
-                      ((repeatRateData?.retained ?? 0) +
-                        (repeatRateData?.lostAgain ?? 0))) *
-                    100 || 0
-                  ).toFixed(1)}%`
+                      ((repeatRateData?.lostAgain ?? 0) /
+                        ((repeatRateData?.retained ?? 0) +
+                          (repeatRateData?.lostAgain ?? 0))) *
+                        100 || 0
+                    ).toFixed(1)}%`
                   : repeatRateData?.lostAgain ?? 0}
               </Typography>
             </Box>
@@ -414,7 +419,11 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                       y2="1"
                     >
                       <stop offset="0%" stopColor="#6FD195" stopOpacity={0.4} />
-                      <stop offset="100%" stopColor="#6FD195" stopOpacity={0.1} />
+                      <stop
+                        offset="100%"
+                        stopColor="#6FD195"
+                        stopOpacity={0.1}
+                      />
                     </linearGradient>
                     <linearGradient
                       id="colorLostAgain"
@@ -424,7 +433,11 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                       y2="1"
                     >
                       <stop offset="0%" stopColor="#FF5A5F" stopOpacity={0.4} />
-                      <stop offset="100%" stopColor="#FF5A5F" stopOpacity={0.1} />
+                      <stop
+                        offset="100%"
+                        stopColor="#FF5A5F"
+                        stopOpacity={0.1}
+                      />
                     </linearGradient>
                   </defs>
                   <CartesianGrid
@@ -437,8 +450,8 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                   <XAxis
                     dataKey="day"
                     axisLine={{
-                      stroke: '#ccc',
-                      strokeWidth: 1
+                      stroke: "#ccc",
+                      strokeWidth: 1,
                     }}
                     tick={(props) => {
                       const { x, y, payload } = props;
@@ -493,7 +506,8 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                       if (active && payload && payload.length) {
                         const uniquePayload = payload.filter(
                           (entry, index, self) =>
-                            index === self.findIndex((e) => e.dataKey === entry.dataKey)
+                            index ===
+                            self.findIndex((e) => e.dataKey === entry.dataKey)
                         );
 
                         return (
@@ -507,13 +521,16 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                               boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)",
                             }}
                           >
-                            <p style={{ margin: 0, fontWeight: 100 }}>{`Day Range: ${formatDayRange(String(label))}`}</p>
+                            <p
+                              style={{ margin: 0, fontWeight: 100 }}
+                            >{`Day Range: ${formatDayRange(String(label))}`}</p>
                             {uniquePayload.map((entry, index) => {
-
                               let labelText = "";
                               if (entry.dataKey === getDataKey("retained")) {
                                 labelText = "Retained Customers";
-                              } else if (entry.dataKey === getDataKey("lostAgain")) {
+                              } else if (
+                                entry.dataKey === getDataKey("lostAgain")
+                              ) {
                                 labelText = "Lost Again";
                               } else {
                                 labelText = entry.name || "";
@@ -540,12 +557,17 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                                   ></span>
                                   <span
                                     style={{
-                                      color: entry.dataKey === getDataKey("retained")
-                                        ? "#6FD195"
-                                        : "#FF5A5F",
+                                      color:
+                                        entry.dataKey === getDataKey("retained")
+                                          ? "#6FD195"
+                                          : "#FF5A5F",
                                     }}
                                   >
-                                    {`${labelText}: ${showPercentage ? `${entry.value}%` : entry.value}`}
+                                    {`${labelText}: ${
+                                      showPercentage
+                                        ? `${entry.value}%`
+                                        : entry.value
+                                    }`}
                                   </span>
                                 </div>
                               );

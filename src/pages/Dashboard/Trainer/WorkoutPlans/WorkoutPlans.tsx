@@ -15,7 +15,7 @@ import WorkoutLibrary from "../WorkoutLibrary/WorkoutLibrary";
 import CreateWorkoutPlan from "../CreateWorkoutPlan/CreateWorkoutPlan";
 import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-import * as API from "../../../../constants/Api";
+import * as API from "../../../../constants/api";
 import { apiGet } from "../../../../services/ApiServices";
 import WorkoutPlanDetails from "../WorkoutPlanDetails/WorkoutPlanDetails";
 import Loader from "../../../../components/Loader/Loader";

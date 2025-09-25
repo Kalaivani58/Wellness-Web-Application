@@ -18,7 +18,7 @@ import "./AddMetric.scss";
 import SpinningLoader from "../../../components/SpinningLoader/SpinningLoader";
 import CustomAlert from "../../../components/Alert/CustomAlert";
 import { apiPost, apiGet, apiPut } from "../../../services/ApiServices";
-import * as API from "../../../constants/Api";
+import * as API from "../../../constants/api";
 import { useUserContext } from "../../../context/UserContext";
 
 interface AddMetricPopupProps {

@@ -76,7 +76,9 @@ const CustomTooltip = ({
 };
 
 const MaintenanceCostsChart: React.FC<MaintenanceCostsChartProps> = ({
-  branchId, isDataChanged, setIsDataChanged
+  branchId,
+  isDataChanged,
+  setIsDataChanged,
 }) => {
   const [maintenanceCostData, setMaintenanceCostData] = useState<
     MaintenanceCostData[]

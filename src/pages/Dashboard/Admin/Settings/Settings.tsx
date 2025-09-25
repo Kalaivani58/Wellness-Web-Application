@@ -30,7 +30,7 @@ interface Branch {
 
 const AdminSettings: React.FC = () => {
   const [tabValue, setTabValue] = useState(() => {
-    const savedTab = localStorage.getItem('settingsTab');
+    const savedTab = localStorage.getItem("settingsTab");
     return savedTab !== null ? JSON.parse(savedTab) : 0;
   });
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -55,7 +55,7 @@ const AdminSettings: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('settingsTab', JSON.stringify(tabValue));
+    localStorage.setItem("settingsTab", JSON.stringify(tabValue));
   }, [tabValue]);
 
   useEffect(() => {
@@ -143,7 +143,6 @@ const AdminSettings: React.FC = () => {
         <Tab label="Wallet" className="tab" />
         <Tab label="Booking" className="tab" />
         <Tab label="Engagement" className="tab" />
-
       </Tabs>
 
       <Box>
