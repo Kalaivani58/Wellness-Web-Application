@@ -35,7 +35,7 @@ import {
 } from "../../../../utils/TimeUtils";
 import { apiGet, apiPost, apiPut } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-import * as API from "../../../../constants/Api";
+import * as API from "../../../../constants/api";
 import { useUserContext } from "../../../../context/UserContext";
 import SpinningLoader from "../../../../components/SpinningLoader/SpinningLoader";
 import "./CreateWorkoutPlan.scss";

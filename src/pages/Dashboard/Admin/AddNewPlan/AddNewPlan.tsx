@@ -102,7 +102,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
       if (!formValues.maxDiscountPercent)
         newErrors.maxDiscountPercent = "Maximum discount percent is required.";
 
-      if(!formValues.lostLeadsSpecialDiscount)
+      if (!formValues.lostLeadsSpecialDiscount)
         newErrors.lostLeadsSpecialDiscount =
           "Lost leads special discount is required.";
     }
@@ -157,7 +157,7 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while creating plan",
+              "Unexpected error occurred while creating plan",
             "error"
           );
         }
@@ -212,7 +212,8 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
             minDiscountPercent: planDetails.minDiscountPercentage || "",
             maxDiscountPercent: planDetails.maxDiscountPercentage || "",
             standardAmount: planDetails.standardAmount || "",
-            lostLeadsSpecialDiscount: planDetails.lostLeadsSpecialDiscount || "",
+            lostLeadsSpecialDiscount:
+              planDetails.lostLeadsSpecialDiscount || "",
           });
         } else {
           showAlert(

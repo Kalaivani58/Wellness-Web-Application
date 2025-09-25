@@ -79,7 +79,6 @@ const PlanPricing: React.FC<PlanPricingProps> = ({
     setAlertSeverity(severity);
   };
 
- 
   const handleStdPercentChange = (
     _event: Event,
     newValue: number | number[]
@@ -98,7 +97,6 @@ const PlanPricing: React.FC<PlanPricingProps> = ({
     const newMin = newStdPercent;
     let newMax = currentMax;
 
-
     if (newMax < newMin + 3) {
       newMax = newMin + 3;
     }
@@ -110,7 +108,6 @@ const PlanPricing: React.FC<PlanPricingProps> = ({
 
     setFinalRange([newMin, newMax]);
   };
-
 
   const handleFinalRangeChange = (
     _event: Event,
@@ -129,7 +126,7 @@ const PlanPricing: React.FC<PlanPricingProps> = ({
     if (max > maxSliderValue) {
       max = maxSliderValue;
     }
-    
+
     const finalUpdatedRange = [min, max];
     setFinalRange(finalUpdatedRange);
 

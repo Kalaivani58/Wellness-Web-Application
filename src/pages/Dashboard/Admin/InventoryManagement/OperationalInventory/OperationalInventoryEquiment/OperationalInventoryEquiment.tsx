@@ -742,11 +742,15 @@ const AddEquipmentModal: React.FC<{
             value={getPickerValue()}
             onChange={handleDateChange}
             onAccept={handlePickerClose}
-            minDate={activePicker === "warrantyExpiry"
-              ? dayjs(formData.purchaseDate) || undefined
-              : undefined} renderInput={function (): React.ReactElement {
-                throw new Error("Function not implemented.");
-              } }          />
+            minDate={
+              activePicker === "warrantyExpiry"
+                ? dayjs(formData.purchaseDate) || undefined
+                : undefined
+            }
+            renderInput={function (): React.ReactElement {
+              throw new Error("Function not implemented.");
+            }}
+          />
         </LocalizationProvider>
       </Popover>
     </>

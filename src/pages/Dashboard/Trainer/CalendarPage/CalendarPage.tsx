@@ -13,7 +13,7 @@ import { parseTimeStamp } from "../../../../utils/TimeUtils";
 import { StaticDatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import * as API from "../../../../constants/Api";
+import * as API from "../../../../constants/api";
 import { apiGet, apiPost } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import "./CalendarPage.scss";

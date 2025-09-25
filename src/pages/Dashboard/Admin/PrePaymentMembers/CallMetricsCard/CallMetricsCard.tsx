@@ -268,10 +268,14 @@ const CallMetricsCard: React.FC = () => {
   };
 
   const displayOverallAdherence = (): string => {
-    if (callsData.totalCompleted === 0 || callsData.totalAttempts === 0) return "-";
-    
+    if (callsData.totalCompleted === 0 || callsData.totalAttempts === 0)
+      return "-";
+
     if (viewMode === "percent") {
-      const percentage = calculatePercentage(callsData.totalCompleted, callsData.totalAttempts);
+      const percentage = calculatePercentage(
+        callsData.totalCompleted,
+        callsData.totalAttempts
+      );
       return `${percentage.toFixed(1)}%`;
     } else {
       return callsData.callAdherence.toFixed(1);

@@ -61,7 +61,6 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [totalResponses, setTotalResponses] = useState<number>(0);
 
-
   const fetchRatingDistribution = useCallback(() => {
     if (branchId === null || branchId === undefined || branchId <= 0) {
       setLoading(false);
@@ -90,9 +89,9 @@ const RatingDistributionCard: React.FC<RatingDistributionCardProps> = ({
 
           const transformedData: RatingData[] = apiData.map(
             (item: any, index: number) => ({
-              name: item.serviceType, 
+              name: item.serviceType,
               totalRatings: item.totalRatings,
-              color: COLORS[index % COLORS.length], 
+              color: COLORS[index % COLORS.length],
               percentage:
                 total > 0
                   ? Math.round((Number(item.totalRatings) / total) * 100)

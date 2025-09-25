@@ -56,9 +56,10 @@ interface DailyDataItem {
   lostPercent: number;
 }
 
-const TotalLeadsSummaryCard: React.FC<TotalLeadsSummaryCardProps> = (
-  {refreshData, setRefreshData}
-) => {
+const TotalLeadsSummaryCard: React.FC<TotalLeadsSummaryCardProps> = ({
+  refreshData,
+  setRefreshData,
+}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -94,7 +95,7 @@ const TotalLeadsSummaryCard: React.FC<TotalLeadsSummaryCardProps> = (
   }, []);
 
   useEffect(() => {
-    if (refreshData){
+    if (refreshData) {
       fetchLeadSummary();
       setRefreshData(false);
     }

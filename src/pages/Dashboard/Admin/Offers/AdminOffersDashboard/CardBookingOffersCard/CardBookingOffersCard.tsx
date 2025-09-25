@@ -187,9 +187,9 @@ const CardBookingOffersCard: React.FC<CardBookingOffersCardProps> = ({
             <img src={booking} alt="Booking Icon" className="booking-icon" />
           </Box>
           <Typography className="card-title">Class Booking Offers</Typography>
-           {/* <IconButton className="more-options-button" size="small">
+          {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>              may be used in the future */}   
+          </IconButton>              may be used in the future */}
         </Box>
 
         <Box className="card-body-content">

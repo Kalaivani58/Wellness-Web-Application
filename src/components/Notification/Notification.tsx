@@ -11,7 +11,7 @@ import {
 import "./Notification.scss";
 import { apiGet, apiPut } from "../../services/ApiServices";
 import { useUserContext } from "../../context/UserContext";
-import * as API from "../../constants/Api";
+import * as API from "../../constants/api";
 import CustomAlert from "../Alert/CustomAlert";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { Notification } from "../../interfaces/Notification";
@@ -185,7 +185,6 @@ const NotificationModal: React.FC<NotificationPopoverProps> = ({
   };
 
   const renderNotificationList = (notifications: Notification[]) => {
-
     return (
       <List>
         {notifications.map((notification) => {

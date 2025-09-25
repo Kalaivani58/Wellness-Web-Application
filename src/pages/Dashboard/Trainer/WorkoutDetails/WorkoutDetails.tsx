@@ -246,7 +246,13 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" sx={{borderRadius:5}}>
+      <Dialog
+        open={open}
+        onClose={onClose}
+        fullWidth
+        maxWidth="md"
+        sx={{ borderRadius: 5 }}
+      >
         <DialogTitle className="dialog-title">
           <Typography variant="h6">Workout Details</Typography>
           <Box>
@@ -312,7 +318,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           </Dialog>
         </DialogTitle>
 
-        <DialogContent sx={{mt:1}}>
+        <DialogContent sx={{ mt: 1 }}>
           {loading ? (
             <Box mt={10} mb={10}>
               <SpinningLoader />

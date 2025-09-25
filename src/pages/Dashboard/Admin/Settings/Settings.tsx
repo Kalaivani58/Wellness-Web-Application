@@ -30,7 +30,7 @@ interface Branch {
 
 const AdminSettings: React.FC = () => {
   const [tabValue, setTabValue] = useState(() => {
-    const savedTab = localStorage.getItem('settingsTab');
+    const savedTab = localStorage.getItem("settingsTab");
     return savedTab !== null ? JSON.parse(savedTab) : 0;
   });
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -55,7 +55,7 @@ const AdminSettings: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('settingsTab', JSON.stringify(tabValue));
+    localStorage.setItem("settingsTab", JSON.stringify(tabValue));
   }, [tabValue]);
 
   const fetchBranches = (searchQuery: string = "") => {
@@ -133,13 +133,12 @@ const AdminSettings: React.FC = () => {
         <Tab label="Feedback" className="tab" />
         <Tab label="Plans" className="tab" />
         <Tab label="Offers" className="tab" />
-        <Tab label="Tasks" className="tab" /> 
-        <Tab label="Surveys" className="tab" /> 
+        <Tab label="Tasks" className="tab" />
+        <Tab label="Surveys" className="tab" />
         <Tab label="Reminders" className="tab" />
-           <Tab label="Wallet" className="tab" />
-             <Tab label="Booking" className="tab" />
-                     <Tab label="Engagement" className="tab" />
-           
+        <Tab label="Wallet" className="tab" />
+        <Tab label="Booking" className="tab" />
+        <Tab label="Engagement" className="tab" />
       </Tabs>
 
       <Box>
@@ -167,14 +166,14 @@ const AdminSettings: React.FC = () => {
         {tabValue === 8 && selectedBranchId !== null && (
           <RemainderSettings branchId={selectedBranchId} />
         )}
-         {tabValue === 9 && selectedBranchId !== null && (
+        {tabValue === 9 && selectedBranchId !== null && (
           <WalletSettings branchId={selectedBranchId} />
         )}
-         {tabValue === 10 && selectedBranchId !== null && (
+        {tabValue === 10 && selectedBranchId !== null && (
           <BookingSettings branchId={selectedBranchId} />
         )}
 
-            {tabValue === 11 && selectedBranchId !== null && (
+        {tabValue === 11 && selectedBranchId !== null && (
           <EngagementSettings branchId={selectedBranchId} />
         )}
       </Box>

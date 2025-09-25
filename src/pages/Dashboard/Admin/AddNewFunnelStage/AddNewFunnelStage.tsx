@@ -87,7 +87,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
           } else {
             showAlert(
               data.status.message ||
-              "Unexpected error occurred while fetching funnel stage",
+                "Unexpected error occurred while fetching funnel stage",
               "error"
             );
           }
@@ -135,7 +135,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while creating funnel stage",
+              "Unexpected error occurred while creating funnel stage",
             "error"
           );
         }
@@ -159,7 +159,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while updating funnel stage",
+              "Unexpected error occurred while updating funnel stage",
             "error"
           );
         }
@@ -242,7 +242,7 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
                       <IconButton
                         onClick={handleAddChecklist}
                         sx={{
-                          color: "#2ead84"
+                          color: "#2ead84",
                         }}
                       >
                         <Send />

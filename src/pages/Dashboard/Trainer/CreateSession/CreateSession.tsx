@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-import * as API from "../../../../constants/Api";
+import * as API from "../../../../constants/api";
 import { apiPost, apiGet } from "../../../../services/ApiServices";
 import {
   convertTimeToDate,

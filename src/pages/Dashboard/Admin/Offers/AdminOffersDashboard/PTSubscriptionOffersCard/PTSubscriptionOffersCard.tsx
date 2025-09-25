@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  Paper,
-  Button,
-  IconButton,
-} from "@mui/material";
+import { Box, Typography, Paper, Button, IconButton } from "@mui/material";
 //import MoreVertIcon from "@mui/icons-material/MoreVert";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import subcription from "../../../../../../../src/assets/media/gif/subcription.gif";
@@ -210,7 +204,7 @@ const PTSubscriptionOffersCard: React.FC<PTSubscriptionOffersCardProps> = ({
           <Typography className="card-title">PT Subscription Offers</Typography>
           {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>              may be used in the future */}   
+          </IconButton>              may be used in the future */}
         </Box>
 
         <Box className="card-body">

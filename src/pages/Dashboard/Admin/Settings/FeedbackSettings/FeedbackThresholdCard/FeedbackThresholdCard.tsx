@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Box,
   Typography,
@@ -9,10 +9,10 @@ import {
   Paper,
   FormControl,
   CircularProgress,
-} from '@mui/material';
-import { apiPut } from '../../../../../../services/ApiServices';
-import * as API from '../../../../../../constants/api';
-import './FeedbackThresholdCard.scss';
+} from "@mui/material";
+import { apiPut } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import "./FeedbackThresholdCard.scss";
 
 interface ServiceType {
   id: number;
@@ -25,7 +25,10 @@ interface ServiceType {
 
 interface FeedbackThresholdCardProps {
   branchId: number;
-  showAlert: (message: string, severity: "error" | "warning" | "info" | "success") => void;
+  showAlert: (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => void;
   serviceTypes: ServiceType[];
   onThresholdUpdate: () => void;
 }
@@ -52,14 +55,20 @@ const ThresholdSlider: React.FC<{
         valueLabelFormat={(v) => `${v}%`}
         disabled={disabled}
       />
-      <Box className="threshold-box"><strong>{formatBoxText(value)}</strong></Box>
+      <Box className="threshold-box">
+        <strong>{formatBoxText(value)}</strong>
+      </Box>
     </Box>
   </Box>
 );
 
-
-const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId, showAlert, serviceTypes, onThresholdUpdate }) => {
-  const [selectedServiceId, setSelectedServiceId] = useState<number | ''>('');
+const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({
+  branchId,
+  showAlert,
+  serviceTypes,
+  onThresholdUpdate,
+}) => {
+  const [selectedServiceId, setSelectedServiceId] = useState<number | "">("");
   const [isSaving, setIsSaving] = useState(false);
 
   const [thresholds, setThresholds] = useState<ThresholdState>({
@@ -68,14 +77,23 @@ const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId,
     neutralEnabled: true,
   });
 
-  const activeServiceTypes = useMemo(() => serviceTypes.filter(s => s.isActive), [serviceTypes]);
-  const selectedService = useMemo(() => serviceTypes.find(s => s.id === selectedServiceId), [selectedServiceId, serviceTypes]);
+  const activeServiceTypes = useMemo(
+    () => serviceTypes.filter((s) => s.isActive),
+    [serviceTypes]
+  );
+  const selectedService = useMemo(
+    () => serviceTypes.find((s) => s.id === selectedServiceId),
+    [selectedServiceId, serviceTypes]
+  );
 
   useEffect(() => {
-    if (activeServiceTypes.length > 0 && !activeServiceTypes.some(s => s.id === selectedServiceId)) {
+    if (
+      activeServiceTypes.length > 0 &&
+      !activeServiceTypes.some((s) => s.id === selectedServiceId)
+    ) {
       setSelectedServiceId(activeServiceTypes[0].id);
     } else if (activeServiceTypes.length === 0) {
-      setSelectedServiceId('');
+      setSelectedServiceId("");
     }
   }, [activeServiceTypes, selectedServiceId]);
 
@@ -108,19 +126,33 @@ const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId,
           positiveThreshold: thresholds.positive,
           neutralThreshold: thresholds.neutralEnabled,
           negativeThreshold: thresholds.negative,
-        }
+        },
       };
 
-      apiPut(API.update_feedback_threshold_api(selectedServiceId as number), payload)
-        .then(response => {
+      apiPut(
+        API.update_feedback_threshold_api(selectedServiceId as number),
+        payload
+      )
+        .then((response) => {
           if (response.status.code === 1000) {
-            showAlert(`Thresholds for '${selectedService.name}' saved.`, 'success');
+            showAlert(
+              `Thresholds for '${selectedService.name}' saved.`,
+              "success"
+            );
             onThresholdUpdate();
           } else {
-            showAlert(response.status.message || 'Failed to auto-save thresholds.', 'error');
+            showAlert(
+              response.status.message || "Failed to auto-save thresholds.",
+              "error"
+            );
           }
         })
-        .catch(error => showAlert(error.message || 'An error occurred during auto-save.', 'error'))
+        .catch((error) =>
+          showAlert(
+            error.message || "An error occurred during auto-save.",
+            "error"
+          )
+        )
         .finally(() => setIsSaving(false));
     }, 1500);
 
@@ -139,34 +171,42 @@ const FeedbackThresholdCard: React.FC<FeedbackThresholdCardProps> = ({ branchId,
               variant="outlined"
               disabled={activeServiceTypes.length === 0}
             >
-              {activeServiceTypes.map(service => (
-                <MenuItem key={service.id} value={service.id}>{service.name}</MenuItem>
+              {activeServiceTypes.map((service) => (
+                <MenuItem key={service.id} value={service.id}>
+                  {service.name}
+                </MenuItem>
               ))}
             </Select>
           </FormControl>
         </Box>
         <Box className="content-scroll">
-          {isSaving && <CircularProgress size={20} className="saving-indicator" />}
+          {isSaving && (
+            <CircularProgress size={20} className="saving-indicator" />
+          )}
           <>
             <ThresholdSlider
               label="Negative Score Threshold"
               value={thresholds.negative}
-              onChange={(v) => setThresholds(t => ({ ...t, negative: v }))}
+              onChange={(v) => setThresholds((t) => ({ ...t, negative: v }))}
               disabled={!selectedService}
               formatBoxText={(v) => `<${v}%`}
             />
             <ThresholdSlider
               label="Positive Score Cutoff (%)"
               value={thresholds.positive}
-              onChange={(v) => setThresholds(t => ({ ...t, positive: v }))}
+              onChange={(v) => setThresholds((t) => ({ ...t, positive: v }))}
               disabled={!selectedService}
               formatBoxText={(v) => `>=${v}%`}
             />
             <Box className="toggle-row">
-              <Typography className='label-text'>Neutral Sentiment Enabled</Typography>
+              <Typography className="label-text">
+                Neutral Sentiment Enabled
+              </Typography>
               <Switch
                 checked={thresholds.neutralEnabled}
-                onChange={(_, checked) => setThresholds(t => ({ ...t, neutralEnabled: checked }))}
+                onChange={(_, checked) =>
+                  setThresholds((t) => ({ ...t, neutralEnabled: checked }))
+                }
                 className="custom-switch"
                 disabled={!selectedService}
               />

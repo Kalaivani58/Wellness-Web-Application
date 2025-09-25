@@ -89,7 +89,6 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
     []
   );
 
-
   const fetchRatingsData = useCallback(() => {
     if (!branchId) {
       setRatingsData([]);
@@ -108,7 +107,7 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
           const apiData = response.data;
 
           const formattedData = apiData.map((item: any) => ({
-            name: item.serviceName, 
+            name: item.serviceName,
             Service: item.Service || 0,
             Employee: item.Employee || 0,
             Sentiment: item.Sentiment || 0,

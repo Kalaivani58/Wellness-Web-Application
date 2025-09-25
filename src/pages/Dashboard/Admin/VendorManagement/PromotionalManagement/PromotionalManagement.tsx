@@ -405,7 +405,6 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
 
   const confirmDelete = () => {
     if (vendorIdToDelete !== null) {
-
       apiDelete(`${API.DELETE_VENDOR_ITEM_API}/${vendorIdToDelete}`)
         .then((res) => {
           if (res?.status?.code === 1000) {
@@ -429,10 +428,10 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
   };
 
   const handleCreateVendorItem = (vendorData: VendorData) => {
-     const payload = {
-    ...vendorData,
-    branchId, 
-  };
+    const payload = {
+      ...vendorData,
+      branchId,
+    };
     apiPost(`${API.CREATE_VENDOR_ITEM_API}`, payload)
       .then((res) => {
         if (res?.status?.code === 1000) {
@@ -609,14 +608,12 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
                     <TableCell>
                       <IconButton
                         size="small"
-                    
                         onClick={() => handleDeleteVendor(vendor.id)}
                       >
                         <Delete />
                       </IconButton>
                       <IconButton
                         size="small"
-                    
                         onClick={() => handleOpenModal(vendor)}
                       >
                         <Edit />

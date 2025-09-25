@@ -17,7 +17,9 @@ interface AdminOffersDashboardProps {
   branchId: number;
 }
 
-const AdminOffersDashboard: React.FC<AdminOffersDashboardProps> = ({ branchId }) => {
+const AdminOffersDashboard: React.FC<AdminOffersDashboardProps> = ({
+  branchId,
+}) => {
   const [serviceIds, setServiceIds] = useState<{
     preSale?: number;
     membership?: number;
@@ -53,7 +55,6 @@ const AdminOffersDashboard: React.FC<AdminOffersDashboardProps> = ({ branchId })
               ids.ptRenewal = item.id;
             } else if (name.includes("classes")) {
               ids.cardBooking = item.id;
-          
             } else if (name.includes("feedback")) {
               ids.feedback = item.id;
             } else if (name.includes("survey")) {
@@ -117,8 +118,7 @@ const AdminOffersDashboard: React.FC<AdminOffersDashboardProps> = ({ branchId })
           serviceId={serviceIds.campaign}
           month={currentMonth}
         />
-      )}           can be used if needed(dont remove)*/}   
-      
+      )}           can be used if needed(dont remove)*/}
 
       {serviceIds.wallet && (
         <WalletIntegrationCard

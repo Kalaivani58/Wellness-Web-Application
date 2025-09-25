@@ -248,12 +248,12 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
           ? value
               .split("\n")
               .map((line) => {
-                const trimmedLine = line.trim(); 
+                const trimmedLine = line.trim();
                 return trimmedLine === ""
-                  ? line 
+                  ? line
                   : trimmedLine.startsWith("• ")
-                  ? line 
-                  : `• ${line}`; 
+                  ? line
+                  : `• ${line}`;
               })
               .join("\n")
           : value;
