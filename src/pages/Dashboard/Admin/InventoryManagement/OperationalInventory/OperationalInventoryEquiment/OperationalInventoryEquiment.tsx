@@ -486,7 +486,7 @@ const AddEquipmentModal: React.FC<{
                                     required
                                   />
                                 )}
-                                disabled={!formData.vendorId} 
+                                disabled={!formData.vendorId}
                               />
                             </TableCell>
 
