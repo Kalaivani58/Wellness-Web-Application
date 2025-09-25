@@ -42,7 +42,7 @@ const BookingClass: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -112,14 +112,14 @@ const BookingClass: React.FC = () => {
 
       <Box className="booking-tab-navigation">
         <button
-          className={`booking-tab ${activeTab === "BookingDataStructure" ? "active-tab" : ""}`}
+          className={`booking-tab ${activeTab === "BookingDataStructure" ? "active" : ""}`}
           onClick={() => setActiveTab("BookingDataStructure")}
         >
          DataStructure
         </button>
         <button
           className={`booking-tab ${
-            activeTab === "BookingDashboard" ? "active-tab" : ""
+            activeTab === "BookingDashboard" ? "active" : ""
           }`}
           onClick={() => setActiveTab("BookingDashboard")}
         >

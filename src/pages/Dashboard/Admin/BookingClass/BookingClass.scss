@@ -86,7 +86,7 @@
       border-bottom: 0.1875rem solid transparent;
       transition: all 0.3s ease;
 
-      &.active-tab {
+      &.active {
         border-bottom-color: #28a745;
         background-color: rgb(247, 248, 249);
         color: #2ead84 !important;
@@ -96,7 +96,7 @@
   }
 
   .booking-tab-content {
-     
-    padding: 1rem;
+      background-color: rgb(247, 248, 249);
+   
   }
 }

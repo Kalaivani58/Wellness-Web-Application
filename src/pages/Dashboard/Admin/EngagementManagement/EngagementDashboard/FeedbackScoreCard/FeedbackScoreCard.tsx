@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, CardHeader, Box, Typography } from '@mui/material';
-import { MoreVert, Star, } from '@mui/icons-material';
+import {  Star, } from '@mui/icons-material';
 import './FeedbackScoreCard.scss';
 import feedbackscore from '../../../../../../assets/media/gif/feedbackscore.gif';
 

@@ -3,7 +3,7 @@ import {
   Card,
   CardContent,
   Typography,
-  IconButton,
+  
   ToggleButton,
   Box,
   ToggleButtonGroup,
@@ -32,7 +32,7 @@ const ActionRateOverTime = () => {
   const [view, setView] = useState('D');
 
   const handleViewChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newView: string
   ) => {
     if (newView !== null) {

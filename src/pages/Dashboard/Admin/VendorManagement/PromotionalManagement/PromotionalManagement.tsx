@@ -20,8 +20,7 @@ import {
   Backdrop,
 } from "@mui/material";
 import searchGif from "../../../../../assets/media/gif/search.gif";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
+import { Edit, Delete } from "@mui/icons-material";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
@@ -610,17 +609,17 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
                     <TableCell>
                       <IconButton
                         size="small"
-                        color="error"
+                    
                         onClick={() => handleDeleteVendor(vendor.id)}
                       >
-                        <DeleteIcon />
+                        <Delete />
                       </IconButton>
                       <IconButton
                         size="small"
-                        color="primary"
+                    
                         onClick={() => handleOpenModal(vendor)}
                       >
-                        <EditIcon />
+                        <Edit />
                       </IconButton>
                     </TableCell>
                   </TableRow>

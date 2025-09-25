@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+
+import  { useState, useMemo } from 'react';
 import {
     Card,
     CardContent,
@@ -81,14 +82,10 @@ const SurveyOverviewCard = () => {
 
     const [surveyName, setSurveyName] = useState('membership');
     const [category, setCategory] = useState('customer');
-
-
     const surveyData = {
         requested: 500,
         received: 250,
     };
-
-
     const responseRate = useMemo(() => {
         if (surveyData.requested === 0) {
             return 0;

@@ -1,3 +1,7 @@
+
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
 .tasks-source-mapping-container {
   padding: 16px;
   background-color: #f8f9fa;
@@ -25,9 +29,7 @@
   }
 
   .tasks-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+      @include flexBox($align-items: center, $justify-content: space-between);
     padding-bottom: 12px;
 
     .tasks-title {

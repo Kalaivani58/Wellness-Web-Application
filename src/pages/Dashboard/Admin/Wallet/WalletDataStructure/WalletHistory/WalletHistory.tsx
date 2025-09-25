@@ -20,7 +20,7 @@ import {
   Button,
 } from "@mui/material";
 import {
-  DeleteOutline,
+  Delete,
   Edit,
   Close,
 } from "@mui/icons-material";
@@ -320,7 +320,7 @@ const WalletHistory: React.FC = () => {
                         <Edit fontSize="small" />
                       </IconButton>
                       <IconButton size="small" onClick={() => handleDeleteClick(row)}>
-                        <DeleteOutline fontSize="small" />
+                        <Delete fontSize="small" />
                       </IconButton>
                     </Box>
                   </TableCell>

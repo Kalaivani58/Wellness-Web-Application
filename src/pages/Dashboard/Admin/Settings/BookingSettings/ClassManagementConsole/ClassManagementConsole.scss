@@ -115,6 +115,30 @@
             }
           }
 
+          .MuiTableHead-root .MuiTableCell-root {
+            color: #334155;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid #dee2e6;
+            background-color: #ffffff;
+
+            &:nth-child(even) {
+              background-color: #f8f9fa;
+            }
+          }
+
+          .MuiTableBody-root .MuiTableCell-root {
+            padding: 0.8rem;
+            border-bottom: none;
+            background-color: #ffffff;
+
+            &:nth-child(even) {
+              background-color: #f8f9fa;
+            }
+          }
+
           th {
             background-color: #ffffff;
             font-weight: 600;
@@ -140,14 +164,14 @@
         margin-top: 1.5rem;
         padding-top: 1rem;
 
-        .cancel-btn-alt {
+        .cancel-btn-cm {
           border-radius: 0.5rem;
           text-transform: none;
           border-color: #d1d1d1;
           color: #555;
         }
 
-        .save-btn-alt {
+        .save-btn-cm {
           background-color: #00b074;
           border-radius: 0.5rem;
           text-transform: none;
@@ -182,28 +206,28 @@
   align-items: flex-end;
 }
 
-.delete-modal-container {
+.modal-container-cm {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 28rem;
 
-  .delete-modal-card {
+  .modal-card-cm {
     padding: 1rem;
     border-radius: 0.75rem;
   }
 
-  .delete-modal-header {
+  .modal-header-cm {
     @include flexBox($justify-content: space-between, $align-items: center);
     padding: 0 0.5rem 0.5rem;
   }
 
-  .delete-modal-title {
+  .modal-title-cm {
     font-weight: 600;
   }
 
-  .delete-modal-footer {
+  .modal-footer-cm {
     @include flexBox($justify-content: flex-end);
     gap: 0.75rem;
     margin-top: 1.5rem;

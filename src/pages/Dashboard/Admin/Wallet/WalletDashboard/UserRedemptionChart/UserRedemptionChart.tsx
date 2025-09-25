@@ -14,18 +14,17 @@ import './UserRedemptionChart.scss';
 import RotateGif from '../../../../../../assets/media/gif/rotate.gif';
 
 const chartData = [
-    { name: 'Nithesh', points: 2100 },
-    { name: 'Kamal', points: 1900 },
-    { name: 'Sanjay', points: 1800 },
-    { name: 'Ram', points: 1750 },
-    { name: 'Arun', points: 1600 },
-    { name: 'Vijay', points: 1500 },
-    { name: 'Ajith', points: 1200 },
-    { name: 'kamal', points: 2200 },
-    { name: 'surya', points: 4200 },
-    { name: 'vijay', points: 3200 },
+  { name: 'Nithesh', points: 2100 },
+  { name: 'Kamal', points: 1900 },
+  { name: 'Sanjay', points: 1800 },
+  { name: 'Ram', points: 1750 },
+  { name: 'Arun', points: 1600 },
+  { name: 'Vijay', points: 1500 },
+  { name: 'Ajith', points: 1200 },
+  { name: 'kamal', points: 2200 },
+  { name: 'surya', points: 4200 },
+  { name: 'vijay', points: 3200 },
 ].reverse();
-
 
 const CapsuleBar = (props: any) => {
   const { fill, x, y, width, height } = props;
@@ -53,11 +52,10 @@ const CapsuleBar = (props: any) => {
 };
 
 const UserRedemptionChart = () => {
-    const dataPointHeight = 60;
-    const calculatedChartHeight = dataPointHeight * chartData.length;
-    const xAxisDomain = [0, 5000];
-    const xAxisTicks = [0, 1000, 2000, 3000, 4000, 5000];
-
+  const dataPointHeight = 60;
+  const calculatedChartHeight = dataPointHeight * chartData.length;
+  const xAxisDomain = [0, 5000];
+  const xAxisTicks = [0, 1000, 2000, 3000, 4000, 5000];
 
   return (
     <Card className="user-redemption-card">
@@ -67,9 +65,7 @@ const UserRedemptionChart = () => {
             <Box className="redemption-card-icon-wrapper">
               <img src={RotateGif} alt="Rotate Icon" className="rotate-gif-icon" />
             </Box>
-            <Typography variant="h6">
-              Top Users by Redemption
-            </Typography>
+            <Typography variant="h6">Top Users by Redemption</Typography>
           </Box>
         </Box>
 
@@ -77,7 +73,11 @@ const UserRedemptionChart = () => {
           <Box className="redemption-chart-scroll-container">
             <Box
               className="chart-dynamic-height-container"
-              style={{ '--calculated-chart-height': `${calculatedChartHeight}px` }}
+              style={
+                {
+                  '--calculated-chart-height': `${calculatedChartHeight}px`,
+                } as React.CSSProperties
+              }
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
@@ -103,21 +103,21 @@ const UserRedemptionChart = () => {
           </Box>
           <Box className="redemption-fixed-x-axis-container">
             <ResponsiveContainer width="100%" height="100%">
-               <BarChart
-                    data={chartData}
-                    layout="vertical"
-                    margin={{ top: 0, right: 20, left: 60, bottom: 0 }}
-                >
-                    <YAxis type="category" dataKey="name" hide={true} />
-                    <ReferenceLine x={0} stroke="#888888" strokeWidth={1.5} />
-                    <XAxis
-                        type="number"
-                        domain={xAxisDomain}
-                        ticks={xAxisTicks}
-                        axisLine={false}
-                        tickLine={false}
-                    />
-                </BarChart>
+              <BarChart
+                data={chartData}
+                layout="vertical"
+                margin={{ top: 0, right: 20, left: 60, bottom: 0 }}
+              >
+                <YAxis type="category" dataKey="name" hide={true} />
+                <ReferenceLine x={0} stroke="#888888" strokeWidth={1.5} />
+                <XAxis
+                  type="number"
+                  domain={xAxisDomain}
+                  ticks={xAxisTicks}
+                  axisLine={false}
+                  tickLine={false}
+                />
+              </BarChart>
             </ResponsiveContainer>
           </Box>
         </Box>
