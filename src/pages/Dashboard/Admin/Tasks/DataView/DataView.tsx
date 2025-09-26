@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Paper,
@@ -47,7 +47,7 @@ const getStatusDotClass = (status: string) => {
   }
 };
 
-const DataView: React.FC<TasksDataViewProps> = ({ branchId }) => {
+const DataView: React.FC<TasksDataViewProps> = () => {
   const [search, setSearch] = useState('');
   const [serviceTypeAnchorEl, setServiceTypeAnchorEl] = useState<null | HTMLElement>(null);
   const [statusAnchorEl, setStatusAnchorEl] = useState<null | HTMLElement>(null);
@@ -55,15 +55,7 @@ const DataView: React.FC<TasksDataViewProps> = ({ branchId }) => {
   const [selectedServiceType, setSelectedServiceType] = useState('Service Type');
   const [selectedStatus, setSelectedStatus] = useState('Status');
 
-  useEffect(() => {
-    console.log(`Fetching task data for Branch ID: ${branchId}`);
-    console.log('Filters:', {
-      date: selectedDate ? selectedDate.format('YYYY-MM-DD') : 'All',
-      service: selectedServiceType,
-      status: selectedStatus,
-      search
-    });
-  }, [branchId, selectedDate, selectedServiceType, selectedStatus, search]);
+
 
   const handleServiceTypeClick = (event: React.MouseEvent<HTMLElement>) => setServiceTypeAnchorEl(event.currentTarget);
   const handleStatusClick = (event: React.MouseEvent<HTMLElement>) => setStatusAnchorEl(event.currentTarget);

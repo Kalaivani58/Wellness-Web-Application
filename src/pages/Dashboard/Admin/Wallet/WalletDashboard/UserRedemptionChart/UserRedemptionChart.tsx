@@ -13,6 +13,10 @@ import {
 import './UserRedemptionChart.scss';
 import RotateGif from '../../../../../../assets/media/gif/rotate.gif';
 
+interface UserRedemptionChartProps {
+  branchId : Number
+}
+
 const chartData = [
   { name: 'Nithesh', points: 2100 },
   { name: 'Kamal', points: 1900 },
@@ -51,7 +55,7 @@ const CapsuleBar = (props: any) => {
   );
 };
 
-const UserRedemptionChart = () => {
+const UserRedemptionChart:React.FC<UserRedemptionChartProps> = () => {
   const dataPointHeight = 60;
   const calculatedChartHeight = dataPointHeight * chartData.length;
   const xAxisDomain = [0, 5000];

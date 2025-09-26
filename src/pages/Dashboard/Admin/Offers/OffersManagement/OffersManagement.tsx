@@ -30,7 +30,6 @@ import * as API from "../../../../../constants/api";
 import { convertDayjsToTimestamp } from "../../../../../utils/TimeUtils";
 import searchGif from "../../../../../assets/media/gif/search.gif";
 import "./OffersManagement.scss";
-import { id } from "date-fns/locale";
 
 interface Offer {
   id: number;
@@ -58,12 +57,11 @@ interface Props {
   branchId: number;
 }
 
-
 const OffersManagement: React.FC<Props> = ({ branchId }) => {
   const offerTypes = ["Extension", "Discount", "Voucher", "Wallet", "Goodie"];
   const [offers, setOffers] = useState<Offer[]>([]);
   const [serviceTypes, setServiceTypes] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [offerTypeFilter, setOfferTypeFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -170,8 +168,10 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
       if (serviceTypeFilter) params.serviceTypeId = serviceTypeFilter;
       if (dateFilter)
         params.date = convertDayjsToTimestamp(dateFilter).toString();
-      if (offerTypeFilter) params.offerTypeFilter = offerTypeFilter?.toLowerCase().trim();
-      if (statusFilter) params.statusFilter = statusFilter === "Active" ? true : false;
+      if (offerTypeFilter)
+        params.offerTypeFilter = offerTypeFilter?.toLowerCase().trim();
+      if (statusFilter)
+        params.statusFilter = statusFilter === "Active" ? true : false;
 
       fetchOffers(params);
     }, 300);
@@ -257,7 +257,6 @@ const OffersManagement: React.FC<Props> = ({ branchId }) => {
                       placeholder="Created On"
                       size="small"
                       className="filter-select date-picker-input"
-                      
                       InputProps={{
                         ...params.InputProps,
                         startAdornment: (

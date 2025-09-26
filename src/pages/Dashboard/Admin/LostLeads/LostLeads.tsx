@@ -31,7 +31,7 @@ import { useUserContext } from "../../../../context/UserContext";
 import { useDebounce } from "use-debounce";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import searchGif from "../../../../assets/media/gif/search.gif";
-import ssLogoIcon from "../../../../assets/media/images/ss_logo.png"
+import ssLogoIcon from "../../../../assets/media/images/ss_logo.png";
 import OnCallDetails from "./OnCallDetails/LostOnCallDetails";
 import LostReasonCard from "./LostReasonCard/LostReasonCard";
 import WinBackRateCard from "./WinBackRateCard/WinBackRateCard";
@@ -89,7 +89,7 @@ interface FunnelStage {
   checklists: string[];
 }
 
-const LostLeadsManagement = () => {
+const LostLeadsManagement: React.FC = () => {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [funnelStages, setFunnelStages] = useState<FunnelStage[]>([]);
   const [selectedLeadIdForActions, setSelectedLeadIdForActions] = useState<
@@ -100,7 +100,7 @@ const LostLeadsManagement = () => {
   const [totalLeads, setTotalLeads] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [refreshData, setRefreshData] = useState<boolean>(false);
-  const [pageSize, setPageSize] = useState<number>(10);
+  const [pageSize] = useState<number>(10);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearch] = useDebounce(searchQuery, 500);
   const isFirstRender = useRef(true);
@@ -368,7 +368,7 @@ const LostLeadsManagement = () => {
                     (entity) => entity.entity_id === selectedFilters.entity
                   ) || null
                 }
-                onChange={(event, newValue) =>
+                onChange={(_event, newValue) =>
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     entity: newValue ? newValue.entity_id : undefined,
@@ -398,7 +398,7 @@ const LostLeadsManagement = () => {
                     selectedFilters.branch.includes(branch.branch_id)
                   ) || null
                 }
-                onChange={(event, newValue) =>
+                onChange={(_event, newValue) =>
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     branch: newValue ? [newValue.branch_id] : [],
@@ -453,8 +453,7 @@ const LostLeadsManagement = () => {
               autoComplete="off"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              slotProps={{
-                input: {
+              InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
                       <img
@@ -472,7 +471,6 @@ const LostLeadsManagement = () => {
                     </InputAdornment>
                   ),
                   sx: { borderRadius: 1 },
-                },
               }}
               className="search-bar"
             />
@@ -512,8 +510,11 @@ const LostLeadsManagement = () => {
                         {lead.appDownloaded ? (
                           <WhatsApp sx={{ color: "green", fontSize: "1rem" }} />
                         ) : (
-                  
-                          <img src={ssLogoIcon} alt="SS Logo" className="ss-logo" />
+                          <img
+                            src={ssLogoIcon}
+                            alt="SS Logo"
+                            className="ss-logo"
+                          />
                         )}
                       </Tooltip>
                     </TableCell>
@@ -556,22 +557,22 @@ const LostLeadsManagement = () => {
                     <TableCell className="column-value">
                       {lead.followUp && typeof lead.followUp === "number"
                         ? (() => {
-                            const { date, time } = parseAndFormatUTCDateTime(
-                              lead.followUp
-                            );
-                            const [hourStr, minute] = time.split(":");
-                            let hour = parseInt(hourStr, 10);
-                            const ampm = hour >= 12 ? "PM" : "AM";
-                            hour = hour % 12 || 12;
-                            const formattedHour = String(hour).padStart(2, "0");
-                            return (
-                              <>
-                                {date}
-                                <br />
-                                {formattedHour}:{minute} {ampm}
-                              </>
-                            );
-                          })()
+                          const { date, time } = parseAndFormatUTCDateTime(
+                            lead.followUp
+                          );
+                          const [hourStr, minute] = time.split(":");
+                          let hour = parseInt(hourStr, 10);
+                          const ampm = hour >= 12 ? "PM" : "AM";
+                          hour = hour % 12 || 12;
+                          const formattedHour = String(hour).padStart(2, "0");
+                          return (
+                            <>
+                              {date}
+                              <br />
+                              {formattedHour}:{minute} {ampm}
+                            </>
+                          );
+                        })()
                         : "N/A"}
                     </TableCell>
 
@@ -646,7 +647,7 @@ const LostLeadsManagement = () => {
                     </TableCell>
 
                     <TableCell className="column-value">
-                      {lead.lostReason.reason || "Not specified"}
+                      {lead.lostReason?.reason || "Not specified"}
                     </TableCell>
                   </TableRow>
                 ))

@@ -36,6 +36,10 @@ import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 import searchGif from "../../../../../../assets/media/gif/search.gif";
 import './RemainderComponent.scss';
 
+interface RemainderComponentProps {
+  branchId: number;
+}
+
 interface Reminder {
   id: number;
   name: string;
@@ -184,7 +188,7 @@ const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, on
   </Modal>
 );
 
-const RemainderComponent = () => {
+const RemainderComponent:React.FC<RemainderComponentProps > = () => {
   const [reminders, setReminders] = useState<Reminder[]>(remindersData);
   const [serviceType, setServiceType] = useState('all');
   const [date, setDate] = useState<Dayjs | null>(null);

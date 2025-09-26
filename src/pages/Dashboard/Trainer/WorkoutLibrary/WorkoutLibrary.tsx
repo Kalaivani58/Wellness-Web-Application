@@ -239,7 +239,7 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
     fetchWorkouts(activeTab, value, selectedLevels);
   };
 
-  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setActiveTab(newValue);
     setWorkouts([]);
     fetchWorkouts(newValue, selectedSubcategories, selectedLevels);
@@ -250,7 +250,7 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
     setOpenDetails(true);
   };
 
-  const handleEditWorkout = (workoutDetails, callback) => {
+  const handleEditWorkout = (workoutDetails:any, callback:any) => {
     setOpenDetails(false);
     setWorkoutDetails(workoutDetails);
     setAddNewWorkout(true);
@@ -267,7 +267,9 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
 
   const handleCreateWorkout = (workoutId: number) => {
     fetchWorkouts(activeTab, selectedSubcategories, selectedLevels);
-    editCallback();
+ if (editCallback) {
+      editCallback();
+    }
     handleOpenDetails(workoutId);
   };
 
@@ -296,7 +298,7 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
 
   const ITEM_TYPE = "WORKOUT";
 
-  const DraggableWorkoutCard = ({ workout }) => {
+  const DraggableWorkoutCard = ({ workout }: { workout: any }) => {
     const [{ isDragging }, drag] = useDrag(() => ({
       type: ITEM_TYPE,
       item: { workout, activeTab },
@@ -428,7 +430,7 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="search-input"
-            slotProps={{
+            inputProps={{
               input: {
                 startAdornment: (
                   <InputAdornment position="start">

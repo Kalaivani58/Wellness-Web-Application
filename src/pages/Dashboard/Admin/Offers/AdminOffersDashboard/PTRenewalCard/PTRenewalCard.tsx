@@ -4,7 +4,6 @@ import {
   Typography,
   Paper,
   Button,
-  IconButton,
   CircularProgress,
 } from "@mui/material";
 import Renewal from "../../../../../../../src/assets/media/gif/Renewal.gif";
@@ -161,7 +160,7 @@ const PTRenewalCard: React.FC<PTRenewalCardProps> = ({
           <Typography className="card-title">PT Renewal Offers</Typography>
           {/* <IconButton className="more-options-button" size="small">
             <MoreVertIcon fontSize="small" />
-          </IconButton>              may be used in the future */}   
+          </IconButton>              may be used in the future */}
         </Box>
 
         <Box className="card-body-content">

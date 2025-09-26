@@ -26,7 +26,7 @@ const BookingTrendIcon = () => (
             </Box>
 );
 
-const CustomizedDot = (props: any) => {
+const CustomizedDot:React.FC = (props: any) => {
   const { cx, cy, stroke, value } = props;
   if (value > 0) {
     return (
@@ -39,7 +39,7 @@ const CustomizedDot = (props: any) => {
   return null;
 };
 
-const CustomYAxisTick = (props: any) => {
+const CustomYAxisTick:React.FC = (props: any) => {
   const { x, y, payload } = props;
   return (
     <g transform={`translate(${x},${y})`}>
@@ -48,7 +48,7 @@ const CustomYAxisTick = (props: any) => {
   );
 };
 
-const BookingTrendChart = () => {
+const BookingTrendChart:React.FC = () => {
   const yAxisWidth = 3.125 * 16; 
   const chartHeight = 17 * 16; 
   const scrollableChartWidth = 50 * 16; 

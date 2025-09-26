@@ -26,7 +26,7 @@ import {
 } from "@mui/material";
 import searchGif from "../../../../../assets/media/gif/search.gif";
 
-import { Edit, Delete, } from "@mui/icons-material";
+import { Edit, Delete } from "@mui/icons-material";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
@@ -671,14 +671,12 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
                     <TableCell>
                       <IconButton
                         size="small"
-                      
                         onClick={() => handleDeleteVendor(vendor.id)}
                       >
                         <Delete />
                       </IconButton>
                       <IconButton
                         size="small"
-                        
                         onClick={() => handleOpenModal(vendor)}
                       >
                         <Edit />

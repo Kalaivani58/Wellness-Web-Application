@@ -8,7 +8,7 @@ import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import "./AdminDashboard.scss";
 import { ActiveContent } from "../../../../enums/ActiveContent";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate} from "react-router-dom";
 
 interface AdminDashboardProps {
   initialActiveContent?: string;
@@ -18,12 +18,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   initialActiveContent = ActiveContent.VIEW_SCHEDULE,
 }) => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
-  const [activeContent, setActiveContent] = useState<ActiveContent>(
+  const [, setActiveContent] = useState<ActiveContent>(
     initialActiveContent as ActiveContent
   );
 
   const navigate = useNavigate();
-  const location = useLocation();
+
 
   const handleProfileClick = () => {
     console.log("Profile clicked");
@@ -155,30 +155,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     },
   ];
 
-  const currentPath = location.pathname;
-
-  const findActiveItemLabel = (
-    items: typeof sidebarItems,
-    currentPath: string
-  ): string | undefined => {
-    for (let item of items) {
-      if (currentPath.includes(item.label.toLowerCase().replace(/\s+/g, "-"))) {
-        return item.label;
-      }
-      if (item.subItems) {
-        for (let subItem of item.subItems) {
-          if (
-            currentPath.includes(subItem.label.toLowerCase().replace(/\s+/g, "-"))
-          ) {
-            return subItem.label;
-          }
-        }
-      }
-    }
-    return "";
-  };
-
-  const activeItemLabel = findActiveItemLabel(sidebarItems, currentPath);
+ 
 
   return (
     <Box className="admin-dashboard">

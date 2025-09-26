@@ -31,6 +31,10 @@ import searchGif from "../../../../../../assets/media/gif/search.gif";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./WalletHistory.scss";
 
+interface WalletHistoryProps{
+  branchId : Number
+}
+
 interface Transaction {
   id: number;
   memberName: string;
@@ -182,7 +186,7 @@ const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, on
   </Modal>
 );
 
-const WalletHistory: React.FC = () => {
+const WalletHistory: React.FC<WalletHistoryProps> = () => {
   const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
   const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
   const [triggerType, setTriggerType] = useState<string>("");

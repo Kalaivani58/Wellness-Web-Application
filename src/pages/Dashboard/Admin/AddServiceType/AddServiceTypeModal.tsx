@@ -4,10 +4,12 @@ import {
     Box,
     Typography,
     IconButton,
+    Button,
 } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import './AddServiceTypeModal.scss';
 import CustomAlert from '../../../../components/Alert/CustomAlert';
+
 interface AddServiceTypeModalProps {
     open: boolean;
     onClose: () => void;
@@ -27,6 +29,11 @@ const AddServiceTypeModal: React.FC<AddServiceTypeModalProps> = ({ open, onClose
         setAlertMessage(message);
         setAlertSeverity(severity);
     };
+
+    const handleSubscribeClick = () => {
+        showAlert("This is a sample alert!", "info");
+    }
+
     return (
         <Box>
             <CustomAlert
@@ -46,6 +53,7 @@ const AddServiceTypeModal: React.FC<AddServiceTypeModalProps> = ({ open, onClose
                         <Typography variant="h6" className="modal-description">
                             Please subscribe to add new Services
                         </Typography>
+                        <Button variant="contained" onClick={handleSubscribeClick}>Subscribe</Button>
                     </Box>
                 </Box>
             </Modal>

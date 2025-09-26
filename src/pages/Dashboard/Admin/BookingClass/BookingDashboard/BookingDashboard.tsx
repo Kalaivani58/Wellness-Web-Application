@@ -11,7 +11,7 @@ import BookingTrendChart from './BookingTrendChart/BookingTrendChart';
 import PeakHoursChart from './PeakHoursChart/PeakHoursChart';
 import {Box} from '@mui/material'
 
-const BookingDashboard = () => {
+const BookingDashboard:React.FC = () => {
     return (
         <>
         <Box className="booking-dashboard">

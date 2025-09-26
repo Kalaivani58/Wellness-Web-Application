@@ -60,16 +60,16 @@ interface LostReasonCardProps {
 
 const COLOR_PALETTE = [
   "#7086FD",
-  "#6FD195", 
+  "#6FD195",
   "#FFAE4C",
   "#FF4C4C",
   "#ff4cf6",
   "#07DBFA",
-  "#988AFC"
+  "#988AFC",
 ];
 
 const LostReasonCard: React.FC<LostReasonCardProps> = ({
-  onSettingsClick = () => { },
+  onSettingsClick = () => {},
   refreshData,
   setRefreshData,
 }) => {
@@ -83,7 +83,9 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     reasons: [],
   });
   const [masterReasons, setMasterReasons] = useState<string[]>([]);
-  const [reasonColorMap, setReasonColorMap] = useState<Record<string, string>>({});
+  const [reasonColorMap, setReasonColorMap] = useState<Record<string, string>>(
+    {}
+  );
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -99,75 +101,76 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     setAlertSeverity(severity);
   };
 
-const fetchLostReasons = () => {
-  apiGet(API.GET_LOST_REASONS)
-    .then((response) => {
-      const statusCode: number = response?.status?.code;
-      const message: string = response?.status?.message;
+  const fetchLostReasons = () => {
+    apiGet(API.GET_LOST_REASONS)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
 
-      if (statusCode === 1000) {
-        const reasons = response?.data.reasons || response?.data.lostReasons || [];
-        const reasonNames = reasons.map((r: any) => r.reason);
-        setMasterReasons(reasonNames);
+        if (statusCode === 1000) {
+          const reasons =
+            response?.data.reasons || response?.data.lostReasons || [];
+          const reasonNames = reasons.map((r: any) => r.reason);
+          setMasterReasons(reasonNames);
 
-        const colorMap: Record<string, string> = {};
-        reasonNames.forEach((reason: string, index: number) => {
-          colorMap[reason] = COLOR_PALETTE[index % COLOR_PALETTE.length];
-        });
-        setReasonColorMap(colorMap);
-      } else {
+          const colorMap: Record<string, string> = {};
+          reasonNames.forEach((reason: string, index: number) => {
+            colorMap[reason] = COLOR_PALETTE[index % COLOR_PALETTE.length];
+          });
+          setReasonColorMap(colorMap);
+        } else {
+          setMasterReasons([]);
+          setReasonColorMap({});
+          showAlert(message, "error");
+        }
+      })
+      .catch(() => {
         setMasterReasons([]);
         setReasonColorMap({});
-        showAlert(message, "error");
-      }
-    })
-    .catch(() => {
-      setMasterReasons([]);
-      setReasonColorMap({});
-      showAlert(
-        "Error occurred while fetching lost reasons. Please try again.",
-        "error"
-      );
+        showAlert(
+          "Error occurred while fetching lost reasons. Please try again.",
+          "error"
+        );
+      });
+  };
+
+  const getChartData = (): ChartDataItem[] => {
+    const reasonsList = masterReasons.length > 0 ? masterReasons : [];
+
+    if (!lostReasonData.reasons || lostReasonData.reasons.length === 0) {
+      return reasonsList.map((reason) => ({
+        name: reason,
+        value: 0,
+        color: getColorForReason(reason),
+      }));
+    }
+
+    const totalFeedbackCount = lostReasonData.reasons.reduce(
+      (sum, reason) => sum + reason.count,
+      0
+    );
+
+    const reasonMap: Record<string, number> = {};
+    lostReasonData.reasons.forEach((reason) => {
+      reasonMap[reason.reason] = reason.count;
     });
-};
 
-const getChartData = (): ChartDataItem[] => {
-  const reasonsList = masterReasons.length > 0 ? masterReasons : [];
+    return reasonsList.map((reason) => {
+      const count = reasonMap[reason] || 0;
+      const percentage =
+        totalFeedbackCount > 0 ? (count / totalFeedbackCount) * 100 : 0;
 
-  if (!lostReasonData.reasons || lostReasonData.reasons.length === 0) {
-    return reasonsList.map((reason) => ({
-      name: reason,
-      value: 0,
-      color: getColorForReason(reason),
-    }));
-  }
+      return {
+        name: reason,
+        value: showPercentage ? Number(percentage.toFixed(0)) : count,
+        color: getColorForReason(reason),
+      };
+    });
+  };
 
-  const totalFeedbackCount = lostReasonData.reasons.reduce(
-    (sum, reason) => sum + reason.count,
-    0
-  );
-
-  const reasonMap: Record<string, number> = {};
-  lostReasonData.reasons.forEach((reason) => {
-    reasonMap[reason.reason] = reason.count;
-  });
-
-  return reasonsList.map((reason) => {
-    const count = reasonMap[reason] || 0;
-    const percentage =
-      totalFeedbackCount > 0 ? (count / totalFeedbackCount) * 100 : 0;
-
-    return {
-      name: reason,
-      value: showPercentage ? Number(percentage.toFixed(0)) : count,
-      color: getColorForReason(reason),
-    };
-  });
-};
-
-const getColorForReason = (reasonName: string): string => {
-  return reasonColorMap[reasonName] || "#9e9e9e";
-};
+  const getColorForReason = (reasonName: string): string => {
+    return reasonColorMap[reasonName] || "#9e9e9e";
+  };
 
   const fetchLostReasonData = (): void => {
     setLoading(true);
@@ -217,7 +220,7 @@ const getColorForReason = (reasonName: string): string => {
     }
   }, [refreshData]);
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {
@@ -225,7 +228,7 @@ const getColorForReason = (reasonName: string): string => {
     }
   };
 
-  const handleMenuOpen = (event: React.MouseEvent<HTMLButtonButton>): void => {
+const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>): void => {
     setAnchorEl(event.currentTarget);
   };
 

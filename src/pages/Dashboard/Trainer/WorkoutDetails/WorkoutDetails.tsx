@@ -15,6 +15,7 @@ import {
   Tooltip,
   Chip,
 } from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2";
 import {
   Close,
   Edit,
@@ -23,6 +24,7 @@ import {
   ArrowForwardIos,
 } from "@mui/icons-material";
 import { apiDelete, apiGet } from "../../../../services/ApiServices";
+
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { useWorkoutContext } from "../../../../context/WorkoutContext";
 import * as API from "../../../../constants/api";
@@ -246,7 +248,13 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-      <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" sx={{borderRadius:5}}>
+      <Dialog
+        open={open}
+        onClose={onClose}
+        fullWidth
+        maxWidth="md"
+        sx={{ borderRadius: 5 }}
+      >
         <DialogTitle className="dialog-title">
           <Typography variant="h6">Workout Details</Typography>
           <Box>
@@ -312,7 +320,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           </Dialog>
         </DialogTitle>
 
-        <DialogContent sx={{mt:1}}>
+        <DialogContent sx={{ mt: 1 }}>
           {loading ? (
             <Box mt={10} mb={10}>
               <SpinningLoader />
@@ -320,7 +328,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
           ) : workout ? (
             <Grid container spacing={3}>
               {workout?.categoryId === 2 ? (
-                <Grid size={{ sm: 7.6 }}>
+                <Grid sm={7.6}>
                   <Box
                     component="video"
                     src={workout.fileUrl}
@@ -332,7 +340,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
                   />
                 </Grid>
               ) : (
-                <Grid size={{ sm: 7 }}>
+                <Grid sm={7}>
                   <Box className="svg-container">
                     <IconButton
                       onClick={handlePrev}
@@ -353,7 +361,7 @@ const WorkoutDetails: React.FC<WorkoutDetailsProps> = ({
                 </Grid>
               )}
 
-              <Grid size={{ sm: workout.categoryId === 2 ? 4.3 : 5 }}>
+              <Grid sm={workout.categoryId === 2 ? 4.3 : 5}>
                 <Typography variant="h5" fontWeight="bold" gutterBottom mt={1}>
                   {workout.name}
                 </Typography>

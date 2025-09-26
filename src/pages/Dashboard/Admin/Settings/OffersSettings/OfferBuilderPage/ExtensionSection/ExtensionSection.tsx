@@ -167,7 +167,7 @@ const ExtensionSection: React.FC<ExtensionSectionProps> = ({
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
       />
-     
+
       <Box className="extension-section">
         <TableContainer component={Paper} className="extension-table-container">
           <Table>

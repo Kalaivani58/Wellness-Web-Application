@@ -43,7 +43,7 @@ const HeaderIcon = () => (
 );
 
 
-const PeakHoursChart = () => {
+const PeakHoursChart:React.FC = () => {
     const getColorClass = (intensity: number) => `intensity-${intensity}`;
 
     return (

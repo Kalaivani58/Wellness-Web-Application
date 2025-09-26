@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardHeader, Box, Typography } from "@mui/material";
-import {  Star } from "@mui/icons-material";
+import { Star } from "@mui/icons-material";
 import "./EquipmentRatingsCard.scss";
 import Equipment from "../../../../../../../assets/media/gif/Equipment.gif";
 import { apiGet } from "../../../../../../../services/ApiServices";
@@ -19,7 +19,9 @@ interface EquipmentChartData {
 }
 
 const EquipmentRatingsCard: React.FC<EquipmentRatingsCardProps> = ({
-  branchId,isDataChanged, setIsDataChanged
+  branchId,
+  isDataChanged,
+  setIsDataChanged,
 }) => {
   const [equipmentData, setEquipmentData] = useState<EquipmentChartData[]>([]);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -69,7 +71,7 @@ const EquipmentRatingsCard: React.FC<EquipmentRatingsCardProps> = ({
   };
 
   useEffect(() => {
-    if (branchId || isDataChanged){
+    if (branchId || isDataChanged) {
       fetchRatingsOverview();
     }
   }, [branchId, isDataChanged]);
@@ -118,7 +120,7 @@ const EquipmentRatingsCard: React.FC<EquipmentRatingsCardProps> = ({
           <Box className="scrollable-chart-container">
             <Box
               className="chart-and-x-axis-wrapper"
-              style={{ width: `${equipmentData.length * 7}rem` }} 
+              style={{ width: `${equipmentData.length * 7}rem` }}
             >
               <Box className="chart-area">
                 {equipmentData.map((item, index) => {

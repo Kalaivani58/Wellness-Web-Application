@@ -13,6 +13,10 @@ const data = [
 
 const RADIAN = Math.PI / 180;
 
+interface RemainderTypeSplitProps{
+  branchId : Number
+}
+
 const renderCustomizedLabel = ({
   cx, cy, midAngle, innerRadius, outerRadius, percent
 }: any) => {
@@ -32,7 +36,7 @@ const renderCustomizedLabel = ({
   );
 };
 
-const ReminderTypeSplit: React.FC = () => {
+const ReminderTypeSplit: React.FC<RemainderTypeSplitProps> = () => {
   return (
     <Box className="reminder-type-card-split">
 

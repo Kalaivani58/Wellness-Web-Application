@@ -228,7 +228,8 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({
   };
 
   const shouldShowValueRulesButton = (): boolean => {
-    if (userRole?.toLowerCase().trim() === "md" || !generatedOffer) return false;
+    if (userRole?.toLowerCase().trim() === "md" || !generatedOffer)
+      return false;
 
     const { serviceType, offerType } = generatedOffer;
 
@@ -281,7 +282,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({
       lifespanStart: payload ? payload.offerLifespan.startDate : null,
       lifespanEnd: payload ? payload.offerLifespan.endDate : null,
       status: userRole === "md" ? "Approved" : "Pending",
-      approvedAt : userRole === "md" ? dayjs().format("DD/MM/YYYY HH:mm") : null,
+      approvedAt: userRole === "md" ? dayjs().format("DD/MM/YYYY HH:mm") : null,
     };
 
     apiPost(url, finalPayload)

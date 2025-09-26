@@ -5,6 +5,11 @@ import './RedemptionPreferenceChart.scss';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import DumbbellsGif from '../../../../../../assets/media/gif/dumbbells.gif';
 
+
+interface RedemptionPreferenceChartProps{
+  branchId : Number
+}
+
 const data = [
   { name: 'Discount', value: 4500, color: '#22c55e' },
   { name: 'Voucher', value: 2500, color: '#f97316' },
@@ -30,7 +35,7 @@ const CustomTooltip = ({ active, payload }: any) => {
   return null;
 };
 
-const RedemptionPreferenceChart = () => {
+const RedemptionPreferenceChart:React.FC<RedemptionPreferenceChartProps> = () => {
   return (
     <Card className="red--preference-card">
       <CardContent>

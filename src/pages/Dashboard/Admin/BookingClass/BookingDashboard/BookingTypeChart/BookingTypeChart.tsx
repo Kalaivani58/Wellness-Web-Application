@@ -23,7 +23,7 @@ const BookingTypeIcon = () => (
 
 
 
-const BookingTypeChart = () => {
+const BookingTypeChart:React.FC = () => {
     return (
         <Card className="booking-type-card">
             <CardHeader

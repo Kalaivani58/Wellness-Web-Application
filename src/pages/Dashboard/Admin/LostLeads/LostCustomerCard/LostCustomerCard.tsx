@@ -162,7 +162,7 @@ const LostCustomerCard: React.FC<LostCustomerCardProps> = ({
     showAlert("Message functionality is not implemented yet", "info");
   };
 
-  const handleBarClick = (data: any, index: number) => {
+  const handleBarClick = (_data: any, index: number) => {
     const buckets = ["30", "60", "90", ">90"];
     const bucket = buckets[index];
     setSelectedTimeBucket(bucket === selectedTimeBucket ? null : bucket);
@@ -218,7 +218,6 @@ const LostCustomerCard: React.FC<LostCustomerCardProps> = ({
   const data = prepareChartData();
 
   const [yMax, yTicks] = React.useMemo(() => {
- 
     const vals = data.map((d) => (showPercentage ? d.percentValue : d.value));
     const rawMax = Math.max(0, ...vals);
     const maxBound = showPercentage ? 100 : Math.max(rawMax, 100);

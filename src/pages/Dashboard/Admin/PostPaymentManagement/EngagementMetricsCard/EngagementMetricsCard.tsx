@@ -9,7 +9,7 @@ import {
   ToggleButton,
   CircularProgress,
 } from "@mui/material";
-import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import MessageIcon from "@mui/icons-material/Message";
 import EngagementMetricsIcon from "../../../../../assets/media/gif/engagement_metrics_icon.gif";
 import CountUp from "react-countup";
@@ -20,7 +20,15 @@ import FemaleIcon from "@mui/icons-material/Female";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import { Dialog, DialogTitle, DialogContent } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
+import {
+  ComposedChart,
+  Bar,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip as RechartsTooltip,
+} from "recharts";
 import "./EngagementMetricsCard.scss";
 
 interface EngagementDataType {
@@ -59,55 +67,73 @@ const getInitialData = (): EngagementDataType => ({
   penetrationRate: 0,
   participationRate: 0,
 });
-const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshData, setRefreshData, branchId }) => {
+const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({
+  refreshData,
+  setRefreshData,
+  branchId,
+}) => {
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
-  const [selectedSegmentIndex, setSelectedSegmentIndex] = useState<number | null>(null);
+  const [selectedSegmentIndex, setSelectedSegmentIndex] = useState<
+    number | null
+  >(null);
   const [showDemographics, setShowDemographics] = useState<boolean>(false);
-  const [participationModalOpen, setParticipationModalOpen] = useState<boolean>(false);
-  const [demographicData, setDemographicData] = useState<{ male: number, female: number } | null>(null);
-  const [engagementData, setEngagementData] = useState<EngagementDataType>(getInitialData());
-  const participationData = engagementData.eventList.map(event => ({
+  const [participationModalOpen, setParticipationModalOpen] =
+    useState<boolean>(false);
+  const [demographicData, setDemographicData] = useState<{
+    male: number;
+    female: number;
+  } | null>(null);
+  const [engagementData, setEngagementData] = useState<EngagementDataType>(
+    getInitialData()
+  );
+  const participationData = engagementData.eventList.map((event) => ({
     event,
-    registered: Math.floor(Math.random() * (engagementData.totalClients / 2)) + 50,
-    engaged: Math.floor(Math.random() * 100)
+    registered:
+      Math.floor(Math.random() * (engagementData.totalClients / 2)) + 50,
+    engaged: Math.floor(Math.random() * 100),
   }));
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const showAlert = useCallback((
-    message: string,
-    severity: "error" | "warning" | "info" | "success"
-  ): void => {
-    setIsAlertVisible(true);
-    setAlertMessage(message);
-    setAlertSeverity(severity);
-  }, []);
+  const showAlert = useCallback(
+    (
+      message: string,
+      severity: "error" | "warning" | "info" | "success"
+    ): void => {
+      setIsAlertVisible(true);
+      setAlertMessage(message);
+      setAlertSeverity(severity);
+    },
+    []
+  );
   const chartData = useMemo(() => {
     const participatedValue = engagementData.participated;
-    const registeredOnlyValue = engagementData.registered - engagementData.participated;
-    const notRegisteredValue = engagementData.totalClients - engagementData.registered;
+    const registeredOnlyValue =
+      engagementData.registered - engagementData.participated;
+    const notRegisteredValue =
+      engagementData.totalClients - engagementData.registered;
     const finalRegisteredOnly = Math.max(0, registeredOnlyValue);
     const finalNotRegistered = Math.max(0, notRegisteredValue);
 
     return [
       {
-        name: 'Participated',
+        name: "Participated",
         value: participatedValue,
-        color: 'rgba(100, 207, 246, 1)'
+        color: "rgba(100, 207, 246, 1)",
       },
       {
-        name: 'Registered Only',
+        name: "Registered Only",
         value: finalRegisteredOnly,
-        color: 'rgba(152, 138, 252, 1)'
+        color: "rgba(152, 138, 252, 1)",
       },
       {
-        name: 'Not Registered',
+        name: "Not Registered",
         value: finalNotRegistered,
-        color: 'rgba(217, 217, 217, 1)'
+        color: "rgba(217, 217, 217, 1)",
       },
     ];
   }, [engagementData]);
@@ -126,11 +152,14 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
         if (response?.status?.code === 1000) {
           setEngagementData(response.data);
         } else {
-          showAlert(response?.status?.message || "Failed to fetch engagement data", "error");
+          showAlert(
+            response?.status?.message || "Failed to fetch engagement data",
+            "error"
+          );
           setEngagementData(getInitialData());
         }
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert("An error occurred while fetching engagement data.", "error");
         setEngagementData(getInitialData());
       })
@@ -150,7 +179,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
     }
   }, [refreshData, setRefreshData, fetchEngagementData]);
 
-  const handleSegmentClick = (data: any, index: number) => {
+  const handleSegmentClick = (_data: any, index: number) => {
     if (event) {
       event.stopPropagation();
     }
@@ -164,16 +193,21 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
 
       let demographics = { male: 0, female: 0 };
       if (index === 0) {
-        demographics = { male: engagementData.participatedMale, female: engagementData.participatedFemale };
+        demographics = {
+          male: engagementData.participatedMale,
+          female: engagementData.participatedFemale,
+        };
       } else if (index === 1) {
         demographics = {
           male: engagementData.registeredMale - engagementData.participatedMale,
-          female: engagementData.registeredFemale - engagementData.participatedFemale
+          female:
+            engagementData.registeredFemale - engagementData.participatedFemale,
         };
       } else if (index === 2) {
         demographics = {
           male: engagementData.maleClients - engagementData.registeredMale,
-          female: engagementData.femaleClients - engagementData.registeredFemale
+          female:
+            engagementData.femaleClients - engagementData.registeredFemale,
         };
       }
       setDemographicData(demographics);
@@ -189,7 +223,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
     const responsiveContainerMinWidth = needsScroll
       ? participationData.length * MIN_PX_PER_ITEM_SLOT
       : undefined;
-    const Y_AXIS_WIDTH = 75;
     const X_AXIS_CONFIG_HEIGHT = 90;
     const CHART_TOP_MARGIN_FOR_X_AXIS = 10;
     const Y_AXIS_CHART_TOP_OFFSET = X_AXIS_CONFIG_HEIGHT;
@@ -210,40 +243,63 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
       const highlightHeight = Math.min(4, absHeight / 3);
       const mainBarHeight = absHeight - highlightHeight;
 
-      const [overallTopLeftRadius, overallTopRightRadius, overallBottomRightRadius, overallBottomLeftRadius] = radius;
+      const [
+        overallTopLeftRadius,
+        overallTopRightRadius,
+        overallBottomRightRadius,
+        overallBottomLeftRadius,
+      ] = radius;
       if (absHeight < 10) {
         const combinedPath = `
           M${x + overallTopLeftRadius},${newY}
           L${x + width - overallTopRightRadius},${newY}
-          A${overallTopRightRadius},${overallTopRightRadius},0,0,1,${x + width},${newY + overallTopRightRadius}
+          A${overallTopRightRadius},${overallTopRightRadius},0,0,1,${
+          x + width
+        },${newY + overallTopRightRadius}
           L${x + width},${newY + absHeight - overallBottomRightRadius}
-          A${overallBottomRightRadius},${overallBottomRightRadius},0,0,1,${x + width - overallBottomRightRadius},${newY + absHeight}
+          A${overallBottomRightRadius},${overallBottomRightRadius},0,0,1,${
+          x + width - overallBottomRightRadius
+        },${newY + absHeight}
           L${x + overallBottomLeftRadius},${newY + absHeight}
-          A${overallBottomLeftRadius},${overallBottomLeftRadius},0,0,1,${x},${newY + absHeight - overallBottomLeftRadius}
+          A${overallBottomLeftRadius},${overallBottomLeftRadius},0,0,1,${x},${
+          newY + absHeight - overallBottomLeftRadius
+        }
           L${x},${newY + overallTopLeftRadius}
-          A${overallTopLeftRadius},${overallTopLeftRadius},0,0,1,${x + overallTopLeftRadius},${newY}
+          A${overallTopLeftRadius},${overallTopLeftRadius},0,0,1,${
+          x + overallTopLeftRadius
+        },${newY}
           Z
         `;
-        return <path d={combinedPath} fill={fill} stroke={fill} strokeOpacity={1} />;
+        return (
+          <path d={combinedPath} fill={fill} stroke={fill} strokeOpacity={1} />
+        );
       }
 
       const mainPath = `
         M${x + overallTopLeftRadius},${newY}
         L${x + width - overallTopRightRadius},${newY}
-        A${overallTopRightRadius},${overallTopRightRadius},0,0,1,${x + width},${newY + overallTopRightRadius}
+        A${overallTopRightRadius},${overallTopRightRadius},0,0,1,${x + width},${
+        newY + overallTopRightRadius
+      }
         L${x + width},${newY + mainBarHeight}
         L${x},${newY + mainBarHeight}
         L${x},${newY + overallTopLeftRadius}
-        A${overallTopLeftRadius},${overallTopLeftRadius},0,0,1,${x + overallTopLeftRadius},${newY}
+        A${overallTopLeftRadius},${overallTopLeftRadius},0,0,1,${
+        x + overallTopLeftRadius
+      },${newY}
         Z
       `;
       const highlightPath = `
         M${x},${newY + mainBarHeight}
         L${x + width},${newY + mainBarHeight}
         L${x + width},${newY + absHeight - overallBottomRightRadius}
-        A${overallBottomRightRadius},${overallBottomRightRadius},0,0,1,${x + width - overallBottomRightRadius},${newY + absHeight}
+        A${overallBottomRightRadius},${overallBottomRightRadius},0,0,1,${
+        x + width - overallBottomRightRadius
+      },${newY + absHeight}
         L${x + overallBottomLeftRadius},${newY + absHeight}
-        A${overallBottomLeftRadius},${overallBottomLeftRadius},0,0,1,${x},${newY + absHeight - overallBottomLeftRadius}
+        A${overallBottomLeftRadius},${overallBottomLeftRadius},0,0,1,${x},${
+        newY + absHeight - overallBottomLeftRadius
+      }
         L${x},${newY + mainBarHeight}
         Z
       `;
@@ -255,7 +311,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
         </g>
       );
     };
-
 
     return (
       <Dialog
@@ -282,13 +337,17 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
               <Box className="legend-dot-wrapper registered-wrapper">
                 <Box className="legend-dot registered-dot" />
               </Box>
-              <Typography variant="caption" className="legend-text">Registered</Typography>
+              <Typography variant="caption" className="legend-text">
+                Registered
+              </Typography>
             </Box>
             <Box className="legend-item">
               <Box className="legend-dot-wrapper engaged-wrapper">
                 <Box className="legend-dot engaged-dot" />
               </Box>
-              <Typography variant="caption" className="legend-text">Engaged</Typography>
+              <Typography variant="caption" className="legend-text">
+                Engaged
+              </Typography>
             </Box>
           </Box>
           <Box className="x-axis-label">
@@ -313,24 +372,35 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 10, fill: '#666' }}
+                    tick={{ fontSize: 10, fill: "#666" }}
                     domain={[0, 200]}
                     reversed={true}
                     tickCount={5}
                     label={{
-                      value: 'Number of Leads',
+                      value: "Number of Leads",
                       angle: -90,
-                      position: 'insideLeft',
-                      style: { textAnchor: 'middle', fontSize: '1rem', fill: '#000' },
-                      offset: -5
+                      position: "insideLeft",
+                      style: {
+                        textAnchor: "middle",
+                        fontSize: "1rem",
+                        fill: "#000",
+                      },
+                      offset: -5,
                     }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
             </Box>
 
-            <Box className="modal-main-chart-container" style={{ overflowX: needsScroll ? 'auto' : 'hidden' }}>
-              <ResponsiveContainer minWidth={responsiveContainerMinWidth} width="100%" height="100%">
+            <Box
+              className="modal-main-chart-container"
+              style={{ overflowX: needsScroll ? "auto" : "hidden" }}
+            >
+              <ResponsiveContainer
+                minWidth={responsiveContainerMinWidth}
+                width="100%"
+                height="100%"
+              >
                 <ComposedChart
                   syncId="participationSync"
                   data={participationData}
@@ -352,7 +422,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                     dataKey="event"
                     axisLine={true}
                     tickLine={false}
-                    tick={{ fontSize: '0.75rem', fill: '#666' }}
+                    tick={{ fontSize: "0.75rem", fill: "#666" }}
                     angle={-45}
                     textAnchor="start"
                     height={X_AXIS_CONFIG_HEIGHT}
@@ -365,7 +435,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                     hide
                     domain={[0, 200]}
                     reversed={true}
-                    tickFormatter={() => ''}
+                    tickFormatter={() => ""}
                     axisLine={false}
                     tickLine={false}
                     width={0}
@@ -373,17 +443,17 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
 
                   <RechartsTooltip
                     contentStyle={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                      border: 'none',
-                      borderRadius: '8px',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                      fontSize: '12px'
+                      backgroundColor: "rgba(255, 255, 255, 0.95)",
+                      border: "none",
+                      borderRadius: "8px",
+                      boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                      fontSize: "12px",
                     }}
                     formatter={(value: number, name: string) => [
                       value,
-                      name === 'registered' ? 'Registered' : 'Engaged'
+                      name === "registered" ? "Registered" : "Engaged",
                     ]}
-                    labelStyle={{ color: '#666', fontWeight: 600 }}
+                    labelStyle={{ color: "#666", fontWeight: 600 }}
                   />
 
                   <Bar
@@ -405,13 +475,13 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                       fill: "#4ECDC4",
                       stroke: "#fff",
                       strokeWidth: 2,
-                      r: 4
+                      r: 4,
                     }}
                     activeDot={{
                       r: 6,
                       stroke: "#4ECDC4",
                       strokeWidth: 2,
-                      fill: "#6FD195"
+                      fill: "#6FD195",
                     }}
                   />
                 </ComposedChart>
@@ -441,7 +511,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
   };
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = () => {
       if (showDemographics) {
         setShowDemographics(false);
         setSelectedSegmentIndex(null);
@@ -450,10 +520,10 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
     };
 
     if (showDemographics) {
-      document.addEventListener('click', handleClickOutside);
+      document.addEventListener("click", handleClickOutside);
     }
     return () => {
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     };
   }, [showDemographics]);
 
@@ -465,13 +535,15 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
         <Box className="demographic-item">
           <MaleIcon className="male-icon" />
           <Typography className="demographic-text">
-            Male: <span className="demographic-value">{demographicData.male}</span>
+            Male:{" "}
+            <span className="demographic-value">{demographicData.male}</span>
           </Typography>
         </Box>
         <Box className="demographic-item">
           <FemaleIcon className="female-icon" />
           <Typography className="demographic-text">
-            Female: <span className="demographic-value">{demographicData.female}</span>
+            Female:{" "}
+            <span className="demographic-value">{demographicData.female}</span>
           </Typography>
         </Box>
       </Box>
@@ -511,7 +583,11 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
           <Box className="card-header">
             <Box className="card-title">
               <Box className="icon-container">
-                <img src={EngagementMetricsIcon} alt="Engagement Icon" className="engagement-icon" />
+                <img
+                  src={EngagementMetricsIcon}
+                  alt="Engagement Icon"
+                  className="engagement-icon"
+                />
               </Box>
               <Typography variant="subtitle1" className="title-text">
                 Engagement Metrics
@@ -555,10 +631,21 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                       strokeWidth={10}
                       onClick={handleSegmentClick}
                       isAnimationActive={false}
-                      style={{ outline: 'none' }}
+                      style={{ outline: "none" }}
                     >
                       {chartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} className="engagement-pie-cell" fill={entry.color} stroke={entry.color} opacity={selectedSegmentIndex !== null && selectedSegmentIndex !== index ? 0.3 : 1} />
+                        <Cell
+                          key={`cell-${index}`}
+                          className="engagement-pie-cell"
+                          fill={entry.color}
+                          stroke={entry.color}
+                          opacity={
+                            selectedSegmentIndex !== null &&
+                            selectedSegmentIndex !== index
+                              ? 0.3
+                              : 1
+                          }
+                        />
                       ))}
                     </Pie>
                   </PieChart>
@@ -569,7 +656,10 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                     Number of Events
                   </Typography>
                   <Typography className="total-clients-value">
-                    <CountUp end={engagementData.numberOfEvents} duration={1.5} />
+                    <CountUp
+                      end={engagementData.numberOfEvents}
+                      duration={1.5}
+                    />
                   </Typography>
                 </Box>
               </Box>
@@ -581,10 +671,15 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                     <Typography className="stat-label">Registered</Typography>
                   </Box>
                   <Typography className="stat-value">
-                    {showPercentage
-                      ? `${Math.round((engagementData.registered / engagementData.totalClients) * 100)}%`
-                      : <CountUp end={engagementData.registered} duration={1.5} />
-                    }
+                    {showPercentage ? (
+                      `${Math.round(
+                        (engagementData.registered /
+                          engagementData.totalClients) *
+                          100
+                      )}%`
+                    ) : (
+                      <CountUp end={engagementData.registered} duration={1.5} />
+                    )}
                   </Typography>
                 </Box>
                 <Box className="stat">
@@ -593,10 +688,18 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                     <Typography className="stat-label">Participated</Typography>
                   </Box>
                   <Typography className="stat-value">
-                    {showPercentage
-                      ? `${Math.round((engagementData.participated / engagementData.totalClients) * 100)}%`
-                      : <CountUp end={engagementData.participated} duration={1.5} />
-                    }
+                    {showPercentage ? (
+                      `${Math.round(
+                        (engagementData.participated /
+                          engagementData.totalClients) *
+                          100
+                      )}%`
+                    ) : (
+                      <CountUp
+                        end={engagementData.participated}
+                        duration={1.5}
+                      />
+                    )}
                   </Typography>
                 </Box>
               </Box>
@@ -616,15 +719,26 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({ refreshDa
                   Penetration Rate
                 </Typography>
                 <Typography className="penetration-value">
-                  <CountUp end={engagementData.penetrationRate} duration={1.5} />%
+                  <CountUp
+                    end={engagementData.penetrationRate}
+                    duration={1.5}
+                  />
+                  %
                 </Typography>
               </Box>
               <Box className="participation-section">
-                <Typography className="participation-label" onClick={handleParticipationRateClick}>
+                <Typography
+                  className="participation-label"
+                  onClick={handleParticipationRateClick}
+                >
                   Participation Rate
                 </Typography>
                 <Typography className="participation-value">
-                  <CountUp end={engagementData.participationRate} duration={1.5} />%
+                  <CountUp
+                    end={engagementData.participationRate}
+                    duration={1.5}
+                  />
+                  %
                 </Typography>
               </Box>
             </Box>

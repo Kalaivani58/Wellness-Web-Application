@@ -136,10 +136,8 @@ const CommentsPopup: React.FC<CommentsPopupProps> = ({
                 placeholder="Rephrased comment..."
                 className="comment-field"
                 value={paraphrasedText}
-                slotProps={{
-                  input: {
-                    readOnly: true,
-                  },
+                inputProps={{
+                  readOnly: true,
                 }}
               />
               <Button

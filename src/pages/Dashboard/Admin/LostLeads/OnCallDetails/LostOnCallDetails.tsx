@@ -108,15 +108,6 @@ interface OfferDiscussed {
   offerType: string;
 }
 
-interface FunnelStage {
-  id: number;
-  name: string;
-  isActive: boolean;
-  position: number;
-  branchId: number;
-  checklists: string[];
-}
-
 const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   open,
   onClose,
@@ -255,13 +246,13 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       .then((data) => {
         if (data.status.code === 1000) {
           const activeGoodies = data.data.goodies.filter(
-            (goodie) => goodie.isActive
+            (goodie: Goody) => goodie.isActive
           );
           setGoodies(activeGoodies);
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while fetching goodies",
+            "Unexpected error occurred while fetching goodies",
             "error"
           );
         }
@@ -366,15 +357,17 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleCreateDiscussedDetails = () => {
+    if (!selectedPlan) return;
+
     const payload = {
       leadId: leadId,
       stageId: leadDetails?.currentStageId,
-      disscussedPlanId: selectedPlan?.id,
-      actualAmount: selectedPlan?.actualAmount,
-      standardAmount: selectedPlan?.standardAmount,
+      disscussedPlanId: selectedPlan.id,
+      actualAmount: selectedPlan.actualAmount,
+      standardAmount: selectedPlan.standardAmount,
       disscussedAmount:
-        selectedPlan?.standardAmount -
-        selectedPlan?.standardAmount * (specialDiscount / 100),
+        selectedPlan.standardAmount -
+        selectedPlan.standardAmount * (specialDiscount / 100),
       offerStatus: isOfferAccepted ? "Accepted" : "Discussed",
       offerType: "Special",
     };
@@ -419,9 +412,10 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
     const updatedLeadDetails: Lead = {
       ...leadDetails,
       isSalesWon: isReEngaged ? null : false,
+
       followUp: convertToTimestamp(
         followUpDate,
-        followUpTime?.format("h:mm A")
+        followUpTime?.format("h:mm A") ?? dayjs().format("h:mm A")
       ),
       lostCategory: lostCategory || null,
       currentStageId: isReEngaged ? currentStageId : leadDetails.currentStageId,
@@ -436,7 +430,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating lead",
+            "Unexpected error occurred while updating lead",
             "error"
           );
         }
@@ -591,10 +585,15 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       <TableRow>
                         <TableCell className="row-label">Duration</TableCell>
                         <TableCell>:</TableCell>
-                        <TableCell className="row-value">
-                          {selectedPlan?.planDuration ?? 0}{" "}
-                          {selectedPlan?.planDuration > 1 ? "Months" : "Month"}
-                        </TableCell>
+                        <TableRow>
+                          <TableCell className="row-label">Duration</TableCell>
+                          <TableCell>:</TableCell>
+                          <TableCell className="row-value">
+                            {selectedPlan?.planDuration ?? 0}{" "}
+
+                            {(selectedPlan?.planDuration ?? 0) > 1 ? "Months" : "Month"}
+                          </TableCell>
+                        </TableRow>
                       </TableRow>
                       <TableRow>
                         <TableCell className="row-label">
@@ -641,8 +640,8 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           {[
                             "₹ ",
                             (selectedPlan?.standardAmount ?? 0) -
-                              (selectedPlan?.standardAmount ?? 0) *
-                                (specialDiscount / 100),
+                            (selectedPlan?.standardAmount ?? 0) *
+                            (specialDiscount / 100),
                           ]}
                         </TableCell>
                       </TableRow>
@@ -811,49 +810,52 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <DatePicker
                         className="date-picker"
-                        sx={{ backgroundColor: "#fff" }}
                         label="Date"
                         value={followUpDate}
                         onChange={(newValue) => {
-                          if (newValue) {
+                          if (dayjs.isDayjs(newValue) && newValue.isValid()) {
                             setFollowUpDate(newValue);
+                          } else if (newValue === null) {
+                            setFollowUpDate(null);
                           }
                         }}
-                        slotProps={{
-                          textField: {
-                            size: "small",
-                            fullWidth: true,
-                            InputLabelProps: {
-                              shrink: true,
-                            },
-                            InputProps: {
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            sx={{ backgroundColor: "#fff" }}
+                            size="small"
+                            fullWidth
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              ...params.InputProps,
                               inputComponent: CustomInputComponent,
-                            },
-                          },
-                        }}
+                            }}
+                          />
+                        )}
                       />
                     </LocalizationProvider>
 
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <TimePicker
                         className="time-picker"
-                        sx={{ backgroundColor: "#fff" }}
                         label="Follow Up Time"
                         value={followUpTime}
                         onChange={(newValue) => {
-                          if (newValue) {
+                          if (dayjs.isDayjs(newValue) && newValue.isValid()) {
                             setFollowUpTime(newValue);
+                          } else if (newValue === null) {
+                            setFollowUpTime(null);
                           }
                         }}
-                        slotProps={{
-                          textField: {
-                            size: "small",
-                            fullWidth: true,
-                            InputLabelProps: {
-                              shrink: true,
-                            },
-                          },
-                        }}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            sx={{ backgroundColor: "#fff" }}
+                            size="small"
+                            fullWidth
+                            InputLabelProps={{ shrink: true }}
+                          />
+                        )}
                       />
                     </LocalizationProvider>
 

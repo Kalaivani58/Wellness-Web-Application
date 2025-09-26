@@ -1,7 +1,7 @@
 import React from 'react'
 import SessionSchedule from './SessionSchedule/SessionSchedule'
 
-const EngagementDataStructure = () => {
+const EngagementDataStructure:React.FC = () => {
     return (
         <SessionSchedule />
     )

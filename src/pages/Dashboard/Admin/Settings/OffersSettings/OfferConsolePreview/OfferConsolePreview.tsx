@@ -106,9 +106,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         </Box>
       </Box>
     </CardContent>
-    <Box className="offer-card-actions">
-    
-    </Box>
+    <Box className="offer-card-actions"></Box>
   </Card>
 );
 
@@ -141,8 +139,7 @@ const OfferConsolePreview: React.FC<OfferConsolePreviewProps> = ({
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data)) {
           setServiceTypes(res.data);
-        }
-        else {
+        } else {
           setServiceTypes([]);
           showAlert("Failed to fetch service types.", "error");
         }

@@ -13,7 +13,12 @@ import {
   TextField,
 } from "@mui/material";
 import "./LostLeadsSettings.scss";
-import { apiGet, apiPost, apiPut, apiDelete } from "../../../../../services/ApiServices";
+import {
+  apiGet,
+  apiPost,
+  apiPut,
+  apiDelete,
+} from "../../../../../services/ApiServices";
 import * as API from "../../../../../constants/api";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 
@@ -36,36 +41,36 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
       itemName: "Contact customer within 24 hours",
       isActive: true,
       branchId: 1,
-      createdBy: 1
+      createdBy: 1,
     },
     {
       id: 2,
       itemName: "Send follow-up email with alternative offers",
       isActive: true,
       branchId: 1,
-      createdBy: 1
+      createdBy: 1,
     },
     {
       id: 3,
       itemName: "Schedule callback at customer's preferred time",
       isActive: false,
       branchId: 1,
-      createdBy: 1
+      createdBy: 1,
     },
     {
       id: 4,
       itemName: "Send SMS with discount code",
       isActive: true,
       branchId: 1,
-      createdBy: 1
+      createdBy: 1,
     },
     {
       id: 5,
       itemName: "Update lead status in CRM",
       isActive: true,
       branchId: 1,
-      createdBy: 1
-    }
+      createdBy: 1,
+    },
   ]);
 
   const [isAddingNewItem, setIsAddingNewItem] = useState(false);
@@ -101,14 +106,14 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
 
     setTimeout(() => {
       const newItem: ChecklistItem = {
-        id: Math.max(...checklistItems.map(item => item.id)) + 1,
+        id: Math.max(...checklistItems.map((item) => item.id)) + 1,
         itemName: itemName.trim(),
         branchId: branchId || 1,
         isActive: true,
-        createdBy: 1
+        createdBy: 1,
       };
 
-      setChecklistItems(prev => [...prev, newItem]);
+      setChecklistItems((prev) => [...prev, newItem]);
       showAlert("Checklist item added successfully", "success");
       setIsAddingNewItem(false);
       setItemName("");
@@ -122,8 +127,8 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
     }
 
     setTimeout(() => {
-      setChecklistItems(prev =>
-        prev.map(item =>
+      setChecklistItems((prev) =>
+        prev.map((item) =>
           item.id === selectedItemId
             ? { ...item, itemName: itemName.trim() }
             : item
@@ -140,7 +145,9 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
     if (!selectedItemId) return;
 
     setTimeout(() => {
-      setChecklistItems(prev => prev.filter(item => item.id !== selectedItemId));
+      setChecklistItems((prev) =>
+        prev.filter((item) => item.id !== selectedItemId)
+      );
       showAlert("Checklist item deleted successfully", "success");
       setOpenDeleteDialog(false);
       setSelectedItemId(null);
@@ -149,11 +156,9 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
 
   const handleToggleActive = (itemId: number, isActive: boolean) => {
     setTimeout(() => {
-      setChecklistItems(prev =>
-        prev.map(item =>
-          item.id === itemId
-            ? { ...item, isActive: !isActive }
-            : item
+      setChecklistItems((prev) =>
+        prev.map((item) =>
+          item.id === itemId ? { ...item, isActive: !isActive } : item
         )
       );
     }, 300);
@@ -193,7 +198,9 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
       <Box className="lost-leads-settings-content">
         <Card className="lost-leads-card">
           <CardContent>
-            <Typography className="card-title">Re-Engagement Checklist</Typography>
+            <Typography className="card-title">
+              Re-Engagement Checklist
+            </Typography>
             <Box className="checklist-table">
               <Box className="table-header">
                 <Typography className="header-cell">Checklist Item</Typography>
@@ -202,7 +209,9 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
               <Box className="table-body">
                 {checklistItems.length === 0 ? (
                   <Box className="empty-state">
-                    <Typography>No checklist items found. Add your first item!</Typography>
+                    <Typography>
+                      No checklist items found. Add your first item!
+                    </Typography>
                   </Box>
                 ) : (
                   checklistItems.map((item, index) => (
@@ -216,14 +225,17 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
                       <Box className="table-cell switch-cell">
                         <Switch
                           checked={item.isActive}
-                          onChange={() => handleToggleActive(item.id, item.isActive)}
+                          onChange={() =>
+                            handleToggleActive(item.id, item.isActive)
+                          }
                           sx={{
                             "& .MuiSwitch-switchBase.Mui-checked": {
                               color: "#2ead84",
                             },
-                            "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
-                              backgroundColor: "#2ead84",
-                            },
+                            "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track":
+                              {
+                                backgroundColor: "#2ead84",
+                              },
                           }}
                         />
                       </Box>
@@ -269,7 +281,6 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
         </DialogActions>
       </Dialog>
 
-
       <Dialog
         open={isEditingItem}
         onClose={resetDialogStates}
@@ -297,7 +308,6 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
         </DialogActions>
       </Dialog>
 
-
       <Dialog
         open={openDeleteDialog}
         onClose={() => setOpenDeleteDialog(false)}
@@ -306,16 +316,13 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
         <DialogTitle>Delete Checklist Item</DialogTitle>
         <DialogContent>
           <Typography>
-            Are you sure you want to delete this checklist item? This action cannot be undone.
+            Are you sure you want to delete this checklist item? This action
+            cannot be undone.
           </Typography>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
-          <Button
-            onClick={handleDeleteItem}
-            color="error"
-            variant="contained"
-          >
+          <Button onClick={handleDeleteItem} color="error" variant="contained">
             Delete
           </Button>
         </DialogActions>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Box,
   Typography,
@@ -71,7 +71,7 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+  const [serviceTypes] = useState<ServiceType[]>([]);
   const [selectedServiceId, setSelectedServiceId] = useState<number | "">("");
 
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
@@ -88,7 +88,6 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
     },
     []
   );
-
 
   const fetchRatingsData = useCallback(() => {
     if (!branchId) {
@@ -108,7 +107,7 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
           const apiData = response.data;
 
           const formattedData = apiData.map((item: any) => ({
-            name: item.serviceName, 
+            name: item.serviceName,
             Service: item.Service || 0,
             Employee: item.Employee || 0,
             Sentiment: item.Sentiment || 0,

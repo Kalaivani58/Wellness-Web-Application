@@ -15,7 +15,7 @@ const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
   initialActiveContent = ActiveContent.VIEW_SCHEDULE,
 }) => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
-  const [activeContent, setActiveContent] = useState<ActiveContent>(
+  const [, setActiveContent] = useState<ActiveContent>(
     initialActiveContent as ActiveContent
   );
 

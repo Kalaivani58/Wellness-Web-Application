@@ -31,7 +31,7 @@ const AttendanceIcon = () => (
     </Box>
 );
 
-const CustomYAxisTick = (props: any) => {
+const CustomYAxisTick:React.FC = (props: any) => {
     const { x, y, payload } = props;
     return (
         <g transform={`translate(${x},${y})`}>
@@ -42,7 +42,7 @@ const CustomYAxisTick = (props: any) => {
     );
 };
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip:React.FC = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         return (
             <Box className="custom-tooltip-att">
@@ -59,7 +59,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     return null;
 };
 
-const AttendanceChart = () => {
+const AttendanceChart:React.FC = () => {
     const [filter, setFilter] = useState('plan');
     const chartData = filter === 'plan' ? planBasedData : individualData;
 

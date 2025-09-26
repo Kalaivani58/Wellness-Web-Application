@@ -40,7 +40,7 @@ const RoundedBar = (props: any) => {
   return <path d={path} fill={fill} />;
 };
 
-const MostAttendedSessionCard = () => {
+const MostAttendedSessionCard:React.FC = () => {
 
   const xAxisDomain = [0, 600];
   const xAxisTicks = [0, 100, 200, 300, 400, 500, 600];

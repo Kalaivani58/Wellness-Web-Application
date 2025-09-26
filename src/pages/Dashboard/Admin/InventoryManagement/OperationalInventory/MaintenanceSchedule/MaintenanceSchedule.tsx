@@ -47,7 +47,6 @@ interface IssuedOperationalInventoryItem {
   createdAt: string;
 }
 
-
 const PriorityIndicator = ({ priority }: { priority: string }) => {
   const priorityClass = priority.toLowerCase();
   return (
@@ -214,8 +213,12 @@ const MaintenanceSchedule: React.FC<MaintenanceScheduleProps> = ({
                   <TableCell>{row.equipmentName}</TableCell>
                   <TableCell>{row.issue}</TableCell>
                   <TableCell>{row.status}</TableCell>
-                  <TableCell>{parseAndFormatUTCDateTime(row.lastMaintenance).date}</TableCell>
-                  <TableCell>{parseAndFormatUTCDateTime(row.nextDue).date}</TableCell>
+                  <TableCell>
+                    {parseAndFormatUTCDateTime(row.lastMaintenance).date}
+                  </TableCell>
+                  <TableCell>
+                    {parseAndFormatUTCDateTime(row.nextDue).date}
+                  </TableCell>
                   <TableCell>
                     <PriorityIndicator priority={row.priority} />
                   </TableCell>

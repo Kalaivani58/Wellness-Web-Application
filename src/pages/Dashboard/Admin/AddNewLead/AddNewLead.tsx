@@ -47,7 +47,7 @@ interface AddNewLeadProps {
   onClose: () => void;
   leadId?: number;
   onCreate: () => void;
-  funnelStageId : number | null;
+  funnelStageId: number | null;
 }
 
 const AddNewLead: React.FC<AddNewLeadProps> = ({
@@ -205,7 +205,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({
       source: formData.source,
       branchId: formData.center?.id,
       followUp: Math.floor(convertDayjsToTimestamp(dayjs().add(1, "day"))),
-      currentStageId : funnelStageId,
+      currentStageId: funnelStageId,
     };
     apiPost(API.CREATE_NEW_LEAD, leadData)
       .then((data) => {
@@ -411,7 +411,7 @@ const AddNewLead: React.FC<AddNewLeadProps> = ({
                 (branch) => branch.branch_id === formData.center?.id
               ) || null
             }
-            onChange={(event, newValue) => {
+            onChange={(_event, newValue) => {
               setFormData({
                 ...formData,
                 center: newValue

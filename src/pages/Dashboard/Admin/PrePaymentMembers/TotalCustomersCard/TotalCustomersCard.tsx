@@ -44,9 +44,10 @@ interface StageResponse {
   name: string;
 }
 
-const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
-  { refreshData, setRefreshData }
-) => {
+const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = ({
+  refreshData,
+  setRefreshData,
+}) => {
   const navigate = useNavigate();
   const [showPercentage, setShowPercentage] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -164,7 +165,7 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
 
         if (statusCode === 1000 && stagesResponse?.data?.stages) {
           const stages: StageResponse[] = stagesResponse.data.stages.filter(
-            (stage) => stage.isActive
+            (stage: { isActive: any; }) => stage.isActive
           );
 
           apiPost(API.GET_LEADS, {
@@ -242,7 +243,7 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
   };
 
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {
@@ -354,8 +355,9 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = (
               return (
                 <Tooltip
                   key={index}
-                  title={`${stage.name}: ${showPercentage ? `${percentValue}%` : stage.value
-                    }`}
+                  title={`${stage.name}: ${
+                    showPercentage ? `${percentValue}%` : stage.value
+                  }`}
                   arrow
                 >
                   <Box

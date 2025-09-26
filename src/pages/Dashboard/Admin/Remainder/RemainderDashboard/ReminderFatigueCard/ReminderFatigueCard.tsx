@@ -23,6 +23,10 @@ import {
 import './ReminderFatigueCard.scss';
 import up from '../../../../../../assets/media/gif/up.gif';
 
+interface RemainderFatigueCardProps{
+  branchId : Number
+}
+
 const data = [
   { name: 'Ignored > 1', value: 390 },
   { name: 'Ignored > 3', value: 210 },
@@ -45,7 +49,7 @@ const RoundedBar = (props: any) => {
   return <path d={path} fill={fill} />;
 };
 
-const ReminderFatigueCard = () => {
+const ReminderFatigueCard:React.FC<RemainderFatigueCardProps> = () => {
   const [service, setService] = useState('all');
 
   const handleServiceChange = (event: any) => {
