@@ -79,7 +79,7 @@ const D3RadialChart: React.FC<D3RadialChartProps> = ({
     const svg = d3.select(svgRef.current);
     svg.selectAll("*").remove();
 
-    const width = 230;
+    
     const height = 140;
     const chartCenterX = 75;
     const chartCenterY = height / 2;
@@ -136,7 +136,7 @@ const D3RadialChart: React.FC<D3RadialChartProps> = ({
 
       container
         .append("path")
-        .attr("d", backgroundArc())
+        .attr("d", backgroundArc as any)
         .attr("fill", "#e9ecef")
         .attr("opacity", 0.7);
 
@@ -331,7 +331,7 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
   );
 
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {
@@ -359,7 +359,7 @@ const AttendanceDistributionCard: React.FC<AttendanceDistributionCardProps> = ({
           setAttendanceData(getInitialData());
         }
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert("An error occurred while fetching attendance data.", "error");
         setAttendanceData(getInitialData());
       })

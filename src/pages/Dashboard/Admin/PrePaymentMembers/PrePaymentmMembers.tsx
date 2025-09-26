@@ -92,12 +92,12 @@ interface LeadResponse {
   stageCounts: Record<number, number>;
 }
 
-const PrepaymentManagement = () => {
+const PrepaymentManagement:React.FC = () => {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [totalLeads, setTotalLeads] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [refreshData, setRefreshData] = useState<boolean>(false);
-  const [pageSize, setPageSize] = useState<number>(10);
+  const [pageSize] = useState<number>(10);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearch] = useDebounce(searchQuery, 500);
   const isFirstRender = useRef(true);
@@ -379,7 +379,7 @@ const PrepaymentManagement = () => {
                     (entity) => entity.entity_id === selectedFilters.entity
                   ) || null
                 }
-                onChange={(event, newValue) =>
+                onChange={(_event, newValue) =>
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     entity: newValue ? newValue.entity_id : undefined,
@@ -410,7 +410,7 @@ const PrepaymentManagement = () => {
                     selectedFilters.branch.includes(branch.branch_id)
                   ) || null
                 }
-                onChange={(event, newValue) =>
+                onChange={(_event, newValue) =>
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     branch: newValue ? [newValue.branch_id] : [],
@@ -477,7 +477,7 @@ const PrepaymentManagement = () => {
               autoComplete="off"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              slotProps={{
+              inputProps={{
                 input: {
                   startAdornment: (
                     <InputAdornment position="start">
@@ -513,7 +513,7 @@ const PrepaymentManagement = () => {
                     selectedFilters.funnelStage.includes(stage.id) &&
                     stage.isActive
                 )}
-                onChange={(event, newValue) => {
+                onChange={(_event, newValue) => {
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     funnelStage: newValue.map((stage) => stage.id),

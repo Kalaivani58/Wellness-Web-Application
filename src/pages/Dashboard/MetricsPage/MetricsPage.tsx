@@ -16,6 +16,7 @@ import {
   DialogActions,
   InputAdornment,
 } from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2"; 
 import { Close } from "@mui/icons-material";
 import AddIcon from "@mui/icons-material/Add";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
@@ -227,7 +228,7 @@ const MetricsDashboard: React.FC = () => {
             autoComplete="off"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            slotProps={{
+            inputProps={{
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
@@ -270,7 +271,7 @@ const MetricsDashboard: React.FC = () => {
       ) : (
         <Grid container spacing={3}>
           {metrics.map((item, index) => (
-            <Grid key={index} size={{ xs: 12, md: 4, lg: 3 }}>
+            <Grid key={index} xs={12} md={4} lg={3}>
               <Card className="metric-card">
                 <CardContent>
                   <Box className="card-header">

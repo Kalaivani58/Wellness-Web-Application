@@ -141,7 +141,7 @@ export const GET_LOST_REASONS = `${BASE_URL}/lost-reasons`;
 
 export const GET_SUCCESS_RECOVERY_RATE = `${BASE_URL}/lost-leads/success-recovery`;
 
-export const GET_STAGE_WISE_LOSS = (month, year) => {
+export const GET_STAGE_WISE_LOSS = (month: any, year: any) => {
   return `${BASE_URL}/lost-leads/stage-wise?month=${month}&year=${year}`;
 };
 

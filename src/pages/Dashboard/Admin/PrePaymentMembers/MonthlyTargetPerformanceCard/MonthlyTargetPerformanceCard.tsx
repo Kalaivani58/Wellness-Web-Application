@@ -175,7 +175,7 @@ const MonthlyTargetPerformanceCard: React.FC<
   }, []);
 
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {

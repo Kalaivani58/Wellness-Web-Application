@@ -117,7 +117,7 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({
     }));
   }, [activityData, selectedBarIndex]);
 
-  const handleBarClick = (data: any, index: number) => {
+  const handleBarClick = (_data: any, index: number) => {
     if (selectedBarIndex === index) {
       setSelectedBarIndex(null);
     } else {
@@ -202,7 +202,7 @@ const ActiveIndexCard: React.FC<ActiveIndexCardProps> = ({
           setActivityData(getInitialData());
         }
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert("Error fetching active index data.", "error");
         setActivityData(getInitialData());
       })

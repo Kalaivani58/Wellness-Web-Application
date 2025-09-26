@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
   Box,
   Typography,
@@ -136,7 +136,7 @@ interface PTCancellationRateData {
   trainerCancellations: { value: number; max: number };
 }
 
-const PostPaymentManagement = () => {
+const PostPaymentManagement:React.FC = () => {
   const [members, setMembers] = useState<PostPaymentMember[]>([]);
   const [totalMembers, setTotalMembers] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
@@ -178,7 +178,7 @@ const PostPaymentManagement = () => {
   >(null);
   const [isPTDetailsModalOpen, setIsPTDetailsModalOpen] =
     useState<boolean>(false);
-  const [ptDetailsModalData, setPtDetailsModalData] = useState<{
+  const [, setPtDetailsModalData] = useState<{
     customerDetails: PTModalCustomerDetails | null;
     sessionSummary: PTSessionSummaryData | null;
     renewalHistory: PTRenewalHistoryEntry[];
@@ -234,7 +234,7 @@ const PostPaymentManagement = () => {
             setTotalMembers(0);
           }
         })
-        .catch((error) => {
+        .catch((_error) => {
           showAlert("An error occurred while fetching members.", "error");
           setMembers([]);
           setTotalMembers(0);
@@ -513,7 +513,7 @@ const PostPaymentManagement = () => {
                     (entity) => entity.entity_id === selectedFilters.entity
                   ) || null
                 }
-                onChange={(event, newValue) =>
+                onChange={(_event, newValue) =>
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     entity: newValue ? newValue.entity_id : undefined,
@@ -544,7 +544,7 @@ const PostPaymentManagement = () => {
                     selectedFilters.branch.includes(branch.branch_id)
                   ) || null
                 }
-                onChange={(event, newValue) =>
+                onChange={(_event, newValue) =>
                   setSelectedFilters((prevFilters) => ({
                     ...prevFilters,
                     branch: newValue ? [newValue.branch_id] : [],

@@ -6,21 +6,23 @@ import ServiceWiseTriggerVolume from "./ServiceWiseTriggerVolume/ServiceWiseTrig
 import './RemainderDashboard.scss';
 import ActionRateOverTime from "./ActionRateOverTime/ActionRateOverTime";
 import ReminderFatigueCard from "./ReminderFatigueCard/ReminderFatigueCard";
-
-const RemainderDashboard: React.FC = () => {
+interface RemainderDashboardProps{
+  branchId:Number
+}
+const RemainderDashboard: React.FC<RemainderDashboardProps> = ({branchId}) => {
   return (
     <Box className="remainder-dashboard-wrapper">
  
       <Box className="remainder-dashboard-row top-row">
-        <ReminderAnalytics />
-        <ReminderTypeSplit />
-        <ServiceWiseTriggerVolume />
+        <ReminderAnalytics branchId={branchId}/>
+        <ReminderTypeSplit branchId={branchId}/>
+        <ServiceWiseTriggerVolume branchId={branchId}/>
       </Box>
 
 
       <Box className="remainder-dashboard-row bottom-row">
-        <ActionRateOverTime />
-        <ReminderFatigueCard />
+        <ActionRateOverTime branchId={branchId}/>
+        <ReminderFatigueCard branchId={branchId}/>
       </Box>
     </Box>
   );

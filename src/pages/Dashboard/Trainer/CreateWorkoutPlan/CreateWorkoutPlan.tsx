@@ -366,7 +366,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                 ...updatedErrors.milestones?.[milestoneId]?.workoutDays,
                 [dayId]: {
                   ...updatedErrors.milestones?.[milestoneId]?.workoutDays?.[
-                    dayId
+                  dayId
                   ],
                   [field as keyof WorkoutDayErrors[number]]: message,
                 },
@@ -386,7 +386,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
               ...updatedErrors.milestones?.[milestoneId]?.workoutDays,
               [dayId]: {
                 ...updatedErrors.milestones?.[milestoneId]?.workoutDays?.[
-                  dayId
+                dayId
                 ],
                 workouts: {
                   ...updatedErrors.milestones?.[milestoneId]?.workoutDays?.[
@@ -428,7 +428,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
       if (dayId === undefined) {
         if (
           updatedErrors.milestones?.[milestoneId]?.[
-            field as keyof MilestoneErrors[number]
+          field as keyof MilestoneErrors[number]
           ]
         ) {
           delete updatedErrors.milestones[milestoneId][
@@ -438,7 +438,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
       } else if (workoutId === undefined) {
         if (
           updatedErrors.milestones?.[milestoneId]?.workoutDays?.[dayId]?.[
-            field as keyof WorkoutDayErrors[number]
+          field as keyof WorkoutDayErrors[number]
           ]
         ) {
           delete updatedErrors.milestones[milestoneId].workoutDays[dayId][
@@ -449,7 +449,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         if (
           updatedErrors.milestones?.[milestoneId]?.workoutDays?.[dayId]
             ?.workouts?.[workoutId]?.[
-            field as keyof WorkoutDetailErrors[number]
+          field as keyof WorkoutDetailErrors[number]
           ]
         ) {
           delete updatedErrors.milestones[milestoneId].workoutDays[dayId]
@@ -458,7 +458,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           if (
             Object.keys(
               updatedErrors.milestones[milestoneId].workoutDays[dayId].workouts[
-                workoutId
+              workoutId
               ]
             ).length === 0
           ) {
@@ -532,31 +532,31 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           prevMilestones.map((milestone) =>
             milestone.id === milestoneId
               ? {
-                  ...milestone,
-                  workoutDays: milestone.workoutDays.map((day) =>
-                    day.id === dayId
-                      ? {
-                          ...day,
-                          workouts: day.workouts.some(
-                            (w) => w.id === item.workout.id
-                          )
-                            ? day.workouts
-                            : [
-                                ...day.workouts,
-                                {
-                                  id: item.workout.id,
-                                  name: item.workout.name,
-                                  reps: null,
-                                  sets: null,
-                                  weight: null,
-                                  workout: item.workout,
-                                  activeTab: item.activeTab,
-                                },
-                              ],
-                        }
-                      : day
-                  ),
-                }
+                ...milestone,
+                workoutDays: milestone.workoutDays.map((day) =>
+                  day.id === dayId
+                    ? {
+                      ...day,
+                      workouts: day.workouts.some(
+                        (w) => w.id === item.workout.id
+                      )
+                        ? day.workouts
+                        : [
+                          ...day.workouts,
+                          {
+                            id: item.workout.id,
+                            name: item.workout.name,
+                            reps: null,
+                            sets: null,
+                            weight: null,
+                            workout: item.workout,
+                            activeTab: item.activeTab,
+                          },
+                        ],
+                    }
+                    : day
+                ),
+              }
               : milestone
           )
         );
@@ -591,20 +591,20 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           prevMilestones.map((milestone) =>
             milestone.id === milestoneId
               ? {
-                  ...milestone,
-                  workoutDays: milestone.workoutDays.map((day) =>
-                    day.id === dayId
-                      ? {
-                          ...day,
-                          workouts: day.workouts.map((workout) =>
-                            workout.id === workoutId
-                              ? { ...workout, [field]: Number(value) }
-                              : workout
-                          ),
-                        }
-                      : day
-                  ),
-                }
+                ...milestone,
+                workoutDays: milestone.workoutDays.map((day) =>
+                  day.id === dayId
+                    ? {
+                      ...day,
+                      workouts: day.workouts.map((workout) =>
+                        workout.id === workoutId
+                          ? { ...workout, [field]: Number(value) }
+                          : workout
+                      ),
+                    }
+                    : day
+                ),
+              }
               : milestone
           )
         );
@@ -616,18 +616,18 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         prevMilestones.map((milestone) =>
           milestone.id === milestoneId
             ? {
-                ...milestone,
-                workoutDays: milestone.workoutDays.map((day) =>
-                  day.id === dayId
-                    ? {
-                        ...day,
-                        workouts: day.workouts.filter(
-                          (w) => w.id !== workoutId
-                        ),
-                      }
-                    : day
-                ),
-              }
+              ...milestone,
+              workoutDays: milestone.workoutDays.map((day) =>
+                day.id === dayId
+                  ? {
+                    ...day,
+                    workouts: day.workouts.filter(
+                      (w) => w.id !== workoutId
+                    ),
+                  }
+                  : day
+              ),
+            }
             : milestone
         )
       );
@@ -714,10 +714,10 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
 
         {errors?.milestones?.[milestoneId]?.workoutDays?.[dayId]
           ?.workoutDropBox && (
-          <Typography variant="body2" className="error-text" mt={1}>
-            {errors.milestones[milestoneId].workoutDays[dayId].workoutDropBox}
-          </Typography>
-        )}
+            <Typography variant="body2" className="error-text" mt={1}>
+              {errors.milestones[milestoneId].workoutDays[dayId].workoutDropBox}
+            </Typography>
+          )}
 
         {currentDay?.workouts.map((workout) => (
           <Accordion
@@ -1119,7 +1119,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
     setSelectedClientId(apiData.clientId);
     setGoal(
       clients.find((c) => c.id === apiData.clientId)?.longTermGoal ||
-        "Workout Plan"
+      "Workout Plan"
     );
     setWorkoutPlanName(apiData.workoutPlanName);
     setPlanDuration(apiData.workoutPlanDuration);
@@ -1224,7 +1224,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating workout",
+            "Unexpected error occurred while updating workout",
             "error"
           );
         }
@@ -1249,10 +1249,9 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
 
       <Box className="header">
         <Typography variant="h5" className="title">
-          {`${
-            categoryOptions.find((category) => category.id === activeTab)
+          {`${categoryOptions.find((category) => category.id === activeTab)
               ?.name || "Workout"
-          } Plan`}
+            } Plan`}
         </Typography>
 
         <Box
@@ -1508,16 +1507,16 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                                 prev.map((m) =>
                                   m.id === milestone.id
                                     ? {
-                                        ...m,
-                                        workoutDays: m.workoutDays.map((d) =>
-                                          d.id === day.id
-                                            ? {
-                                                ...d,
-                                                sessionStartTime: newValue,
-                                              }
-                                            : d
-                                        ),
-                                      }
+                                      ...m,
+                                      workoutDays: m.workoutDays.map((d) =>
+                                        d.id === day.id
+                                          ? {
+                                            ...d,
+                                            sessionStartTime: newValue,
+                                          }
+                                          : d
+                                      ),
+                                    }
                                     : m
                                 )
                               );
@@ -1560,13 +1559,13 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                                 prev.map((m) =>
                                   m.id === milestone.id
                                     ? {
-                                        ...m,
-                                        workoutDays: m.workoutDays.map((d) =>
-                                          d.id === day.id
-                                            ? { ...d, sessionEndTime: newValue }
-                                            : d
-                                        ),
-                                      }
+                                      ...m,
+                                      workoutDays: m.workoutDays.map((d) =>
+                                        d.id === day.id
+                                          ? { ...d, sessionEndTime: newValue }
+                                          : d
+                                      ),
+                                    }
                                     : m
                                 )
                               );

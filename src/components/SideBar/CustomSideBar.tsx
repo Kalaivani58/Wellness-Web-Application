@@ -12,8 +12,6 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  TextField,
-  InputAdornment,
   Typography,
   Box,
 } from "@mui/material";
@@ -21,7 +19,6 @@ import {
   ExpandLess,
   ExpandMore,
   Logout,
-  Search,
   People,
   Payment,
   Message,
@@ -77,7 +74,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const [searchTerm, setSearchTerm] = useState("");
+ 
 
   const showAlert = (
     message: string,

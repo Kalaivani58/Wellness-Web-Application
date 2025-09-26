@@ -168,12 +168,6 @@ const ReEngagementItemsCard: React.FC = () => {
     }
   };
 
-  const calculateBarWidth = (attempts: number) => {
-    const maxAttempts = Math.max(
-      ...engagementData.channels.map((c) => c.attempts)
-    );
-    return (attempts / maxAttempts) * 100;
-  };
 
   const getDisplayedERR = () => {
     if (selectedChannel) {

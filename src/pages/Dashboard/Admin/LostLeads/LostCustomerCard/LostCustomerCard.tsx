@@ -162,7 +162,7 @@ const LostCustomerCard: React.FC<LostCustomerCardProps> = ({
     showAlert("Message functionality is not implemented yet", "info");
   };
 
-  const handleBarClick = (data: any, index: number) => {
+  const handleBarClick = (_data: any, index: number) => {
     const buckets = ["30", "60", "90", ">90"];
     const bucket = buckets[index];
     setSelectedTimeBucket(bucket === selectedTimeBucket ? null : bucket);

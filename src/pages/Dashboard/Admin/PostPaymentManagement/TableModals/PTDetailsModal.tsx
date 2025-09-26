@@ -88,7 +88,6 @@ const PTDetailsModal: React.FC<PTDetailsModalProps> = ({
   onClose,
   userId,
   customerDetails,
-  branchName,
 }) => {
   const [sessionSummary, setSessionSummary] =
     useState<PTSessionSummaryData | null>(null);

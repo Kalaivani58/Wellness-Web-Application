@@ -34,7 +34,9 @@ ChartJS.register(
   Legend,
   Filler
 );
-
+interface TaskTrendOverTimeProps {
+  branchId: number;
+}
 
 const formatDate = (date: Date): string => {
   const year = date.getFullYear();
@@ -43,7 +45,7 @@ const formatDate = (date: Date): string => {
   return `${year}/${month}/${day}`;
 };
 
-const TaskTrendOverTime: React.FC = () => {
+const TaskTrendOverTime: React.FC<TaskTrendOverTimeProps> = () => {
   const [feedback, setFeedback] = React.useState('Feedback');
   const [timeRange, setTimeRange] = React.useState('D');
 

@@ -133,10 +133,10 @@ const BookingClass: React.FC = () => {
 
       <Box className="booking-tab-content">
         {activeTab === "BookingDataStructure" && branchId !== null && (
-          <BookingDataStructure branchId={branchId} />
+          <BookingDataStructure  />
         )}
         {activeTab === "BookingDashboard" && branchId !== null && (
-          <BookingDashboard branchId={branchId} />
+          <BookingDashboard  />
         )}
       </Box>
     </Box>

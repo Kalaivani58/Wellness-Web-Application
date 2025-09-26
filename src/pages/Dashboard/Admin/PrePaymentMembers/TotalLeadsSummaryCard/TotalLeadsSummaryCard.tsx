@@ -82,7 +82,7 @@ const TotalLeadsSummaryCard: React.FC<TotalLeadsSummaryCardProps> = ({
   };
 
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {

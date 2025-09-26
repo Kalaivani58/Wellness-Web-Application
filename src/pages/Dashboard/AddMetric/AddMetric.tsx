@@ -106,7 +106,7 @@ const AddMetricPopup: React.FC<AddMetricPopupProps> = ({
 
         if (statusCode === 1000) {
           const metricFields = response?.data.metricFields || [];
-          const sortedMetricFields = metricFields.sort((a, b) =>
+          const sortedMetricFields = metricFields.sort((a: { name: string; }, b: { name: any; }) =>
             a.name.localeCompare(b.name)
           );
           setDropDownFeatures(sortedMetricFields);

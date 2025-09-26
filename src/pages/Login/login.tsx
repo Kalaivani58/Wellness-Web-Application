@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import CustomAlert from "../../components/Alert/CustomAlert";
-import { EMAIL_PATTERN } from "../../constants/RegexPattern";
+import { EMAIL_PATTERN } from "../../constants/regexPattern";
 import * as API from "../../constants/api";
 import { apiGet, apiPost } from "../../services/ApiServices";
 import "./Login.scss";

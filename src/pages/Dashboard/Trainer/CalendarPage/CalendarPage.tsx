@@ -8,6 +8,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2"; // Changed
 import { useUserContext } from "../../../../context/UserContext";
 import { parseTimeStamp } from "../../../../utils/TimeUtils";
 import { StaticDatePicker } from "@mui/x-date-pickers";
@@ -389,7 +390,7 @@ const CalendarPage: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Grid container spacing={5} className="schedule-container">
-        <Grid size={{ xs: 3 }}>
+        <Grid xs={3}>
           <Typography className="user-name">
             <span style={{ fontSize: "25px" }}>👋</span> Hi! {username}
           </Typography>
@@ -397,8 +398,9 @@ const CalendarPage: React.FC = () => {
             <StaticDatePicker
               displayStaticWrapperAs="desktop"
               value={selectedDate}
-              onChange={handleDateChange}
-            />
+              onChange={handleDateChange} renderInput={function (): React.ReactElement {
+                throw new Error("Function not implemented.");
+              } }            />
           </Box>
 
           <Box className="filter-container">
@@ -445,7 +447,7 @@ const CalendarPage: React.FC = () => {
           </Box>
         </Grid>
 
-        <Grid size={{ xs: 9 }} className="calendar-container">
+        <Grid xs={9} className="calendar-container">
           <Box className="toggle-button-group">
             <ToggleButtonGroup
               value={view}

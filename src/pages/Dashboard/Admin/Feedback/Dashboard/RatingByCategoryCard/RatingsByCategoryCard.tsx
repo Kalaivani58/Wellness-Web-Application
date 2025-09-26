@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Box,
   Typography,
@@ -71,7 +71,7 @@ const RatingsByCategoryCard: React.FC<RatingsByCategoryCardProps> = ({
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+  const [serviceTypes] = useState<ServiceType[]>([]);
   const [selectedServiceId, setSelectedServiceId] = useState<number | "">("");
 
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);

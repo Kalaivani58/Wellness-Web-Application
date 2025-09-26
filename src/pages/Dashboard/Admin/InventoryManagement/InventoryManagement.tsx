@@ -96,7 +96,7 @@ const InventoryManagement: React.FC = () => {
           <Typography className="branch-label">Branches</Typography>
           <FormControl className="branch-selector">
             <Select
-              value={branchId}
+               value={String(branchId)}
               onChange={(event: SelectChangeEvent<string>) =>
                 setBranchId(Number(event.target.value))
               }

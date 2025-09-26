@@ -118,7 +118,7 @@ const MaintenanceCostsChart: React.FC<MaintenanceCostsChartProps> = ({
           );
         }
       })
-      .catch((err) => {
+      .catch((_err) => {
         setMaintenanceCostData([]);
         showAlert("Error fetching maintenance cost data", "error");
       });

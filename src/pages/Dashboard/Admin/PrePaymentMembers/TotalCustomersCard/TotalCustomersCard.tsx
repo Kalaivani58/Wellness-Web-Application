@@ -165,7 +165,7 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = ({
 
         if (statusCode === 1000 && stagesResponse?.data?.stages) {
           const stages: StageResponse[] = stagesResponse.data.stages.filter(
-            (stage) => stage.isActive
+            (stage: { isActive: any; }) => stage.isActive
           );
 
           apiPost(API.GET_LEADS, {
@@ -243,7 +243,7 @@ const TotalLostCustomersCard: React.FC<TotalLostCustomersCardProps> = ({
   };
 
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {

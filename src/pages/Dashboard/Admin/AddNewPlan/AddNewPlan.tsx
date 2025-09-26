@@ -270,12 +270,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
               }}
               error={Boolean(errors.planDuration)}
               helperText={errors.planDuration}
-              slotProps={{
-                input: {
-                  endAdornment: (
-                    <span style={{ marginRight: "0.25rem" }}>months</span>
-                  ),
-                },
+              InputProps={{
+                endAdornment: (
+                  <span style={{ marginRight: "0.25rem" }}>months</span>
+                ),
               }}
               required
             />
@@ -295,12 +293,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
               error={Boolean(errors.actualAmount)}
               helperText={errors.actualAmount}
               required
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <span style={{ marginRight: "0.25rem" }}>₹</span>
-                  ),
-                },
+              InputProps={{
+                startAdornment: (
+                  <span style={{ marginRight: "0.25rem" }}>₹</span>
+                ),
               }}
             />
 
@@ -321,12 +317,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                   error={Boolean(errors.standardDiscountPercentage)}
                   helperText={errors.standardDiscountPercentage}
                   required
-                  slotProps={{
-                    input: {
-                      endAdornment: (
-                        <span style={{ marginRight: "0.25rem" }}>%</span>
-                      ),
-                    },
+                  InputProps={{
+                    endAdornment: (
+                      <span style={{ marginRight: "0.25rem" }}>%</span>
+                    ),
                   }}
                 />
 
@@ -334,13 +328,11 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                   fullWidth
                   label="Standard Amount"
                   value={formValues.standardAmount}
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <span style={{ marginRight: "0.25rem" }}>₹</span>
-                      ),
-                      readOnly: true,
-                    },
+                  InputProps={{
+                    startAdornment: (
+                      <span style={{ marginRight: "0.25rem" }}>₹</span>
+                    ),
+                    readOnly: true,
                   }}
                 />
 
@@ -361,12 +353,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                     error={Boolean(errors.minDiscountPercent)}
                     helperText={errors.minDiscountPercent}
                     required
-                    slotProps={{
-                      input: {
-                        endAdornment: (
-                          <span style={{ marginRight: "0.25rem" }}>%</span>
-                        ),
-                      },
+                    InputProps={{
+                      endAdornment: (
+                        <span style={{ marginRight: "0.25rem" }}>%</span>
+                      ),
                     }}
                   />
                   <TextField
@@ -383,12 +373,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                     error={Boolean(errors.maxDiscountPercent)}
                     helperText={errors.maxDiscountPercent}
                     required
-                    slotProps={{
-                      input: {
-                        endAdornment: (
-                          <span style={{ marginRight: "0.25rem" }}>%</span>
-                        ),
-                      },
+                    InputProps={{
+                      endAdornment: (
+                        <span style={{ marginRight: "0.25rem" }}>%</span>
+                      ),
                     }}
                   />
                 </Box>
@@ -411,12 +399,10 @@ const AddNewPlan: React.FC<AddNewPlanProps> = ({
                   error={Boolean(errors.lostLeadsSpecialDiscount)}
                   helperText={errors.lostLeadsSpecialDiscount}
                   required
-                  slotProps={{
-                    input: {
-                      endAdornment: (
-                        <span style={{ marginRight: "0.25rem" }}>%</span>
-                      ),
-                    },
+                  InputProps={{
+                    endAdornment: (
+                      <span style={{ marginRight: "0.25rem" }}>%</span>
+                    ),
                   }}
                 />
               </>

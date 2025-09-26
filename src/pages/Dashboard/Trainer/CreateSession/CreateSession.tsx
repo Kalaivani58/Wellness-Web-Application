@@ -26,6 +26,7 @@ import {
   DialogActions,
   DialogContent,
 } from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2"; // Changed
 import "./CreateSession.scss";
 import { useUserContext } from "../../../../context/UserContext";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -642,17 +643,19 @@ const CreateSession: React.FC = () => {
                 }
               }}
               minDate={today}
-              slotProps={{
-                textField: {
-                  fullWidth: true,
-                  required: true,
-                  error: !!errors.sessionDate,
-                  helperText: errors.sessionDate,
-                  InputProps: {
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  fullWidth
+                  required
+                  error={!!errors.sessionDate}
+                  helperText={errors.sessionDate}
+                  InputProps={{
+                    ...params.InputProps,
                     inputComponent: CustomInputComponent,
-                  },
-                },
-              }}
+                  }}
+                />
+              )}
             />
           </LocalizationProvider>
 
@@ -679,11 +682,10 @@ const CreateSession: React.FC = () => {
                 <Grid container spacing={1}>
                   {availableTimes.map((item, index) => (
                     <Grid
-                      size={{ xs: 1.5 }}
+                      xs={1.5}
                       key={index}
-                      className={`slot-container ${
-                        selectedTime === item.interval ? "selected" : ""
-                      }`}
+                      className={`slot-container ${selectedTime === item.interval ? "selected" : ""
+                        }`}
                       onClick={() =>
                         handleSlotClick(item.interval, item.durationToEnd)
                       }
@@ -715,18 +717,17 @@ const CreateSession: React.FC = () => {
             <Grid container spacing={1}>
               {durations.map((duration, index) => (
                 <Grid
-                  size={{ xs: 3 }}
+                  xs={3}
                   key={index}
                   onClick={() => {
                     if (enabledDurations[index]) handleDurationClick(index);
                   }}
-                  className={`duration-container ${
-                    !enabledDurations[index]
+                  className={`duration-container ${!enabledDurations[index]
                       ? "disabled"
                       : selectedDuration === duration
-                      ? "selected"
-                      : ""
-                  }`}
+                        ? "selected"
+                        : ""
+                    }`}
                 >
                   {`${duration} mins`}
                 </Grid>
@@ -828,25 +829,29 @@ const CreateSession: React.FC = () => {
           </FormControl>
 
           {recurringPattern && recurringPattern !== "none" && (
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <DatePicker
-                label="Recurrence End Date"
-                value={recurrenceEndDate}
-                onChange={(newValue) => {
-                  handleRecurrenceEndDateChange(newValue);
-                }}
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    error: !!errors.recurrenceEndDate,
-                    helperText: errors.recurrenceEndDate,
-                    InputProps: {
-                      inputComponent: CustomInputComponent,
-                    },
-                  },
-                }}
-              />
-            </LocalizationProvider>
+         
+
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DatePicker
+              label="Recurrence End Date"
+              value={recurrenceEndDate}
+              onChange={(newValue) => {
+                handleRecurrenceEndDateChange(newValue);
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  fullWidth
+                  error={!!errors.recurrenceEndDate}
+                  helperText={errors.recurrenceEndDate}
+                  InputProps={{
+                    ...params.InputProps,
+                    inputComponent: CustomInputComponent,
+                  }}
+                />
+              )}
+            />
+          </LocalizationProvider>
           )}
         </form>
       </Box>

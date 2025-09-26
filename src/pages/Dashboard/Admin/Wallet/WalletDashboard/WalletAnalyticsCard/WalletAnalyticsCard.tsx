@@ -12,6 +12,10 @@ interface CircularProgressProps {
   strokeWidth?: number;
 }
 
+interface WalletAnalyticsCardProps{
+  branchId : Number
+}
+
 const CircularProgress: React.FC<CircularProgressProps> = ({
   percentage,
   size = 60,
@@ -48,7 +52,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({
   );
 };
 
-const WalletAnalyticsCard: React.FC = () => {
+const WalletAnalyticsCard: React.FC<WalletAnalyticsCardProps> = () => {
   const totalPointsIssued = 12500;
   const totalPointsRedeemed = 8300;
   const pointsInCirculation = totalPointsIssued - totalPointsRedeemed;

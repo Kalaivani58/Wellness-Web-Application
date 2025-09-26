@@ -14,6 +14,10 @@ import './TriggersChart.scss';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import trophy from '../../../../../../assets/media/gif/trophy.gif';
 
+interface TriggersChartProps{
+  branchId : Number
+}
+
 const chartData = [
   { name: 'First Class', points: 3800 },
   { name: 'PT Renewal', points: 2600 },
@@ -24,7 +28,7 @@ const chartData = [
   { name: 'Anniversary', points: 1800 },
 ];
 
-const TriggersChart = () => {
+const TriggersChart:React.FC<TriggersChartProps> = () => {
   const dataPointWidth = 150;
   const calculatedChartWidth = dataPointWidth * chartData.length;
 

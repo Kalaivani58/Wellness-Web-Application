@@ -220,7 +220,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     }
   }, [refreshData]);
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {
@@ -228,7 +228,7 @@ const LostReasonCard: React.FC<LostReasonCardProps> = ({
     }
   };
 
-  const handleMenuOpen = (event: React.MouseEvent<HTMLButtonButton>): void => {
+const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>): void => {
     setAnchorEl(event.currentTarget);
   };
 

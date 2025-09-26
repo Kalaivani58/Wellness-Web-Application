@@ -15,6 +15,10 @@ import remainder from '../../../../../../assets/media/gif/remainder.gif';
 
 import './ReminderAnalytics.scss';
 
+interface ReminderAnalyticsProps{
+  branchId : Number
+}
+
 const analyticsData = [
   { icon: <SendOutlinedIcon />, label: 'Total Reminders Send', value: '500' },
   { icon: <PersonOutlineIcon />, label: 'Total Active', value: '200' },
@@ -22,7 +26,7 @@ const analyticsData = [
   { icon: <MarkEmailUnreadOutlinedIcon />, label: 'Total Unread', value: '50' },
 ];
 
-const ReminderAnalytics = () => {
+const ReminderAnalytics:React.FC<ReminderAnalyticsProps> = () => {
   return (
     <Card className="analytics-card-rem-ana">
       <CardContent>

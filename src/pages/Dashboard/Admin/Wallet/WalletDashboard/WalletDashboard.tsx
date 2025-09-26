@@ -7,19 +7,23 @@ import TriggersChart from './TriggersChart/TriggersChart';
 import UserRedemptionChart from './UserRedemptionChart/UserRedemptionChart';
 import './WalletDashboard.scss';
 
-const WalletDashboard: React.FC = () => {
+interface WalletDashboardProps{
+  branchId : Number
+}
+
+const WalletDashboard: React.FC<WalletDashboardProps> = ({branchId}) => {
   return (
     <Box className="wallet-dashboard-wrapper">
  
       <Box className="wallet-dashboard-row top-row">
-        <WalletAnalyticsCard />
-        <MonthlyActivityChart />
-        <RedemptionPreferenceChart />
+        <WalletAnalyticsCard branchId={branchId}/>
+        <MonthlyActivityChart branchId={branchId}/>
+        <RedemptionPreferenceChart branchId={branchId}/>
       </Box>
 
       <Box className="wallet-dashboard-row bottom-row">
-        <TriggersChart />
-        <UserRedemptionChart />
+        <TriggersChart branchId={branchId}/>
+        <UserRedemptionChart branchId={branchId}/>
       </Box>
       
     </Box>

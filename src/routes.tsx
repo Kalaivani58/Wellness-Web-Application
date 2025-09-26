@@ -1,8 +1,8 @@
 import { useLocation } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, useNavigate, Navigate, Outlet } from "react-router-dom";
 import Cookies from "js-cookie";
-import Login from "./pages/Login/Login";
+import Login from "./pages/Login/login";
 import TermsOfService from "./pages/TermsOfService/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
 import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard";

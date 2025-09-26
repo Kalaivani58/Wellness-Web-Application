@@ -146,7 +146,6 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const ticks = chartData.map((item) => item.day);
   const showAlert = (
     message: string,
     severity: "error" | "warning" | "info" | "success"
@@ -157,7 +156,7 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
   };
 
   const handleToggleChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newValue: string | null
   ): void => {
     if (newValue !== null) {
@@ -256,7 +255,7 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
         }
         setLoading(false);
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert(
           "Error occurred while fetching lost customer repeat rate data. Please try again.",
           "error"
@@ -533,7 +532,7 @@ const LostCustomerRepeatRateCard: React.FC<LostCustomerRepeatRateCardProps> = ({
                               ) {
                                 labelText = "Lost Again";
                               } else {
-                                labelText = entry.name || "";
+                               labelText = String(entry.name || "");
                               }
 
                               return (

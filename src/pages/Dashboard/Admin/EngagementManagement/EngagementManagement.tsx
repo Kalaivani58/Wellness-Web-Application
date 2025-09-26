@@ -135,10 +135,10 @@ const EngagementManagement: React.FC = () => {
 
       <Box className="engagement-tab-content">
         {activeTab === "EngagementDataStructure" && branchId !== null && (
-          <EngagementDataStructure branchId={branchId} />
+          <EngagementDataStructure  />
         )}
         {activeTab === "EngagementDashboard" && branchId !== null && (
-          <EngagementDashboard branchId={branchId} />
+          <EngagementDashboard  />
         )}
       </Box>
     </Box>

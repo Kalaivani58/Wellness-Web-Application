@@ -272,7 +272,7 @@ const WinBackRateCard: React.FC = () => {
     setSettingsAnchorEl(null);
   };
 
-  const handleBarClick = (data: any, index: number): void => {
+  const handleBarClick = (_data: any, index: number): void => {
     if (selectedBucketIndex === index) {
       setSelectedBucketIndex(null);
       setMetricsTitle("Key Metrics - Overall");
@@ -512,7 +512,7 @@ const WinBackRateCard: React.FC = () => {
                           barSize={32}
                           onClick={(data, index) => handleBarClick(data, index)}
                           cursor="pointer"
-                          shape={(props) => {
+                          shape={(props : any) => {
                             const { x, y, width, height, index } = props;
                             const isSelected =
                               selectedBucketIndex === null ||

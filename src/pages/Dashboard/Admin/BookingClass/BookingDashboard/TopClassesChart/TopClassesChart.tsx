@@ -1,4 +1,3 @@
-import React from 'react';
 import { Card, CardHeader, Box, Typography, CardContent } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine, Tooltip } from 'recharts';
@@ -44,7 +43,7 @@ const LollipopBar = (props: any) => {
   );
 };
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip:React.FC = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <Box className="top-classes-custom-tooltip">
@@ -57,7 +56,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 
-const TopClassesChart = () => {
+const TopClassesChart:React.FC = () => {
   const xAxisDomain = [0, 5000];
   const xAxisTicks = [0, 1000, 2000, 3000, 4000, 5000];
   const yAxisWidth = 100;

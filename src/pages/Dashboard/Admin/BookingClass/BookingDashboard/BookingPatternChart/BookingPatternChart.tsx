@@ -18,13 +18,13 @@ const chartData = [
   { name: 'Kickboxing', bookings: 49 },
 ];
 
-const BookingPatternIcon = () => (
+const BookingPatternIcon:React.FC= () => (
   <Box className="icon-pattern-action-pattern">
     <img src={pattern} alt="pattern icon" className="gif-pattern-action-pattern" />
   </Box>
 );
 
-const DashedBar = (props: any) => {
+const DashedBar:React.FC = (props: any) => {
   const { fill, x, y, width, height } = props;
   if (height <= 0) return null;
   const dashHeight = 4;
@@ -41,7 +41,7 @@ const DashedBar = (props: any) => {
   return <g>{dashes}</g>;
 };
 
-const CustomYAxisTick = (props: any) => {
+const CustomYAxisTick:React.FC = (props: any) => {
   const { x, y, payload } = props;
   return (
     <g transform={`translate(${x},${y})`}>
@@ -50,7 +50,7 @@ const CustomYAxisTick = (props: any) => {
   );
 };
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip:React.FC = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <Box className="booking-custom-tooltip-pattern">
@@ -62,7 +62,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-const BookingPatternChart = () => {
+const BookingPatternChart:React.FC = () => {
   const barColor = '#3B82F6';
   const chartHeight = 290;
   const scrollableChartWidth = 1000;

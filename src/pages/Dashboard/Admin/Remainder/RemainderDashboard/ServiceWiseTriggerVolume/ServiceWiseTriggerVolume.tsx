@@ -15,6 +15,9 @@ import Typography from '@mui/material/Typography';
 import serviceTools from '../../../../../../assets/media/gif/service-tools.gif';
 import './ServiceWiseTriggerVolume.scss';
 
+interface ServiceWiseTriggerVolumeProps{
+  branchId : Number
+}
 const chartData = [
   { name: 'Campaign', volume: 18 },
   { name: 'PT Session', volume: 8.5 },
@@ -40,7 +43,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     return null;
 };
 
-const ServiceWiseTriggerVolume: React.FC = () => {
+const ServiceWiseTriggerVolume: React.FC<ServiceWiseTriggerVolumeProps> = () => {
     const yAxisDomain = [0, 25];
     const yAxisTicks = [0, 5, 10, 15,20,25];
 

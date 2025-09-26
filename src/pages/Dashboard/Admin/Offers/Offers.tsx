@@ -93,7 +93,7 @@ const Offer: React.FC = () => {
     }
   }, [location.pathname, navigate]);
 
-  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
     let subPath = "";
     if (newValue === 0) subPath = "offers-management";

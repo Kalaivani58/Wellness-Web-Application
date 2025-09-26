@@ -1,9 +1,13 @@
 import React from "react";
 import RemainderComponent from "./RemainderComponent/RemainderComponent";
 
-const RemainderDataStructure: React.FC = () => {
+interface RemainderDataStructureProps {
+  branchId: number;
+}
+
+const RemainderDataStructure: React.FC<RemainderDataStructureProps> = ({branchId}) => {
   return (
-    <RemainderComponent />
+    <RemainderComponent branchId={branchId} />
   )
 };
 

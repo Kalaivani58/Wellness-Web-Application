@@ -159,7 +159,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({
           setEngagementData(getInitialData());
         }
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert("An error occurred while fetching engagement data.", "error");
         setEngagementData(getInitialData());
       })
@@ -179,7 +179,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({
     }
   }, [refreshData, setRefreshData, fetchEngagementData]);
 
-  const handleSegmentClick = (data: any, index: number) => {
+  const handleSegmentClick = (_data: any, index: number) => {
     if (event) {
       event.stopPropagation();
     }
@@ -223,7 +223,6 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({
     const responsiveContainerMinWidth = needsScroll
       ? participationData.length * MIN_PX_PER_ITEM_SLOT
       : undefined;
-    const Y_AXIS_WIDTH = 75;
     const X_AXIS_CONFIG_HEIGHT = 90;
     const CHART_TOP_MARGIN_FOR_X_AXIS = 10;
     const Y_AXIS_CHART_TOP_OFFSET = X_AXIS_CONFIG_HEIGHT;
@@ -512,7 +511,7 @@ const EngagementMetricsCard: React.FC<EngagementMetricsCardProps> = ({
   };
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = () => {
       if (showDemographics) {
         setShowDemographics(false);
         setSelectedSegmentIndex(null);

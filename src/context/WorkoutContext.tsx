@@ -1,3 +1,4 @@
+import { ResponsiveStyleValue, SystemStyleObject, Theme } from "@mui/system";
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
 interface Subcategory {
@@ -8,7 +9,9 @@ interface Subcategory {
 interface WorkoutContextProps {
   subcategories: Subcategory[];
   setSubcategories: (subcategories: Subcategory[]) => void;
-  levelOptions: { id: number; name: string }[];
+  levelOptions: {
+    color: SystemStyleObject<Theme> | CssVariableType | ((theme: Theme) => string | number | SystemStyleObject<Theme>) | ResponsiveStyleValue<readonly string[] | BackgroundColor | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | BackgroundColor | undefined>); id: number; name: string 
+}[];
   categoryOptions: { id: number; name: string }[];
   workoutType: { id: number; type: string }[];
 }

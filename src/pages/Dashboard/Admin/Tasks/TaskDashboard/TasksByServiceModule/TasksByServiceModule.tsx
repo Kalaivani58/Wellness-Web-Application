@@ -13,6 +13,10 @@ import './TasksByServiceModule.scss';
 import clipboardgear from '../../../../../../assets/media/gif/clipboard-gear.gif';
 
 
+interface TasksByServiceModuleProps {
+  branchId: number;
+}
+
 const serviceData = [
   { name: 'Membership', value: 85, color: '#34c759' },
   { name: 'PT Session', value: 70, color: '#00a9e0' },
@@ -26,7 +30,7 @@ const inventoryData = [
   { name: 'Promotional Inventory', value: 50, color: '#00a9e0' },
 ];
 
-const TasksByServiceModule: React.FC = () => {
+const TasksByServiceModule: React.FC<TasksByServiceModuleProps> = () => {
   const [serviceType, setServiceType] = React.useState('Feedback');
   const [displayType, setDisplayType] = React.useState<'number' | 'percent'>('number');
 

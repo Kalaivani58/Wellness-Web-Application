@@ -202,7 +202,7 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
   };
 
   const handleWeekChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newWeek: string | null
   ) => {
     if (newWeek !== null && availableWeeks.includes(newWeek)) {
@@ -523,7 +523,7 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
     "error" | "warning" | "info" | "success"
   >("error");
   const [isDetailModalOpen, setIsDetailModalOpen] = useState<boolean>(false);
-  const [monthlyData, setMonthlyData] = useState<any>(null);
+  const [, setMonthlyData] = useState<any>(null);
   const [attendanceData, setAttendanceData] = useState<AttendanceData | null>(
     null
   );

@@ -235,21 +235,19 @@ const AddNewFunnelStage: React.FC<AddNewFunnelStageProps> = ({
               autoComplete="off"
               error={!!errors.checklist}
               helperText={errors.checklist}
-              slotProps={{
-                input: {
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        onClick={handleAddChecklist}
-                        sx={{
-                          color: "#2ead84",
-                        }}
-                      >
-                        <Send />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                },
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      onClick={handleAddChecklist}
+                      sx={{
+                        color: "#2ead84",
+                      }}
+                    >
+                      <Send />
+                    </IconButton>
+                  </InputAdornment>
+                ),
               }}
             />
 
