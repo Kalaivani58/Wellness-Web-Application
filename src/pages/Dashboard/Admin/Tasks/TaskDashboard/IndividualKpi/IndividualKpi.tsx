@@ -1,9 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
+import { Card, CardContent, Typography, Box } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
 import './IndividualKpi.scss';
 import todo from "../../../../../../../src/assets/media/gif/to-do-list.gif"
+
+interface IndividualKpiProps {
+  branchId: number;
+}
 
 const kpiData = [
   { name: 'Kalaivani', value: 95, color: '#34c759', resolvedTasks: 18, avgTime: '2h', rating: 4.8 },
@@ -18,7 +22,7 @@ const kpiData = [
   { name: 'Jane Smith', value: 50, color: '#ff9500', resolvedTasks: 8, avgTime: '4h', rating: 3.5 },
 ];
 
-const IndividualKpi: React.FC = () => {
+const IndividualKpi:React.FC<IndividualKpiProps> = () => {
   const [selectedKpi, setSelectedKpi] = useState<typeof kpiData[0] | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 

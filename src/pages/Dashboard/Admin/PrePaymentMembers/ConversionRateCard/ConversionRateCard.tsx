@@ -14,7 +14,6 @@ import {
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import MessageIcon from "@mui/icons-material/Message";
 import filterIcon from "../../../../../assets/media/gif/conversion_rate_icon.gif";
-import FilterListIcon from "@mui/icons-material/FilterList";
 import CountUp from "react-countup";
 import {
   Line,
@@ -30,7 +29,6 @@ import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./ConversionRateCard.scss";
-import { Bold } from "lucide-react";
 
 interface ChartDataItem {
   day: string;
@@ -173,7 +171,11 @@ const ConversionRateCard: React.FC = () => {
           <Box className="card-header">
             <Box className="card-title">
               <Box className="icon-container">
-                <img src={filterIcon} alt="Filter Icon" className="filter-icon" />
+                <img
+                  src={filterIcon}
+                  alt="Filter Icon"
+                  className="filter-icon"
+                />
               </Box>
               <Typography variant="subtitle1" className="title-text">
                 Conversion Rate Per Month
@@ -277,7 +279,7 @@ const ConversionRateCard: React.FC = () => {
                     showPercentage ? `${value}%` : value.toLocaleString(),
                     showPercentage ? "Achieved %" : "Achieved",
                   ]}
-                  labelFormatter={(label: string) => `Day ${label}` }
+                  labelFormatter={(label: string) => `Day ${label}`}
                   contentStyle={{
                     backgroundColor: "rgba(255, 255, 255, 0.8)",
                     border: "none",

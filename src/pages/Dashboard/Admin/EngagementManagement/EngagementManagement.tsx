@@ -16,14 +16,15 @@ import "./EngagementManagement.scss";
 import EngagementDashboard from "./EngagementDashboard/EngagementDashboard";
 import EngagementDataStructure from "./EngagementDataStructure/EngagementDataStructure";
 
-
 interface Branch {
   branch_id: number;
   name: string;
 }
 
 const EngagementManagement: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"EngagementDataStructure" | "EngagementDashboard">("EngagementDataStructure");
+  const [activeTab, setActiveTab] = useState<
+    "EngagementDataStructure" | "EngagementDashboard"
+  >("EngagementDataStructure");
   const [branches, setBranches] = useState<Branch[]>([]);
   const [branchId, setBranchId] = useState<number | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -43,7 +44,7 @@ const EngagementManagement: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -84,7 +85,9 @@ const EngagementManagement: React.FC = () => {
       />
       <Box className="engagement-header">
         <Box className="engagement-header-left">
-          <Typography className="engagement-title">Engagement Management</Typography>
+          <Typography className="engagement-title">
+            Engagement Management
+          </Typography>
           <Typography variant="subtitle2" className="current-date">
             {today}
           </Typography>
@@ -113,10 +116,12 @@ const EngagementManagement: React.FC = () => {
 
       <Box className="engagement-tab-navigation">
         <button
-          className={`engagement-tab ${activeTab === "EngagementDataStructure" ? "active-tab" : ""}`}
+          className={`engagement-tab ${
+            activeTab === "EngagementDataStructure" ? "active-tab" : ""
+          }`}
           onClick={() => setActiveTab("EngagementDataStructure")}
         >
-         Data Structure
+          Data Structure
         </button>
         <button
           className={`engagement-tab ${
@@ -129,8 +134,12 @@ const EngagementManagement: React.FC = () => {
       </Box>
 
       <Box className="engagement-tab-content">
-        {activeTab === "EngagementDataStructure" && branchId !== null && <EngagementDataStructure branchId={branchId} />}
-        {activeTab === "EngagementDashboard" && branchId !== null && <EngagementDashboard branchId={branchId} />}
+        {activeTab === "EngagementDataStructure" && branchId !== null && (
+          <EngagementDataStructure  />
+        )}
+        {activeTab === "EngagementDashboard" && branchId !== null && (
+          <EngagementDashboard  />
+        )}
       </Box>
     </Box>
   );

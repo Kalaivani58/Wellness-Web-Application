@@ -9,19 +9,19 @@ import {
   Button,
   Divider,
 } from "@mui/material";
-import CloseIcon from '@mui/icons-material/Close';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import Tooltip from '@mui/material/Tooltip';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import InputAdornment from '@mui/material/InputAdornment';
-import OutlinedInput from '@mui/material/OutlinedInput';
+import CloseIcon from "@mui/icons-material/Close";
+import Select, { SelectChangeEvent } from "@mui/material/Select";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import Tooltip from "@mui/material/Tooltip";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import InputAdornment from "@mui/material/InputAdornment";
+import OutlinedInput from "@mui/material/OutlinedInput";
 import { Message as MessageIcon } from "@mui/icons-material";
-import AttendanceOverviewIcon from "../../../../../assets/media/gif/attendance_overview_icon.gif"
+import AttendanceOverviewIcon from "../../../../../assets/media/gif/attendance_overview_icon.gif";
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
@@ -29,7 +29,7 @@ import "./GymFootfallCard.scss";
 import { MenuItem, ToggleButton, ToggleButtonGroup } from "@mui/material";
 
 interface DayAttendance {
-  intensity: 'high' | 'medium' | 'low' | 'none';
+  intensity: "high" | "medium" | "low" | "none";
   checkIns: number;
 }
 
@@ -58,8 +58,18 @@ interface AttendanceData {
 }
 
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const formatNumberIndianStyle = (num: number | undefined): string => {
@@ -67,7 +77,7 @@ const formatNumberIndianStyle = (num: number | undefined): string => {
     return "0";
   }
   const numStr = String(num);
-  const [integerPart, decimalPart] = numStr.split('.');
+  const [integerPart, decimalPart] = numStr.split(".");
 
   if (integerPart.length <= 3) {
     return numStr;
@@ -76,7 +86,10 @@ const formatNumberIndianStyle = (num: number | undefined): string => {
   const lastThree = integerPart.substring(integerPart.length - 3);
   const otherNumbers = integerPart.substring(0, integerPart.length - 3);
 
-  const formattedOtherNumbers = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+  const formattedOtherNumbers = otherNumbers.replace(
+    /\B(?=(\d{2})+(?!\d))/g,
+    ","
+  );
 
   let result = formattedOtherNumbers + "," + lastThree;
   if (decimalPart) {
@@ -103,22 +116,38 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
   const currentGlobalMonthName = MONTHS[currentGlobalDate.getMonth()];
   const currentGlobalYear = currentGlobalDate.getFullYear();
   const currentGlobalCalendarWeek = getCalendarWeekOfMonth(currentGlobalDate);
-  const [selectedMonth, setSelectedMonth] = useState<string>(currentGlobalMonthName);
-  const [selectedWeek, setSelectedWeek] = useState<string>(`${currentGlobalCalendarWeek}W`);
+  const [selectedMonth, setSelectedMonth] = useState<string>(
+    currentGlobalMonthName
+  );
+  const [selectedWeek, setSelectedWeek] = useState<string>(
+    `${currentGlobalCalendarWeek}W`
+  );
   const yearForCalculations = currentGlobalYear;
   const getWeeksInMonth = (monthName: string, year: number): string[] => {
     const monthIndex = MONTHS.indexOf(monthName);
     const firstDayOfMonth = new Date(year, monthIndex, 1);
     const lastDayOfMonth = new Date(year, monthIndex + 1, 0);
     const calendarGridStartDate = new Date(firstDayOfMonth);
-    calendarGridStartDate.setDate(calendarGridStartDate.getDate() - firstDayOfMonth.getDay());
+    calendarGridStartDate.setDate(
+      calendarGridStartDate.getDate() - firstDayOfMonth.getDay()
+    );
     const calendarGridEndDate = new Date(lastDayOfMonth);
-    calendarGridEndDate.setDate(calendarGridEndDate.getDate() + (6 - lastDayOfMonth.getDay()));
-    const startUtc = Date.UTC(calendarGridStartDate.getFullYear(), calendarGridStartDate.getMonth(), calendarGridStartDate.getDate());
-    const endUtc = Date.UTC(calendarGridEndDate.getFullYear(), calendarGridEndDate.getMonth(), calendarGridEndDate.getDate());
+    calendarGridEndDate.setDate(
+      calendarGridEndDate.getDate() + (6 - lastDayOfMonth.getDay())
+    );
+    const startUtc = Date.UTC(
+      calendarGridStartDate.getFullYear(),
+      calendarGridStartDate.getMonth(),
+      calendarGridStartDate.getDate()
+    );
+    const endUtc = Date.UTC(
+      calendarGridEndDate.getFullYear(),
+      calendarGridEndDate.getMonth(),
+      calendarGridEndDate.getDate()
+    );
 
     const millisecondsPerDay = 24 * 60 * 60 * 1000;
-    const numberOfDaysInGrid = ((endUtc - startUtc) / millisecondsPerDay) + 1;
+    const numberOfDaysInGrid = (endUtc - startUtc) / millisecondsPerDay + 1;
     const numberOfWeekRows = Math.round(numberOfDaysInGrid / 7);
 
     const weeksArray: string[] = [];
@@ -131,22 +160,30 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
   const availableWeeks = getWeeksInMonth(selectedMonth, yearForCalculations);
   const getSpecificDate = (dayName: string): string => {
     const monthIndex = MONTHS.indexOf(selectedMonth);
-    const weekNumber = parseInt(selectedWeek.replace('W', ''));
-    const firstDayOfSelectedMonth = new Date(yearForCalculations, monthIndex, 1);
+    const weekNumber = parseInt(selectedWeek.replace("W", ""));
+    const firstDayOfSelectedMonth = new Date(
+      yearForCalculations,
+      monthIndex,
+      1
+    );
     const dayOfWeekOfFirst = firstDayOfSelectedMonth.getDay();
     const sundayOfFirstCalendarWeek = new Date(firstDayOfSelectedMonth);
-    sundayOfFirstCalendarWeek.setDate(firstDayOfSelectedMonth.getDate() - dayOfWeekOfFirst);
+    sundayOfFirstCalendarWeek.setDate(
+      firstDayOfSelectedMonth.getDate() - dayOfWeekOfFirst
+    );
     const targetSunday = new Date(sundayOfFirstCalendarWeek);
-    targetSunday.setDate(sundayOfFirstCalendarWeek.getDate() + (weekNumber - 1) * 7);
+    targetSunday.setDate(
+      sundayOfFirstCalendarWeek.getDate() + (weekNumber - 1) * 7
+    );
     const dayIndex = days.indexOf(dayName);
 
     const finalDate = new Date(targetSunday);
     finalDate.setDate(targetSunday.getDate() + dayIndex);
 
-    return finalDate.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
+    return finalDate.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
   const handleMonthChange = (event: SelectChangeEvent<string>) => {
@@ -154,7 +191,10 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
     setSelectedMonth(newMonth);
 
     const today = new Date();
-    if (MONTHS.indexOf(newMonth) === today.getMonth() && yearForCalculations === today.getFullYear()) {
+    if (
+      MONTHS.indexOf(newMonth) === today.getMonth() &&
+      yearForCalculations === today.getFullYear()
+    ) {
       setSelectedWeek(`${getCalendarWeekOfMonth(today)}W`);
     } else {
       setSelectedWeek("1W");
@@ -162,7 +202,7 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
   };
 
   const handleWeekChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newWeek: string | null
   ) => {
     if (newWeek !== null && availableWeeks.includes(newWeek)) {
@@ -181,7 +221,13 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
   }, [availableWeeks, selectedWeek]);
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth className="attendance-detail-modal">
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="lg"
+      fullWidth
+      className="attendance-detail-modal"
+    >
       <DialogTitle className="attendance-detail-modal-title">
         <Typography variant="subtitle1" className="modal-title-text">
           Gym Footfall
@@ -207,7 +253,10 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
               ))}
             </Select>
           </FormControl>
-          <IconButton onClick={onClose} className="attendance-detail-modal-close-button">
+          <IconButton
+            onClick={onClose}
+            className="attendance-detail-modal-close-button"
+          >
             <CloseIcon />
           </IconButton>
         </Box>
@@ -232,24 +281,38 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
 
                       let tooltipTitle;
 
-                      const isAdjacentMonth = cellYear < yearForCalculations ||
-                        (cellYear === yearForCalculations && cellMonthIndex < selectedMonthIndex) ||
+                      const isAdjacentMonth =
+                        cellYear < yearForCalculations ||
+                        (cellYear === yearForCalculations &&
+                          cellMonthIndex < selectedMonthIndex) ||
                         cellYear > yearForCalculations ||
-                        (cellYear === yearForCalculations && cellMonthIndex > selectedMonthIndex);
+                        (cellYear === yearForCalculations &&
+                          cellMonthIndex > selectedMonthIndex);
 
                       if (isAdjacentMonth) {
-                        if (cellYear < yearForCalculations || (cellYear === yearForCalculations && cellMonthIndex < selectedMonthIndex)) {
+                        if (
+                          cellYear < yearForCalculations ||
+                          (cellYear === yearForCalculations &&
+                            cellMonthIndex < selectedMonthIndex)
+                        ) {
                           tooltipTitle = <div>Previous Month</div>;
-                        } else if (cellYear > yearForCalculations || (cellYear === yearForCalculations && cellMonthIndex > selectedMonthIndex)) {
+                        } else if (
+                          cellYear > yearForCalculations ||
+                          (cellYear === yearForCalculations &&
+                            cellMonthIndex > selectedMonthIndex)
+                        ) {
                           tooltipTitle = <div>Next Month</div>;
                         }
                       } else {
-                        const dayData = attendanceData.timeline[timeSlot]?.[day];
+                        const dayData =
+                          attendanceData.timeline[timeSlot]?.[day];
 
                         const checkIns = dayData?.checkIns || 0;
                         const currentDate = new Date();
-                        const timeSlotHourInner = parseInt(timeSlot.split('-')[0]);
-                        const isAMInner = timeSlot.includes('AM');
+                        const timeSlotHourInner = parseInt(
+                          timeSlot.split("-")[0]
+                        );
+                        const isAMInner = timeSlot.includes("AM");
                         let cellHourInner = timeSlotHourInner;
                         if (!isAMInner && timeSlotHourInner !== 12) {
                           cellHourInner += 12;
@@ -267,7 +330,9 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
                         } else {
                           tooltipTitle = (
                             <div>
-                              <div>{day} {timeSlot}</div>
+                              <div>
+                                {day} {timeSlot}
+                              </div>
                               <div>{specificDateStr}</div>
                               <div>Check-ins: {checkIns}</div>
                             </div>
@@ -275,31 +340,48 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
                         }
                       }
 
-                      const isTBD = tooltipTitle && typeof tooltipTitle === 'object' && 'props' in tooltipTitle && tooltipTitle.props.children === 'TBD';
+                      const isTBD =
+                        tooltipTitle &&
+                        typeof tooltipTitle === "object" &&
+                        "props" in tooltipTitle &&
+                        tooltipTitle.props.children === "TBD";
 
-
-                      const dayDataForStyling = attendanceData.timeline[timeSlot]?.[day];
-                      let intensityForStyling = dayDataForStyling?.intensity || 'none';
+                      const dayDataForStyling =
+                        attendanceData.timeline[timeSlot]?.[day];
+                      let intensityForStyling =
+                        dayDataForStyling?.intensity || "none";
 
                       if (isTBD) {
-                        intensityForStyling = 'none';
+                        intensityForStyling = "none";
                       }
 
-                      let cellClasses = `intensity-cell ${getIntensityClass(intensityForStyling)}${isAdjacentMonth ? ' adjacent-month-cell' : ''}`;
+                      let cellClasses = `intensity-cell ${getIntensityClass(
+                        intensityForStyling
+                      )}${isAdjacentMonth ? " adjacent-month-cell" : ""}`;
 
-
-                      const isPreviousMonth = tooltipTitle && typeof tooltipTitle === 'object' && 'props' in tooltipTitle && tooltipTitle.props.children === 'Previous Month';
-                      const isNextMonth = tooltipTitle && typeof tooltipTitle === 'object' && 'props' in tooltipTitle && tooltipTitle.props.children === 'Next Month';
+                      const isPreviousMonth =
+                        tooltipTitle &&
+                        typeof tooltipTitle === "object" &&
+                        "props" in tooltipTitle &&
+                        tooltipTitle.props.children === "Previous Month";
+                      const isNextMonth =
+                        tooltipTitle &&
+                        typeof tooltipTitle === "object" &&
+                        "props" in tooltipTitle &&
+                        tooltipTitle.props.children === "Next Month";
 
                       if (isTBD || isPreviousMonth || isNextMonth) {
-                        cellClasses += ' blur-cell';
+                        cellClasses += " blur-cell";
                       }
 
                       return (
-                        <Tooltip key={`${timeSlot}-${day}`} title={tooltipTitle} placement="top" arrow>
-                          <Box
-                            className={cellClasses}
-                          />
+                        <Tooltip
+                          key={`${timeSlot}-${day}`}
+                          title={tooltipTitle}
+                          placement="top"
+                          arrow
+                        >
+                          <Box className={cellClasses} />
                         </Tooltip>
                       );
                     })}
@@ -324,23 +406,35 @@ const AttendanceDetailModal: React.FC<AttendanceDetailModalProps> = ({
               aria-label="week selection"
               className="attendance-detail-modal-week-selector"
             >
-              {availableWeeks.map(week => (
+              {availableWeeks.map((week) => (
                 <ToggleButton key={week} value={week} aria-label={week}>
                   {week}
                 </ToggleButton>
               ))}
             </ToggleButtonGroup>
             <Box className="summary-item">
-              <Typography variant="body2" className="summary-label">Total Check-ins</Typography>
-              <Typography variant="h5" className="summary-value">{formatNumberIndianStyle(attendanceData.totalCheckIns)}</Typography>
+              <Typography variant="body2" className="summary-label">
+                Total Check-ins
+              </Typography>
+              <Typography variant="h5" className="summary-value">
+                {formatNumberIndianStyle(attendanceData.totalCheckIns)}
+              </Typography>
             </Box>
             <Box className="summary-item">
-              <Typography variant="body2" className="summary-label">Most Active Day</Typography>
-              <Typography variant="h6" className="summary-value">{attendanceData.mostActiveDay || "N/A"}</Typography>
+              <Typography variant="body2" className="summary-label">
+                Most Active Day
+              </Typography>
+              <Typography variant="h6" className="summary-value">
+                {attendanceData.mostActiveDay || "N/A"}
+              </Typography>
             </Box>
             <Box className="summary-item">
-              <Typography variant="body2" className="summary-label">Peak Hour</Typography>
-              <Typography variant="h6" className="summary-value-peak-hour">{attendanceData.peakHour || "N/A"}</Typography>
+              <Typography variant="body2" className="summary-label">
+                Peak Hour
+              </Typography>
+              <Typography variant="h6" className="summary-value-peak-hour">
+                {attendanceData.peakHour || "N/A"}
+              </Typography>
             </Box>
           </Box>
         </Box>
@@ -354,38 +448,54 @@ interface AttendanceOverviewCardProps {
   onSettingsClick?: () => void;
 }
 
-const transformApiDataToTimeline = (weekData: any, timeSlots: string[], days: string[]): AttendanceData => {
-  const timeline: AttendanceData['timeline'] = {};
+const transformApiDataToTimeline = (
+  weekData: any,
+  timeSlots: string[],
+  days: string[]
+): AttendanceData => {
+  const timeline: AttendanceData["timeline"] = {};
   const dayMap: { [key: string]: string } = {
-    "Sunday": "Sun", "Monday": "Mon", "Tuesday": "Tue", "Wednesday": "Wed",
-    "Thursday": "Thu", "Friday": "Fri", "Saturday": "Sat"
+    Sunday: "Sun",
+    Monday: "Mon",
+    Tuesday: "Tue",
+    Wednesday: "Wed",
+    Thursday: "Thu",
+    Friday: "Fri",
+    Saturday: "Sat",
   };
 
-  timeSlots.forEach(slot => {
+  timeSlots.forEach((slot) => {
     timeline[slot] = {};
-    days.forEach(day => {
-      timeline[slot][day] = { intensity: 'none', checkIns: 0 };
+    days.forEach((day) => {
+      timeline[slot][day] = { intensity: "none", checkIns: 0 };
     });
   });
 
   if (!weekData || !weekData.heatmap) {
-    return { overallAverage: 0, timeline, totalCheckIns: 0, mostActiveDay: 'N/A', peakHour: 'N/A' };
+    return {
+      overallAverage: 0,
+      timeline,
+      totalCheckIns: 0,
+      mostActiveDay: "N/A",
+      peakHour: "N/A",
+    };
   }
   for (const dayFullName in weekData.heatmap) {
     const dayAbbr = dayMap[dayFullName];
     if (dayAbbr) {
       for (const hourRange24 in weekData.heatmap[dayFullName]) {
-        const startHour24 = parseInt(hourRange24.split('-')[0], 10);
+        const startHour24 = parseInt(hourRange24.split("-")[0], 10);
         const h = startHour24 % 12 === 0 ? 12 : startHour24 % 12;
-        const ampm = startHour24 < 12 ? 'AM' : 'PM';
-        const nextHour = (startHour24 + 1) % 12 === 0 ? 12 : (startHour24 + 1) % 12;
+        const ampm = startHour24 < 12 ? "AM" : "PM";
+        const nextHour =
+          (startHour24 + 1) % 12 === 0 ? 12 : (startHour24 + 1) % 12;
         const timeSlot12h = `${h}-${nextHour} ${ampm}`;
 
         if (timeline[timeSlot12h]) {
           const checkIns = weekData.heatmap[dayFullName][hourRange24];
-          let intensity: 'high' | 'medium' | 'low' = 'low';
-          if (checkIns > 30) intensity = 'high';
-          else if (checkIns > 10) intensity = 'medium';
+          let intensity: "high" | "medium" | "low" = "low";
+          if (checkIns > 30) intensity = "high";
+          else if (checkIns > 10) intensity = "medium";
 
           timeline[timeSlot12h][dayAbbr] = { checkIns, intensity };
         }
@@ -413,11 +523,29 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
     "error" | "warning" | "info" | "success"
   >("error");
   const [isDetailModalOpen, setIsDetailModalOpen] = useState<boolean>(false);
-  const [monthlyData, setMonthlyData] = useState<any>(null);
-  const [attendanceData, setAttendanceData] = useState<AttendanceData | null>(null);
+  const [, setMonthlyData] = useState<any>(null);
+  const [attendanceData, setAttendanceData] = useState<AttendanceData | null>(
+    null
+  );
   const timeSlots = [
-    "5-6 AM", "6-7 AM", "7-8 AM", "8-9 AM", "9-10 AM", "10-11 AM",
-    "11-12 PM", "12-1 PM", "1-2 PM", "2-3 PM", "3-4 PM", "4-5 PM", "5-6 PM", "6-7 PM", "7-8 PM", "8-9 PM", "9-10 PM", "10-11 PM"
+    "5-6 AM",
+    "6-7 AM",
+    "7-8 AM",
+    "8-9 AM",
+    "9-10 AM",
+    "10-11 AM",
+    "11-12 PM",
+    "12-1 PM",
+    "1-2 PM",
+    "2-3 PM",
+    "3-4 PM",
+    "4-5 PM",
+    "5-6 PM",
+    "6-7 PM",
+    "7-8 PM",
+    "8-9 PM",
+    "9-10 PM",
+    "10-11 PM",
   ];
 
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -432,10 +560,14 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
 
   const getIntensityClass = (intensity: string): string => {
     switch (intensity) {
-      case 'high': return 'intensity-high';
-      case 'medium': return 'intensity-medium';
-      case 'low': return 'intensity-low';
-      default: return 'intensity-none';
+      case "high":
+        return "intensity-high";
+      case "medium":
+        return "intensity-medium";
+      case "low":
+        return "intensity-low";
+      default:
+        return "intensity-none";
     }
   };
   useEffect(() => {
@@ -446,20 +578,31 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
       }
       setLoading(true);
       const today = new Date();
-      const monthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+      const monthStr = `${today.getFullYear()}-${String(
+        today.getMonth() + 1
+      ).padStart(2, "0")}`;
 
-      apiGet(`${API.GYM_FOOTFALL_HEATMAP_API}?branchId=${branchId}&month=${monthStr}`)
-        .then(response => {
+      apiGet(
+        `${API.GYM_FOOTFALL_HEATMAP_API}?branchId=${branchId}&month=${monthStr}`
+      )
+        .then((response) => {
           if (response?.status?.code === 1000 && response.data) {
             setMonthlyData(response.data);
             const currentWeek = getCalendarWeekOfMonth(new Date());
             const weekKey = `week${currentWeek}`;
             if (response.data[weekKey]) {
-              const transformedData = transformApiDataToTimeline(response.data[weekKey], timeSlots, days);
+              const transformedData = transformApiDataToTimeline(
+                response.data[weekKey],
+                timeSlots,
+                days
+              );
               setAttendanceData(transformedData);
             }
           } else {
-            showAlert(response?.status?.message || "Failed to fetch data", "error");
+            showAlert(
+              response?.status?.message || "Failed to fetch data",
+              "error"
+            );
           }
         })
         .catch(() => {
@@ -537,29 +680,39 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
             <Box className="heatmap-container">
               <Box className="timeline-grid">
                 <Box className="timeline-rows">
-                  {attendanceData && timeSlots.map((timeSlot) => (
-                    <Box key={timeSlot} className="timeline-row">
-                      <Typography variant="caption" className="time-label">
-                        {timeSlot}
-                      </Typography>
-                      {days.map((day) => {
-                        const dayAttendanceObject = attendanceData.timeline[timeSlot]?.[day];
-                        const intensityValue = dayAttendanceObject ? dayAttendanceObject.intensity : 'none';
+                  {attendanceData &&
+                    timeSlots.map((timeSlot) => (
+                      <Box key={timeSlot} className="timeline-row">
+                        <Typography variant="caption" className="time-label">
+                          {timeSlot}
+                        </Typography>
+                        {days.map((day) => {
+                          const dayAttendanceObject =
+                            attendanceData.timeline[timeSlot]?.[day];
+                          const intensityValue = dayAttendanceObject
+                            ? dayAttendanceObject.intensity
+                            : "none";
 
-                        return (
-                          <Box
-                            key={`${timeSlot}-${day}`}
-                            className={`intensity-cell ${getIntensityClass(intensityValue)}`}
-                          />
-                        );
-                      })}
-                    </Box>
-                  ))}
+                          return (
+                            <Box
+                              key={`${timeSlot}-${day}`}
+                              className={`intensity-cell ${getIntensityClass(
+                                intensityValue
+                              )}`}
+                            />
+                          );
+                        })}
+                      </Box>
+                    ))}
                 </Box>
                 <Box className="days-footer">
                   <Box className="time-slot-placeholder"></Box>
                   {days.map((day) => (
-                    <Typography key={day} variant="caption" className="day-label">
+                    <Typography
+                      key={day}
+                      variant="caption"
+                      className="day-label"
+                    >
                       {day}
                     </Typography>
                   ))}
@@ -573,14 +726,18 @@ const AttendanceOverviewCard: React.FC<AttendanceOverviewCardProps> = ({
               />
 
               <Box className="heatmap-legend">
-                <Typography variant="caption" className="legend-label">More</Typography>
+                <Typography variant="caption" className="legend-label">
+                  More
+                </Typography>
                 <Box className="legend-swatches">
                   <Box className="legend-swatch intensity-high" />
                   <Box className="legend-swatch intensity-medium" />
                   <Box className="legend-swatch intensity-low" />
                   <Box className="legend-swatch intensity-none" />
                 </Box>
-                <Typography variant="caption" className="legend-label">Less</Typography>
+                <Typography variant="caption" className="legend-label">
+                  Less
+                </Typography>
               </Box>
             </Box>
           </Box>

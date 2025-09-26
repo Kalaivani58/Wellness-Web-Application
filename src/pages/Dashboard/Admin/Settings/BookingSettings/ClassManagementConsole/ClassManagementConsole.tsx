@@ -171,8 +171,8 @@ const AddEditClassModal: React.FC<{
                   </Box>
                 </CardContent>
                 <Box className="class-edit-modal-footer">
-                  <Button variant="outlined" onClick={onClose} className="cancel-btn-alt">Cancel</Button>
-                  <Button variant="contained" endIcon={<SendIcon />} className="save-btn-alt" onClick={handleSave}>
+                  <Button variant="outlined" onClick={onClose} className="cancel-btn-cm">Cancel</Button>
+                  <Button variant="contained" endIcon={<SendIcon />} className="save-btn-cm" onClick={handleSave}>
                     {isEditMode ? "Update" : "Save"}
                   </Button>
                 </Box>
@@ -210,10 +210,10 @@ const DeleteConfirmationModal: React.FC<{
     slotProps={{ backdrop: { timeout: 500 } }}
   >
     <Fade in={open}>
-      <Box className="modal-container-del-pro-inv">
-        <Card className="modal-card-del-pro-inv">
-          <Box className="modal-header-del-pro-inv">
-            <Typography variant="h6" className="modal-title-del-pro-inv">
+      <Box className="modal-container-cm">
+        <Card className="modal-card-cm">
+          <Box className="modal-header-cm">
+            <Typography variant="h6" className="modal-title-cm">
               Confirm Deletion
             </Typography>
             <IconButton onClick={onClose} size="small">
@@ -225,14 +225,14 @@ const DeleteConfirmationModal: React.FC<{
               Are you sure you want to delete this class?
             </Typography>
           </CardContent>
-          <Box className="modal-footer-del-pro-inv">
-            <Button variant="outlined" onClick={onClose} className="cancel-btn">
+          <Box className="modal-footer-cm">
+            <Button variant="outlined" onClick={onClose} className="cancel-btn-cm">
               Cancel
             </Button>
             <Button
               variant="contained"
               color="error"
-              className="save-btn"
+              className="save-btn-cm"
               onClick={onConfirm}
             >
               Delete

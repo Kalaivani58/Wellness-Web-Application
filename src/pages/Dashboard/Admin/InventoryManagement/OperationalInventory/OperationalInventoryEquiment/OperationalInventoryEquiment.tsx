@@ -1,3 +1,6 @@
+
+
+
 import React, { useState, useEffect } from "react";
 import {
   Card,
@@ -486,7 +489,7 @@ const AddEquipmentModal: React.FC<{
                                     required
                                   />
                                 )}
-                                disabled={!formData.vendorId} 
+                                disabled={!formData.vendorId}
                               />
                             </TableCell>
 
@@ -747,6 +750,9 @@ const AddEquipmentModal: React.FC<{
                 ? dayjs(formData.purchaseDate) || undefined
                 : undefined
             }
+            renderInput={function (): React.ReactElement {
+              throw new Error("Function not implemented.");
+            }}
           />
         </LocalizationProvider>
       </Popover>

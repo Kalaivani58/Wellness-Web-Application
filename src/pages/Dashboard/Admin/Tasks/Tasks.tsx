@@ -5,7 +5,7 @@ import {
   Select,
   MenuItem,
   SelectChangeEvent,
-  Typography
+  Typography,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
 import dayjs from "dayjs";
@@ -22,7 +22,9 @@ interface Branch {
 }
 
 const Tasks: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"dashboard" | "data-view">("data-view");
+  const [activeTab, setActiveTab] = useState<"dashboard" | "data-view">(
+    "data-view"
+  );
 
   const [branches, setBranches] = useState<Branch[]>([]);
   const [branchId, setBranchId] = useState<number | null>(null);
@@ -43,7 +45,7 @@ const Tasks: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -76,7 +78,6 @@ const Tasks: React.FC = () => {
 
   return (
     <Box className="tasks-page-container">
-
       <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
@@ -84,12 +85,11 @@ const Tasks: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
 
-
       <Box className="tasks-header">
         <Box className="tasks-header-left">
           <Typography className="tasks-title">Task Management</Typography>
           <Typography variant="subtitle2" className="tasks-today-date">
-           {today}
+            {today}
           </Typography>
         </Box>
 
@@ -115,7 +115,6 @@ const Tasks: React.FC = () => {
         </Box>
       </Box>
 
- 
       <Box className="tasks-tab-navigation">
         <button
           className={`tasks-tab ${activeTab === "data-view" ? "active" : ""}`}
@@ -131,7 +130,6 @@ const Tasks: React.FC = () => {
         </button>
       </Box>
 
-  
       <Box className="tasks-tab-content">
         {activeTab === "data-view" && branchId !== null && (
           <DataView branchId={branchId} />

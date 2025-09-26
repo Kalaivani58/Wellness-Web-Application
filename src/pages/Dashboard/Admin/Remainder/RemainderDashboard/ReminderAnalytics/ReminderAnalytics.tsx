@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Card,
   CardContent,
-  IconButton,
+
   Box,
   Typography,
 } from '@mui/material';
@@ -11,9 +11,13 @@ import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import AssignmentTurnedInOutlinedIcon from '@mui/icons-material/AssignmentTurnedInOutlined';
 import MarkEmailUnreadOutlinedIcon from '@mui/icons-material/MarkEmailUnreadOutlined';
-import remainder from '../../../../../../assets/media/gif/remainder.gif'; 
+import remainder from '../../../../../../assets/media/gif/remainder.gif';
 
 import './ReminderAnalytics.scss';
+
+interface ReminderAnalyticsProps{
+  branchId : Number
+}
 
 const analyticsData = [
   { icon: <SendOutlinedIcon />, label: 'Total Reminders Send', value: '500' },
@@ -22,7 +26,7 @@ const analyticsData = [
   { icon: <MarkEmailUnreadOutlinedIcon />, label: 'Total Unread', value: '50' },
 ];
 
-const ReminderAnalytics = () => {
+const ReminderAnalytics:React.FC<ReminderAnalyticsProps> = () => {
   return (
     <Card className="analytics-card-rem-ana">
       <CardContent>
@@ -41,7 +45,7 @@ const ReminderAnalytics = () => {
           </IconButton> */}
         </Box>
 
-    
+
         <Box className="stats-grid-rem-ana">
           {analyticsData.map((item, index) => (
             <Card key={index} className="stat-card-rem-ana" variant="outlined">

@@ -2,10 +2,14 @@ import React from 'react';
 import Box from '@mui/material/Box'
 import WalletHistory from './WalletHistory/WalletHistory';
 
-const WalletDataStructure: React.FC = () => {
+interface WalletDataStructureProps{
+  branchId : Number
+}
+
+const WalletDataStructure: React.FC<WalletDataStructureProps> = ({branchId}) => {
   return (
     <Box>
-     <WalletHistory/>
+     <WalletHistory branchId={branchId}/>
     </Box>
   );
 };

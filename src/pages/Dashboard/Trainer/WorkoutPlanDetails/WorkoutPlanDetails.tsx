@@ -26,7 +26,7 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Close, Edit, Delete } from "@mui/icons-material";
 import { apiGet, apiDelete } from "../../../../services/ApiServices";
-import * as API from "../../../../constants/Api";
+import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -153,7 +153,8 @@ const WorkoutPlanDetails: React.FC<WorkoutPlanDetailsProps> = ({
           "An error occurred while fetching the workout plan. Please try again later.",
           "error"
         );
-      }).finally(() => {
+      })
+      .finally(() => {
         setIsPlanLoading(false);
       });
   };
@@ -306,9 +307,7 @@ const WorkoutPlanDetails: React.FC<WorkoutPlanDetailsProps> = ({
                         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                           <Typography variant="body1" fontWeight="bold">
                             Day {day.id} | Start:{" "}
-                            {dayjs
-                              .utc(day.sessionStartTime)
-                              .format("hh:mm A")}{" "}
+                            {dayjs.utc(day.sessionStartTime).format("hh:mm A")}{" "}
                             | End:{" "}
                             {dayjs.utc(day.sessionEndTime).format("hh:mm A")}
                           </Typography>
@@ -373,11 +372,12 @@ const WorkoutPlanDetails: React.FC<WorkoutPlanDetailsProps> = ({
           )}
         </DialogContent>
       </Dialog>
-      {isDeleteLoading || isPlanLoading && (
-        <Box className="spinning-loader">
-          <SpinningLoader />
-        </Box>
-      )}
+      {isDeleteLoading ||
+        (isPlanLoading && (
+          <Box className="spinning-loader">
+            <SpinningLoader />
+          </Box>
+        ))}
     </Box>
   );
 };

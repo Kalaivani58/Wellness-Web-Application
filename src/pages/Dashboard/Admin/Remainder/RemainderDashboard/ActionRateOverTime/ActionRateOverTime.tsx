@@ -3,7 +3,7 @@ import {
   Card,
   CardContent,
   Typography,
-  IconButton,
+  
   ToggleButton,
   Box,
   ToggleButtonGroup,
@@ -21,6 +21,10 @@ import {
 import './ActionRateOverTime.scss';
 import midnight from '../../../../../../assets/media/gif/midnight.gif';
 
+interface ActionRateOverTimeProps{
+  branchId : Number 
+}
+
 const formatDate = (date: Date): string => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -28,11 +32,11 @@ const formatDate = (date: Date): string => {
   return `${year}/${month}/${day}`;
 };
 
-const ActionRateOverTime = () => {
+const ActionRateOverTime:React.FC<ActionRateOverTimeProps> = () => {
   const [view, setView] = useState('D');
 
   const handleViewChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newView: string
   ) => {
     if (newView !== null) {

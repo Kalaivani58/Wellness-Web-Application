@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
-import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet,Beenhere,CalendarMonth } from "@mui/icons-material";
+import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet, Beenhere, CalendarMonth } from "@mui/icons-material";
 
 
 import InventoryIcon from '@mui/icons-material/Inventory';
@@ -8,7 +8,7 @@ import CustomNavBar from "../../../../components/NavBar/CustomNavBar";
 import CustomSidebar from "../../../../components/SideBar/CustomSideBar";
 import "./AdminDashboard.scss";
 import { ActiveContent } from "../../../../enums/ActiveContent";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate} from "react-router-dom";
 
 interface AdminDashboardProps {
   initialActiveContent?: string;
@@ -18,12 +18,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   initialActiveContent = ActiveContent.VIEW_SCHEDULE,
 }) => {
   const [isSideBarVisible, setIsSideBarVisible] = useState(false);
-  const [activeContent, setActiveContent] = useState<ActiveContent>(
+  const [, setActiveContent] = useState<ActiveContent>(
     initialActiveContent as ActiveContent
   );
 
   const navigate = useNavigate();
-  const location = useLocation();
+
 
   const handleProfileClick = () => {
     console.log("Profile clicked");
@@ -37,7 +37,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     {
       label: "Dashboard",
       icon: <Window />,
-      onClick: () => {setActiveContent(ActiveContent.ADMIN_DASHBOARD); navigate("dashboard")},
+      onClick: () => { setActiveContent(ActiveContent.ADMIN_DASHBOARD); navigate("dashboard") },
     },
     {
       label: "Members",
@@ -66,11 +66,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         },
       ],
     },
-  
+
     {
       label: "Feedback",
       icon: <CalendarToday />,
-      onClick: () => {setActiveContent(ActiveContent.FEEDBACK); navigate("feedback")},
+      onClick: () => { setActiveContent(ActiveContent.FEEDBACK); navigate("feedback") },
     },
     {
       label: "Offers Management",
@@ -80,12 +80,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         navigate("offers/offers-management");
       },
     },
-      {
+    {
       label: "Tasks Management",
       icon: <Assignment />,
       onClick: () => {
-    
-         setActiveContent(ActiveContent.TASKS_MANAGEMENT); 
+        setActiveContent(ActiveContent.TASKS_MANAGEMENT);
         navigate("tasks");
       },
     },
@@ -112,9 +111,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         setActiveContent(ActiveContent.VENDOR_MANAGEMENT);
         navigate("vendor-management");
       },
-      
+
     },
-     {
+    {
       label: "Wallet Management",
       icon: <AccountBalanceWallet />,
       onClick: () => {
@@ -129,18 +128,18 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         setActiveContent(ActiveContent.REMAINDER_MANAGEMENT);
         navigate("remainder");
       },
-      
+
     },
-      {
+    {
       label: "Booking Class",
       icon: <Beenhere />,
       onClick: () => {
         setActiveContent(ActiveContent.BOOKING_CLASS);
-        navigate("Booking-class");
+        navigate("booking-class");
       },
     },
 
-       {
+    {
       label: "Engagement Management",
       icon: <CalendarMonth />,
       onClick: () => {
@@ -152,34 +151,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     {
       label: "Settings",
       icon: <Settings />,
-      onClick: () => {setActiveContent(ActiveContent.ADMIN_SETTINGS); navigate("admin-settings")},
+      onClick: () => { setActiveContent(ActiveContent.ADMIN_SETTINGS); navigate("admin-settings") },
     },
   ];
 
-  const currentPath = location.pathname;
-
-  const findActiveItemLabel = (
-    items: typeof sidebarItems,
-    currentPath: string
-  ): string | undefined => {
-    for (let item of items) {
-      if (currentPath.includes(item.label.toLowerCase().replace(/\s+/g, "-"))) {
-        return item.label;
-      }
-      if (item.subItems) {
-        for (let subItem of item.subItems) {
-          if (
-            currentPath.includes(subItem.label.toLowerCase().replace(/\s+/g, "-"))
-          ) {
-            return subItem.label;
-          }
-        }
-      }
-    }
-    return "";
-  };
-
-  const activeItemLabel = findActiveItemLabel(sidebarItems, currentPath);
+ 
 
   return (
     <Box className="admin-dashboard">
@@ -196,7 +172,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <CustomSidebar
             items={sidebarItems}
             isVisible={isSideBarVisible}
-          
+
           />
         </Box>
 

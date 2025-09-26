@@ -76,7 +76,9 @@ const Feedback: React.FC = () => {
   const [tabValue, setTabValue] = useState(0);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [selectedBranchId, setSelectedBranchId] = useState<number | null>(null);
-  const [selectedMonth, setSelectedMonth] = useState<number>(dayjs().month() + 1);
+  const [selectedMonth, setSelectedMonth] = useState<number>(
+    dayjs().month() + 1
+  );
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
@@ -156,7 +158,7 @@ const Feedback: React.FC = () => {
               value={months.find((m) => m.id === selectedMonth) || null}
               onChange={(_, newValue) => {
                 if (newValue) {
-                  setSelectedMonth(newValue.id); 
+                  setSelectedMonth(newValue.id);
                 }
               }}
               renderInput={(params) => (
@@ -212,7 +214,9 @@ const Feedback: React.FC = () => {
       {tabValue === 0 && selectedBranchId !== null && (
         <DataStructure branchId={selectedBranchId} />
       )}
-      {tabValue === 1 && <Dashboard currentMonth={selectedMonth} branchId={selectedBranchId}/>}
+      {tabValue === 1 && (
+        <Dashboard currentMonth={selectedMonth} branchId={selectedBranchId} />
+      )}
     </Box>
   );
 };

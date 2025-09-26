@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Box,
-  Typography,
-  TextField,
-  MenuItem,
-  Tabs,
-  Tab,
-} from "@mui/material";
+import { Box, Typography, TextField, MenuItem, Tabs, Tab } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
 import OffersManagement from "./OffersManagement/OffersManagement";
@@ -29,9 +22,14 @@ const Offer: React.FC = () => {
   const [branchFilter, setBranchFilter] = useState<number | null>(null);
   const [tabValue, setTabValue] = useState<number>(0);
   const [, setAlertMessage] = useState("");
-  const [, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("error");
+  const [, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
 
-  const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
     setAlertMessage(message);
     setAlertSeverity(severity);
   };
@@ -41,7 +39,9 @@ const Offer: React.FC = () => {
   }, []);
 
   const fetchBranches = (searchQuery: string = "") => {
-    const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(searchQuery)}`;
+    const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
+      searchQuery
+    )}`;
 
     apiGet(url)
       .then((response) => {
@@ -61,7 +61,10 @@ const Offer: React.FC = () => {
       })
       .catch(() => {
         setBranches([]);
-        showAlert("Error occurred while fetching branches. Please try again.", "error");
+        showAlert(
+          "Error occurred while fetching branches. Please try again.",
+          "error"
+        );
       });
   };
 
@@ -84,11 +87,13 @@ const Offer: React.FC = () => {
       location.pathname === "/dashboard/admin-dashboard/offers" ||
       location.pathname === "/dashboard/admin-dashboard/offers/"
     ) {
-      navigate("/dashboard/admin-dashboard/offers/offers-management", { replace: true });
+      navigate("/dashboard/admin-dashboard/offers/offers-management", {
+        replace: true,
+      });
     }
   }, [location.pathname, navigate]);
 
-  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
     let subPath = "";
     if (newValue === 0) subPath = "offers-management";

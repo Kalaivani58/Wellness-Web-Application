@@ -1,12 +1,12 @@
 import { useLocation } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, useNavigate, Navigate, Outlet } from "react-router-dom";
 import Cookies from "js-cookie";
-import Login from "./pages/Login/Login";
+import Login from "./pages/Login/login";
 import TermsOfService from "./pages/TermsOfService/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
 import TrainerDashboard from "./pages/Dashboard/Trainer/TrainerLanding/TrainerDashboard";
-import * as API from "./constants/Api";
+import * as API from "./constants/api";
 import { apiGet } from "./services/ApiServices";
 import CalendarPage from "./pages/Dashboard/Trainer/CalendarPage/CalendarPage";
 import CreateSession from "./pages/Dashboard/Trainer/CreateSession/CreateSession";
@@ -178,7 +178,10 @@ const AppRoutes: React.FC = () => {
               element={<PrepaymentManagement />}
             />
             <Route path="lost-leads" element={<LostLeadsManagement />} />
-            <Route path="post-payment-management" element={<PostPaymentManagement />} />
+            <Route
+              path="post-payment-management"
+              element={<PostPaymentManagement />}
+            />
             <Route path="feedback" element={<Feedback />} />
             <Route path="offers/*" element={<Offer />} />
             <Route path="survey/*" element={<Survey />} />
@@ -187,8 +190,11 @@ const AppRoutes: React.FC = () => {
             <Route path="tasks/" element={<Tasks />} />
             <Route path="remainder/" element={<Remainder />} />
             <Route path="wallet" element={<Wallet />} />
-             <Route path="Booking-class" element={<BookingClass />} />
-                <Route path="Engagement-Management" element={<EngagementManagement/>} />
+            <Route path="Booking-class" element={<BookingClass />} />
+            <Route
+              path="Engagement-Management"
+              element={<EngagementManagement />}
+            />
 
             <Route path="admin-settings" element={<AdminSettings />} />
             <Route path="" element={<Navigate to="dashboard" replace />} />

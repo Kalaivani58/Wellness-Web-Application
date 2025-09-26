@@ -5,10 +5,10 @@ import {
   Select,
   MenuItem,
   SelectChangeEvent,
-  Typography
+  Typography,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
-import dayjs from "dayjs"; 
+import dayjs from "dayjs";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
@@ -73,7 +73,7 @@ const InventoryManagement: React.FC = () => {
       });
   };
 
-  const today = dayjs().format("MMMM DD"); 
+  const today = dayjs().format("MMMM DD");
 
   return (
     <Box className="inventory-management">
@@ -96,9 +96,9 @@ const InventoryManagement: React.FC = () => {
           <Typography className="branch-label">Branches</Typography>
           <FormControl className="branch-selector">
             <Select
-              value={branchId}
+               value={String(branchId)}
               onChange={(event: SelectChangeEvent<string>) =>
-                setBranchId(Number(event.target.value)) 
+                setBranchId(Number(event.target.value))
               }
               displayEmpty
               IconComponent={ExpandMore}

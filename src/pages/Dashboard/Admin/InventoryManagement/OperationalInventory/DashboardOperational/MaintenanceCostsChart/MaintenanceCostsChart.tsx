@@ -76,7 +76,9 @@ const CustomTooltip = ({
 };
 
 const MaintenanceCostsChart: React.FC<MaintenanceCostsChartProps> = ({
-  branchId, isDataChanged, setIsDataChanged
+  branchId,
+  isDataChanged,
+  setIsDataChanged,
 }) => {
   const [maintenanceCostData, setMaintenanceCostData] = useState<
     MaintenanceCostData[]
@@ -116,7 +118,7 @@ const MaintenanceCostsChart: React.FC<MaintenanceCostsChartProps> = ({
           );
         }
       })
-      .catch((err) => {
+      .catch((_err) => {
         setMaintenanceCostData([]);
         showAlert("Error fetching maintenance cost data", "error");
       });

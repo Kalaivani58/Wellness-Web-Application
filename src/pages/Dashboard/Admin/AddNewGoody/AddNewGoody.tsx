@@ -82,7 +82,7 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while creating goody",
+              "Unexpected error occurred while creating goody",
             "error"
           );
         }
@@ -104,7 +104,7 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while updating goody",
+              "Unexpected error occurred while updating goody",
             "error"
           );
         }
@@ -123,7 +123,7 @@ const AddNewGoody: React.FC<AddNewGoodyProps> = ({
         } else {
           showAlert(
             data.status.message ||
-            "Unexpected error occurred while fetching goody",
+              "Unexpected error occurred while fetching goody",
             "error"
           );
         }

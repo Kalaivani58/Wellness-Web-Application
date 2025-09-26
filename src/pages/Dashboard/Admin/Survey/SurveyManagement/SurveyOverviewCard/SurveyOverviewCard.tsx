@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+
+import  { useState, useMemo } from 'react';
 import {
     Card,
     CardContent,
@@ -17,6 +18,9 @@ import {
 import './SurveyOverviewCard.scss';
 import surveyover from "../../../../../../../src/assets/media/gif/surveyover.gif"
 
+interface SurveyOverviewCardProps {
+  branchId: number;
+}
 
 type CircularProgressBarProps = {
     percentage: number;
@@ -77,18 +81,14 @@ const CircularProgressBar = ({ percentage, color }: CircularProgressBarProps) =>
     );
 };
 
-const SurveyOverviewCard = () => {
+const SurveyOverviewCard:React.FC<SurveyOverviewCardProps>= () => {
 
     const [surveyName, setSurveyName] = useState('membership');
     const [category, setCategory] = useState('customer');
-
-
     const surveyData = {
         requested: 500,
         received: 250,
     };
-
-
     const responseRate = useMemo(() => {
         if (surveyData.requested === 0) {
             return 0;

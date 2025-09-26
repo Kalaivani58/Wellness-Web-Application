@@ -22,7 +22,9 @@ interface Branch {
 }
 
 const BookingClass: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"BookingDataStructure" | "BookingDashboard">("BookingDataStructure");
+  const [activeTab, setActiveTab] = useState<
+    "BookingDataStructure" | "BookingDashboard"
+  >("BookingDataStructure");
   const [branches, setBranches] = useState<Branch[]>([]);
   const [branchId, setBranchId] = useState<number | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -42,7 +44,7 @@ const BookingClass: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -112,14 +114,16 @@ const BookingClass: React.FC = () => {
 
       <Box className="booking-tab-navigation">
         <button
-          className={`booking-tab ${activeTab === "BookingDataStructure" ? "active-tab" : ""}`}
+          className={`booking-tab ${
+            activeTab === "BookingDataStructure" ? "active" : ""
+          }`}
           onClick={() => setActiveTab("BookingDataStructure")}
         >
-         DataStructure
+          DataStructure
         </button>
         <button
           className={`booking-tab ${
-            activeTab === "BookingDashboard" ? "active-tab" : ""
+            activeTab === "BookingDashboard" ? "active" : ""
           }`}
           onClick={() => setActiveTab("BookingDashboard")}
         >
@@ -128,8 +132,12 @@ const BookingClass: React.FC = () => {
       </Box>
 
       <Box className="booking-tab-content">
-        {activeTab === "BookingDataStructure" && branchId !== null && <BookingDataStructure branchId={branchId} />}
-        {activeTab === "BookingDashboard" && branchId !== null && <BookingDashboard branchId={branchId} />}
+        {activeTab === "BookingDataStructure" && branchId !== null && (
+          <BookingDataStructure  />
+        )}
+        {activeTab === "BookingDashboard" && branchId !== null && (
+          <BookingDashboard  />
+        )}
       </Box>
     </Box>
   );

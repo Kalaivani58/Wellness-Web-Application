@@ -25,8 +25,8 @@ import {
   SelectChangeEvent,
 } from "@mui/material";
 import searchGif from "../../../../../assets/media/gif/search.gif";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
+
+import { Edit, Delete } from "@mui/icons-material";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
@@ -92,7 +92,7 @@ const AddEquipmentVendorModal: React.FC<{
   }, [vendorToEdit, open]);
 
   const validate = (): boolean => {
-    let tempErrors: { [key: string]: string } = {};
+    const tempErrors: { [key: string]: string } = {};
     if (!formData.vendorName.trim())
       tempErrors.vendorName = "Vendor name is required.";
     if (!formData.contactPerson.trim())
@@ -671,17 +671,15 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
                     <TableCell>
                       <IconButton
                         size="small"
-                        color="error"
                         onClick={() => handleDeleteVendor(vendor.id)}
                       >
-                        <DeleteIcon />
+                        <Delete />
                       </IconButton>
                       <IconButton
                         size="small"
-                        color="primary"
                         onClick={() => handleOpenModal(vendor)}
                       >
-                        <EditIcon />
+                        <Edit />
                       </IconButton>
                     </TableCell>
                   </TableRow>

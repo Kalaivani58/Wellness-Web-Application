@@ -12,14 +12,11 @@ import {
   FormControl,
   Select,
   MenuItem,
-  Button,
   InputAdornment,
-  Popover,
 } from "@mui/material";
-import { AccessTime } from "@mui/icons-material";
 import {
   LocalizationProvider,
-  StaticDatePicker,
+  DateTimePicker,
 } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
@@ -58,17 +55,8 @@ const StatusIndicator: React.FC<{ status: "Pending" | "Approved" | "Rejected" }>
 const SessionScheduleEvent: React.FC = () => {
   const [sessions] = useState<Session[]>(mockSessions);
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-  const [datePickerAnchorEl, setDatePickerAnchorEl] = useState<null | HTMLElement>(null);
   const [location, setLocation] = useState("All");
   const [status, setStatus] = useState("All");
-
-  const handleDateButtonClick = (event: React.MouseEvent<HTMLElement>) => {
-    setDatePickerAnchorEl(event.currentTarget);
-  };
-
-  const handleDatePickerClose = () => {
-    setDatePickerAnchorEl(null);
-  };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -88,29 +76,11 @@ const SessionScheduleEvent: React.FC = () => {
             }}
           />
           <Box className="filters-container-listing">
-            <Button
-              onClick={handleDateButtonClick}
-              className="filter-button-listing"
-              variant="outlined"
-              startIcon={<AccessTime />}
-            >
-              {selectedDate ? selectedDate.format("DD/MM/YYYY") : "Select Date"}
-            </Button>
-            <Popover
-              open={Boolean(datePickerAnchorEl)}
-              anchorEl={datePickerAnchorEl}
-              onClose={handleDatePickerClose}
-              anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-            >
-              <StaticDatePicker
-                displayStaticWrapperAs="desktop"
-                value={selectedDate}
-                onChange={(newValue) => {
-                  setSelectedDate(newValue);
-                  handleDatePickerClose();
-                }}
-              />
-            </Popover>
+            <DateTimePicker
+              value={selectedDate}
+              onChange={(newDate) => setSelectedDate(newDate)}
+              renderInput={(params) => <TextField {...params} size="small" label="Select Date & Time" />}
+            />
 
             <FormControl size="small" className="filter-dropdown-listing">
               <Select value={location} onChange={(e) => setLocation(e.target.value)} displayEmpty>

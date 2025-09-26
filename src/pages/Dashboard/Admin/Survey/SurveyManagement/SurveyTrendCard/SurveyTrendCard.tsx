@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import  { useState, useMemo } from 'react';
 import {
   Card,
   CardContent,
@@ -22,6 +22,11 @@ import {
 import './SurveyTrendCard.scss';
 import treand from "../../../../../../../src/assets/media/gif/treand.gif"
 
+
+interface SurveyTrendCardProps{
+ branchId:Number
+}
+
 const dailyData = [
   { name: '12 AM', value: 10 }, { name: '3 AM', value: 15 }, { name: '6 AM', value: 45 },
   { name: '9 AM', value: 110 }, { name: '12 PM', value: 150 }, { name: '3 PM', value: 135 },
@@ -40,7 +45,7 @@ const monthlyData = [
   { name: 'Oct', value: 200 }, { name: 'Nov', value: 380 }, { name: 'Dec', value: 300 },
 ];
 
-const SurveyTrendCard = () => {
+const SurveyTrendCard:React.FC<SurveyTrendCardProps> = () => {
   const [timeRange, setTimeRange] = useState('W');
   const [surveyName, setSurveyName] = useState('membership');
   const [category, setCategory] = useState('customer');

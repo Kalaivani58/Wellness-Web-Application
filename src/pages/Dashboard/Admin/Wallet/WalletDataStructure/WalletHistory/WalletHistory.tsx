@@ -20,7 +20,7 @@ import {
   Button,
 } from "@mui/material";
 import {
-  DeleteOutline,
+  Delete,
   Edit,
   Close,
 } from "@mui/icons-material";
@@ -30,6 +30,10 @@ import { Dayjs } from "dayjs";
 import searchGif from "../../../../../../assets/media/gif/search.gif";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./WalletHistory.scss";
+
+interface WalletHistoryProps{
+  branchId : Number
+}
 
 interface Transaction {
   id: number;
@@ -182,7 +186,7 @@ const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, on
   </Modal>
 );
 
-const WalletHistory: React.FC = () => {
+const WalletHistory: React.FC<WalletHistoryProps> = () => {
   const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
   const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
   const [triggerType, setTriggerType] = useState<string>("");
@@ -320,7 +324,7 @@ const WalletHistory: React.FC = () => {
                         <Edit fontSize="small" />
                       </IconButton>
                       <IconButton size="small" onClick={() => handleDeleteClick(row)}>
-                        <DeleteOutline fontSize="small" />
+                        <Delete fontSize="small" />
                       </IconButton>
                     </Box>
                   </TableCell>

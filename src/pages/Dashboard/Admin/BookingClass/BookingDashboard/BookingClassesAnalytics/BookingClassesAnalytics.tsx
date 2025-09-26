@@ -17,7 +17,6 @@ import {
   TableRow,
   Button,
 } from '@mui/material';
-// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
@@ -36,7 +35,12 @@ const StatItem: React.FC<{
 }> = ({ icon, label, value, iconColor, iconBgColor, action }) => (
   <Box
     className="stat-item"
-    style={{ '--icon-bg-color': iconBgColor, '--icon-color': iconColor }}
+    style={
+      {
+        '--icon-bg-color': iconBgColor,
+        '--icon-color': iconColor,
+      } as React.CSSProperties
+    }
   >
     <Avatar className="stat-icon">{icon}</Avatar>
     <Box className="stat-text">
@@ -175,10 +179,6 @@ const BookingClassesAnalytics: React.FC = () => {
             </Box>
           }
           title={<Typography variant="h6" className="card-header-title">Booking Classes Analytics</Typography>}
-          // action=
-          // {
-          // <IconButton aria-label="settings"><MoreVertIcon /></IconButton>
-          //    may be used in the future}
         />
         <CardContent>
           <Box className="main-layout-container">

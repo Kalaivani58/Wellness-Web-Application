@@ -11,6 +11,10 @@
   @include flexBox($align-items: center, $justify-content: space-between);
 }
 
+.branch {
+  width: 15rem;
+}
+
 .settings-tabs {
   margin-bottom: 1rem;
 

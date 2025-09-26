@@ -147,7 +147,7 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
             setTypeFilter("all");
           }
         })
-        .catch((error) => {
+        .catch((_error) => {
           showAlert("Error fetching service and category types", "error");
           setAllServicesData([]);
           setServiceFilter("");
@@ -208,7 +208,7 @@ const SentimentAnalysisCard: React.FC<SentimentAnalysisCardProps> = ({
             );
           }
         })
-        .catch((error) => {
+        .catch((_error) => {
           showAlert("Failed to fetch sentiment analysis data", "error");
         })
         .finally(() => {

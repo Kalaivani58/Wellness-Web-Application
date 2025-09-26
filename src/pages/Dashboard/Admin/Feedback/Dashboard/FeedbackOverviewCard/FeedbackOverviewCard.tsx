@@ -58,7 +58,10 @@ const FeedbackOverviewCard: React.FC<FeedbackOverviewCardProps> = ({
     if (!branchId) return;
 
     setLoading(true);
-    const params = new URLSearchParams({ branchId: branchId.toString(), month: currentMonth.toString() });
+    const params = new URLSearchParams({
+      branchId: branchId.toString(),
+      month: currentMonth.toString(),
+    });
 
     apiGet(`${API.GET_FEEDBACK_OVERVIEW_API}?${params}`)
       .then((response) => {

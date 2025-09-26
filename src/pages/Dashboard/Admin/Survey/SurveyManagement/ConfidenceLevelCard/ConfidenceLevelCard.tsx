@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import {
   Card,
   CardContent,
@@ -21,7 +21,9 @@ import {
 } from 'recharts';
 import './ConfidenceLevelCard.scss';
 import confidence from "../../../../../../../src/assets/media/gif/confidence.gif"
-
+interface TaskTrendOverTimeProps {
+  branchId: number;
+}
 
 const chartData = [
   { name: 'Low', value: 72, color: '#22c55e' },
@@ -29,7 +31,7 @@ const chartData = [
   { name: 'High', value: 95, color: '#ef4444' },
 ];
 
-const ConfidenceLevelCard = () => {
+const ConfidenceLevelCard:React.FC<TaskTrendOverTimeProps> = () => {
 
   const [category, setCategory] = useState('default');
   const [serviceType, setServiceType] = useState('default');

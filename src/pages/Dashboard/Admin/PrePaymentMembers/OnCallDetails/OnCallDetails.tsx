@@ -262,7 +262,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
       .then((data) => {
         if (data.status.code === 1000) {
           const activeGoodies = data.data.goodies.filter(
-            (goodie) => goodie.isActive
+            (goodie: Goody) => goodie.isActive
           );
           setGoodies(activeGoodies);
         } else {
@@ -385,7 +385,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
   const handleReinstateOffer = () => {
     if (reinstatedOffer === null) {
-      setReinstatedOffer(offerDiscussed.disscussedAmount);
+      setReinstatedOffer(offerDiscussed!.disscussedAmount);
     } else {
       setReinstatedOffer(null);
     }
@@ -426,6 +426,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
   };
 
   const handleCreateDiscussedDetails = () => {
+    if (!selectedPlan) return;
     const payload = {
       leadId: leadId,
       stageId: leadDetails?.currentStageId,
@@ -470,7 +471,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
       followUp: convertToTimestamp(
         followUpDate,
-        followUpTime?.format("h:mm A")
+        followUpTime?.format("h:mm A") ?? dayjs().format("h:mm A")
       ),
       lostReason:
         selectedLostReasonId === 7
@@ -660,7 +661,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                         <TableCell>:</TableCell>
                         <TableCell className="row-value">
                           {selectedPlan?.planDuration ?? 0}{" "}
-                          {selectedPlan?.planDuration > 1 ? "Months" : "Month"}
+                          {(selectedPlan?.planDuration ?? 0) > 1
+                            ? "Months"
+                            : "Month"}
                         </TableCell>
                       </TableRow>
                       <TableRow>
@@ -881,16 +884,14 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           size="small"
                           className="lost-reason-select"
                           disabled={selectedAction === "acceptOffer"}
-                          slotProps={{
-                            select: {
-                              onOpen: () => setDropdownOpen(true),
-                              onClose: () => setDropdownOpen(false),
-                            },
-                            inputLabel:{
-                              style:{
-                                fontSize: "0.90rem",
-                                marginLeft: "-0.40rem"
-                              },
+                          SelectProps={{
+                            onOpen: () => setDropdownOpen(true),
+                            onClose: () => setDropdownOpen(false),
+                          }}
+                          InputLabelProps={{
+                            style: {
+                              fontSize: "0.90rem",
+                              marginLeft: "-0.40rem",
                             },
                           }}
                         >
@@ -1020,11 +1021,9 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                           selectedLostReasonId !== null ||
                           selectedAction === "acceptOffer"
                         }
-                        slotProps={{
-                          select: {
-                            onOpen: () => setDropdownOpen(true),
-                            onClose: () => setDropdownOpen(false),
-                          },
+                        SelectProps={{
+                          onOpen: () => setDropdownOpen(true),
+                          onClose: () => setDropdownOpen(false),
                         }}
                       >
                         {funnelStages
@@ -1076,7 +1075,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
 
               <Box className="engagement-container">
                 <Box className="engagement-header">
-                  <img src={ReEngageIcon} />
+                  <img src={ReEngageIcon} alt="re-engage icon"/>
                   <Typography variant="body1" className="engagement-title">
                     Engagement
                   </Typography>
@@ -1112,46 +1111,49 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                       <DatePicker
                         label="Date"
                         value={followUpDate}
-                        sx={{ backgroundColor: "white" }}
                         onChange={(newValue) => {
-                          if (newValue) {
+                          if (dayjs.isDayjs(newValue) && newValue.isValid()) {
                             setFollowUpDate(newValue);
+                          } else if (newValue === null) {
+                            setFollowUpDate(null);
                           }
                         }}
-                        slotProps={{
-                          textField: {
-                            size: "small",
-                            fullWidth: true,
-                            InputLabelProps: {
-                              shrink: true,
-                            },
-                            InputProps: {
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            sx={{ backgroundColor: "#fff" }}
+                            size="small"
+                            fullWidth
+                            InputLabelProps={{ shrink: true }}
+                            InputProps={{
+                              ...params.InputProps,
                               inputComponent: CustomInputComponent,
-                            },
-                          },
-                        }}
+                            }}
+                          />
+                        )}
                       />
                     </LocalizationProvider>
 
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <TimePicker
                         label="Follow Up Time"
-                        sx={{ backgroundColor: "white" }}
                         value={followUpTime}
                         onChange={(newValue) => {
-                          if (newValue) {
+                          if (dayjs.isDayjs(newValue) && newValue.isValid()) {
                             setFollowUpTime(newValue);
+                          } else if (newValue === null) {
+                            setFollowUpTime(null);
                           }
                         }}
-                        slotProps={{
-                          textField: {
-                            size: "small",
-                            fullWidth: true,
-                            InputLabelProps: {
-                              shrink: true,
-                            },
-                          },
-                        }}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            sx={{ backgroundColor: "#fff" }}
+                            size="small"
+                            fullWidth
+                            InputLabelProps={{ shrink: true }}
+                          />
+                        )}
                       />
                     </LocalizationProvider>
 
@@ -1182,7 +1184,7 @@ const OnCallDetails: React.FC<OnCallDetailsProps> = ({
                   mb={1}
                   className="goodies-header"
                 >
-                  <img src={GoodiesIcon} />
+                  <img src={GoodiesIcon} alt="goodies icon"/>
                   <Typography variant="body1" className="title">
                     Available Goodies
                   </Typography>

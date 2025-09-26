@@ -35,7 +35,7 @@ import {
 } from "../../../../utils/TimeUtils";
 import { apiGet, apiPost, apiPut } from "../../../../services/ApiServices";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
-import * as API from "../../../../constants/Api";
+import * as API from "../../../../constants/api";
 import { useUserContext } from "../../../../context/UserContext";
 import SpinningLoader from "../../../../components/SpinningLoader/SpinningLoader";
 import "./CreateWorkoutPlan.scss";
@@ -366,7 +366,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                 ...updatedErrors.milestones?.[milestoneId]?.workoutDays,
                 [dayId]: {
                   ...updatedErrors.milestones?.[milestoneId]?.workoutDays?.[
-                    dayId
+                  dayId
                   ],
                   [field as keyof WorkoutDayErrors[number]]: message,
                 },
@@ -386,7 +386,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
               ...updatedErrors.milestones?.[milestoneId]?.workoutDays,
               [dayId]: {
                 ...updatedErrors.milestones?.[milestoneId]?.workoutDays?.[
-                  dayId
+                dayId
                 ],
                 workouts: {
                   ...updatedErrors.milestones?.[milestoneId]?.workoutDays?.[
@@ -428,7 +428,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
       if (dayId === undefined) {
         if (
           updatedErrors.milestones?.[milestoneId]?.[
-            field as keyof MilestoneErrors[number]
+          field as keyof MilestoneErrors[number]
           ]
         ) {
           delete updatedErrors.milestones[milestoneId][
@@ -438,7 +438,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
       } else if (workoutId === undefined) {
         if (
           updatedErrors.milestones?.[milestoneId]?.workoutDays?.[dayId]?.[
-            field as keyof WorkoutDayErrors[number]
+          field as keyof WorkoutDayErrors[number]
           ]
         ) {
           delete updatedErrors.milestones[milestoneId].workoutDays[dayId][
@@ -449,7 +449,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         if (
           updatedErrors.milestones?.[milestoneId]?.workoutDays?.[dayId]
             ?.workouts?.[workoutId]?.[
-            field as keyof WorkoutDetailErrors[number]
+          field as keyof WorkoutDetailErrors[number]
           ]
         ) {
           delete updatedErrors.milestones[milestoneId].workoutDays[dayId]
@@ -458,7 +458,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           if (
             Object.keys(
               updatedErrors.milestones[milestoneId].workoutDays[dayId].workouts[
-                workoutId
+              workoutId
               ]
             ).length === 0
           ) {
@@ -532,31 +532,31 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           prevMilestones.map((milestone) =>
             milestone.id === milestoneId
               ? {
-                  ...milestone,
-                  workoutDays: milestone.workoutDays.map((day) =>
-                    day.id === dayId
-                      ? {
-                          ...day,
-                          workouts: day.workouts.some(
-                            (w) => w.id === item.workout.id
-                          )
-                            ? day.workouts
-                            : [
-                                ...day.workouts,
-                                {
-                                  id: item.workout.id,
-                                  name: item.workout.name,
-                                  reps: null,
-                                  sets: null,
-                                  weight: null,
-                                  workout: item.workout,
-                                  activeTab: item.activeTab,
-                                },
-                              ],
-                        }
-                      : day
-                  ),
-                }
+                ...milestone,
+                workoutDays: milestone.workoutDays.map((day) =>
+                  day.id === dayId
+                    ? {
+                      ...day,
+                      workouts: day.workouts.some(
+                        (w) => w.id === item.workout.id
+                      )
+                        ? day.workouts
+                        : [
+                          ...day.workouts,
+                          {
+                            id: item.workout.id,
+                            name: item.workout.name,
+                            reps: null,
+                            sets: null,
+                            weight: null,
+                            workout: item.workout,
+                            activeTab: item.activeTab,
+                          },
+                        ],
+                    }
+                    : day
+                ),
+              }
               : milestone
           )
         );
@@ -591,20 +591,20 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           prevMilestones.map((milestone) =>
             milestone.id === milestoneId
               ? {
-                  ...milestone,
-                  workoutDays: milestone.workoutDays.map((day) =>
-                    day.id === dayId
-                      ? {
-                          ...day,
-                          workouts: day.workouts.map((workout) =>
-                            workout.id === workoutId
-                              ? { ...workout, [field]: Number(value) }
-                              : workout
-                          ),
-                        }
-                      : day
-                  ),
-                }
+                ...milestone,
+                workoutDays: milestone.workoutDays.map((day) =>
+                  day.id === dayId
+                    ? {
+                      ...day,
+                      workouts: day.workouts.map((workout) =>
+                        workout.id === workoutId
+                          ? { ...workout, [field]: Number(value) }
+                          : workout
+                      ),
+                    }
+                    : day
+                ),
+              }
               : milestone
           )
         );
@@ -616,18 +616,18 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         prevMilestones.map((milestone) =>
           milestone.id === milestoneId
             ? {
-                ...milestone,
-                workoutDays: milestone.workoutDays.map((day) =>
-                  day.id === dayId
-                    ? {
-                        ...day,
-                        workouts: day.workouts.filter(
-                          (w) => w.id !== workoutId
-                        ),
-                      }
-                    : day
-                ),
-              }
+              ...milestone,
+              workoutDays: milestone.workoutDays.map((day) =>
+                day.id === dayId
+                  ? {
+                    ...day,
+                    workouts: day.workouts.filter(
+                      (w) => w.id !== workoutId
+                    ),
+                  }
+                  : day
+              ),
+            }
             : milestone
         )
       );
@@ -714,10 +714,10 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
 
         {errors?.milestones?.[milestoneId]?.workoutDays?.[dayId]
           ?.workoutDropBox && (
-          <Typography variant="body2" className="error-text" mt={1}>
-            {errors.milestones[milestoneId].workoutDays[dayId].workoutDropBox}
-          </Typography>
-        )}
+            <Typography variant="body2" className="error-text" mt={1}>
+              {errors.milestones[milestoneId].workoutDays[dayId].workoutDropBox}
+            </Typography>
+          )}
 
         {currentDay?.workouts.map((workout) => (
           <Accordion
@@ -1062,7 +1062,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           endDate: milestone.endDate
             ? getStartOfDayTimestamp(milestone.endDate)
             : null,
-          workoutDays: milestone.workoutDays.reduce((dayObj, day) => {
+          workoutDays: milestone.workoutDays.reduce((dayObj:any, day:any) => {
             dayObj[day.id] = {
               id: day.id,
               sessionStartTime: day.sessionStartTime
@@ -1071,7 +1071,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
               sessionEndTime: day.sessionEndTime
                 ? convertDayjsToTimestamp(day.sessionEndTime)
                 : null,
-              workouts: day.workouts.reduce((workoutObj, workout) => {
+              workouts: day.workouts.reduce((workoutObj:any, workout:any)  => {
                 workoutObj[workout.id] = {
                   id: workout.id,
                   name: workout.name,
@@ -1119,7 +1119,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
     setSelectedClientId(apiData.clientId);
     setGoal(
       clients.find((c) => c.id === apiData.clientId)?.longTermGoal ||
-        "Workout Plan"
+      "Workout Plan"
     );
     setWorkoutPlanName(apiData.workoutPlanName);
     setPlanDuration(apiData.workoutPlanDuration);
@@ -1189,7 +1189,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
 
           if (statusCode === 1000) {
             showAlert("Workout Plan created successfully.", "success");
-            OnCreate(response?.data.id);
+            OnCreate?.(response?.data.id);
           } else {
             showAlert(message || "Failed to create workout plan.", "error");
           }
@@ -1220,11 +1220,11 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
       .then((data) => {
         if (data.status.code === 1000) {
           showAlert("Workout updated successfully", "success");
-          OnCreate(data?.data.id);
+          OnCreate?.(data?.data.id);
         } else {
           showAlert(
             data.status.message ||
-              "Unexpected error occurred while updating workout",
+            "Unexpected error occurred while updating workout",
             "error"
           );
         }
@@ -1249,10 +1249,9 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
 
       <Box className="header">
         <Typography variant="h5" className="title">
-          {`${
-            categoryOptions.find((category) => category.id === activeTab)
+          {`${categoryOptions.find((category) => category.id === activeTab)
               ?.name || "Workout"
-          } Plan`}
+            } Plan`}
         </Typography>
 
         <Box
@@ -1263,7 +1262,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         >
           <Button
             variant="outlined"
-            onClick={() => onCancel()}
+            onClick={() => onCancel?.()}
             className="cancel-button"
           >
             Cancel
@@ -1313,7 +1312,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         }}
         value={workoutPlanName}
         error={!!errors.workoutPlanName}
-        helperText={errors.workoutPlanName}
+        helperText={errors.workoutPlanName || ""}
         sx={{ my: 1 }}
       />
 
@@ -1346,23 +1345,24 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           <TimePicker
             label="Session Start Time"
             value={sessionStartTime}
-            onChange={(newValue) => {
+            onChange={(newValue: Dayjs | null) => {
               if (newValue) {
                 setSessionStartTime(newValue);
                 clearFieldError("sessionStartTime");
               }
             }}
-            slotProps={{
-              textField: {
-                fullWidth: true,
-                required: true,
-                error: !!errors.sessionStartTime,
-                helperText: errors.sessionStartTime,
-              },
-            }}
-            sx={{
-              flex: 2,
-            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                fullWidth
+                required
+                error={!!errors.sessionStartTime}
+                helperText={errors.sessionStartTime || ""}
+                sx={{
+                  flex: 2,
+                }}
+              />
+            )}
           />
         </LocalizationProvider>
         <Typography
@@ -1383,23 +1383,24 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           <TimePicker
             label="Session End Time"
             value={sessionEndTime}
-            onChange={(newValue) => {
+            onChange={(newValue: Dayjs | null) => {
               if (newValue) {
                 setSessionEndTime(newValue);
                 clearFieldError("sessionEndTime");
               }
             }}
-            slotProps={{
-              textField: {
-                fullWidth: true,
-                required: true,
-                error: !!errors.sessionEndTime,
-                helperText: errors.sessionEndTime,
-              },
-            }}
-            sx={{
-              flex: 3,
-            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                fullWidth
+                required
+                error={!!errors.sessionEndTime}
+                helperText={errors.sessionEndTime || ""}
+                sx={{
+                  flex: 3,
+                }}
+              />
+            )}
           />
         </LocalizationProvider>
         <Typography
@@ -1442,45 +1443,51 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                   value={
                     milestone.startDate ? dayjs(milestone.startDate) : null
                   }
-                  onChange={(newValue) =>
+                  onChange={(newValue: Dayjs | null) =>
                     updateMilestone(milestone.id, "startDate", newValue)
                   }
                   minDate={today}
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      required: true,
-                      error: !!errors.milestones?.[milestone.id]?.startDate,
-                      helperText:
-                        errors.milestones?.[milestone.id]?.startDate || "",
-                      InputProps: {
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      fullWidth
+                      required
+                      sx={{ my: 1 }}
+                      error={!!errors.milestones?.[milestone.id]?.startDate}
+                      helperText={
+                        errors.milestones?.[milestone.id]?.startDate || ""
+                      }
+                      InputProps={{
+                        ...params.InputProps,
                         inputComponent: CustomInputComponent,
-                      },
-                    },
-                  }}
-                  sx={{ my: 1 }}
+                      }}
+                    />
+                  )}
                 />
 
                 <DatePicker
                   label="End Date"
                   value={milestone.endDate ? dayjs(milestone.endDate) : null}
-                  onChange={(newValue) =>
+                  onChange={(newValue: Dayjs | null) =>
                     updateMilestone(milestone.id, "endDate", newValue)
                   }
                   minDate={today}
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      required: true,
-                      error: !!errors.milestones?.[milestone.id]?.endDate,
-                      helperText:
-                        errors.milestones?.[milestone.id]?.endDate || "",
-                      InputProps: {
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      fullWidth
+                      required
+                      sx={{ my: 1 }}
+                      error={!!errors.milestones?.[milestone.id]?.endDate}
+                      helperText={
+                        errors.milestones?.[milestone.id]?.endDate || ""
+                      }
+                      InputProps={{
+                        ...params.InputProps,
                         inputComponent: CustomInputComponent,
-                      },
-                    },
-                  }}
-                  sx={{ my: 1 }}
+                      }}
+                    />
+                  )}
                 />
               </LocalizationProvider>
 
@@ -1502,22 +1509,22 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               ? dayjs(day.sessionStartTime, "HH:mm")
                               : null
                           }
-                          onChange={(newValue) => {
+                          onChange={(newValue: Dayjs | null) => {
                             if (newValue) {
                               setMilestones((prev) =>
                                 prev.map((m) =>
                                   m.id === milestone.id
                                     ? {
-                                        ...m,
-                                        workoutDays: m.workoutDays.map((d) =>
-                                          d.id === day.id
-                                            ? {
-                                                ...d,
-                                                sessionStartTime: newValue,
-                                              }
-                                            : d
-                                        ),
-                                      }
+                                      ...m,
+                                      workoutDays: m.workoutDays.map((d) =>
+                                        d.id === day.id
+                                          ? {
+                                            ...d,
+                                            sessionStartTime: newValue,
+                                          }
+                                          : d
+                                      ),
+                                    }
                                     : m
                                 )
                               );
@@ -1528,19 +1535,22 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               );
                             }
                           }}
-                          slotProps={{
-                            textField: {
-                              fullWidth: true,
-                              required: true,
-                              error:
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              fullWidth
+                              required
+                              error={
                                 !!errors?.milestones?.[milestone.id]
-                                  ?.workoutDays?.[day.id]?.sessionStartTime,
-                              helperText:
+                                  ?.workoutDays?.[day.id]?.sessionStartTime
+                              }
+                              helperText={
                                 errors?.milestones?.[milestone.id]
                                   ?.workoutDays?.[day.id]?.sessionStartTime ||
-                                "",
-                            },
-                          }}
+                                ""
+                              }
+                            />
+                          )}
                         />
                       </LocalizationProvider>
                     </Box>
@@ -1554,19 +1564,19 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               ? dayjs(day.sessionEndTime, "HH:mm")
                               : null
                           }
-                          onChange={(newValue) => {
+                          onChange={(newValue: Dayjs | null) => {
                             if (newValue) {
                               setMilestones((prev) =>
                                 prev.map((m) =>
                                   m.id === milestone.id
                                     ? {
-                                        ...m,
-                                        workoutDays: m.workoutDays.map((d) =>
-                                          d.id === day.id
-                                            ? { ...d, sessionEndTime: newValue }
-                                            : d
-                                        ),
-                                      }
+                                      ...m,
+                                      workoutDays: m.workoutDays.map((d) =>
+                                        d.id === day.id
+                                          ? { ...d, sessionEndTime: newValue }
+                                          : d
+                                      ),
+                                    }
                                     : m
                                 )
                               );
@@ -1577,18 +1587,21 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               );
                             }
                           }}
-                          slotProps={{
-                            textField: {
-                              fullWidth: true,
-                              required: true,
-                              error:
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              fullWidth
+                              required
+                              error={
                                 !!errors?.milestones?.[milestone.id]
-                                  ?.workoutDays?.[day.id]?.sessionEndTime,
-                              helperText:
+                                  ?.workoutDays?.[day.id]?.sessionEndTime
+                              }
+                              helperText={
                                 errors?.milestones?.[milestone.id]
-                                  ?.workoutDays?.[day.id]?.sessionEndTime || "",
-                            },
-                          }}
+                                  ?.workoutDays?.[day.id]?.sessionEndTime || ""
+                              }
+                            />
+                          )}
                         />
                       </LocalizationProvider>
                     </Box>

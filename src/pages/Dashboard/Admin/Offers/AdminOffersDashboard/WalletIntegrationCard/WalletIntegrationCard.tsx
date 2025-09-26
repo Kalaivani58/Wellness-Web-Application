@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  Paper,
-  IconButton,
-} from "@mui/material";
+import { Box, Typography, Paper, IconButton } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import wallet from "../../../../../../../src/assets/media/gif/wallet.gif";
 import "./WalletIntegrationCard.scss";
@@ -107,8 +102,12 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
         <Box className="card-body">
           <Box className="left-section">
             <Box className="metric-card full-width">
-              <Typography className="metric-label">Total Offer Created</Typography>
-              <Typography className="metric-value">{totalOffersCreated}</Typography>
+              <Typography className="metric-label">
+                Total Offer Created
+              </Typography>
+              <Typography className="metric-value">
+                {totalOffersCreated}
+              </Typography>
             </Box>
 
             <Box className="metrics-grid">
@@ -118,15 +117,25 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
               </Box>
               <Box className="metric-card">
                 <Typography className="metric-label">Expired Offers</Typography>
-                <Typography className="metric-value">{expiredOffers}</Typography>
+                <Typography className="metric-value">
+                  {expiredOffers}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Approved</Typography>
-                <Typography className="metric-value">{offersApproved}</Typography>
+                <Typography className="metric-label">
+                  Offers Approved
+                </Typography>
+                <Typography className="metric-value">
+                  {offersApproved}
+                </Typography>
               </Box>
               <Box className="metric-card">
-                <Typography className="metric-label">Offers Rejected</Typography>
-                <Typography className="metric-value">{offersRejected}</Typography>
+                <Typography className="metric-label">
+                  Offers Rejected
+                </Typography>
+                <Typography className="metric-value">
+                  {offersRejected}
+                </Typography>
               </Box>
             </Box>
 
@@ -161,7 +170,9 @@ const WalletIntegrationCard: React.FC<WalletIntegrationCardProps> = ({
                   </Typography>
                 </Box>
               </Box>
-              <Typography className="progress-label">Offer Conversion Rate</Typography>
+              <Typography className="progress-label">
+                Offer Conversion Rate
+              </Typography>
             </Box>
           </Box>
 

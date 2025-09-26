@@ -18,7 +18,7 @@ import "./AddMetric.scss";
 import SpinningLoader from "../../../components/SpinningLoader/SpinningLoader";
 import CustomAlert from "../../../components/Alert/CustomAlert";
 import { apiPost, apiGet, apiPut } from "../../../services/ApiServices";
-import * as API from "../../../constants/Api";
+import * as API from "../../../constants/api";
 import { useUserContext } from "../../../context/UserContext";
 
 interface AddMetricPopupProps {
@@ -106,7 +106,7 @@ const AddMetricPopup: React.FC<AddMetricPopupProps> = ({
 
         if (statusCode === 1000) {
           const metricFields = response?.data.metricFields || [];
-          const sortedMetricFields = metricFields.sort((a, b) =>
+          const sortedMetricFields = metricFields.sort((a: { name: string; }, b: { name: any; }) =>
             a.name.localeCompare(b.name)
           );
           setDropDownFeatures(sortedMetricFields);

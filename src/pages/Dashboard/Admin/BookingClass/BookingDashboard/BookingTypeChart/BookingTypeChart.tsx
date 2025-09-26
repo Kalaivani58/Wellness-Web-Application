@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardHeader, IconButton, Box, Typography } from '@mui/material';
+import { Card, CardHeader,  Box, Typography } from '@mui/material';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import './BookingTypeChart.scss';
@@ -23,7 +23,7 @@ const BookingTypeIcon = () => (
 
 
 
-const BookingTypeChart = () => {
+const BookingTypeChart:React.FC = () => {
     return (
         <Card className="booking-type-card">
             <CardHeader
@@ -46,7 +46,7 @@ const BookingTypeChart = () => {
                                 dataKey="value"
 
                             >
-                                {data.map((entry, index) => (
+                                {data.map((_entry, index) => (
                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                 ))}
                             </Pie>

@@ -272,7 +272,7 @@ const WinBackRateCard: React.FC = () => {
     setSettingsAnchorEl(null);
   };
 
-  const handleBarClick = (data: any, index: number): void => {
+  const handleBarClick = (_data: any, index: number): void => {
     if (selectedBucketIndex === index) {
       setSelectedBucketIndex(null);
       setMetricsTitle("Key Metrics - Overall");
@@ -281,7 +281,9 @@ const WinBackRateCard: React.FC = () => {
     }
     const selectedBucket = winBackData.timeBuckets[index];
     setSelectedBucketIndex(index);
-    setMetricsTitle(`Key Metrics - (${getDayRangeDisplay(selectedBucket.days)} Days)`);
+    setMetricsTitle(
+      `Key Metrics - (${getDayRangeDisplay(selectedBucket.days)} Days)`
+    );
     setCurrentMetrics({
       attempts: selectedBucket.attempts,
       avgTimeTaken: selectedBucket.avgTimeTaken,
@@ -466,12 +468,22 @@ const WinBackRateCard: React.FC = () => {
                         />
                         <RechartsTooltip
                           formatter={(value: number | string, name: string) => {
-                            if (name === "winBackRate" && typeof value === "number") {
+                            if (
+                              name === "winBackRate" &&
+                              typeof value === "number"
+                            ) {
                               if (viewMode === "percent") {
-                                return [`${value.toFixed(1)}%`, "Win Back Rate"];
+                                return [
+                                  `${value.toFixed(1)}%`,
+                                  "Win Back Rate",
+                                ];
                               } else {
-                                const chartPoint = chartData.find(point => point.winBackRate === value);
-                                const numericValue = chartPoint ? chartPoint.successfullyReached : 0;
+                                const chartPoint = chartData.find(
+                                  (point) => point.winBackRate === value
+                                );
+                                const numericValue = chartPoint
+                                  ? chartPoint.successfullyReached
+                                  : 0;
                                 return [`${numericValue}`, "Win Back Rate"];
                               }
                             }
@@ -500,7 +512,7 @@ const WinBackRateCard: React.FC = () => {
                           barSize={32}
                           onClick={(data, index) => handleBarClick(data, index)}
                           cursor="pointer"
-                          shape={(props) => {
+                          shape={(props : any) => {
                             const { x, y, width, height, index } = props;
                             const isSelected =
                               selectedBucketIndex === null ||

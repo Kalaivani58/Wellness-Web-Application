@@ -44,7 +44,7 @@ const Wallet: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -115,33 +115,28 @@ const Wallet: React.FC = () => {
       </Box>
 
       <Box className="wallet-tab-navigation">
-
-         <button
+        <button
           className={`tab ${activeTab === "data structure" ? "active" : ""}`}
           onClick={() => setActiveTab("data structure")}
         >
           Data Structure
         </button>
 
-         <button
+        <button
           className={`tab ${activeTab === "dashboard" ? "active" : ""}`}
           onClick={() => setActiveTab("dashboard")}
         >
           Dashboard
         </button>
-       
-       
       </Box>
 
       <Box className="tab-content">
-
-         {activeTab === "data structure" && branchId !== null && (
+        {activeTab === "data structure" && branchId !== null && (
           <WalletDataStructure branchId={branchId} />
         )}
         {activeTab === "dashboard" && branchId !== null && (
           <WalletDashboard branchId={branchId} />
         )}
-       
       </Box>
     </Box>
   );

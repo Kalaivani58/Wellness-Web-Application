@@ -53,14 +53,6 @@ interface ServiceType {
   name: string;
 }
 
-const offerTypeMapping: { [key: string]: string } = {
-  "% Discount": "discount",
-  "Flat % Discount": "discount",
-  Voucher: "voucher",
-  "Wallet Points": "wallet",
-  Goodie: "goodie",
-  Extensions: "extension",
-};
 
 const sortOptions = [
   { label: "Name (A → Z)", sortBy: "member_name", sortDir: "asc" },

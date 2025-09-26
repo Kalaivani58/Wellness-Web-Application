@@ -3,7 +3,6 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import Box from '@mui/material/Box';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import './ReminderTypeSplit.scss';
-import { IconButton } from '@mui/material';
 import dashboard from '../../../../../../assets/media/gif/dashboard.gif';
 
 const data = [
@@ -13,6 +12,10 @@ const data = [
 ];
 
 const RADIAN = Math.PI / 180;
+
+interface RemainderTypeSplitProps{
+  branchId : Number
+}
 
 const renderCustomizedLabel = ({
   cx, cy, midAngle, innerRadius, outerRadius, percent
@@ -33,7 +36,7 @@ const renderCustomizedLabel = ({
   );
 };
 
-const ReminderTypeSplit: React.FC = () => {
+const ReminderTypeSplit: React.FC<RemainderTypeSplitProps> = () => {
   return (
     <Box className="reminder-type-card-split">
 

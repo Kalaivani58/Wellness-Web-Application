@@ -12,8 +12,6 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  TextField,
-  InputAdornment,
   Typography,
   Box,
 } from "@mui/material";
@@ -21,7 +19,6 @@ import {
   ExpandLess,
   ExpandMore,
   Logout,
-  Search,
   People,
   Payment,
   Message,
@@ -34,7 +31,7 @@ import {
 import { LocalOffer as LocalOfferIcon } from "@mui/icons-material";
 import "./CustomSidebar.scss";
 import { useNavigate } from "react-router-dom";
-import * as API from "../../constants/Api";
+import * as API from "../../constants/api";
 import CustomAlert from "../../components/Alert/CustomAlert";
 import { apiPost } from "../../services/ApiServices";
 import Cookies from "js-cookie";
@@ -77,7 +74,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("error");
-  const [searchTerm, setSearchTerm] = useState("");
+ 
 
   const showAlert = (
     message: string,
@@ -129,41 +126,44 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   useEffect(() => {
     const p = location.pathname;
-    setActiveItem(null);
-    setActiveSubItem(null);
 
     if (p.includes("/admin-dashboard/admin-settings")) {
       setActiveItem("Settings");
     } else if (p.includes("/admin-dashboard/pre-payment-management")) {
       setActiveSubItem("Pre-Payment Members");
-      setOpenItems((prev) => ({ ...prev, "Members": true }));
+      setOpenItems((prev) => ({ ...prev, Members: true }));
     } else if (p.includes("/admin-dashboard/post-payment-management")) {
       setActiveSubItem("Post-Payment Members");
-      setOpenItems((prev) => ({ ...prev, "Members": true }));
+      setOpenItems((prev) => ({ ...prev, Members: true }));
     } else if (p.includes("/admin-dashboard/lost-leads")) {
       setActiveSubItem("Lost Leads");
-      setOpenItems((prev) => ({ ...prev, "Members": true }));
+      setOpenItems((prev) => ({ ...prev, Members: true }));
     } else if (p.includes("/admin-dashboard/vendor-management")) {
       setActiveItem("Vendor Management");
     } else if (p.includes("/admin-dashboard/inventory")) {
-      setActiveItem("Inventory");
+      setActiveItem("Inventory Management");
     } else if (p.includes("/admin-dashboard/feedback")) {
       setActiveItem("Feedback");
     } else if (p.includes("/admin-dashboard/offers")) {
-      setActiveItem("Offers");
-    }else if (p.includes("/admin-dashboard/tasks")) { 
-      setActiveItem("Tasks");
+      setActiveItem("Offers Management");
+    } else if (p.includes("/admin-dashboard/tasks")) {
+      setActiveItem("Tasks Management");
+    } else if (p.includes("/admin-dashboard/booking-class")) {
+      setActiveItem("Booking Class");
     } else if (p.includes("/admin-dashboard/survey")) {
-      setActiveItem("Survey");
-        } else if (p.includes("/admin-dashboard/remainder")) {
-      setActiveItem("Remainder");
-      } else if (p.includes("/admin-dashboard/wallet")) {
-      setActiveItem("Wallet");
-        } else if (p.includes("/admin-dashboard/Engagement")) {
-      setActiveItem("Engagement");
+      setActiveItem("Survey Management");
+    } else if (p.includes("/admin-dashboard/remainder")) {
+      setActiveItem("Remainder Management");
+    } else if (p.includes("/admin-dashboard/wallet")) {
+      setActiveItem("Wallet Management");
+    } else if (p.includes("/admin-dashboard/Engagement-Management")) {
+      setActiveItem("Engagement Management");
     } else if (p.includes("/admin-dashboard/dashboard")) {
       setActiveItem("Dashboard");
-    } 
+    } else {
+      setActiveItem(null);
+      setActiveSubItem(null);
+    }
   }, [location.pathname]);
 
   const handleConfirmLogout = () => {
@@ -201,7 +201,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Window />;
       case "members":
         return <PersonAdd />;
-    
+
       case "pre-payment members":
         return <Payment />;
       case "post-payment members":
@@ -220,7 +220,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <Settings />;
       case "feedback":
         return <People />;
-          case "tasks management":
+      case "tasks management":
         return <Assignment />;
       case "reminder management":
         return <LocalOfferIcon />;
@@ -228,13 +228,13 @@ const Sidebar: React.FC<SidebarProps> = ({
         return <LocalOfferIcon />;
       case "offers management":
         return <LocalOfferIcon />;
-         case "Engagement Management":
+      case "Engagement Management":
         return <LocalOfferIcon />;
       case "wallet":
         return <LocalOfferIcon />;
-          case "Booking Class":
+      case "Booking Class":
         return <LocalOfferIcon />;
-        
+
       default:
         return null;
     }
@@ -257,8 +257,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className={`sidebar ${isVisible ? "visible" : "hidden"}`}>
-        <Box className="search-container">
-        </Box>
+        <Box className="search-container"></Box>
 
         <Typography variant="subtitle2" className="menu-category">
           MAIN MENU
@@ -280,12 +279,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                       handleItemClick(item.label, item.onClick);
                     }
                   }}
-                  className={`menu-item ${activeItem === item.label
-                    ? "active"
-                    : isParentOfActiveSubmenu
+                  className={`menu-item ${
+                    activeItem === item.label
+                      ? "active"
+                      : isParentOfActiveSubmenu
                       ? "has-active-submenu"
                       : ""
-                    }`}
+                  }`}
                 >
                   <ListItemIcon className="menu-item-icon">
                     {item.icon || getIconForMenuItem(item.label)}
@@ -325,8 +325,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                               true
                             )
                           }
-                          className={`submenu-item ${activeSubItem === subItem.label ? "active" : ""
-                            }`}
+                          className={`submenu-item ${
+                            activeSubItem === subItem.label ? "active" : ""
+                          }`}
                         >
                           <Box className="submenu-indicator" />
                           <ListItemText

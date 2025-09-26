@@ -13,7 +13,8 @@ import {
   Popover,
   styled,
   Chip,
-  Tooltip, 
+  Tooltip,
+
 } from '@mui/material';
 import { LocalizationProvider, StaticDatePicker, PickersDay } from '@mui/x-date-pickers'; 
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -161,11 +162,12 @@ const MDSessionBuilder = () => {
               <Popover open={Boolean(startDatePickerAnchor)} anchorEl={startDatePickerAnchor} onClose={handleCloseStartDatePicker} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
                 <StaticDatePicker
                   value={startDate}
-                  onChange={(newValue) => { setStartDate(newValue); handleCloseStartDatePicker(); }}
+                  onChange={(newValue) => { setStartDate(newValue); handleCloseStartDatePicker(); } }
                   minDate={minSelectableDate}
-                  shouldDisableDate={shouldDisableDate} 
-                  renderDay={renderDay} 
-                />
+                  shouldDisableDate={shouldDisableDate}
+                  renderDay={renderDay} renderInput={function (): React.ReactElement {
+                    throw new Error('Function not implemented.');
+                  } }                />
               </Popover>
               <Button onClick={handleEndDateClick} className="date-picker-button" disabled={!startDate}>
                 <Typography component="span" className="date-picker-label">End Date</Typography>
@@ -176,12 +178,13 @@ const MDSessionBuilder = () => {
               </Button>
                <Popover open={Boolean(endDatePickerAnchor)} anchorEl={endDatePickerAnchor} onClose={handleCloseEndDatePicker} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
                 <StaticDatePicker 
-                    value={endDate} 
-                    onChange={(newValue) => { setEndDate(newValue); handleCloseEndDatePicker(); }} 
-                    minDate={startDate || minSelectableDate} 
-                    shouldDisableDate={shouldDisableDate}
-                    renderDay={renderDay} 
-                />
+                  value={endDate}
+                  onChange={(newValue) => { setEndDate(newValue); handleCloseEndDatePicker(); } }
+                  minDate={startDate || minSelectableDate}
+                  shouldDisableDate={shouldDisableDate}
+                  renderDay={renderDay} renderInput={function (): React.ReactElement {
+                    throw new Error('Function not implemented.');
+                  } }                />
               </Popover>
               <TextField label="Session Name"  />
               <TextField label="Session Description"  multiline  />

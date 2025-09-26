@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import {
     Card,
     CardContent,
@@ -23,7 +23,9 @@ import {
    
 } from '@mui/icons-material';
 
-
+interface SurveyTableProps {
+  branchId: number;
+}
 import './SurveyTable.scss';
 import searchGif from '../../../../../../../src/assets/media/gif/search.gif';
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
@@ -76,7 +78,7 @@ const StatusDisplay = ({ status }: { status: string }) => (
     </Box>
 );
 
-const SurveyTable = () => {
+const SurveyTable:React.FC<SurveyTableProps> = () => {
     const [category, setCategory] = useState('default');
     const [serviceType, setServiceType] = useState('default');
     const [status, setStatus] = useState('default');

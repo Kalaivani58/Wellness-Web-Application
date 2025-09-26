@@ -234,7 +234,11 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
 
   const closeMuscleModal = () => {
     if (currentMuscle) {
-      setClickedPaths((prev) => ({ ...prev, [currentMuscle.id]: false }));
+      const updatedPaths = { ...clickedPaths };
+      currentMuscle.id.forEach((id) => {
+        updatedPaths[id] = false;
+      });
+      setClickedPaths(updatedPaths);
     }
     setIsMuscleFieldsVisible(false);
     setCurrentMuscle(null);
@@ -248,12 +252,12 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
           ? value
               .split("\n")
               .map((line) => {
-                const trimmedLine = line.trim(); 
+                const trimmedLine = line.trim();
                 return trimmedLine === ""
-                  ? line 
+                  ? line
                   : trimmedLine.startsWith("• ")
-                  ? line 
-                  : `• ${line}`; 
+                  ? line
+                  : `• ${line}`;
               })
               .join("\n")
           : value;
@@ -271,12 +275,12 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
   };
 
   const handleAddMuscle = () => {
-    if (tempSelectedIds.length === 0) return;
+    if (!currentMuscle || tempSelectedIds.length === 0) return;
 
     const newErrors: Record<string, string> = {};
 
-    if (!currentMuscle?.name) newErrors.muscleName = "Muscle name is required*";
-    if (!currentMuscle?.benefit)
+    if (!currentMuscle.name) newErrors.muscleName = "Muscle name is required*";
+    if (!currentMuscle.benefit)
       newErrors.muscleBenefit = "Muscle benefit is required*";
 
     if (Object.keys(newErrors).length > 0) {
@@ -723,7 +727,7 @@ const NewWorkout: React.FC<NewWorkoutProps> = ({
                 error={!!errors.calories}
                 helperText={errors.calories}
                 required
-                slotProps={{
+                inputProps={{
                   htmlInput: {
                     pattern: "^[0-9]*$",
                   },

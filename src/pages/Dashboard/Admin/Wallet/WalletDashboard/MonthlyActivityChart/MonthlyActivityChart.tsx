@@ -14,7 +14,9 @@ import './MonthlyActivityChart.scss';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
 import recurring from '../../../../../../assets/media/gif/recurring.gif'
 
-
+interface MonthlyActivityChartProps {
+  branchId: Number
+}
 const chartData = [
   { name: 'Jan', "Points Awarded": 3250, "Points Redeemed": 2250 },
   { name: 'Feb', "Points Awarded": 3250, "Points Redeemed": 2650 },
@@ -30,8 +32,8 @@ const chartData = [
   { name: 'Dec', "Points Awarded": 4500, "Points Redeemed": 3900 },
 ];
 
-const MonthlyActivityChart = () => {
-  const dataPointWidth = 70; 
+const MonthlyActivityChart: React.FC<MonthlyActivityChartProps> = () => {
+  const dataPointWidth = 70;
   const calculatedChartWidth = dataPointWidth * chartData.length;
 
   return (
@@ -52,9 +54,9 @@ const MonthlyActivityChart = () => {
         <Box className="monthly-y-axis-label">
           <Typography variant="caption">Points</Typography>
         </Box>
-        
+
         <Box className="monthly-chart-container">
-    
+
           <Box className="monthly-fixed-y-axis">
             <Box className="monthly-y-tick">5000</Box>
             <Box className="monthly-y-tick">4000</Box>
@@ -74,14 +76,14 @@ const MonthlyActivityChart = () => {
                   <CartesianGrid strokeDasharray="4 4" vertical={false} />
                   <ReferenceLine y={0} stroke="#888888" strokeWidth={1.5} />
                   <XAxis dataKey="name" tickLine={false} axisLine={false} dy={10} />
-                      
-                  <YAxis 
+
+                  <YAxis
                     hide={true}
-                    domain={[0, 5000]} 
-                    ticks={[0, 1000, 2000, 3000, 4000, 5000]} 
+                    domain={[0, 5000]}
+                    ticks={[0, 1000, 2000, 3000, 4000, 5000]}
                   />
                   <Tooltip />
-                  
+
                   <Line
                     type="stepAfter"
                     dataKey="Points Awarded"
@@ -101,7 +103,7 @@ const MonthlyActivityChart = () => {
             </Box>
           </Box>
         </Box>
-        
+
 
         <Box className="monthly-fixed-legend">
           <Box className="monthly-legend-item">

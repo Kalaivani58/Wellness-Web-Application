@@ -205,7 +205,7 @@ const StockUsageCard: React.FC<StockUsageCardProps> = ({
   }, [branchId, timePeriod, isDataChanged]);
 
   const handleTimePeriodChange = (
-    event: React.MouseEvent<HTMLElement>,
+    _event: React.MouseEvent<HTMLElement>,
     newTimePeriod: string | null
   ) => {
     if (newTimePeriod !== null) {

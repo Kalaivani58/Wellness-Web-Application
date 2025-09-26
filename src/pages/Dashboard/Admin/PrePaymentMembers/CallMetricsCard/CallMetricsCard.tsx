@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
   Phone,
-  MessageCircle,
   Check,
   PhoneCall,
   ArrowRightCircle,
@@ -71,7 +70,6 @@ interface MetricRowProps {
 const CallMetricsCard: React.FC = () => {
   const [viewMode, setViewMode] = useState<"number" | "percent">("number");
   const [showMessageIcon, setShowMessageIcon] = useState<boolean>(false);
-  const [messageDialogOpen, setMessageDialogOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [callsData, setCallsData] = useState<CallsData>({
@@ -268,19 +266,20 @@ const CallMetricsCard: React.FC = () => {
   };
 
   const displayOverallAdherence = (): string => {
-    if (callsData.totalCompleted === 0 || callsData.totalAttempts === 0) return "-";
-    
+    if (callsData.totalCompleted === 0 || callsData.totalAttempts === 0)
+      return "-";
+
     if (viewMode === "percent") {
-      const percentage = calculatePercentage(callsData.totalCompleted, callsData.totalAttempts);
+      const percentage = calculatePercentage(
+        callsData.totalCompleted,
+        callsData.totalAttempts
+      );
       return `${percentage.toFixed(1)}%`;
     } else {
       return callsData.callAdherence.toFixed(1);
     }
   };
 
-  const handleOpenMessageDialog = (): void => {
-    setMessageDialogOpen(true);
-  };
 
   const handleMessageClick = (): void => {
     showAlert("Message dialog would open here", "info");

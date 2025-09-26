@@ -1,7 +1,7 @@
 import React from 'react'
 import ClassSchedule from './ClassSchedule/ClassSchedule'
 
-const BookingDataStructure = () => {
+const BookingDataStructure:React.FC = () => {
     return(
        <ClassSchedule/>
     )

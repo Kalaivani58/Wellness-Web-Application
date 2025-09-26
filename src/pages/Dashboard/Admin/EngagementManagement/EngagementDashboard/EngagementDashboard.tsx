@@ -7,7 +7,7 @@ import BudgetVarianceChart from './BudgetVarianceChart/BudgetVarianceChart'
 import { Box } from '@mui/material'
 import './EngagementDashboard.scss'
 
-const EngagementDashboard = () => {
+const EngagementDashboard:React.FC = () => {
   return (
     <Box className="engagement-dashboard-wrapper">
 

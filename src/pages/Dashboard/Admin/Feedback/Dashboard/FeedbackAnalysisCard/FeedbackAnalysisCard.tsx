@@ -11,7 +11,6 @@ import {
   MenuItem as MuiMenuItem,
 } from "@mui/material";
 
-import dayjs from "dayjs";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./FeedbackAnalysisCard.scss";
 import { apiGet } from "../../../../../../services/ApiServices";
@@ -114,7 +113,7 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
         }
         setCategoryFilterId("all");
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert("Error fetching service types", "error");
         setAllServicesData([]);
         setServiceFilterId("");
@@ -175,7 +174,7 @@ const FeedbackAnalysisCard: React.FC<FeedbackAnalysisCardProps> = ({
           setTotalFeedback(0);
         }
       })
-      .catch((error) => {
+      .catch((_error) => {
         showAlert("Error fetching feedback data", "error");
         setFeedbackData([
           { name: "Positive", value: 0, color: "positive" },

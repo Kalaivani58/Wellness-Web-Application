@@ -5,7 +5,7 @@ import {
   Select,
   MenuItem,
   SelectChangeEvent,
-  Typography
+  Typography,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
 import dayjs from "dayjs";
@@ -40,7 +40,7 @@ const Survey: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  }, []);
+  });
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -80,12 +80,11 @@ const Survey: React.FC = () => {
         onClose={() => setIsAlertVisible(false)}
       />
 
-      {/* Header Section */}
       <Box className="survey-header">
         <Box className="survey-header-left">
           <Typography className="survey-title">Survey Management</Typography>
           <Typography variant="subtitle2" className="survey-today-date">
-          {today}
+            {today}
           </Typography>
         </Box>
 
@@ -110,8 +109,6 @@ const Survey: React.FC = () => {
           </FormControl>
         </Box>
       </Box>
-
-      {/* Content */}
       <Box className="survey-tab-content">
         {branchId !== null && <SurveyManagement branchId={branchId} />}
       </Box>

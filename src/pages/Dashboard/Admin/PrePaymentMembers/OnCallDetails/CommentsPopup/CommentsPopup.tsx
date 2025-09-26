@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -136,7 +136,7 @@ const CommentsPopup: React.FC<CommentsPopupProps> = ({
                 placeholder="Rephrased comment..."
                 className="comment-field"
                 value={paraphrasedText}
-                slotProps={{
+                inputProps={{
                   input: {
                     readOnly: true,
                   },

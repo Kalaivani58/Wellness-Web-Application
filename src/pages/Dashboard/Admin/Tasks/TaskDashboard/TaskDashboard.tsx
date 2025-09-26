@@ -5,13 +5,17 @@ import TaskTrendOverTime from './TaskTrendOverTime/TaskTrendOverTime';
 import IndividualKpi from './IndividualKpi/IndividualKpi';
 import './TaskDashboard.scss';
 
-const TaskDashboard: React.FC = () => {
+interface TaskDashboardProps {
+  branchId: number;
+}
+
+const TaskDashboard:React.FC<TaskDashboardProps> = ({ branchId }) => {
   return (
    
     <Box className="tasks-dashboard">
-      <TasksByServiceModule />
-      <TaskTrendOverTime />
-      <IndividualKpi />
+      <TasksByServiceModule branchId={branchId}/>
+      <TaskTrendOverTime branchId={branchId} />
+      <IndividualKpi branchId={branchId} />
  
     </Box>
   );

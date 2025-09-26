@@ -25,7 +25,7 @@ const SmileyIcon = () => (
   </Box>
 );
 
-const FeedbackChart = () => {
+const FeedbackChart:React.FC = () => {
   return (
     <Card className="feedback-rating-card">
       <Box className="feedback-rating-card-content-wrapper">
