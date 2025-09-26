@@ -1062,7 +1062,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           endDate: milestone.endDate
             ? getStartOfDayTimestamp(milestone.endDate)
             : null,
-          workoutDays: milestone.workoutDays.reduce((dayObj, day) => {
+          workoutDays: milestone.workoutDays.reduce((dayObj:any, day:any) => {
             dayObj[day.id] = {
               id: day.id,
               sessionStartTime: day.sessionStartTime
@@ -1071,7 +1071,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
               sessionEndTime: day.sessionEndTime
                 ? convertDayjsToTimestamp(day.sessionEndTime)
                 : null,
-              workouts: day.workouts.reduce((workoutObj, workout) => {
+              workouts: day.workouts.reduce((workoutObj:any, workout:any)  => {
                 workoutObj[workout.id] = {
                   id: workout.id,
                   name: workout.name,
@@ -1189,7 +1189,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
 
           if (statusCode === 1000) {
             showAlert("Workout Plan created successfully.", "success");
-            OnCreate(response?.data.id);
+            OnCreate?.(response?.data.id);
           } else {
             showAlert(message || "Failed to create workout plan.", "error");
           }
@@ -1220,7 +1220,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
       .then((data) => {
         if (data.status.code === 1000) {
           showAlert("Workout updated successfully", "success");
-          OnCreate(data?.data.id);
+          OnCreate?.(data?.data.id);
         } else {
           showAlert(
             data.status.message ||
@@ -1262,7 +1262,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         >
           <Button
             variant="outlined"
-            onClick={() => onCancel()}
+            onClick={() => onCancel?.()}
             className="cancel-button"
           >
             Cancel
@@ -1312,7 +1312,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
         }}
         value={workoutPlanName}
         error={!!errors.workoutPlanName}
-        helperText={errors.workoutPlanName}
+        helperText={errors.workoutPlanName || ""}
         sx={{ my: 1 }}
       />
 
@@ -1345,23 +1345,24 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           <TimePicker
             label="Session Start Time"
             value={sessionStartTime}
-            onChange={(newValue) => {
+            onChange={(newValue: Dayjs | null) => {
               if (newValue) {
                 setSessionStartTime(newValue);
                 clearFieldError("sessionStartTime");
               }
             }}
-            slotProps={{
-              textField: {
-                fullWidth: true,
-                required: true,
-                error: !!errors.sessionStartTime,
-                helperText: errors.sessionStartTime,
-              },
-            }}
-            sx={{
-              flex: 2,
-            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                fullWidth
+                required
+                error={!!errors.sessionStartTime}
+                helperText={errors.sessionStartTime || ""}
+                sx={{
+                  flex: 2,
+                }}
+              />
+            )}
           />
         </LocalizationProvider>
         <Typography
@@ -1382,23 +1383,24 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
           <TimePicker
             label="Session End Time"
             value={sessionEndTime}
-            onChange={(newValue) => {
+            onChange={(newValue: Dayjs | null) => {
               if (newValue) {
                 setSessionEndTime(newValue);
                 clearFieldError("sessionEndTime");
               }
             }}
-            slotProps={{
-              textField: {
-                fullWidth: true,
-                required: true,
-                error: !!errors.sessionEndTime,
-                helperText: errors.sessionEndTime,
-              },
-            }}
-            sx={{
-              flex: 3,
-            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                fullWidth
+                required
+                error={!!errors.sessionEndTime}
+                helperText={errors.sessionEndTime || ""}
+                sx={{
+                  flex: 3,
+                }}
+              />
+            )}
           />
         </LocalizationProvider>
         <Typography
@@ -1441,45 +1443,51 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                   value={
                     milestone.startDate ? dayjs(milestone.startDate) : null
                   }
-                  onChange={(newValue) =>
+                  onChange={(newValue: Dayjs | null) =>
                     updateMilestone(milestone.id, "startDate", newValue)
                   }
                   minDate={today}
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      required: true,
-                      error: !!errors.milestones?.[milestone.id]?.startDate,
-                      helperText:
-                        errors.milestones?.[milestone.id]?.startDate || "",
-                      InputProps: {
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      fullWidth
+                      required
+                      sx={{ my: 1 }}
+                      error={!!errors.milestones?.[milestone.id]?.startDate}
+                      helperText={
+                        errors.milestones?.[milestone.id]?.startDate || ""
+                      }
+                      InputProps={{
+                        ...params.InputProps,
                         inputComponent: CustomInputComponent,
-                      },
-                    },
-                  }}
-                  sx={{ my: 1 }}
+                      }}
+                    />
+                  )}
                 />
 
                 <DatePicker
                   label="End Date"
                   value={milestone.endDate ? dayjs(milestone.endDate) : null}
-                  onChange={(newValue) =>
+                  onChange={(newValue: Dayjs | null) =>
                     updateMilestone(milestone.id, "endDate", newValue)
                   }
                   minDate={today}
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      required: true,
-                      error: !!errors.milestones?.[milestone.id]?.endDate,
-                      helperText:
-                        errors.milestones?.[milestone.id]?.endDate || "",
-                      InputProps: {
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      fullWidth
+                      required
+                      sx={{ my: 1 }}
+                      error={!!errors.milestones?.[milestone.id]?.endDate}
+                      helperText={
+                        errors.milestones?.[milestone.id]?.endDate || ""
+                      }
+                      InputProps={{
+                        ...params.InputProps,
                         inputComponent: CustomInputComponent,
-                      },
-                    },
-                  }}
-                  sx={{ my: 1 }}
+                      }}
+                    />
+                  )}
                 />
               </LocalizationProvider>
 
@@ -1501,7 +1509,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               ? dayjs(day.sessionStartTime, "HH:mm")
                               : null
                           }
-                          onChange={(newValue) => {
+                          onChange={(newValue: Dayjs | null) => {
                             if (newValue) {
                               setMilestones((prev) =>
                                 prev.map((m) =>
@@ -1527,19 +1535,22 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               );
                             }
                           }}
-                          slotProps={{
-                            textField: {
-                              fullWidth: true,
-                              required: true,
-                              error:
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              fullWidth
+                              required
+                              error={
                                 !!errors?.milestones?.[milestone.id]
-                                  ?.workoutDays?.[day.id]?.sessionStartTime,
-                              helperText:
+                                  ?.workoutDays?.[day.id]?.sessionStartTime
+                              }
+                              helperText={
                                 errors?.milestones?.[milestone.id]
                                   ?.workoutDays?.[day.id]?.sessionStartTime ||
-                                "",
-                            },
-                          }}
+                                ""
+                              }
+                            />
+                          )}
                         />
                       </LocalizationProvider>
                     </Box>
@@ -1553,7 +1564,7 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               ? dayjs(day.sessionEndTime, "HH:mm")
                               : null
                           }
-                          onChange={(newValue) => {
+                          onChange={(newValue: Dayjs | null) => {
                             if (newValue) {
                               setMilestones((prev) =>
                                 prev.map((m) =>
@@ -1576,18 +1587,21 @@ const CreateWorkoutPlan: React.FC<CreateWorkoutPlanProps> = ({
                               );
                             }
                           }}
-                          slotProps={{
-                            textField: {
-                              fullWidth: true,
-                              required: true,
-                              error:
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              fullWidth
+                              required
+                              error={
                                 !!errors?.milestones?.[milestone.id]
-                                  ?.workoutDays?.[day.id]?.sessionEndTime,
-                              helperText:
+                                  ?.workoutDays?.[day.id]?.sessionEndTime
+                              }
+                              helperText={
                                 errors?.milestones?.[milestone.id]
-                                  ?.workoutDays?.[day.id]?.sessionEndTime || "",
-                            },
-                          }}
+                                  ?.workoutDays?.[day.id]?.sessionEndTime || ""
+                              }
+                            />
+                          )}
                         />
                       </LocalizationProvider>
                     </Box>

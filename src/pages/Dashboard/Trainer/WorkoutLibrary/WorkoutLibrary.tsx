@@ -267,7 +267,9 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
 
   const handleCreateWorkout = (workoutId: number) => {
     fetchWorkouts(activeTab, selectedSubcategories, selectedLevels);
-    editCallback();
+ if (editCallback) {
+      editCallback();
+    }
     handleOpenDetails(workoutId);
   };
 
@@ -296,7 +298,7 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
 
   const ITEM_TYPE = "WORKOUT";
 
-  const DraggableWorkoutCard = ({ workout }) => {
+  const DraggableWorkoutCard = ({ workout }: { workout: any }) => {
     const [{ isDragging }, drag] = useDrag(() => ({
       type: ITEM_TYPE,
       item: { workout, activeTab },
