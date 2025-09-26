@@ -178,7 +178,7 @@ const AdminSettings: React.FC = () => {
         )}
 
         {tabValue === 11 && selectedBranchId !== null && (
-          <EngagementSettings branchId={selectedBranchId} />
+          <EngagementSettings  />
         )}
       </Box>
     </Box>

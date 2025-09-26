@@ -335,7 +335,7 @@ const WorkoutLibrary: React.FC<{ topValue?: string }> = ({
                     <Box className="workout-level">
                       <Box
                         sx={{
-                          backgroundColor: level.color,
+                          "backgroundColor": level.color,
                         }}
                         className="level-indicator"
                       />

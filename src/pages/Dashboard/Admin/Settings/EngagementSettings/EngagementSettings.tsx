@@ -9,7 +9,7 @@ const useUserRole = () => {
   return 'md';
 };
 
-const EngagementSettings = () => {
+const EngagementSettings:React.FC = () => {
   const userRole = useUserRole();
 
   if (userRole === 'admin') {

@@ -537,7 +537,12 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
       handleClosePopover();
     };
 
+    
     const handleDateChange = (newValue: Dayjs | null) => {
+      if (!newValue) {
+        handleClearDate();
+        return;
+      }
       if (activePicker === "start") {
         if (newValue && newValue.isBefore(dayjs().startOf("minute"))) {
           showAlert("Start date cannot be in the past.", "warning");
@@ -612,7 +617,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
       setServiceCount(event.target.value);
     };
 
-    const onDragEnd = (result: DropResult) => {
+    const onDragEnd = (result: any) => {
       const { source, destination } = result;
       if (!destination) return;
 
@@ -954,7 +959,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                       >
                         <CloseIcon />
                       </IconButton>
-                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <StaticDateTimePicker
                           value={
                             activePicker === "start"
@@ -970,12 +975,12 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                               ? startDate || dayjs()
                               : dayjs()
                           }
-                          slotProps={{
+                          componentsProps={{
                             actionBar: {
                               actions: ["clear", "accept"],
-                              onClear: handleClearDate,
                             },
                           }}
+                          renderInput={(params) => <TextField {...params} />}
                         />
                       </LocalizationProvider>
                     </Box>
