@@ -12,7 +12,7 @@
   @include flexBox($align-items: center, $justify-content: space-between);
   .date-display {
     color: #666;
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 600;
   }
 }
