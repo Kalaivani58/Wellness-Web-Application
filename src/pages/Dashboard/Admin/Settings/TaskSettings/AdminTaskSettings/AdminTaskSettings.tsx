@@ -9,7 +9,7 @@ interface AdminTaskSettingsProps {
   branchId: number;
 }
 
-const AdminTaskSettings: React.FC<AdminTaskSettingsProps> = ({ branchId }) => {
+const AdminTaskSettings: React.FC<AdminTaskSettingsProps> = () => {
   return (
     <Box className="admin-task-settings-container">
       <TaskSourceMappingTable />

@@ -174,7 +174,7 @@ const AdminSettings: React.FC = () => {
           <WalletSettings branchId={selectedBranchId} />
         )}
         {tabValue === 10 && selectedBranchId !== null && (
-          <BookingSettings branchId={selectedBranchId} />
+          <BookingSettings  />
         )}
 
         {tabValue === 11 && selectedBranchId !== null && (

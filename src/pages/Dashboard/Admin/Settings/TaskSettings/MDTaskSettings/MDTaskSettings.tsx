@@ -12,7 +12,7 @@ interface MDTaskSettingsProps {
   branchId: number;
 }
 
-const MDTaskSettings: React.FC<MDTaskSettingsProps> = ({ branchId }) => {
+const MDTaskSettings: React.FC<MDTaskSettingsProps> = () => {
   return (
     <Box className="md-task-settings">
   

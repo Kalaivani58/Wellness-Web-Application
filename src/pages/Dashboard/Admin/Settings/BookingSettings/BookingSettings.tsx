@@ -6,11 +6,9 @@ import ConfigurationCard from './ConfigurationCard/ConfigurationCard';
 import { Box } from '@mui/material';
 import './BookingSettings.scss';
 
-interface BookingSettingsProps {
-  branchId: number;
-}
 
-const BookingSettings: React.FC<BookingSettingsProps> = ({ branchId }) => {
+
+const BookingSettings: React.FC = () => {
   return (
     <>
       <ClassBuilder />

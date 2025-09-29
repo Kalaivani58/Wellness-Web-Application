@@ -58,6 +58,9 @@ export const getStartOfDayTimestamp = (date: Dayjs): number => {
 };
 
 export const convertDayjsToTimestamp = (date: Dayjs | null): number => {
+  if (!date) {
+    throw new Error("Date cannot be null");
+  }
   const timestamp = date.utc(true).valueOf() / 1000;
   return timestamp;
 };

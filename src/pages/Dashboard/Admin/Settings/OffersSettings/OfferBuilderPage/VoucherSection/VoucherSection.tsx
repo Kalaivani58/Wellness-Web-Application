@@ -57,7 +57,7 @@ const voucherOptions = [
 ];
 
 const VoucherSection: React.FC<VoucherPointsSectionProps> = ({
-  branchId,
+ 
   serviceTypeName,
   targetAudience,
   handleCreateOfferRuleApi,

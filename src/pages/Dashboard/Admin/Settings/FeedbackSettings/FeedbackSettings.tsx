@@ -54,8 +54,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewData, setPreviewData] = useState<any>(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [createdDate, setCreatedDate] = useState<Dayjs | null>(null);
+  const [createdDate] = useState<Dayjs | null>(null);
   const builderRef = useRef<HTMLDivElement>(null);
   const [isAlertVisible, setIsAlertVisible] = useState<boolean>(false);
   const [alertMessage, setAlertMessage] = useState<string>("");
@@ -276,7 +275,7 @@ const FeedbackSettings = ({ branchId }: { branchId: number }) => {
     fetchServiceSettings();
   };
 
-  const handleAddService = (newService: { name: string }) => {
+  const handleAddService = (_newService: { name: string }) => {
     showAlert(
       "Adding new service types via the UI is not yet implemented.",
       "info"

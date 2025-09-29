@@ -6,7 +6,7 @@ import ConfidenceLevelCard from "./ConfidenceLevelCard/ConfidenceLevelCard";
 import SurveyTable from "./SurveyTable/SurveyTable";
 import "./SurveyManagement.scss";
 interface SurveyManagementProps {
-  branchId: number; // Corrected: lowercase 'n' for the type
+  branchId: number; 
 }
 const SurveyManagement: React.FC<SurveyManagementProps> = ({branchId}) => {
   return (

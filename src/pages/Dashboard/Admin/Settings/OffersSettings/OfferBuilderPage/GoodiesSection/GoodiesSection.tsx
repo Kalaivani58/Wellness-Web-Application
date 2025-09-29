@@ -59,7 +59,7 @@ interface GoodiesSectionProps {
 }
 
 const GoodiesSection: React.FC<GoodiesSectionProps> = ({
-  branchId,
+  
   serviceTypeName,
   targetAudience,
   handleCreateOfferRuleApi,

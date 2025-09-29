@@ -8,7 +8,7 @@ interface SurveySettingsProps {
 }
 
 
-const SurveySettings: React.FC<SurveySettingsProps> = ({ branchId }) => {
+const SurveySettings: React.FC<SurveySettingsProps> = ({}) => {
   return (
     <Box>
       <SurveyBuilder/>

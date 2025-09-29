@@ -148,8 +148,8 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({
   const [loadingOffers, setLoadingOffers] = useState<boolean>(false);
 
   const [page, setPage] = useState<number>(0);
-  const [totalOffers, setTotalOffers] = useState<number>(0);
-  const [count, setCount] = useState<number>(0);
+  const [, setTotalOffers] = useState<number>(0);
+  const [, setCount] = useState<number>(0);
   const [hasMore, setHasMore] = useState(true);
 
   const [offers, setOffers] = useState<Offer[]>([]);
@@ -739,7 +739,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({
                   }
                   onClick={() =>
                     handleGenerateOffer({
-                      serviceType: serviceType.name,
+                      serviceType: serviceType?.name || "",
                       offerType: offerType,
                       targetAudience: audience,
                       purpose: offerPurpose,
@@ -853,7 +853,7 @@ const OfferBuilderPage: React.FC<OfferBuilderPageProps> = ({
                               className="action-icon-button"
                               onClick={() =>
                                 handleGenerateOffer({
-                                  serviceType: serviceType.name,
+                                  serviceType: serviceType?.name || "",
                                   offerType: offerType,
                                   targetAudience: audience,
                                   purpose: offerPurpose,

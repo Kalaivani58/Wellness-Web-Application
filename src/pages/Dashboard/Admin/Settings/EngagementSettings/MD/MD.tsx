@@ -5,7 +5,7 @@ import BufferPolicySettings from './BufferPolicySettings/BufferPolicySettings'
 
 
 
-const Admin = () => {
+const MD:React.FC = () => {
     return (
         <>
     <MDSessionBuilder/>
@@ -16,4 +16,4 @@ const Admin = () => {
     )
 }
 
-export default Admin
+export default MD;

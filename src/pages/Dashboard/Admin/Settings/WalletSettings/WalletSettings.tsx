@@ -8,7 +8,7 @@ interface WalletSettingsProps {
   branchId: number;
 }
 
-const WalletSettings: React.FC<WalletSettingsProps> = ({ branchId }) => {
+const WalletSettings: React.FC<WalletSettingsProps> = () => {
   return (
     <>
       <RewardTriggers />

@@ -9,7 +9,7 @@ import NotificationRemainder from "./NotificationRemainder/NotificationRemainder
 import ReminderConsole from "./ReminderConsole/ReminderConsole";
 import './RemainderSettings.scss';
 
-const RemainderSettings: React.FC<{ branchId: number }> = ({ branchId }) => {
+const RemainderSettings: React.FC<{ branchId: number }> = ({ }) => {
   return (
     <Box className="reminder-settings-page">
 

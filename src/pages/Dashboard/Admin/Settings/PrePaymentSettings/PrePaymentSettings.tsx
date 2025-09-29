@@ -50,7 +50,7 @@ interface Features {
 const PrePaymentSettings: React.FC<PrepaymentSettingsProps> = ({
   branchId,
 }) => {
-  const location = useLocation<{ highlightFunnel?: boolean }>();
+  const location = useLocation(); // FIX: Removed generic type argument
   const navigate = useNavigate();
   const [highlightFunnel, setHighlightFunnel] = useState(
     location.state?.highlightFunnel ?? false

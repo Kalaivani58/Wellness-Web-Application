@@ -13,13 +13,13 @@ import {
   TextField,
 } from "@mui/material";
 import "./LostLeadsSettings.scss";
-import {
-  apiGet,
-  apiPost,
-  apiPut,
-  apiDelete,
-} from "../../../../../services/ApiServices";
-import * as API from "../../../../../constants/api";
+// import {
+//   apiGet,
+//   apiPost,
+//   apiPut,
+//   apiDelete,
+// } from "../../../../../services/ApiServices";
+// import * as API from "../../../../../constants/api";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 
 type LostLeadsSettingsProps = {
@@ -170,10 +170,6 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
     setIsEditingItem(true);
   };
 
-  const openDeleteConfirmation = (itemId: number) => {
-    setSelectedItemId(itemId);
-    setOpenDeleteDialog(true);
-  };
 
   const resetDialogStates = () => {
     setIsAddingNewItem(false);
@@ -214,7 +210,7 @@ const LostLeadsSettings: React.FC<LostLeadsSettingsProps> = ({ branchId }) => {
                     </Typography>
                   </Box>
                 ) : (
-                  checklistItems.map((item, index) => (
+                  checklistItems.map((item, _index) => (
                     <Box key={item.id} className="table-row">
                       <Typography
                         className="table-cell item-name"
