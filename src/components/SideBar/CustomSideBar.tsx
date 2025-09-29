@@ -29,7 +29,7 @@ import {
   Assignment,
 } from "@mui/icons-material";
 import { LocalOffer as LocalOfferIcon } from "@mui/icons-material";
-import "./CustomSidebar.scss";
+import "./CustomSideBar.scss";
 import { useNavigate } from "react-router-dom";
 import * as API from "../../constants/api";
 import CustomAlert from "../../components/Alert/CustomAlert";
