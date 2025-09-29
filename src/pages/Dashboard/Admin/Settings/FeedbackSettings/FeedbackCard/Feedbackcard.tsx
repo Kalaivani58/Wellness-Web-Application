@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Typography, Button, Paper } from "@mui/material";
 import { Edit, Delete, Visibility } from "@mui/icons-material";
-import "./FeedbackCard.scss";
+import "./Feedbackcard.scss";
 
 export interface Feedback {
   id: number;
