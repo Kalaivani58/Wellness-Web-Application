@@ -22,7 +22,7 @@ import reengagementCardIcon from "../../../../../assets/media/gif/reengagement_c
 import * as API from "../../../../../constants/api";
 import { apiGet } from "../../../../../services/ApiServices";
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
-import "./ReEngagementCard.scss";
+import "./ReengagementCard.scss";
 
 const channelColors = {
   whatsapp: "#25D366",
