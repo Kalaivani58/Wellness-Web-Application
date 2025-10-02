@@ -347,3 +347,7 @@ export const GET_SURVEY_CATEGORIES_API = `${BASE_URL}/survey-management/survey/c
 export const GENERATE_SURVEY_QUESTIONS_API = `${BASE_URL}/survey-management/survey/generate-questions`;
 
 export const REGENERATE_SURVEY_QUESTION_API = `${BASE_URL}/survey-management/survey/regenerate-question`;
+
+export const GET_SURVEY_RESPONSES_API = `${BASE_URL}/survey-management/survey/responses`;
+
+
