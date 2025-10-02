@@ -180,7 +180,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          const { title, questions } = response;
+          const { title, questions } = response.data;
           setSurveyTitle(title);
           setSurveyQuestions(questions);
         } else {
@@ -201,7 +201,6 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
       category: category,
       audience: audience,
       purpose: surveyPurpose,
-      question_id: id,
     };
 
     apiPost(API.REGENERATE_SURVEY_QUESTION_API, requestBody)
@@ -210,12 +209,16 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          const { question, options, id } = response;
-          setSurveyQuestions((currentQuestions) =>
-            currentQuestions.map((q) =>
-              q.id === id ? { ...q, text: question, options: options } : q
-            )
-          );
+          const [firstQuestion] = response.data.questions;
+          if (firstQuestion) {
+            const { question, options } = firstQuestion;
+            console.log(question, options);
+            setSurveyQuestions((currentQuestions) =>
+              currentQuestions.map((q) =>
+                q.id === id ? { ...q, question: question, options } : q
+              )
+            );
+          }
         } else {
           showAlert(
             message || "Failed to re-generate the survey question",
@@ -266,6 +269,8 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
           setCategory("");
           setAudience("");
           setSurveyPurpose("");
+          setStartDate(null);
+          setEndDate(null);
         } else {
           showAlert(message || "Failed to create survey", "error");
         }
@@ -560,6 +565,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
                       <DateTimePicker
                         label="Start Date"
                         value={startDate}
+                        inputFormat="DD/MM/YYYY hh:mm A"
                         onChange={(newValue) =>
                           handleDateChange(newValue, "start")
                         }
@@ -576,6 +582,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
                       <DateTimePicker
                         label="End Date"
                         value={endDate}
+                        inputFormat="DD/MM/YYYY hh:mm A"
                         onChange={(newValue) =>
                           handleDateChange(newValue, "end")
                         }

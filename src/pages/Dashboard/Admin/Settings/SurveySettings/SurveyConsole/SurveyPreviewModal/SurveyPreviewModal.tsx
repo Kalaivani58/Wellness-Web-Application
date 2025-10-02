@@ -2,56 +2,70 @@ import { Box, Typography, Modal, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import "./SurveyPreviewModal.scss";
 
-interface Survey {
-  name: string;
-  createdOn: string;
-  schedule: string;
-  activePeriod: string;
-  status: string;
-  confidence: string;
+interface SurveyOption {
+  text?: string;
+  points?: number;
+}
+
+interface SurveyQuestion {
+  id: number;
+  question: string;
+  options: (string | SurveyOption)[];
+}
+
+interface ConfidenceLevel {
+  from: number;
+  to: number;
+  level: string;
+}
+
+interface SurveyForm {
+  id: number;
+  branchId: number;
+  title: string;
+  category: string;
+  questions: SurveyQuestion[];
+  startDate: string;
+  endDate: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: number;
+  purpose: string;
   audience: string;
+  confidenceLevel: ConfidenceLevel[];
+  status: string;
   count: number;
 }
 
 interface SurveyPreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
-  surveyData: Survey | null;
-  surveyType: string;
+  surveyData: SurveyForm | null;
 }
 
-const mockQuestions = [
-  { text: "How would you rate the cleanliness of the gym facility?", tag: "Service" },
-  { text: "How satisfied are you with the equipment availability and condition?", tag: "Employee" },
-  { text: "How do you rate the trainer's professionalism and support?", tag: "Service" },
-  { text: "How would you rate the cleanliness of the gym facility?", tag: "Employee" },
-  { text: "How would you rate the cleanliness of the gym facility?", tag: "Service" },
-  { text: "How would you rate the overall ambiance and environment of the gym?", tag: "Employee" },
-  { text: "How would you rate the cleanliness of the gym facility?", tag: "Sentiment" },
-  { text: "How likely are you to recommend this gym to a friend or colleague?", tag: "Sentiment" },
-  { text: "How would you rate the cleanliness of the gym facility?", tag: "Service" },
-  { text: "How satisfied are you with the equipment availability and condition?", tag: "Sentiment" },
-];
 
 const SurveyPreviewModal: React.FC<SurveyPreviewModalProps> = ({
   isOpen,
   onClose,
   surveyData,
-  surveyType,
 }) => {
   if (!surveyData) return null;
 
-  const nameLabel = surveyType === "Feedback" ? "Feedback Name" : "Survey Name";
-  const purposeLabel = surveyType === "Feedback" ? "Feedback Purpose" : "Survey Purpose";
-  
+  const [datePart, timePart] = surveyData.createdAt.split("T");
+  const [year, month, day] = datePart.split("-");
+  const [hour, minute] = timePart.split(":");
+
+  const formatted = `${day}/${month}/${year} - ${hour}:${minute}`;
+
   const details = {
-      Audience: surveyData.audience,
-    "Service Type": "PT Session",
-    Type: "Transformation",
-    [nameLabel]: surveyData.name,
-    [purposeLabel]: "--",
-    "Created On": surveyData.createdOn,
-    "Active Period": surveyData.activePeriod,
+    Name: surveyData.title,
+    Category: surveyData.category,
+    Audience: surveyData.audience,
+    Purpose: surveyData.purpose,
+    "Created On": formatted,
+    "Start Date": surveyData.startDate,
+    "End Date": surveyData.endDate,
     Status: surveyData.status,
     Count: surveyData.count,
   };
@@ -63,7 +77,7 @@ const SurveyPreviewModal: React.FC<SurveyPreviewModalProps> = ({
           <CloseIcon />
         </IconButton>
         <Typography variant="h5" className="modal-title">
-          {surveyType} Preview
+          Survey Preview
         </Typography>
         <Box className="modal-content-body">
           <Box className="details-section">
@@ -71,18 +85,18 @@ const SurveyPreviewModal: React.FC<SurveyPreviewModalProps> = ({
               <Box className="detail-row" key={key}>
                 <Typography className="detail-key">{key}</Typography>
                 <Typography className="detail-colon">:</Typography>
-                <Typography className="detail-value">{String(value)}</Typography>
+                <Typography className="detail-value">
+                  {String(value)}
+                </Typography>
               </Box>
             ))}
           </Box>
           <Box className="questions-section">
-            {mockQuestions.map((q, index) => (
+            {surveyData.questions.map((q, index) => (
               <Box className="question-item" key={index}>
                 <Typography className="question-text">
-                  <span className="question-number">{`Q${index + 1}`}</span> {q.text}
-                </Typography>
-                <Typography className={`question-tag tag-${q.tag.toLowerCase()}`}>
-                  {q.tag}
+                  <span className="question-number">{`Q${index + 1}`}</span>{" "}
+                  {q.question}
                 </Typography>
               </Box>
             ))}

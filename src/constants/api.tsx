@@ -350,4 +350,12 @@ export const REGENERATE_SURVEY_QUESTION_API = `${BASE_URL}/survey-management/sur
 
 export const GET_SURVEY_RESPONSES_API = `${BASE_URL}/survey-management/survey/responses`;
 
+export const GET_ACTIVE_SURVEYS_API = `${BASE_URL}/survey-management/survey/list`;
 
+export const DELETE_SURVEY_API = `${BASE_URL}/survey-management/survey/delete`;
+
+export const GET_SURVEY_TREND_API = `${BASE_URL}/survey-management/survey/survey-trend`;
+
+export const GET_SURVEY_OVERVIEW_API = `${BASE_URL}/survey-management/survey/analytics/overview`;
+
+export const GET_SURVEY_CONFIDENCE_DISTRIBUTION_API = `${BASE_URL}/survey-management/survey/analytics/confidence-distribution`;
