@@ -2,6 +2,17 @@
 @use "../../../../../../styles/variables" as *;
 
 .reminder-console-page {
+  position: relative; 
+
+  .custom-alert-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2000;
+    width: auto;
+    max-width: 25rem;
+  }
+
   .reminder-console-container {
     max-width: 90rem;
     background-color: #fff;
@@ -39,23 +50,10 @@
           gap: 0.9375rem;
         }
 
-        .search-input {
-          .MuiOutlinedInput-root {
-            border-radius: 0.5rem;
-          }
-        }
-
         .search-icon-remainder-console {
           width: 1.5rem;
           height: 1.5rem;
           object-fit: contain;
-        }
-
-        .date-filter-btn {
-          color: #4a5568;
-          border-color: #cbd5e0;
-          text-transform: none;
-          border-radius: 0.5rem;
         }
       }
     }
@@ -63,29 +61,16 @@
     .service-type-filter {
       margin-bottom: 0.625rem;
       width: 100%;
-      padding-right: 100%;
-
-      @media (min-width: 48rem) {
-        width: auto;
-      }
+      max-width: 15rem;
 
       .service-dropdown {
-        min-width: 12.5rem;
-
-        .MuiOutlinedInput-root {
-          border-radius: 0.5rem;
-          background-color: #f8f8f8;
-        }
-
-        .MuiSelect-icon {
-          color: #2d3748;
-        }
+        .MuiOutlinedInput-root { border-radius: 0.5rem; }
+        .MuiSelect-icon { color: #2d3748; }
       }
     }
 
     .reminders-grid {
       overflow-x: auto;
-      overflow-y: hidden;
       white-space: nowrap;
       padding-bottom: 0.625rem;
       padding-top: 1.25rem;
@@ -102,101 +87,90 @@
         border: 0.0625rem solid #2ead84;
         border-radius: 0.5rem;
         box-shadow: 0rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
-                @include flexBox($direction: column);
-        height: auto;
-        transition: transform 0.2s ease;
+        @include flexBox($direction: column);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
 
         &:hover {
-          transform: translateY(-0.3125rem);
-          box-shadow: 0rem 0.125rem 0.3125rem 0.0625rem rgb(42, 184, 132);
+          transform: translateY(-0.25rem);
+          box-shadow: 0 0.25rem 0.75rem rgba(46, 173, 132, 0.2);
         }
 
         .reminder-card-content {
           padding: 1rem 1.25rem;
           flex-grow: 1;
-          background-color: transparent;
         }
 
         .reminder-name {
-          color: #000;
+          color: #1a202c;
           font-weight: 600;
-          font-size: 1rem;
+          font-size: 1.1rem;
           margin-bottom: 0.75rem;
         }
 
         .reminder-details {
-                 @include flexBox($direction: column);
+          @include flexBox($direction: column);
           gap: 0.6rem;
-          margin-bottom: 0.9375rem;
-       
-
           .detail-item {
-              display: grid;
+            display: grid;
             grid-template-columns: 7.5rem 0.625rem 1fr;
             align-items: baseline;
-            font-size: 0.7rem ;
-
-            .detail-label {
-              font-weight: 400;
-              color: #2d3748;
-              text-align: left;
-            }
-
-            .detail-colon {
-              text-align: center;
-              font-weight: 500;
-            }
-
-            .detail-value {
-                font-weight: 600;
-          font-size: 0.9rem;
-              color: #000;
-            }
+            font-size: 0.85rem;
+            .detail-label { color: #4a5568; }
+            .detail-colon { text-align: center; }
+            .detail-value { font-weight: 600; color: #2d3748; }
           }
         }
 
         .reminder-card-actions {
           @include flexBox($align-items: center, $justify-content: space-between);
-          padding: 0 0.625rem 0.625rem;
-          background: transparent;
+          padding: 0.5rem 1.25rem 1rem;
+          
+          margin-top: 1rem;
 
           .preview-button {
             background-color: #fff;
-            color: #333;
-            border: 0.0625rem solid #2ead84;
+            color: #2d3748;
+            border-color: #a0aec0;
             text-transform: none;
             border-radius: 0.375rem;
-            padding: 0.3125rem 0.75rem;
-            font-size: 0.8rem;
-
-            &:hover {
-              background-color: #2ead84;
-              color: #fff;
-            }
+            font-weight: 600;
+            &:hover { background-color: #f7fafc; border-color: #4a5568; }
           }
 
           .delete-button {
             color: #e53e3e;
-
-            &:hover {
-              background-color: rgba(229, 62, 62, 0.1);
-            }
+            &:hover { background-color: rgba(229, 62, 62, 0.1); }
           }
         }
       }
+      &::-webkit-scrollbar { height: 0.5rem; }
+      &::-webkit-scrollbar-thumb { background: #83d2b9; border-radius: 0.25rem; }
+      &::-webkit-scrollbar-track { background: #f1f1f1; }
+    }
+  }
+}
 
-      &::-webkit-scrollbar {
-        height: 0.5rem;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background: #83d2b9;
-        border-radius: 0.25rem;
-      }
-
-      &::-webkit-scrollbar-track {
-        background: #f1f1f1;
-      }
+.modal-container-survey-del {
+  @include flexBox(center, center);
+  height: 100vh;
+  .modal-card-survey-del {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    width: 90%;
+    max-width: 25rem;
+    @include flexBox($direction: column, $align-items: flex-start);
+    gap: 1.5rem;
+    .modal-header-survey-del {
+      @include flexBox(center, space-between);
+      width: 100%;
+      .modal-title-survey-del { font-weight: 600; font-size: 1.25rem; }
+    }
+    .modal-footer-survey-del {
+      @include flexBox(center, flex-end);
+      gap: 0.75rem;
+      width: 100%;
+      .cancel-btn-survey-del, .delete-btn-survey-del { text-transform: none; border-radius: 0.375rem; }
     }
   }
 }
