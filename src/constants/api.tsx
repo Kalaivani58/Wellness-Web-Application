@@ -337,3 +337,13 @@ export const GET_EQUIPMENT_RATINGS_API = `${BASE_URL}/inventory/promo-inv/analyt
 export const GET_MAINTENANCE_COSTS_API = `${BASE_URL}/inventory/ops-inv/analytics/maintenance-cost-over-months`;
 
 export const GET_EQUIPMENT_CONDITION_STATUS_API = `${BASE_URL}/inventory/ops-inv/analytics/equipment-condition-status`;
+
+export const CREATE_SURVEY_API = `${BASE_URL}/survey-management/survey/create`;
+
+export const GET_SURVEY_AUDIENCE_API = `${BASE_URL}/survey-management/survey/audiences`;
+
+export const GET_SURVEY_CATEGORIES_API = `${BASE_URL}/survey-management/survey/categories`;
+
+export const GENERATE_SURVEY_QUESTIONS_API = `${BASE_URL}/survey-management/survey/generate-questions`;
+
+export const REGENERATE_SURVEY_QUESTION_API = `${BASE_URL}/survey-management/survey/regenerate-question`;

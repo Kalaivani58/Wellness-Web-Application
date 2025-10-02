@@ -537,7 +537,6 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
       handleClosePopover();
     };
 
-    
     const handleDateChange = (newValue: Dayjs | null) => {
       if (!newValue) {
         handleClearDate();
@@ -959,7 +958,7 @@ const FeedbackBuilder = forwardRef<HTMLDivElement, FeedbackBuilderProps>(
                       >
                         <CloseIcon />
                       </IconButton>
-                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <StaticDateTimePicker
                           value={
                             activePicker === "start"
