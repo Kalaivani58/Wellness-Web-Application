@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Card,
   CardContent,
@@ -15,20 +15,20 @@ import {
   TableHead,
   TableRow,
   Avatar,
+  SelectChangeEvent,
 } from "@mui/material";
-import { FilterList, CheckBoxOutlineBlank } from "@mui/icons-material";
-// import { apiGet } from "../../../../../../services/ApiServices";
-// import * as API from "../../../../../../constants/api";
-// import CustomAlert from "../../../../../../components/Alert/CustomAlert";
-
-interface SurveyTableProps {
-  branchId: number;
-}
-
+import { CheckBoxOutlineBlank } from "@mui/icons-material";
+import { apiGet } from "../../../../../../services/ApiServices";
+import * as API from "../../../../../../constants/api";
+import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./SurveyTable.scss";
 import searchGif from "../../../../../../../src/assets/media/gif/search.gif";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+
+interface SurveyTableProps {
+  branchId: number;
+}
 
 const tableData = [
   {
@@ -76,69 +76,128 @@ const StatusDisplay = ({ status }: { status: string }) => (
   </Box>
 );
 
-const SurveyTable: React.FC<SurveyTableProps> = ({}) => {
-  const [category, setCategory] = useState("default");
-  const [serviceType, setServiceType] = useState("default");
+const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
+  const [category, setCategory] = useState("");
+  const [audience, setAudience] = useState("");
   const [status, setStatus] = useState("default");
   const [search, setSearch] = useState("");
+  const [surveyAudiences, setSurveyAudiences] = useState<string[]>([]);
+  const [surveyCategories, setSurveyCategories] = useState<string[]>([]);
 
   const [dateFilter, setDateFilter] = useState<string | null>("");
 
-//   const [isAlertVisible, setIsAlertVisible] = useState(false);
-//   const [alertMessage, setAlertMessage] = useState("");
-//   const [alertSeverity, setAlertSeverity] = useState<
-//     "error" | "warning" | "info" | "success"
-//   >("error");
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("error");
 
-//   const showAlert = (
-//     message: string,
-//     severity: "error" | "warning" | "info" | "success"
-//   ) => {
-//     setIsAlertVisible(true);
-//     setAlertMessage(message);
-//     setAlertSeverity(severity);
-//   };
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
 
-//   const fetchSurveyResponses = () => {
-//     const params = {
-//       search: "Customer Feedback",
-//       serviceType: "Customer",
-//       category: "Feedback",
-//       dateRangeStart: "2025-10-01",
-//       dateRangeEnd: "2025-10-02",
-//     };
+  const handleCategoryChange = (event: SelectChangeEvent) => {
+    setCategory(event.target.value as string);
+  };
 
-//     const queryString = new URLSearchParams(
-//       Object.entries(params).filter(([_, v]) => v !== undefined && v !== null)
-//     ).toString();
+  const handleAudienceChange = (event: SelectChangeEvent) => {
+    setAudience(event.target.value as string);
+  };
 
-//     apiGet(`${API.GET_SURVEY_RESPONSES_API}?branchId=${branchId}${queryString}`)
-//       .then((response) => {
-//         const statusCode: number = response?.status?.code;
-//         const message: string = response?.status?.message;
+  const fetchSurveyAudience = () => {
+    apiGet(API.GET_SURVEY_AUDIENCE_API)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
 
-//         if (statusCode === 1000) {
-//           const responses: SurveyResponse[] = response?.data || [];
-//           setSurveyResponses(responses);
-//         } else {
-//           setSurveyResponses([]);
-//           showAlert(message || "Failed to fetch survey responses", "error");
-//         }
-//       })
-//       .catch(() => {
-//         setSurveyResponses([]);
-//         showAlert("Error occurred while fetching survey responses", "error");
-//       });
-//   };
+        if (statusCode === 1000) {
+          setSurveyAudiences(response?.data || []);
+          if (response?.data.length > 0) {
+            setAudience(response?.data[0]);
+          }
+        } else {
+          setSurveyAudiences([]);
+          showAlert(message || "Failed to fetch survey audiences", "error");
+        }
+      })
+      .catch(() => {
+        setSurveyAudiences([]);
+        showAlert("Error occurred while fetching survey audiences", "error");
+      });
+  };
+
+  const fetchSurveyCategories = () => {
+    apiGet(API.GET_SURVEY_CATEGORIES_API)
+      .then((response) => {
+        const statusCode: number = response?.status?.code;
+        const message: string = response?.status?.message;
+
+        if (statusCode === 1000) {
+          setSurveyCategories(response?.data || []);
+          if (response?.data.length > 0) {
+            setCategory(response?.data[0]);
+          }
+        } else {
+          setSurveyCategories([]);
+          showAlert(message || "Failed to fetch survey categories", "error");
+        }
+      })
+      .catch(() => {
+        setSurveyCategories([]);
+        showAlert("Error occurred while fetching survey categories", "error");
+      });
+  };
+
+  useEffect(() => {
+    fetchSurveyAudience();
+    fetchSurveyCategories();
+  }, [branchId]);
+
+  //   const fetchSurveyResponses = () => {
+  //     const params = {
+  //       search: "Customer Feedback",
+  //       serviceType: "Customer",
+  //       category: "Feedback",
+  //       dateRangeStart: "2025-10-01",
+  //       dateRangeEnd: "2025-10-02",
+  //     };
+
+  //     const queryString = new URLSearchParams(
+  //       Object.entries(params).filter(([_, v]) => v !== undefined && v !== null)
+  //     ).toString();
+
+  //     apiGet(`${API.GET_SURVEY_RESPONSES_API}?branchId=${branchId}${queryString}`)
+  //       .then((response) => {
+  //         const statusCode: number = response?.status?.code;
+  //         const message: string = response?.status?.message;
+
+  //         if (statusCode === 1000) {
+  //           const responses: SurveyResponse[] = response?.data || [];
+  //           setSurveyResponses(responses);
+  //         } else {
+  //           setSurveyResponses([]);
+  //           showAlert(message || "Failed to fetch survey responses", "error");
+  //         }
+  //       })
+  //       .catch(() => {
+  //         setSurveyResponses([]);
+  //         showAlert("Error occurred while fetching survey responses", "error");
+  //       });
+  //   };
 
   return (
     <>
-      {/* <CustomAlert
+      <CustomAlert
         message={alertMessage}
         severity={alertSeverity}
         isVisible={isAlertVisible}
         onClose={() => setIsAlertVisible(false)}
-      /> */}
+      />
       <Card className="survey-table-card">
         <CardContent>
           <Box className="survey-table-header">
@@ -165,15 +224,20 @@ const SurveyTable: React.FC<SurveyTableProps> = ({}) => {
               <FormControl size="small" className="survey-table-filter-select">
                 <Select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value)}
+                  onChange={handleCategoryChange}
                   displayEmpty
+                  renderValue={(selected) => {
+                    if (!selected) {
+                      return <span style={{ opacity: 0.9 }}>Category</span>;
+                    }
+                    return selected;
+                  }}
                 >
-                  <MenuItem value="default" disabled>
-                    <FilterList fontSize="small" />
-                    Category
-                  </MenuItem>
-                  <MenuItem value="customer">Customer</MenuItem>
-                  <MenuItem value="employee">Employee</MenuItem>
+                  {surveyCategories.map((category) => (
+                    <MenuItem key={category} value={category}>
+                      {category}
+                    </MenuItem>
+                  ))}
                 </Select>
               </FormControl>
 
@@ -195,18 +259,25 @@ const SurveyTable: React.FC<SurveyTableProps> = ({}) => {
 
               <FormControl size="small" className="survey-table-filter-select">
                 <Select
-                  value={serviceType}
-                  onChange={(e) => setServiceType(e.target.value)}
+                  value={audience}
+                  onChange={handleAudienceChange}
                   displayEmpty
+                  renderValue={(selected) => {
+                    if (!selected) {
+                      return (
+                        <span style={{ opacity: 0.9 }}>
+                          Who Should receive this Survey
+                        </span>
+                      );
+                    }
+                    return selected;
+                  }}
                 >
-                  <MenuItem value="default" disabled>
-                    <FilterList fontSize="small" /> Service Type
-                  </MenuItem>
-                  <MenuItem value="membership">Membership</MenuItem>
-                  <MenuItem value="pt-session">PT Session</MenuItem>
-                  <MenuItem value="classes">Classes</MenuItem>
-                  <MenuItem value="campaign">Campaign</MenuItem>
-                  <MenuItem value="engagement">Engagement Session</MenuItem>
+                  {surveyAudiences.map((audience) => (
+                    <MenuItem key={audience} value={audience}>
+                      {audience}
+                    </MenuItem>
+                  ))}
                 </Select>
               </FormControl>
 
