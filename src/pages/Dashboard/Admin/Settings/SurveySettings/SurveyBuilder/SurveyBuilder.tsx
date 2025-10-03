@@ -28,6 +28,12 @@ import { apiPost, apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import { convertDayjsToTimestamp } from "../../../../../../utils/TimeUtils";
+import {
+  DragDropContext,
+  Droppable,
+  Draggable,
+  DropResult,
+} from "@hello-pangea/dnd";
 
 import "./SurveyBuilder.scss";
 
@@ -283,6 +289,17 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
       });
   };
 
+  const onDragEnd = (result: DropResult) => {
+    const { source, destination } = result;
+    if (!destination) return;
+
+    const items = Array.from(surveyQuestions);
+    const [reorderedItem] = items.splice(source.index, 1);
+    items.splice(destination.index, 0, reorderedItem);
+
+    setSurveyQuestions(items);
+  };
+
   useEffect(() => {
     fetchSurveyAudience();
     fetchSurveyCategories();
@@ -398,77 +415,113 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
                   Edit / Recreate
                 </Button>
               </Box>
-              <List className="questions-list">
-                {surveyQuestions.length > 0 ? (
-                  surveyQuestions.map((q) => {
-                    const isCurrentlyEditing = editingQuestionId === q.id;
-                    return (
-                      <ListItem
-                        key={q.id}
-                        disablePadding
-                        className="question-item"
-                      >
-                        <IconButton size="small" className="drag-handle">
-                          <DragHandleIcon />
-                        </IconButton>
-                        <Typography className="question-id">{q.id}</Typography>
-                        {isCurrentlyEditing ? (
-                          <TextField
-                            value={q.question}
-                            onChange={(e) =>
-                              handleQuestionChange(q.id, e.target.value)
-                            }
-                            variant="standard"
-                            fullWidth
-                            autoFocus
-                            className="question-text-field"
-                          />
-                        ) : (
-                          <Typography className="question-text">
-                            {q.question}
-                          </Typography>
-                        )}
-                        <Box className="question-actions">
-                          {isCurrentlyEditing ? (
-                            <IconButton
-                              size="small"
-                              onClick={() => setEditingQuestionId(null)}
+              <DragDropContext onDragEnd={onDragEnd}>
+                <Droppable droppableId="surveyQuestions">
+                  {(provided) => (
+                    <List
+                      className="questions-list"
+                      {...provided.droppableProps}
+                      ref={provided.innerRef}
+                    >
+                      {surveyQuestions.length > 0 ? (
+                        surveyQuestions.map((q, index) => {
+                          const isCurrentlyEditing = editingQuestionId === q.id;
+                          return (
+                            <Draggable
+                              key={q.id}
+                              draggableId={q.id.toString()}
+                              index={index}
                             >
-                              <CheckIcon fontSize="small" />
-                            </IconButton>
-                          ) : (
-                            <>
-                              <IconButton
-                                size="small"
-                                onClick={() => setEditingQuestionId(q.id)}
-                              >
-                                <Edit fontSize="small" />
-                              </IconButton>
-                              <IconButton
-                                size="small"
-                                onClick={() =>
-                                  handleRegenerateQuestion(q.id, q.question)
-                                }
-                              >
-                                <CachedOutlinedIcon fontSize="small" />
-                              </IconButton>
-                            </>
-                          )}
-                        </Box>
-                      </ListItem>
-                    );
-                  })
-                ) : (
-                  <Typography
-                    variant="body2"
-                    color="textSecondary"
-                    align="center"
-                    style={{ padding: "16px" }}
-                  >
-                    Generate questions to display
-                  </Typography>
-                )}
-              </List>
+                              {(provided) => (
+                                <ListItem
+                                  ref={provided.innerRef}
+                                  {...provided.draggableProps}
+                                  {...provided.dragHandleProps}
+                                  disablePadding
+                                  className="question-item"
+                                >
+                                  <IconButton
+                                    size="small"
+                                    className="drag-handle"
+                                  >
+                                    <DragHandleIcon />
+                                  </IconButton>
+                                  <Typography className="question-id">
+                                    {`Q${index + 1}`}
+                                  </Typography>
+                                  {isCurrentlyEditing ? (
+                                    <TextField
+                                      value={q.question}
+                                      onChange={(e) =>
+                                        handleQuestionChange(
+                                          q.id,
+                                          e.target.value
+                                        )
+                                      }
+                                      variant="standard"
+                                      fullWidth
+                                      autoFocus
+                                      className="question-text-field"
+                                    />
+                                  ) : (
+                                    <Typography className="question-text">
+                                      {q.question}
+                                    </Typography>
+                                  )}
+                                  <Box className="question-actions">
+                                    {isCurrentlyEditing ? (
+                                      <IconButton
+                                        size="small"
+                                        onClick={() =>
+                                          setEditingQuestionId(null)
+                                        }
+                                      >
+                                        <CheckIcon fontSize="small" />
+                                      </IconButton>
+                                    ) : (
+                                      <>
+                                        <IconButton
+                                          size="small"
+                                          onClick={() =>
+                                            setEditingQuestionId(q.id)
+                                          }
+                                        >
+                                          <Edit fontSize="small" />
+                                        </IconButton>
+                                        <IconButton
+                                          size="small"
+                                          onClick={() =>
+                                            handleRegenerateQuestion(
+                                              q.id,
+                                              q.question
+                                            )
+                                          }
+                                        >
+                                          <CachedOutlinedIcon fontSize="small" />
+                                        </IconButton>
+                                      </>
+                                    )}
+                                  </Box>
+                                </ListItem>
+                              )}
+                            </Draggable>
+                          );
+                        })
+                      ) : (
+                        <Typography
+                          variant="body2"
+                          color="textSecondary"
+                          align="center"
+                          style={{ padding: "16px" }}
+                        >
+                          Generate questions to display
+                        </Typography>
+                      )}
+                      {provided.placeholder}
+                    </List>
+                  )}
+                </Droppable>
+              </DragDropContext>
             </Card>
           </Box>
 

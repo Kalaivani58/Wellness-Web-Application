@@ -22,16 +22,16 @@ interface ReminderPreviewModalProps {
 
 
 const mockQuestions = [
-    { text: "Have you completed the Employee call with the client?", tag: "Service" },
-    { text: "Is the client's membership renewal processed?", tag: "Service" },
-    { text: "Has the feedback form been sent to the client?", tag: "Employee" },
-    { text: "Is the appointment for the fitness assessment scheduled?", tag: "Service" },
-    { text: "Has the client received the promotional offer details?", tag: "Employee" },
-    { text: "Is the equipment maintenance check completed?", tag: "Employee" },
-    { text: "Have you updated the client's training plan?", tag: "Service" },
-    { text: "Is the client aware of the new class schedule?", tag: "Employee" },
-    { text: "Has the payment issue been resolved for the client?", tag: "Service" },
-    { text: "Is the welcome kit dispatched to the new member?", tag: "Employee" },
+    { text: "Have you completed the Employee call with the client?" },
+    { text: "Is the client's membership renewal processed?" },
+    { text: "Has the feedback form been sent to the client?" },
+    { text: "Is the appointment for the fitness assessment scheduled?"},
+    { text: "Has the client received the promotional offer details?"},
+    { text: "Is the equipment maintenance check completed?"},
+    { text: "Have you updated the client's training plan?"},
+    { text: "Is the client aware of the new class schedule?"},
+    { text: "Has the payment issue been resolved for the client?" },
+    { text: "Is the welcome kit dispatched to the new member?"  },
 ];
 
 const ReminderPreviewModal: React.FC<ReminderPreviewModalProps> = ({ isOpen, onClose, reminderData }) => {
@@ -70,9 +70,7 @@ const ReminderPreviewModal: React.FC<ReminderPreviewModalProps> = ({ isOpen, onC
                 <Typography className="question-text">
                   <span className="question-number">{`Q${index + 1}`}</span> {q.text}
                 </Typography>
-                <Typography className={`question-tag tag-${q.tag.toLowerCase()}`}>
-                  {q.tag}
-                </Typography>
+             
               </Box>
             ))}
           </Box>

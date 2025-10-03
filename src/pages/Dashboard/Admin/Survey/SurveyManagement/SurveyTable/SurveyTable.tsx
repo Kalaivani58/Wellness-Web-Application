@@ -84,7 +84,7 @@ const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
   const [surveyAudiences, setSurveyAudiences] = useState<string[]>([]);
   const [surveyCategories, setSurveyCategories] = useState<string[]>([]);
 
-  const [dateFilter, setDateFilter] = useState<string | null>("");
+  const [dateFilter, setDateFilter] = useState<string | null>(null);
 
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
