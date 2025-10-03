@@ -82,7 +82,7 @@ const SurveyTable: React.FC<SurveyTableProps> = ({}) => {
   const [status, setStatus] = useState("default");
   const [search, setSearch] = useState("");
 
-  const [dateFilter, setDateFilter] = useState<string | null>("");
+  const [dateFilter, setDateFilter] = useState<string | null>(null);
 
 //   const [isAlertVisible, setIsAlertVisible] = useState(false);
 //   const [alertMessage, setAlertMessage] = useState("");
