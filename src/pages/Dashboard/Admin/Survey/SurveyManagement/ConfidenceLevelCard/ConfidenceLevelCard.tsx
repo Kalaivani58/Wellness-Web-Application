@@ -119,7 +119,7 @@ const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
     fetchSurveyCategories();
   }, [branchId]);
 
-  const getSurveyConfidenceDistribution = () => {
+  const fetchSurveyConfidenceDistribution = () => {
     const params = {
       branchId: branchId,
       surveyId: selectedSurvey?.id,
@@ -174,7 +174,7 @@ const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
   };
 
   useEffect(() => {
-    getSurveyConfidenceDistribution();
+    if (category !== "") fetchSurveyConfidenceDistribution();
   }, [branchId, category, selectedSurvey]);
 
   return (

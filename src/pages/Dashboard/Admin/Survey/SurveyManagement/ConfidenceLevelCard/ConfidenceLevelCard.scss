@@ -2,17 +2,16 @@
 @use "../../../../../../styles/variables.scss" as *;
 
 .confidence-level-card {
-  max-width: 36.25rem;
   border-radius: 0.6rem;
   padding: 0.5rem;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   margin-top: 2rem;
-  margin-left: -0.5rem;
   height: 22rem;
+  max-width: 37.5rem;
 
   .MuiCardContent-root {
-    padding: 1.25rem ;
+    padding: 1.25rem;
   }
 
   .confidence-icon-container-action {
@@ -20,10 +19,8 @@
     height: 2.188rem;
     background-color: #f3f4f6;
     border-radius: 0.375rem;
-    border: 0.063rem solid rgb(108,108,108);
+    border: 0.063rem solid rgb(108, 108, 108);
     @include flexBox($align-items: center, $justify-content: center);
-
-   
 
     .MuiSvgIcon-root {
       font-size: 1rem;
@@ -32,7 +29,7 @@
 
   .gif-icon-action {
     width: 90%;
-    height:90%;
+    height: 90%;
     object-fit: contain;
   }
 
@@ -44,21 +41,19 @@
     .confidence-card-title-container {
       @include flexBox($align-items: center);
       gap: 0.625rem;
-   
-       .confidence-header-title{
+
+      .confidence-header-title {
         font-weight: 600;
         font-size: 1rem;
         color: #1e293b;
-       }
-     
+      }
     }
 
     .confidence-card-icon-wrapper {
       @include flexBox($justify-content: center, $align-items: center);
-  
+
       padding: 0.5rem;
       border-radius: 0.5rem;
-    
     }
   }
 
@@ -70,7 +65,7 @@
 
     .confidence-filter-select {
       .MuiOutlinedInput-root {
-        border-radius: 0.375rem ;
+        border-radius: 0.375rem;
         font-size: 0.7rem;
         color: #334155;
         font-weight: 500;

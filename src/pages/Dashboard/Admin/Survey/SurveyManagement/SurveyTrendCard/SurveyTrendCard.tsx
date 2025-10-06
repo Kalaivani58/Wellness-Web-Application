@@ -24,47 +24,54 @@ import treand from "../../../../../../../src/assets/media/gif/treand.gif";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
+import dayjs from "dayjs";
 
 interface SurveyTrendCardProps {
   branchId: number | null;
 }
 
-const dailyData = [
-  { name: "12 AM", value: 10 },
-  { name: "3 AM", value: 15 },
-  { name: "6 AM", value: 45 },
-  { name: "9 AM", value: 110 },
-  { name: "12 PM", value: 150 },
-  { name: "3 PM", value: 135 },
-  { name: "6 PM", value: 90 },
-  { name: "9 PM", value: 50 },
-];
+interface SurveyTrendData {
+  name: string;
+  value: number;
+}
 
-const weeklyData = [
-  { name: "Week 1", value: 120 },
-  { name: "Week 2", value: 380 },
-  { name: "Week 3", value: 280 },
-  { name: "Week 4", value: 220 },
-  { name: "Week 5", value: 350 },
-];
+// const dailyData = [
+//   { name: "12 AM", value: 10 },
+//   { name: "3 AM", value: 15 },
+//   { name: "6 AM", value: 45 },
+//   { name: "9 AM", value: 110 },
+//   { name: "12 PM", value: 150 },
+//   { name: "3 PM", value: 135 },
+//   { name: "6 PM", value: 90 },
+//   { name: "9 PM", value: 50 },
+// ];
 
-const monthlyData = [
-  { name: "Jan", value: 400 },
-  { name: "Feb", value: 300 },
-  { name: "Mar", value: 500 },
-  { name: "Apr", value: 450 },
-  { name: "May", value: 500 },
-  { name: "Jun", value: 400 },
-  { name: "Jul", value: 100 },
-  { name: "Aug", value: 450 },
-  { name: "Sep", value: 150 },
-  { name: "Oct", value: 200 },
-  { name: "Nov", value: 380 },
-  { name: "Dec", value: 300 },
-];
+// const weeklyData = [
+//   { name: "Week 1", value: 120 },
+//   { name: "Week 2", value: 380 },
+//   { name: "Week 3", value: 280 },
+//   { name: "Week 4", value: 220 },
+//   { name: "Week 5", value: 350 },
+// ];
+
+// const monthlyData = [
+//   { name: "Jan", value: 400 },
+//   { name: "Feb", value: 300 },
+//   { name: "Mar", value: 500 },
+//   { name: "Apr", value: 450 },
+//   { name: "May", value: 500 },
+//   { name: "Jun", value: 400 },
+//   { name: "Jul", value: 100 },
+//   { name: "Aug", value: 450 },
+//   { name: "Sep", value: 150 },
+//   { name: "Oct", value: 200 },
+//   { name: "Nov", value: 380 },
+//   { name: "Dec", value: 300 },
+// ];
 
 const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
   const [timeRange, setTimeRange] = useState("W");
+  const [surveyTrendData, setSurveyTrendData] = useState<SurveyTrendData[]>([]);
   const [surveys, setSurveys] = useState<{ id: number; title: string }[]>([]);
   const [selectedSurvey, setSelectedSurvey] = useState<{
     id: number;
@@ -87,17 +94,17 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
     setAlertSeverity(severity);
   };
 
-  const { data, width } = useMemo(() => {
-    switch (timeRange) {
-      case "D":
-        return { data: dailyData, width: 500 };
-      case "W":
-        return { data: weeklyData, width: 500 };
-      case "M":
-      default:
-        return { data: monthlyData, width: 800 };
-    }
-  }, [timeRange]);
+  // const { data, width } = useMemo(() => {
+  //   switch (timeRange) {
+  //     case "D":
+  //       return { data: surveyTrendData, width: 1500 };
+  //     case "W":
+  //       return { data: surveyTrendData, width: 2000 };
+  //     case "M":
+  //     default:
+  //       return { data: surveyTrendData, width: 1500 };
+  //   }
+  // }, [timeRange]);
 
   const chartColors = useMemo(() => {
     return category === "customer"
@@ -170,10 +177,46 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
       });
   };
 
+  const fetchSurveyTrend = () => {
+    const params = {
+      branchId: branchId,
+      surveyId: selectedSurvey?.id,
+      category: category,
+      timeRange: timeRange,
+    };
+
+    const queryString = Object.entries(params)
+      .filter(([_, value]) => value !== undefined && value !== null)
+      .map(([key, value]) => `${key}=${value}`)
+      .join("&");
+
+    apiGet(`${API.GET_SURVEY_TREND_API}?${queryString}`)
+      .then((response) => {
+        const statusCode = response?.status?.code;
+        const message = response?.status?.message;
+
+        if (statusCode === 1000) {
+          const dataArray = response?.data?.data || [];
+          setSurveyTrendData(dataArray);
+        } else {
+          console.error(message || "Failed to fetch survey trend data");
+          setSurveyTrendData([]);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching survey trend:", error);
+        setSurveyTrendData([]);
+      });
+  };
+
   useEffect(() => {
     fetchSurveyForms();
     fetchSurveyCategories();
   }, [branchId]);
+
+  useEffect(() => {
+    if (category !== "") fetchSurveyTrend();
+  }, [branchId, timeRange, selectedSurvey, category]);
 
   return (
     <>
@@ -275,7 +318,7 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
               <AreaChart
                 width={45}
                 height={210}
-                data={data}
+                data={surveyTrendData}
                 margin={{ top: 10, right: 0, left: -10, bottom: 20 }}
               >
                 <YAxis {...yAxisProps} />
@@ -284,9 +327,14 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
             </Box>
 
             <Box className="survey-trend-scrollable-chart-container">
-              <ResponsiveContainer width={width} height={210}>
+              <ResponsiveContainer
+                width={
+                  timeRange === "D" ? 1500 : timeRange === "W" ? 1000 : 1500
+                }
+                height={210}
+              >
                 <AreaChart
-                  data={data}
+                  data={surveyTrendData}
                   margin={{ top: 10, right: 20, left: 19, bottom: -13 }}
                 >
                   <defs>

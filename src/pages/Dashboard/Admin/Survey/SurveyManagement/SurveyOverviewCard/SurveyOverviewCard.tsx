@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -215,7 +215,7 @@ const SurveyOverviewCard: React.FC<SurveyOverviewCardProps> = ({
     fetchSurveyCategories();
   }, [branchId]);
 
-  const getSurveyOverview = () => {
+  const fetchSurveyOverview = () => {
     const params = {
       branchId: branchId,
       surveyId: selectedSurvey?.id,
@@ -270,7 +270,7 @@ const SurveyOverviewCard: React.FC<SurveyOverviewCardProps> = ({
   };
 
   useEffect(() => {
-    getSurveyOverview();
+    if (category !== "") fetchSurveyOverview();
   }, [branchId, category, selectedSurvey]);
 
   return (
