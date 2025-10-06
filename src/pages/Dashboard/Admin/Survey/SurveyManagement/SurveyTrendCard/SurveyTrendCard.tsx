@@ -24,7 +24,6 @@ import treand from "../../../../../../../src/assets/media/gif/treand.gif";
 import { apiGet } from "../../../../../../services/ApiServices";
 import * as API from "../../../../../../constants/api";
 import CustomAlert from "../../../../../../components/Alert/CustomAlert";
-import dayjs from "dayjs";
 
 interface SurveyTrendCardProps {
   branchId: number | null;
