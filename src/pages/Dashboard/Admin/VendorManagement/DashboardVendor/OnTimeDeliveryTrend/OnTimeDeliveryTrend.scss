@@ -1,0 +1,201 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+
+.otd-container {
+  .otd-card {
+    border-radius: 1rem;
+    box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+    border: 0.0625rem solid rgb(116, 116, 116);
+    height: 24rem;
+    margin: auto;
+    max-width: 29rem;
+    background-color: #fff;
+
+    &__content {
+      padding: 1rem !important;
+    }
+  }
+
+  .otd-header {
+     @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 1rem;
+
+    &__title-group {
+      @include flexBox( $align-items: center);
+      gap: 0.75rem;
+
+      .title-gif-wrapper {
+        border: 0.0625rem solid #e5e7eb;
+        border-radius: 0.375rem;
+        padding: 0.25rem;
+        @include flexBox($justify-content: center, $align-items: center);
+        width: 1.5rem;
+        height: 1.5rem;
+
+        .title-gif {
+          width: 2rem;
+          height: 1.8rem;
+        }
+      }
+
+      .otd-header__title {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .otd-chart-area {
+     @include flexBox( $align-items: flex-start);
+    margin-top: -1rem;
+  }
+
+  .otd-chart__y-axis-title {
+    @include flexBox($justify-content: center, $align-items: center);
+    height: 15rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: rgba(0, 0, 0, 0.7);
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .otd-chart {
+    &__y-axis {
+      position: relative;
+      width: 1.875rem;
+      flex-shrink: 0;
+    
+
+      &-label {
+        position: absolute;
+        right: 0.5rem;
+        color: rgba(0, 0, 0, 0.6);
+        transform: translateY(50%);
+      }
+    }
+
+    &__scroll-container {
+      flex-grow: 1;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 0.625rem;
+
+      &::-webkit-scrollbar {
+        height: 0.375rem;
+      }
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 0.1875rem;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 0.1875rem;
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background: #aaa;
+      }
+    }
+
+    &__canvas {
+      position: relative;
+      border-bottom: 0.0625rem solid #e0e0e0;
+  
+    }
+
+    &__grid-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 0.0625rem dotted #ccc;
+
+      &--vertical {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-left: 0.0625rem dotted #ccc;
+      }
+    }
+
+    &__svg-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    &__x-axis {
+      position: relative;
+      padding-top: 0.5rem;
+
+      &-label {
+        position: absolute;
+        transform: translateX(-50%);
+        color: rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+      }
+    }
+
+    &__x-axis-title {
+      text-align: center;
+      padding-top: 1rem;
+      color: rgba(0, 0, 0, 0.7);
+      font-size: 0.75rem;
+    }
+
+    &__hover-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 5;
+    }
+
+    &__hover-point {
+      position: absolute;
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      transform: translate(-50%, 50%);
+
+      z-index: 10;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.otd-tooltip {
+  position: absolute;
+  top: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  z-index: 20;
+  transition: opacity 0.2s ease-in-out;
+  min-width: 7rem;
+
+  &__title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #333;
+  }
+
+  &__item {
+    @include flexBox($align-items: center);
+    gap: 0.5rem;
+  }
+
+  &__color-swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0.125rem;
+  }
+}

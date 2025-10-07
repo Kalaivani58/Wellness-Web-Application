@@ -1,0 +1,28 @@
+.dashboard-vendor-wrapper {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: #f9fafb;
+
+  .dashboard-vendor-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+
+    > * {
+      flex: 1;
+      min-width: 350px;
+    }
+  }
+
+  .dashboard-vendor-row-bottom {
+    display: flex;
+
+    > * {
+      flex-basis: calc(33.333% - 1rem);
+      flex-grow: 0;
+      min-width: 350px;
+    }
+  }
+}

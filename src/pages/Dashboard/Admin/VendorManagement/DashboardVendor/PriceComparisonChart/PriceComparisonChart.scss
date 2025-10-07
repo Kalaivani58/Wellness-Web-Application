@@ -1,0 +1,134 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.price-comparison-card {
+  border-radius: 1rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  max-width: 29rem;
+  height: 24rem;
+  margin: auto;
+  background-color: #fff;
+
+  .MuiCardContent-root {
+    padding: 1.25rem;
+    height: 100%;
+    @include flexBox($direction: column);
+  }
+
+  .price-comparison-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-top: -2.5rem;
+
+    .price-comparison-title {
+    @include flexBox( $align-items: center);
+      gap: 0.75rem;
+      color: #111827;
+
+      .MuiTypography-root {
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .title-gif-wrapper {
+        border: 0.0625rem solid #e0e0e0;
+        border-radius: 0.5rem;
+        padding: 0.3rem;
+      @include flexBox($justify-content: center, $align-items: center);
+        width: 1.5rem;
+        height: 1.5rem;
+        
+        .title-gif {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+      }
+    }
+
+    .price-comparison-actions {
+    @include flexBox( $align-items: center);
+      gap: 0.5rem;
+
+      .product-select-form {
+        margin-top: 4rem;
+        margin-left: -2rem;
+        .MuiOutlinedInput-root {
+          border-radius: 0.375rem;
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: #374151;
+          width: 6rem;
+
+          .MuiOutlinedInput-notchedOutline {
+            border: 0.0625rem solid #d1d5db;
+          }
+
+          .MuiSelect-select {
+            padding: 0.4rem 0.6rem;
+          }
+        }
+      }
+    }
+  }
+
+  .price-comparison-chart-container {
+    display: flex;
+    flex-grow: 1;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .price-comparison-fixed-y-axis {
+    flex-shrink: 0;
+    width: 3.75rem;
+    z-index: 2;
+    background-color: #fff;
+  }
+
+  .price-comparison-chart-scroll-container {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-left: -0.063rem;
+
+    &::-webkit-scrollbar {
+      height: 0.4rem;
+      width: 0.4rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.2rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.2rem;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
+  }
+
+  .price-comparison-xaxis-label-container {
+    text-align: center;
+    padding-top: 0.25rem;
+    height: 1.25rem;
+  }
+
+  .recharts-wrapper {
+    font-size: 0.75rem;
+
+    .recharts-cartesian-axis-tick-value,
+    .recharts-label {
+      fill: #6b7280;
+      font-weight: 500;
+    }
+
+    .recharts-cartesian-grid-line {
+      stroke: #e5e7eb;
+    }
+  }
+}

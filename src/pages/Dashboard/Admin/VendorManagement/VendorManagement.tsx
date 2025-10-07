@@ -16,13 +16,15 @@ import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import "./VendorManagement.scss";
 
+import DashboardVendor from "./DashboardVendor/DashboardVendor";
+
 interface Branch {
   branch_id: number;
   name: string;
 }
 
 const VendorManagement: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"promotional" | "operational">(
+  const [activeTab, setActiveTab] = useState<"promotional" | "operational" | "dashboard">(
     "promotional"
   );
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -127,6 +129,12 @@ const VendorManagement: React.FC = () => {
         >
           Operational Management
         </button>
+          <button
+          className={`tab ${activeTab === "dashboard" ? "active" : ""}`}
+          onClick={() => setActiveTab("dashboard")}
+        >
+          Dashboard 
+        </button>
       </Box>
 
       <Box className="tab-content">
@@ -135,6 +143,9 @@ const VendorManagement: React.FC = () => {
         )}
         {activeTab === "operational" && branchId !== null && (
           <OperationalManagement branchId={branchId} />
+        )}
+          {activeTab === "dashboard" && branchId !== null && (
+          <DashboardVendor branchId={Number(branchId)} />
         )}
       </Box>
     </Box>

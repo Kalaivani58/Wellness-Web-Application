@@ -1,0 +1,109 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.vendor-scorecard {
+  border-radius: 1rem;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+  border: 0.0625rem solid rgb(116, 116, 116);
+  height: 24rem;
+  margin: auto;
+  max-width: 29rem;
+  background-color: #fff;
+
+  .MuiCardContent-root {
+    padding: 1rem;
+    height: 100%;
+     @include flexBox($direction: column);
+    overflow: hidden;
+  }
+
+  .vendor-scorecard-header {
+    flex-shrink: 0;
+    @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 0.75rem;
+  }
+
+  .vendor-scorecard-title {
+   @include flexBox( $align-items: center);
+    gap: 0.5rem;
+
+    .MuiTypography-root {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+  .vendor-scorecard-icon-wrapper {
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    padding: 0.2rem;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .vendor-scorecard-gif-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .vendor-scorecard-content-wrapper {
+    flex-grow: 1;
+    @include flexBox($direction: column);
+    overflow: hidden;
+  }
+
+  .vendor-scorecard-scroll-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    .chart-dynamic-height-wrapper {
+      width: 100%;
+    }
+
+    &::-webkit-scrollbar {
+      width: 0.3rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.2rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.2rem;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
+  }
+
+  .vendor-scorecard-fixed-x-axis {
+    flex-shrink: 0;
+    height: 3.75rem;
+    background-color: #fff;
+    z-index: 2;
+  }
+
+  .custom-tick-star-icon {
+    color: #f59e0b;
+    font-size: 1.2rem;
+  }
+
+  .recharts-wrapper {
+    font-size: 0.7rem;
+
+    .recharts-cartesian-axis-tick-value,
+    .recharts-label {
+      fill: #6b7280;
+      font-weight: 500;
+      font-size: 0.7rem;
+    }
+
+    .recharts-cartesian-grid-line {
+      stroke: #e5e7eb;
+    }
+
+    .recharts-yAxis .recharts-cartesian-axis-tick-value tspan {
+      font-size: 0.7rem;
+    }
+  }
+}

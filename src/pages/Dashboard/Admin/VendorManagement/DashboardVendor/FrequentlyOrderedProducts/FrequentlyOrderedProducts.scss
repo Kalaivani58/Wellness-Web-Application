@@ -1,0 +1,90 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.frequently-ordered-card {
+  border-radius: 1rem;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+  border: 0.0625rem solid rgb(116, 116, 116);
+  height: 23.5rem;
+  max-width: 29rem;
+  background-color: #fff;
+
+  .MuiCardContent-root {
+    padding: 1rem;
+    height: 100%;
+  @include flexBox($direction: column);
+    overflow: hidden;
+  }
+
+  .frequently-ordered-header {
+    flex-shrink: 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .frequently-ordered-title {
+  @include flexBox( $align-items: center);
+    gap: 0.5rem;
+
+    .MuiTypography-root {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+  .frequently-ordered-icon-wrapper {
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    padding: 0.2rem;
+    @include flexBox($align-items: center, $justify-content: center);
+
+    .frequently-ordered-gif-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .frequently-ordered-content-wrapper {
+    flex-grow: 1;
+  @include flexBox($direction: column);
+    overflow: hidden;
+  }
+
+  .scrollable-chart-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    .chart-dynamic-height-wrapper {
+      width: 100%;
+    }
+
+    &::-webkit-scrollbar {
+      width: 0.3rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.2rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.2rem;
+    }
+  }
+
+  .fixed-x-axis-container {
+    flex-shrink: 0;
+    height: 3.75rem;
+    background-color: #fff;
+    z-index: 2;
+  }
+
+  .recharts-wrapper {
+    font-size: 0.7rem;
+    .recharts-cartesian-axis-tick-value,
+    .recharts-label {
+      fill: #6b7280;
+      font-weight: 500;
+      font-size: 0.7rem;
+    }
+  }
+}

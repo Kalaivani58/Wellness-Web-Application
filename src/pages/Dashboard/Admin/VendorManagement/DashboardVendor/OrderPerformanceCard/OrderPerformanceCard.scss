@@ -1,0 +1,139 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.order-performance-card {
+  border-radius: 1rem;
+  box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+  border: 0.0625rem solid rgb(116, 116, 116);
+  height: 24rem;
+  margin: auto;
+  max-width: 29rem;
+  background-color: #fff;
+
+  .order-card-content {
+    padding: 1rem !important;
+  }
+
+  .order-header {
+     @include flexBox($justify-content: space-between, $align-items: center);
+    margin-bottom: 0.75rem;
+
+    .order-title-wrapper {
+    @include flexBox( $align-items: center);
+      gap: 0.5rem;
+
+      .title-gif-wrapper {
+        border: 0.0625rem solid #e5e7eb;
+        border-radius: 0.375rem; 
+        padding: 0.25rem;
+         @include flexBox($justify-content: center, $align-items: center);
+        width: 1.5rem;
+        height: 1.5rem;
+
+        .title-gif {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+      }
+
+      .order-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0;
+      }
+    }
+
+    .menu-button {
+      color: #6b7280;
+      padding: 0.1875rem;
+    }
+  }
+
+  .vendor-dropdown-wrapper {
+     @include flexBox($justify-content: flex-end);
+    margin-bottom: 0.75rem;
+
+    .vendor-dropdown {
+      min-width: 6.25rem;
+
+      .vendor-select {
+        background-color: #ffffff;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        height: 2rem;
+
+        .MuiSelect-select {
+          padding: 0.375rem 0.625rem;
+        }
+
+        .MuiOutlinedInput-notchedOutline {
+          border-color: #e5e7eb;
+        }
+
+        &:hover .MuiOutlinedInput-notchedOutline {
+          border-color: #d1d5db;
+        }
+
+        &.Mui-focused .MuiOutlinedInput-notchedOutline {
+          border-color: #9ca3af;
+          border-width: 0.0625rem;
+        }
+      }
+    }
+  }
+
+  .top-cards,
+  .bottom-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .bottom-cards {
+    margin-bottom: 1.875rem;
+  }
+
+  .metric-card {
+    padding: 0.75rem 0.875rem;
+    border: 0.0625rem solid #e5e7eb;
+    border-radius: 0.625rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 0.1875rem 0.625rem rgba(0, 0, 0, 0.08);
+      transform: translateY(-0.0625rem);
+    }
+
+    .metric-header {
+  @include flexBox( $align-items: center);
+      gap: 0.3125rem;
+      margin-bottom: 1.25rem;
+
+      .metric-icon {
+        font-size: 1rem;
+        &.purple { color: #8b5cf6; }
+        &.orange { color: #f59e0b; }
+        &.green { color: #10b981; }
+        &.yellow { color: #fbbf24; }
+      }
+
+      .metric-label {
+        font-size: 0.6875rem;
+        color: #6b7280;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1;
+      margin: 0;
+    }
+  }
+}

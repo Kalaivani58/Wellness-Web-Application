@@ -8,6 +8,7 @@ import {
   Typography,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
+
 import dayjs from "dayjs";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../services/ApiServices";
@@ -22,7 +23,7 @@ interface Branch {
 }
 
 const InventoryManagement: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"promotional" | "operational">(
+  const [activeTab, setActiveTab] = useState<"promotional" | "operational" >(
     "promotional"
   );
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -127,6 +128,7 @@ const InventoryManagement: React.FC = () => {
         >
           Operational Inventory Management
         </button>
+      
       </Box>
 
       <Box className="tab-content">
@@ -136,6 +138,10 @@ const InventoryManagement: React.FC = () => {
         {activeTab === "operational" && branchId !== "" && (
           <OperationalInventory branchId={Number(branchId)} />
         )}
+
+         
+   
+        
       </Box>
     </Box>
   );
