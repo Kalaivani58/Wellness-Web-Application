@@ -1,0 +1,133 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+
+.op-create-order-wrapper {
+  .op-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    color: #333;
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+  }
+
+  .op-stepper-wrapper {
+    margin-bottom: 3rem;
+    margin-top: 3rem;
+    padding: 0 2rem;
+
+    .MuiStepLabel-label {
+      &.Mui-active,
+      &.Mui-completed {
+        font-weight: 600;
+      }
+    }
+
+    .op-step-check-icon {
+      font-size: 1rem;
+    }
+  }
+
+  .op-container {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+    border: 0.0625rem solid rgb(116, 116, 116);
+    border-radius: 0.5rem;
+  }
+
+  .op-header {
+   @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+
+    .op-search-input {
+      max-width: 15.625rem;
+    }
+
+    .op-vendor-select-form {
+      min-width: 9.375rem;
+
+      .op-vendor-select {
+        border-radius: 0.5rem;
+        color: #333;
+
+        .MuiOutlinedInput-notchedOutline {
+          border-color: #e0e0e0;
+        }
+
+        &:hover .MuiOutlinedInput-notchedOutline {
+          border-color: #333;
+        }
+      }
+    }
+  }
+
+  .op-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .op-product-card {
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    padding: 1rem;
+
+    .op-product-image {
+      width: 100%;
+      height: 9.375rem;
+      object-fit: cover;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .op-product-details {
+      @include flexBox($align-items: flex-start, $justify-content: space-between);
+    }
+
+    .op-product-left {
+      text-align: left;
+    }
+
+    .op-product-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .op-product-vendor {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .op-product-mail {
+      color: #007bff;
+      font-size: 0.875rem;
+      text-decoration: underline;
+    }
+
+    .op-product-linked {
+      margin-bottom: auto;
+    }
+
+    .op-select-btn {
+      background-color: #2ead84;
+      color: white;
+      text-transform: none;
+      box-shadow: none;
+
+      &:hover {
+        background-color: #2ead84;
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+@use "../../../styles/mixins" as *;
+@use "../../../styles/variables.scss" as *;
+
+.vendis-dispatch-order-card {
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
+
+    .vendis-card-content {
+        padding: 2.5rem;
+    }
+    
+    .vendis-bold-label,
+    .vendis-bold-value,
+    .vendis-order-id-text,
+    .vendis-date-text,
+    .vendis-paid-amount-cell {
+        font-weight: bold;
+    }
+
+    .vendis-dispatch-header {
+        @include flexBox($align-items: center, $justify-content: space-between);
+        width: 100%;
+        margin-top: -0.05rem;
+  
+        .vendis-dispatch-header-left {
+            @include flexBox($align-items: center);
+            gap: 1rem;
+            padding: 1rem;
+        }
+    }
+
+    .vendis-details-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .vendis-detail-grid {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.5rem 1rem;
+
+        .vendis-detail-label {
+            font-weight: bold;
+        }
+    
+        .vendis-detail-value {
+            color: #555;
+
+            &.vendis-primary {
+                color: #000;
+                font-weight: 500;
+            }
+        }
+
+        &.vendis-gym-details,
+        &.vendis-vendor-details {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+    }
+
+    .vendis-dispatch-layout-container {
+        margin-top: 1.5rem;
+        @include flexBox($align-items: flex-start, $justify-content: space-between);
+        gap: 2rem;
+    }
+
+    .vendis-left-column {
+        @include flexBox($direction: column);
+        gap: 1.5rem;
+        flex: 1;
+        max-width: 65%;
+    }
+
+    .vendis-right-column {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch; 
+        gap: 1rem;
+        max-width: 30%;
+    }
+
+    .vendis-items-table-container {
+        box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+        border: 0.0625rem solid #747474;
+        border-radius: 0.75rem;
+        overflow-x: auto;
+
+        .vendis-table-header-row th {
+            font-weight: bold;
+        }
+
+        .vendis-table-header-row th,
+        .vendis-table-body-row td {
+            text-align: center;
+            border-right: 0.0625rem solid #e0e0e0;
+
+            &:last-child { border-right: none; }
+            &:nth-child(odd) { background-color: #f4f6f8; }
+        }
+    }
+
+    .vendis-payment-delivery-card {
+        box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+        border: 0.0625rem solid #747474;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        width: 100%; 
+
+        .vendis-summary-header-row th {
+            font-weight: bold;
+        }
+
+        .vendis-summary-body-row td {
+            border-right: 0.0625rem solid #e0e0e0;
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+
+            &:last-child { border-right: none; }
+            &:nth-child(odd) { background-color: #f4f6f8; }
+        }
+
+        .vendis-payment-label {
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .vendis-paid-amount-cell {
+            text-align: right;
+        }
+
+        .MuiInputBase-root {
+            padding: 0;
+            width: 100%;
+
+            .MuiInputBase-input {
+                padding: 0;
+                height: 1.5rem;
+                @include flexBox($align-items: center);
+                text-align: right;
+            }
+        }
+    
+        .MuiInput-underline:before,
+        .MuiInput-underline:hover:not(.MMui-disabled):before,
+        .MuiInput-underline:after {
+            border-bottom: none;
+        }
+    }
+
+    .vendis-summary-box {
+        @include flexBox($direction: column);
+        gap: 0.5rem;
+        width: 100%; 
+        text-align: right;
+        margin-top: 5rem;
+
+        .vendis-summary-item {
+            @include flexBox($justify-content: space-between);
+
+            &.vendis-total {
+                margin-top: 0.5rem;
+            }
+        }
+
+        .vendis-summary-divider {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    .vendis-dispatch-button {
+        background-color: rgb(46, 171, 131);
+        color: #ffffff;
+        text-transform: none;
+        box-shadow: none;
+        padding: 0.6rem 1.5rem;
+        margin-top: 1rem;
+        align-self: flex-end;
+
+        &:hover {
+            background-color: rgb(46, 171, 131);
+        }
+    }
+}

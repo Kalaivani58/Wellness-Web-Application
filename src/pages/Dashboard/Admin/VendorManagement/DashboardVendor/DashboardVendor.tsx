@@ -3,11 +3,11 @@ import './DashboardVendor.scss';
 import { Box } from "@mui/material";
 import OrderPerformanceCard from "./OrderPerformanceCard/OrderPerformanceCard";
 import VendorPerformanceOverview from "./VendorPerformanceOverview/VendorPerformanceOverview";
-import OnTimeDeliveryTrend from "./OnTimeDeliveryTrend/OnTimeDeliveryTrend";
+
 import PriceComparisonChart from "./PriceComparisonChart/PriceComparisonChart";
 import PriceFluctuationChart from "./PriceFluctuationChart/PriceFluctuationChart";
 import VendorScorecard from "./VendorScorecard/VendorScorecard";
-import FrequentlyOrderedProducts from "./FrequentlyOrderedProducts/FrequentlyOrderedProducts";
+import ProductOrderVolume from "./ProductOrderVolume/ProductOrderVolume";
 
 const DashboardVendor: React.FC<{ branchId: number }> = () => {
   return (
@@ -16,7 +16,7 @@ const DashboardVendor: React.FC<{ branchId: number }> = () => {
       <Box className="dashboard-vendor-row">
         <OrderPerformanceCard />
         <VendorPerformanceOverview />
-        <OnTimeDeliveryTrend />
+           <ProductOrderVolume/>
       </Box>
       
 
@@ -27,9 +27,7 @@ const DashboardVendor: React.FC<{ branchId: number }> = () => {
       </Box>
 
 
-      <Box className="dashboard-vendor-row-bottom">
-        <FrequentlyOrderedProducts/>
-      </Box>
+    
     </Box>
   );
 };

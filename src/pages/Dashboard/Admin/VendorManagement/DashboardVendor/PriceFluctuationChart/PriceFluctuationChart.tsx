@@ -1,5 +1,16 @@
-import React from 'react';
-import { Card, CardContent, Typography, Box } from '@mui/material';
+import React, { useState } from 'react';
+import {
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  FormControl,
+  Select,
+  MenuItem,
+
+  SelectChangeEvent,
+} from '@mui/material';
+
 import {
   LineChart,
   Line,
@@ -10,7 +21,6 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
-
 import best from '../../../../../../assets/media/gif/best.gif';
 import './PriceFluctuationChart.scss';
 
@@ -34,6 +44,11 @@ const legendPayload = [
 const PriceFluctuationChart: React.FC = () => {
   const dataPointWidth = 120;
   const calculatedChartWidth = dataPointWidth * data.length;
+  const [product, setProduct] = useState('product');
+
+  const handleProductChange = (event: SelectChangeEvent) => {
+    setProduct(event.target.value as string);
+  };
 
   return (
     <Card className="price-fluctuation-card">
@@ -48,6 +63,21 @@ const PriceFluctuationChart: React.FC = () => {
               />
             </Box>
             <Typography variant="h6">Price Fluctuation Over Time</Typography>
+          </Box>
+          <Box className="header-controls">
+            <FormControl size="small" className="product-select-form">
+              <Select
+                value={product}
+                onChange={handleProductChange}
+                displayEmpty
+                className="product-select"
+              >
+                <MenuItem value="product">Product</MenuItem>
+                <MenuItem value="product1">Product 1</MenuItem>
+                <MenuItem value="product2">Product 2</MenuItem>
+              </Select>
+            </FormControl>
+        
           </Box>
         </Box>
 

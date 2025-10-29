@@ -1,0 +1,91 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.price-update-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  width: 100%;
+  margin-top: 2.5rem;
+  margin-left: 1.8rem;
+
+  .price-update-title {
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.25rem;
+    text-align: start;
+  }
+
+  .price-update-table-container {
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    .MuiTable-root {
+      min-width: 62.5rem;
+      text-align: center;
+    }
+
+    .MuiTableCell-head {
+      background-color: #27ab83;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .MuiTableCell-body {
+      color: #555;
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .MuiTableRow-root:not(:last-child) .MuiTableCell-body {
+      border-bottom: 0.0625rem solid #e0e0e0;
+    }
+  }
+
+  .status-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+
+    .status-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+
+      &.updated {
+        background-color: #28a745;
+      }
+      &.pending {
+        background-color: #ffc107;
+      }
+      &.requested {
+        background-color: #dc3545;
+      }
+    }
+  }
+
+  .price-update-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+
+    .add-button {
+      background-color: #27ab83;
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 600;
+      box-shadow: none;
+
+      &:hover {
+        background-color: #218c6a;
+      }
+    }
+  }
+}

@@ -20,13 +20,15 @@
 
   .price-fluctuation-header {
     flex-shrink: 0;
-     @include flexBox($justify-content: space-between, $align-items: center);
+    @include flexBox($justify-content: space-between, $align-items: center);
     margin-bottom: 0.6rem;
   }
 
   .price-fluctuation-title {
-   @include flexBox( $align-items: center);
+    @include flexBox($align-items: center);
     gap: 0.5rem;
+          margin-top: -2rem;
+          white-space: nowrap;
 
     .price-fluctuation-icon-wrapper {
       border: 0.0625rem solid #e0e0e0;
@@ -46,9 +48,45 @@
     }
   }
 
+  .header-controls {
+    @include flexBox($align-items: center);
+    gap: 0.2rem;
+  }
+
+  .product-select-form {
+      margin-top: 1.7rem;
+        margin-left: -2rem;
+    .MuiOutlinedInput-root {
+       border-radius: 0.375rem;
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: #374151;
+          width: 6rem;
+
+
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #d1d5db;
+      }
+
+      &:hover .MuiOutlinedInput-notchedOutline {
+        border-color: #9ca3af;
+      }
+
+      &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-width: 0.0625rem;
+        border-color: #3b82f6;
+      }
+    }
+
+    .MuiSelect-select {
+    padding: 0.4rem 0.6rem;
+     
+    }
+  }
+
   .price-fluctuation-content-wrapper {
     flex-grow: 1;
-   @include flexBox($direction: column);
+    @include flexBox($direction: column);
     min-height: 0;
   }
 
@@ -115,7 +153,6 @@
       fill: #6b7280;
       font-size: 0.75rem;
       font-weight: 500;
-      
     }
   }
 }

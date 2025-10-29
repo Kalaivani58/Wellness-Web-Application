@@ -1,5 +1,16 @@
-import React from 'react';
-import { Card, CardContent, Typography, Box } from '@mui/material';
+import React, { useState } from 'react';
+import {
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  FormControl,
+  Select,
+  MenuItem,
+
+  SelectChangeEvent,
+} from '@mui/material';
+
 import {
   BarChart,
   Bar,
@@ -9,22 +20,27 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import box from '../../../../../../assets/media/gif/box.gif';
-import './FrequentlyOrderedProducts.scss';
+import './ProductOrderVolume.scss';
 
 const chartData = [
-  { name: 'Product 1', quantity: 3200 },
-  { name: 'Product 2', quantity: 3800 },
-  { name: 'Product 3', quantity: 2100 },
-  { name: 'Product 4', quantity: 1800 },
-  { name: 'Product 5', quantity: 4000 },
+  { name: 'Product 1', quantity: 2800 },
+  { name: 'Product 2', quantity: 3600 },
+  { name: 'Product 3', quantity: 2000 },
+  { name: 'Product 4', quantity: 1500 },
+  { name: 'Product 5', quantity: 3700 },
   { name: 'Product 6', quantity: 2900 },
   { name: 'Product 7', quantity: 3500 },
   { name: 'Product 8', quantity: 2400 },
 ];
 
-const FrequentlyOrderedProducts: React.FC = () => {
+const ProductOrderVolume: React.FC = () => {
   const dataPointHeight = 50;
   const calculatedChartHeight = dataPointHeight * chartData.length;
+  const [vendor, setVendor] = useState('all');
+
+  const handleVendorChange = (event: SelectChangeEvent) => {
+    setVendor(event.target.value as string);
+  };
 
   return (
     <Card className="frequently-ordered-card">
@@ -38,7 +54,22 @@ const FrequentlyOrderedProducts: React.FC = () => {
                 className="frequently-ordered-gif-icon"
               />
             </Box>
-            <Typography variant="h6">Frequently Ordered Products</Typography>
+            <Typography variant="h6">Product Order Volume</Typography>
+          </Box>
+          <Box className="header-controls">
+            <FormControl size="small" className="vendor-select-form">
+              <Select
+                value={vendor}
+                onChange={handleVendorChange}
+                displayEmpty
+                className="vendor-select"
+              >
+                <MenuItem value="all">All Vendor</MenuItem>
+                <MenuItem value="vendor1">Vendor 1</MenuItem>
+                <MenuItem value="vendor2">Vendor 2</MenuItem>
+              </Select>
+            </FormControl>
+         
           </Box>
         </Box>
 
@@ -103,4 +134,4 @@ const FrequentlyOrderedProducts: React.FC = () => {
   );
 };
 
-export default FrequentlyOrderedProducts;
+export default ProductOrderVolume;

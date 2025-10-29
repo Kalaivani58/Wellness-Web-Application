@@ -1,0 +1,65 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.general-settings-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+
+  .main-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .settings-content-wrapper {
+    @include flexBox($align-items: stretch);
+    gap: 1.5rem;
+  }
+
+  .settings-inner-card {
+    flex: 1;
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    @include flexBox($direction: column);
+    margin-top: -1.8rem;
+  }
+
+  .card-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    background-color: #27ab83;
+    color: #fff;
+    padding: 0.5rem 1rem;
+
+    .card-header-title {
+      font-weight: 600; 
+      font-size: 0.95rem;
+    }
+  }
+
+  .card-body {
+    padding: 1rem;
+    background-color: #fff;
+    flex-grow: 1;
+
+    .MuiFormControlLabel-label {
+      font-size: 0.95rem;
+    }
+  }
+
+  .right-card-body {
+    @include flexBox($justify-content: space-between, $align-items: center);
+
+    .role-select {
+      min-width: 8rem;
+    }
+  }
+
+
+
+ 
+
+
+  }

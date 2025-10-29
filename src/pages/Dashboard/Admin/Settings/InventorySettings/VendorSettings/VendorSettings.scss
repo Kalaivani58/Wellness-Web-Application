@@ -1,0 +1,122 @@
+
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+.vendor-outer-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  height: 15rem;
+
+  &.MuiCard-root {
+    padding: 1rem;
+  }
+
+  .vendor-inner-box {
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    .vendor-header {
+      background-color: #27ab83;
+      padding: 0.75rem 1.5rem;
+
+      &__title {
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+    }
+
+    .vendor-content {
+      padding: 0 1.5rem;
+
+      .vendor-section {
+        padding: 1.25rem 0;
+
+        &__label {
+          font-weight: 500;
+          color: #555;
+          font-size: 0.9rem;
+        }
+      }
+
+      .vendor-divider {
+        margin: 0 -1.5rem;
+        border-color: #e0e0e0;
+      }
+
+      .vendor-item-right-align {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .vendor-checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-left: 0.625rem;
+
+        .vendor-checkbox-row {
+          display: flex;
+          flex-direction: row;
+          width: 100%;
+
+          .MuiFormControlLabel-root {
+            flex-basis: 50%;
+
+            .MuiTypography-root {
+              white-space: nowrap;
+              font-size: 0.85rem;
+            }
+          }
+        }
+      }
+
+      .vendor-custom-switch-root {
+        width: 3rem;
+        height: 1.7rem;
+        padding: 0;
+        display: flex;
+
+        .vendor-custom-switch-base {
+          padding: 0.1rem;
+
+          &.Mui-checked {
+            transform: translateX(1rem);
+
+            & + .vendor-custom-switch-track {
+              background-color: #00b074;
+              opacity: 1;
+            }
+          }
+
+          .vendor-custom-switch-thumb {
+            background-color: rgb(249, 245, 245);
+            box-shadow: none;
+            margin-top: 0.12rem;
+            margin-left: 0.3rem;
+            width: 1.25rem;
+              height: 1.2rem;
+          }
+        }
+
+        .vendor-custom-switch-track {
+          background-color: #d1d1d1;
+          opacity: 1;
+          border-radius: 0.8125rem;
+        }
+      }
+    }
+  }
+
+  .MuiCheckbox-root {
+    color: #bdbdbd;
+    padding: 0.375rem;
+
+    &.Mui-checked {
+      color: #27ab83;
+    }
+  }
+}

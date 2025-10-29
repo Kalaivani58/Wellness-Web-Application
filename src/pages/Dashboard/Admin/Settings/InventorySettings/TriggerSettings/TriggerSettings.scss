@@ -1,0 +1,135 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+.trigger-outer-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  width: 100%;
+  margin-top: 2.5rem;
+  margin-left: 1.8rem;
+
+  .trigger-inner-container {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+    }
+
+    .trigger-column {
+      flex: 1;
+      display: flex;
+      min-width: 0;
+
+      .trigger-card {
+        background-color: #ffffff;
+        border: 0.0625rem solid #e0e0e0;
+        border-radius: 0.5rem;
+        overflow: hidden;
+         @include flexBox($direction: column);
+        width: 100%;
+
+        &__header {
+          background-color: #27ab83;
+          padding: 0.75rem 1.25rem;
+
+          .trigger-card__title {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+          }
+        }
+
+        &__content {
+          padding: 0 1.25rem;
+           @include flexBox($direction: column);
+          flex-grow: 1;
+
+          &--right {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+          }
+
+          .trigger-card__row {
+             @include flexBox($justify-content: space-between, $align-items: center);
+            padding: 0.75rem 0;
+
+            &--details {
+              align-items: flex-start;
+              flex-grow: 1;
+
+              .trigger-card__label {
+                padding-top: 0.5rem;
+              }
+            }
+
+            .trigger-card__label {
+              font-weight: 500;
+              color: #555;
+              font-size: 0.9rem;
+              flex-basis: 33.33%;
+              flex-shrink: 0;
+            }
+
+            .trigger-card__control {
+               @include flexBox($justify-content:flex-end);
+              flex-basis: 66.67%;
+
+              &--textfield {
+                flex-basis: 66.67%;
+                width: 100%;
+              }
+
+              .MuiFormControlLabel-label {
+                font-size: 0.85rem;
+              }
+            }
+          }
+
+          .trigger-card__divider {
+            margin: 0 -1.25rem;
+          }
+
+          .trigger-card__select {
+            .MuiSelect-select {
+              padding: 0.45rem 1.8rem;
+              font-size: 0.85rem;
+            }
+          }
+
+          .MuiRadio-root {
+            &.Mui-checked {
+              color: #27ab83;
+            }
+          }
+
+          .MuiOutlinedInput-root {
+            font-size: 0.85rem;
+
+            fieldset {
+              border-color: #d9d9d9;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .trigger-footer {
+       @include flexBox($justify-content: flex-end);
+
+    &__button {
+      background-color: #27ab83;
+      text-transform: none;
+      font-size: 0.85rem;
+      box-shadow: none;
+
+      .MuiSvgIcon-root {
+        font-size: 1rem;
+      }
+    }
+  }
+}

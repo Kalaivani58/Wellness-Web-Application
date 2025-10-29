@@ -1,0 +1,218 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+
+.plaodropr-wrapper {
+  .plaodropr-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    color: #333;
+    padding: 0;
+    min-width: auto;
+    background: none;
+    border: none;
+  }
+
+  .plaodropr-main-card {
+    padding: 1.875rem;
+    border-radius: 0.75rem;
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+    border: 0.01rem solid rgb(116, 116, 116);
+    background-color: #fff;
+  }
+
+  .plaodropr-top-section {
+  @include flexBox($align-items: flex-start, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+
+    .plaodropr-order-header {
+         @include flexBox($align-items: center);
+      gap: 0.9375rem;
+
+      .plaodropr-order-id {
+        font-weight: 600;
+        color: #333;
+        font-size: 1.25rem;
+        margin: 0;
+      }
+    }
+
+    .plaodropr-date-display {
+      font-weight: 500;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  }
+
+  .plaodropr-vendor-details {
+    margin-bottom: 1.875rem;
+
+    .plaodropr-vendor-name,
+    .plaodropr-vendor-address {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .plaodropr-vendor-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .plaodropr-vendor-address {
+      font-size: 0.85rem;
+      color: #555;
+    }
+  }
+
+  .plaodropr-table-section {
+    margin: 1.875rem 0;
+
+    .plaodropr-inner-table-card {
+      box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+      border: 0.01rem solid rgb(116, 116, 116);
+      border-radius: 0.75rem;
+
+      background-color: #fff;
+      margin-bottom: 10rem;
+        overflow-y: auto;
+      max-height: 60vh;
+
+      &::-webkit-scrollbar {
+        height: 0.1875rem;
+        width: 0.3rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 0.125rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.125rem;
+      }
+
+    }
+
+    .plaodropr-items-table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead {
+        tr {
+          background-color: #fff;
+          border-bottom: 1px solid #d2cfcf;
+
+          th {
+            font-weight: 600;
+            padding: 0.875rem 1.125rem;
+            color: #222;
+            text-align: left;
+            border: none;
+            white-space: nowrap;
+
+            &.plaodropr-darker-cell {
+              background-color: #f4f6f8;
+            }
+          }
+        }
+      }
+
+      tbody {
+        .plaodropr-table-body-row {
+          td {
+            font-size: 0.9rem;
+            color: #444;
+            padding: 0.875rem 1.125rem;
+            text-align: left;
+            border: none;
+            white-space: nowrap;
+            background-color: #fff;
+
+            &.plaodropr-darker-cell {
+              background-color: #f4f6f8;
+            }
+          }
+
+          &:hover td {
+            background-color: #e8f0f2;
+          }
+
+          .plaodropr-item-cell {
+            padding-left: 1.25rem;
+          }
+
+          .plaodropr-quantity-cell {
+            padding-right: 1.25rem;
+          }
+        }
+
+        .plaodropr-divider-row {
+          td {
+            padding: 0;
+            height: 0.0625rem;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #e0e0e0;
+          }
+        }
+      }
+    }
+  }
+
+  .plaodropr-footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+
+    .plaodropr-total-amount {
+      text-align: right;
+
+      .plaodropr-item-count {
+        margin: 0 0 0.5rem 0;
+        color: #333;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .plaodropr-total-label {
+        margin: 0;
+        font-size: 1rem;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .plaodropr-total-value {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #000;
+      }
+    }
+
+    .plaodropr-place-order-btn {
+      background-color: #2ead84;
+      color: white;
+      text-transform: none;
+      font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.3s;
+      margin-left: auto;
+
+      &:hover {
+        background-color: #2ead84;
+      }
+
+      .MuiSvgIcon-root {
+        font-size: 1.2rem;
+      }
+    }
+  }
+}

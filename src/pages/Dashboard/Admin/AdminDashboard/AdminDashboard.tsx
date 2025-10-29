@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
 import { Settings, CalendarToday, People, Window, LocalOffer, Store, Assignment, Poll, AccessAlarm, AccountBalanceWallet, Beenhere, CalendarMonth } from "@mui/icons-material";
+import GradeIcon from '@mui/icons-material/Grade';
 
 
 import InventoryIcon from '@mui/icons-material/Inventory';
@@ -147,6 +148,16 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         navigate("Engagement-Management");
       },
     },
+    {
+      label: "Orders",
+      icon: <GradeIcon />,
+      onClick: () => {
+        setActiveContent(ActiveContent.ORDERS);
+        navigate("orders");
+      },
+    },
+
+   
 
     {
       label: "Settings",

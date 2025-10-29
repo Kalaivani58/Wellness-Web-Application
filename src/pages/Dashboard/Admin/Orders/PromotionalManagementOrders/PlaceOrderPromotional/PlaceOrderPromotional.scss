@@ -1,0 +1,193 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.plaorder-wrapper {
+
+  .plaorder-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    color: #333;
+    padding: 0;
+    min-width: auto;
+    background: none;
+    border: none;
+  }
+
+  .plaorder-main-card {
+    padding: 1.875rem;
+    border-radius: 0.75rem;
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+    border: 0.01rem solid rgb(116, 116, 116);
+    background-color: #fff;
+  }
+
+  .plaorder-top-section {
+    @include flexBox($align-items: flex-start, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+
+    .plaorder-order-header {
+      @include flexBox($align-items: center);
+      gap: 0.9375rem;
+
+      .plaorder-order-id {
+        font-weight: 600;
+        color: #333;
+        font-size: 1.25rem;
+        margin: 0;
+      }
+    }
+
+    .plaorder-date-display {
+      font-weight: 500;
+      color: #777;
+      font-size: 0.5625rem;
+    }
+  }
+
+  .plaorder-vendor-details {
+    margin-bottom: 1.875rem;
+
+    .plaorder-vendor-name,
+    .plaorder-vendor-address {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.25rem;
+      font-size: 0.5625rem;
+    }
+
+    .plaorder-vendor-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .plaorder-vendor-address {
+      font-size: 0.53125rem;
+      color: #555;
+    }
+  }
+
+  .plaorder-table-section {
+    margin-top: 1.875rem;
+
+    .plaorder-inner-table-card {
+      box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+      border: 0.01rem solid rgb(116, 116, 116);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background-color: #fff;
+      margin-bottom: 6.25rem;
+    }
+
+    .plaorder-items-table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead {
+        tr {
+          th {
+            font-weight: 600;
+            color: #333;
+            padding: 0.75rem 0.9375rem;
+            font-size: 0.53125rem;
+            text-align: left;
+            border-bottom: 0.0625rem solid #e0e0e0;
+            white-space: nowrap;
+
+            &:nth-of-type(odd) {
+              background-color: #f4f6f8;
+            }
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          td {
+            font-size: 0.53125rem;
+            color: #444;
+            padding: 0.75rem 0.9375rem;
+            border-top: 0.0625rem solid #e0e0e0;
+            text-align: left;
+            white-space: nowrap;
+
+            &:nth-of-type(odd) {
+              background-color: #f4f6f8;
+            }
+          }
+
+          &:hover td {
+            background-color: #e8f0f2;
+          }
+
+          .plaorder-item-cell {
+            padding-left: 1.25rem;
+          }
+
+          .plaorder-quantity-cell {
+            padding-right: 1.25rem;
+          }
+        }
+
+        .plaorder-divider-row {
+          td {
+            padding: 0;
+            height: 0.0625rem;
+            border-bottom: 0.0625rem solid #e0e0e0;
+            background-color: #e0e0e0;
+          }
+        }
+      }
+    }
+  }
+
+  .plaorder-footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+
+    .plaorder-total-amount {
+      text-align: right;
+
+      .plaorder-item-count {
+        margin: 0;
+        color: #333;
+        font-size: 0.59375rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+
+      .plaorder-total-label {
+        margin: 0;
+        color: #333;
+        font-size: 0.59375rem;
+        font-weight: 500;
+
+        .plaorder-total-value {
+          font-weight: 700;
+          color: #2e7d32;
+          font-size: 0.9375rem;
+          margin-left: 0.5rem;
+        }
+      }
+    }
+
+    .plaorder-place-order-btn {
+      background-color: #2ead84;
+      color: white;
+      text-transform: none;
+      box-shadow: none;
+      padding: 0.5rem 1.375rem;
+      font-weight: 600;
+
+      &:hover {
+        background-color: #218838;
+      }
+    }
+  }
+}

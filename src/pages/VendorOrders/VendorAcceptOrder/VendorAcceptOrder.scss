@@ -1,0 +1,203 @@
+@use "../../../styles/mixins" as *;
+@use "../../../styles/variables.scss" as *;
+
+.acptord-page-container {
+  background-color: #fff;
+  padding: 2rem;
+  padding-top: 0;
+
+  .acptord-font-weight-bold {
+    font-weight: 600;
+  }
+
+  .acptord-detail-label {
+    font-weight: 600;
+  }
+
+  .acptord-detail-label-primary {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .acptord-stepper-wrapper {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 100;
+    margin-bottom: 3rem;
+    padding: 1.5rem 1rem;
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+
+    .MuiStepLabel-label {
+      color: #6c757d;
+
+      &.Mui-active,
+      &.Mui-completed {
+        font-weight: 600;
+        color: #28a745;
+      }
+    }
+
+    .MuiStepConnector-line {
+      border-color: #ccc;
+    }
+
+    .MuiStepConnector-root {
+      &.Mui-active .MuiStepConnector-line,
+      &.Mui-completed .MuiStepConnector-line {
+        border-color: #28a745;
+      }
+    }
+  }
+
+  .acptord-color-step-icon-root {
+    color: #ccc;
+    @include flexBox($align-items: center, $justify-content: center);
+    width: 1.5rem; 
+    height: 1.5rem; 
+    border-radius: 50%;
+    background-color: #eaeaf0;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    &.active {
+      color: #fff;
+      background-color: #28a745;
+      box-shadow: 0 0.25rem 0.625rem 0 rgba(0, 0, 0, 0.25); 
+    }
+
+    &.completed {
+      color: #fff;
+      background-color: #28a745;
+    }
+
+    .acptord-step-check-icon {
+      font-size: 1rem;
+    }
+  }
+
+  .acptord-order-card {
+    border-radius: 1rem; // 16px
+    background-color: #ffffff;
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474; 
+
+    .acptord-card-header {
+      padding: 2.5rem;
+    }
+
+    .acptord-details-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+      margin-left: 2rem;
+    }
+
+    .acptord-detail-grid {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 0.5rem 1rem;
+
+      .acptord-detail-label {
+        font-weight: bold;
+        color: #000;
+        white-space: nowrap;
+      }
+
+      .acptord-detail-value {
+        color: #555;
+        &.acptord-primary {
+          color: #000;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .acptord-table-card {
+      margin-top: 1.5rem;
+      box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+      border: 0.0625rem solid #747474;
+      border-radius: 0.75rem; 
+      overflow: hidden;
+      overflow-x: auto;
+
+      .acptord-table-header-row {
+        th {
+          font-weight: 600;
+          font-size: 0.8rem;
+          color: #333;
+          background-color: #ffffff;
+          border-bottom: 0.0625rem solid #e0e0e0;
+          text-transform: uppercase;
+          border-right: 0.0625rem solid #e0e0e0;
+
+          &:last-child {
+            border-right: none;
+          }
+
+          &:nth-child(odd) {
+            background-color: #f4f6f8;
+          }
+        }
+      }
+
+      .acptord-table-body-row {
+        td {
+          padding: 0.875rem 1rem; 
+          font-size: 0.9rem;
+          color: #333;
+          border: none;
+          border-right: 0.0625rem solid #e0e0e0;
+
+          &:last-child {
+            border-right: none;
+          }
+
+          &:nth-child(odd) {
+            background-color: #f4f6f8;
+          }
+        }
+      }
+    }
+
+    .acptord-total-container {
+      @include flexBox($justify-content: flex-end);
+      margin-top: 2rem;
+    }
+
+    .acptord-button-container {
+      @include flexBox($justify-content: flex-end);
+      gap: 1rem;
+      margin-top: 2rem;
+
+      .acptord-reject-button {
+        color: rgb(220, 53, 69);
+        border-color: rgb(220, 53, 69);
+        text-transform: none;
+        padding: 0.6rem 1.5rem;
+
+        &:hover {
+          background-color: rgba(220, 53, 69, 0.04);
+          border-color: rgb(220, 53, 69);
+        }
+      }
+
+      .acptord-accept-button {
+        background-color: rgb(46, 171, 131);
+        color: #ffffff;
+        text-transform: none;
+        box-shadow: none;
+        padding: 0.6rem 1.5rem;
+
+        &:hover {
+           background-color:rgb(46, 171, 131);
+        }
+      }
+    }
+  }
+}

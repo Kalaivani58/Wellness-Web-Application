@@ -1,0 +1,119 @@
+@use "../../../styles/mixins" as *;
+@use "../../../styles/variables.scss" as *;
+
+.dispatch-success-card {
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
+
+    .dispatch-success-font-weight-bold {
+        font-weight: bold;
+    }
+
+    .dispatch-success-primary-text-color {
+        color: #000;
+    }
+
+    .dispatch-success-card-content-wrapper {
+        padding: 2.5rem;
+    }
+
+    .dispatch-success-dispatch-header {
+        @include flexBox($align-items: center, $justify-content: space-between);
+
+        .dispatch-success-dispatch-header-left {
+            @include flexBox($align-items: center);
+            gap: 1rem;
+        }
+    }
+
+    .dispatch-success-details-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .dispatch-success-detail-grid {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.5rem 1rem;
+
+        .dispatch-success-detail-label {
+            font-weight: bold;
+            color: #000;
+            white-space: nowrap;
+        }
+
+        .dispatch-success-detail-value {
+            color: #555;
+            &.dispatch-success-primary {
+                color: #000;
+                font-weight: 500;
+            }
+        }
+    }
+
+    .dispatch-success-main-content-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+    }
+
+    .dispatch-success-items-table-container,
+    .dispatch-success-summary-table-container {
+        box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+        border: 0.0625rem solid #747474;
+        border-radius: 0.75rem;
+        overflow: hidden;
+
+        th, td {
+            text-align: center;
+            border-right: 0.0625rem solid #e0e0e0;
+
+            &:last-child {
+                border-right: none;
+            }
+
+            &:nth-child(odd) {
+                background-color: #f4f6f8;
+            }
+        }
+
+        thead th {
+            font-weight: bold;
+        }
+    }
+
+    .dispatch-success-items-table-container {
+        width: 100%;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        overflow-x: auto;
+    }
+
+    .dispatch-success-summary-table-container {
+        width: fit-content;
+    }
+
+    .dispatch-success-next-button-container {
+        @include flexBox($justify-content: flex-end);
+        width: 100%;
+        margin-top: 2rem;
+
+        .dispatch-success-next-button {
+            background-color: rgb(46, 171, 131);
+            color: #ffffff;
+            text-transform: none;
+            box-shadow: none;
+            padding: 0.6rem 2.5rem;
+
+            &:hover {
+                background-color: rgb(46, 171, 131);
+            }
+        }
+    }
+}

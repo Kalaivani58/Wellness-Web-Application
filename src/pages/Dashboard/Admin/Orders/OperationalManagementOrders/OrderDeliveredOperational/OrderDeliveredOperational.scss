@@ -1,0 +1,209 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.ordelopr-wrapper {
+  padding: 1.25rem;
+   @include flexBox($justify-content: center);
+
+  .ordelopr-main-card {
+    width: 100%;
+    border-radius: 1rem;
+    padding: 2rem;
+    background-color: #ffffff;
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+    border: 0.01rem solid rgb(116, 116, 116);
+  }
+
+  .ordelopr-top-bar {
+   @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.5rem;
+
+    .ordelopr-back-link {
+        @include flexBox($align-items: center);
+      gap: 0.5rem;
+      color: #000;
+
+      .MuiSvgIcon-root {
+        font-size: 1.5rem;
+        color: #555;
+      }
+
+      .ordelopr-id-label {
+        text-align: right;
+        font-weight: 600;
+        color: #444;
+        font-size: 1.5rem;
+      }
+    }
+
+    .ordelopr-date-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #000;
+      letter-spacing: 0.01875rem;
+    }
+  }
+
+  .ordelopr-header-info {
+      @include flexBox($justify-content: space-between);
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .header-line {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-value {
+      font-weight: 600;
+      color: #000;
+    }
+
+    .header-value-light {
+      font-weight: 400;
+      color: #333;
+    }
+  }
+
+  .ordelopr-table-section {
+    margin-bottom: 2rem;
+  }
+
+  .ordelopr-table-card {
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174) !important;
+    border: 0.01rem solid rgb(116, 116, 116) !important;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: #ffffff;
+
+    .ordelopr-table-header .MuiTableCell-root {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #333;
+      background-color: #ffffff;
+      border-bottom: 0.0625rem solid #e0e0e0;
+      padding: 0.75rem 1rem;
+      text-transform: uppercase;
+
+      &:not(:last-child) {
+        border-right: 0.0625rem solid #e0e0e0;
+      }
+    }
+
+    .ordelopr-table-row {
+      border-bottom: 0.0625rem solid #e0e0e0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .MuiTableCell-root {
+        padding: 0.875rem 1rem;
+        font-size: 0.9rem;
+        color: #333;
+        border: none;
+        background-color: #ffffff;
+
+        &:not(:last-child) {
+          border-right: 0.0625rem solid #e0e0e0;
+        }
+      }
+    }
+
+    .ordelopr-table-header .MuiTableCell-root:nth-child(odd),
+    .ordelopr-table-row .MuiTableCell-root:nth-child(odd) {
+      background-color: #f4f6f8;
+    }
+
+    .ordelopr-view-btn {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      text-transform: none;
+      border-color: #ccc;
+      color: #333;
+    }
+  }
+
+  .ordelopr-summary-container {
+   @include flexBox($justify-content: flex-end);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .ordelopr-amount-card {
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+    border: 0.01rem solid rgb(116, 116, 116);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    min-width: 25rem;
+    padding: 0;
+
+    .MuiTableContainer-root {
+      border-radius: 0.75rem;
+    }
+
+    .ordelopr-summary-table-header .MuiTableCell-root {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #333;
+      background-color: #ffffff;
+      border-bottom: 0.0625rem solid #e0e0e0;
+      padding: 0.75rem 1rem;
+      text-transform: none;
+      border-right: 0.0625rem solid #e0e0e0;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    .ordelopr-summary-table-row {
+      border-bottom: none;
+
+      .MuiTableCell-root {
+        padding: 0.875rem 1rem;
+        font-size: 0.9rem;
+        color: #333;
+        font-weight: 500;
+        border: none;
+        border-right: 0.0625rem solid #e0e0e0;
+
+        &:first-child {
+          font-weight: 500;
+          color: #000;
+        }
+
+        &:last-child {
+          border-right: none;
+        }
+      }
+    }
+
+    .ordelopr-summary-table-header .MuiTableCell-root:nth-child(odd),
+    .ordelopr-summary-table-row .MuiTableCell-root:nth-child(odd) {
+      background-color: #f4f6f8;
+    }
+
+    .ordelopr-status {
+      color: rgb(46, 171, 131);
+      font-weight: 600;
+      text-align: center;
+      display: block;
+    }
+  }
+
+  .ordelopr-message-container {
+    text-align: center;
+    padding-top: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .ordelopr-message {
+    font-weight: 600;
+    color: #4caf50;
+    margin-top: 3rem;
+  }
+}

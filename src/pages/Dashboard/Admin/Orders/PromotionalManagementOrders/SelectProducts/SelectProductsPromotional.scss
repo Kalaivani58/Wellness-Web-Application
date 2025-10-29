@@ -1,0 +1,151 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.promo-select-products-wrapper {
+  .promo-back-link-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    color: #333;
+    padding: 0;
+    min-width: auto;
+    background: none;
+    border: none;
+  }
+
+  .promo-stepper-wrapper {
+    margin-bottom: 1.875rem;
+    padding: 0 2rem;
+
+    .MuiStepLabel-label {
+      &.Mui-active,
+      &.Mui-completed {
+        font-weight: 600;
+      }
+    }
+
+    .promo-step-check-icon {
+      font-size: 1rem;
+    }
+  }
+
+  .promo-select-products-container {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+    border: 0.0625rem solid rgb(116, 116, 116);
+    border-radius: 0.5rem;
+  }
+
+  .promo-vendor-details {
+    padding: 1rem 0;
+  }
+
+  .promo-search-container {
+    margin-bottom: 1.25rem;
+    width: 15.625rem;
+  }
+
+  .promo-select-products-header {
+    @include flexBox($align-items: center, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+
+    .promo-header-left {
+      @include flexBox($align-items: center);
+      gap: 0.9375rem;
+
+      h5 {
+        margin: 0;
+      }
+    }
+
+    .promo-select-products-title {
+      font-weight: 600;
+    }
+
+    .promo-select-products-controls {
+      display: flex;
+      gap: 1rem;
+
+      .promo-vendor-select-form {
+        min-width: 9.375rem;
+
+        .promo-vendor-select {
+          border-radius: 0.5rem;
+          color: #333;
+
+          .MuiOutlinedInput-notchedOutline {
+            border-color: #e0e0e0;
+          }
+
+          &:hover .MuiOutlinedInput-notchedOutline {
+            border-color: #333;
+          }
+        }
+      }
+    }
+  }
+
+  .promo-table-container {
+    overflow-x: auto;
+  }
+
+  .MuiTableContainer-root {
+    overflow-x: auto;
+    overflow-y: auto; 
+    max-height: 60vh;  
+
+    &::-webkit-scrollbar {
+      height: 0.1875rem; 
+      width: 0.3rem;    
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;     
+      border-radius: 0.125rem; 
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db; 
+      border-radius: 0.125rem;  
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: #d1d5db;
+    }
+  }
+
+  .MuiTableBody-root .MuiTableRow-root {
+    cursor: pointer;
+  }
+
+  .MuiTableCell-head {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .MuiTableCell-body {
+    white-space: nowrap;
+  }
+
+  .promo-checkbox.Mui-checked {
+    color: #2ead84;
+  }
+
+  .promo-select-products-footer {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 1.25rem;
+
+    button {
+      background-color: #2ead84;
+      text-transform: none;
+
+      &:hover {
+        background-color: #2ead84;
+      }
+    }
+  }
+}

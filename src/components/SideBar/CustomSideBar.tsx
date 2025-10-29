@@ -158,6 +158,8 @@ const Sidebar: React.FC<SidebarProps> = ({
       setActiveItem("Wallet Management");
     } else if (p.includes("/admin-dashboard/Engagement-Management")) {
       setActiveItem("Engagement Management");
+    } else if (p.includes("/admin-dashboard/orders")) {
+      setActiveItem("Orders");
     } else if (p.includes("/admin-dashboard/dashboard")) {
       setActiveItem("Dashboard");
     } else {
@@ -233,6 +235,8 @@ const Sidebar: React.FC<SidebarProps> = ({
       case "wallet":
         return <LocalOfferIcon />;
       case "Booking Class":
+        return <LocalOfferIcon />;
+         case "Orders":
         return <LocalOfferIcon />;
 
       default:

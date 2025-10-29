@@ -1,0 +1,150 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.pay-outer-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  height: 23rem;
+
+  &.MuiCard-root {
+    padding: 1rem;
+  }
+
+  .pay-inner-box {
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    height: 23rem;
+
+    .pay-header {
+      background-color: #27ab83;
+      padding: 0.75rem 1.5rem;
+
+      &__title {
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+    }
+
+    .pay-content {
+      padding: 0 1.5rem;
+
+      .pay-section {
+        padding: 1.25rem 0;
+
+        &__label {
+          font-weight: 500;
+          color: #555;
+          font-size: 0.9rem;
+        }
+      }
+
+      .pay-divider {
+        margin: 0 -1.5rem;
+        border-color: #e0e0e0;
+      }
+
+      .pay-gst-source-right {
+          @include flexBox($justify-content: flex-end, $align-items: center);
+        gap: 0.5rem;
+
+        .pay-gst-text {
+          color: #555;
+          font-size: 0.85rem;
+        }
+
+        .pay-custom-switch-root {
+          width: 3rem;
+          height: 1.7rem;
+          padding: 0;
+          display: flex;
+
+          .pay-custom-switch-base {
+            padding: 0.1rem;
+
+            &.Mui-checked {
+              transform: translateX(1rem);
+
+              &+.pay-custom-switch-track {
+                background-color: rgb(46, 171, 131);
+                opacity: 1;
+              }
+            }
+
+            .pay-custom-switch-thumb {
+              background-color: rgb(249, 245, 245);
+            box-shadow: none;
+            margin-top: 0.12rem;
+            margin-left: 0.3rem;
+            width: 1.35rem;
+              height: 1.3rem;
+            }
+          }
+
+          .pay-custom-switch-track {
+            background-color: #d1d1d1;
+            opacity: 1;
+            border-radius: 0.8125rem;
+          }
+        }
+      }
+
+      .pay-shipment-entry-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .pay-radio-group {
+        .MuiFormControlLabel-root {
+          margin-left: auto;
+          margin-right: 0;
+
+          .MuiTypography-root {
+            font-size: 0.85rem;
+          }
+
+          .MuiRadio-root {
+            padding: 0.375rem;
+            color: rgb(46, 171, 131);
+          }
+        }
+      }
+
+      .pay-payment-modes-group {
+          @include flexBox($direction: column);
+        gap: 0.5rem;
+        margin-left: -0.9rem;
+
+        .pay-payment-modes-row {
+          display: flex;
+          flex-direction: row;
+          width: 100%;
+
+          .MuiFormControlLabel-root {
+            flex-basis: 50%;
+
+            .MuiTypography-root {
+              white-space: nowrap;
+              font-size: 0.85rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .MuiRadio-root,
+  .MuiCheckbox-root {
+    color: rgb(46, 171, 131);
+    padding: 0.375rem;
+
+    &.Mui-checked {
+      color: rgb(46, 171, 131);
+    }
+  }
+}

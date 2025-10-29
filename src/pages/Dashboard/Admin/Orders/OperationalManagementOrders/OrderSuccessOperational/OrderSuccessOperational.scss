@@ -1,0 +1,238 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.ordsusopr-container {
+  padding: 0;
+
+  .ordsusopr-card {
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+    border: 0.01rem solid rgb(116, 116, 116);
+    background-color: #ffffff;
+  }
+
+  .ordsusopr-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    color: #333;
+    padding: 0;
+    min-width: auto;
+    background: none;
+    border: none;
+  }
+
+  .ordsusopr-top-bar {
+    @include flexBox($align-items: flex-start, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+
+    .ordsusopr-header-left {
+      flex: 1;
+
+      .ordsusopr-title-section {
+        @include flexBox($align-items: center);
+        gap: 0.9375rem;
+        margin-bottom: 0.625rem;
+      }
+
+      .ordsusopr-id-label {
+        font-weight: 600;
+        color: #000;
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .ordsusopr-vendor-name {
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+      }
+
+      .ordsusopr-vendor-address {
+        font-size: 0.8rem;
+        color: #666;
+        line-height: 1.5;
+      }
+    }
+
+    .ordsusopr-header-right {
+      .ordsusopr-date-text {
+        font-weight: 500;
+        color: #000;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .ordsusopr-main-content {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .ordsusopr-item-table-area {
+    margin-bottom: 1.5rem;
+    flex: 1;
+
+    .ordsusopr-table-paper {
+      box-shadow: 0.2rem 0.2rem rgb(160, 178, 174) !important;
+      border: 0.01rem solid rgb(116, 116, 116) !important;
+      border-radius: 0.75rem;
+      overflow-y: auto;
+      max-height: 60vh;
+
+      &::-webkit-scrollbar {
+        height: 0.1875rem;
+        width: 0.3rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 0.125rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.125rem;
+      }
+
+      .MuiTable-root {
+        .ordsusopr-table-header-row {
+          background-color: #fff;
+
+          .MuiTableCell-head {
+            font-weight: 600;
+            color: #000;
+            font-size: 0.8rem;
+            padding: 0.625rem 0.875rem;
+            border-bottom: 0.0625rem solid #d0d0d0;
+
+            &:nth-of-type(odd) {
+              background-color: #f4f6f8;
+            }
+          }
+        }
+
+        .ordsusopr-table-body-row {
+          .MuiTableCell-body {
+            font-size: 0.8rem;
+            color: #000;
+            padding: 0.625rem 0.875rem;
+            border-bottom: 0.0625rem solid #f0f0f0;
+          }
+
+          .MuiTableCell-root {
+            &:nth-of-type(odd) {
+              background-color: #f4f6f8;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .ordsusopr-view-button {
+    text-transform: none;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border-color: #ccc;
+    color: #555;
+
+    &:hover {
+      border-color: #999;
+      background-color: #f0f0f0;
+    }
+  }
+
+  .ordsusopr-summary-section {
+    min-width: 17.5rem;
+    max-width: 18.75rem;
+
+    .ordsusopr-bill-box {
+      border: 0.0625rem solid #e0e0e0;
+      border-radius: 0.5rem;
+      background-color: #f5f5f5;
+      overflow: hidden;
+      padding: 0;
+      margin-bottom: 1.5rem;
+
+      .ordsusopr-bill-header-wrapper {
+        text-align: center;
+        padding: 0.5rem;
+        border-bottom: 0.0625rem solid #e0e0e0;
+      }
+
+      .ordsusopr-bill-header-text {
+        font-weight: 600;
+        color: #333;
+        font-size: 0.9rem;
+      }
+
+      .ordsusopr-bill-content-wrapper {
+        @include flexBox($justify-content: center);
+        padding: 0.5rem;
+      }
+
+      .ordsusopr-bill-action-btn {
+        border: 0.0625rem solid #ccc;
+      }
+    }
+
+    .ordsusopr-summary-details {
+      margin-top: 0.625rem;
+    }
+
+    .ordsusopr-summary-line {
+      @include flexBox($align-items: center, $justify-content: space-between);
+      margin-bottom: 0.625rem;
+
+      .ordsusopr-summary-text {
+        font-size: 0.85rem;
+        color: #000;
+        font-weight: 400;
+      }
+
+      .ordsusopr-summary-amount {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #000;
+      }
+    }
+
+    .ordsusopr-total-line {
+      margin-top: 0.875rem;
+      padding-top: 0.875rem;
+      border-top: 0.0625rem solid #d0d0d0;
+      margin-bottom: 1.25rem;
+
+      .ordsusopr-total-text,
+      .ordsusopr-total-amount {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #000;
+      }
+    }
+
+    .ordsusopr-submit-btn {
+      background-color: #2ead84;
+      color: white;
+      text-transform: none;
+      box-shadow: none;
+      padding: 0.6875rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 0.5rem;
+      margin-top: 4rem;
+
+      &:hover {
+        background-color: #259d75;
+        box-shadow: none;
+      }
+    }
+  }
+}

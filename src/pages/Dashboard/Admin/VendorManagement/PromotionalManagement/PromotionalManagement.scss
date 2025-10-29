@@ -11,7 +11,7 @@
   .promo-card-content {
     display: flex;
     flex-direction: column;
-    height: 25rem;
+    height: 29rem;
     padding: 1rem;
   }
 
@@ -51,171 +51,20 @@
 
   .promo-table-container {
     overflow-y: auto;
+    overflow-x: auto;
     flex-grow: 1;
-  }
 
-  .promo-table {
-    th,
-    td {
-      font-size: 0.9rem;
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    th {
-      font-weight: 600;
-    }
-
-    .MuiSwitch-root {
-      width: 2.625rem;
-      height: 1.625rem;
-      padding: 0;
-      display: inline-flex;
-    }
-
-    .MuiSwitch-switchBase {
-      padding: 0.1rem;
-
-      &.Mui-checked {
-        transform: translateX(1rem);
-        color: #ffffff;
-
-        & + .MuiSwitch-track {
-          background-color: #10b981;
-          opacity: 1;
-          border: none;
-        }
+    .promo-table {
+      th,
+      td {
+        font-size: 0.9rem;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
       }
-    }
 
-    .MuiSwitch-thumb {
-      background-color: #ffffff;
-      box-shadow: none;
-      margin-top: 0.1rem;
-      width: 1.2rem;
-      height: 1.2rem;
-    }
-
-    .MuiSwitch-track {
-      background-color: #d1d5db;
-      opacity: 1;
-      border-radius: 1rem;
-    }
-  }
-}
-
-.promo-footer {
-  @include flexBox($justify-content: flex-end);
-  margin-top: 1rem;
-
-  .add-btn {
-    background-color: rgb(46, 172, 136);
-    text-transform: none;
-    border-radius: 0.375rem;
-
-    &:hover {
-      background-color: #00965e;
-    }
-  }
-}
-
-.modal-container {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 62.5rem;
-  max-width: 100%;
-  outline: none;
-
-  .modal-card {
-    background-color: #ffffff;
-    border-radius: 1rem;
-    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
-    padding: 1rem;
-    height: 30rem;
-    display: flex;
-    flex-direction: column;
-
-    .modal-header {
-      @include flexBox($justify-content: start, $align-items: start);
-      padding-bottom: 1rem;
-      position: relative;
-
-      .modal-title {
+      th {
         font-weight: 600;
-      }
-
-      .MuiIconButton-root {
-        position: absolute;
-        right: 0;
-      }
-    }
-
-    .modal-card-content {
-      flex-grow: 1;
-      padding: 0 1rem;
-    }
-
-    .inner-card {
-      background-color: rgb(232, 244, 240);
-      border-radius: 0.8rem;
-      box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
-      margin-top: 1rem;
-      border: 0.063rem solid rgb(116, 116, 116);
-      height: 22rem;
-      display: flex;
-      flex-direction: column;
-
-      .inner-card-content {
-        flex-grow: 1;
-      }
-
-      .vendor-table-card {
-        border-radius: 0.6rem;
-        border: 0.0625rem solid #e8e8e8;
-        margin: 1rem;
-        background-color: #ffffff;
-        overflow-x: auto;
-
-        .vendor-modal-table {
-          width: 100%;
-
-          .vendor-table-header {
-            th {
-              border-right: 0.0625rem solid #e8e8e8;
-              text-align: center;
-
-              &:last-child {
-                border-right: none;
-              }
-
-              &:nth-child(2),
-              &:nth-child(4),
-              &:nth-child(6) {
-                background-color: #f7f8fa;
-              }
-            }
-          }
-
-          .vendor-table-body {
-            td {
-              border-right: 0.0625rem solid #e8e8e8;
-              text-align: center;
-              background-color: #ffffff;
-
-              &:last-child {
-                border-right: none;
-              }
-
-              &:nth-child(2),
-              &:nth-child(4),
-              &:nth-child(6) {
-                background-color: #f7f8fa;
-              }
-            }
-          }
-        }
       }
 
       .MuiSwitch-root {
@@ -256,24 +105,14 @@
     }
   }
 
-  .modal-footer-pro {
+  .promo-footer {
     @include flexBox($justify-content: flex-end);
-    padding-bottom: 1rem;
-    gap: 1rem;
-    margin-top: auto;
-    margin-right: 1rem;
+    margin-top: 1rem;
 
-    .cancel-btn {
-      border-radius: 0.5rem;
+    .add-btn {
+      background-color: rgb(46, 172, 136);
       text-transform: none;
-      border-color: #d1d1d1;
-      color: #555;
-    }
-
-    .save-btn {
-      background-color: #00b074;
-      border-radius: 0.5rem;
-      text-transform: none;
+      border-radius: 0.375rem;
 
       &:hover {
         background-color: #00965e;
@@ -282,13 +121,177 @@
   }
 }
 
-.contact-info-field {
-  input::-webkit-outer-spin-button,
-  input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+// -------------------- MODALS --------------------
+
+.modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85rem;
+  max-width: 100%;
+  outline: none;
+
+  .modal-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    .modal-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      padding-bottom: 1rem;
+      position: relative;
+
+      .modal-title {
+        font-weight: 600;
+      }
+
+      .MuiIconButton-root {
+        position: absolute;
+        right: 0;
+      }
+    }
+
+    .modal-card-content {
+      flex-grow: 1;
+      padding: 0 1rem;
+      overflow-y: auto;
+
+      .inner-card {
+        background-color: rgb(232, 244, 240);
+        border-radius: 0.8rem;
+        box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+        margin-top: 1rem;
+        border: 0.063rem solid rgb(116, 116, 116);
+        display: flex;
+        flex-direction: column;
+        height: 26rem;
+
+        .inner-card-content {
+          flex-grow: 1;
+          padding-bottom: 1rem;
+        }
+
+        .vendor-table-card {
+          border-radius: 0.6rem;
+          border: 0.0625rem solid #e8e8e8;
+          margin: 1rem;
+          background-color: #ffffff;
+          overflow-x: auto;
+
+          .vendor-modal-table {
+            width: 100%;
+
+            th,
+            td {
+              white-space: nowrap;
+            }
+
+            .vendor-table-header {
+              th {
+                border-right: 0.0625rem solid #e8e8e8;
+                text-align: center;
+
+                &:last-child {
+                  border-right: none;
+                }
+
+                &:nth-child(even) {
+                  background-color: #f7f8fa;
+                }
+              }
+            }
+
+            .vendor-table-body {
+              td {
+                border-right: 0.0625rem solid #e8e8e8;
+                text-align: center;
+                background-color: #ffffff;
+                vertical-align: middle;
+                padding: 8px;
+
+                &:last-child {
+                  border-right: none;
+                }
+
+                &:nth-child(even) {
+                  background-color: #f7f8fa;
+                }
+              }
+            }
+          }
+        }
+
+        .MuiSwitch-root {
+          width: 2.625rem;
+          height: 1.625rem;
+          padding: 0;
+          display: inline-flex;
+        }
+
+        .MuiSwitch-switchBase {
+          padding: 0.1rem;
+
+          &.Mui-checked {
+            transform: translateX(1rem);
+            color: #ffffff;
+
+            & + .MuiSwitch-track {
+              background-color: #10b981;
+              opacity: 1;
+              border: none;
+            }
+          }
+        }
+
+        .MuiSwitch-thumb {
+          background-color: #ffffff;
+          box-shadow: none;
+          margin-top: 0.1rem;
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+
+        .MuiSwitch-track {
+          background-color: #d1d5db;
+          opacity: 1;
+          border-radius: 1rem;
+        }
+      }
+    }
+
+    .modal-footer-pro {
+      @include flexBox($justify-content: flex-end);
+      padding: 1rem;
+      gap: 1rem;
+      margin-top: auto;
+      margin-right: 1rem;
+
+      .cancel-btn {
+        border-radius: 0.5rem;
+        text-transform: none;
+        border-color: #d1d1d1;
+        color: #555;
+      }
+
+      .save-btn {
+        background-color: #00b074;
+        border-radius: 0.5rem;
+        text-transform: none;
+
+        &:hover {
+          background-color: #00965e;
+        }
+      }
+    }
   }
 }
+
+// -------------------- DELETE MODAL --------------------
 
 .modal-container-del-pro {
   position: absolute;
@@ -346,9 +349,349 @@
 
       .save-btn {
         box-shadow: none;
+
         &:hover {
           box-shadow: none;
         }
+      }
+    }
+  }
+}
+
+// -------------------- OTHER COMPONENTS --------------------
+
+.contact-info-field {
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.custom-switch-root {
+  width: 2.625rem;
+  height: 1.625rem;
+  padding: 0;
+  display: flex;
+
+  .custom-switch-base {
+    padding: 0.1rem;
+
+    &.Mui-checked {
+      transform: translateX(1rem);
+
+      & + .custom-switch-track {
+        background-color: #00b074;
+        opacity: 1;
+      }
+    }
+  }
+
+  .custom-switch-thumb {
+    background-color: rgb(249, 245, 245);
+    box-shadow: none;
+    margin-top: 0.12rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .custom-switch-track {
+    background-color: #d1d1d1;
+    opacity: 1;
+    border-radius: 0.8125rem;
+  }
+}
+
+// -------------------- VERIFICATION MODAL --------------------
+
+.verification-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25rem;
+  outline: none;
+
+  .verification-modal-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
+    padding: 0.5rem;
+
+    .verification-modal-header {
+      @include flexBox($justify-content: flex-end, $align-items: center);
+
+      .MuiIconButton-root {
+        color: #333;
+      }
+    }
+
+    .MuiCardContent-root {
+      padding: 0 1rem 1rem 1rem;
+    }
+
+    .inner-verification-card {
+      border: 0.0625rem solid #e0e0e0;
+      border-radius: 0.5rem;
+      overflow: hidden;
+
+      .verification-table-header {
+        background-color: rgb(46, 171, 131);
+
+        th {
+          color: white;
+          font-weight: 600;
+          border-bottom: none;
+          text-align: center;
+        }
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      td,
+      th {
+        padding: 0.75rem;
+        text-align: center;
+      }
+    }
+
+    .verification-error-text {
+      color: red;
+      padding: 0.5rem 1rem 0 1rem;
+      font-size: 0.75rem;
+      text-align: left;
+    }
+
+    .verification-modal-footer {
+      @include flexBox($justify-content: flex-end);
+      padding: 1rem 1rem 1rem 1rem;
+
+      .save-btn {
+        background-color: rgb(46, 171, 131);
+        text-transform: none;
+
+        &:hover {
+          background-color: #208c7f;
+        }
+
+        &.Mui-disabled {
+          background-color: rgba(0, 0, 0, 0.12);
+          color: rgba(0, 0, 0, 0.26);
+        }
+      }
+    }
+  }
+}
+
+// -------------------- VIEW PRODUCTS MODAL --------------------
+
+.view-products-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40rem;
+  max-width: 90%;
+  outline: none;
+
+  .view-products-modal-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
+    padding: 0.5rem;
+
+    .view-products-modal-header {
+      @include flexBox($justify-content: flex-end, $align-items: center);
+
+      .MuiIconButton-root {
+        color: #333;
+      }
+    }
+
+    .MuiCardContent-root {
+      padding: 0 1rem 1rem 1rem;
+    }
+
+    .inner-products-card {
+      border: 0.0625rem solid #e0e0e0;
+      border-radius: 0.5rem;
+      overflow: hidden;
+
+      .products-table-header {
+        background-color: rgb(46, 171, 131);
+
+        th {
+          color: white;
+          font-weight: 600;
+          border-bottom: none;
+          text-align: center;
+        }
+      }
+
+      td {
+        text-align: center;
+      }
+    }
+
+    .view-products-modal-footer {
+      @include flexBox($justify-content: flex-end);
+      padding: 0 1rem 1rem 1rem;
+
+      .close-btn {
+        background-color: rgb(46, 171, 131);
+        text-transform: none;
+
+        &:hover {
+          background-color: #208c7f;
+        }
+      }
+    }
+  }
+}
+
+// -------------------- MISC --------------------
+
+.vendor-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.modal-image-preview {
+  display: block;
+  width: 80px; /* Reduced width */
+  height: 80px; /* Reduced height */
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0 auto 0.75rem;
+}
+
+.view-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #1976d2;
+}
+
+.call-button {
+  color: #16a34a;
+  background-color: #dcfce7;
+  border-radius: 50%;
+}
+
+.address-text {
+  cursor: pointer;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.modal-add-btn {
+  text-transform: none;
+  border-radius: 0.375rem;
+  margin-top: 0.5rem;
+  background-color: #2196f3;
+  color: white;
+
+  &:hover {
+    background-color: #1976d2;
+  }
+}
+
+// -------------------- PRODUCT MODAL --------------------
+
+.product-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50rem;
+  max-width: 90%;
+  outline: none;
+
+  .product-modal-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+    position: relative;
+
+    .product-modal-header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .product-modal-close-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+
+    .MuiCardContent-root {
+      padding: 1rem 0;
+    }
+
+    .inner-products-card {
+      border-radius: 0.5rem;
+      overflow: hidden;
+
+      .product-modal-header {
+        background-color: #2eac88;
+
+        th {
+          color: white;
+          font-weight: 600;
+          text-align: center;
+          border: none;
+        }
+      }
+
+      .MuiTableCell-root {
+        border: 1px solid #e0e0e0;
+        padding: 8px;
+        vertical-align: middle;
+        text-align: center;
+      }
+
+      .MuiOutlinedInput-root {
+        width: 100%;
+        background-color: #fff;
+      }
+
+      .product-modal-upload-btn {
+        text-transform: none;
+        color: #555;
+        border-color: #ccc;
+        width: 100%;
+      }
+    }
+  }
+
+  .product-modal-footer {
+    @include flexBox($justify-content: flex-end);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-right: 8px;
+
+    .product-add-btn,
+    .product-save-btn {
+      text-transform: none;
+      border-radius: 0.375rem;
+      background-color: #2eac88;
+
+      &:hover {
+        background-color: #258a6d;
       }
     }
   }

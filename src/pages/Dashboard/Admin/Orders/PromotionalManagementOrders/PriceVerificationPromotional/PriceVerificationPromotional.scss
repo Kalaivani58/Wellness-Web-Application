@@ -1,0 +1,128 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
+.priceverpromo-wrapper {
+  .priceverpromo-main-card {
+    padding: 1.875rem;
+    border-radius: 0.75rem;
+    box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
+    border: 0.0625rem solid rgb(116, 116, 116);
+    background-color: #ffffff;
+  }
+
+  .priceverpromo-top-section {
+    @include flexBox($align-items: flex-start, $justify-content: space-between);
+    margin-bottom: 1.25rem;
+  }
+
+  .priceverpromo-header {
+    @include flexBox($align-items: center);
+    gap: 0.9375rem;
+  }
+
+  .priceverpromo-back-link {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: #333;
+    padding: 0;
+    min-width: auto;
+    background: none;
+    border: none;
+  }
+
+  .priceverpromo-page-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+
+  .priceverpromo-order-info {
+    text-align: right;
+    font-weight: 500;
+    color: #777;
+    font-size: 0.9rem;
+  }
+
+  .priceverpromo-vendor-details {
+    margin-bottom: 1.875rem;
+  }
+
+  .priceverpromo-vendor-name {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .priceverpromo-vendor-address {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  .priceverpromo-table-section {
+    margin: 1.875rem 0;
+  }
+
+  .priceverpromo-inner-table-card {
+    box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+    border: 0.01rem solid rgb(116, 116, 116);
+    border-radius: 0.75rem;
+    overflow-y: auto;
+    margin-bottom: 10rem;
+    max-height: 40rem;
+
+    &::-webkit-scrollbar {
+      height: 0.1875rem;
+      width: 0.3rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.125rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.125rem;
+    }
+  }
+
+  .priceverpromo-items-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .priceverpromo-table-header-row .MuiTableCell-root {
+    font-weight: 600;
+    border-bottom: 1px solid #e0e0e0;
+
+    &:nth-of-type(odd) {
+      background-color: #f4f6f8;
+    }
+  }
+
+  .priceverpromo-table-body-row {
+    .MuiTableCell-root {
+      border-top: 1px solid #e0e0e0;
+
+      &:nth-of-type(odd) {
+        background-color: #f4f6f8;
+      }
+    }
+  }
+
+  .priceverpromo-footer-section {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 1.875rem;
+  }
+
+  .priceverpromo-send-link-btn {
+    background-color: #2ead84;
+    color: #fff;
+    text-transform: none;
+    box-shadow: none;
+
+    &:hover {
+      background-color: #218838;
+    }
+  }
+}

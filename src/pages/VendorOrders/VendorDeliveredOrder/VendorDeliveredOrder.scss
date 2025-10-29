@@ -1,0 +1,112 @@
+@use "../../../styles/mixins" as *;
+@use "../../../styles/variables.scss" as *;
+
+.del-ord-card {
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
+
+    .del-ord-font-weight-bold {
+        font-weight: bold;
+    }
+
+    .del-ord-primary-text-color {
+        color: #000;
+    }
+
+    .del-ord-card-content-wrapper {
+        padding: 2.5rem;
+    }
+
+    .del-ord-header {
+        @include flexBox($align-items: center, $justify-content: space-between);
+
+        .del-ord-header-left {
+            @include flexBox($align-items: center);
+            gap: 1rem;
+        }
+    }
+
+    .del-ord-details-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .del-ord-detail-grid {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.5rem 1rem;
+
+        .del-ord-detail-label {
+            font-weight: bold;
+            color: #000;
+            white-space: nowrap;
+        }
+
+        .del-ord-detail-value {
+            color: #555;
+            &.del-ord-primary {
+                color: #000;
+                font-weight: 500;
+            }
+        }
+    }
+
+    .del-ord-main-content-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+    }
+
+    .del-ord-items-table-container,
+    .del-ord-summary-table-container {
+        box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+        border: 0.0625rem solid #747474;
+        border-radius: 0.75rem;
+        overflow: hidden;
+
+        th, td {
+            text-align: center;
+            border-right: 0.0625rem solid #e0e0e0;
+
+            &:last-child {
+                border-right: none;
+            }
+
+            &:nth-child(odd) {
+                background-color: #f4f6f8;
+            }
+        }
+
+        thead th {
+            font-weight: bold;
+        }
+    }
+
+    .del-ord-items-table-container {
+        width: 100%;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        overflow-x: auto;
+    }
+
+    .del-ord-summary-table-container {
+        width: fit-content;
+    }
+
+    .del-ord-delivered-message-container {
+        @include flexBox($justify-content: center);
+        width: 100%;
+        margin-top: 2rem;
+
+        .del-ord-delivered-message {
+            font-weight: bold;
+            color: rgb(46, 171, 131);
+        }
+    }
+}

@@ -19,6 +19,7 @@ import RemainderSettings from "./RemainderSettings/RemainderSettings";
 import WalletSettings from "./WalletSettings/WalletSettings";
 import BookingSettings from "./BookingSettings/BookingSettings";
 import EngagementSettings from "./EngagementSettings/EngagementSettings";
+import InventorySettings from "./InventorySettings/InventorySettings";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
@@ -130,6 +131,9 @@ const AdminSettings: React.FC = () => {
         value={tabValue}
         onChange={(_, newValue) => setTabValue(newValue)}
         className="settings-tabs"
+        variant="scrollable"
+        scrollButtons="auto"
+        aria-label="scrollable auto tabs example"
       >
         <Tab label="Pre-Payment" className="tab" />
         <Tab label="Post-Payment" className="tab" />
@@ -139,10 +143,12 @@ const AdminSettings: React.FC = () => {
         <Tab label="Offers" className="tab" />
         <Tab label="Tasks" className="tab" />
         <Tab label="Surveys" className="tab" />
+        <Tab label="Inventory" className="tab" />
         <Tab label="Reminders" className="tab" />
         <Tab label="Wallet" className="tab" />
         <Tab label="Booking" className="tab" />
         <Tab label="Engagement" className="tab" />
+
       </Tabs>
 
       <Box>
@@ -168,18 +174,22 @@ const AdminSettings: React.FC = () => {
           <TaskSettings branchId={selectedBranchId} />
         )}
         {tabValue === 8 && selectedBranchId !== null && (
-          <RemainderSettings branchId={selectedBranchId} />
+          <InventorySettings />
         )}
         {tabValue === 9 && selectedBranchId !== null && (
-          <WalletSettings branchId={selectedBranchId} />
+          <RemainderSettings branchId={selectedBranchId} />
         )}
         {tabValue === 10 && selectedBranchId !== null && (
-          <BookingSettings  />
+          <WalletSettings branchId={selectedBranchId} />
+        )}
+        {tabValue === 11 && selectedBranchId !== null && (
+          <BookingSettings />
         )}
 
-        {tabValue === 11 && selectedBranchId !== null && (
-          <EngagementSettings  />
+        {tabValue === 12 && selectedBranchId !== null && (
+          <EngagementSettings />
         )}
+
       </Box>
     </Box>
   );

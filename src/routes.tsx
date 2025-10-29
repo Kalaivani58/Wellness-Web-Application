@@ -30,6 +30,9 @@ import Remainder from "./pages/Dashboard/Admin/Remainder/Remainder";
 import Wallet from "./pages/Dashboard/Admin/Wallet/Wallet";
 import BookingClass from "./pages/Dashboard/Admin/BookingClass/BookingClass";
 import EngagementManagement from "./pages/Dashboard/Admin/EngagementManagement/EngagementManagement";
+import Orders from "./pages/Dashboard/Admin/Orders/Orders";
+import VendorOrders from "./pages/VendorOrders/VendorOrders";
+
 const ProtectedRoute: React.FC<{ isAllowed: boolean; redirectTo: string }> = ({
   isAllowed,
   redirectTo,
@@ -53,7 +56,12 @@ const AppRoutes: React.FC = () => {
   } = useUserContext();
 
   useEffect(() => {
-    const publicPages = ["/terms-of-service", "/privacy-policy"];
+  
+    const publicPages = [
+      "/terms-of-service",
+      "/privacy-policy",
+      "/vendor-orders",
+    ];
 
     const checkAndNavigate = () => {
       const token = Cookies.get("access_token");
@@ -150,6 +158,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/vendor-orders" element={<VendorOrders />} />
 
       <Route
         path="/dashboard"
@@ -191,6 +200,7 @@ const AppRoutes: React.FC = () => {
             <Route path="remainder/" element={<Remainder />} />
             <Route path="wallet" element={<Wallet />} />
             <Route path="Booking-class" element={<BookingClass />} />
+            <Route path="Orders" element={<Orders />} />
             <Route
               path="Engagement-Management"
               element={<EngagementManagement />}

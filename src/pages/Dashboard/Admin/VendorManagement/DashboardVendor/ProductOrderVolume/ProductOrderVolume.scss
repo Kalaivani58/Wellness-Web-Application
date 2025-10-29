@@ -12,18 +12,20 @@
   .MuiCardContent-root {
     padding: 1rem;
     height: 100%;
-  @include flexBox($direction: column);
+    @include flexBox($direction: column);
     overflow: hidden;
   }
 
   .frequently-ordered-header {
     flex-shrink: 0;
     margin-bottom: 0.75rem;
+    @include flexBox($align-items: center, $justify-content: space-between);
   }
 
   .frequently-ordered-title {
-  @include flexBox( $align-items: center);
+    @include flexBox($align-items: center);
     gap: 0.5rem;
+    margin-top: -2rem;
 
     .MuiTypography-root {
       font-size: 1rem;
@@ -43,9 +45,42 @@
     }
   }
 
+  .header-controls {
+    @include flexBox($align-items: center);
+    gap: 0.25rem;
+  }
+
+  .vendor-select-form {
+    .MuiOutlinedInput-root {
+      border-radius: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #374151;
+      margin-top: 2rem;
+
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #d1d5db;
+      }
+
+      &:hover .MuiOutlinedInput-notchedOutline {
+        border-color: #9ca3af;
+      }
+
+      &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-width: 0.0625rem;
+        border-color: #3b82f6;
+      }
+    }
+
+    .MuiSelect-select {
+      padding: 0.4rem 1.7rem;
+  
+    }
+  }
+
   .frequently-ordered-content-wrapper {
     flex-grow: 1;
-  @include flexBox($direction: column);
+    @include flexBox($direction: column);
     overflow: hidden;
   }
 
