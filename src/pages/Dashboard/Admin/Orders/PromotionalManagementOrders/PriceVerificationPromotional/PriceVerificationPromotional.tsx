@@ -3,7 +3,7 @@ import { Box, Typography, Button, Paper, Link as MuiLink, TableContainer, Table,
 import { ArrowBack, ArrowForward, Edit } from '@mui/icons-material';
 import './PriceVerificationPromotional.scss';
 
-// This mock data represents the state AFTER specifications have been added in the previous step.
+
 const itemsWithSpecs = [
   { id: 1, name: 'Shaker Bottle', basePrice: 110, finalPrice: 100, quantity: 100, specification: '---' },
   { id: 2, name: 'T-Shirt', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Size Matrix (M-50, L-20, XL-30)' },

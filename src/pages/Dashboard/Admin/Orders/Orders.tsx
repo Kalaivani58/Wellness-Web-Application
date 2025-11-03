@@ -23,8 +23,11 @@ interface Branch {
   branch_id: number;
   name: string;
 }
+interface CreateOrderOperationalProps {
+  onBack: () => void;
+}
 
-const Orders: React.FC = () => {
+const Orders: React.FC<CreateOrderOperationalProps> = ({ }) => {
   const [activeTab, setActiveTab] = useState<
     "PromotionalManagementOrders" | "OperationalManagementOrders"
   >("PromotionalManagementOrders");
@@ -81,9 +84,7 @@ const Orders: React.FC = () => {
     setView('create');
   };
 
-  const handleBackToList = () => {
-    setView('list');
-  }
+
 
   const today = dayjs().format("MMMM DD");
 
@@ -181,7 +182,7 @@ const Orders: React.FC = () => {
           ))}
         {activeTab === "OperationalManagementOrders" && branchId !== null &&
           (view === 'create' ? (
-            <CreateOrderOperational onBack={handleBackToList} />
+            <CreateOrderOperational  />
           ) : (
             <OperationalManagementOrders />
           ))}

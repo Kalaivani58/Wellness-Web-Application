@@ -3,21 +3,30 @@ import { Box, Typography, Button, Paper, Link as MuiLink, TableContainer, Table,
 import { ArrowBack } from '@mui/icons-material';
 import './PaymentScreenPromotional.scss';
 
-const itemsWithAllDetails = [
-  { id: 1, name: 'Shaker Bottle', basePrice: 110, finalPrice: 100, quantity: 100, specification: '---', suppliedImage: 'View' },
-  { id: 2, name: 'T-Shirt', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Size Matrix (M-50, L-20, XL-30)', suppliedImage: 'View' },
-  { id: 3, name: 'Protein Powder', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Unit Matrix (500g-50, 1kg-50)', suppliedImage: 'View' },
-];
+interface Item {
+  id: number;
+  name: string;
+  basePrice: number;
+  finalPrice: number;
+  quantity: number;
+  specification: string;
+  suppliedImage: string;
+}
 
 interface PaymentScreenPromotionalProps {
   onBack: () => void;
-  selectedIds: number[];
+  items: Item[];
   selectedVendor: { name: string, address: string } | null;
   onConfirmOrder: () => void;
 }
 
-const PaymentScreenPromotional: React.FC<PaymentScreenPromotionalProps> = ({ onBack, selectedIds, selectedVendor, onConfirmOrder }) => {
-  const itemsToDisplay = itemsWithAllDetails.filter(item => selectedIds.includes(item.id));
+const PaymentScreenPromotional: React.FC<PaymentScreenPromotionalProps> = ({
+  onBack,
+  items,
+  selectedVendor,
+  onConfirmOrder
+}) => {
+  const itemsToDisplay = items;
   
   const finalPriceTotal = itemsToDisplay.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
   const gst = finalPriceTotal * 0.18;

@@ -20,7 +20,6 @@ import {
 import { Search, Check, ArrowForward, ExpandMore } from '@mui/icons-material';
 import './CreateOrderPromotional.scss';
 import SelectProductsPromotional from '../SelectProducts/SelectProductsPromotional';
-import PriceVerificationPromotional from '../PriceVerificationPromotional/PriceVerificationPromotional';
 import PaymentScreenPromotional from '../PaymentScreenPromotional/PaymentScreenPromotional';
 import OrderSuccessPromotional from '../OrderInProgressPromotional/OrderSuccessPromotional';
 import OrderSuccessDisplay from '../OrderInProgressPromotional/OrderSuccessDisplay/OrderSuccessDisplay';
@@ -36,6 +35,7 @@ interface Product {
   quantity: number;
   specification: string;
   suppliedImage: string;
+  specType: string;
 }
 
 const allProducts: Product[] = [
@@ -47,6 +47,7 @@ const allProducts: Product[] = [
     quantity: 100,
     specification: '---',
     suppliedImage: 'View',
+    specType: 'Volume',
   },
   {
     id: 2,
@@ -56,6 +57,7 @@ const allProducts: Product[] = [
     quantity: 100,
     specification: 'Size Matrix (M-50, L-20, XL-30)',
     suppliedImage: 'View',
+    specType: 'Size',
   },
   {
     id: 3,
@@ -65,6 +67,7 @@ const allProducts: Product[] = [
     quantity: 100,
     specification: 'Unit Matrix (500g-50, 1kg-50)',
     suppliedImage: 'View',
+    specType: 'Unit',
   },
 ];
 
@@ -87,7 +90,6 @@ const steps = [
   'Select a Vendor',
   'Select Product',
   'Add Specification',
-  'Price Verification / Link Sent Received',
   'Order Confirmation',
   'Payment',
   'Tracking',
@@ -128,7 +130,7 @@ const CreateOrderPromotional: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaymentComplete, setIsPaymentComplete] = useState(false);
   const [finalTotalBill, setFinalTotalBill] = useState(0);
-  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
+  const [, setSelectedProductIds] = useState<number[]>([]);
   const [selectedProducts, setSelectedProducts] = useState<Product[]>([]);
   const [vendorDropdown, setVendorDropdown] = useState('');
   const [selectedVendorForOrder, setSelectedVendorForOrder] = useState<{
@@ -153,8 +155,7 @@ const CreateOrderPromotional: React.FC = () => {
       setSelectedProducts(filteredProducts);
     }
 
-    // Mark order as delivered when reaching step 7 (Order Delivered page)
-    if (activeStep === 6) {
+    if (activeStep === 5) {
       setIsOrderDelivered(true);
     }
 
@@ -162,13 +163,18 @@ const CreateOrderPromotional: React.FC = () => {
   };
 
   const handleBack = () => {
-    if (activeStep === 5 && isPaymentComplete) {
+    if (activeStep === 4 && isPaymentComplete) {
       setIsPaymentComplete(false);
     }
-    if (activeStep === 7) {
+    if (activeStep === 6) {
       setIsOrderDelivered(false);
     }
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleSpecsSaved = (updatedItems: Product[]) => {
+    setSelectedProducts(updatedItems);
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
 
   const handlePaymentSuccess = (totalAmount: number) => {
@@ -258,7 +264,7 @@ const CreateOrderPromotional: React.FC = () => {
           <SelectProductsPromotional
             onBack={handleBack}
             onNext={handleNext}
-            selectedVendor={selectedVendorForOrder} // ADDED: Pass the selected vendor details
+            selectedVendor={selectedVendorForOrder}
           />
         );
 
@@ -266,33 +272,23 @@ const CreateOrderPromotional: React.FC = () => {
         return (
           <AddSpecification
             onBack={handleBack}
-            onNext={handleNext}
-            selectedIds={selectedProductIds}
+            onSpecsSaved={handleSpecsSaved}
+            initialItems={selectedProducts}
             selectedVendor={selectedVendorForOrder}
           />
         );
 
       case 3:
         return (
-          <PriceVerificationPromotional
+          <PaymentScreenPromotional
             onBack={handleBack}
-            onNext={handleNext}
-            selectedIds={selectedProductIds}
+            onConfirmOrder={handleNext}
+            items={selectedProducts}
             selectedVendor={selectedVendorForOrder}
           />
         );
 
       case 4:
-        return (
-          <PaymentScreenPromotional
-            onBack={handleBack}
-            onConfirmOrder={handleNext}
-            selectedIds={selectedProductIds}
-            selectedVendor={selectedVendorForOrder}
-          />
-        );
-
-      case 5:
         return isPaymentComplete ? (
           <OrderSuccessDisplay
             onBack={handleBack}
@@ -302,7 +298,7 @@ const CreateOrderPromotional: React.FC = () => {
             vendorAddress={selectedVendorForOrder?.address || 'N/A'}
             orderDate="29-09-2025"
             items={selectedProducts}
-      totalBill={finalTotalBill}
+            totalBill={finalTotalBill}
           />
         ) : (
           <OrderSuccessPromotional
@@ -313,7 +309,7 @@ const CreateOrderPromotional: React.FC = () => {
           />
         );
 
-      case 6:
+      case 5:
         return (
           <OrderTrackingPromotional
             onBack={handleBack}
@@ -326,7 +322,7 @@ const CreateOrderPromotional: React.FC = () => {
           />
         );
 
-      case 7:
+      case 6:
         return (
           <OrderDeliveredPromotional
             orderId="ORD123"
@@ -346,7 +342,7 @@ const CreateOrderPromotional: React.FC = () => {
   return (
     <Box className="promo-create-order-wrapper">
       <Box className="promo-stepper-wrapper">
-        <Stepper activeStep={isOrderDelivered ? 8 : activeStep} alternativeLabel>
+        <Stepper activeStep={isOrderDelivered ? 7 : activeStep} alternativeLabel>
           {steps.map((label) => (
             <Step key={label}>
               <StepLabel StepIconComponent={ColorStepIcon}>

@@ -18,9 +18,8 @@ import {
   SelectChangeEvent,
 } from '@mui/material';
 import { Search, Check, ArrowForward, ExpandMore } from '@mui/icons-material';
-import './CreateOrderOperational.scss'
+import './CreateOrderOperational.scss';
 import SelectProductsOperational from '../SelectProductsOperational/SelectProductsOperational';
-import PriceVerificationOperational from '../PriceVerificationOperational/PriceVerificationOperational';
 import PaymentScreenOperational from '../PaymentScreenOperational/PaymentScreenOperational';
 import OrderSuccessOperational from '../OrderSuccessOperational/OrderSuccessOperational';
 import OrderSuccessDisplayOperational from '../OrderSuccessOperational/OrderSuccessDisplay/OrderSuccessDisplayOperational';
@@ -36,8 +35,8 @@ interface Product {
   quantity: number;
   specification: string;
   suppliedImage: string;
-  // ADDED: New 'warranty' property
   warranty: 'yes' | 'no';
+  specType: string;
 }
 
 const allProducts: Product[] = [
@@ -49,7 +48,8 @@ const allProducts: Product[] = [
     quantity: 100,
     specification: '---',
     suppliedImage: 'View',
-    warranty: 'yes', // ADDED: Warranty 'yes'
+    warranty: 'yes',
+    specType: 'Volume',
   },
   {
     id: 2,
@@ -59,7 +59,8 @@ const allProducts: Product[] = [
     quantity: 100,
     specification: 'Size Matrix (M-50, L-20, XL-30)',
     suppliedImage: 'View',
-    warranty: 'no', // ADDED: Warranty 'no'
+    warranty: 'no',
+    specType: 'Size',
   },
   {
     id: 3,
@@ -69,7 +70,8 @@ const allProducts: Product[] = [
     quantity: 100,
     specification: 'Unit Matrix (500g-50, 1kg-50)',
     suppliedImage: 'View',
-    warranty: 'yes', // ADDED: Warranty 'yes'
+    warranty: 'yes',
+    specType: 'Unit',
   },
 ];
 
@@ -92,7 +94,6 @@ const steps = [
   'Select a Vendor',
   'Select Product',
   'Add Specification',
-  'Price Verification / Link Sent Received',
   'Order Confirmation',
   'Payment',
   'Tracking',
@@ -124,7 +125,7 @@ function ColorStepIcon(props: StepIconProps) {
   const { active, completed, className, icon } = props;
   return (
     <ColorStepIconRoot ownerState={{ completed, active }} className={className}>
-      {completed ? <Check className="promo-step-check-icon" /> : icon}
+      {completed ? <Check className="oprcrete-step-check-icon" /> : icon}
     </ColorStepIconRoot>
   );
 }
@@ -133,7 +134,7 @@ const CreateOrderOperational: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaymentComplete, setIsPaymentComplete] = useState(false);
   const [finalTotalBill, setFinalTotalBill] = useState(0);
-  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
+  const [, setSelectedProductIds] = useState<number[]>([]);
   const [selectedProducts, setSelectedProducts] = useState<Product[]>([]);
   const [vendorDropdown, setVendorDropdown] = useState('');
   const [selectedVendorForOrder, setSelectedVendorForOrder] = useState<{
@@ -158,8 +159,7 @@ const CreateOrderOperational: React.FC = () => {
       setSelectedProducts(filteredProducts);
     }
 
-    // Mark order as delivered when reaching step 7 (Order Delivered page)
-    if (activeStep === 6) {
+    if (activeStep === 5) {
       setIsOrderDelivered(true);
     }
 
@@ -167,13 +167,18 @@ const CreateOrderOperational: React.FC = () => {
   };
 
   const handleBack = () => {
-    if (activeStep === 5 && isPaymentComplete) {
+    if (activeStep === 4 && isPaymentComplete) {
       setIsPaymentComplete(false);
     }
-    if (activeStep === 7) {
+    if (activeStep === 6) {
       setIsOrderDelivered(false);
     }
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleSpecsSaved = (updatedItems: Product[]) => {
+    setSelectedProducts(updatedItems);
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
 
   const handlePaymentSuccess = (totalAmount: number) => {
@@ -185,10 +190,10 @@ const CreateOrderOperational: React.FC = () => {
     switch (step) {
       case 0:
         return (
-          <Paper className="promo-container" elevation={2}>
-            <Box className="promo-header">
+          <Paper className="oprcrete-container" elevation={2}>
+            <Box className="oprcrete-header">
               <TextField
-                className="promo-search-input"
+                className="oprcrete-search-input"
                 variant="outlined"
                 size="small"
                 placeholder="Search"
@@ -200,12 +205,12 @@ const CreateOrderOperational: React.FC = () => {
                   ),
                 }}
               />
-              <FormControl className="promo-vendor-select-form" size="small">
+              <FormControl className="oprcrete-vendor-select-form" size="small">
                 <Select
                   value={vendorDropdown}
                   onChange={handleVendorChange}
                   displayEmpty
-                  className="promo-vendor-select"
+                  className="oprcrete-vendor-select"
                   IconComponent={ExpandMore}
                 >
                   <MenuItem value="">Service Vendor</MenuItem>
@@ -214,37 +219,51 @@ const CreateOrderOperational: React.FC = () => {
                 </Select>
               </FormControl>
             </Box>
-            <Box className="promo-product-grid">
+            <Box className="oprcrete-product-grid">
               {vendors.map((vendor) => (
-                <Paper key={vendor.id} className="promo-product-card" elevation={1}>
+                <Paper
+                  key={vendor.id}
+                  className="oprcrete-product-card"
+                  elevation={1}
+                >
                   <img
                     src={vendor.image}
                     alt={vendor.name}
-                    className="promo-product-image"
+                    className="oprcrete-product-image"
                   />
-                  <Box className="promo-product-details">
-                    <Box className="promo-product-left">
-                      <Typography variant="h6" className="promo-product-vendor">
+                  <Box className="oprcrete-product-details">
+                    <Box className="oprcrete-product-left">
+                      <Typography
+                        variant="h6"
+                        className="oprcrete-product-vendor"
+                      >
                         {vendor.name}
                       </Typography>
                       <Typography variant="body2">+91-9876543210</Typography>
-                      <MuiLink href="#" variant="body2" className="promo-product-mail">
+                      <MuiLink
+                        href="#"
+                        variant="body2"
+                        className="oprcrete-product-mail"
+                      >
                         fitbrand@xyz.com
                       </MuiLink>
                     </Box>
-                    <Box className="promo-product-right">
+                    <Box className="oprcrete-product-right">
                       <Typography
                         variant="body2"
-                        className="promo-product-linked"
+                        className="oprcrete-product-linked"
                       >
                         Products linked: 2
                       </Typography>
                       <Button
                         variant="contained"
                         size="small"
-                        className="promo-select-btn"
+                        className="oprcrete-select-btn"
                         onClick={() =>
-                          handleNext([], { name: vendor.name, address: vendor.address })
+                          handleNext([], {
+                            name: vendor.name,
+                            address: vendor.address,
+                          })
                         }
                         endIcon={<ArrowForward />}
                       >
@@ -271,33 +290,23 @@ const CreateOrderOperational: React.FC = () => {
         return (
           <AddSpecificationOperational
             onBack={handleBack}
-            onNext={handleNext}
-            selectedIds={selectedProductIds}
+            onSpecsSaved={handleSpecsSaved}
+            initialItems={selectedProducts}
             selectedVendor={selectedVendorForOrder}
           />
         );
 
       case 3:
         return (
-          <PriceVerificationOperational
+          <PaymentScreenOperational
             onBack={handleBack}
-            onNext={handleNext}
-            selectedIds={selectedProductIds}
+            onConfirmOrder={handleNext}
+            items={selectedProducts}
             selectedVendor={selectedVendorForOrder}
           />
         );
 
       case 4:
-        return (
-          <PaymentScreenOperational
-            onBack={handleBack}
-            onConfirmOrder={handleNext}
-            selectedIds={selectedProductIds}
-            selectedVendor={selectedVendorForOrder}
-          />
-        );
-
-      case 5:
         return isPaymentComplete ? (
           <OrderSuccessDisplayOperational
             onBack={handleBack}
@@ -318,7 +327,7 @@ const CreateOrderOperational: React.FC = () => {
           />
         );
 
-      case 6:
+      case 5:
         return (
           <OrderTrackingOperational
             onBack={handleBack}
@@ -331,7 +340,7 @@ const CreateOrderOperational: React.FC = () => {
           />
         );
 
-      case 7:
+      case 6:
         return (
           <OrderDeliveredOperational
             orderId="ORD123"
@@ -349,9 +358,9 @@ const CreateOrderOperational: React.FC = () => {
   };
 
   return (
-    <Box className="promo-create-order-wrapper">
-      <Box className="promo-stepper-wrapper">
-        <Stepper activeStep={isOrderDelivered ? 8 : activeStep} alternativeLabel>
+    <Box className="oprcrete-create-order-wrapper">
+      <Box className="oprcrete-stepper-wrapper">
+        <Stepper activeStep={isOrderDelivered ? 7 : activeStep} alternativeLabel>
           {steps.map((label) => (
             <Step key={label}>
               <StepLabel StepIconComponent={ColorStepIcon}>

@@ -67,7 +67,7 @@ const initialVendorState: Omit<VendorData, "id"> = {
   contactPerson: "",
   contactInfo: "",
   mailId: "",
-  suppliedItems: [],
+  suppliedItems: [], // This is the key change for the default
   status: true,
   address: "",
   vendorSource: "",
@@ -104,7 +104,8 @@ const AddVendorModal: React.FC<{
   useEffect(() => {
     if (vendorToEdit) {
       setFormData(vendorToEdit);
-      setSuppliedItemsText(vendorToEdit.suppliedItems.join(", "));
+      // Ensure suppliedItems is an array before joining
+      setSuppliedItemsText((vendorToEdit.suppliedItems || []).join(", "));
       setImagePreview(vendorToEdit.image || null);
     } else {
       setFormData(initialVendorState);
@@ -967,9 +968,13 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
     apiGet(`${API.GET_VENDOR_ITEMS_API}?${params.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data.vendors)) {
+          
+          // =================== FIX APPLIED HERE ===================
           const augmentedVendors = res.data.vendors.map(
             (vendor: any, index: number) => ({
-              ...vendor,
+              ...initialVendorState, // 1. Apply all defaults (like suppliedItems: [])
+              ...vendor,             // 2. Override defaults with API data
+              // 3. Add/override with your mock data
               address:
                 "No. 46 MG Road, Indronagar, Bengaluru - 560038, Karnataka",
               vendorSource: index % 2 === 0 ? "Google" : "Other",
@@ -977,6 +982,8 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
               image: mockGymImages[index % mockGymImages.length],
             })
           );
+          // ========================================================
+
           setVendors(augmentedVendors);
         } else if (res?.status?.code === 4002) {
           setVendors([]);
@@ -1118,7 +1125,10 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
                       </Link>
                     </TableCell>
                     <TableCell>
-                      {vendor.suppliedItems.map((item, i) => (
+                      {/* This map is now safe because suppliedItems is guaranteed 
+                        to be an array (at least []) from the fetch function.
+                      */}
+                      {(vendor.suppliedItems || []).map((item, i) => (
                         <Typography key={i} variant="body2">
                           {`${i + 1}. ${item}`}
                         </Typography>

@@ -10,7 +10,7 @@ interface Item {
   finalPrice: number;
   quantity: number;
   specification: string;
-  warranty: string; // ADDED
+  warranty: string; 
 }
 
 interface OrderSuccessOperationalProps {

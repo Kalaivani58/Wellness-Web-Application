@@ -14,7 +14,7 @@ interface Item {
 
 interface OrderSuccessPromotionalProps {
   onBack: () => void;
-  onPay: (totalAmount: number) => void; // <-- this triggers navigation to the next page
+  onPay: (totalAmount: number) => void; 
   selectedVendor: { name: string; address: string } | null;
   items: Item[];
 }

@@ -89,12 +89,31 @@
     width: 100%;
     border-collapse: collapse;
 
+    .MuiTableCell-root {
+      &:first-child {
+  
+        width: 4rem;
+      }
+      &:nth-of-type(5) {
+   
+        width: 6rem;
+      }
+    }
+
+    .opradd-spec-screen-add-btn {
+      text-transform: none;
+    }
+
     .opradd-spec-screen-table-header-row .MuiTableCell-root {
       font-weight: 600;
       border-bottom: 0.0625rem solid #e0e0e0;
 
       &:nth-of-type(odd) {
         background-color: #f4f6f8;
+      }
+
+      &:last-child {
+        white-space: nowrap;
       }
     }
 
@@ -106,6 +125,22 @@
           background-color: #f4f6f8;
         }
       }
+    }
+
+    .oprspec-item-display-box {
+      @include flexBox($align-items: center, $justify-content: center);
+      gap: 0.5rem;
+    }
+
+    .oprspec-item-edit-link {
+      display: inline-flex;
+      align-items: center;
+      color: #555;
+      line-height: 1;
+    }
+
+    .oprspec-item-edit-icon {
+      font-size: 1.1rem;
     }
   }
 
@@ -121,10 +156,16 @@
     box-shadow: none;
 
     &:hover {
-      background-color: #218838;
+      background-color: rgb(46, 173, 133);
+    }
+
+    &:disabled {
+      background-color: #ccc;
+      color: #888;
     }
   }
 }
+
 
 .oprspec-modal-wrapper {
   @include flexBox($align-items: center, $justify-content: center);
@@ -134,9 +175,9 @@
   background-color: #fff;
   border-radius: 0.75rem;
   box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.3);
-  border: 0.0625rem solid #444;
-  padding: 3rem;
-  width: 46.875rem;
+  border: none;
+  padding: 1.5rem;
+  width: 28rem;
   position: relative;
   outline: none;
 }
@@ -149,56 +190,24 @@
   color: #888;
 }
 
-.oprspec-modal-content {
-  display: flex;
-  gap: 1.5rem;
-  align-items: stretch;
+.oprspec-modal-title {
+  background-color: #2ead84;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 500;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-.oprspec-modal-left-panel {
-  flex: 0 0 12.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  border: 0.0625rem solid #444;
-  border-radius: 0.5rem;
-  padding: 0;
-
-  .MuiTypography-root { 
-    background-color: #2ead84;
-    color: #fff;
-    padding: 0.75rem 1rem;
-    margin-bottom: 1rem;
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
-    font-size: 1rem;
-    text-align: center;
-    font-weight: 500;
-  }
-
-  .MuiRadioGroup-root { 
-    padding: 0 1rem;
-  }
-
-  .MuiFormControlLabel-root {
-    margin-bottom: 0.5rem;
-  }
-
-  .MuiRadio-root {
-    color: #bdbdbd;
-
-    &.Mui-checked {
-      color: #2ead84;
-    }
-  }
-}
-
-.oprspec-modal-right-panel {
-  flex-grow: 1;
-  border-radius: 0.5rem;
-  border: 0.0625rem solid #444;
+.oprspec-modal-table-wrapper {
+  border-radius: 0.375rem;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  max-height: 60vh;
   overflow-y: auto;
-  max-height: 28.125rem;
 
   &::-webkit-scrollbar {
     height: 0.1875rem;
@@ -219,46 +228,39 @@
     background-color: #2ead84;
 
     .MuiTableCell-root {
-      color: white;
+      color: #fff;
       font-weight: 600;
       text-align: center;
+      border-bottom: none;
     }
   }
 
   .MuiTableCell-root {
     text-align: center;
-    border-bottom: 0.0625rem solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0.5rem;
 
     &:last-child {
       border-right: none;
     }
   }
 
-  .oprdark-background-cell {
-    background-color: #2eaf852a;
+  .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-root {
+    border-bottom: none;
   }
 
-  .MuiInputBase-input { 
+  .MuiInputBase-input {
     text-align: center;
+    padding: 0.6rem 0.5rem;
   }
 
-  .oprunit-type-dropdown {
-    .MuiOutlinedInput-root {
-      border-radius: 0.25rem;
-      padding-right: 0.5rem;
-
-      .MuiSelect-select {
-        padding: 0.375rem 2.5rem;
-        min-height: auto;
+  .MuiInputBase-root {
+    &.MuiOutlinedInput-root {
+      width: 100px;
+      border-radius: 0.375rem;
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #ccc;
       }
-
-      .MuiSelect-icon {
-        color: #555;
-      }
-    }
-
-    .MuiOutlinedInput-notchedOutline {
-      border-color: #ccc;
     }
   }
 }
@@ -267,7 +269,7 @@
   @include flexBox($justify-content: flex-end);
   margin-top: 1.5rem;
 
-  .MuiButton-root { 
+  .MuiButton-root {
     background-color: #2ead84;
     text-transform: none;
     padding: 0.5rem 1.25rem;
@@ -275,7 +277,7 @@
     box-shadow: none;
 
     &:hover {
-      background-color: #218838;
+    background-color: #259d75;
     }
   }
 }
