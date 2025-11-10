@@ -1,134 +1,169 @@
-@use "../../../../../../styles/mixins" as *;
-@use "../../../../../../styles/variables.scss" as *;
-.trigger-outer-card {
+.trigger-settings-outer-card {
   padding: 1.5rem;
   border-radius: 0.75rem;
   background-color: #ffffff;
-  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  width: 100%;
-  margin-top: 2.5rem;
-  margin-left: 1.8rem;
 
-  .trigger-inner-container {
+  .trigger-settings-card-inner {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
     display: flex;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
+    flex-direction: column;
 
-    @media (max-width: 900px) {
-      flex-direction: column;
+    .trigger-settings-card-header {
+      background-color: #43b98e;
+      padding: 12px 24px;
+
+      .header-title {
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
     }
 
-    .trigger-column {
-      flex: 1;
+    .trigger-settings-card-content {
+      padding: 16px 24px;
+      background-color: #fff;
       display: flex;
-      min-width: 0;
+      flex-direction: column;
+      gap: 16px;
+      flex-grow: 1;
 
-      .trigger-card {
-        background-color: #ffffff;
-        border: 0.0625rem solid #e0e0e0;
-        border-radius: 0.5rem;
-        overflow: hidden;
-         @include flexBox($direction: column);
-        width: 100%;
+      .form-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
 
-        &__header {
-          background-color: #27ab83;
-          padding: 0.75rem 1.25rem;
+        .form-label {
+          font-weight: 500;
+          color: #444;
+          font-size: 0.9rem;
+          flex-shrink: 0;
+          margin-right: 1rem;
+          flex-basis: 35%;
+        }
 
-          .trigger-card__title {
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.95rem;
+        .checkbox-group {
+          display: flex;
+          gap: 1rem;
+          justify-content: flex-end;
+          flex-basis: 65%;
+
+          .MuiFormControlLabel-root {
+            margin-left: 0;
+            margin-right: 0;
+
+            .MuiCheckbox-root {
+              padding: 4px;
+              color: #bdbdbd;
+
+              &.Mui-checked {
+                color: #43b98e;
+              }
+            }
+
+            .MuiTypography-root {
+              font-size: 0.85rem;
+              color: #555;
+            }
           }
         }
 
-        &__content {
-          padding: 0 1.25rem;
-           @include flexBox($direction: column);
+        .form-select-control {
+          flex-basis: 65%;
+        }
+
+        .form-select {
+          width: 100%;
+          background-color: #f9f9f9;
+
+          .MuiOutlinedInput-notchedOutline {
+            border-color: #e0e0e0;
+          }
+          &:hover .MuiOutlinedInput-notchedOutline {
+            border-color: #bdbdbd;
+          }
+          &.Mui-focused .MuiOutlinedInput-notchedOutline {
+            border-color: #43b98e;
+          }
+
+          .MuiSelect-select {
+            padding-top: 8px;
+            padding-bottom: 8px;
+            font-size: 0.9rem;
+          }
+        }
+
+        .radio-group {
+          display: flex;
           flex-grow: 1;
+          justify-content: flex-end;
+          flex-basis: 65%;
 
-          &--right {
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
-          }
+          .MuiFormControlLabel-root {
+            margin-left: 0;
+            margin-right: 16px;
 
-          .trigger-card__row {
-             @include flexBox($justify-content: space-between, $align-items: center);
-            padding: 0.75rem 0;
-
-            &--details {
-              align-items: flex-start;
-              flex-grow: 1;
-
-              .trigger-card__label {
-                padding-top: 0.5rem;
-              }
+            &:last-of-type {
+              margin-right: 0;
             }
 
-            .trigger-card__label {
-              font-weight: 500;
-              color: #555;
-              font-size: 0.9rem;
-              flex-basis: 33.33%;
-              flex-shrink: 0;
-            }
+            .MuiRadio-root {
+              padding: 4px;
+              color: #bdbdbd;
 
-            .trigger-card__control {
-               @include flexBox($justify-content:flex-end);
-              flex-basis: 66.67%;
-
-              &--textfield {
-                flex-basis: 66.67%;
-                width: 100%;
-              }
-
-              .MuiFormControlLabel-label {
-                font-size: 0.85rem;
+              &.Mui-checked {
+                color: #43b98e;
               }
             }
-          }
-
-          .trigger-card__divider {
-            margin: 0 -1.25rem;
-          }
-
-          .trigger-card__select {
-            .MuiSelect-select {
-              padding: 0.45rem 1.8rem;
+            .MuiTypography-root {
               font-size: 0.85rem;
+              color: #555;
             }
           }
+        }
 
-          .MuiRadio-root {
-            &.Mui-checked {
-              color: #27ab83;
-            }
-          }
-
+        .form-textarea {
+          flex-basis: 65%;
           .MuiOutlinedInput-root {
-            font-size: 0.85rem;
-
-            fieldset {
-              border-color: #d9d9d9;
+            background-color: #f9f9f9;
+            width: 100%;
+            .MuiOutlinedInput-notchedOutline {
+              border-color: #e0e0e0;
             }
+            &:hover .MuiOutlinedInput-notchedOutline {
+              border-color: #bdbdbd;
+            }
+            &.Mui-focused .MuiOutlinedInput-notchedOutline {
+              border-color: #43b98e;
+            }
+          }
+          .MuiInputBase-input {
+            padding: 8px 12px;
+            font-size: 0.9rem;
           }
         }
       }
     }
   }
 
-  .trigger-footer {
-       @include flexBox($justify-content: flex-end);
+  .save-changes-button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1.5rem;
 
-    &__button {
-      background-color: #27ab83;
-      text-transform: none;
-      font-size: 0.85rem;
-      box-shadow: none;
+    .save-changes-button {
+      &.MuiButton-root {
+        background-color: #43b98e;
+        text-transform: none;
+        font-weight: 600;
 
-      .MuiSvgIcon-root {
-        font-size: 1rem;
+        &:hover {
+          background-color: #369472;
+        }
       }
     }
   }

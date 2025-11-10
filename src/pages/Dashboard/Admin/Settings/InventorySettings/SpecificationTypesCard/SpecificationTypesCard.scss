@@ -5,11 +5,10 @@
   padding: 1.5rem;
   border-radius: 0.75rem;
   background-color: #ffffff;
-  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
 
   .spec-inner-box {
-    border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
 
@@ -115,13 +114,13 @@
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  padding: 2.5rem 2rem 1.5rem 2rem;
+  padding: 2rem;
   outline: none;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 
-  .modal-close-button {
+  .spec-modal-close-button {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
@@ -131,88 +130,92 @@
   }
 }
 
-.modal-top-section {
+.spec-modal-top-section {
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   overflow: hidden;
-  margin-right: 5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-  .modal-header {
+  .spec-modal-header {
     display: flex;
     background-color: #43b98e;
     padding: 10px 1.5rem;
     color: #fff;
     font-weight: 600;
-    border-radius: 6px 6px 0 0;
 
-    .modal-header-field {
+    .spec-modal-header-field {
       flex-basis: 40%;
       font-size: 0.9rem;
     }
-    .modal-header-input {
+    .spec-modal-header-input {
       flex-basis: 60%;
       font-size: 0.9rem;
     }
   }
 
-  .modal-field-row {
+  .spec-modal-field-row {
     display: flex;
     align-items: center;
     padding: 1rem 1.5rem;
     background-color: #ffffff;
 
-    .modal-field-label {
+    .spec-modal-field-label {
       flex-basis: 40%;
       font-weight: 500;
       font-size: 0.95rem;
       color: #333;
     }
-    .modal-field-input-text-field {
+    .spec-modal-field-input-text-field {
       flex-basis: 60%;
       .MuiInputBase-root {
         border-radius: 6px;
         background-color: #f9f9f9;
+        font-size: 0.9rem;
+      }
+      .MuiOutlinedInput-input {
+        padding: 10px 14px;
       }
     }
   }
 }
 
-.modal-options-card-wrapper {
+.spec-modal-options-card-wrapper {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-left: -9rem;
+  margin-top: 1rem;
 }
 
-.modal-options-section {
+.spec-modal-options-section {
   width: 50%;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   overflow: hidden;
   background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-  .options-header {
+  .spec-options-header {
     background-color: #43b98e;
     padding: 12px 1.5rem;
-    .options-header-title {
+    .spec-options-header-title {
       color: #fff;
       font-weight: 600;
       font-size: 0.95rem;
     }
   }
 
-  .options-list {
+  .spec-options-list {
     padding: 0;
     max-height: 200px;
     overflow-y: auto;
 
-    .options-list-item {
+    .spec-options-list-item {
       padding: 0px 1.5rem 0px 1rem;
       &:last-child {
         margin-bottom: 0;
       }
 
-      .custom-checkbox {
+      .spec-modal-custom-checkbox {
         color: #43b98e;
         &.Mui-checked {
           color: #43b98e;
@@ -220,18 +223,20 @@
       }
     }
 
-    .option-item-divider {
+    .spec-option-item-divider {
       margin: 0;
       border-color: #e0e0e0;
     }
   }
 
-  .add-option-row {
+  .spec-add-option-row {
     padding: 1rem 1.5rem;
     border-top: 1px solid #e0e0e0;
     background-color: #ffffff;
+    display: flex;
+    justify-content: center;
 
-    .add-option-button-bordered {
+    .spec-add-option-button-bordered {
       text-transform: none;
       color: #757575;
       font-weight: 500;
@@ -256,11 +261,11 @@
   }
 }
 
-.modal-footer {
+.spec-modal-footer {
   display: flex;
   justify-content: flex-end;
 
-  .save-button {
+  .spec-modal-save-button {
     background-color: #43b98e;
     color: #fff;
     font-weight: 600;

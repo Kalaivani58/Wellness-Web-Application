@@ -200,7 +200,9 @@ const AppRoutes: React.FC = () => {
             <Route path="remainder/" element={<Remainder />} />
             <Route path="wallet" element={<Wallet />} />
             <Route path="Booking-class" element={<BookingClass />} />
-            <Route path="Orders" element={<Orders />} />
+            <Route path="Orders" element={<Orders onBack={function (): void {
+              throw new Error("Function not implemented.");
+            } } />} />
             <Route
               path="Engagement-Management"
               element={<EngagementManagement />}

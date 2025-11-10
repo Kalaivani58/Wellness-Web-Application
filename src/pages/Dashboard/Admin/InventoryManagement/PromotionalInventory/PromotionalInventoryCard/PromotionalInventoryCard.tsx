@@ -44,6 +44,7 @@ interface InventoryItem {
   sku: string;
   offerType: "Goodie" | "Voucher" | "Coupon" | "";
   fileUrl: string | File;
+  expiryDate: string | Date | null; // Added expiry date
   description: string;
   vendorId: number | null;
   vendorName: string;
@@ -141,6 +142,7 @@ const AddInventoryItemModal: React.FC<{
     sku: "",
     offerType: "",
     fileUrl: "",
+    expiryDate: null, // Added expiry date
     description: "",
     vendorId: null,
     vendorName: "",
@@ -383,6 +385,7 @@ const AddInventoryItemModal: React.FC<{
                             <TableCell>Item Name</TableCell>
                             <TableCell>SKU</TableCell>
                             <TableCell>Image/Video</TableCell>
+                            <TableCell>Expiry Date</TableCell>
                             <TableCell>Offer Type</TableCell>
                             <TableCell>Description</TableCell>
                             <TableCell>Stock</TableCell>
@@ -509,6 +512,27 @@ const AddInventoryItemModal: React.FC<{
                                   {errors.fileUrl}
                                 </Typography>
                               )}
+                            </TableCell>
+                            {/* Added Expiry Date Picker */}
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="expiryDate"
+                                type="date"
+                                value={
+                                  formData.expiryDate
+                                    ? new Date(formData.expiryDate)
+                                        .toISOString()
+                                        .split("T")[0]
+                                    : ""
+                                }
+                                onChange={handleChange}
+                                error={!!errors.expiryDate}
+                                helperText={errors.expiryDate}
+                                InputLabelProps={{
+                                  shrink: true,
+                                }}
+                              />
                             </TableCell>
                             <TableCell>
                               <FormControl
@@ -779,6 +803,7 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
     params.append("stock", itemData.stock.toString());
     params.append("thresholdAlert", itemData.thresholdAlert.toString());
     params.append("status", itemData.status ? "true" : "false");
+    params.append("expiryDate", (itemData.expiryDate as string) || ""); // Added expiry date
 
     const formData = new FormData();
     if (itemData.fileUrl instanceof File) {
@@ -843,6 +868,7 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
     params.append("stock", itemData.stock.toString());
     params.append("thresholdAlert", itemData.thresholdAlert.toString());
     params.append("status", itemData.status ? "true" : "false");
+    params.append("expiryDate", (itemData.expiryDate as string) || ""); // Added expiry date
 
     const formData = new FormData();
     if (itemData.fileUrl instanceof File) {
@@ -937,6 +963,7 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
                 <TableCell>SKU</TableCell>
                 <TableCell>Offer Type</TableCell>
                 <TableCell>Image/Video</TableCell>
+                <TableCell>Expiry Date</TableCell>
                 <TableCell>Description</TableCell>
                 <TableCell>Vendor</TableCell>
                 <TableCell>Stock</TableCell>
@@ -960,6 +987,12 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
                   </TableCell>
 
                   <TableCell>{renderMedia(row)}</TableCell>
+                  {/* Added Expiry Date display */}
+                  <TableCell>
+                    {row.expiryDate
+                      ? new Date(row.expiryDate).toLocaleDateString()
+                      : "N/A"}
+                  </TableCell>
                   <TableCell>{row.description}</TableCell>
                   <TableCell>{row.vendorName}</TableCell>
                   <TableCell>{row.stock}</TableCell>

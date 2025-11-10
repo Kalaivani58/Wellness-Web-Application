@@ -13,7 +13,6 @@ import {
   TextField,
   List,
   ListItem,
-  ListItemText,
   InputAdornment,
 } from '@mui/material';
 import {
@@ -23,6 +22,7 @@ import {
   Check as CheckIcon,
 } from '@mui/icons-material';
 import './SpecificationTypesCard.scss';
+import { InventorySettingsData } from '../InventorySettings';
 
 export interface SpecOption {
   name: string;
@@ -50,163 +50,156 @@ const SpecTypeModal: React.FC<SpecTypeModalProps> = ({
   onSave,
   specData,
 }) => {
-  const [currentSpec, setCurrentSpec] = useState<SpecType>(emptySpec);
-  const [newOptionName, setNewOptionName] = useState('');
-  const [showAddInput, setShowAddInput] = useState(false);
+  const [currentSpec, setCurrentSpec] = useState<SpecType>(
+    specData ? { ...specData } : emptySpec
+  );
+  const [newOption, setNewOption] = useState('');
+  const [showAddOptionInput, setShowAddOptionInput] = useState(false);
 
   useEffect(() => {
-    if (open) {
-      setCurrentSpec(
-        specData
-          ? (JSON.parse(JSON.stringify(specData)) as SpecType)
-          : emptySpec
-      );
-      if (specData) {
-        setCurrentSpec((prev) => ({ ...prev, name: specData.name }));
-      } else {
-        setCurrentSpec(emptySpec);
-      }
-      setNewOptionName('');
-      setShowAddInput(false);
-    }
+    setCurrentSpec(specData ? { ...specData } : emptySpec);
+    setShowAddOptionInput(false);
+    setNewOption('');
   }, [specData, open]);
 
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCurrentSpec({ ...currentSpec, name: e.target.value });
+  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setCurrentSpec({ ...currentSpec, name: event.target.value });
   };
 
-  const handleNewOptionNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setNewOptionName(e.target.value);
+  const handleOptionChange = (index: number, checked: boolean) => {
+    const updatedOptions = [...currentSpec.options];
+    updatedOptions[index].checked = checked;
+    setCurrentSpec({ ...currentSpec, options: updatedOptions });
   };
 
-  const handleAddNewOption = () => {
-    if (newOptionName.trim() === '') return;
-
-    const newOption: SpecOption = {
-      name: newOptionName.trim(),
-      checked: true,
-    };
-
-    setCurrentSpec({
-      ...currentSpec,
-      options: [...currentSpec.options, newOption],
-    });
-    setNewOptionName('');
-    setShowAddInput(false);
+  const handleSaveNewOption = () => {
+    if (newOption.trim() !== '') {
+      const newSpecOption: SpecOption = { name: newOption.trim(), checked: true };
+      setCurrentSpec({
+        ...currentSpec,
+        options: [...currentSpec.options, newSpecOption],
+      });
+      setNewOption('');
+      setShowAddOptionInput(false);
+    }
   };
 
-  const handleToggleModalOption = (optionName: string) => {
-    setCurrentSpec((prevSpec) => ({
-      ...prevSpec,
-      options: prevSpec.options.map((option) =>
-        option.name === optionName
-          ? { ...option, checked: !option.checked }
-          : option
-      ),
-    }));
-  };
-
-  const handleSaveClick = () => {
+  const handleSave = () => {
     onSave(currentSpec);
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal open={open} onClose={onClose} className="spec-modal-backdrop">
       <Box className="spec-modal-box">
-        <IconButton className="modal-close-button" onClick={onClose}>
+        <IconButton onClick={onClose} className="spec-modal-close-button">
           <CloseIcon />
         </IconButton>
 
-        <Box className="modal-top-section">
-          <Box className="modal-header">
-            <Typography className="modal-header-field">Field</Typography>
-            <Typography className="modal-header-input">Input</Typography>
+        <Box className="spec-modal-top-section">
+          <Box className="spec-modal-header">
+            <Typography
+              variant="h6"
+              className="spec-modal-header-field"
+            >
+              Field
+            </Typography>
+            <Typography
+              variant="h6"
+              className="spec-modal-header-input"
+            >
+              Input
+            </Typography>
           </Box>
 
-          <Box className="modal-field-row">
-            <Typography className="modal-field-label">
+          <Box className="spec-modal-field-row">
+            <Typography className="spec-modal-field-label">
               Specification Type
             </Typography>
             <TextField
-              variant="outlined"
-              size="small"
               placeholder="Enter"
-              className="modal-field-input-text-field"
+              variant="outlined"
+              fullWidth
               value={currentSpec.name}
               onChange={handleNameChange}
+              className="spec-modal-field-input-text-field"
+              size="small"
             />
           </Box>
         </Box>
 
-        <Box className="modal-options-card-wrapper">
-          <Box className="modal-options-section">
-            <Box className="options-header">
-              <Typography className="options-header-title">
-                {currentSpec.name}
+        <Box className="spec-modal-options-card-wrapper">
+          <Card className="spec-modal-options-section">
+            <Box className="spec-options-header">
+              <Typography variant="h6" className="spec-options-header-title">
+                {currentSpec.name || 'Options'}
               </Typography>
             </Box>
-            <List dense className="options-list">
+            <List className="spec-options-list">
               {currentSpec.options.map((option, index) => (
-                <React.Fragment key={option.name}>
-                  <ListItem
-                    className="options-list-item"
-                    onClick={() => handleToggleModalOption(option.name)}
-                    button
-                  >
-                    <Checkbox
-                      className="custom-checkbox"
-                      checked={option.checked}
-                      tabIndex={-1}
-                      disableRipple
+                <React.Fragment key={index}>
+                  <ListItem className="spec-options-list-item">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          checked={option.checked}
+                          onChange={(e) =>
+                            handleOptionChange(index, e.target.checked)
+                          }
+                          className="spec-modal-custom-checkbox"
+                        />
+                      }
+                      label={option.name}
                     />
-                    <ListItemText primary={option.name} />
                   </ListItem>
                   {index < currentSpec.options.length - 1 && (
-                    <Divider className="option-item-divider" />
+                    <Divider className="spec-option-item-divider" />
                   )}
                 </React.Fragment>
               ))}
             </List>
-            <Box className="add-option-row">
-              {showAddInput ? (
+            <Box className="spec-add-option-row">
+              {showAddOptionInput ? (
                 <TextField
                   variant="outlined"
                   size="small"
-                  placeholder="Add"
+                  placeholder="Add option"
                   fullWidth
+                  value={newOption}
+                  onChange={(e) => setNewOption(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleSaveNewOption()}
                   autoFocus
-                  value={newOptionName}
-                  onChange={handleNewOptionNameChange}
-                  onKeyPress={(e) => {
-                    if (e.key === 'Enter') handleAddNewOption();
-                  }}
                   InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">+ </InputAdornment>
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Button
+                          onClick={handleSaveNewOption}
+                          className="spec-add-option-button-bordered"
+                        >
+                          Save
+                        </Button>
+                      </InputAdornment>
                     ),
                   }}
+                  className="spec-add-option-input"
                 />
               ) : (
                 <Button
-                  className="add-option-button-bordered"
-                  variant="outlined"
-                  fullWidth
-                  onClick={() => setShowAddInput(true)}
-                  startIcon={<AddIcon fontSize="small" />}
+                  onClick={() => setShowAddOptionInput(true)}
+                  className="spec-add-option-button-bordered"
+                  startIcon={<AddIcon />}
                 >
                   Add
                 </Button>
               )}
             </Box>
-          </Box>
+          </Card>
         </Box>
-
-        <Box className="modal-footer">
+        <Box className="spec-modal-footer">
           <Button
+            onClick={handleSave}
             variant="contained"
-            className="save-button"
-            startIcon={<CheckIcon />}
-            onClick={handleSaveClick}
+            className="spec-modal-save-button"
+            endIcon={<CheckIcon />}
           >
             Save
           </Button>
@@ -216,103 +209,68 @@ const SpecTypeModal: React.FC<SpecTypeModalProps> = ({
   );
 };
 
-const SpecificationTypesCard: React.FC = () => {
-  const [specTypes, setSpecTypes] = useState<SpecType[]>([
-    {
-      id: '1',
-      name: 'Size',
-      options: [
-        { name: 'S', checked: true },
-        { name: 'M', checked: true },
-        { name: 'L', checked: true },
-        { name: 'XL', checked: true },
-      ],
-    },
-    {
-      id: '2',
-      name: 'Unit',
-      options: [
-        { name: '500g', checked: true },
-        { name: '1kg', checked: true },
-        { name: '2kg', checked: false },
-        { name: '3kg', checked: true },
-      ],
-    },
-    {
-      id: '3',
-      name: 'Volume',
-      options: [
-        { name: '500ml', checked: true },
-        { name: '1L', checked: true },
-        { name: '2L', checked: true },
-        { name: '3L', checked: false },
-      ],
-    },
-  ]);
+interface SpecificationTypesCardProps {
 
+  settings: SpecType[] | undefined;
+  onSave: (data: Partial<InventorySettingsData>) => void;
+  setSpecificationTypesParent: (specTypes: SpecType[]) => void;
+}
+
+const SpecificationTypesCard: React.FC<SpecificationTypesCardProps> = ({
+  settings,
+  onSave,
+  setSpecificationTypesParent,
+}) => {
+  const [specTypes, setSpecTypes] = useState<SpecType[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
-  const [editingSpec, setEditingSpec] = useState<SpecType | null>(null);
+  const [currentSpec, setCurrentSpec] = useState<SpecType | null>(null);
+
+  useEffect(() => {
+    // FIX 2: Check for 'settings' directly, as it *is* the array
+    if (settings) {
+      setSpecTypes(settings);
+    }
+  }, [settings]);
+
+  useEffect(() => {
+    if (typeof setSpecificationTypesParent === 'function') {
+      setSpecificationTypesParent(specTypes);
+    }
+  }, [specTypes, setSpecificationTypesParent]);
 
   const handleOpenAddModal = () => {
-    setEditingSpec(null);
+    setCurrentSpec(null);
     setModalOpen(true);
   };
 
   const handleOpenEditModal = (spec: SpecType) => {
-    setEditingSpec(spec);
+    setCurrentSpec(spec);
     setModalOpen(true);
   };
 
   const handleCloseModal = () => {
     setModalOpen(false);
-    setEditingSpec(null);
   };
 
-  const handleSaveSpec = (specToSave: SpecType) => {
-    if (editingSpec && editingSpec.id) {
-      setSpecTypes((prevTypes) =>
-        prevTypes.map((type) =>
-          type.id === editingSpec.id ? { ...specToSave, id: type.id } : type
-        )
+  const handleSaveModal = (specData: SpecType) => {
+    let updatedSpecTypes: SpecType[];
+    if (specData.id && specTypes.find((spec) => spec.id === specData.id)) {
+      updatedSpecTypes = specTypes.map((spec) =>
+        spec.id === specData.id ? specData : spec
       );
     } else {
-      setSpecTypes((prevTypes) => [
-        ...prevTypes,
-        { ...specToSave, id: Date.now().toString() },
-      ]);
+      const newId = specData.id || `spec-${Date.now()}`;
+      updatedSpecTypes = [
+        ...specTypes,
+        { ...specData, id: newId },
+      ];
     }
+    setSpecTypes(updatedSpecTypes);
+
+
+    onSave({ specificationTypes: updatedSpecTypes });
     handleCloseModal();
   };
-
-  const renderSpecRow = (spec: SpecType) => (
-    <Box className="spec-row" key={spec.id}>
-      <Typography component="div" className="spec-label">
-        {spec.name}
-      </Typography>
-      <Box className="spec-options-container">
-        <Grid container>
-          {spec.options.map((option) => (
-            <Grid item xs={6} key={option.name}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    className="custom-checkbox"
-                    checked={option.checked}
-                  />
-                }
-                label={option.name}
-              />
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
-      <Box className="spec-edit-action">
-        <IconButton onClick={() => handleOpenEditModal(spec)}>
-          <EditIcon />
-        </IconButton>
-      </Box>
-    </Box>
-  );
 
   return (
     <>
@@ -326,7 +284,34 @@ const SpecificationTypesCard: React.FC = () => {
           <Box className="spec-card-content">
             {specTypes.map((spec, index) => (
               <React.Fragment key={spec.id}>
-                {renderSpecRow(spec)}
+                <Box className="spec-row">
+                  <Typography variant="body1" className="spec-label">
+                    {spec.name}
+                  </Typography>
+                  <Box className="spec-options-container">
+                    <Grid container spacing={1} className="spec-options-grid">
+                      {spec.options.map((option, index) => (
+                        <Grid item xs={6} key={index}>
+                          <FormControlLabel
+                            control={
+                              <Checkbox
+                                checked={option.checked}
+                                className="custom-checkbox"
+                                size="small"
+                              />
+                            }
+                            label={option.name}
+                          />
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </Box>
+                  <Box className="spec-edit-action">
+                    <IconButton onClick={() => handleOpenEditModal(spec)}>
+                      <EditIcon />
+                    </IconButton>
+                  </Box>
+                </Box>
                 {index < specTypes.length - 1 && (
                   <Divider className="spec-divider" />
                 )}
@@ -349,8 +334,8 @@ const SpecificationTypesCard: React.FC = () => {
       <SpecTypeModal
         open={modalOpen}
         onClose={handleCloseModal}
-        onSave={handleSaveSpec}
-        specData={editingSpec}
+        onSave={handleSaveModal}
+        specData={currentSpec}
       />
     </>
   );

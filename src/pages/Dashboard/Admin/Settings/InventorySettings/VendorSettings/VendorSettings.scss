@@ -1,13 +1,12 @@
-
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables.scss" as *;
+
 .vendor-outer-card {
   padding: 1.5rem;
   border-radius: 0.75rem;
   background-color: #ffffff;
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
-  height: 15rem;
 
   &.MuiCard-root {
     padding: 1rem;
@@ -98,7 +97,7 @@
             margin-top: 0.12rem;
             margin-left: 0.3rem;
             width: 1.25rem;
-              height: 1.2rem;
+            height: 1.2rem;
           }
         }
 
@@ -117,6 +116,18 @@
 
     &.Mui-checked {
       color: #27ab83;
+    }
+  }
+
+  .card-save-button-container {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .save-settings-button {
+    &.MuiButton-root {
+      background-color: rgb(46, 171, 131);
+      margin-top: 1rem;
     }
   }
 }

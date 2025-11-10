@@ -861,7 +861,6 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
     params.append("branchId", branchId.toString());
     params.append("search", debouncedSearchQuery);
     params.append("limit", "10");
-    // Replace with actual API endpoint for operational vendors
     apiGet(`${API.GET_VENDOR_ITEMS_API}?${params.toString()}`)
       .then((res) => {
         if (res?.status?.code === 1000 && Array.isArray(res.data.vendors)) {

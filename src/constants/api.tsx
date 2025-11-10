@@ -359,3 +359,11 @@ export const GET_SURVEY_TREND_API = `${BASE_URL}/survey-management/survey/survey
 export const GET_SURVEY_OVERVIEW_API = `${BASE_URL}/survey-management/survey/analytics/overview`;
 
 export const GET_SURVEY_CONFIDENCE_DISTRIBUTION_API = `${BASE_URL}/survey-management/survey/analytics/confidence-distribution`;
+
+export const GET_INVENTORY_SETTINGS_API = `${BASE_URL}/inventory/settings`;
+
+export const CREATE_INVENTORY_SETTINGS_API = `${BASE_URL}/inventory/settings/create`;
+
+export const updateInventorySettingsApi = (branchId: number | string) => {
+  return `${BASE_URL}/inventory/settings/update/${branchId}`;
+};

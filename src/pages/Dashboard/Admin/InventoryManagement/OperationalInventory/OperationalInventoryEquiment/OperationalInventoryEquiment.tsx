@@ -1,6 +1,3 @@
-
-
-
 import React, { useState, useEffect } from "react";
 import {
   Card,
@@ -69,6 +66,7 @@ interface VendorData {
 interface EquipmentItem {
   id: number;
   equipmentName: string;
+  price: number;
   category: string;
   fileUrl: string | File;
   vendorId: number | null;
@@ -152,6 +150,7 @@ const AddEquipmentModal: React.FC<{
 }> = ({ open, onClose, onSave, itemToEdit, branchId }) => {
   const initialFormState: Omit<EquipmentItem, "id"> = {
     equipmentName: "",
+    price: 0,
     category: "",
     fileUrl: "",
     vendorId: null,
@@ -235,6 +234,8 @@ const AddEquipmentModal: React.FC<{
     const tempErrors: { [key: string]: string } = {};
     if (!formData.equipmentName.trim())
       tempErrors.equipmentName = "Name is required.";
+    if (formData.price <= 0)
+      tempErrors.price = "Price must be a positive number.";
     if (!formData.category) tempErrors.category = "Category is required.";
     if (!formData.fileUrl) tempErrors.fileUrl = "Image/Video is required.";
     if (!formData.vendorName) tempErrors.vendorName = "Vendor is required.";
@@ -401,6 +402,7 @@ const AddEquipmentModal: React.FC<{
                             <TableCell>Contact Info</TableCell>
                             <TableCell>Mail ID</TableCell>
                             <TableCell>Equipment Name</TableCell>
+                            <TableCell>Price</TableCell>
                             <TableCell>Category</TableCell>
                             <TableCell>Image/Video</TableCell>
                             <TableCell>Purchase Date</TableCell>
@@ -492,7 +494,19 @@ const AddEquipmentModal: React.FC<{
                                 disabled={!formData.vendorId}
                               />
                             </TableCell>
-
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="price"
+                                type="number"
+                                value={formData.price}
+                                onChange={handleChange}
+                                error={!!errors.price}
+                                helperText={errors.price}
+                                required
+                                InputProps={{ inputProps: { min: 1 } }}
+                              />
+                            </TableCell>
                             <TableCell className="category-cell-opr-inv">
                               <Select
                                 name="category"
@@ -914,6 +928,7 @@ const OperationalInventoryEquiment: React.FC<
     );
 
     params.append("stock", equipmentData.stock?.toString() || "0");
+    params.append("price", equipmentData.price?.toString() || "0");
     params.append("equipmentName", equipmentData.equipmentName || "");
     params.append("branchId", branchId?.toString() || "0");
     params.append("category", equipmentData.category || "");
@@ -989,6 +1004,7 @@ const OperationalInventoryEquiment: React.FC<
     );
 
     params.append("stock", equipmentData.stock?.toString() || "0");
+    params.append("price", equipmentData.price?.toString() || "0");
     params.append("equipmentName", equipmentData.equipmentName || "");
     params.append("branchId", branchId?.toString() || "0");
     params.append("category", equipmentData.category || "");
@@ -1107,6 +1123,7 @@ const OperationalInventoryEquiment: React.FC<
             <TableHead>
               <TableRow className="table-header">
                 <TableCell>Equipment Name</TableCell>
+                <TableCell>Price</TableCell>
                 <TableCell>Category</TableCell>
                 <TableCell>Image/Video</TableCell>
                 <TableCell>Vendor</TableCell>
@@ -1123,6 +1140,7 @@ const OperationalInventoryEquiment: React.FC<
               {inventory.map((row) => (
                 <TableRow key={row.id}>
                   <TableCell>{row.equipmentName}</TableCell>
+                  <TableCell>{row.price}</TableCell>
                   <TableCell>{row.category}</TableCell>
                   <TableCell>{renderMedia(row)}</TableCell>
                   <TableCell>{row.vendorName}</TableCell>

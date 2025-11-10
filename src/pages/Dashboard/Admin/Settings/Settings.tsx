@@ -174,7 +174,7 @@ const AdminSettings: React.FC = () => {
           <TaskSettings branchId={selectedBranchId} />
         )}
         {tabValue === 8 && selectedBranchId !== null && (
-          <InventorySettings />
+          <InventorySettings branchId={selectedBranchId} />
         )}
         {tabValue === 9 && selectedBranchId !== null && (
           <RemainderSettings branchId={selectedBranchId} />
