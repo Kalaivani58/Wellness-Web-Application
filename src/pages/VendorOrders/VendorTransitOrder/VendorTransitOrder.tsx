@@ -40,7 +40,7 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
 }) => {
     
     const [totalAmount, setTotalAmount] = useState(0);
-    const [status, setStatus] = useState('Dispatch');
+    const [status, setStatus] = useState('Dispatched');
 
     const formatCurrency = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     
@@ -149,7 +149,7 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
                                                 value={status}
                                                 onChange={handleStatusChange}
                                             >
-                                                <MenuItem value="Dispatch">Dispatch</MenuItem>
+                                                <MenuItem value="Dispatch">Dispatched</MenuItem>
                                                 <MenuItem value="Transit">Transit</MenuItem>
                                             </Select>
                                         </FormControl>
