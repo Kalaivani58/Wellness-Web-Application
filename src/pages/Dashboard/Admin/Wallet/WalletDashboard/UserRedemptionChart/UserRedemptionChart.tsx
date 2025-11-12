@@ -23,11 +23,7 @@ const chartData = [
   { name: 'Sanjay', points: 1800 },
   { name: 'Ram', points: 1750 },
   { name: 'Arun', points: 1600 },
-  { name: 'Vijay', points: 1500 },
-  { name: 'Ajith', points: 1200 },
-  { name: 'kamal', points: 2200 },
-  { name: 'surya', points: 4200 },
-  { name: 'vijay', points: 3200 },
+
 ].reverse();
 
 const CapsuleBar = (props: any) => {
@@ -69,7 +65,7 @@ const UserRedemptionChart:React.FC<UserRedemptionChartProps> = () => {
             <Box className="redemption-card-icon-wrapper">
               <img src={RotateGif} alt="Rotate Icon" className="rotate-gif-icon" />
             </Box>
-            <Typography variant="h6">Top Users by Redemption</Typography>
+            <Typography variant="h6">Top 5 Users by Redemption</Typography>
           </Box>
         </Box>
 

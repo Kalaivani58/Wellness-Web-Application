@@ -24,8 +24,7 @@ const chartData = [
   { name: 'Feedback Submitted', points: 2000 },
   { name: 'Event Participation', points: 1400 },
   { name: 'Referral', points: 1000 },
-  { name: 'Milestone', points: 3200 },
-  { name: 'Anniversary', points: 1800 },
+
 ];
 
 const TriggersChart:React.FC<TriggersChartProps> = () => {

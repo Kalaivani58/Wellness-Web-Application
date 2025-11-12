@@ -65,7 +65,7 @@ const PaymentScreenPromotional: React.FC<PaymentScreenPromotionalProps> = ({
                     <TableCell align="center">Final Price</TableCell>
                     <TableCell align="center">Quantity</TableCell>
                     <TableCell align="center">Specification</TableCell>
-                    <TableCell align="center">Supplied Image</TableCell>
+               
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -77,9 +77,7 @@ const PaymentScreenPromotional: React.FC<PaymentScreenPromotionalProps> = ({
                       <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                       <TableCell align="center">{item.quantity}</TableCell>
                       <TableCell align="center">{item.specification}</TableCell>
-                      <TableCell align="center">
-                        <Button variant="outlined" size="small" className="payscreen-view-btn">View</Button>
-                      </TableCell>
+                     
                     </TableRow>
                   ))}
                 </TableBody>
@@ -121,7 +119,7 @@ const PaymentScreenPromotional: React.FC<PaymentScreenPromotionalProps> = ({
             </Box>
             
             <Button variant="contained" className="payscreen-confirm-order-btn" onClick={onConfirmOrder}>
-                Confirm Order
+                Confirm Order 
             </Button>
           </Box>
         </Box>

@@ -26,7 +26,7 @@ import './VendorDispatchOrder.scss';
 
 interface VendorDispatchOrderProps {
     onBack: () => void;
-    onConfirm: () => void;
+    onConfirm: (date: Dayjs | null) => void; // MODIFIED: To accept a date
     confirmedItems: SuppliedItem[];
     confirmedShipmentCost: number;
 }
@@ -144,15 +144,18 @@ const VendorDispatchOrder: React.FC<VendorDispatchOrderProps> = ({
                                         </TableRow>
                                         <TableRow className="vendis-summary-body-row">
                                             <TableCell className="vendis-payment-label">Delivery Date</TableCell>
-                                            <TableCell>
+                                            <TableCell className="vendis-paid-amount-cell">
                                                 <DatePicker
-                                                    label="Select Date"
                                                     value={deliveryDateTime}
                                                     onChange={(newValue) => setDeliveryDateTime(newValue)}
                                                     renderInput={(params) => (
                                                         <TextField
                                                             {...params}
                                                             variant="standard"
+                                                            inputProps={{
+                                                                ...params.inputProps,
+                                                                placeholder: "Select Date",
+                                                            }}
                                                         />
                                                     )}
                                                 />
@@ -165,7 +168,6 @@ const VendorDispatchOrder: React.FC<VendorDispatchOrderProps> = ({
                             <Box className="vendis-summary-box">
                                 <Box className="vendis-summary-item">
                                     <Typography>No of Items :</Typography>
-                                    {/* MODIFIED: Removed className="vendis-bold-value" */}
                                     <Typography>{confirmedItems.length}</Typography>
                                 </Box>
                                 <Box className="vendis-summary-item">
@@ -186,7 +188,11 @@ const VendorDispatchOrder: React.FC<VendorDispatchOrderProps> = ({
                                     <Typography className="vendis-bold-value">{formatCurrency(totalAmount)}</Typography>
                                 </Box>
                             </Box>
-                            <Button variant="contained" className="vendis-dispatch-button" onClick={onConfirm}>
+                            <Button 
+                                variant="contained" 
+                                className="vendis-dispatch-button" 
+                                onClick={() => onConfirm(deliveryDateTime)} // MODIFIED: Passes the date state
+                            >
                                 Confirm Dispatch
                             </Button>
                         </Box>

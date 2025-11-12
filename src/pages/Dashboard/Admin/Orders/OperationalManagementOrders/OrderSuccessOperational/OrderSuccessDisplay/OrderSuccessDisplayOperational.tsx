@@ -2,8 +2,6 @@ import React from 'react';
 import { Box, Typography, Paper, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link as MuiLink } from '@mui/material';
 import { ArrowForward, ArrowBack } from '@mui/icons-material';
 import './OrderSuccessDisplayOperational.scss';
-
-
 interface Item {
     id: number;
     name: string;
@@ -80,7 +78,7 @@ const OrderSuccessDisplayOperational: React.FC<OrderSuccessDisplayOperationalPro
                                         <TableCell align="center">Quantity</TableCell>
                                         <TableCell align="center">Specification</TableCell>
                                         <TableCell align="center">Warranty</TableCell>
-                                        <TableCell align="center">Supplied Image</TableCell>
+                                      
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -93,10 +91,7 @@ const OrderSuccessDisplayOperational: React.FC<OrderSuccessDisplayOperationalPro
                                                 <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                                                 <TableCell align="center">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
-                                                <TableCell align="center">{item.warranty || '---'}</TableCell>
-                                                <TableCell align="center">
-                                                    <Button variant="outlined" size="small" className="orddisopr-view-btn">View</Button>
-                                                </TableCell>
+                                                <TableCell align="center">{item.warranty || '---'}</TableCell>()
                                             </TableRow>
                                         );
                                     })}

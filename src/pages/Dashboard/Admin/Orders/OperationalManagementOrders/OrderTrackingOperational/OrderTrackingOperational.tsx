@@ -81,7 +81,7 @@ const OrderTrackingOperational: React.FC<OrderTrackingOperationalProps> = ({
                                         <TableCell align="center">Quantity</TableCell>
                                         <TableCell align="center">Specification</TableCell>
                                         <TableCell align="center">Warranty</TableCell>
-                                        <TableCell align="center">Supplied Image</TableCell>
+                                   
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -95,9 +95,7 @@ const OrderTrackingOperational: React.FC<OrderTrackingOperationalProps> = ({
                                                 <TableCell align="center">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
                                                 <TableCell align="center">{item.warranty || '---'}</TableCell>
-                                                <TableCell align="center">
-                                                    <Button variant="outlined" size="small" className="ordtraopr-view-btn">View</Button>
-                                                </TableCell>
+                                               
                                             </TableRow>
                                         );
                                     })}
@@ -106,8 +104,6 @@ const OrderTrackingOperational: React.FC<OrderTrackingOperationalProps> = ({
                         </TableContainer>
                     </Paper>
                 </Box>
-
-
                 <Box className="ordtraopr-summary-container">
                     <Paper className="ordtraopr-amount-card" elevation={0}>
                         <TableContainer>

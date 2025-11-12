@@ -78,7 +78,7 @@ const OrderSuccessDisplay: React.FC<OrderSuccessDisplayProps> = ({
                                         <TableCell align="center">Final Price</TableCell>
                                         <TableCell align="center" className="orderdispro-darker-cell">Quantity</TableCell>
                                         <TableCell align="center">Specification</TableCell>
-                                        <TableCell align="center" className="orderdispro-darker-cell">Supplied Image</TableCell>
+                                      
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -91,9 +91,7 @@ const OrderSuccessDisplay: React.FC<OrderSuccessDisplayProps> = ({
                                                 <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                                                 <TableCell align="center" className="orderdispro-darker-cell">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
-                                                <TableCell align="center" className="orderdispro-darker-cell">
-                                                    <Button variant="outlined" size="small" className="orderdispro-view-btn">View</Button>
-                                                </TableCell>
+                                              
                                             </TableRow>
                                         );
                                     })}

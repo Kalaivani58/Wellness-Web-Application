@@ -111,6 +111,12 @@
             box-shadow: none;
             padding: 0.6rem 2.5rem;
 
+            // Add this block for the disabled state
+        &.Mui-disabled {
+            background-color: #f3f3f3;
+            color: #a0a0a0;
+        }
+
             &:hover {
                 background-color: rgb(46, 171, 131);
             }

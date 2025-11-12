@@ -17,22 +17,34 @@ import {
 import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
 import './VendorDeliveredOrder.scss';
 import { SuppliedItem } from '../VendorConfirmOrder/VendorConfirmOrder';
+import dayjs, { Dayjs } from 'dayjs';
 
 interface VendorDeliveredOrderProps {
     onBack: () => void;
     confirmedItems: SuppliedItem[];
     confirmedShipmentCost: number;
+    deliveryDate: Dayjs | null;
 }
 
 const VendorDeliveredOrder: React.FC<VendorDeliveredOrderProps> = ({ 
     onBack,
     confirmedItems,
-    confirmedShipmentCost
+    confirmedShipmentCost,
+    deliveryDate
 }) => { 
     
     const [totalAmount, setTotalAmount] = useState(0);
 
     const formatCurrency = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    
+    // MODIFIED: More robust check
+    const formatDate = (date: Dayjs | null) => {
+        const d = dayjs(date); // Create dayjs object
+        if (d.isValid()) { // Check if it's a valid date
+            return d.format('DD-MM-YYYY');
+        }
+        return 'N/A'; // Return N/A for null, undefined, or invalid dates
+    };
 
     useEffect(() => {
         let currentSubtotal = 0;
@@ -120,7 +132,7 @@ const VendorDeliveredOrder: React.FC<VendorDeliveredOrderProps> = ({
                             <TableBody>
                                 <TableRow>
                                     <TableCell>{formatCurrency(totalAmount)}</TableCell>
-                                    <TableCell>5-10-2025</TableCell>
+                                    <TableCell>{formatDate(deliveryDate)}</TableCell>
                                     <TableCell>Delivered</TableCell>
                                 </TableRow>
                             </TableBody>

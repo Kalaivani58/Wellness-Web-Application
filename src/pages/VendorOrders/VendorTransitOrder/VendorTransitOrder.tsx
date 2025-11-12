@@ -4,7 +4,6 @@ import {
     Button,
     Card,
     CardContent,
-
     IconButton,
     Table,
     TableBody,
@@ -13,29 +12,45 @@ import {
     TableHead,
     TableRow,
     Typography,
-    Paper
+    Paper,
+    FormControl,
+    Select,
+    MenuItem,
+    SelectChangeEvent
 } from '@mui/material';
 import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
 import './VendorTransitOrder.scss';
 import { SuppliedItem } from '../VendorConfirmOrder/VendorConfirmOrder';
+import dayjs, { Dayjs } from 'dayjs';
 
 interface VendorTransitOrderProps {
     onBack: () => void;
-    onNext: () => void;
+    onNext: () => void; 
     confirmedItems: SuppliedItem[];
     confirmedShipmentCost: number;
+    deliveryDate: Dayjs | null;
 }
 
 const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({ 
     onBack, 
-    onNext,
+    onNext, 
     confirmedItems,
-    confirmedShipmentCost
+    confirmedShipmentCost,
+    deliveryDate
 }) => {
     
     const [totalAmount, setTotalAmount] = useState(0);
+    const [status, setStatus] = useState('Dispatch');
 
     const formatCurrency = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    
+    const formatDate = (date: Dayjs | null) => {
+        const d = dayjs(date); 
+        if (d.isValid()) { 
+            return d.format('DD-MM-YYYY');
+        }
+        return 'N/A';
+    };
 
     useEffect(() => {
         let currentSubtotal = 0;
@@ -50,6 +65,10 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
 
         setTotalAmount(currentSubtotal + currentTotalGst + confirmedShipmentCost);
     }, [confirmedItems, confirmedShipmentCost]);
+
+    const handleStatusChange = (event: SelectChangeEvent<string>) => {
+        setStatus(event.target.value);
+    };
 
     return (
         <Card className="trans-ord-card">
@@ -94,7 +113,7 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
                                     <TableCell>Final Price</TableCell>
                                     <TableCell>Quantity</TableCell>
                                     <TableCell>Specification</TableCell>
-                                </TableRow>
+                                 </TableRow>
                             </TableHead>
                             <TableBody>
                                 {confirmedItems.map((item) => (
@@ -123,8 +142,18 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
                             <TableBody>
                                 <TableRow>
                                     <TableCell>{formatCurrency(totalAmount)}</TableCell>
-                                    <TableCell>5-10-2025</TableCell>
-                                    <TableCell>In-transit</TableCell>
+                                    <TableCell>{formatDate(deliveryDate)}</TableCell>
+                                    <TableCell>
+                                        <FormControl size="small" variant="outlined" sx={{ minWidth: 120 }}>
+                                            <Select
+                                                value={status}
+                                                onChange={handleStatusChange}
+                                            >
+                                                <MenuItem value="Dispatch">Dispatch</MenuItem>
+                                                <MenuItem value="Transit">Transit</MenuItem>
+                                            </Select>
+                                        </FormControl>
+                                    </TableCell>
                                 </TableRow>
                             </TableBody>
                         </Table>
@@ -132,10 +161,15 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
                 </Box>
 
                 <Box className="trans-ord-next-button-container">
-                    <Button variant="contained" className="trans-ord-next-button" onClick={onNext}>
+                    <Button 
+                        variant="contained" 
+                        className="trans-ord-next-button" 
+                        onClick={onNext} 
+                        disabled 
+                    >
                         Next
                     </Button>
-                </Box>
+                </Box> 
             </CardContent>
         </Card>
     );

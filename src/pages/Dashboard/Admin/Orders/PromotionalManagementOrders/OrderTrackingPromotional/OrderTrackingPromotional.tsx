@@ -79,7 +79,6 @@ const OrderTrackingPromotional: React.FC<OrderTrackingPromotionalProps> = ({
                                         <TableCell align="center">Final Price</TableCell>
                                         <TableCell align="center" className="ordertrackpro-darker-cell">Quantity</TableCell>
                                         <TableCell align="center">Specification</TableCell>
-                                        <TableCell align="center" className="ordertrackpro-darker-cell">Supplied Image</TableCell>
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -92,9 +91,7 @@ const OrderTrackingPromotional: React.FC<OrderTrackingPromotionalProps> = ({
                                                 <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                                                 <TableCell align="center" className="ordertrackpro-darker-cell">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
-                                                <TableCell align="center" className="ordertrackpro-darker-cell">
-                                                    <Button variant="outlined" size="small" className="ordertrackpro-view-btn">View</Button>
-                                                </TableCell>
+                                          
                                             </TableRow>
                                         );
                                     })}

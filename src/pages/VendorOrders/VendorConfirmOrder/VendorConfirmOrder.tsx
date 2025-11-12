@@ -4,8 +4,6 @@ import {
     Button,
     Card,
     CardContent,
-
-    IconButton,
     Table,
     TableBody,
     TableCell,
@@ -15,10 +13,10 @@ import {
     Typography,
     TextField
 } from '@mui/material';
-import { ArrowBack as ArrowBackIcon, FileUploadOutlined as FileUploadOutlinedIcon } from '@mui/icons-material';
+import { FileUploadOutlined as FileUploadOutlinedIcon } from '@mui/icons-material';
 import './VendorConfirmOrder.scss';
 
-// This interface is important for the parent component
+
 export interface SuppliedItem {
     sno: number;
     item: string;
@@ -27,19 +25,17 @@ export interface SuppliedItem {
     quantity: number;
     specification: string;
     gst: number;
-    suppliedImageName: string | null;
 }
 
-interface VendorConfirmOrderProps {
-    onBack: () => void;
-    // MODIFIED: onConfirm now passes the confirmed data up to the parent
-    onConfirm: (confirmedItems: SuppliedItem[], confirmedShipmentCost: number) => void;
+export interface VendorConfirmOrderProps {
+    onAccept: (confirmedItems: SuppliedItem[], confirmedShipmentCost: number) => void;
+    onReject: () => void;
 }
 
 const initialSuppliedItems: SuppliedItem[] = [
-    { sno: 1, item: 'Shaker Bottle', basePrice: 110, finalPrice: 100, quantity: 100, specification: '...', gst: 0, suppliedImageName: null },
-    { sno: 2, item: 'T-Shirt', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Size Matrix (M-50, L-20, XL-30)', gst: 0, suppliedImageName: null },
-    { sno: 3, item: 'Protein Powder', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Unit Matrix (500g-50, 1kg-50)', gst: 0, suppliedImageName: null }
+    { sno: 1, item: 'Shaker Bottle', basePrice: 110, finalPrice: 100, quantity: 100, specification: '...', gst: 0 },
+    { sno: 2, item: 'T-Shirt', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Size Matrix (M-50, L-20, XL-30)', gst: 0 },
+    { sno: 3, item: 'Protein Powder', basePrice: 110, finalPrice: 100, quantity: 100, specification: 'Unit Matrix (500g-50, 1kg-50)', gst: 0 }
 ];
 
 const summaryItems = [
@@ -48,17 +44,13 @@ const summaryItems = [
     { label: 'Shipment', value: '---' },
 ];
 
-const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfirm }) => {
-    // In a real app, 'initialSuppliedItems' would likely be passed in as a prop
+const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onAccept, onReject }) => {
     const [items, setItems] = useState<SuppliedItem[]>(initialSuppliedItems);
     const [shipmentCost, setShipmentCost] = useState<number>(0);
     const [totalAmount, setTotalAmount] = useState<number>(0);
     
     const [billFile, setBillFile] = useState<File | null>(null);
-    const [uploadingItemIndex, setUploadingItemIndex] = useState<number | null>(null);
     const billInputRef = useRef<HTMLInputElement>(null);
-    const itemImageInputRef = useRef<HTMLInputElement>(null);
-
 
     useEffect(() => {
         const calculateTotal = () => {
@@ -95,26 +87,10 @@ const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfi
         }
     };
 
-    const handleItemImageFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files[0] && uploadingItemIndex !== null) {
-            const newItems = [...items];
-            newItems[uploadingItemIndex] = {
-                ...newItems[uploadingItemIndex],
-                suppliedImageName: e.target.files[0].name,
-            };
-            setItems(newItems);
-            setUploadingItemIndex(null);
-        }
-    };
-
-    const triggerItemImageUpload = (index: number) => {
-        setUploadingItemIndex(index);
-        itemImageInputRef.current?.click();
-    };
-
     const triggerBillUpload = () => {
         billInputRef.current?.click();
     };
+
 
     return (
         <Card className="confirm-order-card">
@@ -125,18 +101,10 @@ const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfi
                 style={{ display: 'none' }} 
                 accept="image/*,.pdf"
             />
-            <input 
-                type="file" 
-                ref={itemImageInputRef} 
-                onChange={handleItemImageFileChange} 
-                style={{ display: 'none' }} 
-                accept="image/*"
-            />
 
             <CardContent className="confirm-order-card-content-wrapper">
                 <Box className="confirm-order-confirm-header">
                     <Box className="confirm-order-confirm-header-left">
-                        <IconButton onClick={onBack}><ArrowBackIcon /></IconButton>
                         <Typography variant="h6" className="confirm-order-font-weight-bold">Order ID: ORD123</Typography>
                     </Box>
                     <Typography variant="body1" className="confirm-order-font-weight-bold">Date: 29-09-2025</Typography>
@@ -174,7 +142,6 @@ const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfi
                                 <TableCell>Quantity</TableCell>
                                 <TableCell>Specification</TableCell>
                                 <TableCell>GST %</TableCell>
-                                <TableCell>Supplied Image</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -207,16 +174,6 @@ const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfi
                                             InputProps={{ endAdornment: <Typography component="span" sx={{ ml: 0.5 }}>%</Typography> }}
                                         />
                                     </TableCell>
-                                    <TableCell>
-                                        <Button 
-                                            size="small" 
-                                            startIcon={<FileUploadOutlinedIcon />} 
-                                            onClick={() => triggerItemImageUpload(index)}
-                                            className="confirm-order-upload-button"
-                                        >
-                                            {item.suppliedImageName || 'Upload'}
-                                        </Button>
-                                    </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -234,7 +191,7 @@ const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfi
 
                             <TableBody>
                                 <TableRow className="confirm-order-summary-body-row">
-                                    <TableCell>{items.length}</TableCell> {/* Changed to dynamic length */}
+                                    <TableCell>{items.length}</TableCell>
                                     <TableCell>
                                         <Button 
                                             size="small" 
@@ -260,14 +217,28 @@ const VendorConfirmOrder: React.FC<VendorConfirmOrderProps> = ({ onBack, onConfi
                             </TableBody>
                         </Table>
                     </Card>
+
                     <Box className="confirm-order-confirm-actions">
                         <Typography variant="h6" className="confirm-order-total-text confirm-order-font-weight-bold">
                             Total : ₹{totalAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </Typography>
              
-                        <Button variant="contained" className="confirm-order-confirm-button" onClick={() => onConfirm(items, shipmentCost)}>
-                            Confirm
-                        </Button>
+                        <Box className="confirm-order-buttons-row">
+                            <Button 
+                                variant="outlined" 
+                                className="confirm-order-reject-button" 
+                                onClick={onReject}
+                            >
+                                Reject
+                            </Button>
+                            <Button 
+                                variant="contained" 
+                                className="confirm-order-accept-button" 
+                                onClick={() => onAccept(items, shipmentCost)}
+                            >
+                                Accept
+                            </Button>
+                        </Box>
                     </Box>
                 </Box>
             </CardContent>

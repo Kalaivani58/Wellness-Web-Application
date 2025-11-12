@@ -175,7 +175,12 @@
             align-items: flex-end;
             gap: 1rem;
 
-            .confirm-order-confirm-button {
+            .confirm-order-buttons-row {
+                display: flex;
+                gap: 1rem; 
+            }
+
+            .confirm-order-accept-button {
                 background-color: rgb(46, 171, 131);
                 color: #ffffff;
                 text-transform: none;

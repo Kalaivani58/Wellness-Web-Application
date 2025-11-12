@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link as MuiLink } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import './OrderSuccessOperational.scss';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 
 interface Item {
   id: number;
@@ -10,12 +11,12 @@ interface Item {
   finalPrice: number;
   quantity: number;
   specification: string;
-  warranty: string; 
+  warranty: string;
 }
 
 interface OrderSuccessOperationalProps {
   onBack: () => void;
-  onPay: (totalAmount: number) => void; 
+  onPay: (totalAmount: number) => void;
   selectedVendor: { name: string; address: string } | null;
   items: Item[];
 }
@@ -26,6 +27,14 @@ const OrderSuccessOperational: React.FC<OrderSuccessOperationalProps> = ({
   selectedVendor,
   items
 }) => {
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("success");
+  
+  const [isPaying, setIsPaying] = useState(false);
+
   const finalPriceTotal = items.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
   const gst = finalPriceTotal * 0.18;
   const shipment = 100;
@@ -34,8 +43,34 @@ const OrderSuccessOperational: React.FC<OrderSuccessOperationalProps> = ({
   const orderId = 'ORD123';
   const currentDate = '29-09-2025';
 
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const handlePay = () => {
+    if (isPaying) return;
+
+    setIsPaying(true);
+    showAlert("payed succedfully", "success");
+
+    setTimeout(() => {
+      onPay(totalBill);
+    }, 2000); 
+  };
+
   return (
     <Box className="ordsusopr-container">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper className="ordsusopr-card" elevation={2}>
         <Box className="ordsusopr-top-bar">
           <Box className="ordsusopr-header-left">
@@ -66,8 +101,7 @@ const OrderSuccessOperational: React.FC<OrderSuccessOperationalProps> = ({
                       <TableCell align="center">Final Price</TableCell>
                       <TableCell align="center">Quantity</TableCell>
                       <TableCell align="center">Specification</TableCell>
-                      <TableCell align="center">Warranty</TableCell> {/* ADDED */}
-                      <TableCell align="center">Supplied Image</TableCell>
+                      <TableCell align="center">Warranty</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -79,10 +113,7 @@ const OrderSuccessOperational: React.FC<OrderSuccessOperationalProps> = ({
                         <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                         <TableCell align="center">{item.quantity}</TableCell>
                         <TableCell align="center">{item.specification}</TableCell>
-                        <TableCell align="center">{item.warranty}</TableCell> {/* ADDED */}
-                        <TableCell align="center">
-                          <Button variant="outlined" size="small" className="ordsusopr-view-button">View</Button>
-                        </TableCell>
+                        <TableCell align="center">{item.warranty}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -120,14 +151,14 @@ const OrderSuccessOperational: React.FC<OrderSuccessOperationalProps> = ({
               </Box>
             </Box>
 
-  
             <Button
               variant="contained"
               fullWidth
               className="ordsusopr-submit-btn"
-              onClick={() => onPay(totalBill)} 
+              onClick={handlePay}
+              disabled={isPaying}
             >
-              Pay ₹{totalBill.toLocaleString('en-IN')}
+              {isPaying ? "Processing..." : `Confirm and Pay ₹${totalBill.toLocaleString('en-IN')}`}
             </Button>
           </Box>
         </Box>

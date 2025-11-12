@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, Link as MuiLink } from '@mui/material';
+import { Box, Typography, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,  Link as MuiLink } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import './OrderDeliveredOperational.scss';
 
@@ -78,7 +78,7 @@ const OrderDeliveredOperational: React.FC<OrderDeliveredOperationalProps> = ({
                                         <TableCell align="center">Quantity</TableCell>
                                         <TableCell align="center">Specification</TableCell>
                                         <TableCell align="center">Warranty</TableCell>
-                                        <TableCell align="center">Supplied Image</TableCell>
+                                     
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -92,9 +92,7 @@ const OrderDeliveredOperational: React.FC<OrderDeliveredOperationalProps> = ({
                                                 <TableCell align="center">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
                                                 <TableCell align="center">{item.warranty || '---'}</TableCell>
-                                                <TableCell align="center">
-                                                    <Button variant="outlined" size="small" className="ordelopr-view-btn">View</Button>
-                                                </TableCell>
+                                            
                                             </TableRow>
                                         );
                                     })}

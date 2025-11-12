@@ -62,7 +62,6 @@ const PaymentScreenOperational: React.FC<PaymentScreenOperationalProps> = ({ onB
                     <TableCell align="center">Quantity</TableCell>
                     <TableCell align="center">Specification</TableCell>
                     <TableCell align="center">Warranty</TableCell>
-                    <TableCell align="center">Supplied Image</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -75,9 +74,7 @@ const PaymentScreenOperational: React.FC<PaymentScreenOperationalProps> = ({ onB
                       <TableCell align="center">{item.quantity}</TableCell>
                       <TableCell align="center">{item.specification}</TableCell>
                       <TableCell align="center">{item.warranty}</TableCell>
-                      <TableCell align="center">
-                        <Button variant="outlined" size="small" className="payscreenopr-view-btn">View</Button>
-                      </TableCell>
+                  
                     </TableRow>
                   ))}
                 </TableBody>

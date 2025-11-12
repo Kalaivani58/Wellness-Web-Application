@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link as MuiLink } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import './OrderSuccessPromotional.scss';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 
 interface Item {
   id: number;
@@ -14,7 +15,7 @@ interface Item {
 
 interface OrderSuccessPromotionalProps {
   onBack: () => void;
-  onPay: (totalAmount: number) => void; 
+  onPay: (totalAmount: number) => void;
   selectedVendor: { name: string; address: string } | null;
   items: Item[];
 }
@@ -25,6 +26,15 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
   selectedVendor,
   items
 }) => {
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("success");
+  
+  // Add state to manage payment processing
+  const [isPaying, setIsPaying] = useState(false);
+
   const finalPriceTotal = items.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
   const gst = finalPriceTotal * 0.18;
   const shipment = 100;
@@ -33,8 +43,37 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
   const orderId = 'ORD123';
   const currentDate = '29-09-2025';
 
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const handlePay = () => {
+    // Prevent multiple clicks
+    if (isPaying) return; 
+
+    setIsPaying(true);
+    showAlert("payed succedfully", "success");
+
+    // Call onPay after a delay to allow the alert to be seen
+    setTimeout(() => {
+      onPay(totalBill);
+      // No need to set isPaying(false) as component will likely unmount
+    }, 2000); // 2-second delay
+  };
+
   return (
     <Box className="order-confirmation-container">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <Paper className="order-confirmation-card" elevation={2}>
         <Box className="order-confirmation-top-bar">
           <Box className="order-confirmation-header-left">
@@ -65,7 +104,7 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
                       <TableCell align="center">Final Price</TableCell>
                       <TableCell align="center">Quantity</TableCell>
                       <TableCell align="center">Specification</TableCell>
-                      <TableCell align="center">Supplied Image</TableCell>
+            
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -77,9 +116,7 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
                         <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                         <TableCell align="center">{item.quantity}</TableCell>
                         <TableCell align="center">{item.specification}</TableCell>
-                        <TableCell align="center">
-                          <Button variant="outlined" size="small" className="order-confirmation-view-button">View</Button>
-                        </TableCell>
+                    
                       </TableRow>
                     ))}
                   </TableBody>
@@ -122,9 +159,10 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
               variant="contained"
               fullWidth
               className="order-confirmation-submit-btn"
-              onClick={() => onPay(totalBill)} 
+              onClick={handlePay}
+              disabled={isPaying} 
             >
-              Pay ₹{totalBill.toLocaleString('en-IN')}
+              {isPaying ? "Processing..." : `Confirm and Pay ₹${totalBill.toLocaleString('en-IN')}`}
             </Button>
           </Box>
         </Box>

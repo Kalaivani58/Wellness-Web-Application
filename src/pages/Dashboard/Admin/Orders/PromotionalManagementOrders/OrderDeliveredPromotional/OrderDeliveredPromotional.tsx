@@ -74,7 +74,6 @@ const OrderDeliveredPromotional: React.FC<OrderDeliveredPromotionalProps> = ({
                                         <TableCell align="center">Final Price</TableCell>
                                         <TableCell align="center" className="orderdelpro-darker-cell">Quantity</TableCell>
                                         <TableCell align="center">Specification</TableCell>
-                                        <TableCell align="center" className="orderdelpro-darker-cell">Supplied Image</TableCell>
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -87,9 +86,7 @@ const OrderDeliveredPromotional: React.FC<OrderDeliveredPromotionalProps> = ({
                                                 <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                                                 <TableCell align="center" className="orderdelpro-darker-cell">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
-                                                <TableCell align="center" className="orderdelpro-darker-cell">
-                                                    <Button variant="outlined" size="small" className="orderdelpro-view-btn">View</Button>
-                                                </TableCell>
+                                              
                                             </TableRow>
                                         );
                                     })}

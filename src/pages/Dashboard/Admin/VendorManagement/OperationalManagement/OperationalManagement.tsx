@@ -26,31 +26,41 @@ import {
 import searchGif from "../../../../../assets/media/gif/search.gif";
 import {
   Edit,
-  Delete,
+  Delete, // This Delete is for ViewProductsModal, not vendor delete
   Call as CallIcon,
   Visibility as VisibilityIcon,
 } from "@mui/icons-material";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./OperationalManagement.scss";
-import {
-  apiGet,
-  apiPost,
-  apiPut,
-  apiDelete,
-} from "../../../../../services/ApiServices";
-import * as API from "../../../../../constants/api";
+// import {
+//   apiGet,
+//   apiPost,
+//   apiPut,
+//   apiDelete,
+// } from "../../../../../services/ApiServices";
+// import * as API from "../../../../../constants/api";
 import { useDebounce } from "use-debounce";
 
 const mockGymImages = [
-  "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=870&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=869&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=870&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=775&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=870&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=870&auto.format&fit=crop",
+  "https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=869&auto.format&fit=crop",
+  "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=870&auto.format&fit=crop",
+  "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=775&auto.format&fit=crop",
+  "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=870&auto.format&fit=crop",
 ];
+
+interface ProductData {
+  sNo: number;
+  item: string;
+  basePrice: string;
+  finalPrice: string;
+  image: string | null;
+  warrantySupport: boolean;
+  warrantyPeriod: string;
+}
 
 interface EquipmentVendorData {
   id: number;
@@ -58,7 +68,8 @@ interface EquipmentVendorData {
   contactPerson: string;
   contactInfo: string;
   mailId: string;
-  suppliedEquipments: string[];
+
+  products: ProductData[];
   warrantySupport: boolean;
   status: boolean;
   address: string;
@@ -67,12 +78,102 @@ interface EquipmentVendorData {
   image: string;
 }
 
+let MOCK_VENDOR_DATA: EquipmentVendorData[] = [
+  {
+    id: 1,
+    vendorName: "FitEquip Solutions",
+    contactPerson: "Alex Johnson",
+    contactInfo: "9876543210",
+    mailId: "alex.j@fitequip.com",
+
+    products: [
+      {
+        sNo: 1,
+        item: "Treadmills",
+        basePrice: "50000",
+        finalPrice: "45000",
+        image: mockGymImages[1],
+        warrantySupport: true,
+        warrantyPeriod: "2 years",
+      },
+      {
+        sNo: 2,
+        item: "Dumbbells",
+        basePrice: "2500",
+        finalPrice: "2200",
+        image: mockGymImages[0],
+        warrantySupport: true,
+        warrantyPeriod: "1 year",
+      },
+    ],
+    warrantySupport: true,
+    status: true,
+    address: "123 Fitness Ave, Gymtown, ST 12345",
+    vendorSource: "Google",
+    latestPriceUpdate: "10/10/2025",
+    image:
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=870&auto.format&fit=crop",
+  },
+  {
+    id: 2,
+    vendorName: "Cardio Kings",
+    contactPerson: "Maria Garcia",
+    contactInfo: "8765432109",
+    mailId: "maria.g@cardiokings.com",
+
+    products: [
+      {
+        sNo: 1,
+        item: "Ellipticals",
+        basePrice: "30000",
+        finalPrice: "28000",
+        image: mockGymImages[2],
+        warrantySupport: false,
+        warrantyPeriod: "",
+      },
+      {
+        sNo: 2,
+        item: "Stationary Bikes",
+        basePrice: "20000",
+        finalPrice: "19000",
+        image: mockGymImages[3],
+        warrantySupport: true,
+        warrantyPeriod: "1 year",
+      },
+    ],
+    warrantySupport: false,
+    status: true,
+    address: "456 Cardio Rd, Workout City, ST 67890",
+    vendorSource: "Referral",
+    latestPriceUpdate: "05/09/2025",
+    image:
+      "https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=869&auto.format&fit=crop",
+  },
+  {
+    id: 3,
+    vendorName: "Strength Inc.",
+    contactPerson: "David Lee",
+    contactInfo: "7654321098",
+    mailId: "david.l@strength.com",
+
+    products: [],
+    warrantySupport: true,
+    status: false,
+    address: "789 Power Ln, Muscle Beach, ST 54321",
+    vendorSource: "Google",
+    latestPriceUpdate: "15/09/2025",
+    image:
+      "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=870&auto.format&fit=crop",
+  },
+];
+
 const initialEquipmentVendorState: Omit<EquipmentVendorData, "id"> = {
   vendorName: "",
   contactPerson: "",
   contactInfo: "",
   mailId: "",
-  suppliedEquipments: [],
+
+  products: [],
   warrantySupport: true,
   status: true,
   address: "",
@@ -90,7 +191,11 @@ const AddEquipmentVendorModal: React.FC<{
   onClose: () => void;
   onSave: (vendor: EquipmentVendorData) => void;
   vendorToEdit: EquipmentVendorData | null;
-  onOpenProducts: () => void;
+  onOpenProducts: (
+    isEditable: boolean,
+    products: ProductData[],
+    onSave: (newProducts: ProductData[]) => void
+  ) => void;
   onOpenVerification: () => void;
 }> = ({
   open,
@@ -100,389 +205,400 @@ const AddEquipmentVendorModal: React.FC<{
   onOpenProducts,
   onOpenVerification,
 }) => {
-  const [formData, setFormData] = useState<
-    Omit<EquipmentVendorData, "id"> | EquipmentVendorData
-  >(initialEquipmentVendorState);
-  const [suppliedEquipmentsText, setSuppliedEquipmentsText] = useState("");
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [isEditingAddress, setIsEditingAddress] = useState(false);
+    const [formData, setFormData] = useState<
+      Omit<EquipmentVendorData, "id"> | EquipmentVendorData
+    >(initialEquipmentVendorState);
 
-  useEffect(() => {
-    if (vendorToEdit) {
-      setFormData(vendorToEdit);
-      setSuppliedEquipmentsText(vendorToEdit.suppliedEquipments.join(", "));
-      setImagePreview(vendorToEdit.image || null);
-    } else {
-      setFormData(initialEquipmentVendorState);
-      setSuppliedEquipmentsText("");
-      setImagePreview(null);
-    }
-    setErrors({});
-  }, [vendorToEdit, open]);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
-  const validate = (): boolean => {
-    const tempErrors: { [key: string]: string } = {};
-    if (!formData.vendorName)
-      tempErrors.vendorName = "Vendor name is required.";
-    if (!formData.contactPerson)
-      tempErrors.contactPerson = "Contact person is required.";
-    if (!/^\d{10}$/.test(formData.contactInfo)) {
-      tempErrors.contactInfo = "Contact number must be exactly 10 digits.";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.mailId)) {
-      tempErrors.mailId = "Email format required.";
-    }
-    if (!suppliedEquipmentsText.trim()) {
-      tempErrors.suppliedEquipments = "Supplied equipment is required.";
-    }
-    setErrors(tempErrors);
-    return Object.keys(tempErrors).length === 0;
-  };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+    useEffect(() => {
+      if (vendorToEdit) {
+        setFormData(vendorToEdit);
 
-  const handleSelectChange = (e: SelectChangeEvent) => {
-    const { name, value } = e.target;
-    if (name) {
-      setFormData((prev) => ({ ...prev, [name]: value === "yes" }));
-    }
-  };
+        setImagePreview(vendorToEdit.image || null);
+      } else {
+        setFormData(initialEquipmentVendorState);
 
-  const handleEquipmentsChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const { value } = e.target;
-    setSuppliedEquipmentsText(value);
-    const items = value
-      .split(",")
-      .map((item) => item.trim())
-      .filter((item) => item);
-    setFormData((prev) => ({ ...prev, suppliedEquipments: items }));
-  };
+        setImagePreview(null);
+      }
+      setErrors({});
+    }, [vendorToEdit, open]);
 
-  const handleStatusChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    checked: boolean
-  ) => {
-    const { name } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: checked }));
-  };
+    const validate = (): boolean => {
+      const tempErrors: { [key: string]: string } = {};
+      if (!formData.vendorName.trim())
+        tempErrors.vendorName = "Vendor name is required.";
+      if (!formData.contactPerson.trim())
+        tempErrors.contactPerson = "Contact person is required.";
+      if (!/^\d{10}$/.test(formData.contactInfo)) {
+        tempErrors.contactInfo = "Contact number must be exactly 10 digits.";
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.mailId)) {
+        tempErrors.mailId = "Email format required.";
+      }
+      if (!formData.address.trim())
+        tempErrors.address = "Address is required.";
+      if (!formData.vendorSource.trim())
+        tempErrors.vendorSource = "Vendor source is required.";
+      if (!formData.latestPriceUpdate.trim())
+        tempErrors.latestPriceUpdate = "Date is required.";
+      if (!formData.image) tempErrors.image = "Image is required.";
 
-  const handleSave = () => {
-    if (validate()) {
-      const finalVendor: EquipmentVendorData = {
-        ...initialEquipmentVendorState,
-        ...formData,
-        id: (formData as EquipmentVendorData).id || Date.now(),
-      };
-      onSave(finalVendor);
-    }
-  };
+      if (formData.products.length === 0) {
+        tempErrors.suppliedEquipments = "At least one product is required.";
+      }
 
-  const isEditMode = vendorToEdit !== null;
+      setErrors(tempErrors);
+      return Object.keys(tempErrors).length === 0;
+    };
 
-  return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      closeAfterTransition
-      slots={{ backdrop: Backdrop }}
-      slotProps={{ backdrop: { timeout: 500 } }}
-    >
-      <Fade in={open}>
-        <Box className="modal-container">
-          <Card className="modal-card">
-            <Box className="modal-header">
-              <Typography variant="h6" className="modal-title">
-                {isEditMode ? "Edit Equipment Vendor" : "Add Equipment Vendor"}
-              </Typography>
-              <IconButton onClick={onClose} size="small">
-                <CloseIcon />
-              </IconButton>
-            </Box>
-            <CardContent className="modal-card-content">
-              <Card className="inner-card">
-                <CardContent className="inner-card-content">
-                  <Box className="vendor-table-card">
-                    <Table className="vendor-modal-table">
-                      <TableHead>
-                        <TableRow className="vendor-table-header">
-                          <TableCell>Vendor Name</TableCell>
-                          <TableCell>Contact Person</TableCell>
-                          <TableCell>Contact Info</TableCell>
-                          <TableCell>Mail ID</TableCell>
-                          <TableCell>Address</TableCell>
-                          <TableCell>Product</TableCell>
-                          <TableCell>Verification</TableCell>
-                          <TableCell>Vendor Source</TableCell>
-                          <TableCell>Latest Price Update</TableCell>
-                          <TableCell>Supplied Equipment</TableCell>
-                          <TableCell>Warranty Support</TableCell>
-                          <TableCell>Image</TableCell>
-                          <TableCell>Status</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        <TableRow className="vendor-table-body">
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="vendorName"
-                              value={formData.vendorName}
-                              onChange={handleChange}
-                              error={!!errors.vendorName}
-                              helperText={errors.vendorName}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="contactPerson"
-                              value={formData.contactPerson}
-                              onChange={handleChange}
-                              error={!!errors.contactPerson}
-                              helperText={errors.contactPerson}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              className="contact-info-field"
-                              size="small"
-                              name="contactInfo"
-                              type="number"
-                              value={formData.contactInfo}
-                              onChange={handleChange}
-                              error={!!errors.contactInfo}
-                              helperText={errors.contactInfo}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="mailId"
-                              type="email"
-                              value={formData.mailId}
-                              onChange={handleChange}
-                              error={!!errors.mailId}
-                              helperText={errors.mailId}
-                              sx={{ minWidth: "200px" }}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            {isEditingAddress || !isEditMode ? (
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: value }));
+
+      if (errors[name]) {
+        setErrors((prevErrors) => {
+          const newErrors = { ...prevErrors };
+          delete newErrors[name];
+          return newErrors;
+        });
+      }
+    };
+
+    const handleSelectChange = (e: SelectChangeEvent) => {
+      const { name, value } = e.target;
+      if (name) {
+        setFormData((prev) => ({ ...prev, [name]: value === "yes" }));
+      }
+    };
+
+    const handleProductsSave = (newProducts: ProductData[]) => {
+
+      const firstProductImage = newProducts[0]?.image;
+
+      setFormData((prev) => ({
+        ...prev,
+        products: newProducts,
+
+
+        image: firstProductImage || prev.image,
+      }));
+
+
+
+      if (firstProductImage) {
+        setImagePreview(firstProductImage);
+      }
+
+      if (newProducts.length > 0 && (errors.suppliedEquipments || errors.image)) {
+        setErrors((prevErrors) => {
+          const newErrors = { ...prevErrors };
+          if (newProducts.length > 0) {
+            delete newErrors.suppliedEquipments;
+          }
+          if (firstProductImage) {
+            delete newErrors.image;
+          }
+          return newErrors;
+        });
+      }
+    };
+
+    const handleStatusChange = (
+      e: React.ChangeEvent<HTMLInputElement>,
+      checked: boolean
+    ) => {
+      const { name } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: checked }));
+    };
+
+    const handleSave = () => {
+      if (validate()) {
+
+
+        const finalVendor: EquipmentVendorData = {
+          ...initialEquipmentVendorState,
+          ...formData,
+          id: (formData as EquipmentVendorData).id || Date.now(),
+
+        };
+        onSave(finalVendor);
+      }
+    };
+
+    const isEditMode = vendorToEdit !== null;
+
+    return (
+      <Modal
+        open={open}
+        onClose={onClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{ backdrop: { timeout: 500 } }}
+      >
+        <Fade in={open}>
+          <Box className="modal-container">
+            <Card className="modal-card">
+              <Box className="modal-header">
+                <Typography variant="h6" className="modal-title">
+                  {isEditMode ? "Edit Equipment Vendor" : "Add Equipment Vendor"}
+                </Typography>
+                <IconButton onClick={onClose} size="small">
+                  <CloseIcon />
+                </IconButton>
+              </Box>
+              <CardContent className="modal-card-content">
+                <Card className="inner-card">
+                  <CardContent className="inner-card-content">
+                    <Box className="vendor-table-card">
+                      <Table className="vendor-modal-table">
+                        <TableHead>
+                          <TableRow className="vendor-table-header">
+                            <TableCell>Vendor Name</TableCell>
+                            <TableCell>Contact Person</TableCell>
+                            <TableCell>Contact Info</TableCell>
+                            <TableCell>Mail ID</TableCell>
+                            <TableCell>Address</TableCell>
+                            <TableCell>Product</TableCell>
+                            <TableCell>Verification</TableCell>
+                            <TableCell>Vendor Source</TableCell>
+                            <TableCell>Latest Price Update</TableCell>
+
+                            <TableCell>Warranty Support</TableCell>
+                            <TableCell>Image</TableCell>
+                            <TableCell>Status</TableCell>
+                          </TableRow>
+                        </TableHead>
+                        <TableBody>
+                          <TableRow className="vendor-table-body">
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="vendorName"
+                                value={formData.vendorName}
+                                onChange={handleChange}
+                                error={!!errors.vendorName}
+                                helperText={errors.vendorName}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="contactPerson"
+                                value={formData.contactPerson}
+                                onChange={handleChange}
+                                error={!!errors.contactPerson}
+                                helperText={errors.contactPerson}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                className="contact-info-field"
+                                size="small"
+                                name="contactInfo"
+                                type="number"
+                                value={formData.contactInfo}
+                                onChange={handleChange}
+                                error={!!errors.contactInfo}
+                                helperText={errors.contactInfo}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="mailId"
+                                type="email"
+                                value={formData.mailId}
+                                onChange={handleChange}
+                                error={!!errors.mailId}
+                                helperText={errors.mailId}
+                                sx={{ minWidth: "200px" }}
+                              />
+                            </TableCell>
+                            <TableCell>
+
                               <TextField
                                 size="small"
                                 name="address"
                                 value={formData.address}
                                 onChange={handleChange}
                                 sx={{ minWidth: "250px" }}
+                                error={!!errors.address}
+                                helperText={errors.address}
+                                multiline
+                                rows={3}
                               />
-                            ) : (
-                              <Box className="address-display-container">
-                                <Typography className="address-text">
-                                  {formData.address}
-                                </Typography>
-                                <IconButton
-                                  size="small"
-                                  onClick={() => setIsEditingAddress(true)}
-                                  className="address-edit-icon"
-                                >
-                                  <Edit />
-                                </IconButton>
-                              </Box>
-                            )}
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              variant="outlined"
-                              startIcon={<AddIcon />}
-                              onClick={onOpenProducts}
-                              sx={{ textTransform: "none" }}
-                            >
-                              Add
-                            </Button>
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              variant="outlined"
-                              startIcon={<AddIcon />}
-                              onClick={onOpenVerification}
-                              sx={{ textTransform: "none" }}
-                            >
-                              Add
-                            </Button>
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="vendorSource"
-                              value={formData.vendorSource}
-                              onChange={handleChange}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="latestPriceUpdate"
-                              value={formData.latestPriceUpdate}
-                              onChange={handleChange}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <TextField
-                              size="small"
-                              name="suppliedEquipments"
-                              value={suppliedEquipmentsText}
-                              onChange={handleEquipmentsChange}
-                              error={!!errors.suppliedEquipments}
-                              helperText={errors.suppliedEquipments}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <FormControl size="small" fullWidth>
-                              <Select
-                                value={
-                                  formData.warrantySupport ? "yes" : "no"
-                                }
-                                onChange={handleSelectChange}
-                                name="warrantySupport"
-                              >
-                                <MenuItem value="yes">Yes</MenuItem>
-                                <MenuItem value="no">No</MenuItem>
-                              </Select>
-                            </FormControl>
-                          </TableCell>
-                          <TableCell>
-                            {imagePreview && (
-                              <img
-                                src={imagePreview}
-                                alt="Preview"
-                                className="modal-image-preview"
-                              />
-                            )}
-                            <Button
-                              variant="outlined"
-                              component="label"
-                              size="small"
-                              sx={{ textTransform: "none" }}
-                            >
-                              {imagePreview ? "Change Image" : "Upload Image"}
-                              <input
-                                type="file"
-                                hidden
-                                accept="image/*"
-                                onChange={(e) => {
-                                  if (
-                                    e.target.files &&
-                                    e.target.files[0]
-                                  ) {
-                                    const file = e.target.files[0];
-                                    const reader = new FileReader();
-                                    reader.onloadend = () => {
-                                      const resultUrl =
-                                        reader.result as string;
-                                      setImagePreview(resultUrl);
-                                      setFormData((prev) => ({
-                                        ...prev,
-                                        image: resultUrl,
-                                      }));
-                                    };
-                                    reader.readAsDataURL(file);
-                                  }
-                                }}
-                              />
-                            </Button>
-                          </TableCell>
-                          <TableCell>
-                            <Switch
-                              checked={formData.status}
-                              onChange={(e, checked) =>
-                                handleStatusChange(e, checked)
-                              }
-                              name="status"
-                            />
-                          </TableCell>
-                        </TableRow>
-                      </TableBody>
-                    </Table>
-                  </Box>
-                </CardContent>
-                <Box className="modal-footer-pro">
-                  <Button
-                    variant="outlined"
-                    onClick={onClose}
-                    className="cancel-btn"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    variant="contained"
-                    endIcon={<CheckCircleIcon />}
-                    className="save-btn"
-                    onClick={handleSave}
-                  >
-                    {isEditMode ? "Update" : "Save"}
-                  </Button>
-                </Box>
-              </Card>
-            </CardContent>
-          </Card>
-        </Box>
-      </Fade>
-    </Modal>
-  );
-};
 
-const DeleteConfirmationModal: React.FC<{
-  open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-}> = ({ open, onClose, onConfirm }) => (
-  <Modal
-    open={open}
-    onClose={onClose}
-    closeAfterTransition
-    slots={{ backdrop: Backdrop }}
-    slotProps={{ backdrop: { timeout: 500 } }}
-  >
-    <Fade in={open}>
-      <Box className="modal-container-del-pro">
-        <Card className="modal-card-del-pro">
-          <Box className="modal-header-del-pro">
-            <Typography variant="h6" className="modal-title-del-pro">
-              Confirm Deletion
-            </Typography>
-            <IconButton onClick={onClose} size="small">
-              <CloseIcon />
-            </IconButton>
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                variant="outlined"
+                                startIcon={
+                                  isEditMode ? <VisibilityIcon /> : <AddIcon />
+                                }
+                                onClick={() =>
+                                  onOpenProducts(
+                                    true,
+                                    formData.products,
+                                    handleProductsSave
+                                  )
+                                }
+                                sx={{ textTransform: "none" }}
+                                color={
+                                  errors.suppliedEquipments ? "error" : "primary"
+                                }
+                              >
+                                {isEditMode ? "View" : "Add"}
+                              </Button>
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                variant="outlined"
+                                startIcon={
+                                  isEditMode ? <VisibilityIcon /> : <AddIcon />
+                                }
+                                onClick={onOpenVerification}
+                                sx={{ textTransform: "none" }}
+                              >
+                                {isEditMode ? "View" : "Add"}
+                              </Button>
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="vendorSource"
+                                value={formData.vendorSource}
+                                onChange={handleChange}
+                                error={!!errors.vendorSource}
+                                helperText={errors.vendorSource}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <TextField
+                                size="small"
+                                name="latestPriceUpdate"
+                                value={formData.latestPriceUpdate}
+                                onChange={handleChange}
+                                error={!!errors.latestPriceUpdate}
+                                helperText={errors.latestPriceUpdate}
+                              />
+                            </TableCell>
+
+                            <TableCell>
+                              <FormControl size="small" fullWidth>
+                                <Select
+                                  value={
+                                    formData.warrantySupport ? "yes" : "no"
+                                  }
+                                  onChange={handleSelectChange}
+                                  name="warrantySupport"
+                                >
+                                  <MenuItem value="yes">Yes</MenuItem>
+                                  <MenuItem value="no">No</MenuItem>
+                                </Select>
+                              </FormControl>
+                            </TableCell>
+                            <TableCell>
+                              {imagePreview && (
+                                <img
+                                  src={imagePreview}
+                                  alt="Preview"
+                                  className="modal-image-preview"
+                                />
+                              )}
+                              <Button
+                                variant="outlined"
+                                component="label"
+                                size="small"
+                                sx={{ textTransform: "none" }}
+                                color={errors.image ? "error" : "primary"}
+                              >
+                                {imagePreview ? "Change Image" : "Upload Image"}
+                                <input
+                                  type="file"
+                                  hidden
+                                  accept="image/*"
+                                  onChange={(e) => {
+                                    if (
+                                      e.target.files &&
+                                      e.target.files[0]
+                                    ) {
+                                      const file = e.target.files[0];
+                                      const reader = new FileReader();
+                                      reader.onloadend = () => {
+                                        const resultUrl =
+                                          reader.result as string;
+                                        setImagePreview(resultUrl);
+                                        setFormData((prev) => ({
+                                          ...prev,
+                                          image: resultUrl,
+                                        }));
+
+                                        if (errors.image) {
+                                          setErrors((prevErrors) => {
+                                            const newErrors = { ...prevErrors };
+                                            delete newErrors.image;
+                                            return newErrors;
+                                          });
+                                        }
+                                      };
+                                      reader.readAsDataURL(file);
+                                    }
+                                  }}
+                                />
+                              </Button>
+                              {errors.image && (
+                                <Typography
+                                  variant="caption"
+                                  color="error"
+                                  sx={{ display: "block", maxWidth: "100px" }}
+                                >
+                                  {errors.image}
+                                </Typography>
+                              )}
+                            </TableCell>
+                            <TableCell>
+                              <Switch
+                                checked={formData.status}
+                                onChange={(e, checked) =>
+                                  handleStatusChange(e, checked)
+                                }
+                                name="status"
+                              />
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </Box>
+                  </CardContent>
+                  <Box className="modal-footer-pro">
+                    <Button
+                      variant="outlined"
+                      onClick={onClose}
+                      className="cancel-btn"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      variant="contained"
+                      className="save-btn"
+                      onClick={handleSave}
+                    >
+                      {isEditMode ? "Update" : "Save"}
+                    </Button>
+                  </Box>
+                </Card>
+              </CardContent>
+            </Card>
           </Box>
-          <CardContent>
-            <Typography>
-              Are you sure you want to delete this vendor?
-            </Typography>
-          </CardContent>
-          <Box className="modal-footer-del-pro">
-            <Button variant="outlined" onClick={onClose} className="cancel-btn">
-              Cancel
-            </Button>
-            <Button
-              variant="contained"
-              color="error"
-              className="save-btn"
-              onClick={onConfirm}
-            >
-              Delete
-            </Button>
-          </Box>
-        </Card>
-      </Box>
-    </Fade>
-  </Modal>
-);
+        </Fade>
+      </Modal>
+    );
+  };
+
+
 
 const VerificationModal: React.FC<{
   open: boolean;
@@ -628,7 +744,6 @@ const VerificationModal: React.FC<{
                   onClick={onClose}
                   className="save-btn"
                   disabled={isSaveDisabled}
-                  endIcon={<CheckCircleIcon />}
                 >
                   Save
                 </Button>
@@ -645,35 +760,38 @@ const ViewProductsModal: React.FC<{
   open: boolean;
   onClose: () => void;
   isEditMode: boolean;
-}> = ({ open, onClose, isEditMode }) => {
-  interface ProductData {
-    sNo: number;
-    item: string;
-    basePrice: string;
-    finalPrice: string;
-  }
-
-  const initialData: ProductData[] = [
-    { sNo: 1, item: "Dumbbells", basePrice: "2500", finalPrice: "2200" },
-    { sNo: 2, item: "Treadmill", basePrice: "50000", finalPrice: "45000" },
-  ];
-
-  const [products, setProducts] = useState<ProductData[]>(initialData);
+  products: ProductData[];
+  onSave: (updatedProducts: ProductData[]) => void;
+}> = ({ open, onClose, isEditMode, products: initialProducts, onSave }) => {
+  const [products, setProducts] = useState<ProductData[]>([]);
 
   useEffect(() => {
     if (open) {
-      setProducts(initialData);
+      setProducts(
+        initialProducts ? initialProducts.map((p) => ({ ...p })) : []
+      );
     }
-  }, [open]);
+  }, [open, initialProducts]);
 
   const handleProductChange = (
     index: number,
     field: keyof Omit<ProductData, "sNo">,
-    value: string
+    value: string | boolean
   ) => {
     const updatedProducts = [...products];
     updatedProducts[index] = { ...updatedProducts[index], [field]: value };
     setProducts(updatedProducts);
+  };
+
+  const handleImageUpload = (index: number, file: File) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const resultUrl = reader.result as string;
+      const updatedProducts = [...products];
+      updatedProducts[index] = { ...updatedProducts[index], image: resultUrl };
+      setProducts(updatedProducts);
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleAddRow = () => {
@@ -684,12 +802,21 @@ const ViewProductsModal: React.FC<{
         item: "",
         basePrice: "",
         finalPrice: "",
+        image: null,
+        warrantySupport: true,
+        warrantyPeriod: "",
       },
     ]);
   };
 
+  const handleDeleteRow = (indexToDelete: number) => {
+    setProducts((prevProducts) =>
+      prevProducts.filter((_, index) => index !== indexToDelete)
+    );
+  };
+
   const handleSave = () => {
-    console.log("Saving products:", products);
+    onSave(products);
     onClose();
   };
 
@@ -706,7 +833,7 @@ const ViewProductsModal: React.FC<{
           <Card className="product-modal-card">
             <Box className="product-modal-header-container">
               <Typography variant="h6">
-                {isEditMode ? "Manage Equipment" : "View Equipment"}
+                {isEditMode ? "Manage Products" : " Products"}
               </Typography>
               <IconButton
                 onClick={onClose}
@@ -726,6 +853,9 @@ const ViewProductsModal: React.FC<{
                       <TableCell>Base Price</TableCell>
                       <TableCell>Final Price</TableCell>
                       <TableCell>Image</TableCell>
+                      <TableCell>Warranty Support</TableCell>
+                      <TableCell>Warranty Period</TableCell>
+                      {isEditMode && <TableCell>Actions</TableCell>}
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -779,6 +909,18 @@ const ViewProductsModal: React.FC<{
                           />
                         </TableCell>
                         <TableCell>
+                          {product.image && (
+                            <img
+                              src={product.image}
+                              alt="Product"
+                              style={{
+                                width: "50px",
+                                height: "50px",
+                                objectFit: "cover",
+                                marginRight: "8px",
+                              }}
+                            />
+                          )}
                           <Button
                             variant="outlined"
                             component="label"
@@ -787,9 +929,66 @@ const ViewProductsModal: React.FC<{
                             disabled={!isEditMode}
                           >
                             Upload
-                            <input type="file" hidden />
+                            <input
+                              type="file"
+                              hidden
+                              accept="image/*"
+                              onChange={(e) => {
+                                if (e.target.files && e.target.files[0]) {
+                                  handleImageUpload(index, e.target.files[0]);
+                                }
+                              }}
+                            />
                           </Button>
                         </TableCell>
+                        <TableCell>
+                          <FormControl
+                            size="small"
+                            fullWidth
+                            disabled={!isEditMode}
+                          >
+                            <Select
+                              value={product.warrantySupport ? "yes" : "no"}
+                              onChange={(e) =>
+                                handleProductChange(
+                                  index,
+                                  "warrantySupport",
+                                  e.target.value === "yes"
+                                )
+                              }
+                              displayEmpty
+                            >
+                              <MenuItem value="yes">Yes</MenuItem>
+                              <MenuItem value="no">No</MenuItem>
+                            </Select>
+                          </FormControl>
+                        </TableCell>
+                        <TableCell>
+                          <TextField
+                            value={product.warrantyPeriod}
+                            onChange={(e) =>
+                              handleProductChange(
+                                index,
+                                "warrantyPeriod",
+                                e.target.value
+                              )
+                            }
+                            size="small"
+                            InputProps={{
+                              readOnly: !isEditMode,
+                            }}
+                          />
+                        </TableCell>
+                        {isEditMode && (
+                          <TableCell>
+                            <IconButton
+                              onClick={() => handleDeleteRow(index)}
+                              size="small"
+                            >
+                              <Delete />
+                            </IconButton>
+                          </TableCell>
+                        )}
                       </TableRow>
                     ))}
                   </TableBody>
@@ -829,8 +1028,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVendor, setEditingVendor] =
     useState<EquipmentVendorData | null>(null);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [vendorIdToDelete, setVendorIdToDelete] = useState<number | null>(null);
+
   const [isVerificationModalOpen, setIsVerificationModalOpen] = useState(false);
   const [isVerificationEditable, setIsVerificationEditable] = useState(false);
   const [isViewProductsModalOpen, setIsViewProductsModalOpen] = useState(false);
@@ -842,9 +1040,15 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
   const [alertSeverity, setAlertSeverity] = useState<
     "error" | "warning" | "info" | "success"
   >("success");
+
+  const [productsForModal, setProductsForModal] = useState<ProductData[]>([]);
+  const [productSaveHandler, setProductSaveHandler] = useState<
+    (products: ProductData[]) => void
+  >(() => () => { });
+
   const [equipmentVendors, setEquipmentVendors] = useState<
     EquipmentVendorData[]
-  >([]);
+  >(MOCK_VENDOR_DATA);
 
   const showAlert = (
     message: string,
@@ -857,6 +1061,22 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
 
   const fetchVendorItems = useCallback(() => {
     if (branchId === null) return;
+
+    const filteredVendors = MOCK_VENDOR_DATA.filter(
+      (vendor) =>
+        vendor.vendorName
+          .toLowerCase()
+          .includes(debouncedSearchQuery.toLowerCase()) ||
+        vendor.contactPerson
+          .toLowerCase()
+          .includes(debouncedSearchQuery.toLowerCase()) ||
+        vendor.mailId
+          .toLowerCase()
+          .includes(debouncedSearchQuery.toLowerCase())
+    );
+    setEquipmentVendors(filteredVendors);
+
+    /*
     const params = new URLSearchParams();
     params.append("branchId", branchId.toString());
     params.append("search", debouncedSearchQuery);
@@ -885,6 +1105,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
         setEquipmentVendors([]);
         showAlert("Error occurred while fetching vendor items.", "error");
       });
+    */
   }, [branchId, debouncedSearchQuery]);
 
   useEffect(() => {
@@ -896,8 +1117,14 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
     setIsModalOpen(true);
   };
 
-  const handleOpenProductsModal = (isEditable: boolean) => {
+  const handleOpenProductsModal = (
+    isEditable: boolean,
+    products: ProductData[],
+    onSave: (newProducts: ProductData[]) => void = () => { }
+  ) => {
     setIsProductModalInEditMode(isEditable);
+    setProductsForModal(products);
+    setProductSaveHandler(() => onSave);
     setIsViewProductsModalOpen(true);
   };
 
@@ -913,6 +1140,12 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
 
   const handleCreateVendorItem = (vendorData: EquipmentVendorData) => {
     const payload = { ...vendorData, branchId };
+
+    const newVendor = { ...payload, id: Date.now() };
+    MOCK_VENDOR_DATA.push(newVendor);
+    showAlert("Vendor created successfully ", "success");
+
+    /*
     // Replace with actual API endpoint for operational vendors
     apiPost(`${API.CREATE_VENDOR_ITEM_API}`, payload)
       .then((res) => {
@@ -931,10 +1164,19 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
           "error"
         );
       });
+    */
   };
 
   const handleUpdateVendorItem = (vendorData: EquipmentVendorData) => {
-    const { id, ...updatedData } = vendorData;
+    const { id } = vendorData;
+
+    const index = MOCK_VENDOR_DATA.findIndex((v) => v.id === id);
+    if (index !== -1) {
+      MOCK_VENDOR_DATA[index] = { ...vendorData };
+    }
+    showAlert("Vendor updated successfully ", "success");
+
+    /*
     // Replace with actual API endpoint for operational vendors
     apiPut(`${API.UPDATE_VENDOR_ITEM_API}/${id}`, updatedData)
       .then((res) => {
@@ -953,6 +1195,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
           "error"
         );
       });
+    */
   };
 
   const handleSaveVendor = (vendorToSave: EquipmentVendorData) => {
@@ -962,38 +1205,50 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
       handleCreateVendorItem(vendorToSave);
     }
     handleCloseModal();
+    fetchVendorItems();
   };
 
-  const handleDeleteVendor = (id: number) => {
-    setVendorIdToDelete(id);
-    setDeleteModalOpen(true);
-  };
+  // const handleDeleteVendor = (id: number) => { // Removed as requested
+  //   setVendorIdToDelete(id);
+  //   setDeleteModalOpen(true);
+  // };
 
-  const confirmDelete = () => {
-    if (vendorIdToDelete !== null) {
-      // Replace with actual API endpoint for operational vendors
-      apiDelete(`${API.DELETE_VENDOR_ITEM_API}/${vendorIdToDelete}`)
-        .then((res) => {
-          if (res?.status?.code === 1000) {
-            fetchVendorItems();
-            showAlert("Vendor deleted successfully.", "success");
-          } else {
-            showAlert(
-              res?.status?.message || "Failed to delete vendor item.",
-              "error"
-            );
-          }
-        })
-        .catch(() => {
-          showAlert(
-            "Error occurred while deleting vendor item. Please try again later.",
-            "error"
-          );
-        });
-      setDeleteModalOpen(false);
-      setVendorIdToDelete(null);
-    }
-  };
+  // const confirmDelete = () => { // Removed as requested
+  //   if (vendorIdToDelete !== null) {
+  //     const index = MOCK_VENDOR_DATA.findIndex(
+  //       (v) => v.id === vendorIdToDelete
+  //     );
+  //     if (index !== -1) {
+  //       MOCK_VENDOR_DATA.splice(index, 1);
+  //     }
+  //     showAlert("Vendor deleted successfully ", "success");
+
+  //     /*
+  //     // Replace with actual API endpoint for operational vendors
+  //     apiDelete(`${API.DELETE_VENDOR_ITEM_API}/${vendorIdToDelete}`)
+  //       .then((res) => {
+  //         if (res?.status?.code === 1000) {
+  //           fetchVendorItems();
+  //           showAlert("Vendor deleted successfully.", "success");
+  //         } else {
+  //           showAlert(
+  //             res?.status?.message || "Failed to delete vendor item.",
+  //             "error"
+  //           );
+  //         }
+  //       })
+  //       .catch(() => {
+  //         showAlert(
+  //           "Error occurred while deleting vendor item. Please try again later.",
+  //           "error"
+  //         );
+  //       });
+  //     */
+  //     setDeleteModalOpen(false);
+  //     setVendorIdToDelete(null);
+  //     fetchVendorItems();
+  //   }
+  // };
 
   return (
     <>
@@ -1047,11 +1302,10 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
                   <TableCell>Contact Info</TableCell>
                   <TableCell>Mail ID</TableCell>
                   <TableCell>Address</TableCell>
-                  <TableCell>View Equipment</TableCell>
-                  <TableCell>Vendor Source</TableCell>
+                  <TableCell> Products</TableCell>
                   <TableCell>Verification</TableCell>
-                  <TableCell>Supplied Equipment</TableCell>
-                  <TableCell>Warranty Support</TableCell>
+                  <TableCell>Vendor Source</TableCell>
+
                   <TableCell>Status</TableCell>
                   <TableCell>Latest Price Update</TableCell>
                   <TableCell>Image</TableCell>
@@ -1082,14 +1336,18 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
                         underline="hover"
                         onClick={(e) => {
                           e.preventDefault();
-                          handleOpenProductsModal(false);
+                          handleOpenProductsModal(
+                            false,
+                            vendor.products,
+                            () => { }
+                          );
                         }}
                         className="view-link"
                       >
-                        <VisibilityIcon fontSize="small" /> View
+                        <VisibilityIcon fontSize="small" />
+
                       </Link>
                     </TableCell>
-                    <TableCell>{vendor.vendorSource}</TableCell>
                     <TableCell>
                       <Link
                         href="#"
@@ -1100,19 +1358,12 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
                         }}
                         className="view-link"
                       >
-                        <VisibilityIcon fontSize="small" /> View
+                        <VisibilityIcon fontSize="small" />
+
                       </Link>
                     </TableCell>
-                    <TableCell>
-                      {vendor.suppliedEquipments.map((item, i) => (
-                        <Typography key={i} variant="body2">
-                          {`${i + 1}. ${item}`}
-                        </Typography>
-                      ))}
-                    </TableCell>
-                    <TableCell>
-                      {vendor.warrantySupport ? "Yes" : "No"}
-                    </TableCell>
+                    <TableCell>{vendor.vendorSource}</TableCell>
+
                     <TableCell>
                       <Switch checked={vendor.status} disabled />
                     </TableCell>
@@ -1130,12 +1381,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
                       </IconButton>
                     </TableCell>
                     <TableCell>
-                      <IconButton
-                        size="small"
-                        onClick={() => handleDeleteVendor(vendor.id)}
-                      >
-                        <Delete />
-                      </IconButton>
+
                       <IconButton
                         size="small"
                         onClick={() => handleOpenModal(vendor)}
@@ -1165,14 +1411,12 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
         onClose={handleCloseModal}
         onSave={handleSaveVendor}
         vendorToEdit={editingVendor}
-        onOpenProducts={() => handleOpenProductsModal(true)}
+        onOpenProducts={(isEditable, products, onSave) =>
+          handleOpenProductsModal(isEditable, products, onSave)
+        }
         onOpenVerification={() => handleOpenVerificationModal(true)}
       />
-      <DeleteConfirmationModal
-        open={deleteModalOpen}
-        onClose={() => setDeleteModalOpen(false)}
-        onConfirm={confirmDelete}
-      />
+
       <VerificationModal
         open={isVerificationModalOpen}
         onClose={() => setIsVerificationModalOpen(false)}
@@ -1182,6 +1426,8 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
         open={isViewProductsModalOpen}
         onClose={() => setIsViewProductsModalOpen(false)}
         isEditMode={isProductModalInEditMode}
+        products={productsForModal}
+        onSave={productSaveHandler}
       />
     </>
   );
