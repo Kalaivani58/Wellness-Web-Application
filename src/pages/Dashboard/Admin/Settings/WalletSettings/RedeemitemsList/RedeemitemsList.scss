@@ -1,0 +1,343 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.redeem_item-list-wrapper {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+
+  .MuiCardContent-root {
+    padding: 1.5rem;
+    @include flexBox($direction: column);
+    gap: 1.5rem;
+  }
+
+  .redeem_item-header {
+    margin-top: 0.5rem;
+
+    .MuiTypography-root {
+      font-weight: 600;
+      color: #111827;
+      font-size: 1.125rem;
+    }
+  }
+
+  .redeem_item-table-container {
+    border-radius: 0.75rem;
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    font-family: inherit;
+    background-color: #fff;
+    border: 0.0625rem solid #747474;
+
+    // Changes for scrollbar
+    max-height: 15rem;
+    overflow-y: auto;
+
+      &::-webkit-scrollbar {
+        height: 0.5rem;
+        width: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
+    .MuiTable-root {
+      border-collapse: collapse;
+    }
+
+    .MuiTableCell-root {
+
+      border: 0;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.75rem;
+    }
+
+    .redeem_item-table-header {
+      background-color: rgb(46, 171, 131);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      .MuiTableCell-root {
+        color: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    }
+
+    .redeem_item-table-row {
+      &:nth-of-type(odd) {
+        background-color: #fff;
+      }
+
+      &:nth-of-type(even) {
+        background-color: #fff;
+      }
+
+
+      &:last-child {
+        .MuiTableCell-root {
+          border-bottom: 0;
+        }
+      }
+
+      .redeem_item-validity-cell {
+        .redeem_item-cell-content {
+          border: 1px solid #c0c0c0;
+          border-radius: 4px;
+          padding: 0.25rem 0.5rem;
+          background-color: #fff;
+          display: inline-block;
+        }
+      }
+    }
+  }
+
+  .redeem_item-cell-content {
+    @include flexBox($align-items: center, $justify-content: center);
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .redeem_item-delete-button {
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  .redeem_item-add-button-container {
+    @include flexBox($justify-content: flex-end);
+
+    .redeem_item-add-button {
+      background-color: rgb(46, 171, 131);
+      color: #ffffff;
+      border: none;
+      box-shadow: none;
+      text-transform: none;
+      font-weight: 600;
+
+      &:hover {
+        background-color: rgb(46, 171, 131);
+      }
+    }
+  }
+}
+
+.redeem_item-switch-root {
+  width: 2.625rem;
+  height: 1.625rem;
+  padding: 0;
+  display: flex;
+
+  .redeem_item-switch-base {
+    padding: 0.1rem;
+
+    &.Mui-checked {
+      transform: translateX(1rem);
+
+      &+.redeem_item-switch-track {
+        background-color: #00b074;
+        opacity: 1;
+      }
+    }
+  }
+
+  .redeem_item-switch-thumb {
+    background-color: rgb(249, 245, 245);
+    box-shadow: none;
+    margin-top: 0.12rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .redeem_item-switch-track {
+    background-color: #d1d5db;
+    opacity: 1;
+    border-radius: 1rem;
+  }
+}
+
+.redeem_item-delete-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28rem;
+  max-width: 90%;
+  outline: none;
+
+  .redeem_item-delete-modal-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
+    padding: 1rem 1.5rem 1.5rem 1.5rem;
+
+    .redeem_item-delete-modal-header {
+      @include flexBox($justify-content: space-between, $align-items: center);
+      margin-bottom: 1rem;
+
+      .redeem_item-delete-modal-title {
+        font-weight: 600;
+        font-size: 1.25rem;
+      }
+    }
+
+    .MuiCardContent-root {
+      padding: 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    .redeem_item-delete-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+.redeem_item-add-popup-modal {
+  @include flexBox($justify-content: center, $align-items: center);
+}
+
+.redeem_item-add-popup-card {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  max-width: 100rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  @include flexBox($direction: column);
+  gap: 1rem;
+
+  .redeem_item-add-popup-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+
+    .redeem_item-add-popup-title {
+      font-weight: 600;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+  }
+
+  .redeem_item-add-popup-inner-card {
+    background-color: rgb(232, 244, 240);
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
+    border-radius: 1rem;
+    padding: 2rem;
+  }
+
+  .MuiTableContainer-root {
+    border-radius: 0.7rem;
+    overflow-x: auto;
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
+  }
+
+  .redeem_item-add-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    .MuiTableCell-root {
+      padding: 0.75rem;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .redeem_item-add-validity-cell {
+      white-space: normal;
+    }
+
+    .MuiTableHead-root .MuiTableCell-root {
+      font-weight: 600;
+
+      &:nth-child(odd) {
+        background-color: #f3f4f7;
+      }
+
+      &:nth-child(even) {
+        background-color: #fff;
+      }
+    }
+
+    .MuiTableBody-root .MuiTableCell-root {
+      &:nth-child(odd) {
+        background-color: #f3f4f7;
+      }
+
+      &:nth-child(even) {
+        background-color: #fff;
+      }
+    }
+
+    .redeem_item-datepicker-container {
+      @include flexBox($align-items: center, $justify-content: center);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      .redeem_item-datepicker-start,
+      .redeem_item-datepicker-end {
+        width: 150px;
+      }
+
+      .redeem_item-datepicker-separator {
+        margin: 0 0.25rem;
+      }
+    }
+
+    .redeem_item-add-select,
+    .redeem_item-add-textfield {
+      .MuiOutlinedInput-root {
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        height: 2.5rem;
+        background-color: #fff;
+
+        .MuiOutlinedInput-notchedOutline {
+          border-color: #e0e0e0;
+        }
+      }
+    }
+  }
+
+  .redeem_item-add-popup-footer {
+    @include flexBox($justify-content: flex-end, $align-items: center);
+    margin-top: 2rem;
+    gap: 1rem;
+
+    .redeem_item-cancel-button {
+      border-color: #ccc;
+      border-radius: 0.5rem;
+      color: #555;
+
+      &:hover {
+        background-color: #f7f7f7;
+        border-color: #bbb;
+      }
+    }
+
+    .redeem_item-save-button {
+      border-radius: 0.5rem;
+      background-color: rgb(46, 171, 131);
+
+      &:hover {
+        background-color: rgb(46, 173, 133);
+      }
+    }
+  }
+}

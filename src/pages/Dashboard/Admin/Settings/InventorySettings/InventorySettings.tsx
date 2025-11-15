@@ -22,7 +22,7 @@ export interface InventorySettingsData {
   vendor?: any;
   verification?: any;
   notifications?: any;
-  specificationTypes?: SpecType[]; 
+  specificationTypes?: SpecType[];
   mapCategories?: any;
   trigger?: any;
   mappings?: { category: string; spec: string }[];
@@ -38,7 +38,7 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [alertSeverity, setAlertSeverity] = useState<
     'error' | 'warning' | 'info' | 'success'
-  >('error');
+  >('success');
 
   const showAlert = (
     message: string,
@@ -49,96 +49,122 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
     setIsAlertVisible(true);
   };
 
-  const fetchInventorySettings = useCallback(() => {
-    if (!branchId) return;
-
+  const fetchSettings = useCallback(() => {
     setLoading(true);
-
-    apiGet(`${API.GET_INVENTORY_SETTINGS_API}/${branchId}`)
-      .then(response => {
-        if (response.success) {
+    apiGet(`${API.GET_INVENTORY_SETTINGS_API}?branchId=${branchId}`)
+      .then((response) => {
+        if (response?.status?.code === 1000) {
           setSettingsData(response.data);
-        } else {
+        } else if (response?.status?.code === 4002) {
           setSettingsData(null);
+        } else {
+          showAlert(response.status.message, 'error');
         }
-      })
-      .catch((error: any) => {
-        console.error('Error fetching settings:', error);
-        setSettingsData(null);
-        showAlert(
-          error.message || 'Error fetching inventory settings.',
-          'error'
-        );
-      })
-      .finally(() => {
         setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+        showAlert('Error fetching settings.', 'error');
       });
   }, [branchId]);
 
   useEffect(() => {
-    if (branchId) {
-      fetchInventorySettings();
-    }
-  }, [branchId, fetchInventorySettings]);
+    fetchSettings();
+  }, [fetchSettings]);
 
-  const handleSaveSettings = (
-    updatedData: Partial<InventorySettingsData>
-  ) => {
-    if (!branchId) {
-      showAlert('Cannot save settings, Branch ID is missing.', 'error');
-      return;
-    }
+  const handleSaveSettings = (data: Partial<InventorySettingsData>) => {
+    const apiCall = settingsData?.id ? apiPut : apiPost;
+    const url = settingsData?.id
+      ? API.updateInventorySettingsApi(settingsData.id)
+      : API.CREATE_INVENTORY_SETTINGS_API;
 
-    setLoading(true);
-
-    const dataToSave = {
+    const payload = {
       ...(settingsData || {}),
-      ...updatedData,
+      ...data,
+      branchId: branchId,
     };
 
-    let savePromise;
-
-    if (settingsData && settingsData.id) {
-      savePromise = apiPut(
-        API.updateInventorySettingsApi(branchId),
-        dataToSave
-      );
-    } else {
-      savePromise = apiPost(API.CREATE_INVENTORY_SETTINGS_API, {
-        ...dataToSave,
-        branchId: branchId,
-      });
-    }
-
-    savePromise
-      .then(response => {
-        const isSuccess = response && (response.success !== false);
-        
-        if (isSuccess) {
-          showAlert('Settings saved successfully!', 'success');
-          fetchInventorySettings();
+    apiCall(url, payload)
+      .then((response) => {
+        if (response?.status?.code === 1000) {
+          showAlert('Settings saved successfully.', 'success');
+          fetchSettings();
         } else {
-          showAlert(response?.message || 'Failed to save settings.', 'error');
-          setLoading(false);
+          showAlert(response.status.message, 'error');
         }
       })
-      .catch((error: any) => {
-        console.error('Error saving settings:', error);
-        showAlert(error.message || 'An error occurred while saving.', 'error');
-        setLoading(false);
+      .catch(() => {
+        showAlert('Error saving settings.', 'error');
       });
   };
 
-  const handleSpecTypesChange = (newSpecTypes: SpecType[]) => {
-    setSettingsData(prevData => ({
-      ...(prevData || {}),
-      specificationTypes: newSpecTypes,
+  const handleSpecTypesChange = (specTypes: SpecType[]) => {
+    setSettingsData((prev) => ({
+      ...(prev || {}),
+      specificationTypes: specTypes,
     }));
   };
 
-  if (loading && !settingsData) {
+
+  const createProductMaster = (productData: any, callback?: () => void) => {
+    const payload = {
+      ...productData,
+      branchId: branchId, 
+    };
+    apiPost(API.CREATE_PRODUCT_MASTER_API, payload)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Product master created successfully", "success");
+          if (callback) callback(); 
+          fetchSettings(); 
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create product.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while creating product.", "error");
+      });
+  };
+
+  const updateProductMaster = (productData: any, callback?: () => void) => {
+    if (!productData.id) {
+      showAlert("Product ID is missing, cannot update.", "error");
+      return;
+    }
+    const { id, ...payload } = productData;
+
+    apiPut(API.updateProductMasterApi(id), payload)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Product master updated successfully", "success");
+          if (callback) callback();
+          fetchSettings(); 
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to update product.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while updating product.", "error");
+      });
+  };
+
+
+  if (loading) {
     return (
-      <Box className="inventory-settings-loading-container">
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100vh',
+        }}
+      >
         <CircularProgress />
       </Box>
     );
@@ -153,12 +179,7 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
         onClose={() => setIsAlertVisible(false)}
       />
       <Box className="inventory-settings-container">
-        {loading && (
-          <Box className="inventory-settings-overlay">
-            <CircularProgress />
-          </Box>
-        )}
-        <Grid container spacing={4} className="inventory-settings-grid">
+        <Grid container spacing={3}>
           <Grid item xs={12} lg={6}>
             <GeneralSettings
               settings={settingsData?.general}
@@ -189,7 +210,7 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
 
           <Grid item xs={12} lg={6}>
             <SpecificationTypesCard
-              settings={settingsData?.specificationTypes} 
+              settings={settingsData?.specificationTypes}
               onSave={handleSaveSettings}
               setSpecificationTypesParent={handleSpecTypesChange}
             />
@@ -198,14 +219,17 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
           <Grid item xs={12} lg={6}>
             <MapCategoriesCard
               settings={settingsData?.mapCategories}
-              specificationTypes={settingsData?.specificationTypes} 
+              specificationTypes={settingsData?.specificationTypes}
               onSave={handleSaveSettings}
+              branchId={branchId} 
+              createProductMaster={createProductMaster} 
+              updateProductMaster={updateProductMaster}
             />
           </Grid>
 
           <Grid item xs={12}>
             <TriggerSettings
-              settings={settingsData?.priceUpdateTrigger} 
+              settings={settingsData?.priceUpdateTrigger}
               onSave={handleSaveSettings}
             />
           </Grid>

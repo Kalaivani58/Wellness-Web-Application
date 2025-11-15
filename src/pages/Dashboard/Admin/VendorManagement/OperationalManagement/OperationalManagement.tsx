@@ -26,7 +26,7 @@ import {
 import searchGif from "../../../../../assets/media/gif/search.gif";
 import {
   Edit,
-  Delete, // This Delete is for ViewProductsModal, not vendor delete
+  Delete, 
   Call as CallIcon,
   Visibility as VisibilityIcon,
 } from "@mui/icons-material";
@@ -35,13 +35,14 @@ import CloseIcon from "@mui/icons-material/Close";
 
 import CustomAlert from "../../../../../components/Alert/CustomAlert";
 import "./OperationalManagement.scss";
-// import {
-//   apiGet,
-//   apiPost,
-//   apiPut,
-//   apiDelete,
-// } from "../../../../../services/ApiServices";
-// import * as API from "../../../../../constants/api";
+
+import {
+  apiGet,
+  apiPost,
+  apiPut,
+  apiDelete,
+} from "../../../../../services/ApiServices";
+import * as API from "../../../../../constants/api";
 import { useDebounce } from "use-debounce";
 
 const mockGymImages = [
@@ -49,7 +50,7 @@ const mockGymImages = [
   "https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=869&auto.format&fit=crop",
   "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=870&auto.format&fit=crop",
   "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=775&auto.format&fit=crop",
-  "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=870&auto.format&fit=crop",
+  "https://images.unsplash.com/photo-1517836357463-d2Sdfeac3438?q=80&w=870&auto.format&fit=crop",
 ];
 
 interface ProductData {
@@ -756,13 +757,26 @@ const VerificationModal: React.FC<{
   );
 };
 
+interface MasterProduct {
+  id: number;
+  name: string;
+}
+
 const ViewProductsModal: React.FC<{
   open: boolean;
   onClose: () => void;
   isEditMode: boolean;
   products: ProductData[];
   onSave: (updatedProducts: ProductData[]) => void;
-}> = ({ open, onClose, isEditMode, products: initialProducts, onSave }) => {
+  masterProducts: MasterProduct[]; 
+}> = ({
+  open,
+  onClose,
+  isEditMode,
+  products: initialProducts,
+  onSave,
+  masterProducts, 
+}) => {
   const [products, setProducts] = useState<ProductData[]>([]);
 
   useEffect(() => {
@@ -863,16 +877,40 @@ const ViewProductsModal: React.FC<{
                       <TableRow key={index}>
                         <TableCell>{product.sNo}</TableCell>
                         <TableCell>
-                          <TextField
-                            value={product.item}
-                            onChange={(e) =>
-                              handleProductChange(index, "item", e.target.value)
-                            }
-                            size="small"
-                            InputProps={{
-                              readOnly: !isEditMode,
-                            }}
-                          />
+                      
+                          {isEditMode ? (
+                            <FormControl fullWidth size="small">
+                              <Select
+                                value={product.item}
+                                onChange={(e) =>
+                                  handleProductChange(
+                                    index,
+                                    "item",
+                                    e.target.value as string
+                                  )
+                                }
+                                disabled={!isEditMode}
+                              >
+                                {masterProducts.map((masterItem) => (
+                                  <MenuItem
+                                    key={masterItem.id}
+                                    value={masterItem.name}
+                                  >
+                                    {masterItem.name}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          ) : (
+                            <TextField
+                              value={product.item}
+                              size="small"
+                              InputProps={{
+                                readOnly: true,
+                              }}
+                            />
+                          )}
+                      
                         </TableCell>
                         <TableCell>
                           <TextField
@@ -1050,6 +1088,17 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
     EquipmentVendorData[]
   >(MOCK_VENDOR_DATA);
 
+
+  const [masterProducts, setMasterProducts] = useState<MasterProduct[]>([
+    { id: 1, name: "Treadmills" },
+    { id: 2, name: "Dumbbells" },
+    { id: 3, name: "Ellipticals" },
+    { id: 4, name: "Stationary Bikes" },
+    { id: 5, name: "Weight Bench" },
+    { id: 6, name: "Rowing Machine" },
+  ]);
+ 
+
   const showAlert = (
     message: string,
     severity: "error" | "warning" | "info" | "success"
@@ -1208,6 +1257,146 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
     fetchVendorItems();
   };
 
+
+  const createVendor = (vendorData: Omit<EquipmentVendorData, "id">) => {
+    const payload = {
+      ...vendorData,
+      branchId,
+    };
+    apiPost(API.CREATE_VENDOR_API, payload)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Vendor created successfully", "success");
+          fetchVendorItems(); 
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to create vendor.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while creating vendor.", "error");
+      });
+  };
+
+  const updateVendor = (vendorData: EquipmentVendorData) => {
+    const { id, ...updatedData } = vendorData;
+    apiPut(API.updateVendorApi(id), updatedData)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Vendor updated successfully", "success");
+          fetchVendorItems(); 
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to update vendor.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while updating vendor.", "error");
+      });
+  };
+
+  const fetchVendorList = () => {
+    if (branchId === null) return;
+    const params = new URLSearchParams();
+    params.append("branchId", branchId.toString());
+    params.append("search", debouncedSearchQuery);
+
+    apiGet(`${API.GET_VENDOR_LIST_API}?${params.toString()}`)
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+          console.log("Fetched vendor list:", res.data);
+     
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to fetch vendor list.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while fetching vendor list.", "error");
+      });
+  };
+
+  const createVendorProduct = (vendorId: number, productData: ProductData) => {
+    apiPost(API.createVendorProductApi(vendorId), productData)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Product added to vendor successfully", "success");
+   
+        } else {
+          showAlert(res?.status?.message || "Failed to add product.", "error");
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while adding product.", "error");
+      });
+  };
+
+  const updateVendorProduct = (
+    productId: number,
+    productData: ProductData
+  ) => {
+    apiPut(API.updateVendorProductApi(productId), productData)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          showAlert("Product updated successfully", "success");
+      
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to update product.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while updating product.", "error");
+      });
+  };
+
+  const fetchVendorProducts = (vendorId: number) => {
+    apiGet(`${API.GET_VENDOR_PRODUCTS_API}?vendorId=${vendorId}`) 
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          console.log("Fetched vendor products:", res.data);
+        
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to fetch products.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while fetching products.", "error");
+      });
+  };
+
+  const fetchProductMaster = (entityId: number) => {
+    apiGet(API.getProductMasterApi(entityId))
+      .then((res) => {
+        if (res?.status?.code === 1000 && Array.isArray(res.data)) {
+          console.log("Fetched product master list:", res.data);
+    
+          setMasterProducts(res.data);
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to fetch product master.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while fetching product master.", "error");
+      });
+  };
+
+
+
   // const handleDeleteVendor = (id: number) => { // Removed as requested
   //   setVendorIdToDelete(id);
   //   setDeleteModalOpen(true);
@@ -1249,6 +1438,16 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
   //     fetchVendorItems();
   //   }
   // };
+
+
+  // --- API Call Commented Out to preserve mock data ---
+  // useEffect(() => {
+  //   // Fetch master products list on component mount
+  //   // Using a placeholder '1' for entityId.
+  //   // You should replace '1' with a dynamic value.
+  //   fetchProductMaster(1);
+  // }, []); // Empty dependency array means this runs once on mount
+  // ---
 
   return (
     <>
@@ -1428,6 +1627,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
         isEditMode={isProductModalInEditMode}
         products={productsForModal}
         onSave={productSaveHandler}
+        masterProducts={masterProducts} 
       />
     </>
   );

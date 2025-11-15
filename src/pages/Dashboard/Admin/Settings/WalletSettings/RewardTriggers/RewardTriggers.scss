@@ -24,9 +24,9 @@
 
   .reward-table-card {
     border-radius: 0.75rem;
-    box-shadow: none;
-    border: 1px solid #e5e7eb;
     overflow: hidden;
+   
+    border: 0.0313rem solid rgb(116, 116, 116);
 
     .reward-table-header {
       display: flex;
@@ -40,6 +40,11 @@
         text-align: center;
         font-weight: 600;
         font-size: 0.875rem;
+
+        // Added: Set small width for 3rd (Points) header
+        &:nth-child(3) {
+          flex: 0 0 8rem;
+        }
       }
     }
 
@@ -76,6 +81,11 @@
         color: #4b5563;
         font-size: 0.875rem;
         vertical-align: middle;
+
+        // Added: Set small width for 3rd (Points) column
+        &:nth-child(3) {
+          width: 8rem;
+        }
       }
 
       tbody {
@@ -125,7 +135,7 @@
       transform: translateX(1rem);
       color: #ffffff;
 
-      &+.custom-switch-track {
+      & + .custom-switch-track {
         background-color: #10b981;
         opacity: 1;
         border: none;
@@ -136,7 +146,7 @@
   .custom-switch-thumb {
     background-color: #ffffff;
     box-shadow: none;
-    margin-top: 0.10rem;
+    margin-top: 0.1rem;
     width: 1.2rem;
     height: 1.2rem;
   }

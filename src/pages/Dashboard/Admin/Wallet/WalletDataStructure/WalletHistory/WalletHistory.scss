@@ -1,21 +1,22 @@
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
-.wallet-history-card {
+.wallet_history_card {
   border-radius: 0.6rem;
   padding: 1rem;
-  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+  border: 0.0625rem solid #747474;
   margin-top: 2rem;
   @include flexBox($direction: column);
   gap: 0.75rem;
-  border: 0.0313rem solid rgb(116, 116, 116);
+
   background-color: #ffffff;
 
-  .wallet-history-header {
+  .wallet_history_header {
     @include flexBox($justify-content: space-between, $align-items: center);
     margin-bottom: 0.75rem;
 
-    .wallet-search-field {
+    .wallet_history_search_field {
       .MuiOutlinedInput-root {
         border-radius: 0.5rem;
         font-size: 0.9rem;
@@ -27,35 +28,14 @@
       }
     }
 
-    .search-icon-wallet {
+    .wallet_history_search_icon {
       width: 1.5rem;
       height: 1.5rem;
       object-fit: contain;
     }
-
-    .wallet-filter-controls {
-      @include flexBox($align-items: center);
-      gap: 0.75rem;
-
-      .wallet-date-picker-input {
-        .MuiOutlinedInput-notchedOutline {
-          border-color: #e0e0e0;
-        }
-      }
-
-      .wallet-filter-dropdown {
-        min-width: 9.375rem;
-
-        .MuiSelect-select {
-          border-radius: 0.5rem;
-          font-size: 0.9rem;
-          background-color: #fff;
-        }
-      }
-    }
   }
 
-  .wallet-history-table-container {
+  .wallet_history_table_container {
     max-height: 31.25rem;
     overflow-y: auto;
     overflow-x: hidden;
@@ -69,6 +49,7 @@
         border-bottom: 0.0625rem solid #f0f0f0;
         vertical-align: middle;
         padding: 0.6rem 0.75rem;
+        text-align: center; // Added for general centering
       }
 
       .MuiTableHead-root {
@@ -81,273 +62,203 @@
           top: 0;
           background-color: #ffffff;
           z-index: 1;
+          text-align: center; // Added for header centering
+        }
+      }
+
+      // Override for Member Name column (2nd child) to keep it left-aligned
+      .MuiTableHead-root .MuiTableCell-root:nth-child(2),
+      .MuiTableBody-root .MuiTableCell-root:nth-child(2) {
+        text-align: left;
+      }
+    }
+
+    .MuiTableBody-root {
+       .wallet_history_points_cell {
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: underline;
+        transition: text-shadow 0.3s ease;
+
+        &:hover {
+          text-shadow: 0 0 8px rgba(0, 0, 255, 0.7);
         }
       }
     }
   }
 
-  .table-cell-center {
-    text-align: center;
-  }
-
-  .date-column {
-    white-space: nowrap;
-  }
-
-  .points-column {
-    width: 6.25rem;
-  }
-
-  .member-cell {
+  .wallet_history_member_cell {
     @include flexBox($justify-content: start, $align-items: center);
     gap: 0.5rem;
 
-    .member-avatar {
+    .wallet_history_member_avatar {
       width: 1.5rem;
       height: 1.5rem;
       font-size: 0.8rem;
       flex-shrink: 0;
     }
-
-    .member-name {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #212529;
-    }
-  }
-
-  .action-cell {
-  @include flexBox($justify-content: center, $align-items: center);
-    gap: 0.25rem;
-  }
-
-  .wallet-status-cell {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: #212529;
-
-    .wallet-status-dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-    }
-
-    .wallet-status-text {
-      font-size: inherit;
-    }
-
-    &.status-redeemed {
-      color: #27ae60;
-
-      .wallet-status-dot {
-        background-color: #27ae60;
-      }
-    }
-
-    &.status-pending {
-      color: #f39c12;
-
-      .wallet-status-dot {
-        background-color: #f39c12;
-      }
-    }
-
-    &.status-expired {
-      color: #e74c3c;
-
-      .wallet-status-dot {
-        background-color: #e74c3c;
-      }
-    }
   }
 }
 
-.modal-container-wallet-edit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90rem;
-  max-width: 95%;
-  outline: none;
+.wallet_history_popup_modal {
+  @include flexBox($justify-content: center, $align-items: center);
+}
 
-  .modal-card-wallet-edit {
-    background-color: #ffffff;
+.wallet_history_popup_outer_card {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  @include flexBox($direction: column);
+  gap: 1rem;
+
+  .wallet_history_popup_header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+
+    .wallet_history_popup_title {
+      font-weight: 600;
+      font-size: 1.15rem;
+    }
+  }
+
+  .wallet_history_popup_inner_card {
+    background-color: rgb(232, 244, 240);
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
     border-radius: 1rem;
-    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
-    padding: 1rem;
+    padding: 2rem;
 
-    .modal-header-wallet-edit {
-      @include flexBox($justify-content: space-between, $align-items: center);
-      padding-bottom: 1rem;
-      position: relative;
-
-      .modal-title-wallet-edit {
-        font-weight: 600;
-        font-size: 1.2rem;
-      }
-
-      .close-btn-wallet-edit {
-        position: absolute;
-        top: 0.5rem;
-        right: 0.5rem;
-        color: gray;
-      }
+    .MuiTableContainer-root {
+      border-radius: 0.7rem;
+      overflow-x: auto;
+      box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+      border: 0.0625rem solid #747474;
     }
 
-    .inner-card-wallet-edit {
-      background-color: rgb(232, 244, 240);
-      border-radius: 0.8rem;
-      box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
-      border: 0.06rem solid rgb(116, 116, 116);
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
+    .wallet_history_points_table {
+      width: 100%;
+      border-collapse: collapse;
 
-    .form-content-card-wallet {
-      background-color: #ffffff;
-      border-radius: 0.75rem;
-      border: 0.0625rem solid #eaf0f0;
-      overflow: hidden;
+      .MuiTableCell-root {
+        padding: 0.75rem;
+        border: 1px solid #e0e0e0;
+        text-align: center;
+        font-size: 0.85rem;
+      }
 
       .MuiTableHead-root .MuiTableCell-root {
-        color: #252e3b;
         font-weight: 600;
-        text-align: center;
-        font-size: 0.9rem;
-        padding: 0.75rem;
-        border-bottom: 0.0625rem solid #dee2e6;
-        background-color: #ffffff;
-
-        &:nth-child(even) {
-          background-color: #f8f9fa;
-        }
       }
 
-      .MuiTableBody-root .MuiTableCell-root {
-        padding: 0.8rem;
-        border-bottom: none;
-        background-color: #ffffff;
-
-        &:nth-child(even) {
-          background-color: #f8f9fa;
-        }
+      .MuiTableHead-root .MuiTableCell-root:nth-child(odd),
+      .MuiTableBody-root .MuiTableCell-root:nth-child(odd) {
+        background-color: #f3f4f7;
       }
 
-      .MuiOutlinedInput-root {
-        height: 2.5rem;
+      .MuiTableHead-root .MuiTableCell-root:nth-child(even),
+      .MuiTableBody-root .MuiTableCell-root:nth-child(even) {
         background-color: #fff;
-
-        .MuiOutlinedInput-notchedOutline {
-          border: 0.0625rem solid #d0d5dd;
-        }
-
-        &:hover .MuiOutlinedInput-notchedOutline {
-          border-color: #7b818a;
-        }
-
-        &.Mui-focused .MuiOutlinedInput-notchedOutline {
-          border: 0.125rem solid #00b074;
-        }
-      }
-
-      .MuiSelect-select {
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-      }
-
-      .MuiOutlinedInput-input {
-        padding: 0.625rem 0.875rem;
       }
     }
+  }
 
-    .modal-footer-wallet-edit {
-      @include flexBox($justify-content: flex-end);
-      gap: 1rem;
-      margin-top: 1.5rem;
+  .wallet_history_popup_footer {
+    @include flexBox($justify-content: flex-end, $align-items: center);
+    margin-top: 2rem;
 
-      .cancel-btn-wallet-edit {
-        border-radius: 0.5rem;
-        text-transform: none;
-        border-color: #d1d1d1;
-        color: #555;
-      }
-
-      .save-btn-wallet-edit {
-        background-color: #00b074;
-        border-radius: 0.5rem;
-        text-transform: none;
-
-        &:hover {
-          background-color: #00965e;
-        }
+    .wallet_history_cancel_button {
+      border-color: #ccc;
+      border-radius: 0.5rem;
+      color: #555;
+      &:hover {
+        background-color: #f7f7f7;
+        border-color: #bbb;
       }
     }
   }
 }
 
-.wallet-modal-container-del {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 28rem;
-  max-width: 90%;
-  outline: none;
+.wallet_history_redeemed_popup_modal {
+  @include flexBox($justify-content: center, $align-items: center);
+}
 
-  .wallet-modal-card-del {
-    background-color: #ffffff;
-    border-radius: 0.75rem;
-    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
-    padding: 1rem 1.5rem 1.5rem 1.5rem;
+.wallet_history_redeemed_popup_outer_card {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 1000px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  @include flexBox($direction: column);
+  gap: 1rem;
 
-    .wallet-modal-header-del {
-      @include flexBox($justify-content: space-between, $align-items: center);
-      margin-bottom: 1rem;
+  .wallet_history_redeemed_popup_header {
+    @include flexBox($justify-content: space-between, $align-items: center);
 
-      .wallet-modal-title-del {
-        font-weight: 600;
-        font-size: 1.25rem;
-      }
+    .wallet_history_redeemed_popup_title {
+      font-weight: 600;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+  }
+
+  .wallet_history_redeemed_popup_inner_card {
+    background-color: rgb(232, 244, 240);
+    box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+    border: 0.0625rem solid #747474;
+    border-radius: 1rem;
+    padding: 2rem;
+
+    .MuiTableContainer-root {
+      border-radius: 0.7rem;
+      overflow-x: auto;
+      box-shadow: 0.2rem 0.2rem 0.2rem rgba(160, 178, 174, 0.5);
+      border: 0.0625rem solid #747474;
     }
 
-    .MuiCardContent-root {
-      padding: 0.5rem 0;
-      font-size: 1rem;
-      color: #333;
-    }
+    .wallet_history_redeemed_points_table {
+      width: 100%;
+      border-collapse: collapse;
 
-    .wallet-modal-footer-del {
-      @include flexBox($justify-content: flex-end);
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-      padding: 0;
+      .MuiTableCell-root {
+        padding: 0.75rem;
+        border: 1px solid #e0e0e0;
+        text-align: center;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
 
-      .MuiButton-root {
-        text-transform: none;
-        border-radius: 0.375rem;
+      .MuiTableHead-root .MuiTableCell-root {
         font-weight: 600;
-        padding: 0.375rem 1.5rem;
       }
 
-      .wallet-cancel-btn {
-        border-color: #cccccc;
-        color: #555555;
-
-        &:hover {
-          background-color: #f5f5f5;
-          border-color: #aaaaaa;
-        }
+      .MuiTableHead-root .MuiTableCell-root:nth-child(odd),
+      .MuiTableBody-root .MuiTableCell-root:nth-child(odd) {
+        background-color: #f3f4f7;
       }
 
-      .wallet-delete-btn {
-        &:hover {
-          background-color: #c82333;
-        }
+      .MuiTableHead-root .MuiTableCell-root:nth-child(even),
+      .MuiTableBody-root .MuiTableCell-root:nth-child(even) {
+        background-color: #fff;
+      }
+    }
+  }
+
+  .wallet_history_redeemed_popup_footer {
+    @include flexBox($justify-content: flex-end, $align-items: center);
+    margin-top: 2rem;
+
+    .wallet_history_redeemed_cancel_button {
+      border-color: #ccc;
+      border-radius: 0.5rem;
+      color: #555;
+      &:hover {
+        background-color: #f7f7f7;
+        border-color: #bbb;
       }
     }
   }

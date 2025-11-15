@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Box,
   TextField,
@@ -10,343 +10,319 @@ import {
   TableHead,
   TableRow,
   Avatar,
-  IconButton,
-  Typography,
-  FormControl,
-  Select,
-  MenuItem,
-  SelectChangeEvent,
   Modal,
+  Typography,
+  IconButton,
   Button,
 } from "@mui/material";
-import {
-  Delete,
-  Edit,
-  Close,
-} from "@mui/icons-material";
-import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { Dayjs } from "dayjs";
+import CloseIcon from "@mui/icons-material/Close";
 import searchGif from "../../../../../../assets/media/gif/search.gif";
-import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 import "./WalletHistory.scss";
 
-interface WalletHistoryProps{
-  branchId : Number
-}
-
-interface Transaction {
-  id: number;
-  memberName: string;
-  triggerType: "Activity" | "Referral";
+interface PointsDetail {
+  sno: number;
+  triggerType: string;
   name: string;
   pointsAwarded: number;
-  pointsRedeemed: number;
+  date: string;
+}
+
+interface RedemptionDetail {
+  sno: number;
   redemptionType: string;
-  balancePoints: number;
-  status: "Expired" | "Redeemed" | "Pending";
+  name: string;
+  pointsRedeemed: number;
   transactionDate: string;
   expiryDate: string;
+  status: "Active" | "Redeemed" | "Expired";
 }
 
-const mockTransactions: Transaction[] = [
-  { id: 1, memberName: "Nithish", triggerType: "Activity", name: "First Class", pointsAwarded: 50, pointsRedeemed: 0, redemptionType: "--", balancePoints: 50, status: "Expired", transactionDate: "21-07-2025", expiryDate: "21-10-2025" },
-  { id: 2, memberName: "Kalaivani", triggerType: "Referral", name: "Referred Member", pointsAwarded: 100, pointsRedeemed: 50, redemptionType: "Discount", balancePoints: 50, status: "Redeemed", transactionDate: "19-07-2025", expiryDate: "19-09-2025" },
-  { id: 3, memberName: "Mithun", triggerType: "Activity", name: "Milestone Achieved", pointsAwarded: 75, pointsRedeemed: 0, redemptionType: "--", balancePoints: 75, status: "Pending", transactionDate: "18-07-2025", expiryDate: "18-07-2025" },
+interface Member {
+  id: number;
+  memberName: string;
+  memberId: number;
+  totalPointsAwarded: number;
+  totalPointsRedeemed: number;
+  balancePoints: number;
+  pointsBreakdown: PointsDetail[];
+  redemptionBreakdown: RedemptionDetail[];
+}
+
+const mockMembers: Member[] = [
+  {
+    id: 1,
+    memberName: "Nithish",
+    memberId: 848392,
+    totalPointsAwarded: 250,
+    totalPointsRedeemed: 250,
+    balancePoints: 0,
+    pointsBreakdown: [
+      { sno: 1, triggerType: "10% Discount", name: "Class Discount", pointsAwarded: 100, date: "15-08-2025" },
+      { sno: 2, triggerType: "Voucher", name: "Free Smoothie Voucher", pointsAwarded: 50, date: "15-08-2025" },
+      { sno: 3, triggerType: "Free Session", name: "PT Trial Session", pointsAwarded: 100, date: "15-08-2025" },
+    ],
+    redemptionBreakdown: [
+      { sno: 1, redemptionType: "10% Discount", name: "Class Discount", pointsRedeemed: 100, transactionDate: "20-08-2025", expiryDate: "20-09-2025", status: "Active" },
+      { sno: 2, redemptionType: "Voucher", name: "Free Smoothie Voucher", pointsRedeemed: 50, transactionDate: "20-07-2025", expiryDate: "20-08-2025", status: "Redeemed" },
+      { sno: 3, redemptionType: "Free Session", name: "PT Trial Session", pointsRedeemed: 100, transactionDate: "20-06-2025", expiryDate: "20-07-2025", status: "Expired" },
+    ],
+  },
+  {
+    id: 2,
+    memberName: "Kalaivani",
+    memberId: 848393,
+    totalPointsAwarded: 100,
+    totalPointsRedeemed: 50,
+    balancePoints: 50,
+    pointsBreakdown: [
+      { sno: 1, triggerType: "Sign Up Bonus", name: "New Member Bonus", pointsAwarded: 100, date: "10-08-2025" },
+    ],
+    redemptionBreakdown: [
+      { sno: 1, redemptionType: "Voucher", name: "Store Credit", pointsRedeemed: 50, transactionDate: "15-08-2025", expiryDate: "15-09-2025", status: "Active" },
+    ],
+  },
+  {
+    id: 3,
+    memberName: "Mithun",
+    memberId: 848394,
+    totalPointsAwarded: 75,
+    totalPointsRedeemed: 0,
+    balancePoints: 75,
+    pointsBreakdown: [
+      { sno: 1, triggerType: "Referral", name: "Referred a Friend", pointsAwarded: 75, date: "12-08-2025" },
+    ],
+    redemptionBreakdown: [],
+  },
 ];
 
-const StatusIndicator: React.FC<{ status: Transaction["status"] }> = ({ status }) => (
-  <Box className={`wallet-status-cell status-${status.toLowerCase()}`}>
-    <span className="wallet-status-dot"></span>
-    <Typography component="span" className="wallet-status-text">{status}</Typography>
-  </Box>
-);
-
-interface EditModalProps {
-  open: boolean;
+interface PopupProps {
+  member: Member | null;
   onClose: () => void;
-  transaction: Transaction | null;
-  onSave: (transaction: Transaction) => void;
 }
 
-const EditTransactionModal: React.FC<EditModalProps> = ({ open, onClose, transaction, onSave }) => {
-  const [editedData, setEditedData] = useState<Transaction | null>(transaction);
-
-  useEffect(() => {
-    setEditedData(transaction);
-  }, [transaction]);
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    if (editedData) {
-      setEditedData({ ...editedData, [name]: value });
-    }
-  };
-
-  const handleSelectChange = (event: SelectChangeEvent<string>) => {
-    const { name, value } = event.target;
-    if (editedData) {
-      setEditedData({ ...editedData, [name]: value });
-    }
-  };
-
-  const handleUpdateClick = () => {
-    if (editedData) {
-      onSave(editedData);
-    }
-  };
-
-  if (!editedData) return null;
+const WalletHistoryPointsPopup: React.FC<PopupProps> = ({ member, onClose }) => {
+  if (!member) {
+    return null;
+  }
 
   return (
-    <Modal open={open} onClose={onClose}>
-      <Box className="modal-container-wallet-edit">
-        <Box className="modal-card-wallet-edit">
-          <Box className="modal-header-wallet-edit">
-            <Typography className="modal-title-wallet-edit">Edit Transaction</Typography>
-            <IconButton onClick={onClose} className="close-btn-wallet-edit"><Close /></IconButton>
-          </Box>
-          <Box className="inner-card-wallet-edit">
-            <Box className="form-content-card-wallet">
-              <TableContainer>
-                <Table>
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>Member Name</TableCell>
-                      <TableCell>Name</TableCell>
-                      <TableCell>Points Awarded</TableCell>
-                      <TableCell>Points Redeemed</TableCell>
-                      <TableCell>Redemption Type</TableCell>
-                      <TableCell>Status</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell>
-                        <TextField name="memberName" value={editedData.memberName} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="name" value={editedData.name} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="pointsAwarded" type="number" value={editedData.pointsAwarded} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="pointsRedeemed" type="number" value={editedData.pointsRedeemed} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="redemptionType" value={editedData.redemptionType} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <FormControl variant="outlined" fullWidth>
-                          <Select name="status" value={editedData.status} onChange={handleSelectChange}>
-                            <MenuItem value="Redeemed">Redeemed</MenuItem>
-                            <MenuItem value="Pending">Pending</MenuItem>
-                            <MenuItem value="Expired">Expired</MenuItem>
-                          </Select>
-                        </FormControl>
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </TableContainer>
-            </Box>
-          </Box>
-          <Box className="modal-footer-wallet-edit">
-            <Button variant="outlined" className="cancel-btn-wallet-edit" onClick={onClose}>Cancel</Button>
-            <Button variant="contained" className="save-btn-wallet-edit" onClick={handleUpdateClick}>Update</Button>
+    <Modal
+      open={!!member}
+      onClose={onClose}
+      className="wallet_history_popup_modal"
+    >
+      <Box className="wallet_history_popup_outer_card">
+        <Box className="wallet_history_popup_header">
+          <Typography variant="h6" className="wallet_history_popup_title">
+            Total Points Awarded – {member.memberName}
+          </Typography>
+          <IconButton onClick={onClose}>
+            <CloseIcon />
+          </IconButton>
+        </Box>
+
+        <Box className="wallet_history_popup_inner_card">
+          <TableContainer>
+            <Table className="wallet_history_points_table">
+              <TableHead>
+                <TableRow>
+                  <TableCell>S.No</TableCell>
+                  <TableCell>Trigger Type</TableCell>
+                  <TableCell>Name</TableCell>
+                  <TableCell>Points Awarded</TableCell>
+                  <TableCell>Date</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {member.pointsBreakdown.map((row) => (
+                  <TableRow key={row.sno}>
+                    <TableCell>{row.sno}</TableCell>
+                    <TableCell>{row.triggerType}</TableCell>
+                    <TableCell>{row.name}</TableCell>
+                    <TableCell>{row.pointsAwarded}</TableCell>
+                    <TableCell>{row.date}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <Box className="wallet_history_popup_footer">
+            <Button variant="outlined" onClick={onClose} className="wallet_history_cancel_button">
+              Close
+            </Button>
           </Box>
         </Box>
+
+
       </Box>
     </Modal>
   );
 };
 
-interface DeleteModalProps {
-  open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-}
-
-const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, onConfirm }) => (
-  <Modal open={open} onClose={onClose}>
-    <Box className="wallet-modal-container-del">
-      <Box className="wallet-modal-card-del">
-        <Box className="wallet-modal-header-del">
-          <Typography className="wallet-modal-title-del">Confirm Deletion</Typography>
-          <IconButton onClick={onClose} size="small"><Close /></IconButton>
-        </Box>
-        <Typography>Are you sure you want to delete this transaction?</Typography>
-        <Box className="wallet-modal-footer-del">
-          <Button variant="outlined" className="wallet-cancel-btn" onClick={onClose}>Cancel</Button>
-          <Button variant="contained" color="error" className="wallet-delete-btn" onClick={onConfirm}>Delete</Button>
-        </Box>
-      </Box>
-    </Box>
-  </Modal>
-);
-
-const WalletHistory: React.FC<WalletHistoryProps> = () => {
-  const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
-  const [dateFilter, setDateFilter] = useState<Dayjs | null>(null);
-  const [triggerType, setTriggerType] = useState<string>("");
-  const [status, setStatus] = useState<string>("");
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [editModalOpen, setEditModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
-  const [isAlertVisible, setIsAlertVisible] = useState(false);
-  const [alertMessage, setAlertMessage] = useState("");
-  const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("success");
-
-  const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
-    setAlertMessage(message);
-    setAlertSeverity(severity);
-    setIsAlertVisible(true);
-  };
-
-  const handleEditClick = (transaction: Transaction) => {
-    setSelectedTransaction(transaction);
-    setEditModalOpen(true);
-  };
-
-  const handleDeleteClick = (transaction: Transaction) => {
-    setSelectedTransaction(transaction);
-    setDeleteModalOpen(true);
-  };
-
-  const handleSaveTransaction = (updatedTransaction: Transaction) => {
-    setTransactions(transactions.map(t => t.id === updatedTransaction.id ? updatedTransaction : t));
-    setEditModalOpen(false);
-    showAlert("Transaction updated successfully!", "success");
-  };
-
-  const handleConfirmDelete = () => {
-    if (selectedTransaction) {
-      setTransactions(transactions.filter(t => t.id !== selectedTransaction.id));
-      setDeleteModalOpen(false);
-      showAlert("Transaction deleted successfully!", "success");
-    }
-  };
+const WalletHistoryRedeemedPopup: React.FC<PopupProps> = ({ member, onClose }) => {
+  if (!member) {
+    return null;
+  }
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <CustomAlert
-        message={alertMessage}
-        severity={alertSeverity}
-        isVisible={isAlertVisible}
-        onClose={() => setIsAlertVisible(false)}
-      />
-      <Box className="wallet-history-card">
-        <Box className="wallet-history-header">
-          <TextField
-            placeholder="Search"
-            variant="outlined"
-            size="small"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <img src={searchGif} alt="search" className="search-icon-wallet" />
-                </InputAdornment>
-              ),
-              className: "wallet-search-field",
-            }}
-          />
-          <Box className="wallet-filter-controls">
-            <DatePicker
-              label="Select Date"
-              value={dateFilter}
-              onChange={(newDate) => setDateFilter(newDate)}
-              renderInput={(params) => <TextField {...params} size="small" />}
-            />
-            <FormControl size="small" className="wallet-filter-dropdown">
-              <Select value={triggerType} onChange={(e: SelectChangeEvent) => setTriggerType(e.target.value)} displayEmpty>
-                <MenuItem value="">Trigger Type</MenuItem>
-                <MenuItem value="Activity">Activity</MenuItem>
-                <MenuItem value="Referral">Referral</MenuItem>
-              </Select>
-            </FormControl>
-            <FormControl size="small" className="wallet-filter-dropdown">
-              <Select value={status} onChange={(e: SelectChangeEvent) => setStatus(e.target.value)} displayEmpty>
-                <MenuItem value="">Status</MenuItem>
-                <MenuItem value="Redeemed">Redeemed</MenuItem>
-                <MenuItem value="Pending">Pending</MenuItem>
-                <MenuItem value="Expired">Expired</MenuItem>
-              </Select>
-            </FormControl>
+    <Modal
+      open={!!member}
+      onClose={onClose}
+      className="wallet_history_redeemed_popup_modal"
+    >
+      <Box className="wallet_history_redeemed_popup_outer_card">
+        <Box className="wallet_history_redeemed_popup_header">
+          <Typography variant="h6" className="wallet_history_redeemed_popup_title">
+            Total Points Redeemed – {member.memberName}
+          </Typography>
+          <IconButton onClick={onClose}>
+            <CloseIcon />
+          </IconButton>
+        </Box>
+
+        <Box className="wallet_history_redeemed_popup_inner_card">
+          <TableContainer>
+            <Table className="wallet_history_redeemed_points_table">
+              <TableHead>
+                <TableRow>
+                  <TableCell>S.No</TableCell>
+                  <TableCell>Redemption Type</TableCell>
+                  <TableCell>Name</TableCell>
+                  <TableCell>Points Redeemed</TableCell>
+                  <TableCell>Transaction Date</TableCell>
+                  <TableCell>Expiry Date</TableCell>
+                  <TableCell>Status</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {member.redemptionBreakdown.map((row) => (
+                  <TableRow key={row.sno}>
+                    <TableCell>{row.sno}</TableCell>
+                    <TableCell>{row.redemptionType}</TableCell>
+                    <TableCell>{row.name}</TableCell>
+                    <TableCell>{row.pointsRedeemed}</TableCell>
+                    <TableCell>{row.transactionDate}</TableCell>
+                    <TableCell>{row.expiryDate}</TableCell>
+                    <TableCell>{row.status}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <Box className="wallet_history_redeemed_popup_footer">
+            <Button variant="outlined" onClick={onClose} className="wallet_history_redeemed_cancel_button">
+              Close
+            </Button>
           </Box>
         </Box>
 
-        <TableContainer className="wallet-history-table-container">
-          <Table stickyHeader aria-label="transaction history table">
-            <TableHead>
-              <TableRow>
-                <TableCell className="table-cell-center">S.No</TableCell>
-                <TableCell>Member Name</TableCell>
-                <TableCell className="table-cell-center">Trigger Type</TableCell>
-                <TableCell className="table-cell-center">Name</TableCell>
-                <TableCell className="table-cell-center points-column">Points Awarded</TableCell>
-                <TableCell className="table-cell-center points-column">Points Redeemed</TableCell>
-                <TableCell className="table-cell-center points-column">Redemption Type</TableCell>
-                <TableCell className="table-cell-center">Balance Points</TableCell>
-                <TableCell className="table-cell-center">Status</TableCell>
-                <TableCell className="table-cell-center date-column">Date of Transaction</TableCell>
-                <TableCell className="table-cell-center date-column">Expiry Date</TableCell>
-                <TableCell className="table-cell-center">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {transactions.map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell className="table-cell-center">{row.id}</TableCell>
-                  <TableCell>
-                    <Box className="member-cell">
-                      <Avatar className="member-avatar">{row.memberName.charAt(0)}</Avatar>
-                      {row.memberName}
-                    </Box>
-                  </TableCell>
-                  <TableCell className="table-cell-center">{row.triggerType}</TableCell>
-                  <TableCell className="table-cell-center">{row.name}</TableCell>
-                  <TableCell className="table-cell-center points-column">{row.pointsAwarded}</TableCell>
-                  <TableCell className="table-cell-center points-column">{row.pointsRedeemed}</TableCell>
-                  <TableCell className="table-cell-center points-column">{row.redemptionType}</TableCell>
-                  <TableCell className="table-cell-center">{row.balancePoints}</TableCell>
-                  <TableCell className="table-cell-center">
-                    <StatusIndicator status={row.status} />
-                  </TableCell>
-                  <TableCell className="table-cell-center date-column">{row.transactionDate}</TableCell>
-                  <TableCell className="table-cell-center date-column">{row.expiryDate}</TableCell>
-                  <TableCell className="table-cell-center">
-                    <Box className="action-cell">
-                      <IconButton size="small" onClick={() => handleEditClick(row)}>
-                        <Edit fontSize="small" />
-                      </IconButton>
-                      <IconButton size="small" onClick={() => handleDeleteClick(row)}>
-                        <Delete fontSize="small" />
-                      </IconButton>
-                    </Box>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+
+      </Box>
+    </Modal>
+  );
+};
+
+const WalletHistory: React.FC = () => {
+  const [members] = useState<Member[]>(mockMembers);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const [selectedMember, setSelectedMember] = useState<Member | null>(null);
+  const [selectedRedeemedMember, setSelectedRedeemedMember] = useState<Member | null>(null);
+
+  const filteredMembers = members.filter((member) =>
+    member.memberName.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handlePointsClick = (member: Member) => {
+    setSelectedMember(member);
+  };
+
+  const handleClosePopup = () => {
+    setSelectedMember(null);
+  };
+
+  const handleRedeemedClick = (member: Member) => {
+    setSelectedRedeemedMember(member);
+  };
+
+  const handleCloseRedeemedPopup = () => {
+    setSelectedRedeemedMember(null);
+  };
+
+  return (
+    <Box className="wallet_history_card">
+      <Box className="wallet_history_header">
+        <TextField
+          placeholder="Search"
+          variant="outlined"
+          size="small"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <img src={searchGif} alt="search" className="wallet_history_search_icon" />
+              </InputAdornment>
+            ),
+            className: "wallet_history_search_field",
+          }}
+        />
       </Box>
 
-      <EditTransactionModal
-        open={editModalOpen}
-        onClose={() => setEditModalOpen(false)}
-        transaction={selectedTransaction}
-        onSave={handleSaveTransaction}
+      <TableContainer className="wallet_history_table_container">
+        <Table stickyHeader aria-label="member points table">
+          <TableHead>
+            <TableRow>
+              <TableCell>S.No</TableCell>
+              <TableCell>Member Name</TableCell>
+              <TableCell>Member ID</TableCell>
+              <TableCell>Total Points Awarded</TableCell>
+              <TableCell>Total Points Redeemed</TableCell>
+              <TableCell>Balance Points</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {filteredMembers.map((row) => (
+              <TableRow key={row.id}>
+                <TableCell>{row.id}</TableCell>
+                <TableCell>
+                  <Box className="wallet_history_member_cell">
+                    <Avatar className="wallet_history_member_avatar">{row.memberName.charAt(0)}</Avatar>
+                    {row.memberName}
+                  </Box>
+                </TableCell>
+                <TableCell>{row.memberId}</TableCell>
+
+                <TableCell
+                  className="wallet_history_points_cell"
+                  onClick={() => handlePointsClick(row)}
+                >
+                  {row.totalPointsAwarded}
+                </TableCell>
+
+                <TableCell
+                  className="wallet_history_points_cell"
+                  onClick={() => handleRedeemedClick(row)}
+                >
+                  {row.totalPointsRedeemed}
+                </TableCell>
+                <TableCell>{row.balancePoints}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+
+      <WalletHistoryPointsPopup
+        member={selectedMember}
+        onClose={handleClosePopup}
       />
-      <DeleteConfirmationModal
-        open={deleteModalOpen}
-        onClose={() => setDeleteModalOpen(false)}
-        onConfirm={handleConfirmDelete}
+
+      <WalletHistoryRedeemedPopup
+        member={selectedRedeemedMember}
+        onClose={handleCloseRedeemedPopup}
       />
-    </LocalizationProvider>
+    </Box>
   );
 };
 

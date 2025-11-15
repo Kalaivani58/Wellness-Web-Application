@@ -1,7 +1,8 @@
 @use "../../../../../../styles/mixins" as *;
 @use "../../../../../../styles/variables" as *;
 
-.red--preference-card {
+// Renamed class for consistency
+.red-preference-card {
   border-radius: 0.75rem;
   box-shadow: 0.15rem 0.15rem rgb(160, 178, 174) !important;
   border: 0.01rem solid rgb(116, 116, 116);
@@ -14,22 +15,11 @@
     padding: 1.25rem;
   }
 
-  .red-card-icon-wrapper {
-    @include flexBox($align-items: center, $justify-content: center);
-    border-radius: 0.5rem;
-    padding: 0.3rem;
-    background: #fff;
-
-    .red--gif-icon {
-      width: 2.5rem;
-      height: 2.5rem;
-      object-fit: contain;
-    }
-  }
+  // Removed .red-card-icon-wrapper and .red--gif-icon styles
 
   .red-card-header {
     @include flexBox($align-items: center, $justify-content: space-between);
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem; // Matched margin from TriggersChart
 
     .red-card-title {
       @include flexBox($align-items: center);
@@ -42,76 +32,106 @@
       }
     }
 
+    // Styles for the new "Y" icon from image
     .red-card-icon-wrapper {
-      border: 0.0625rem solid #e0e0e0;
+      @include flexBox($align-items: center, $justify-content: center);
+      border: 0.01rem solid rgb(200, 192, 192);
       border-radius: 0.375rem;
       padding: 0.25rem;
-      @include flexBox($align-items: center, $justify-content: center);
-    }
-  }
+      width: 2rem;
+      height: 2rem;
+      background: #fff;
 
-  .red-chart-area-container {
-    @include flexBox($align-items: center, $justify-content: space-around);
-    gap: 1.5rem;
-    padding-top: 1rem;
-  }
-
-  .red-donut-chart-wrapper {
-    position: relative;
-    width: 11rem;
-    height: 11rem;
-
-    .red-chart-center-text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      pointer-events: none;
-
-      .red-total-points-value {
-        font-size: 1.25rem;
+      .red-card-icon-text {
         font-weight: 700;
-        line-height: 1.2;
-      }
-
-      .red-total-points-label {
-        font-size: 0.75rem;
-        color: #6b7280;
+        font-size: 1.25rem;
+        color: #555;
+        line-height: 1;
       }
     }
   }
 
-  .red-legend-container {
-    @include flexBox($direction: column);
-    gap: 0.875rem;
+  // --- Start: Styles copied from TriggersChart.scss and renamed ---
 
-    .red-legend-item {
-      @include flexBox($align-items: center);
-      gap: 0.625rem;
-      font-size: 0.875rem;
-      color: #4a4a4a;
+  .MuiTypography-root {
+    font-weight: 600;
+  }
+
+  .red-chart-container {
+    display: flex;
+    height: 65%;
+    width: 100%;
+  }
+
+  .red-fixed-y-axis {
+    flex-shrink: 0;
+    width: 3.75rem;
+    z-index: 2;
+    background-color: #fff;
+  }
+
+  .red-chart-scroll-container {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-left: -0.063rem;
+    height: 15rem;
+
+    &::-webkit-scrollbar {
+      height: 0.4rem;
+      width: 0.4rem;
     }
 
-    .red-legend-dot {
-      width: 0.625rem;
-      height: 0.625rem;
-      border-radius: 50%;
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.2rem;
+    }
 
-      &--discount {
-        background-color: #22c55e;
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.2rem;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
+  }
+
+  // Copied recharts styles to ensure axis labels are correct
+  .recharts-wrapper {
+    font-size: 0.75rem;
+
+    .recharts-cartesian-axis-tick-value,
+    .recharts-label {
+      fill: #6b7280;
+    }
+
+    .recharts-yAxis {
+      .recharts-cartesian-axis-tick:first-of-type {
+        .recharts-cartesian-axis-tick-value {
+          fill: #111827;
+          font-weight: 600;
+        }
       }
+    }
 
-      &--voucher {
-        background-color: #f97316;
-      }
+    .recharts-cartesian-grid-line {
+      stroke: #e5e7eb;
+    }
 
-      &--marketplace {
-        background-color: #ef4444;
+    .recharts-cartesian-grid-horizontal {
+      line:last-of-type {
+        stroke-width: 1.5;
+        stroke: #d1d5db;
       }
     }
   }
 
+  // --- End: Styles copied from TriggersChart.scss ---
+  
+  // Removed old .red-donut-chart-wrapper, .red-legend-container, etc.
+  
+  // Kept tooltip styles as they are still relevant
   .recharts-tooltip-wrapper {
     z-index: 999;
 
@@ -128,24 +148,8 @@
         font-weight: 600;
         color: #374151;
       }
-
-      .red-tooltip-percentage {
-        font-size: 1rem;
-        font-weight: 700;
-        text-align: center;
-
-        &--discount {
-          color: #22c55e;
-        }
-
-        &--voucher {
-          color: #f97316;
-        }
-
-        &--marketplace {
-          color: #ef4444;
-        }
-      }
+      
+      // Removed old percentage styles
 
       &::after {
         content: '';

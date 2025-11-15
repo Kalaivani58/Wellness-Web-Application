@@ -52,7 +52,34 @@
   .promotional-promo-table-container {
     overflow-y: auto;
     overflow-x: auto;
+
+       &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
     flex-grow: 1;
+
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
 
     .promotional-promo-table {
 
@@ -162,6 +189,22 @@
       padding: 0 1rem;
       overflow-y: auto;
 
+         &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
+      
+
+
       .promotional-inner-card {
         background-color: rgb(232, 244, 240);
         border-radius: 0.8rem;
@@ -183,6 +226,20 @@
           margin: 1rem;
           background-color: #ffffff;
           overflow-x: auto;
+
+             &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
 
           .promotional-vendor-modal-table {
             width: 100%;
@@ -285,14 +342,12 @@
         text-transform: none;
 
         &:hover {
-          background-color: rgb(46,173,133);
+          background-color: rgb(46, 173, 133);
         }
       }
     }
   }
 }
-
-
 
 .promotional-modal-container-del-pro {
   position: absolute;
@@ -403,7 +458,6 @@
   }
 }
 
-// -------------------- VERIFICATION MODAL --------------------
 
 .promotional-verification-modal-container {
   position: absolute;
@@ -474,7 +528,7 @@
         text-transform: none;
 
         &:hover {
-          background-color: rgb(46,173,133);
+          background-color: rgb(46, 173, 133);
         }
 
         &.Mui-disabled {
@@ -545,7 +599,7 @@
         text-transform: none;
 
         &:hover {
-          background-color: rgb(46,173,133);
+          background-color: rgb(46, 173, 133);
         }
       }
     }
@@ -693,7 +747,7 @@
       background-color: #2eac88;
 
       &:hover {
-        background-color: rgb(46,173,133);
+        background-color: rgb(46, 173, 133);
       }
     }
   }

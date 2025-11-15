@@ -54,7 +54,21 @@
     overflow-x: auto;
     flex-grow: 1;
 
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+
     .operational-table {
+
       th,
       td {
         font-size: 0.9rem;
@@ -81,7 +95,7 @@
           transform: translateX(1rem);
           color: #ffffff;
 
-          & + .MuiSwitch-track {
+          &+.MuiSwitch-track {
             background-color: #10b981;
             opacity: 1;
             border: none;
@@ -121,7 +135,7 @@
   }
 }
 
-// -------------------- MODALS --------------------
+
 
 .modal-container {
   position: absolute;
@@ -161,6 +175,19 @@
       padding: 0 1rem;
       overflow-y: auto;
 
+         &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
       .inner-card {
         background-color: rgb(232, 244, 240);
         border-radius: 0.8rem;
@@ -182,6 +209,19 @@
           margin: 1rem;
           background-color: #ffffff;
           overflow-x: auto; // This enables horizontal scroll
+
+             &::-webkit-scrollbar {
+        height: 0.5rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #d1d5db;
+        border-radius: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
 
           .vendor-modal-table {
             width: 100%;
@@ -241,7 +281,7 @@
             transform: translateX(1rem);
             color: #ffffff;
 
-            & + .MuiSwitch-track {
+            &+.MuiSwitch-track {
               background-color: #10b981;
               opacity: 1;
               border: none;
@@ -292,7 +332,7 @@
   }
 }
 
-// -------------------- DELETE MODAL --------------------
+
 
 .modal-container-del-pro {
   position: absolute;
@@ -359,9 +399,10 @@
   }
 }
 
-// -------------------- OTHER COMPONENTS --------------------
+
 
 .contact-info-field {
+
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -381,7 +422,7 @@
     &.Mui-checked {
       transform: translateX(1rem);
 
-      & + .custom-switch-track {
+      &+.custom-switch-track {
         background-color: #00b074;
         opacity: 1;
       }
@@ -403,7 +444,7 @@
   }
 }
 
-// -------------------- VERIFICATION MODAL --------------------
+
 
 .verification-modal-container {
   position: absolute;
@@ -486,7 +527,7 @@
   }
 }
 
-// -------------------- PRODUCT MODAL (Previously View Products) --------------------
+
 
 .product-modal-container {
   position: absolute;
@@ -568,16 +609,13 @@
     .product-save-btn {
       text-transform: none;
       border-radius: 0.375rem;
-      background-color: #2eac88;
+      background-color: rgb(46, 171, 131);
 
-      &:hover {
-        background-color: #258a6d;
-      }
     }
   }
 }
 
-// -------------------- MISC --------------------
+
 
 .vendor-image {
   width: 50px;
@@ -609,6 +647,7 @@
   background-color: #dcfce7;
   border-radius: 50%;
 }
+
 .address-display-container {
   display: flex;
   align-items: center;
@@ -618,7 +657,7 @@
 
   .address-text {
     flex-grow: 1;
-    padding-right: 2.5rem; /* Space for the icon */
+    padding-right: 2.5rem;
     text-align: left;
   }
 

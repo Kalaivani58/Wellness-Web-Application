@@ -367,3 +367,35 @@ export const CREATE_INVENTORY_SETTINGS_API = `${BASE_URL}/inventory/settings/cre
 export const updateInventorySettingsApi = (branchId: number | string) => {
   return `${BASE_URL}/inventory/settings/update/${branchId}`;
 };
+
+export const CREATE_PRODUCT_MASTER_API = `${BASE_URL}/product/master/create`;
+
+export const updateProductMasterApi = (productId: number) =>
+  `${BASE_URL}/product/master/update/${productId}`;
+
+export const CREATE_VENDOR_API = `${BASE_URL}/vendor/create`;
+
+export const updateVendorApi = (vendorId: number) =>
+  `${BASE_URL}/vendor/update/${vendorId}`;
+
+export const updateVendorProductApi = (productId: number) =>
+  `${BASE_URL}/vendor/product/update/${productId}`;
+
+export const GET_VENDOR_LIST_API = `${BASE_URL}/vendor/list`;
+
+export const GET_VENDOR_PRODUCTS_API = `${BASE_URL}/vendor/products`;
+
+export const getProductMasterApi = (entityId: number) =>
+  `${BASE_URL}/product/master/${entityId}/all`;
+
+export const createVendorProductApi = (vendorId: number) =>
+  `${BASE_URL}/vendor/product/create/${vendorId}`;
+
+export const CREATE_ORDER_API = `${BASE_URL}/management/orders/create`;
+export const GET_ALL_ORDERS_API = `${BASE_URL}/management/orders/all`;
+
+export const updateOrderApi = (orderId: string | number) =>
+  `${BASE_URL}/management/orders/update/${orderId}`;
+
+export const getOrderByIdApi = (orderId: string | number) =>
+  `${BASE_URL}/management/orders/${orderId}`;

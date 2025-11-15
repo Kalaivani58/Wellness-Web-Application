@@ -6,130 +6,134 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 100rem;
+  width: 60rem;
   max-width: 90%;
   outline: none;
 
   .tri-modal-card {
     background-color: #ffffff;
     border-radius: 1rem;
-    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
     padding: 1.5rem;
     @include flexBox($direction: column);
-    height: 22rem;
+  
+    border: 0.0313rem solid rgb(116, 116, 116);
+  }
 
-    .tri-modal-header {
-      @include flexBox($justify-content: space-between, $align-items: center);
-      padding-bottom: 1rem;
+  .tri-modal-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    padding-bottom: 1rem;
 
-      .tri-modal-title {
-        font-weight: 600;
-        font-size: 1.25rem;
-      }
+    .tri-modal-title {
+      font-weight: 600;
+      font-size: 1.25rem;
     }
+  }
 
-    .tri-modal-card-content {
-      flex-grow: 1;
-    }
+  .tri-modal-card-content {
+    flex-grow: 1;
+  }
 
-    .tri-inner-card {
-      background-color: rgb(232, 244, 240);
-      border-radius: 0.8rem;
-      padding: 1.5rem;
-      box-shadow: none;
-      border: 1px solid #e0e0e0;
-      height: 90%;
-      @include flexBox($direction: column);
+  .tri-inner-card {
+    background-color: rgb(232, 244, 240);
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+    @include flexBox($direction: column);
+    // Added requested styles
+    box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+    border: 0.0313rem solid rgb(116, 116, 116);
 
-      .tri-vendor-table-card {
-        border-radius: 0.6rem;
-        border: 1px solid #d1d5db;
-        background-color: #ffffff;
-        overflow: hidden;
+    .tri-vendor-table-card {
+      border-radius: 0.6rem;
+      background-color: #ffffff;
+      overflow: hidden;
+   
+      border: 0.0313rem solid rgb(116, 116, 116);
 
-        .tri-vendor-modal-table {
-          width: 100%;
-          border-collapse: collapse;
+      .tri-vendor-modal-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed; 
 
-          th,
-          td {
-            padding: 0.75rem;
-            text-align: center;
-            border-right: 1px solid #e8e8e8;
+        th,
+        td {
+          padding: 0.75rem;
+          text-align: center;
+          border-right: 1px solid #e8e8e8;
 
-            &:last-child {
-              border-right: none;
-            }
-
-         
-            &:nth-child(even) {
-              background-color: #f8f9fa;
-            }
+          &:last-child {
+            border-right: none;
           }
 
-          th {
-            font-weight: 600;
-            font-size: 0.875rem;
-            background-color: #fff;
-            border-bottom: 1px solid rgb(207, 198, 198); 
+          &:nth-child(even) {
+            background-color: #f8f9fa;
           }
 
-          td {
-            .MuiOutlinedInput-root {
-              background-color: #ffffff;
-            }
-            .MuiTableHead-root .MuiTableCell-root {
-              color: #334155;
-              text-align: center;
-              font-weight: 600;
-              font-size: 0.9rem;
-              padding: 0.75rem;
-              border-bottom: 1px solid #dee2e6;
-              background-color: #ffffff;
-            }
-
-            .MuiTableBody-root .MuiTableCell-root {
-              padding: 0.8rem;
-              border-bottom: none;
-              background-color: #ffffff;
-            }
-
-            .MuiSelect-select {
-              padding: 0.5rem 1rem;
-            }
+   
+          &:nth-child(3) {
+            width: 8rem;
           }
         }
-      }
-    }
 
-    .tri-modal-footer-pro {
-      @include flexBox($align-items: center, $justify-content: flex-end);
-      padding-top: 1rem;
-      gap: 1rem;
+        th {
+          font-weight: 600;
+          font-size: 0.875rem;
+          background-color: #fff;
+          border-bottom: 1px solid rgb(207, 198, 198);
+        }
 
-      .tri-cancel-btn {
-        border-radius: 0.5rem;
-        text-transform: none;
-        border-color: #d1d1d1;
-        color: #555;
-        margin-top: -8rem;
-        margin-right: 1rem;
-      }
+        td {
+          .MuiOutlinedInput-root {
+            background-color: #ffffff;
+          }
+          .MuiTableHead-root .MuiTableCell-root {
+            color: #334155;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid #dee2e6;
+            background-color: #ffffff;
+          }
 
-      .tri-save-btn {
-        background-color: #27ab83;
-        border-radius: 0.5rem;
-        text-transform: none;
-        margin-top: -8rem;
-        margin-right: 2rem;
-        color: white;
+          .MuiTableBody-root .MuiTableCell-root {
+            padding: 0.8rem;
+            border-bottom: none;
+            background-color: #ffffff;
+          }
 
-        &:hover {
-          background-color: #059669;
+          .MuiSelect-select {
+            padding: 0.5rem 1rem;
+          }
         }
       }
     }
   }
+
+  .tri-modal-footer-pro {
+    @include flexBox($align-items: center, $justify-content: flex-end);
+    padding-top: 1.5rem;
+    gap: 1rem;
+
+    .tri-cancel-btn {
+      border-radius: 0.5rem;
+      text-transform: none;
+      border-color: #d1d1d1;
+      color: #555;
+      background-color: #ffffff;
+    }
+
+    .tri-save-btn {
+      background-color: #27ab83;
+      border-radius: 0.5rem;
+      text-transform: none;
+      color: white;
+
+      &:hover {
+        background-color: #059669;
+      }
+    }
+  }
+
   .custom-switch-root {
     width: 2.625rem;
     height: 1.625rem;

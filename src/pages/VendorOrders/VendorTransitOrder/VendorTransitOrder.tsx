@@ -40,7 +40,7 @@ const VendorTransitOrder: React.FC<VendorTransitOrderProps> = ({
 }) => {
     
     const [totalAmount, setTotalAmount] = useState(0);
-    const [status, setStatus] = useState('Dispatched');
+    const [status, setStatus] = useState('Dispatch');
 
     const formatCurrency = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     

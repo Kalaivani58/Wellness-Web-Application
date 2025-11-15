@@ -91,7 +91,7 @@ const OrderSuccessDisplayOperational: React.FC<OrderSuccessDisplayOperationalPro
                                                 <TableCell align="center">₹{item.finalPrice.toLocaleString('en-IN')}</TableCell>
                                                 <TableCell align="center">{item.quantity}</TableCell>
                                                 <TableCell align="center">{item.specification || '---'}</TableCell>
-                                                <TableCell align="center">{item.warranty || '---'}</TableCell>()
+                                                <TableCell align="center">{item.warranty || '---'}</TableCell>
                                             </TableRow>
                                         );
                                     })}

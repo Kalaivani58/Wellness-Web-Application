@@ -130,11 +130,10 @@ const Orders: React.FC<CreateOrderOperationalProps> = ({ }) => {
         </Box>
       </Box>
 
-      {/* REMOVED: The .orders-actions-container is no longer needed 
-      */}
+
 
       <Box className="orders-tab-navigation">
-        {/* ADDED: Wrapper for tabs */}
+
         <Box className="orders-tabs-left">
           <button
             className={`orders-tab ${
@@ -160,7 +159,7 @@ const Orders: React.FC<CreateOrderOperationalProps> = ({ }) => {
           </button>
         </Box>
 
-        {/* MOVED: The "Create Order" button is now inside the tab navigation */}
+   
         {view === 'list' && (
           <Button
             variant="contained"

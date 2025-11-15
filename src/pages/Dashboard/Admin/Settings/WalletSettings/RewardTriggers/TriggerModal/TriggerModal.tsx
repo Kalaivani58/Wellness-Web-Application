@@ -11,7 +11,7 @@ import {
   Switch,
   Button,
   FormControl,
-  FormHelperText
+  FormHelperText,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
@@ -23,8 +23,6 @@ export interface Trigger {
   type: string;
   points: number | string;
   active: boolean;
-  cap: number | string;
-  expiry: string;
 }
 
 interface TriggerModalProps {
@@ -41,13 +39,19 @@ const initialFormState: Trigger = {
   type: '',
   points: '',
   active: true,
-  cap: '',
-  expiry: ''
 };
 
-const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode, triggerData }) => {
+const TriggerModal: React.FC<TriggerModalProps> = ({
+  open,
+  onClose,
+  onSave,
+  mode,
+  triggerData,
+}) => {
   const [formData, setFormData] = useState<Trigger>(initialFormState);
-  const [errors, setErrors] = useState<Partial<Record<keyof Trigger, string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof Trigger, string>>>(
+    {}
+  );
 
   useEffect(() => {
     if (open) {
@@ -56,32 +60,33 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
       } else {
         setFormData(initialFormState);
       }
-
       setErrors({});
     }
   }, [triggerData, mode, open]);
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement | { name?: string; value: unknown }>) => {
+  const handleChange = (
+    event: React.ChangeEvent<
+      HTMLInputElement | { name?: string; value: unknown }
+    >
+  ) => {
     const { name, value } = event.target;
-    setFormData(prev => ({ ...prev, [name as string]: value }));
+    setFormData((prev) => ({ ...prev, [name as string]: value }));
     if (errors[name as keyof Trigger]) {
-      setErrors(prev => ({ ...prev, [name as keyof Trigger]: undefined }));
+      setErrors((prev) => ({ ...prev, [name as keyof Trigger]: undefined }));
     }
   };
 
   const handleSwitchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({ ...prev, active: event.target.checked }));
+    setFormData((prev) => ({ ...prev, active: event.target.checked }));
   };
 
   const validateForm = (): boolean => {
     const newErrors: Partial<Record<keyof Trigger, string>> = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
-    if (!formData.type) newErrors.type = "Trigger Type is required";
-    if (!formData.points) newErrors.points = "Points are required";
-    if (Number(formData.points) < 0) newErrors.points = "Points cannot be negative";
-    if (!formData.cap) newErrors.cap = "Cap is required";
-    if (Number(formData.cap) < 0) newErrors.cap = "Cap cannot be negative";
-    if (!formData.expiry.trim()) newErrors.expiry = "Expiry is required";
+    if (!formData.name.trim()) newErrors.name = 'Name is required';
+    if (!formData.type) newErrors.type = 'Trigger Type is required';
+    if (!formData.points) newErrors.points = 'Points are required';
+    if (Number(formData.points) < 0)
+      newErrors.points = 'Points cannot be negative';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -99,9 +104,11 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
         <Card className="tri-modal-card">
           <Box className="tri-modal-header">
             <Typography variant="h6" className="tri-modal-title">
-              {mode === 'add' ? 'Add Reward Trigger' : 'Edit Reward Trigger'}
+              Reward Triggers
             </Typography>
-            <IconButton onClick={onClose}><CloseIcon /></IconButton>
+            <IconButton onClick={onClose}>
+              <CloseIcon />
+            </IconButton>
           </Box>
           <Box className="tri-modal-card-content">
             <Card className="tri-inner-card">
@@ -109,32 +116,21 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
                 <table className="tri-vendor-modal-table">
                   <thead>
                     <tr>
-                      <th>Name</th>
                       <th>Trigger Type</th>
+                      <th>Name</th>
                       <th>Points</th>
                       <th>Active</th>
-                      <th>Cap</th>
-                      <th>Expiry</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td>
-                        <TextField
-                          required
-                          variant="outlined"
-                          size="small"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          placeholder="Text"
+                        <FormControl
                           fullWidth
-                          error={!!errors.name}
-                          helperText={errors.name}
-                        />
-                      </td>
-                      <td>
-                        <FormControl fullWidth size="small" required error={!!errors.type}>
+                          size="small"
+                          required
+                          error={!!errors.type}
+                        >
                           <Select
                             name="type"
                             value={formData.type}
@@ -148,7 +144,34 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
                             <MenuItem value="Referral">Referral</MenuItem>
                             <MenuItem value="Purchase">Purchase</MenuItem>
                           </Select>
-                          {errors.type && <FormHelperText>{errors.type}</FormHelperText>}
+                          {errors.type && (
+                            <FormHelperText>{errors.type}</FormHelperText>
+                          )}
+                        </FormControl>
+                      </td>
+                      <td>
+                        <FormControl
+                          fullWidth
+                          size="small"
+                          required
+                          error={!!errors.name}
+                        >
+                          <Select
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange as any}
+                            displayEmpty
+                          >
+                            <MenuItem value="" disabled>
+                              Select
+                            </MenuItem>
+                            <MenuItem value="First Class">First Class</MenuItem>
+                            <MenuItem value="PT Referral">PT Referral</MenuItem>
+                            <MenuItem value="Attendance">Attendance</MenuItem>
+                          </Select>
+                          {errors.name && (
+                            <FormHelperText>{errors.name}</FormHelperText>
+                          )}
                         </FormControl>
                       </td>
                       <td>
@@ -180,44 +203,29 @@ const TriggerModal: React.FC<TriggerModalProps> = ({ open, onClose, onSave, mode
                           onChange={handleSwitchChange}
                         />
                       </td>
-                      <td>
-                        <TextField
-                          required
-                          type="number"
-                          variant="outlined"
-                          size="small"
-                          name="cap"
-                          value={formData.cap}
-                          onChange={handleChange}
-                          placeholder="Number"
-                          fullWidth
-                          error={!!errors.cap}
-                          helperText={errors.cap}
-                        />
-                      </td>
-                      <td>
-                        <TextField
-                          required
-                          variant="outlined"
-                          size="small"
-                          name="expiry"
-                          value={formData.expiry}
-                          onChange={handleChange}
-                          placeholder="e.g., 90 days"
-                          fullWidth
-                          error={!!errors.expiry}
-                          helperText={errors.expiry}
-                        />
-                      </td>
                     </tr>
                   </tbody>
                 </table>
               </Box>
+
+              <Box className="tri-modal-footer-pro">
+                <Button
+                  variant="outlined"
+                  className="tri-cancel-btn"
+                  onClick={onClose}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  className="tri-save-btn"
+                  startIcon={<CheckIcon />}
+                  onClick={handleSave}
+                >
+                  Save
+                </Button>
+              </Box>
             </Card>
-          </Box>
-          <Box className="tri-modal-footer-pro">
-            <Button variant="outlined" className="tri-cancel-btn" onClick={onClose}>Cancel</Button>
-            <Button variant="contained" className="tri-save-btn" startIcon={<CheckIcon />} onClick={handleSave}>Save</Button>
           </Box>
         </Card>
       </Box>

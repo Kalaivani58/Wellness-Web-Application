@@ -27,6 +27,15 @@ import dayjs, { Dayjs } from 'dayjs';
 
 import './OrderList.scss';
 
+
+interface OrderListProps {
+    createOrder: (orderData: any, callback?: () => void) => void;
+    updateOrder: (orderId: string | number, orderData: any, callback?: () => void) => void;
+    fetchAllOrders: (params: any, callback: (data: any[]) => void) => void;
+    fetchOrderById: (orderId: string | number, callback: (data: any) => void) => void;
+}
+
+
 const orders = [
   {
     sNo: 1,
@@ -86,7 +95,7 @@ const StatusIndicator = ({ status }: { status: string }) => {
   );
 };
 
-const OrderList = () => {
+const OrderList: React.FC<OrderListProps> = () => {
   const [selectedDate, setSelectedDate] = React.useState<Dayjs | null>(dayjs());
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
