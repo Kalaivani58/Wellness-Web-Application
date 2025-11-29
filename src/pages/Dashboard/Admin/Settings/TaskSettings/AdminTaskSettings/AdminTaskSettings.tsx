@@ -1,9 +1,9 @@
 import React from "react";
 import { Box } from "@mui/material"; 
-import TaskSourceMappingTable from "./TaskSourceMappingTable/TaskSourceMappingTable";
+
 import NotificationsCard from "./NotificationsCard/NotificationsCard";
 import SlaRulesCard from "./SlaRulesCard/SlaRulesCard";
-import './AdminTaskSettings.scss'; // Import the new SCSS file
+import './AdminTaskSettings.scss'; 
 
 interface AdminTaskSettingsProps {
   branchId: number;
@@ -12,7 +12,7 @@ interface AdminTaskSettingsProps {
 const AdminTaskSettings: React.FC<AdminTaskSettingsProps> = () => {
   return (
     <Box className="admin-task-settings-container">
-      <TaskSourceMappingTable />
+
       
 
       <Box className="cards-row-container">

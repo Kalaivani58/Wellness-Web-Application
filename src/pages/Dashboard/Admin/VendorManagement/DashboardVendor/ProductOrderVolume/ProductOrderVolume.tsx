@@ -7,7 +7,6 @@ import {
   FormControl,
   Select,
   MenuItem,
-
   SelectChangeEvent,
 } from '@mui/material';
 
@@ -21,6 +20,10 @@ import {
 } from 'recharts';
 import box from '../../../../../../assets/media/gif/box.gif';
 import './ProductOrderVolume.scss';
+
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 
 const chartData = [
   { name: 'Product 1', quantity: 2800 },
@@ -38,12 +41,53 @@ const ProductOrderVolume: React.FC = () => {
   const calculatedChartHeight = dataPointHeight * chartData.length;
   const [vendor, setVendor] = useState('all');
 
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<
+    'error' | 'warning' | 'info' | 'success'
+  >('success');
+
+  const showAlert = (
+    message: string,
+    severity: 'error' | 'warning' | 'info' | 'success'
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const fetchProductOrderVolume = (
+    params: any,
+    callback: (data: any) => void
+  ) => {
+    apiGet(`${API.GET_VENDOR_PRODUCT_ORDER_VOLUME_API}?${params}`)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          if (callback) callback(res.data);
+        } else {
+          showAlert(
+            res?.status?.message || 'Failed to fetch product order volume.',
+            'error'
+          );
+        }
+      })
+      .catch(() => {
+        showAlert('Error occurred while fetching product order volume.', 'error');
+      });
+  };
+
   const handleVendorChange = (event: SelectChangeEvent) => {
     setVendor(event.target.value as string);
   };
 
   return (
     <Card className="frequently-ordered-card">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <CardContent>
         <Box className="frequently-ordered-header">
           <Box className="frequently-ordered-title">
@@ -69,7 +113,6 @@ const ProductOrderVolume: React.FC = () => {
                 <MenuItem value="vendor2">Vendor 2</MenuItem>
               </Select>
             </FormControl>
-         
           </Box>
         </Box>
 

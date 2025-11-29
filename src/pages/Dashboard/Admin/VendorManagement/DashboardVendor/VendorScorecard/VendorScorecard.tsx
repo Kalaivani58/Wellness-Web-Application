@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, Typography, Box } from '@mui/material';
 import {
   BarChart,
@@ -12,6 +12,10 @@ import {
 import credit from '../../../../../../assets/media/gif/credit.gif';
 import StarIcon from '@mui/icons-material/Star';
 import './VendorScorecard.scss';
+
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 
 const chartData = [
   { name: 'Vendor 1', rating: 2.5 },
@@ -39,8 +43,46 @@ const VendorScorecard: React.FC = () => {
   const dataPointHeight = 50;
   const calculatedChartHeight = dataPointHeight * chartData.length;
 
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<
+    'error' | 'warning' | 'info' | 'success'
+  >('success');
+
+  const showAlert = (
+    message: string,
+    severity: 'error' | 'warning' | 'info' | 'success'
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const fetchVendorScorecard = (callback: (data: any) => void) => {
+    apiGet(API.GET_VENDOR_SCORECARD_API)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          if (callback) callback(res.data);
+        } else {
+          showAlert(
+            res?.status?.message || 'Failed to fetch vendor scorecard.',
+            'error'
+          );
+        }
+      })
+      .catch(() => {
+        showAlert('Error occurred while fetching vendor scorecard.', 'error');
+      });
+  };
+
   return (
     <Card className="vendor-scorecard">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <CardContent>
         <Box className="vendor-scorecard-header">
           <Box className="vendor-scorecard-title">

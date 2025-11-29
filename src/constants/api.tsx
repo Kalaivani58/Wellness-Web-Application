@@ -397,3 +397,15 @@ export const updateOrderApi = (orderId: string | number) =>
 
 export const getOrderByIdApi = (orderId: string | number) =>
   `${BASE_URL}/management/orders/${orderId}`;
+
+export const GET_VENDOR_ORDER_PERFORMANCE_API = `${BASE_URL}/vendor/dashboard/order-performance`;
+
+export const GET_VENDOR_PERFORMANCE_API = `${BASE_URL}/vendor/dashboard/vendor-performance`;
+
+export const GET_VENDOR_PRODUCT_ORDER_VOLUME_API = `${BASE_URL}/vendor/dashboard/product-order-volume`;
+
+export const GET_VENDOR_PRICE_COMPARISON_API = `${BASE_URL}/vendor/dashboard/price-comparison`;
+
+export const GET_VENDOR_PRICE_FLUCTUATION_API = `${BASE_URL}/vendor/dashboard/price-fluctuation`;
+
+export const GET_VENDOR_SCORECARD_API = `${BASE_URL}/vendor/dashboard/vendor-scorecard`;

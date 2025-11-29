@@ -92,6 +92,10 @@
       @include flexBox($align-items: center);
       gap: 0.5rem;
 
+      .points_exp_days-form-control { // <-- This class was added
+        width: 7rem;
+      }
+
       .points_exp_days-select {
         .MuiOutlinedInput-notchedOutline {
           border-color: #d1d5db;

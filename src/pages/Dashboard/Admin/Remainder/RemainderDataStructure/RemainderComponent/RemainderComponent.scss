@@ -20,7 +20,6 @@
 
   .rem-search-input {
     .MuiOutlinedInput-root {
-    
       font-size: 0.9rem;
     }
   }
@@ -40,7 +39,6 @@
 
   .rem-filter-select {
     .MuiOutlinedInput-root {
-    
       font-size: 0.85rem;
 
       .MuiOutlinedInput-notchedOutline {
@@ -65,6 +63,7 @@
       font-weight: 600;
       color: #475569;
       border-bottom: 0.0625rem solid #e2e8f0;
+      white-space: nowrap;
     }
   }
 
@@ -75,241 +74,18 @@
     font-size: 0.8rem;
   }
 
-  .rem-status-cell {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 0.75rem;
-    font-weight: 500;
-
-    .rem-status-dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
+  .rem-date-wrapper {
+    display: flex;
+    flex-direction: column;
+    
+    .rem-date-text {
+      font-size: 0.8rem;
+      color: #334155;
     }
 
-    &.active {
-      .rem-status-dot {
-        background-color: #22c55e;
-      }
-    }
-
-    &.expired {
-      .rem-status-dot {
-        background-color: #ef4444;
-      }
-    }
-  }
-
-  .rem-action-cell {
-    .rem-action-icon-container {
-      @include flexBox($justify-content: center);
-      gap: 0.25rem;
-    }
-
-    .MuiIconButton-root {
-      padding: 0.25rem;
-
-      .MuiSvgIcon-root {
-        font-size: 1.15rem;
-      }
-    }
-  }
-}
-
-.rem-modal-container-remainder-edit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 85rem;
-  max-width: 95%;
-  outline: none;
-
-  .rem-modal-card-remainder-edit {
-    background-color: #ffffff;
-    border-radius: 1rem;
-    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
-    padding: 1rem;
-
-    .rem-modal-header-remainder-edit {
-      @include flexBox($justify-content: space-between, $align-items: center);
-      padding-bottom: 1rem;
-      position: relative;
-
-      .rem-modal-title-remainder-edit {
-        font-weight: 600;
-        font-size: 1.2rem;
-      }
-
-      .rem-close-btn-remainder-edit {
-        position: absolute;
-        top: 0.5rem;
-        right: 0.5rem;
-        color: gray;
-      }
-    }
-
-    .rem-inner-card-remainder-edit {
-      background-color: rgb(232, 244, 240);
-      border-radius: 0.8rem;
-      box-shadow: 0.15rem 0.15rem rgb(160, 178, 174);
-      border: 0.06rem solid rgb(116, 116, 116);
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .rem-form-content-card {
-      background-color: #ffffff;
-      border-radius: 0.75rem;
-      border: 0.0625rem solid #eaf0f0;
-      overflow: hidden;
-      padding: 0;
-
-      .MuiTableHead-root .MuiTableCell-root,
-      .MuiTableBody-root .MuiTableCell-root {
-        &:last-child {
-          width: 12rem;
-        }
-      }
-
-      .MuiTableHead-root .MuiTableCell-root {
-        color: #334155;
-        text-align: center;
-        font-weight: 600;
-        font-size: 0.9rem;
-        padding: 0.75rem;
-        border-bottom: 1px solid #dee2e6;
-        background-color: #ffffff;
-
-        &:nth-child(even) {
-          background-color: #f8f9fa;
-        }
-      }
-
-      .MuiTableBody-root .MuiTableCell-root {
-        padding: 0.8rem;
-        border-bottom: none;
-        background-color: #ffffff;
-
-        &:nth-child(even) {
-          background-color: #f8f9fa;
-        }
-      }
-
-      .MuiOutlinedInput-root {
-        height: 2.5rem;
-        background-color: #fff;
-
-        .MuiOutlinedInput-notchedOutline {
-          border: 0.0625rem solid #d0d5dd;
-        }
-
-        &:hover .MuiOutlinedInput-notchedOutline {
-          border-color: #a0a8b4;
-        }
-
-        &.Mui-focused .MuiOutlinedInput-notchedOutline {
-          border: 0.125rem solid #00b074;
-        }
-      }
-
-      .MuiSelect-select {
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-      }
-
-      .MuiOutlinedInput-input {
-        padding: 0.625rem 0.875rem;
-      }
-    }
-
-    .rem-modal-footer-remainder-edit {
-      @include flexBox($justify-content: flex-end);
-      gap: 1rem;
-      margin-top: 1.5rem;
-
-      .rem-cancel-btn-remainder-edit {
-        border-radius: 0.5rem;
-        text-transform: none;
-        border-color: #d1d1d1;
-        color: #555;
-      }
-
-      .rem-save-btn-remainder-edit {
-        background-color: #00b074;
-        border-radius: 0.5rem;
-        text-transform: none;
-
-        &:hover {
-          background-color: #00965e;
-        }
-      }
-    }
-  }
-}
-
-.rem-modal-container-del {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 28rem;
-  max-width: 90%;
-  outline: none;
-
-  .rem-modal-card-del {
-    background-color: #ffffff;
-    border-radius: 0.75rem;
-    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.15);
-    padding: 1rem 1.5rem 1.5rem 1.5rem;
-
-    .rem-modal-header-del {
-      @include flexBox($justify-content: space-between, $align-items: center);
-      margin-bottom: 1rem;
-
-      .rem-modal-title-del {
-        font-weight: 600;
-        font-size: 1.25rem;
-      }
-    }
-
-    .MuiCardContent-root {
-      padding: 0.5rem 0;
-      font-size: 1rem;
-      color: #333;
-    }
-
-    .rem-modal-footer-del {
-      @include flexBox($justify-content: flex-end);
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-      padding: 0;
-
-      .MuiButton-root {
-        text-transform: none;
-        border-radius: 0.375rem;
-        font-weight: 600;
-        padding: 0.375rem 1.5rem;
-      }
-
-      .rem-cancel-btn {
-        border-color: #cccccc;
-        color: #555555;
-
-        &:hover {
-          background-color: #f5f5f5;
-          border-color: #aaaaaa;
-        }
-      }
-
-      .rem-delete-btn {
-        &:hover {
-          background-color: #c82333;
-        }
-      }
+    .rem-time-text {
+      font-size: 0.75rem;
+      color: #64748b;
     }
   }
 }

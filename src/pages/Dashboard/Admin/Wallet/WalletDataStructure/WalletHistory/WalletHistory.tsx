@@ -195,17 +195,39 @@ const WalletHistoryRedeemedPopup: React.FC<PopupProps> = ({ member, onClose }) =
                 </TableRow>
               </TableHead>
               <TableBody>
-                {member.redemptionBreakdown.map((row) => (
-                  <TableRow key={row.sno}>
-                    <TableCell>{row.sno}</TableCell>
-                    <TableCell>{row.redemptionType}</TableCell>
-                    <TableCell>{row.name}</TableCell>
-                    <TableCell>{row.pointsRedeemed}</TableCell>
-                    <TableCell>{row.transactionDate}</TableCell>
-                    <TableCell>{row.expiryDate}</TableCell>
-                    <TableCell>{row.status}</TableCell>
-                  </TableRow>
-                ))}
+                {member.redemptionBreakdown.map((row) => {
+                  let statusClassName = "";
+                  switch (row.status) {
+                    case "Active":
+                      statusClassName = "status-active";
+                      break;
+                    case "Redeemed":
+                      statusClassName = "status-redeemed";
+                      break;
+                    case "Expired":
+                      statusClassName = "status-expired";
+                      break;
+                  }
+
+                  return (
+                    <TableRow key={row.sno}>
+                      <TableCell>{row.sno}</TableCell>
+                      <TableCell>{row.redemptionType}</TableCell>
+                      <TableCell>{row.name}</TableCell>
+                      <TableCell>{row.pointsRedeemed}</TableCell>
+                      <TableCell>{row.transactionDate}</TableCell>
+                      <TableCell>{row.expiryDate}</TableCell>
+                      <TableCell>
+                        <Box className="wallet_history_redeemed_status_cell">
+                          <Box
+                            className={`wallet_history_redeemed_status_circle ${statusClassName}`}
+                          />
+                          {row.status}
+                        </Box>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </TableContainer>

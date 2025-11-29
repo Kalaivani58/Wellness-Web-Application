@@ -7,7 +7,7 @@
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   max-width: 29rem;
-  height: 25rem; 
+  height: 24rem; 
   margin: auto;
   background-color: #fff;
 
@@ -47,7 +47,7 @@
 
   .chart-container-pattern {
       @include flexBox($direction: row);
-    height: 20rem; 
+    height: 19rem; 
 
     .y-axis-container-pattern {
       width: 2.5rem;
@@ -61,7 +61,7 @@
     
 
         &::-webkit-scrollbar {
-        height: 0.5rem;
+        height: 0.3rem;
       }
       &::-webkit-scrollbar-thumb {
         background-color: #d1d5db;

@@ -25,7 +25,6 @@
   .reward-table-card {
     border-radius: 0.75rem;
     overflow: hidden;
-   
     border: 0.0313rem solid rgb(116, 116, 116);
 
     .reward-table-header {
@@ -41,7 +40,6 @@
         font-weight: 600;
         font-size: 0.875rem;
 
-        // Added: Set small width for 3rd (Points) header
         &:nth-child(3) {
           flex: 0 0 8rem;
         }
@@ -75,27 +73,26 @@
       border-collapse: collapse;
       table-layout: fixed;
 
-      td {
+      &__cell {
         padding: 1rem 1.25rem;
         text-align: center;
         color: #4b5563;
         font-size: 0.875rem;
         vertical-align: middle;
 
-        // Added: Set small width for 3rd (Points) column
         &:nth-child(3) {
           width: 8rem;
         }
       }
 
-      tbody {
-        tr {
+      &__body {
+        .reward-triggers-table__row {
           &:not(:last-child) {
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 0.0625rem solid #e5e7eb;
           }
         }
 
-        td {
+        .reward-triggers-table__cell {
           .MuiSvgIcon-root {
             font-size: 1.25rem;
             color: #6b7280;

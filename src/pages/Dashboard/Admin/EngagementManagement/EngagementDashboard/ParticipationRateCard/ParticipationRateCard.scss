@@ -6,7 +6,7 @@
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   max-width: 29rem;
-  min-height: 24rem;
+  min-height: 22rem;
   margin: auto;
   background-color: #fff;
   padding-bottom: 1rem;
@@ -14,7 +14,7 @@
   flex-direction: column;
 
   .MuiCardHeader-title {
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
     color: #1e293b;
   }
@@ -29,10 +29,6 @@
     border: 0.063rem solid #e0e0e0;
     border-radius: 0.5rem;
     @include flexBox($align-items: center, $justify-content: center);
-
-    .MuiSvgIcon-root {
-      font-size: 1rem;
-    }
   }
 
   .gif-Participation-action {
@@ -41,26 +37,79 @@
     object-fit: contain;
   }
 
-  .chart-container-prc {
+  .card-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    padding: 0 1.5rem 1rem 1.5rem;
+    align-items: center;
+    justify-content: space-between; 
     flex-grow: 1;
+    gap: 1.5rem; 
+  }
+
+  .stats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0; 
+  }
+
+  .stat-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    background-color: #fff;
+    min-width: 140px; 
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      svg {
+        opacity: 0.9;
+        flex-shrink: 0;
+      }
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      padding-left: 0.2rem;
+    }
+  }
+
+  .chart-container-prc {
+    position: relative;
+    width: 160px; 
+    height: 160px;
+    flex-shrink: 0; 
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-right: -1.5rem;
+    
   }
 
   .inner-content-circle-prc {
-    filter: drop-shadow(0px 0px 10px rgba(79, 70, 229, 0.35));
+    filter: drop-shadow(0px 0px 15px rgba(79, 70, 229, 0.15));
   }
 
-  .chart-label-text-prc {
-    fill: #6b7280;
-    font-size: 0.95rem;
-  }
-
-  .chart-value-text-prc {
-    fill: #1f2937;
-    font-size: 1.6rem;
-    font-weight: 600;
-
+  .chart-percentage-text-prc {
+    fill: #1e293b;
+    font-size: 1.25rem;
+    font-weight: 700;
   }
 }

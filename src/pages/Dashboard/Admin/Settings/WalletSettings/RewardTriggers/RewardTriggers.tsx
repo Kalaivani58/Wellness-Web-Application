@@ -71,7 +71,6 @@ const RewardTriggers = () => {
     setIsModalOpen(true);
   };
 
-
   const handleSaveTrigger = (formData: Trigger) => {
     if (modalMode === 'add') {
       const newTrigger = { ...formData, id: new Date().getTime() };
@@ -120,13 +119,19 @@ const RewardTriggers = () => {
           </Box>
           <Box className="reward-table-scroll-container">
             <table className="reward-triggers-table">
-              <tbody>
+              <tbody className="reward-triggers-table__body">
                 {triggers.map((trigger) => (
-                  <tr key={trigger.id}>
-                    <td>{trigger.type}</td>
-                    <td>{trigger.name}</td>
-                    <td>{trigger.points}</td>
-                    <td>
+                  <tr key={trigger.id} className="reward-triggers-table__row">
+                    <td className="reward-triggers-table__cell">
+                      {trigger.type}
+                    </td>
+                    <td className="reward-triggers-table__cell">
+                      {trigger.name}
+                    </td>
+                    <td className="reward-triggers-table__cell">
+                      {trigger.points}
+                    </td>
+                    <td className="reward-triggers-table__cell">
                       <Switch
                         disableRipple
                         classes={{
@@ -140,7 +145,7 @@ const RewardTriggers = () => {
                         onChange={() => handleToggleActive(trigger.id!)}
                       />
                     </td>
-                    <td>
+                    <td className="reward-triggers-table__cell">
                       <IconButton
                         size="small"
                         onClick={() => handleOpenEditModal(trigger)}

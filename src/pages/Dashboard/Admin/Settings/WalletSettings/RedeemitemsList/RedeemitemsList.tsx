@@ -35,7 +35,7 @@ const initialRedeemItems: RedeemItem[] = [
     { id: 3, name: 'Attendance', redeemName: '₹200 Voucher', points: 100, validity: '01/05/2025 - 31/12/2025', maxQty: 50, active: false },
 ];
 
-// Error state type
+
 interface FormErrors {
     name: boolean;
     redeemName: boolean;
@@ -69,7 +69,7 @@ const AddRedeemItemPopup: React.FC<AddRedeemItemPopupProps> = ({ isOpen, onClose
         const value = e.target.value;
         if (value === '' || /^[0-9]+$/.test(value)) {
             setter(value === '' ? '' : parseInt(value, 10));
-            // Clear error on change
+      
             if (errors[fieldName]) {
                 setErrors(prev => ({ ...prev, [fieldName]: false }));
             }
@@ -86,13 +86,13 @@ const AddRedeemItemPopup: React.FC<AddRedeemItemPopupProps> = ({ isOpen, onClose
             maxQuantity: maxQuantity === '',
         };
         setErrors(newErrors);
-        // Return true if there are no errors
+ 
         return !Object.values(newErrors).some(error => error);
     };
 
     const handleSave = () => {
         if (validateForm()) {
-            // All fields are valid
+  
             const formattedStartDate = (startDate as Dayjs).format('DD/MM/YYYY');
             const formattedEndDate = (endDate as Dayjs).format('DD/MM/YYYY');
             const validityPeriod = `${formattedStartDate} - ${formattedEndDate}`;
@@ -104,14 +104,14 @@ const AddRedeemItemPopup: React.FC<AddRedeemItemPopupProps> = ({ isOpen, onClose
                 validity: validityPeriod,
                 maxQty: maxQuantity as number,
             });
-            // Reset fields
+     
             setName('');
             setRedeemName('');
             setPointsRequired('');
             setStartDate(null);
             setEndDate(null);
             setMaxQuantity('');
-            // Reset errors
+  
             setErrors({
                 name: false,
                 redeemName: false,
@@ -122,7 +122,7 @@ const AddRedeemItemPopup: React.FC<AddRedeemItemPopupProps> = ({ isOpen, onClose
             });
             onClose();
         }
-        // No else block needed, errors will be displayed
+    
     };
 
     return (

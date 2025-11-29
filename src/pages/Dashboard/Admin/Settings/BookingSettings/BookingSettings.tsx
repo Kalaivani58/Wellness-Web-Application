@@ -1,30 +1,26 @@
-import React from 'react'
-import ClassBuilder from './ClassBuilder/ClassBuilder';
-import ClassManagementConsole from './ClassManagementConsole/ClassManagementConsole';
-import TrialSettingsCard from './TrialSettingsCard/TrialSettingsCard';
-import ConfigurationCard from './ConfigurationCard/ConfigurationCard';
-import { Box } from '@mui/material';
+import React from 'react';
 import './BookingSettings.scss';
+import AdminBooking from './AdminBooking/AdminBooking';
+import MDBooking from './MDBooking/MDBooking';
 
 
+const useUserRole = () => {
+
+  return 'md'; 
+};
 
 const BookingSettings: React.FC = () => {
-  return (
-    <>
-      <ClassBuilder />
-      <ClassManagementConsole />
+  const userRole = useUserRole();
 
- 
-      <Box className="settings-row">
-        <Box className="settings-col">
-          <TrialSettingsCard />
-        </Box>
-        <Box className="settings-col">
-          <ConfigurationCard />
-        </Box>
-      </Box>
-    </>
-  )
+  if (userRole === 'admin') {
+    return <AdminBooking />;
+  }
+
+  if (userRole === 'md') {
+    return <MDBooking />;
+  }
+
+  return null;
 }
 
-export default BookingSettings
+export default BookingSettings;

@@ -5,8 +5,9 @@ import VisualScheduler from './VisualScheduler/VisualScheduler'
 const Admin:React.FC = () => {
     return (
         <>
+          <VisualScheduler/>
      <SessionSettingsBuilder/>
-     <VisualScheduler/>
+   
      </>
     )
 }

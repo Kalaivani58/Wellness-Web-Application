@@ -5,14 +5,15 @@ import BufferPolicySettings from './BufferPolicySettings/BufferPolicySettings'
 
 
 
-const MD:React.FC = () => {
+const MD: React.FC = () => {
     return (
         <>
-    <MDSessionBuilder/>
-    <MDVisualScheduler/>
-    <BufferPolicySettings/>
-  
-     </>
+            <MDVisualScheduler />
+            <MDSessionBuilder />
+
+            <BufferPolicySettings />
+
+        </>
     )
 }
 

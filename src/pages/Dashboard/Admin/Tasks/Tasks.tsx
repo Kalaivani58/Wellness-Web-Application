@@ -12,7 +12,7 @@ import dayjs from "dayjs";
 import CustomAlert from "../../../../components/Alert/CustomAlert";
 import { apiGet } from "../../../../services/ApiServices";
 import * as API from "../../../../constants/api";
-import DataView from "./DataView/DataView";
+import DataStructureTask from "./DataStructureTask/DataStructureTask";
 import TasksDashboard from "./TaskDashboard/TaskDashboard";
 import "./Tasks.scss";
 
@@ -22,8 +22,8 @@ interface Branch {
 }
 
 const Tasks: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"dashboard" | "data-view">(
-    "data-view"
+  const [activeTab, setActiveTab] = useState<"dashboard" | "DataStructureTask">(
+    "DataStructureTask"
   );
 
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -117,10 +117,10 @@ const Tasks: React.FC = () => {
 
       <Box className="tasks-tab-navigation">
         <button
-          className={`tasks-tab ${activeTab === "data-view" ? "active" : ""}`}
-          onClick={() => setActiveTab("data-view")}
+          className={`tasks-tab ${activeTab === "DataStructureTask" ? "active" : ""}`}
+          onClick={() => setActiveTab("DataStructureTask")}
         >
-          Data View
+         Data Structure
         </button>
         <button
           className={`tasks-tab ${activeTab === "dashboard" ? "active" : ""}`}
@@ -131,8 +131,8 @@ const Tasks: React.FC = () => {
       </Box>
 
       <Box className="tasks-tab-content">
-        {activeTab === "data-view" && branchId !== null && (
-          <DataView branchId={branchId} />
+        {activeTab === "DataStructureTask" && branchId !== null && (
+          <DataStructureTask branchId={branchId} />
         )}
         {activeTab === "dashboard" && branchId !== null && (
           <TasksDashboard branchId={branchId} />

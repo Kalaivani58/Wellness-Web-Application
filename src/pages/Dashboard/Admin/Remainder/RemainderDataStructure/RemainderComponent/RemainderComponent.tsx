@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Card,
   CardContent,
@@ -13,12 +13,9 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  IconButton,
   Box,
+  TablePagination,
   Typography,
-  Button,
-  Modal,
-  SelectChangeEvent,
 } from '@mui/material';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -27,12 +24,8 @@ import {
   Tune as TuneIcon,
   SwapVert as SwapVertIcon,
   Sync as SyncIcon,
-  Delete as DeleteIcon,
-  Edit,
-  Close as CloseIcon,
 } from '@mui/icons-material';
 import { Dayjs } from 'dayjs';
-import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 import searchGif from "../../../../../../assets/media/gif/search.gif";
 import './RemainderComponent.scss';
 
@@ -48,197 +41,36 @@ interface Reminder {
   type: string;
   mode: string;
   triggerDate: string;
-  expiryDate: string;
-  status: 'Active' | 'Expired';
+  noOfMembers: number;
 }
 
 const remindersData: Reminder[] = [
-  { id: 1, name: 'Membership Renewal Due in 7 Days', service: 'Membership', audience: 'Upgrade offers', type: 'Action-Oriented', mode: 'In App, Email', triggerDate: '15/06/2025 10:30 AM', expiryDate: '16/06/2025 10:30 AM', status: 'Active' },
-  { id: 2, name: 'PT Session Tomorrow', service: 'PT Session', audience: 'PT Members', type: 'Informational', mode: 'In App', triggerDate: '15/06/2025 11:00 AM', expiryDate: '16/06/2025 11:00 AM', status: 'Active' },
-  { id: 3, name: 'Inventory Audit Pending', service: 'Inventory', audience: 'Operational', type: 'Escalation', mode: 'Email', triggerDate: '15/06/2025 09:15 AM', expiryDate: '16/06/2025 09:15 AM', status: 'Expired' },
+  { id: 1, name: 'Membership Renewal Due in 7 Days', service: 'Membership', audience: 'Upgrade offers', type: 'Action-Oriented', mode: 'In App, Email', triggerDate: '15/06/2025 10:30', noOfMembers: 100 },
+  { id: 2, name: 'PT Session Tomorrow', service: 'PT Session', audience: 'PT Members', type: 'Informational', mode: 'In App', triggerDate: '15/06/2025 10:30', noOfMembers: 200 },
+  { id: 3, name: 'Inventory Audit Pending', service: 'Inventory', audience: 'Operational', type: 'Escalation', mode: 'Email', triggerDate: '15/06/2025 10:30', noOfMembers: 500 },
 ];
 
-const StatusDisplay: React.FC<{ status: Reminder['status'] }> = ({ status }) => (
-  <Box className={`rem-status-cell ${status.toLowerCase()}`}>
-    <span className="rem-status-dot" />
-    <Typography variant="body2" component="span">{status}</Typography>
-  </Box>
-);
-
-interface EditModalProps {
-  open: boolean;
-  onClose: () => void;
-  reminder: Reminder | null;
-  onSave: (reminder: Reminder) => void;
-}
-
-const EditReminderModal: React.FC<EditModalProps> = ({ open, onClose, reminder, onSave }) => {
-  const [editedData, setEditedData] = useState<Reminder | null>(reminder);
-
-  useEffect(() => {
-    setEditedData(reminder);
-  }, [reminder]);
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    if (editedData) {
-      setEditedData({ ...editedData, [name]: value });
-    }
-  };
-
-  const handleSelectChange = (event: SelectChangeEvent<string>) => {
-    const { name, value } = event.target;
-    if (editedData) {
-      setEditedData({ ...editedData, [name]: value as Reminder['status'] });
-    }
-  };
-
-  const handleUpdateClick = () => {
-    if (editedData) {
-      onSave(editedData);
-    }
-  };
-
-  if (!editedData) return null;
-
-  return (
-    <Modal open={open} onClose={onClose}>
-      <Box className="rem-modal-container-remainder-edit">
-        <Box className="rem-modal-card-remainder-edit">
-          <Box className="rem-modal-header-remainder-edit">
-            <Typography className="rem-modal-title-remainder-edit">Edit Reminder</Typography>
-            <IconButton onClick={onClose} className="rem-close-btn-remainder-edit"><CloseIcon /></IconButton>
-          </Box>
-          <Box className="rem-inner-card-remainder-edit">
-            <Box className="rem-form-content-card">
-              <TableContainer>
-                <Table>
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>Reminder Name</TableCell>
-                      <TableCell>Service</TableCell>
-                      <TableCell>Target Audience</TableCell>
-                      <TableCell>Reminder Type</TableCell>
-                      <TableCell>Mode</TableCell>
-                      <TableCell>Status</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell>
-                        <TextField name="name" value={editedData.name} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="service" value={editedData.service} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="audience" value={editedData.audience} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="type" value={editedData.type} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <TextField name="mode" value={editedData.mode} onChange={handleChange} variant="outlined" fullWidth />
-                      </TableCell>
-                      <TableCell>
-                        <FormControl variant="outlined" fullWidth>
-                          <Select name="status" value={editedData.status} onChange={handleSelectChange}>
-                            <MenuItem value="Active">Active</MenuItem>
-                            <MenuItem value="Expired">Expired</MenuItem>
-                          </Select>
-                        </FormControl>
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </TableContainer>
-            </Box>
-          </Box>
-          <Box className="rem-modal-footer-remainder-edit">
-            <Button variant="outlined" className="rem-cancel-btn-remainder-edit" onClick={onClose}>Cancel</Button>
-            <Button variant="contained" className="rem-save-btn-remainder-edit" onClick={handleUpdateClick}>Update</Button>
-          </Box>
-        </Box>
-      </Box>
-    </Modal>
-  );
-};
-
-interface DeleteModalProps {
-  open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-}
-
-const DeleteConfirmationModal: React.FC<DeleteModalProps> = ({ open, onClose, onConfirm }) => (
-  <Modal open={open} onClose={onClose}>
-    <Box className="rem-modal-container-del">
-      <Box className="rem-modal-card-del">
-        <Box className="rem-modal-header-del">
-          <Typography className="rem-modal-title-del">Confirm Deletion</Typography>
-          <IconButton onClick={onClose} size="small"><CloseIcon /></IconButton>
-        </Box>
-        <Typography>Are you sure you want to delete this reminder?</Typography>
-        <Box className="rem-modal-footer-del">
-          <Button variant="outlined" className="rem-cancel-btn" onClick={onClose}>Cancel</Button>
-          <Button variant="contained" color="error" className="rem-delete-btn" onClick={onConfirm}>Delete</Button>
-        </Box>
-      </Box>
-    </Box>
-  </Modal>
-);
-
-const RemainderComponent:React.FC<RemainderComponentProps > = () => {
-  const [reminders, setReminders] = useState<Reminder[]>(remindersData);
+const RemainderComponent: React.FC<RemainderComponentProps> = () => {
+  const [reminders] = useState<Reminder[]>(remindersData);
   const [serviceType, setServiceType] = useState('all');
   const [date, setDate] = useState<Dayjs | null>(null);
   const [reminderType, setReminderType] = useState('all');
   const [status, setStatus] = useState('all');
-  const [editModalOpen, setEditModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-  const [selectedReminder, setSelectedReminder] = useState<Reminder | null>(null);
-  const [isAlertVisible, setIsAlertVisible] = useState(false);
-  const [alertMessage, setAlertMessage] = useState("");
-  const [alertSeverity, setAlertSeverity] = useState<"error" | "warning" | "info" | "success">("success");
 
-  const showAlert = (message: string, severity: "error" | "warning" | "info" | "success") => {
-    setAlertMessage(message);
-    setAlertSeverity(severity);
-    setIsAlertVisible(true);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+
+  const handleChangePage = (_event: unknown, newPage: number) => {
+    setPage(newPage);
   };
 
-  const handleEditClick = (reminder: Reminder) => {
-    setSelectedReminder(reminder);
-    setEditModalOpen(true);
-  };
-
-  const handleDeleteClick = (reminder: Reminder) => {
-    setSelectedReminder(reminder);
-    setDeleteModalOpen(true);
-  };
-
-  const handleSaveReminder = (updatedReminder: Reminder) => {
-    setReminders(reminders.map(r => r.id === updatedReminder.id ? updatedReminder : r));
-    setEditModalOpen(false);
-    showAlert("Reminder updated successfully!", "success");
-  };
-
-  const handleConfirmDelete = () => {
-    if (selectedReminder) {
-      setReminders(reminders.filter(r => r.id !== selectedReminder.id));
-      setDeleteModalOpen(false);
-      showAlert("Reminder deleted successfully!", "success");
-    }
+  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
   };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <CustomAlert
-        message={alertMessage}
-        severity={alertSeverity}
-        isVisible={isAlertVisible}
-        onClose={() => setIsAlertVisible(false)}
-      />
       <Box className="rem-remainder-page-container">
         <Card className="rem-remainder-table-card">
           <CardContent>
@@ -276,7 +108,7 @@ const RemainderComponent:React.FC<RemainderComponentProps > = () => {
                 <DateTimePicker
                   value={date}
                   onChange={(newDate) => setDate(newDate)}
-                  renderInput={(params) => <TextField {...params} size="small" label="Select Date & Time" />}
+                  renderInput={(params) => <TextField {...params} size="small" label="Select Date" />}
                 />
                 <FormControl size="small" className="rem-filter-select">
                   <Select
@@ -288,7 +120,7 @@ const RemainderComponent:React.FC<RemainderComponentProps > = () => {
                       </InputAdornment>
                     }
                   >
-                    <MenuItem value="all">Reminder Type</MenuItem>
+                    <MenuItem value="all">Remainder Type</MenuItem>
                     <MenuItem value="Escalation">Escalation</MenuItem>
                     <MenuItem value="Informational">Informational</MenuItem>
                     <MenuItem value="Action-Oriented">Action-Oriented</MenuItem>
@@ -320,58 +152,47 @@ const RemainderComponent:React.FC<RemainderComponentProps > = () => {
                     <TableCell className="rem-table-cell">Reminder Name</TableCell>
                     <TableCell className="rem-table-cell">Service</TableCell>
                     <TableCell className="rem-table-cell">Target Audience</TableCell>
-                    <TableCell className="rem-table-cell">Reminder Type</TableCell>
+                    <TableCell className="rem-table-cell">Remainder Type</TableCell>
                     <TableCell className="rem-table-cell">Mode</TableCell>
                     <TableCell className="rem-table-cell">Trigger Date</TableCell>
-                    <TableCell className="rem-table-cell">Expiry Date</TableCell>
-                    <TableCell className="rem-table-cell">Status</TableCell>
-                    <TableCell className="rem-table-cell">Action</TableCell>
+                    <TableCell className="rem-table-cell">No of Members</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {reminders.map((row, index) => (
+                  {reminders
+                    .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                    .map((row, index) => (
                     <TableRow key={row.id}>
-                      <TableCell className="rem-table-cell">{index + 1}</TableCell>
+                      <TableCell className="rem-table-cell">{page * rowsPerPage + index + 1}</TableCell>
                       <TableCell className="rem-table-cell">{row.name}</TableCell>
                       <TableCell className="rem-table-cell">{row.service}</TableCell>
                       <TableCell className="rem-table-cell">{row.audience}</TableCell>
                       <TableCell className="rem-table-cell">{row.type}</TableCell>
                       <TableCell className="rem-table-cell">{row.mode}</TableCell>
-                      <TableCell className="rem-table-cell">{row.triggerDate}</TableCell>
-                      <TableCell className="rem-table-cell">{row.expiryDate}</TableCell>
                       <TableCell className="rem-table-cell">
-                        <StatusDisplay status={row.status} />
-                      </TableCell>
-                      <TableCell className="rem-table-cell rem-action-cell">
-                        <Box className="rem-action-icon-container">
-                          <IconButton size="small" onClick={() => handleEditClick(row)}>
-                            <Edit fontSize="small" />
-                          </IconButton>
-                          <IconButton size="small" onClick={() => handleDeleteClick(row)}>
-                            <DeleteIcon fontSize="small" />
-                          </IconButton>
+                        <Box className="rem-date-wrapper">
+                          <Typography className="rem-date-text">{row.triggerDate.split(' ')[0]}</Typography>
+                          <Typography className="rem-time-text">{row.triggerDate.split(' ')[1]}</Typography>
                         </Box>
                       </TableCell>
+                      <TableCell className="rem-table-cell">{row.noOfMembers}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
             </TableContainer>
+            <TablePagination
+              rowsPerPageOptions={[10]}
+              component="div"
+              count={reminders.length}
+              rowsPerPage={rowsPerPage}
+              page={page}
+              onPageChange={handleChangePage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+            />
           </CardContent>
         </Card>
       </Box>
-
-      <EditReminderModal
-        open={editModalOpen}
-        onClose={() => setEditModalOpen(false)}
-        reminder={selectedReminder}
-        onSave={handleSaveReminder}
-      />
-      <DeleteConfirmationModal
-        open={deleteModalOpen}
-        onClose={() => setDeleteModalOpen(false)}
-        onConfirm={handleConfirmDelete}
-      />
     </LocalizationProvider>
   );
 };

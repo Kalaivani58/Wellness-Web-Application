@@ -1,0 +1,130 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.class-management-card {
+  border-radius: 0.75rem;
+  box-shadow: 0.25rem 0.25rem rgb(160, 178, 174);
+  background-color: #fff;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 0.0625rem solid rgb(116, 116, 116);
+
+  .console-title {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #37474f;
+  }
+
+  .console-filters {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    @include flexBox($justify-content: space-between, $align-items: center);
+
+    .right-filters {
+      gap: 1rem;
+      @include flexBox($align-items: center);
+    }
+  }
+
+  .console-table-container {
+    box-shadow: none;
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 16rem;
+
+     &::-webkit-scrollbar {
+        height: 5px;
+        width: 5px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: #E5E7EB;
+        border-radius: 4px;
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+    .console-table-header {
+      background-color: rgb(46, 171, 131);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      .MuiTableCell-root {
+        color: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    }
+
+    .MuiTableCell-root {
+      text-align: center;
+      vertical-align: middle;
+      padding: 0.75rem;
+    }
+
+    .class-table-image {
+      width: 3.75rem;
+      height: 2.5rem;
+      object-fit: cover;
+      border-radius: 0.25rem;
+    }
+  }
+}
+
+.reason-modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30rem; 
+  outline: none;
+
+  .reason-modal-card {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .reason-modal-header {
+    @include flexBox($justify-content: space-between, $align-items: center);
+    padding-bottom: 0.5rem;
+
+    .reason-modal-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+  }
+
+  .reason-modal-content {
+    padding: 1rem 0;
+    
+    .reason-input {
+      .MuiOutlinedInput-root {
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .reason-modal-footer {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 0.5rem;
+
+    .send-btn-reason {
+      background-color: #2eab83; 
+      color: white;
+      text-transform: none;
+      font-weight: 500;
+      border-radius: 0.4rem;
+      padding: 0.4rem 1.5rem;
+
+      &:hover {
+        background-color: #26916e;
+      }
+    }
+  }
+}

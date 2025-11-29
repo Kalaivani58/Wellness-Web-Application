@@ -9,7 +9,6 @@
   margin-top: 2rem;
   @include flexBox($direction: column);
   gap: 0.75rem;
-
   background-color: #ffffff;
 
   .wallet_history_header {
@@ -49,7 +48,7 @@
         border-bottom: 0.0625rem solid #f0f0f0;
         vertical-align: middle;
         padding: 0.6rem 0.75rem;
-        text-align: center; // Added for general centering
+        text-align: center;
       }
 
       .MuiTableHead-root {
@@ -62,11 +61,10 @@
           top: 0;
           background-color: #ffffff;
           z-index: 1;
-          text-align: center; // Added for header centering
+          text-align: center;
         }
       }
 
-      // Override for Member Name column (2nd child) to keep it left-aligned
       .MuiTableHead-root .MuiTableCell-root:nth-child(2),
       .MuiTableBody-root .MuiTableCell-root:nth-child(2) {
         text-align: left;
@@ -74,14 +72,15 @@
     }
 
     .MuiTableBody-root {
-       .wallet_history_points_cell {
+      .wallet_history_points_cell {
         cursor: pointer;
         font-weight: 500;
         text-decoration: underline;
+        text-underline-offset: 0.25rem;
         transition: text-shadow 0.3s ease;
 
         &:hover {
-          text-shadow: 0 0 8px rgba(0, 0, 255, 0.7);
+          text-shadow: 0 0 0.5rem rgba(0, 0, 255, 0.7);
         }
       }
     }
@@ -109,9 +108,9 @@
   border-radius: 0.75rem;
   padding: 1.5rem;
   width: 90%;
-  max-width: 800px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e0e0e0;
+  max-width: 50rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+  border: 0.0625rem solid #e0e0e0;
   @include flexBox($direction: column);
   gap: 1rem;
 
@@ -144,7 +143,7 @@
 
       .MuiTableCell-root {
         padding: 0.75rem;
-        border: 1px solid #e0e0e0;
+        border: 0.0625rem solid #e0e0e0;
         text-align: center;
         font-size: 0.85rem;
       }
@@ -170,12 +169,14 @@
     margin-top: 2rem;
 
     .wallet_history_cancel_button {
-      border-color: #ccc;
+      background-color:rgb(46,171,131);
+      border-color: rgb(46,171,131); 
       border-radius: 0.5rem;
-      color: #555;
+      color: #fff;
+
       &:hover {
-        background-color: #f7f7f7;
-        border-color: #bbb;
+        background-color: rgb(46,173,133);
+        border-color: rgb(46,173,133); 
       }
     }
   }
@@ -190,9 +191,9 @@
   border-radius: 0.75rem;
   padding: 1.5rem;
   width: 90%;
-  max-width: 1000px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e0e0e0;
+  max-width: 62.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+  border: 0.0625rem solid #e0e0e0;
   @include flexBox($direction: column);
   gap: 1rem;
 
@@ -226,10 +227,11 @@
 
       .MuiTableCell-root {
         padding: 0.75rem;
-        border: 1px solid #e0e0e0;
+        border: 0.0625rem solid #e0e0e0;
         text-align: center;
         font-size: 0.85rem;
         white-space: nowrap;
+        vertical-align: middle;
       }
 
       .MuiTableHead-root .MuiTableCell-root {
@@ -245,6 +247,30 @@
       .MuiTableBody-root .MuiTableCell-root:nth-child(even) {
         background-color: #fff;
       }
+
+      .MuiTableBody-root {
+        .wallet_history_redeemed_status_cell {
+          @include flexBox($justify-content: center, $align-items: center);
+          gap: 0.5rem;
+        }
+
+        .wallet_history_redeemed_status_circle {
+          width: 0.5rem;
+          height: 0.5rem;
+          border-radius: 50%;
+          flex-shrink: 0;
+
+          &.status-active {
+            background-color: #4CAF50; 
+          }
+          &.status-redeemed {
+            background-color: #9E9E9E; 
+          }
+          &.status-expired {
+            background-color: #f44336; 
+          }
+        }
+      }
     }
   }
 
@@ -253,12 +279,14 @@
     margin-top: 2rem;
 
     .wallet_history_redeemed_cancel_button {
-      border-color: #ccc;
+     background-color:rgb(46,171,131);
+      border-color: rgb(46,171,131); 
       border-radius: 0.5rem;
-      color: #555;
+      color: #fff;
+
       &:hover {
-        background-color: #f7f7f7;
-        border-color: #bbb;
+        background-color: rgb(46,173,133);
+        border-color: rgb(46,171,131); 
       }
     }
   }

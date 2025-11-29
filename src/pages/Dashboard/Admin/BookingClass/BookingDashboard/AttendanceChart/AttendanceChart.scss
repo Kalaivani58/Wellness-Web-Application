@@ -7,7 +7,7 @@
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   max-width: 29rem;
-  height: 24rem;
+  height: 23rem;
   margin: auto;
   background-color: #fff;
   padding-bottom: 1rem;
@@ -64,7 +64,7 @@
 
   .chart-layout-container-att {
     display: flex;
-    height: 17rem;
+    height: 16rem;
     padding: 0 1rem;
 
     .y-axis-container-att {
@@ -83,7 +83,7 @@
       }
 
       &::-webkit-scrollbar {
-        height: 0.5rem;
+        height: 0.3rem;
       }
 
       &::-webkit-scrollbar-thumb {

@@ -1,0 +1,75 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.MDsub-card-container {
+  max-width: 37.5rem;
+  border-radius: 0.75rem !important;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  padding: 1rem;
+  background-color: #f9fafb;
+  margin-left: 0.1rem;
+  margin-top: -1.5rem;
+
+  .MDsub-inner-card {
+    border: 0.0625rem solid #eef2f6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #ffffff;
+
+    .MDsub-header {
+      background-color: #2ead83;
+      color: #ffffff;
+      @include flexBox($align-items: center, $justify-content: space-between);
+      padding: 0.75rem 1.25rem;
+
+      .MDsub-header-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+    }
+    .MDsub-body {
+      .MDsub-row {
+        @include flexBox($align-items: center, $justify-content: space-between);
+        padding: 1rem 1.25rem;
+
+        .MDsub-row-label {
+          color: #333;
+          font-weight: 500;
+          font-size: 0.875rem;
+        }
+
+        .MDsub-row-controls {
+          @include flexBox($align-items: center);
+          gap: 1.5rem;
+
+          .MDsub-checkbox-label {
+            margin-left: 0;
+            margin-right: 0;
+            
+            .MuiFormControlLabel-label {
+              font-size: 0.875rem;
+              font-weight: 500;
+              color: #333;
+            }
+          }
+
+          .MDsub-checkbox {
+            color: #2ead83;
+            padding: 0.25rem;
+            margin-right: 0.25rem;
+
+            &.Mui-checked {
+              color: #00b074;
+            }
+
+            .MuiSvgIcon-root {
+              width: 1.5rem;
+              height: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}

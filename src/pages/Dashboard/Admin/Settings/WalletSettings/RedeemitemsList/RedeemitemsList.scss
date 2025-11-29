@@ -28,37 +28,33 @@
   .redeem_item-table-container {
     border-radius: 0.75rem;
     box-shadow: none;
-    border: 1px solid #e5e7eb;
+    border: 0.0625rem solid #747474;
     font-family: inherit;
     background-color: #fff;
-    border: 0.0625rem solid #747474;
-
-    // Changes for scrollbar
     max-height: 15rem;
     overflow-y: auto;
 
-      &::-webkit-scrollbar {
-        height: 0.5rem;
-        width: 0.5rem;
-      }
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+      width: 0.5rem;
+    }
 
-      &::-webkit-scrollbar-thumb {
-        background-color: #d1d5db;
-        border-radius: 0.25rem;
-      }
+    &::-webkit-scrollbar-thumb {
+      background-color: #d1d5db;
+      border-radius: 0.25rem;
+    }
 
-      &::-webkit-scrollbar-track {
-        background-color: transparent;
-      }
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
 
     .MuiTable-root {
       border-collapse: collapse;
     }
 
     .MuiTableCell-root {
-
       border: 0;
-      border-bottom: 1px solid #e0e0e0;
+      border-bottom: 0.0625rem solid #e0e0e0;
       text-align: center;
       font-size: 0.85rem;
       padding: 0.75rem;
@@ -86,17 +82,14 @@
         background-color: #fff;
       }
 
-
-      &:last-child {
-        .MuiTableCell-root {
-          border-bottom: 0;
-        }
+      &:last-child .MuiTableCell-root {
+        border-bottom: 0;
       }
 
       .redeem_item-validity-cell {
         .redeem_item-cell-content {
-          border: 1px solid #c0c0c0;
-          border-radius: 4px;
+          border: 0.0625rem solid #c0c0c0;
+          border-radius: 0.25rem;
           padding: 0.25rem 0.5rem;
           background-color: #fff;
           display: inline-block;
@@ -147,7 +140,7 @@
     &.Mui-checked {
       transform: translateX(1rem);
 
-      &+.redeem_item-switch-track {
+      & + .redeem_item-switch-track {
         background-color: #00b074;
         opacity: 1;
       }
@@ -217,8 +210,8 @@
   border-radius: 0.75rem;
   padding: 1.5rem;
   max-width: 100rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e0e0e0;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+  border: 0.0625rem solid #e0e0e0;
   @include flexBox($direction: column);
   gap: 1rem;
 
@@ -253,7 +246,7 @@
 
     .MuiTableCell-root {
       padding: 0.75rem;
-      border: 1px solid #e0e0e0;
+      border: 0.0625rem solid #e0e0e0;
       text-align: center;
       font-size: 0.85rem;
       white-space: nowrap;
@@ -292,7 +285,7 @@
 
       .redeem_item-datepicker-start,
       .redeem_item-datepicker-end {
-        width: 150px;
+        width: 9.375rem;
       }
 
       .redeem_item-datepicker-separator {

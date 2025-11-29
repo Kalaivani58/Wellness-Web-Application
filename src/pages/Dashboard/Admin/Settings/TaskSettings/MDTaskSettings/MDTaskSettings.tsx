@@ -1,12 +1,13 @@
 import React from "react";
-import { Box } from "@mui/material"; 
-import ServiceManagement from "./ServiceManagement/ServiceManagement";
+import { Box } from "@mui/material";
+
 import SlaRuleCardMd from "./SlaRuleCardMd/SlaRuleCardMd";
 import NotificationCardMd from "./NotificationCardMd/NotificationCardMd";
 
 import "./MDTaskSettings.scss";
-import MdFeedbackCard from "./MdFeedbackCard/MdFeedbackCard";
-import MdRatingCard from "./MdRatingCard/MdRatingCard";
+
+import MdSubTaskRulesCard from "./MdSubTaskRulesCard/MdSubTaskRulesCard";
+
 
 interface MDTaskSettingsProps {
   branchId: number;
@@ -15,10 +16,8 @@ interface MDTaskSettingsProps {
 const MDTaskSettings: React.FC<MDTaskSettingsProps> = () => {
   return (
     <Box className="md-task-settings">
-  
-      <Box className="top-section">
-        <ServiceManagement />
-      </Box>
+
+
 
       <Box className="grid-section">
         <Box className="grid-card">
@@ -28,11 +27,9 @@ const MDTaskSettings: React.FC<MDTaskSettingsProps> = () => {
           <NotificationCardMd />
         </Box>
         <Box className="grid-card">
-          <MdFeedbackCard />
+          <MdSubTaskRulesCard />
         </Box>
-        <Box className="grid-card">
-          <MdRatingCard />
-        </Box>
+
       </Box>
     </Box>
   );

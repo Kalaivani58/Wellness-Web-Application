@@ -10,12 +10,14 @@ import FeedbackChart from './FeedbackChart/FeedbackChart';
 import BookingTrendChart from './BookingTrendChart/BookingTrendChart';
 import PeakHoursChart from './PeakHoursChart/PeakHoursChart';
 import {Box} from '@mui/material'
+import ClassCancellationCard from './ClassCancellationCard/ClassCancellationCard';
 
 const BookingDashboard:React.FC = () => {
     return (
         <>
         <Box className="booking-dashboard">
             <BookingClassesAnalytics />
+            <ClassCancellationCard/>
             <TopClassesChart />
         </Box>
         <Box className="booking-dashboard-middle">

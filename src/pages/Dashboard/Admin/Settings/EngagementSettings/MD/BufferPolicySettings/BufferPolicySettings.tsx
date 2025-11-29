@@ -9,14 +9,19 @@ import {
 import './BufferPolicySettings.scss';
 
 const BufferPolicySettings = () => {
-  const [bufferDays, setBufferDays] = useState('1');
+  const [bufferDays, setBufferDays] = useState('2');
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     if (/^\d*$/.test(value)) {
-      setBufferDays(value);
-      localStorage.setItem('mdBufferDays', value);
-      window.dispatchEvent(new CustomEvent('bufferDaysChanged', { detail: value }));
+      let finalValue = value;
+      const num = parseInt(value, 10);
+      if (value === '' || num < 2) {
+        finalValue = '2';
+      }
+      setBufferDays(finalValue);
+      localStorage.setItem('mdBufferDays', finalValue);
+      window.dispatchEvent(new CustomEvent('bufferDaysChanged', { detail: finalValue }));
     }
   };
 
@@ -24,9 +29,14 @@ const BufferPolicySettings = () => {
   useEffect(() => {
     const savedBufferDays = localStorage.getItem('mdBufferDays');
     if (savedBufferDays) {
-      setBufferDays(savedBufferDays);
+      const num = parseInt(savedBufferDays, 10);
+      if (num < 2 || isNaN(num)) {
+        setBufferDays('2');
+      } else {
+        setBufferDays(savedBufferDays);
+      }
     } else {
-      localStorage.setItem('mdBufferDays', '5');
+      localStorage.setItem('mdBufferDays', '2');
     }
   }, []);
 
@@ -47,6 +57,7 @@ const BufferPolicySettings = () => {
               value={bufferDays}
               onChange={handleInputChange}
               type="number"
+              inputProps={{ min: 2 }}
             />
           </Box>
         </CardContent>
