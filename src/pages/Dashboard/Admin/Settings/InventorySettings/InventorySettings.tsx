@@ -1,122 +1,192 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import GeneralSettings from './GeneralSettings/GeneralSettings';
-import VerificationRules from './VerificationRules/VerificationRules';
-import NotificationsAlerts from './NotificationsAlerts/NotificationsAlerts';
-import { Box, Grid, CircularProgress } from '@mui/material';
-import './InventorySettings.scss';
-import VendorSettings from './VendorSettings/VendorSettings';
-import TriggerSettings from './TriggerSettings/TriggerSettings';
-import SpecificationTypesCard, {
-  SpecType,
-} from './SpecificationTypesCard/SpecificationTypesCard';
-import MapCategoriesCard from './MapCategoriesCard/MapCategoriesCard';
+import React, { useState, useEffect } from "react";
+import GeneralSettings from "./GeneralSettings/GeneralSettings";
+import VerificationRules from "./VerificationRules/VerificationRules";
+import NotificationsAlerts from "./NotificationsAlerts/NotificationsAlerts";
+import { Box, Grid, CircularProgress } from "@mui/material";
+import "./InventorySettings.scss";
+import VendorSettings from "./VendorSettings/VendorSettings";
+import TriggerSettings from "./TriggerSettings/TriggerSettings";
+import SpecificationTypesCard from "./SpecificationTypesCard/SpecificationTypesCard";
+import MapCategoriesCard from "./MapCategoriesCard/MapCategoriesCard";
 
-import CustomAlert from '../../../../../components/Alert/CustomAlert';
-import { apiGet, apiPost, apiPut } from '../../../../../services/ApiServices';
-import * as API from '../../../../../constants/api';
+import CustomAlert from "../../../../../components/Alert/CustomAlert";
+import { apiGet, apiPost, apiPut } from "../../../../../services/ApiServices";
+import * as API from "../../../../../constants/api";
+
+export type DynamicObject = Record<string, string | boolean | number | null>;
+
+export type SpecOptions = Record<string, boolean>;
+
+export type ProductSpecifications = Record<string, SpecOptions>;
+
+export interface ProductCategoryMapItem {
+  id?: number;
+  name: string;
+  description: string;
+  category: string;
+  unit: string;
+  status: boolean;
+}
 
 export interface InventorySettingsData {
-  id?: string;
-  branchId?: string | number;
-  general?: any;
-  vendor?: any;
-  verification?: any;
-  notifications?: any;
-  specificationTypes?: SpecType[];
-  mapCategories?: any;
-  trigger?: any;
-  mappings?: { category: string; spec: string }[];
-  priceUpdateTrigger?: any;
+  discrepancyHandling: {
+    assignDefaultRole: string;
+  };
+
+  vendorSettings: {
+    ivrIntegration: boolean;
+    vendorDiscoverySource: DynamicObject;
+  };
+
+  verificationRules: {
+    vendorBackgroundVerification: boolean;
+    verificationTypes: DynamicObject;
+    assignVerifierRole: string;
+  };
+
+  notificationsAndAlerts: {
+    lowStockAlerts: string;
+    alertsSendTo: string;
+    expiryAlertsDays: number;
+    orderUpdatesAlerts: DynamicObject;
+  };
+
+  defineSpecificationTypes: {
+    productSpecifications: ProductSpecifications;
+  };
+
+  mapProductCategoriesToSpecificationTypes: {
+    productCategoryMapping: ProductCategoryMapItem[];
+  };
+
+  priceUpdateTrigger: {
+    triggerType: string;
+    frequencyMonths: number;
+    vendorStatus: boolean;
+    vendorIds: number[];
+    description: string;
+  };
+
+  metadata: {
+    createdBy: string | null;
+    createdAt: string;
+  };
+}
+
+export interface InventorySettingsPayload {
+  vendorVerification: boolean;
+  verifierRole: string;
+  lowStockThreshold: number;
+  alertRole: string;
+  expiryAlertDays: number;
+  priceTrigger: string;
+  priceTriggerMonths: number;
+  vendorStatus: boolean;
+  triggerDescription: string;
+  verificationSources: DynamicObject;
+  discorveySources: DynamicObject;
+  orderAlerts: DynamicObject;
+  productCategoryMapping: ProductCategoryMapItem[];
+  productSpecifications: ProductSpecifications;
+  discrepencyRole: string;
+  ivrIntegration: boolean;
+  vendorIds: string[] | number[] | null;
 }
 
 const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
-  const [settingsData, setSettingsData] = useState<InventorySettingsData | null>(
-    null
-  );
+  const [settingsData, setSettingsData] =
+    useState<InventorySettingsData | null>(null);
   const [loading, setLoading] = useState(false);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
-  const [alertMessage, setAlertMessage] = useState('');
+  const [alertMessage, setAlertMessage] = useState("");
   const [alertSeverity, setAlertSeverity] = useState<
-    'error' | 'warning' | 'info' | 'success'
-  >('success');
+    "error" | "warning" | "info" | "success"
+  >("success");
 
   const showAlert = (
     message: string,
-    severity: 'error' | 'warning' | 'info' | 'success'
+    severity: "error" | "warning" | "info" | "success"
   ) => {
     setAlertMessage(message);
     setAlertSeverity(severity);
     setIsAlertVisible(true);
   };
 
-  const fetchSettings = useCallback(() => {
+  const fetchSettings = () => {
     setLoading(true);
-    apiGet(`${API.GET_INVENTORY_SETTINGS_API}?branchId=${branchId}`)
+    apiGet(`${API.GET_INVENTORY_SETTINGS_API}/${branchId}`)
       .then((response) => {
         if (response?.status?.code === 1000) {
-          setSettingsData(response.data);
+          setSettingsData(response.data.settings);
         } else if (response?.status?.code === 4002) {
           setSettingsData(null);
         } else {
-          showAlert(response.status.message, 'error');
+          showAlert(response.status.message, "error");
         }
         setLoading(false);
       })
       .catch(() => {
         setLoading(false);
-        showAlert('Error fetching settings.', 'error');
+        showAlert("Error fetching settings.", "error");
       });
-  }, [branchId]);
+  };
 
   useEffect(() => {
     fetchSettings();
-  }, [fetchSettings]);
+  }, [branchId]);
 
-  const handleSaveSettings = (data: Partial<InventorySettingsData>) => {
-    const apiCall = settingsData?.id ? apiPut : apiPost;
-    const url = settingsData?.id
-      ? API.updateInventorySettingsApi(settingsData.id)
-      : API.CREATE_INVENTORY_SETTINGS_API;
+  //might need later
+  // const handleCreateInventorySettings = (
+  //   data: Partial<InventorySettingsPayload>
+  // ) => {
+  //   const payload = {
+  //     ...data,
+  //     branchId: branchId,
+  //   };
 
+  //   apiPost(API.CREATE_INVENTORY_SETTINGS_API, payload)
+  //     .then((response) => {
+  //       if (response?.status?.code === 1000) {
+  //         fetchSettings();
+  //       } else {
+  //         showAlert(response.status.message, "error");
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       showAlert("Error creating settings.", "error");
+  //       console.error(err);
+  //     });
+  // };
+
+  const handleUpdateInventorySettings = (
+    data: Partial<InventorySettingsPayload>
+  ) => {
     const payload = {
-      ...(settingsData || {}),
       ...data,
-      branchId: branchId,
     };
 
-    apiCall(url, payload)
+    apiPut(`${API.UPDATE_INVENTORY_SETTINGS_API}/${branchId}`, payload)
       .then((response) => {
         if (response?.status?.code === 1000) {
-          showAlert('Settings saved successfully.', 'success');
           fetchSettings();
         } else {
-          showAlert(response.status.message, 'error');
+          showAlert(response.status.message, "error");
         }
       })
       .catch(() => {
-        showAlert('Error saving settings.', 'error');
+        showAlert("Error updating settings.", "error");
       });
   };
 
-  const handleSpecTypesChange = (specTypes: SpecType[]) => {
-    setSettingsData((prev) => ({
-      ...(prev || {}),
-      specificationTypes: specTypes,
-    }));
-  };
-
-
-  const createProductMaster = (productData: any, callback?: () => void) => {
+  const createProductMaster = (productData: ProductCategoryMapItem) => {
     const payload = {
       ...productData,
-      branchId: branchId, 
+      branchId: branchId,
     };
     apiPost(API.CREATE_PRODUCT_MASTER_API, payload)
       .then((res) => {
         if (res?.status?.code === 1000) {
-          showAlert("Product master created successfully", "success");
-          if (callback) callback(); 
-          fetchSettings(); 
+          fetchSettings();
         } else {
           showAlert(
             res?.status?.message || "Failed to create product.",
@@ -129,7 +199,7 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
       });
   };
 
-  const updateProductMaster = (productData: any, callback?: () => void) => {
+  const updateProductMaster = (productData: ProductCategoryMapItem) => {
     if (!productData.id) {
       showAlert("Product ID is missing, cannot update.", "error");
       return;
@@ -139,9 +209,7 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
     apiPut(API.updateProductMasterApi(id), payload)
       .then((res) => {
         if (res?.status?.code === 1000) {
-          showAlert("Product master updated successfully", "success");
-          if (callback) callback();
-          fetchSettings(); 
+          fetchSettings();
         } else {
           showAlert(
             res?.status?.message || "Failed to update product.",
@@ -154,15 +222,14 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
       });
   };
 
-
   if (loading) {
     return (
       <Box
         sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          height: '100vh',
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
         }}
       >
         <CircularProgress />
@@ -182,47 +249,47 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
         <Grid container spacing={3}>
           <Grid item xs={12} lg={6}>
             <GeneralSettings
-              settings={settingsData?.general}
-              onSave={handleSaveSettings}
+              settings={settingsData?.discrepancyHandling}
+              onSave={handleUpdateInventorySettings}
             />
           </Grid>
 
           <Grid item xs={12} lg={6}>
             <VendorSettings
-              settings={settingsData?.vendor}
-              onSave={handleSaveSettings}
+              settings={settingsData?.vendorSettings}
+              onSave={handleUpdateInventorySettings}
             />
           </Grid>
 
           <Grid item xs={12} lg={6}>
             <VerificationRules
-              settings={settingsData?.verification}
-              onSave={handleSaveSettings}
+              settings={settingsData?.verificationRules}
+              onSave={handleUpdateInventorySettings}
             />
           </Grid>
 
           <Grid item xs={12} lg={6}>
             <NotificationsAlerts
-              settings={settingsData?.notifications}
-              onSave={handleSaveSettings}
+              settings={settingsData?.notificationsAndAlerts}
+              onSave={handleUpdateInventorySettings}
             />
           </Grid>
 
           <Grid item xs={12} lg={6}>
             <SpecificationTypesCard
-              settings={settingsData?.specificationTypes}
-              onSave={handleSaveSettings}
-              setSpecificationTypesParent={handleSpecTypesChange}
+              settings={settingsData?.defineSpecificationTypes}
+              onSave={handleUpdateInventorySettings}
             />
           </Grid>
 
           <Grid item xs={12} lg={6}>
             <MapCategoriesCard
-              settings={settingsData?.mapCategories}
-              specificationTypes={settingsData?.specificationTypes}
-              onSave={handleSaveSettings}
-              branchId={branchId} 
-              createProductMaster={createProductMaster} 
+              settings={settingsData?.mapProductCategoriesToSpecificationTypes}
+              specificationTypes={
+                settingsData?.defineSpecificationTypes?.productSpecifications
+              }
+              onSave={handleUpdateInventorySettings}
+              createProductMaster={createProductMaster}
               updateProductMaster={updateProductMaster}
             />
           </Grid>
@@ -230,7 +297,7 @@ const InventorySettings: React.FC<{ branchId: number }> = ({ branchId }) => {
           <Grid item xs={12}>
             <TriggerSettings
               settings={settingsData?.priceUpdateTrigger}
-              onSave={handleSaveSettings}
+              onSave={handleUpdateInventorySettings}
             />
           </Grid>
         </Grid>

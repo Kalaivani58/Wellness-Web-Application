@@ -364,9 +364,7 @@ export const GET_INVENTORY_SETTINGS_API = `${BASE_URL}/inventory/settings`;
 
 export const CREATE_INVENTORY_SETTINGS_API = `${BASE_URL}/inventory/settings/create`;
 
-export const updateInventorySettingsApi = (branchId: number | string) => {
-  return `${BASE_URL}/inventory/settings/update/${branchId}`;
-};
+export const UPDATE_INVENTORY_SETTINGS_API = `${BASE_URL}/inventory/settings/update`;
 
 export const CREATE_PRODUCT_MASTER_API = `${BASE_URL}/product/master/create`;
 

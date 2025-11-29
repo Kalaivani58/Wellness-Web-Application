@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Box,
@@ -15,14 +15,18 @@ import {
   FormControl,
   SelectChangeEvent,
   Button,
-} from '@mui/material';
-import './VerificationRules.scss';
-import { InventorySettingsData } from '../InventorySettings';
-import { Check as CheckIcon } from '@mui/icons-material';
+} from "@mui/material";
+import "./VerificationRules.scss";
+import {
+  InventorySettingsPayload,
+  InventorySettingsData,
+  DynamicObject,
+} from "../InventorySettings";
+import { Check as CheckIcon } from "@mui/icons-material";
 
 interface VerificationRulesProps {
-  settings: any;
-  onSave: (data: Partial<InventorySettingsData>) => void;
+  settings: InventorySettingsData["verificationRules"] | undefined;
+  onSave: (data: Partial<InventorySettingsPayload>) => void;
 }
 
 const VerificationRules: React.FC<VerificationRulesProps> = ({
@@ -30,24 +34,25 @@ const VerificationRules: React.FC<VerificationRulesProps> = ({
   onSave,
 }) => {
   const [backgroundVerification, setBackgroundVerification] =
-    useState('required');
-  const [verificationTypes, setVerificationTypes] = useState({
-    email: true,
-    website: true,
-    call: true,
-    physical: true,
-  });
-  const [verifierRole, setVerifierRole] = useState('Admin');
+    useState("required");
+  const [verificationTypes, setVerificationTypes] = useState<
+    DynamicObject | {}
+  >({});
+  const [verifierRole, setVerifierRole] = useState("Admin");
 
   useEffect(() => {
-    if (settings?.backgroundVerification) {
-      setBackgroundVerification(settings.backgroundVerification);
+    if (settings?.vendorBackgroundVerification !== undefined) {
+      setBackgroundVerification(
+        settings.vendorBackgroundVerification === true
+          ? "required"
+          : "not_required"
+      );
     }
     if (settings?.verificationTypes) {
       setVerificationTypes(settings.verificationTypes);
     }
-    if (settings?.verifierRole) {
-      setVerifierRole(settings.verifierRole);
+    if (settings?.assignVerifierRole) {
+      setVerifierRole(settings.assignVerifierRole);
     }
   }, [settings]);
 
@@ -70,11 +75,9 @@ const VerificationRules: React.FC<VerificationRulesProps> = ({
 
   const handleSaveClick = () => {
     onSave({
-      verification: {
-        backgroundVerification: backgroundVerification,
-        verificationTypes: verificationTypes,
-        verifierRole: verifierRole,
-      },
+      vendorVerification: backgroundVerification === "required",
+      verificationSources: verificationTypes,
+      verifierRole: verifierRole,
     });
   };
 
@@ -130,51 +133,19 @@ const VerificationRules: React.FC<VerificationRulesProps> = ({
             </Grid>
             <Grid item xs={6}>
               <FormGroup className="verification-checkbox-group">
-                <Box className="verification-checkbox-row">
+                {Object.entries(verificationTypes).map(([label, value]) => (
                   <FormControlLabel
+                    key={label}
                     control={
                       <Checkbox
-                        checked={verificationTypes.email}
+                        checked={Boolean(value)}
                         onChange={handleTypeChange}
-                        name="email"
+                        name={label}
                       />
                     }
-                    label="Email Verification"
+                    label={label}
                   />
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={verificationTypes.website}
-                        onChange={handleTypeChange}
-                        name="website"
-                      />
-                    }
-                    label="Website Check"
-                  />
-                </Box>
-
-                <Box className="verification-checkbox-row">
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={verificationTypes.call}
-                        onChange={handleTypeChange}
-                        name="call"
-                      />
-                    }
-                    label="Call Verification"
-                  />
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={verificationTypes.physical}
-                        onChange={handleTypeChange}
-                        name="physical"
-                      />
-                    }
-                    label="Physical Visit"
-                  />
-                </Box>
+                ))}
               </FormGroup>
             </Grid>
           </Grid>
@@ -193,9 +164,9 @@ const VerificationRules: React.FC<VerificationRulesProps> = ({
             <Grid item xs={6} className="verification-select-right-align">
               <FormControl size="small" className="verification-select-form">
                 <Select value={verifierRole} onChange={handleRoleChange}>
-                  <MenuItem value="Admin">Admin</MenuItem>
-                  <MenuItem value="Manager">Manager</MenuItem>
-                  <MenuItem value="Staff">Staff</MenuItem>
+                  <MenuItem value="admin">Admin</MenuItem>
+                  <MenuItem value="manager">Manager</MenuItem>
+                  <MenuItem value="staff">Staff</MenuItem>
                 </Select>
               </FormControl>
             </Grid>

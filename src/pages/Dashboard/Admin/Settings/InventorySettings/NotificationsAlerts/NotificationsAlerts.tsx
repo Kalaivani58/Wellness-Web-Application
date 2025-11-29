@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Box,
@@ -14,14 +14,18 @@ import {
   InputBase,
   Button,
   SelectChangeEvent,
-} from '@mui/material';
-import './NotificationsAlerts.scss';
-import { InventorySettingsData } from '../InventorySettings';
-import { Check as CheckIcon } from '@mui/icons-material';
+} from "@mui/material";
+import "./NotificationsAlerts.scss";
+import {
+  InventorySettingsPayload,
+  InventorySettingsData,
+  DynamicObject,
+} from "../InventorySettings";
+import { Check as CheckIcon } from "@mui/icons-material";
 
 interface NotificationsAlertsProps {
-  settings: any;
-  onSave: (data: Partial<InventorySettingsData>) => void;
+  settings: InventorySettingsData["notificationsAndAlerts"] | undefined;
+  onSave: (data: Partial<InventorySettingsPayload>) => void;
 }
 
 const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
@@ -29,26 +33,22 @@ const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
   onSave,
 }) => {
   const [lowStockAlerts, setLowStockAlerts] = useState(70);
-  const [alertsSendTo, setAlertsSendTo] = useState('Admin');
-  const [expiryAlerts, setExpiryAlerts] = useState('10');
-  const [orderUpdates, setOrderUpdates] = useState({
-    email: true,
-    sms: true,
-    whatsapp: true,
-  });
+  const [alertsSendTo, setAlertsSendTo] = useState("Admin");
+  const [expiryAlerts, setExpiryAlerts] = useState(10);
+  const [orderUpdates, setOrderUpdates] = useState<DynamicObject>({});
 
   useEffect(() => {
-    if (settings?.lowStock) {
-      setLowStockAlerts(settings.lowStock);
+    if (settings?.lowStockAlerts) {
+      setLowStockAlerts(Number(settings.lowStockAlerts?.replace("%", "")));
     }
-    if (settings?.sendTo) {
-      setAlertsSendTo(settings.sendTo);
+    if (settings?.alertsSendTo) {
+      setAlertsSendTo(settings.alertsSendTo);
     }
-    if (settings?.expiry) {
-      setExpiryAlerts(settings.expiry);
+    if (settings?.expiryAlertsDays) {
+      setExpiryAlerts(settings.expiryAlertsDays);
     }
-    if (settings?.orderUpdates) {
-      setOrderUpdates(settings.orderUpdates);
+    if (settings?.orderUpdatesAlerts) {
+      setOrderUpdates(settings.orderUpdatesAlerts);
     }
   }, [settings]);
 
@@ -61,7 +61,7 @@ const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
   };
 
   const handleExpiryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setExpiryAlerts(event.target.value);
+    setExpiryAlerts(Number(event.target.value));
   };
 
   const handleOrderUpdatesChange = (
@@ -75,12 +75,10 @@ const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
 
   const handleSaveClick = () => {
     onSave({
-      notifications: {
-        lowStock: lowStockAlerts,
-        sendTo: alertsSendTo,
-        expiry: expiryAlerts,
-        orderUpdates: orderUpdates,
-      },
+      lowStockThreshold: lowStockAlerts,
+      alertRole: alertsSendTo,
+      expiryAlertDays: expiryAlerts,
+      orderAlerts: orderUpdates,
     });
   };
 
@@ -105,9 +103,9 @@ const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
                 className="alert-custom-slider"
                 valueLabelDisplay="on"
                 classes={{
-                  rail: 'MuiSlider-rail',
-                  track: 'MuiSlider-track',
-                  thumb: 'MuiSlider-thumb',
+                  rail: "MuiSlider-rail",
+                  track: "MuiSlider-track",
+                  thumb: "MuiSlider-thumb",
                 }}
               />
               <Box className="alert-threshold-box">&lt;{lowStockAlerts}%</Box>
@@ -123,9 +121,9 @@ const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
             <Box className="alert-item-right">
               <FormControl size="small" className="alert-select">
                 <Select value={alertsSendTo} onChange={handleSendToChange}>
-                  <MenuItem value="Admin">Admin</MenuItem>
-                  <MenuItem value="Manager">Manager</MenuItem>
-                  <MenuItem value="Staff">Staff</MenuItem>
+                  <MenuItem value="admin">Admin</MenuItem>
+                  <MenuItem value="manager">Manager</MenuItem>
+                  <MenuItem value="staff">Staff</MenuItem>
                 </Select>
               </FormControl>
             </Box>
@@ -161,40 +159,30 @@ const NotificationsAlerts: React.FC<NotificationsAlertsProps> = ({
               Order Updates Alerts
             </Typography>
             <FormGroup className="alert-checkbox-group">
-              <Box className="alert-checkbox-row">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={orderUpdates.email}
-                      onChange={handleOrderUpdatesChange}
-                      name="email"
-                    />
-                  }
-                  label="Email"
-                />
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={orderUpdates.sms}
-                      onChange={handleOrderUpdatesChange}
-                      name="sms"
-                    />
-                  }
-                  label="SMS"
-                />
-              </Box>
-              <Box className="alert-checkbox-row">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={orderUpdates.whatsapp}
-                      onChange={handleOrderUpdatesChange}
-                      name="whatsapp"
-                    />
-                  }
-                  label="WhatsApp"
-                />
-              </Box>
+              {Object.entries(orderUpdates)
+                .reduce((rows: [string, boolean][][], item, index) => {
+                  const rowIndex = Math.floor(index / 2);
+                  if (!rows[rowIndex]) rows[rowIndex] = [];
+                  rows[rowIndex].push(item as [string, boolean]);
+                  return rows;
+                }, [])
+                .map((row, i) => (
+                  <Box key={i} className="alert-checkbox-row">
+                    {row.map(([label, value]) => (
+                      <FormControlLabel
+                        key={label}
+                        control={
+                          <Checkbox
+                            checked={Boolean(value)}
+                            onChange={handleOrderUpdatesChange}
+                            name={label}
+                          />
+                        }
+                        label={label}
+                      />
+                    ))}
+                  </Box>
+                ))}
             </FormGroup>
           </Box>
         </Box>

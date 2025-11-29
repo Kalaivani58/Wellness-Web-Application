@@ -33,7 +33,7 @@
       padding: 0 1.5rem;
 
       .alert-section {
-         @include flexBox($justify-content: space-between, $align-items: center);
+        @include flexBox($justify-content: space-between, $align-items: center);
         padding: 0.5rem 0;
 
         &__label {
@@ -46,7 +46,7 @@
         }
 
         .alert-slider-container {
-           @include flexBox( $align-items: center);
+          @include flexBox($align-items: center);
           gap: 0.875rem;
           margin-top: 1.5rem;
           flex-basis: 70%;
@@ -84,7 +84,7 @@
         }
 
         .alert-item-right {
-              @include flexBox($justify-content: flex-end);
+          @include flexBox($justify-content: flex-end);
           flex-basis: 70%;
         }
 
@@ -102,7 +102,7 @@
         }
 
         .alert-expiry-container {
-           @include flexBox( $align-items: center);
+          @include flexBox($align-items: center);
           gap: 0.5rem;
 
           .alert-expiry-before-text {
@@ -121,8 +121,7 @@
         }
 
         .alert-checkbox-group {
-            @include flexBox($direction: column);
-          gap: 0.5rem;
+          @include flexBox($direction: column);
           padding-left: 0.625rem;
           flex-basis: 70%;
 
@@ -178,28 +177,26 @@
       }
     }
 
-
     .styled-input-container {
       position: relative;
     }
   }
 
-
   .card-save-button-container {
     display: flex;
     justify-content: flex-end;
-    padding-top: 1rem; 
+    padding-top: 1rem;
   }
 
   .save-settings-button {
     &.MuiButton-root {
-      background-color: rgb(46, 171, 131); 
+      background-color: rgb(46, 171, 131);
       color: #fff;
       text-transform: none;
       font-weight: 600;
 
       &:hover {
-        background-color: #299976; 
+        background-color: #299976;
       }
     }
   }

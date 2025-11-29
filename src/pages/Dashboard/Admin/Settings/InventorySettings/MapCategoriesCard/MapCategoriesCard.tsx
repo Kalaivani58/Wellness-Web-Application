@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Card,
@@ -11,77 +11,76 @@ import {
   IconButton,
   SelectChangeEvent,
   TextField,
-} from '@mui/material';
+} from "@mui/material";
 import {
   Add as AddIcon,
   Close as CloseIcon,
   Check as CheckIcon,
-} from '@mui/icons-material';
-import './MapCategoriesCard.scss';
-import { InventorySettingsData } from '../InventorySettings';
-import { SpecType } from '../SpecificationTypesCard/SpecificationTypesCard';
-// Removed internal API imports
-
-const defaultCategoryMappings = [
-  { id: 1, category: 'T-Shirts', spec: 'Size' },
-  { id: 2, category: 'Protein Powders', spec: 'Unit' },
-  { id: 3, category: 'Water Bottles', spec: 'Volume' },
-];
-
-interface Mapping {
-  category: string;
-  spec: string;
-  id?: number; 
-}
+} from "@mui/icons-material";
+import "./MapCategoriesCard.scss";
+import {
+  InventorySettingsData,
+  InventorySettingsPayload,
+  ProductSpecifications,
+  ProductCategoryMapItem,
+} from "../InventorySettings";
 
 interface MapCategoriesCardProps {
-  settings: any;
-  specificationTypes: SpecType[] | undefined;
-  onSave: (data: Partial<InventorySettingsData>) => void;
-  branchId: number; 
-  createProductMaster: (productData: Mapping, callback: () => void) => void; 
-  updateProductMaster: (productData: Mapping) => void; 
+  settings:
+    | InventorySettingsData["mapProductCategoriesToSpecificationTypes"]
+    | undefined;
+  onSave: (data: Partial<InventorySettingsPayload>) => void;
+  specificationTypes: ProductSpecifications | undefined;
+  createProductMaster: (productData: ProductCategoryMapItem) => void;
+  updateProductMaster: (productData: ProductCategoryMapItem) => void;
 }
 
 const MapCategoriesCard: React.FC<MapCategoriesCardProps> = ({
   settings,
   specificationTypes,
   onSave,
-  branchId, 
-  createProductMaster, 
-  updateProductMaster, 
+  createProductMaster,
+  updateProductMaster,
 }) => {
-  const [categoryMappings, setCategoryMappings] =
-    useState<Mapping[]>(defaultCategoryMappings);
+  const [categoryMappings, setCategoryMappings] = useState<
+    ProductCategoryMapItem[]
+  >([]);
+
   const [isAdding, setIsAdding] = useState(false);
-  const [newMapping, setNewMapping] = useState<Mapping>({
-    category: '',
-    spec: '',
+
+  const [newMapping, setNewMapping] = useState<ProductCategoryMapItem>({
+    name: "",
+    unit: "",
+    status: true,
+    category: "items",
+    description: "",
   });
 
-
-
   useEffect(() => {
-    if (settings?.mappings) {
-      setCategoryMappings(settings.mappings);
+    if (settings?.productCategoryMapping) {
+      setCategoryMappings(settings.productCategoryMapping);
     }
   }, [settings]);
 
-  const availableSpecs =
-    specificationTypes?.map((specType) => specType.name) || [];
-
- 
+  const availableSpecs = specificationTypes
+    ? Object.keys(specificationTypes)
+    : [];
 
   const handleMappingChange = (index: number, value: string) => {
-    const updatedMappings = [...categoryMappings];
-    updatedMappings[index].spec = value;
-    setCategoryMappings(updatedMappings);
-
+    const updated = [...categoryMappings];
+    updated[index].unit = value;
+    setCategoryMappings(updated);
   };
 
   const handleAddClick = () => {
     setIsAdding(true);
-    setNewMapping({ category: '', spec: availableSpecs[0] || '' });
+    setNewMapping({
+      name: "",
+      unit: availableSpecs[0] || "",
+      status: true,
+      category: "items",
+      description: "",
+    });
   };
 
   const handleCancelAdd = () => {
@@ -89,26 +88,16 @@ const MapCategoriesCard: React.FC<MapCategoriesCardProps> = ({
   };
 
   const handleSaveAdd = () => {
-    if (newMapping.category && newMapping.spec) {
+    if (!newMapping.name || !newMapping.unit) return;
 
-      createProductMaster(newMapping, () => {
-        setIsAdding(false);
-        setNewMapping({ category: '', spec: '' }); 
-      });
-    } else {
-
-      createProductMaster(newMapping, () => {});
-    }
+    createProductMaster(newMapping);
   };
 
   const handleSaveSettings = () => {
+    onSave({ productCategoryMapping: categoryMappings });
 
-    onSave({ mappings: categoryMappings });
-
-    categoryMappings.forEach(mapping => {
-      if (mapping.id) {
-        updateProductMaster(mapping);
-      }
+    categoryMappings.forEach((item) => {
+      if (item.id) updateProductMaster(item);
     });
   };
 
@@ -117,19 +106,18 @@ const MapCategoriesCard: React.FC<MapCategoriesCardProps> = ({
       <TextField
         variant="outlined"
         size="small"
-        placeholder="Enter Category Name"
+        placeholder="Enter Product Name"
         className="category-input"
-        value={newMapping.category}
-        onChange={(e) =>
-          setNewMapping({ ...newMapping, category: e.target.value })
-        }
+        value={newMapping.name}
+        onChange={(e) => setNewMapping({ ...newMapping, name: e.target.value })}
       />
+
       <Box className="spec-select-container">
-        <FormControl size="small" fullWidth className="spec-select">
+        <FormControl size="small" fullWidth>
           <Select
-            value={newMapping.spec}
+            value={newMapping.unit}
             onChange={(e: SelectChangeEvent) =>
-              setNewMapping({ ...newMapping, spec: e.target.value })
+              setNewMapping({ ...newMapping, unit: e.target.value })
             }
           >
             {availableSpecs.map((option) => (
@@ -139,6 +127,7 @@ const MapCategoriesCard: React.FC<MapCategoriesCardProps> = ({
             ))}
           </Select>
         </FormControl>
+
         <IconButton
           size="small"
           onClick={handleSaveAdd}
@@ -146,6 +135,7 @@ const MapCategoriesCard: React.FC<MapCategoriesCardProps> = ({
         >
           <CheckIcon />
         </IconButton>
+
         <IconButton
           size="small"
           onClick={handleCancelAdd}
@@ -158,72 +148,72 @@ const MapCategoriesCard: React.FC<MapCategoriesCardProps> = ({
   );
 
   return (
-    <>
-
-      <Card className="map-outer-card">
-        <Box className="map-inner-box">
-          <Box className="map-card-header">
-            <Typography variant="h6">
-              Map Categories to Specification Types
-            </Typography>
-          </Box>
-          <Box className="map-card-content">
-            {categoryMappings.map((mapping, index) => (
-              <React.Fragment key={mapping.id || index}>
-                <Box className="mapping-row">
-                  <Typography variant="body1" className="category-name">
-                    {mapping.category}
-                  </Typography>
-                  <Box className="spec-select-container">
-                    <FormControl size="small" className="spec-select-form">
-                      <Select
-                        value={mapping.spec}
-                        onChange={(e: SelectChangeEvent) =>
-                          handleMappingChange(index, e.target.value)
-                        }
-                        className="spec-select-existing"
-                      >
-                        {availableSpecs.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    </FormControl>
-                  </Box>
-                </Box>
-                {index < categoryMappings.length - 1 && (
-                  <Divider className="map-divider" />
-                )}
-              </React.Fragment>
-            ))}
-
-            {isAdding && renderAddRow()}
-          </Box>
+    <Card className="map-outer-card">
+      <Box className="map-inner-box">
+        <Box className="map-card-header">
+          <Typography variant="h6">
+            Map Categories to Specification Types
+          </Typography>
         </Box>
 
-        {!isAdding && (
-          <Box className="map-card-add-button-container">
-            <Button
-              variant="contained"
-              className="save-settings-button"
-              onClick={handleSaveSettings}
-              startIcon={<CheckIcon />}
-            >
-              Save
-            </Button>
-            <Button
-              variant="outlined"
-              className="add-mapping-button"
-              onClick={handleAddClick}
-              startIcon={<AddIcon />}
-            >
-              Add
-            </Button>
-          </Box>
-        )}
-      </Card>
-    </>
+        <Box className="map-card-content">
+          {categoryMappings.map((mapping, index) => (
+            <React.Fragment key={mapping.id || index}>
+              <Box className="mapping-row">
+                <Typography variant="body1" className="category-name">
+                  {mapping.name}
+                </Typography>
+
+                <Box className="spec-select-container">
+                  <FormControl size="small">
+                    <Select
+                      value={mapping.unit}
+                      onChange={(e: SelectChangeEvent) =>
+                        handleMappingChange(index, e.target.value)
+                      }
+                    >
+                      {availableSpecs.map((option) => (
+                        <MenuItem key={option} value={option}>
+                          {option}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Box>
+              </Box>
+
+              {index < categoryMappings.length - 1 && (
+                <Divider className="map-divider" />
+              )}
+            </React.Fragment>
+          ))}
+
+          {isAdding && renderAddRow()}
+        </Box>
+      </Box>
+
+      {!isAdding && (
+        <Box className="map-card-add-button-container">
+          <Button
+            variant="contained"
+            className="save-settings-button"
+            onClick={handleSaveSettings}
+            startIcon={<CheckIcon />}
+          >
+            Save
+          </Button>
+
+          <Button
+            variant="outlined"
+            className="add-mapping-button"
+            onClick={handleAddClick}
+            startIcon={<AddIcon />}
+          >
+            Add
+          </Button>
+        </Box>
+      )}
+    </Card>
   );
 };
 

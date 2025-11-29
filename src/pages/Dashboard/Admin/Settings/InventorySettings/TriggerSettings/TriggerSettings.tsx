@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Box,
@@ -14,66 +14,49 @@ import {
   Button,
   SelectChangeEvent,
   FormControl,
-} from '@mui/material';
-import './TriggerSettings.scss';
-import { InventorySettingsData } from '../InventorySettings';
-import { Check as CheckIcon } from '@mui/icons-material';
+} from "@mui/material";
+import "./TriggerSettings.scss";
+import {
+  InventorySettingsData,
+  InventorySettingsPayload,
+} from "../InventorySettings";
+import { Check as CheckIcon } from "@mui/icons-material";
 
 interface TriggerSettingsProps {
-  settings: any;
-  onSave: (data: Partial<InventorySettingsData>) => void;
+  settings: InventorySettingsData["priceUpdateTrigger"] | undefined;
+  onSave: (data: Partial<InventorySettingsPayload>) => void;
 }
 
 const TriggerSettings: React.FC<TriggerSettingsProps> = ({
   settings,
   onSave,
 }) => {
-  const [triggerType, setTriggerType] = useState({
-    manual: true,
-    automatic: true,
-  });
-  const [frequency, setFrequency] = useState('1_month');
-  const [vendorStatus, setVendorStatus] = useState('active');
-  const [vendorName, setVendorName] = useState('All');
+  const [triggerType, setTriggerType] = useState("manual");
+  const [frequency, setFrequency] = useState<Number>(1);
+  const [vendorStatus, setVendorStatus] = useState<boolean>(true);
+  const [vendorName, setVendorName] = useState("All");
+  const [vendorIds, setVendorIds] = useState<number[]>([]);
   const [description, setDescription] = useState(
-    'Adjust the price based on Vendor Contract'
+    "Adjust the price based on Vendor Contract"
   );
 
   useEffect(() => {
-    if (settings?.priceUpdateTrigger) {
-      const {
-        triggerType: savedTriggerType,
-        frequency: savedFrequency,
-        vendorStatus: savedVendorStatus,
-        vendorName: savedVendorName,
-        description: savedDescription,
-      } = settings.priceUpdateTrigger;
+    if (!settings) return;
 
-      if (savedTriggerType) setTriggerType(savedTriggerType);
-      if (savedFrequency) setFrequency(savedFrequency);
-      if (savedVendorStatus) setVendorStatus(savedVendorStatus);
-      if (savedVendorName) setVendorName(savedVendorName);
-      if (savedDescription) setDescription(savedDescription);
-    }
+    setTriggerType(settings.triggerType ?? "");
+    setFrequency(settings.frequencyMonths ?? 0);
+    setVendorStatus(settings.vendorStatus ?? false);
+    setVendorIds(settings.vendorIds ?? []);
+    setDescription(settings.description ?? "");
   }, [settings]);
 
-  const handleTriggerTypeChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setTriggerType({
-      ...triggerType,
-      [event.target.name]: event.target.checked,
-    });
+  const handleTriggerTypeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name } = e.target;
+    setTriggerType(name === "manual" ? "manual" : "automatic");
   };
 
   const handleFrequencyChange = (event: SelectChangeEvent) => {
-    setFrequency(event.target.value as string);
-  };
-
-  const handleVendorStatusChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setVendorStatus(event.target.value as string);
+    setFrequency(Number(event.target.value));
   };
 
   const handleVendorNameChange = (event: SelectChangeEvent) => {
@@ -88,13 +71,10 @@ const TriggerSettings: React.FC<TriggerSettingsProps> = ({
 
   const handleSave = () => {
     onSave({
-      priceUpdateTrigger: {
-        triggerType,
-        frequency,
-        vendorStatus,
-        vendorName,
-        description,
-      },
+        priceTrigger : triggerType,
+        priceTriggerMonths : frequency as number,
+        vendorStatus : vendorStatus,
+        triggerDescription : description,
     });
   };
 
@@ -117,7 +97,7 @@ const TriggerSettings: React.FC<TriggerSettingsProps> = ({
                   <FormControlLabel
                     control={
                       <Checkbox
-                        checked={triggerType.manual}
+                        checked={triggerType === "manual"}
                         onChange={handleTriggerTypeChange}
                         name="manual"
                       />
@@ -127,7 +107,7 @@ const TriggerSettings: React.FC<TriggerSettingsProps> = ({
                   <FormControlLabel
                     control={
                       <Checkbox
-                        checked={triggerType.automatic}
+                        checked={triggerType === "automatic"}
                         onChange={handleTriggerTypeChange}
                         name="automatic"
                       />
@@ -143,15 +123,15 @@ const TriggerSettings: React.FC<TriggerSettingsProps> = ({
                 </Typography>
                 <FormControl size="small" className="form-select-control">
                   <Select
-                    value={frequency}
+                    value={String(frequency)}
                     onChange={handleFrequencyChange}
                     displayEmpty
                     className="form-select"
                   >
-                    <MenuItem value="1_month">1 month</MenuItem>
-                    <MenuItem value="3_months">3 months</MenuItem>
-                    <MenuItem value="6_months">6 months</MenuItem>
-                    <MenuItem value="1_year">1 year</MenuItem>
+                    <MenuItem value="1">1 month</MenuItem>
+                    <MenuItem value="3">3 months</MenuItem>
+                    <MenuItem value="6">6 months</MenuItem>
+                    <MenuItem value="12">1 year</MenuItem>
                   </Select>
                 </FormControl>
               </Box>
@@ -162,8 +142,8 @@ const TriggerSettings: React.FC<TriggerSettingsProps> = ({
                 </Typography>
                 <RadioGroup
                   row
-                  value={vendorStatus}
-                  onChange={handleVendorStatusChange}
+                  value={vendorStatus ? "active" : "inactive"}
+                  onChange={(e) => setVendorStatus(e.target.value === "active")}
                   className="radio-group"
                 >
                   <FormControlLabel

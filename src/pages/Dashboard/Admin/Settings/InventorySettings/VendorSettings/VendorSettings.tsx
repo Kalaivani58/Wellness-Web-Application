@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Box,
@@ -10,14 +10,18 @@ import {
   Divider,
   Grid,
   Button,
-} from '@mui/material';
-import './VendorSettings.scss';
-import { InventorySettingsData } from '../InventorySettings';
-import { Check as CheckIcon } from '@mui/icons-material';
+} from "@mui/material";
+import "./VendorSettings.scss";
+import {
+  InventorySettingsPayload,
+  InventorySettingsData,
+  DynamicObject,
+} from "../InventorySettings";
+import { Check as CheckIcon } from "@mui/icons-material";
 
 interface VendorSettingsProps {
-  settings: any;
-  onSave: (data: Partial<InventorySettingsData>) => void;
+  settings: InventorySettingsData["vendorSettings"] | undefined;
+  onSave: (data: Partial<InventorySettingsPayload>) => void;
 }
 
 const VendorSettings: React.FC<VendorSettingsProps> = ({
@@ -25,19 +29,16 @@ const VendorSettings: React.FC<VendorSettingsProps> = ({
   onSave,
 }) => {
   const [ivrIntegration, setIvrIntegration] = useState(true);
-  const [discoverySource, setDiscoverySource] = useState({
-    google: true,
-    socialMedia: true,
-    referral: true,
-    other: true,
-  });
+  const [discoverySource, setDiscoverySource] = useState<DynamicObject | {}>(
+    {}
+  );
 
   useEffect(() => {
-    if (settings?.ivr !== undefined) {
-      setIvrIntegration(settings.ivr);
+    if (settings?.ivrIntegration !== undefined) {
+      setIvrIntegration(settings.ivrIntegration);
     }
-    if (settings?.discovery) {
-      setDiscoverySource(settings.discovery);
+    if (settings?.vendorDiscoverySource) {
+      setDiscoverySource(settings.vendorDiscoverySource);
     }
   }, [settings]);
 
@@ -56,10 +57,8 @@ const VendorSettings: React.FC<VendorSettingsProps> = ({
 
   const handleSaveClick = () => {
     onSave({
-      vendor: {
-        ivr: ivrIntegration,
-        discovery: discoverySource,
-      },
+      ivrIntegration: ivrIntegration,
+      discorveySources: discoverySource,
     });
   };
 
@@ -83,10 +82,10 @@ const VendorSettings: React.FC<VendorSettingsProps> = ({
                 checked={ivrIntegration}
                 onChange={handleIvrToggle}
                 classes={{
-                  root: 'vendor-custom-switch-root',
-                  switchBase: 'vendor-custom-switch-base',
-                  thumb: 'vendor-custom-switch-thumb',
-                  track: 'vendor-custom-switch-track',
+                  root: "vendor-custom-switch-root",
+                  switchBase: "vendor-custom-switch-base",
+                  thumb: "vendor-custom-switch-thumb",
+                  track: "vendor-custom-switch-track",
                 }}
               />
             </Grid>
@@ -102,50 +101,19 @@ const VendorSettings: React.FC<VendorSettingsProps> = ({
             </Grid>
             <Grid item xs={6}>
               <FormGroup className="vendor-checkbox-group">
-                <Box className="vendor-checkbox-row">
+                {Object.entries(discoverySource).map(([label, value]) => (
                   <FormControlLabel
+                    key={label}
                     control={
                       <Checkbox
-                        checked={discoverySource.google}
+                        checked={Boolean(value)}
                         onChange={handleDiscoverySourceChange}
-                        name="google"
+                        name={label}
                       />
                     }
-                    label="Google"
+                    label={label}
                   />
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={discoverySource.socialMedia}
-                        onChange={handleDiscoverySourceChange}
-                        name="socialMedia"
-                      />
-                    }
-                    label="Social Media"
-                  />
-                </Box>
-                <Box className="vendor-checkbox-row">
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={discoverySource.referral}
-                        onChange={handleDiscoverySourceChange}
-                        name="referral"
-                      />
-                    }
-                    label="Referral"
-                  />
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={discoverySource.other}
-                        onChange={handleDiscoverySourceChange}
-                        name="other"
-                      />
-                    }
-                    label="Other"
-                  />
-                </Box>
+                ))}
               </FormGroup>
             </Grid>
           </Grid>

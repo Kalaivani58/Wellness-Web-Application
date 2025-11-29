@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Card,
@@ -6,26 +6,29 @@ import {
   Select,
   MenuItem,
   SelectChangeEvent,
-  Button,
-} from '@mui/material';
-import './GeneralSettings.scss';
-import { InventorySettingsData } from '../InventorySettings';
-import { Check as CheckIcon } from '@mui/icons-material';
+  // Button,
+} from "@mui/material";
+import "./GeneralSettings.scss";
+import {
+  InventorySettingsPayload,
+  InventorySettingsData,
+} from "../InventorySettings";
+// import { Check as CheckIcon } from "@mui/icons-material";
 
 interface GeneralSettingsProps {
-  settings: any;
-  onSave: (data: Partial<InventorySettingsData>) => void;
+  settings: InventorySettingsData["discrepancyHandling"] | undefined;
+  onSave: (data: Partial<InventorySettingsPayload>) => void;
 }
 
 const GeneralSettings: React.FC<GeneralSettingsProps> = ({
   settings,
-  onSave,
+  // onSave,
 }) => {
-  const [responsibleRole, setResponsibleRole] = useState('Admin');
+  const [responsibleRole, setResponsibleRole] = useState("admin");
 
   useEffect(() => {
-    if (settings?.responsibleRole) {
-      setResponsibleRole(settings.responsibleRole);
+    if (settings?.assignDefaultRole) {
+      setResponsibleRole(settings.assignDefaultRole);
     }
   }, [settings]);
 
@@ -33,13 +36,13 @@ const GeneralSettings: React.FC<GeneralSettingsProps> = ({
     setResponsibleRole(event.target.value as string);
   };
 
-  const handleSaveClick = () => {
-    onSave({
-      general: {
-        responsibleRole: responsibleRole,
-      },
-    });
-  };
+
+  //might be needed later
+  // const handleSaveClick = () => {
+  //   onSave({
+  //     discrepencyRole: responsibleRole,
+  //   });
+  // };  
 
   return (
     <Card className="general-settings-card">
@@ -64,22 +67,24 @@ const GeneralSettings: React.FC<GeneralSettingsProps> = ({
               size="small"
               className="role-select"
             >
-              <MenuItem value="Admin">Admin</MenuItem>
-              <MenuItem value="Manager">Manager</MenuItem>
-              <MenuItem value="Staff">Md</MenuItem>
+              <MenuItem value="admin">Admin</MenuItem>
+              {/* might be needed later */}
+              {/* <MenuItem value="manager">Manager</MenuItem>
+              <MenuItem value="md">Md</MenuItem> */} 
             </Select>
           </Box>
         </Box>
       </Box>
       <Box className="card-save-button-container">
-        <Button
+        {/* might be needed later */}
+        {/* <Button
           variant="contained"
           className="save-settings-button"
           onClick={handleSaveClick}
           startIcon={<CheckIcon />}
         >
           Save
-        </Button>
+        </Button> */}
       </Box>
     </Card>
   );
