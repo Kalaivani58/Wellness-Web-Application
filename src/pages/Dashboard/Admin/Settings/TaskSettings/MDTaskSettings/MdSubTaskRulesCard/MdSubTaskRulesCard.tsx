@@ -4,7 +4,8 @@ import {
   Typography,
   Card,
   Checkbox,
-  FormControlLabel
+  FormControlLabel,
+  Button
 } from '@mui/material';
 import './MdSubTaskRulesCard.scss';
 
@@ -56,6 +57,12 @@ const MdSubTaskRulesCard: React.FC = () => {
             </Box>
           </Box>
         </Box>
+      </Box>
+
+      <Box className="MDsub-footer">
+        <Button variant="contained" size="small" className="save-btn-md">
+          Save
+        </Button>
       </Box>
     </Card>
   );

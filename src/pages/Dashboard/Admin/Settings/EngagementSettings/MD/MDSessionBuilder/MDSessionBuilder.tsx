@@ -37,6 +37,7 @@ const MDSessionBuilder = () => {
   const [isPayable, setIsPayable] = useState<boolean>(true);
   const [price, setPrice] = useState('');
   const [mediaFileName, setMediaFileName] = useState('Media Upload');
+  const [mediaFileBase64, setMediaFileBase64] = useState<string | null>(null);
 
   const [startDate, setStartDate] = useState<Dayjs | null>(null);
   const [endDate, setEndDate] = useState<Dayjs | null>(null);
@@ -90,6 +91,11 @@ const MDSessionBuilder = () => {
     const file = event.target.files?.[0];
     if (file) {
       setMediaFileName(file.name);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setMediaFileBase64(reader.result as string);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -107,7 +113,7 @@ const MDSessionBuilder = () => {
       price: isPayable ? Number(price) : 0,
       payable: isPayable ? "Yes" : "No",
       status: "Approved", 
-      mediaFile: mediaFileName !== 'Media Upload' ? mediaFileName : null
+      mediaFile: mediaFileBase64
     };
 
     const existingSessions = JSON.parse(localStorage.getItem('scheduledSessions') || '[]');
@@ -127,6 +133,7 @@ const MDSessionBuilder = () => {
     setStartDate(null);
     setEndDate(null);
     setMediaFileName('Media Upload');
+    setMediaFileBase64(null);
   };
 
   return (
@@ -192,7 +199,7 @@ const MDSessionBuilder = () => {
                 <Box className="upload-button-inner">
                   <FileUploadIcon />
                 </Box>
-                <input type="file" hidden onChange={handleMediaChange} />
+                <input type="file" hidden accept="image/*" onChange={handleMediaChange} />
               </Button>
             </Box>
 

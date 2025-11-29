@@ -9,7 +9,7 @@
   padding: 1rem;
   background-color: #f9fafb;
   margin-right: 0.5rem;
-  height: 17rem;
+  height: auto;
 
   .notifications-inner-card {
     border: 0.0625rem solid #eef2f6;
@@ -46,6 +46,24 @@
             color: #2ead83;
           }
         }
+      }
+    }
+  }
+
+  .notification-footer {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 0.75rem;
+
+    .save-btn {
+      background-color: rgb(46, 171, 131);
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 500;
+      padding: 0.25rem 1rem;
+      min-width: 4rem;
+
+      &:hover {
+        background-color: rgb(37, 140, 107);
       }
     }
   }

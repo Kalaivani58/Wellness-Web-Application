@@ -10,6 +10,7 @@
   background-color: #f9fafb;
   margin-left: 0.1rem;
   margin-top: -1.5rem;
+  margin-bottom: 1rem;
 
   .MDsub-inner-card {
     border: 0.0625rem solid #eef2f6;
@@ -69,6 +70,24 @@
             }
           }
         }
+      }
+    }
+  }
+
+  .MDsub-footer {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 0.75rem;
+
+    .save-btn-md {
+      background-color: rgb(46, 171, 131);
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 500;
+      padding: 0.25rem 1rem;
+      min-width: 4rem;
+
+      &:hover {
+        background-color: rgb(37, 140, 107);
       }
     }
   }

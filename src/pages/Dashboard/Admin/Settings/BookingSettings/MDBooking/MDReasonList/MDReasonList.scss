@@ -26,14 +26,15 @@
 
     .MDsearch-input {
       width: 18rem;
-      
+
       .MuiOutlinedInput-root {
         border-radius: 0.4rem;
         background-color: #fff;
-        
+
         fieldset {
           border-color: #d1d5db;
         }
+
         &:hover fieldset {
           border-color: #9ca3af;
         }
@@ -51,6 +52,7 @@
 
       .MDdate-picker {
         min-width: 10rem;
+
         .MuiOutlinedInput-root {
           border-radius: 0.4rem;
           background-color: #fff;
@@ -61,11 +63,11 @@
         min-width: 9rem;
         border-radius: 0.4rem;
         background-color: #fff;
-        
+
         .MuiOutlinedInput-notchedOutline {
           border-color: #d1d5db;
         }
-        
+
         &:hover .MuiOutlinedInput-notchedOutline {
           border-color: #9ca3af;
         }
@@ -89,7 +91,7 @@
     border: none;
     max-height: 17.5rem;
     overflow-y: auto;
-    
+
     &::-webkit-scrollbar {
       width: 0.4rem;
     }
@@ -105,16 +107,16 @@
     }
 
     .MDtable {
-      min-width: 650px;
+      min-width: 40.625rem; 
     }
-    
+
     .MDtable-header {
       .MuiTableCell-root {
         background-color: #fff;
         color: #9ca3af;
         font-weight: 600;
         font-size: 0.875rem;
-        border-bottom: 1px solid #f3f4f6;
+        border-bottom: 0.0625rem solid #f3f4f6;
         text-align: center;
         white-space: nowrap;
         padding: 1rem 0.5rem;
@@ -129,12 +131,13 @@
         text-align: center;
         color: #374151;
         font-size: 0.875rem;
-        border-bottom: 1px solid #f3f4f6;
+        border-bottom: 0.0625rem solid #f3f4f6;
         padding: 1rem 0.5rem;
       }
 
       .MDdescription-cell {
-        max-width: 150px;
+        max-width: 9.375rem; 
+
         .MDdescription-text {
           font-size: 0.8rem;
         }
@@ -145,7 +148,8 @@
       }
 
       .MDreason-cell {
-        max-width: 120px;
+        max-width: 7.5rem;
+
         .MDreason-text {
           font-size: 0.8rem;
           font-weight: 500;
@@ -163,10 +167,9 @@
         padding: 0.25rem;
         font-size: 1.5rem;
         background-color: transparent;
-        
+
         &.accept {
           color: #22c55e;
-          
           &:hover {
             background-color: rgba(34, 197, 94, 0.1);
           }
@@ -174,7 +177,6 @@
 
         &.reject {
           color: #ef4444;
-          
           &:hover {
             background-color: rgba(239, 68, 68, 0.1);
           }

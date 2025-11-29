@@ -29,10 +29,9 @@
     .MuiOutlinedInput-root {
       background-color: rgb(46, 171, 131);
       color: white;
-      
-    
+
       .MuiSelect-select {
-        padding-top: 1.6rem; 
+        padding-top: 1.6rem;
         padding-bottom: 0.5rem;
       }
 
@@ -40,15 +39,13 @@
       .MuiSelect-icon { color: white; }
     }
 
-
-    .MuiInputLabel-root { 
+    .MuiInputLabel-root {
       color: rgba(255, 255, 255, 0.9);
-      
+
       &.Mui-focused,
       &.MuiInputLabel-shrink {
         color: #fff;
-    
-        transform: translate(14px, 7px) scale(0.75);
+        transform: translate(0.875rem, 0.4375rem) scale(0.75);
       }
     }
   }
@@ -60,13 +57,14 @@
     margin-bottom: 2rem;
     align-items: start;
   }
-  
+
   .file-choose-btn {
     background-color: #fff;
     color: #555;
-    border: 1px solid #ccc;
+    border: 0.0625rem solid #ccc;
     text-transform: none;
   }
+
   .file-input-box { width: 100%; }
 
   .info-cards-container {
@@ -77,9 +75,8 @@
 
     .info-card {
       border-radius: 0.5rem;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      border: none; 
-  
+      box-shadow: 0 0.125rem 0.3125rem rgba(0,0,0,0.1);
+      border: none;
 
       .info-card-header {
         background-color: rgb(46, 171, 131);
@@ -87,10 +84,10 @@
         padding: 0.6rem 1rem;
         border-top-left-radius: 0.5rem;
         border-top-right-radius: 0.5rem;
-        
+
         .MuiTypography-root {
-            font-weight: 600;
-            font-size: 0.95rem;
+          font-weight: 600;
+          font-size: 0.95rem;
         }
       }
 
@@ -99,58 +96,57 @@
         background-color: #fff;
         border-bottom-left-radius: 0.5rem;
         border-bottom-right-radius: 0.5rem;
-        
+
         .card-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.5rem 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.5rem 0;
         }
 
         .row-label {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #2c3e50;
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: #2c3e50;
         }
 
-    
         .price-input {
-            width: 7rem;
-            
-            .MuiOutlinedInput-root {
-                height: 2.2rem;
-                padding-left: 0.5rem;
-                font-size: 0.9rem;
-                font-weight: 600;
-                background-color: #fff;
-                
-                .MuiOutlinedInput-notchedOutline {
-                    border-color: #ccc;
-                }
-                
-                &.Mui-focused .MuiOutlinedInput-notchedOutline {
-                    border-color: #5bb39d;
-                }
+          width: 7rem;
 
-                input {
-                    padding: 0.5rem;
-                    text-align: center;
-                }
+          .MuiOutlinedInput-root {
+            height: 2.2rem;
+            padding-left: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background-color: #fff;
+
+            .MuiOutlinedInput-notchedOutline {
+              border-color: #ccc;
             }
+
+            &.Mui-focused .MuiOutlinedInput-notchedOutline {
+              border-color: #5bb39d;
+            }
+
+            input {
+              padding: 0.5rem;
+              text-align: center;
+            }
+          }
         }
 
         .small-select {
-            height: 32px; 
-            min-width: 100px;
-            font-size: 0.85rem;
-            
-            .MuiOutlinedInput-notchedOutline {
-                border-color: #ccc !important; 
-            }
-            
-            &.Mui-focused .MuiOutlinedInput-notchedOutline {
-                border-color: #5bb39d !important;
-            }
+          height: 2rem;
+          min-width: 6.25rem;
+          font-size: 0.85rem;
+
+          .MuiOutlinedInput-notchedOutline {
+            border-color: #ccc !important;
+          }
+
+          &.Mui-focused .MuiOutlinedInput-notchedOutline {
+            border-color: #5bb39d !important;
+          }
         }
       }
     }
@@ -159,11 +155,13 @@
   .footer-actions {
     display: flex;
     justify-content: flex-end;
+
     .submit-button {
       background-color: #29a383;
       color: #fff;
       text-transform: none;
-      padding: 8px 32px;
+      padding: 0.5rem 2rem;
+
       &:hover { background-color: #218c70; }
     }
   }

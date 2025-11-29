@@ -119,6 +119,23 @@
         }
       }
     }
+  }
 
+  .sla-footer {
+    @include flexBox($justify-content: flex-end);
+    margin-top: 0.75rem;
+
+    .save-btn {
+      background-color: rgb(46, 171, 131);
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 500;
+      padding: 0.25rem 1rem;
+      min-width: 4rem;
+
+      &:hover {
+        background-color: rgb(37, 140, 107);
+      }
+    }
   }
 }

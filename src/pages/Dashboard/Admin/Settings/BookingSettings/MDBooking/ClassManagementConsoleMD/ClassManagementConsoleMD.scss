@@ -35,17 +35,19 @@
     overflow-y: auto;
     max-height: 16rem;
 
-     &::-webkit-scrollbar {
-        height: 5px;
-        width: 5px;
-      }
-      &::-webkit-scrollbar-thumb {
-        background-color: #E5E7EB;
-        border-radius: 4px;
-      }
-      &::-webkit-scrollbar-track {
-        background: transparent;
-      }
+    &::-webkit-scrollbar {
+      height: 0.3125rem; 
+      width: 0.3125rem;  
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #E5E7EB;
+      border-radius: 0.25rem; 
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
 
     .MDconsole-table-header {
       background-color: rgb(46, 171, 131);
@@ -63,14 +65,14 @@
     .MuiTableCell-root {
       text-align: center;
       vertical-align: middle;
-      padding: 0.75rem;
+      padding: 0.75rem;  
     }
 
     .MDclass-table-image {
-      width: 3.75rem;
-      height: 2.5rem;
+      width: 3.75rem;   
+      height: 2.5rem;   
       object-fit: cover;
-      border-radius: 0.25rem;
+      border-radius: 0.25rem; 
     }
   }
 }

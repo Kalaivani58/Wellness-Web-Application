@@ -35,17 +35,17 @@
     overflow-y: auto;
     max-height: 16rem;
 
-     &::-webkit-scrollbar {
-        height: 5px;
-        width: 5px;
-      }
-      &::-webkit-scrollbar-thumb {
-        background-color: #E5E7EB;
-        border-radius: 4px;
-      }
-      &::-webkit-scrollbar-track {
-        background: transparent;
-      }
+    &::-webkit-scrollbar {
+      height: 0.3125rem; 
+      width: 0.3125rem;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #E5E7EB;
+      border-radius: 0.25rem;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
 
     .console-table-header {
       background-color: rgb(46, 171, 131);
@@ -86,7 +86,7 @@
   .reason-modal-card {
     padding: 1rem;
     border-radius: 0.5rem;
-    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 0.25rem 1.25rem rgba(0,0,0,0.1);
   }
 
   .reason-modal-header {
@@ -101,7 +101,7 @@
 
   .reason-modal-content {
     padding: 1rem 0;
-    
+
     .reason-input {
       .MuiOutlinedInput-root {
         border-radius: 0.5rem;
@@ -115,8 +115,8 @@
     margin-top: 0.5rem;
 
     .send-btn-reason {
-      background-color: #2eab83; 
-      color: white;
+      background-color: #2eab83;
+      color: #fff;
       text-transform: none;
       font-weight: 500;
       border-radius: 0.4rem;

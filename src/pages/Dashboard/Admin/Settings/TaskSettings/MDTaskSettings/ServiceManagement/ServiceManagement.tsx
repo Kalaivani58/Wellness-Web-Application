@@ -358,7 +358,7 @@ const ServiceManagement: React.FC = () => {
                       <Rating
                         name={`rating-${task.id}`}
                         value={task.rating || 0}
-                        readOnly={task.status !== "Resolved"}
+                        disabled={task.status !== "Resolved"}
                         onChange={(_event, newValue) => handleRatingChange(task.id, newValue)}
                         emptyIcon={<StarBorderIcon fontSize="inherit" />}
                       />

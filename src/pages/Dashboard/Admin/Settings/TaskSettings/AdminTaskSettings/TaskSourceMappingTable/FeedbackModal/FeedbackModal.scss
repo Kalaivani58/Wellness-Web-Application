@@ -1,9 +1,8 @@
 @use "../../../../../../../../styles/mixins" as *;
 @use "../../../../../../../../styles/variables" as *;
 
-
 .feedback-modal-container {
-    @include flexBox($align-items: center, $justify-content: center);
+  @include flexBox($align-items: center, $justify-content: center);
 
   .feedback-modal-content {
     background-color: #ffffff;
@@ -16,7 +15,7 @@
     border: 1px solid #e0e0e0;
 
     .modal-header {
-        @include flexBox($align-items: center, $justify-content: space-between);
+      @include flexBox($align-items: center, $justify-content: space-between);
       margin-bottom: 16px;
     }
 
@@ -60,6 +59,11 @@
           .detail-value {
             color: #555;
           }
+
+    
+          .view-button {
+            text-transform: none;
+          }
         }
       }
 
@@ -70,19 +74,19 @@
           max-height: 31rem;
           overflow-y: auto;
 
-             &::-webkit-scrollbar {
-        height: 0.5rem;
-        width: 0.4rem;
-      }
+          &::-webkit-scrollbar {
+            height: 0.5rem;
+            width: 0.4rem;
+          }
 
-      &::-webkit-scrollbar-thumb {
-        background-color: #d1d5db;
-        border-radius: 0.25rem;
-      }
+          &::-webkit-scrollbar-thumb {
+            background-color: #d1d5db;
+            border-radius: 0.25rem;
+          }
 
-      &::-webkit-scrollbar-track {
-        background-color: transparent;
-      }
+          &::-webkit-scrollbar-track {
+            background-color: transparent;
+          }
 
           .MuiTableCell-root {
             text-align: center;
@@ -125,9 +129,15 @@
     }
 
     .modal-footer {
-       @include flexBox( $justify-content: flex-end);
+      @include flexBox($justify-content: flex-end);
       gap: 12px;
       margin-top: 20px;
+
+
+      .cancel-button,
+      .resolved-button {
+        text-transform: none;
+      }
 
       .resolved-button {
         background-color: rgb(46, 173, 131);
@@ -136,9 +146,8 @@
   }
 }
 
-
 .sub-task-modal-container {
-   @include flexBox($align-items: center, $justify-content: center);
+  @include flexBox($align-items: center, $justify-content: center);
 
   .sub-task-modal-content {
     background-color: #ffffff;
@@ -150,7 +159,7 @@
     outline: none;
 
     .sub-task-modal-header {
-       @include flexBox($align-items: center, $justify-content: space-between);
+      @include flexBox($align-items: center, $justify-content: space-between);
       margin-bottom: 16px;
 
       .sub-task-modal-title {
@@ -184,13 +193,11 @@
       }
 
       .sub-task-table-header-row {
-
         border-bottom: 1px solid #e0e0e0;
 
         .MuiTableCell-root {
           color: #555;
           font-weight: 600;
-
 
           &:nth-child(2),
           &:nth-child(4) {
@@ -201,7 +208,6 @@
       }
 
       .sub-task-table-body-row {
-
         .MuiTableCell-root {
           color: #333;
 
