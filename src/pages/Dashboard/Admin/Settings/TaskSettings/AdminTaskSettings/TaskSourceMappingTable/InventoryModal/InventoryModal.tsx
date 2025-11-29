@@ -128,7 +128,7 @@ const InventoryModal: React.FC<InventoryModalProps> = ({ open, onClose, taskData
               Cancel
             </Button>
             <Button variant="contained" className="resolved-button" endIcon={<CheckCircle />}>
-              Mark as Resolved
+              Mark as resolved
             </Button>
           </Box>
         </Box>

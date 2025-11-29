@@ -4,7 +4,8 @@ import {
   Typography,
   Card,
   Checkbox,
-  FormControlLabel
+  FormControlLabel,
+  Button
 } from '@mui/material';
 import './NotificationsCard.scss';
 
@@ -81,6 +82,12 @@ const NotificationsCard: React.FC = () => {
             </Box>
           </Box>
         </Box>
+      </Box>
+
+      <Box className="notification-footer">
+        <Button variant="contained" size="small" className="save-btn">
+          Save
+        </Button>
       </Box>
     </Card>
   );

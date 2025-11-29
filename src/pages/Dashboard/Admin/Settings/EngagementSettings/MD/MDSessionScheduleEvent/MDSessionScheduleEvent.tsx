@@ -18,7 +18,13 @@ import {
   SelectChangeEvent,
   Button,
 } from "@mui/material";
-import { Edit, CheckCircleOutline, HighlightOff, Close } from "@mui/icons-material";
+import { 
+  Edit, 
+  CheckCircleOutline, 
+  HighlightOff, 
+  Close, 
+  FileUpload 
+} from "@mui/icons-material";
 import { LocalizationProvider, DateTimePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
@@ -41,6 +47,7 @@ interface Session {
   cancelReason?: string;
   targetMembers?: string;
   feedbackSent?: "Yes" | "No";
+  mediaFile?: string | null;
 }
 
 const mockSessions: Session[] = [
@@ -51,6 +58,31 @@ const mockSessions: Session[] = [
 const updateLocalStorage = (sessions: Session[]) => {
   localStorage.setItem('scheduledSessions', JSON.stringify(sessions));
   window.dispatchEvent(new Event('sessionListUpdated'));
+};
+
+const handleViewImage = (imageData: string) => {
+  const newWindow = window.open("", "_blank");
+  if (newWindow) {
+    newWindow.document.title = "Media Viewer";
+    Object.assign(newWindow.document.body.style, {
+      margin: "0",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "#f5f5f5",
+      height: "100vh",
+    });
+
+    const img = newWindow.document.createElement("img");
+    img.src = imageData;
+    Object.assign(img.style, {
+      maxWidth: "100%",
+      maxHeight: "100%",
+      boxShadow: "0 0 10px rgba(0,0,0,0.2)",
+    });
+
+    newWindow.document.body.appendChild(img);
+  }
 };
 
 interface MDEditSessionModalProps {
@@ -89,6 +121,17 @@ const MDEditSessionModal: React.FC<MDEditSessionModalProps> = ({ open, onClose, 
     }
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setEditedData({ ...editedData, mediaFile: reader.result as string });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   return (
     <Modal open={open} onClose={onClose}>
       <Box className="md-modal-container-session-edit">
@@ -111,6 +154,7 @@ const MDEditSessionModal: React.FC<MDEditSessionModalProps> = ({ open, onClose, 
                     <TableCell>Exp. Budget</TableCell>
                     <TableCell>Price</TableCell>
                     <TableCell>Payable</TableCell>
+                    <TableCell>Media</TableCell>
                     <TableCell>Status</TableCell>
                     <TableCell>Cancel Reason</TableCell>
                   </TableRow>
@@ -134,14 +178,14 @@ const MDEditSessionModal: React.FC<MDEditSessionModalProps> = ({ open, onClose, 
                       />
                     </TableCell>
                     <TableCell>
-                       <FormControl fullWidth size="small">
+                        <FormControl fullWidth size="small">
                           <Select name="targetAudience" value={editedData.targetAudience || "All"} onChange={handleSelectChange} displayEmpty>
                             <MenuItem value="Students">Students</MenuItem>
                             <MenuItem value="Faculty">Faculty</MenuItem>
                             <MenuItem value="Staff">Staff</MenuItem>
                             <MenuItem value="All">All</MenuItem>
                           </Select>
-                       </FormControl>
+                        </FormControl>
                     </TableCell>
                     <TableCell><TextField name="estimatedAttendance" type="number" value={editedData.estimatedAttendance} onChange={handleChange} variant="outlined" fullWidth size="small" /></TableCell>
                     <TableCell><TextField name="expectedBudget" type="number" value={editedData.expectedBudget} onChange={handleChange} variant="outlined" fullWidth size="small" /></TableCell>
@@ -153,6 +197,22 @@ const MDEditSessionModal: React.FC<MDEditSessionModalProps> = ({ open, onClose, 
                           <MenuItem value="No">No</MenuItem>
                         </Select>
                       </FormControl>
+                    </TableCell>
+                    <TableCell>
+                      <Box className="md-media-action-cell">
+                        {editedData.mediaFile && (
+                          <img 
+                            src={editedData.mediaFile} 
+                            alt="Preview" 
+                            className="md-media-thumbnail-small" 
+                            onClick={() => handleViewImage(editedData.mediaFile!)}
+                          />
+                        )}
+                        <Button component="label" size="small" className="md-upload-btn-session-edit">
+                          <FileUpload fontSize="small" />
+                          <input type="file" hidden accept="image/*" onChange={handleFileChange} />
+                        </Button>
+                      </Box>
                     </TableCell>
                     <TableCell>
                       <FormControl fullWidth size="small">
@@ -181,8 +241,8 @@ const MDEditSessionModal: React.FC<MDEditSessionModalProps> = ({ open, onClose, 
             </TableContainer>
           </Box>
           <Box className="md-modal-footer-session-edit">
-             <Button variant="outlined" className="md-cancel-btn-session-edit" onClick={onClose}>Cancel</Button>
-             <Button variant="contained" className="md-save-btn-session-edit" onClick={handleUpdateClick}>Save Changes</Button>
+              <Button variant="outlined" className="md-cancel-btn-session-edit" onClick={onClose}>Cancel</Button>
+              <Button variant="contained" className="md-save-btn-session-edit" onClick={handleUpdateClick}>Save Changes</Button>
           </Box>
         </Box>
       </Box>
@@ -240,8 +300,10 @@ const MDSessionScheduleEvent: React.FC = () => {
     setSessions(updatedSessions);
     updateLocalStorage(updatedSessions);
     setEditModalOpen(false);
-    setAlertMessage("Session details updated successfully!");
-    setIsAlertVisible(true);
+    setTimeout(() => {
+      setAlertMessage("Session details updated successfully!");
+      setIsAlertVisible(true);
+    }, 200); 
   };
 
   const StatusDisplay = ({ status }: { status: string }) => {
@@ -274,7 +336,7 @@ const MDSessionScheduleEvent: React.FC = () => {
           <Table stickyHeader>
             <TableHead>
               <TableRow>
-                <TableCell>S.No</TableCell><TableCell>Start Date</TableCell><TableCell>End Date</TableCell><TableCell>Session Name</TableCell><TableCell>Location</TableCell><TableCell>Target Audience</TableCell><TableCell>Est. Attendance</TableCell><TableCell>Exp. Budget</TableCell><TableCell>Price</TableCell><TableCell>Payable</TableCell><TableCell>Accept/Reject</TableCell><TableCell>Edit</TableCell>
+                <TableCell>S.No</TableCell><TableCell>Start Date</TableCell><TableCell>End Date</TableCell><TableCell>Session Name</TableCell><TableCell>Location</TableCell><TableCell>Target Audience</TableCell><TableCell>Est. Attendance</TableCell><TableCell>Exp. Budget</TableCell><TableCell>Price</TableCell><TableCell>Payable</TableCell><TableCell>Media</TableCell><TableCell>Accept/Reject</TableCell><TableCell>Edit</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -290,6 +352,20 @@ const MDSessionScheduleEvent: React.FC = () => {
                   <TableCell>₹{row.expectedBudget ? row.expectedBudget.toLocaleString() : "0"}</TableCell>
                   <TableCell>₹{row.price}</TableCell>
                   <TableCell>{row.payable}</TableCell>
+                  <TableCell>
+                    {row.mediaFile ? (
+                      <Box className="md-media-cell-container">
+                        <img 
+                          src={row.mediaFile} 
+                          alt="Media" 
+                          className="md-table-thumbnail" 
+                          onClick={() => handleViewImage(row.mediaFile!)}
+                        />
+                      </Box>
+                    ) : (
+                      <Typography variant="caption" color="textSecondary">No Media</Typography>
+                    )}
+                  </TableCell>
                   <TableCell>
                     {row.status === 'Pending' ? (
                       <Box className="action-cell-icons">
@@ -309,7 +385,13 @@ const MDSessionScheduleEvent: React.FC = () => {
           </Table>
         </TableContainer>
       </Box>
-      <MDEditSessionModal open={editModalOpen} onClose={() => setEditModalOpen(false)} session={selectedSession} onSave={handleSaveSession} />
+
+      <MDEditSessionModal 
+        open={editModalOpen} 
+        onClose={() => setEditModalOpen(false)} 
+        session={selectedSession} 
+        onSave={handleSaveSession}
+      />
     </LocalizationProvider>
   );
 };

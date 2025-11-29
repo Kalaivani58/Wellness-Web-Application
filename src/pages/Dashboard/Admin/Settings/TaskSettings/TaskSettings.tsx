@@ -8,7 +8,7 @@ interface TaskSettingsProps {
 
 const useUserRole = () => {
 
-  return 'md';
+  return 'admin';
 };
 
 const TaskSettings: React.FC<TaskSettingsProps> = ({ branchId }) => {

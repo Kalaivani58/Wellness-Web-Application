@@ -8,7 +8,8 @@ import {
   Switch,
   Card,
   FormControl,
-  InputAdornment
+  InputAdornment,
+  Button
 } from '@mui/material';
 import { SelectChangeEvent } from '@mui/material/Select';
 import './SlaRuleCardMd.scss';
@@ -43,7 +44,6 @@ const SlaRuleCardMd: React.FC = () => {
             >
               <MenuItem value="Feedback">Feedback</MenuItem>
               <MenuItem value="Inventory">Inventory</MenuItem>
-   
             </Select>
           </FormControl>
         </Box>
@@ -96,6 +96,13 @@ const SlaRuleCardMd: React.FC = () => {
             />
           </Box>
         </Box>
+      </Box>
+
+  
+      <Box className="sla-footer-md">
+        <Button variant="contained" size="small" className="save-btn-md">
+          Save
+        </Button>
       </Box>
     </Card>
   );
