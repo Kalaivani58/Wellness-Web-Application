@@ -114,17 +114,25 @@ const TriggerModal: React.FC<TriggerModalProps> = ({
             <Card className="tri-inner-card">
               <Box className="tri-vendor-table-card">
                 <table className="tri-vendor-modal-table">
-                  <thead>
-                    <tr>
-                      <th>Trigger Type</th>
-                      <th>Name</th>
-                      <th>Points</th>
-                      <th>Active</th>
+                  <thead className="tri-vendor-modal-table__head">
+                    <tr className="tri-vendor-modal-table__row">
+                      <th className="tri-vendor-modal-table__cell tri-vendor-modal-table__cell--header">
+                        Trigger Type
+                      </th>
+                      <th className="tri-vendor-modal-table__cell tri-vendor-modal-table__cell--header">
+                        Name
+                      </th>
+                      <th className="tri-vendor-modal-table__cell tri-vendor-modal-table__cell--header">
+                        Points
+                      </th>
+                      <th className="tri-vendor-modal-table__cell tri-vendor-modal-table__cell--header">
+                        Active
+                      </th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td>
+                  <tbody className="tri-vendor-modal-table__body">
+                    <tr className="tri-vendor-modal-table__row">
+                      <td className="tri-vendor-modal-table__cell">
                         <FormControl
                           fullWidth
                           size="small"
@@ -149,7 +157,7 @@ const TriggerModal: React.FC<TriggerModalProps> = ({
                           )}
                         </FormControl>
                       </td>
-                      <td>
+                      <td className="tri-vendor-modal-table__cell">
                         <FormControl
                           fullWidth
                           size="small"
@@ -174,7 +182,7 @@ const TriggerModal: React.FC<TriggerModalProps> = ({
                           )}
                         </FormControl>
                       </td>
-                      <td>
+                      <td className="tri-vendor-modal-table__cell">
                         <TextField
                           required
                           type="number"
@@ -189,7 +197,7 @@ const TriggerModal: React.FC<TriggerModalProps> = ({
                           helperText={errors.points}
                         />
                       </td>
-                      <td>
+                      <td className="tri-vendor-modal-table__cell">
                         <Switch
                           disableRipple
                           classes={{

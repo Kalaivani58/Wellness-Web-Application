@@ -15,7 +15,7 @@
     border-radius: 1rem;
     padding: 1.5rem;
     @include flexBox($direction: column);
-  
+
     border: 0.0313rem solid rgb(116, 116, 116);
   }
 
@@ -38,7 +38,6 @@
     border-radius: 0.8rem;
     padding: 1.5rem;
     @include flexBox($direction: column);
-    // Added requested styles
     box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
     border: 0.0313rem solid rgb(116, 116, 116);
 
@@ -46,19 +45,19 @@
       border-radius: 0.6rem;
       background-color: #ffffff;
       overflow: hidden;
-   
+
       border: 0.0313rem solid rgb(116, 116, 116);
 
       .tri-vendor-modal-table {
         width: 100%;
         border-collapse: collapse;
-        table-layout: fixed; 
+        table-layout: fixed;
 
-        th,
-        td {
+   
+        &__cell {
           padding: 0.75rem;
           text-align: center;
-          border-right: 1px solid #e8e8e8;
+          border-right: 0.0625rem solid #e8e8e8; 
 
           &:last-child {
             border-right: none;
@@ -68,20 +67,11 @@
             background-color: #f8f9fa;
           }
 
-   
           &:nth-child(3) {
             width: 8rem;
           }
-        }
 
-        th {
-          font-weight: 600;
-          font-size: 0.875rem;
-          background-color: #fff;
-          border-bottom: 1px solid rgb(207, 198, 198);
-        }
 
-        td {
           .MuiOutlinedInput-root {
             background-color: #ffffff;
           }
@@ -91,7 +81,7 @@
             font-weight: 600;
             font-size: 0.9rem;
             padding: 0.75rem;
-            border-bottom: 1px solid #dee2e6;
+            border-bottom: 0.0625rem solid #dee2e6; 
             background-color: #ffffff;
           }
 
@@ -104,6 +94,14 @@
           .MuiSelect-select {
             padding: 0.5rem 1rem;
           }
+        }
+
+   
+        &__cell--header {
+          font-weight: 600;
+          font-size: 0.875rem;
+          background-color: #fff;
+          border-bottom: 0.0625rem solid rgb(207, 198, 198);
         }
       }
     }

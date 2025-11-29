@@ -1,0 +1,137 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+
+.cancelled-bookings-card {
+  border-radius: 0.75rem;
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  border: 0.01rem solid rgb(116, 116, 116);
+  margin-top: 2rem;
+  background-color: #ffffff;
+  padding: 1rem;
+
+  .cancelled-bookings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+
+    .cancelled-search-input {
+      .MuiOutlinedInput-root {
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        min-width: 12.5rem;
+      }
+
+      .cancelled-search-gif {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+
+    .cancelled-filters-container {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: nowrap;
+      flex: 1;
+      justify-content: flex-end;
+
+      .cancelled-sort-icon {
+        font-size: 1rem;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+      }
+
+      .cancelled-filter-dropdown {
+        min-width: 6.875rem;
+        .MuiOutlinedInput-root {
+          border-radius: 0.5rem;
+        }
+        .MuiSelect-select {
+          padding-right: 1.5rem !important;
+        }
+      }
+
+    
+      .session-date-picker {
+        width: 12rem;
+
+        .MuiInputBase-root {
+          border-radius: 0.5rem;
+          background-color: transparent;
+        }
+
+        input {
+          padding-right: 0;
+          font-size: 0.85rem;
+        }
+      }
+
+   
+      .cancelled-date-picker {
+        width: 10rem;
+
+        .MuiInputBase-root {
+          border-radius: 0.5rem;
+          background-color: transparent;
+        }
+
+        input {
+          padding-right: 0;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+
+  .cancelled-table-container {
+    max-height: 30rem;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 0.375rem;
+      height: 0.375rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 0.625rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 0.625rem;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
+  }
+
+  .MuiTableHead-root .MuiTableCell-root {
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  .MuiTableCell-root {
+    text-align: center;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+  }
+
+  .cancelled-member-cell {
+    @include flexBox($align-items: center);
+    gap: 0.75rem;
+    justify-content: flex-start;
+
+    .cancelled-member-avatar {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+}

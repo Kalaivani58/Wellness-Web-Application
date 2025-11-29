@@ -20,7 +20,15 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { Dayjs } from 'dayjs';
-import './DataView.scss';
+import './DataStructureTask.scss';
+
+import ServiceManagement from '../../Settings/TaskSettings/MDTaskSettings/ServiceManagement/ServiceManagement';
+import TaskSourceMappingTable from '../../Settings/TaskSettings/AdminTaskSettings/TaskSourceMappingTable/TaskSourceMappingTable';
+
+
+const useUserRole = () => {
+  return 'md'; 
+};
 
 interface TasksDataViewProps {
   branchId: number;
@@ -47,15 +55,25 @@ const getStatusDotClass = (status: string) => {
   }
 };
 
-const DataView: React.FC<TasksDataViewProps> = () => {
+const DataStructureTask: React.FC<TasksDataViewProps> = ({ }) => {
+  const userRole = useUserRole();
+
+
+  if (userRole === 'admin') {
+    return <TaskSourceMappingTable />;
+  }
+
+  if (userRole === 'md') {
+    return <ServiceManagement />;
+  }
+
+
   const [search, setSearch] = useState('');
   const [serviceTypeAnchorEl, setServiceTypeAnchorEl] = useState<null | HTMLElement>(null);
   const [statusAnchorEl, setStatusAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
   const [selectedServiceType, setSelectedServiceType] = useState('Service Type');
   const [selectedStatus, setSelectedStatus] = useState('Status');
-
-
 
   const handleServiceTypeClick = (event: React.MouseEvent<HTMLElement>) => setServiceTypeAnchorEl(event.currentTarget);
   const handleStatusClick = (event: React.MouseEvent<HTMLElement>) => setStatusAnchorEl(event.currentTarget);
@@ -102,7 +120,6 @@ const DataView: React.FC<TasksDataViewProps> = () => {
                     placeholder="Select Date"
                     size="small"
                     className="taskes-data-filter-select date-picker-input"
-
                   />
                 )}
               />
@@ -166,4 +183,4 @@ const DataView: React.FC<TasksDataViewProps> = () => {
   );
 };
 
-export default DataView;
+export default DataStructureTask;

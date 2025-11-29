@@ -58,6 +58,7 @@
 
     &::-webkit-scrollbar {
       width: 0.375rem;
+      height: 0.3rem;
     }
 
     &::-webkit-scrollbar-track {
@@ -79,6 +80,7 @@
     font-weight: 600;
     color: #475569;
     background-color: #fff;
+    white-space: nowrap;
   }
 
   .MuiTableBody-root .MuiTableRow-root {
@@ -91,6 +93,16 @@
     text-align: center;
     padding: 1rem;
     border-bottom: 0.0625rem solid #e2e8f0;
+  }
+  
+  .cancel-reason-cell {
+    max-width: 150px;
+    white-space: normal;
+    word-wrap: break-word;
+  }
+  
+  .cancel-reason-input-cell {
+    min-width: 25rem;
   }
 
   .status-indicator-cell {
@@ -172,18 +184,40 @@
       padding: 1.5rem;
       height: 10rem;
       margin-top: 1rem;
+      overflow: hidden; 
     }
 
     .form-layout-card {
       background-color: #ffffff;
       border-radius: 0.75rem;
       border: 0.0625rem solid #e2e8f0;
-      overflow: hidden;
+      width: 100%;
+      
+      overflow-x: auto; 
+      
+      &::-webkit-scrollbar {
+        height: 0.3rem;
+      }
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+        border-radius: 4px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #ccc; 
+        border-radius: 4px;
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background: #aaa; 
+      }
 
       .MuiTableHead-root .MuiTableCell-root {
         font-weight: 600;
         color: #334155;
         font-size: 0.9rem;
+        text-align: center;
+        white-space: nowrap;
+        
+        min-width: 12rem; 
 
         &:nth-child(odd) {
           background-color: #ebf1f3;
@@ -194,6 +228,9 @@
       .MuiTableBody-root .MuiTableCell-root {
         padding: 0.8rem;
         border-bottom: none;
+        text-align: center;
+        
+        min-width: 12rem; 
 
         &:nth-child(odd) {
           background-color: #ebf1f3;
@@ -226,40 +263,69 @@
   }
 }
 
-.modal-container-session-del {
+.modal-container-reason {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 28rem;
+  width: 25rem;
   outline: none;
 
-  .modal-card-session-del {
+  .modal-card-reason {
     background-color: #ffffff;
     border-radius: 0.75rem;
-    padding: 1.5rem;
+    padding: 1rem;
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
 
-    .modal-header-session-del {
+    .modal-header-reason {
       @include flexBox($justify-content: space-between, $align-items: center);
       margin-bottom: 1rem;
+      width: 100%;
 
-      .modal-title-session-del {
-        font-weight: 600;
-        font-size: 1.25rem;
+      .modal-title-reason {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #000;
       }
     }
 
-    .modal-footer-session-del {
-      @include flexBox($justify-content: flex-end);
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+    .modal-body-reason {
+      margin-bottom: 1.5rem;
+      width: 100%;
+      
+      .reason-textarea {
+        width: 92%;
+        height: 6rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        font-family: inherit;
+        resize: none;
+        outline: none;
 
-      .cancel-btn-session-del,
-      .delete-btn-session-del {
+        &:focus {
+          border-color: #00b074;
+        }
+      }
+    }
+
+    .modal-footer-reason {
+      @include flexBox($justify-content: flex-end);
+      width: 100%;
+      
+      .save-btn-reason {
+        background-color: #00b074;
+        color: white;
         text-transform: none;
         border-radius: 0.375rem;
         font-weight: 600;
+        padding: 0.25rem 1.5rem;
+
+        &:hover {
+          background-color: #00965e;
+        }
       }
     }
   }

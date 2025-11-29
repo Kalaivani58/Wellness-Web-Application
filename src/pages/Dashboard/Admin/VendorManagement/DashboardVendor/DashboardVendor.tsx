@@ -9,7 +9,7 @@ import PriceFluctuationChart from "./PriceFluctuationChart/PriceFluctuationChart
 import VendorScorecard from "./VendorScorecard/VendorScorecard";
 import ProductOrderVolume from "./ProductOrderVolume/ProductOrderVolume";
 
-const DashboardVendor: React.FC<{ branchId: number }> = () => {
+const DashboardVendor: React.FC<{ branchId: number }> = ({ branchId }) => {
   return (
     <Box className="dashboard-vendor-wrapper">
 
@@ -21,13 +21,14 @@ const DashboardVendor: React.FC<{ branchId: number }> = () => {
       
 
       <Box className="dashboard-vendor-row">
-        <PriceComparisonChart/>
-        <PriceFluctuationChart/>
+        {/* THIS IS THE CHANGE:
+          Pass the 'branchId' prop down to the child component.
+        */}
+        <PriceComparisonChart branchId={branchId} />
+        <PriceFluctuationChart branchId={branchId}/>
         <VendorScorecard/>
       </Box>
 
-
-    
     </Box>
   );
 };

@@ -84,7 +84,7 @@ const BudgetVarianceChart: React.FC = () => {
         
         <Box className="y-axis-container-bvc">
           <ResponsiveContainer width="100%" height={270}>
-            <ComposedChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 70 }}>
+            <ComposedChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 80 }}>
               <YAxis
                 domain={yAxisDomain}
                 ticks={yAxisTicks}
@@ -102,7 +102,7 @@ const BudgetVarianceChart: React.FC = () => {
             <ResponsiveContainer width="150%" height={270}>
               <ComposedChart
                 data={data}
-                margin={{ top: 10, right: 30, left: 5, bottom: 40 }}
+                margin={{ top: 10, right: 30, left: 5, bottom: 50 }}
               >
                 <CartesianGrid strokeDasharray="3 3" horizontal vertical={false} />
                 <XAxis

@@ -18,6 +18,9 @@ import {
   Modal,
   Button,
   CardContent,
+  Rating,
+  TablePagination,
+  TableContainer
 } from "@mui/material";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -25,8 +28,10 @@ import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import CategoryIcon from "@mui/icons-material/Category";
 import BuildIcon from "@mui/icons-material/Build";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import FilterListIcon from "@mui/icons-material/FilterList";
 import CloseIcon from "@mui/icons-material/Close";
 import SendIcon from "@mui/icons-material/Send";
+import StarBorderIcon from "@mui/icons-material/StarBorder";
 import "./ServiceManagement.scss";
 import searchGif from "../../../../../../../assets/media/gif/search.gif";
 import TaskDetailsModal from "./TaskDetailsModal/TaskDetailsModal";
@@ -45,6 +50,7 @@ export interface Task {
   autoReopen: boolean;
   feedbackChannels: string;
   status: string;
+  rating?: number | null;
 }
 
 export interface SubTask {
@@ -56,9 +62,9 @@ export interface SubTask {
 }
 
 const initialTasks: Task[] = [
-  { id: "#TK1234", service: "Feedback", area: "PT Session", category: "Employee", issue: "Score < 3", assignee: "Front Desk", sla: "10 hrs", escalation: "Service Head", autoReopen: true, feedbackChannels: "Email, In-App", status: "Open" },
-  { id: "#TK1235", service: "Inventory", area: "Operational", category: "Needs Maintenance", issue: "Treadmill", assignee: "Admin", sla: "20 hrs", escalation: "Maintenance Head", autoReopen: true, feedbackChannels: "Email, SMS", status: "In Progress" },
-  { id: "#TK1236", service: "Inventory", area: "Promotional", category: "Mismatch", issue: "T-Shirt count", assignee: "Admin", sla: "20 hrs", escalation: "Inventory Head", autoReopen: true, feedbackChannels: "Email", status: "Resolved" },
+  { id: "#TK1234", service: "Feedback", area: "PT Session", category: "Employee", issue: "Score < 3", assignee: "Front Desk", sla: "10 hrs", escalation: "Service Head", autoReopen: true, feedbackChannels: "Email, In-App", status: "Open", rating: 0 },
+  { id: "#TK1235", service: "Inventory", area: "Operational", category: "Needs Maintenance", issue: "Treadmill", assignee: "Admin", sla: "20 hrs", escalation: "Maintenance Head", autoReopen: true, feedbackChannels: "Email, SMS", status: "In Progress", rating: 0 },
+  { id: "#TK1236", service: "Inventory", area: "Promotional", category: "Mismatch", issue: "T-Shirt count", assignee: "Admin", sla: "20 hrs", escalation: "Inventory Head", autoReopen: true, feedbackChannels: "Email", status: "Resolved", rating: 4 },
 ];
 
 interface AddSubTaskModalProps {
@@ -103,16 +109,16 @@ const AddSubTaskModal: React.FC<AddSubTaskModalProps> = ({ open, onClose, onSubm
   };
 
   return (
-    <Modal open={open} onClose={onClose} className="sub-task-modal-container">
-      <Card className="sub-task-modal-outer-card">
+    <Modal open={open} onClose={onClose} className="MDtaskservice-sub-task-modal-container">
+      <Card className="MDtaskservice-sub-task-modal-outer-card">
         <CardContent>
-          <Box className="sub-task-modal-header">
-            <Typography variant="h6" className="title">Add Sub-Task</Typography>
+          <Box className="MDtaskservice-sub-task-modal-header">
+            <Typography variant="h6" className="MDtaskservice-title">Add Sub-Task</Typography>
             <IconButton onClick={onClose} size="small"><CloseIcon /></IconButton>
           </Box>
-          <Card className="sub-task-modal-inner-card">
+          <Card className="MDtaskservice-sub-task-modal-inner-card">
             <CardContent>
-              <Table className="sub-task-add-table">
+              <Table className="MDtaskservice-sub-task-add-table">
                 <TableHead>
                   <TableRow>
                     <TableCell>Sub-Task ID</TableCell>
@@ -172,9 +178,9 @@ const AddSubTaskModal: React.FC<AddSubTaskModalProps> = ({ open, onClose, onSubm
                   </TableRow>
                 </TableBody>
               </Table>
-              <Box className="sub-task-modal-footer">
-                <Button variant="outlined" onClick={onClose} className="cancel-btn">Cancel</Button>
-                <Button variant="contained" className="save-btn" endIcon={<SendIcon />} onClick={handleSubmit}>Send</Button>
+              <Box className="MDtaskservice-sub-task-modal-footer">
+                <Button variant="outlined" onClick={onClose} className="MDtaskservice-cancel-btn">Cancel</Button>
+                <Button variant="contained" className="MDtaskservice-save-btn" endIcon={<SendIcon />} onClick={handleSubmit}>Send</Button>
               </Box>
             </CardContent>
           </Card>
@@ -188,6 +194,7 @@ const ServiceManagement: React.FC = () => {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [areaFilter, setAreaFilter] = useState("");
   const [serviceFilter, setServiceFilter] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [taskDetailsOpen, setTaskDetailsOpen] = useState<Task | null>(null);
   const [riskTaskOpen, setRiskTaskOpen] = useState<Task | null>(null);
@@ -196,10 +203,19 @@ const ServiceManagement: React.FC = () => {
   const [subTasks, setSubTasks] = useState<SubTask[]>([
     { id: "ST-01", commands: "Scheduled maintenance visit", deadline: "16/05/2025 05:00 PM", status: "Resolved", completedOn: "16/05/2025 03:00 PM" },
   ]);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const handleToggle = (index: number) => {
     const updatedTasks = [...tasks];
     updatedTasks[index].autoReopen = !updatedTasks[index].autoReopen;
+    setTasks(updatedTasks);
+  };
+
+  const handleRatingChange = (id: string, newValue: number | null) => {
+    const updatedTasks = tasks.map((task) =>
+      task.id === id ? { ...task, rating: newValue } : task
+    );
     setTasks(updatedTasks);
   };
 
@@ -209,42 +225,54 @@ const ServiceManagement: React.FC = () => {
   };
 
   const handleTaskClick = (task: Task) => {
-    if (task.service === 'Inventory') {
+    if (task.status === "Resolved") {
+      setRiskTaskOpen(task);
+    } else if (task.service === 'Inventory') {
       setInventoryModalOpen(task);
     } else {
       setTaskDetailsOpen(task);
     }
   };
 
+  const handleChangePage = (_event: unknown, newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
+
   const areaOptions = ["Membership", "PT Session", "Class", "Campaign", "Engagement Session", "Operational Inventory", "Promotional Inventory"];
   const serviceOptions = ["Feedback", "Inventory", "Survey"];
+  const categoryOptions = ["Employee", "Service", "Item Not Found", "Mismatch", "Needs Maintenance", "Replacement Required", "Decommissioned"];
   const statusOptions = ["Open", "In Progress", "Resolved"];
 
   return (
     <>
-      <Card className="task-source-card">
-        <Box className="header">
-          <Box className="left-section">
-            <Typography variant="h6" className="title">Task Source Mapping Table</Typography>
+      <Card className="MDtaskservice-task-source-card">
+        <Box className="MDtaskservice-header">
+          <Box className="MDtaskservice-left-section">
+            <Typography variant="h6" className="MDtaskservice-title">Task Source Mapping Table</Typography>
             <TextField
               size="small"
               placeholder="Search"
               variant="outlined"
-              className="search-input"
+              className="MDtaskservice-search-input"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <img src={searchGif} alt="search" className="image" />
+                    <img src={searchGif} alt="search" className="MDtaskservice-image" />
                   </InputAdornment>
                 ),
               }}
             />
           </Box>
-          <Box className="header-actions">
-            <FormControl size="small" className="filter-dropdown">
+          <Box className="MDtaskservice-header-actions">
+            <FormControl size="small" className="MDtaskservice-filter-dropdown">
               <Select value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)} displayEmpty>
                 <MenuItem value="">
-                  <Box className="filter-menu-item">
+                  <Box className="MDtaskservice-filter-menu-item">
                     <CategoryIcon fontSize="small" />
                     <Typography variant="body2" color="textSecondary">Area</Typography>
                   </Box>
@@ -252,10 +280,10 @@ const ServiceManagement: React.FC = () => {
                 {areaOptions.map((opt) => (<MenuItem key={opt} value={opt}>{opt}</MenuItem>))}
               </Select>
             </FormControl>
-            <FormControl size="small" className="filter-dropdown">
+            <FormControl size="small" className="MDtaskservice-filter-dropdown">
               <Select value={serviceFilter} onChange={(e) => setServiceFilter(e.target.value)} displayEmpty>
                 <MenuItem value="">
-                  <Box className="filter-menu-item">
+                  <Box className="MDtaskservice-filter-menu-item">
                     <BuildIcon fontSize="small" />
                     <Typography variant="body2" color="textSecondary">Service</Typography>
                   </Box>
@@ -263,10 +291,21 @@ const ServiceManagement: React.FC = () => {
                 {serviceOptions.map((opt) => (<MenuItem key={opt} value={opt}>{opt}</MenuItem>))}
               </Select>
             </FormControl>
-            <FormControl size="small" className="filter-dropdown">
+            <FormControl size="small" className="MDtaskservice-filter-dropdown">
+              <Select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} displayEmpty>
+                <MenuItem value="">
+                  <Box className="MDtaskservice-filter-menu-item">
+                    <FilterListIcon fontSize="small" />
+                    <Typography variant="body2" color="textSecondary">Category</Typography>
+                  </Box>
+                </MenuItem>
+                {categoryOptions.map((opt) => (<MenuItem key={opt} value={opt}>{opt}</MenuItem>))}
+              </Select>
+            </FormControl>
+            <FormControl size="small" className="MDtaskservice-filter-dropdown">
               <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} displayEmpty>
                 <MenuItem value="">
-                  <Box className="filter-menu-item">
+                  <Box className="MDtaskservice-filter-menu-item">
                     <CheckCircleIcon fontSize="small" />
                     <Typography variant="body2" color="textSecondary">Status</Typography>
                   </Box>
@@ -276,56 +315,69 @@ const ServiceManagement: React.FC = () => {
             </FormControl>
           </Box>
         </Box>
-
-        <Table className="task-table">
-          <TableHead>
-            <TableRow>
-              <TableCell>S.No</TableCell>
-              <TableCell>Task ID</TableCell>
-              <TableCell>Service</TableCell>
-              <TableCell>Area</TableCell>
-              <TableCell>Category</TableCell>
-              <TableCell>Issue</TableCell>
-              <TableCell>Assignee</TableCell>
-              <TableCell>SLA (hrs)</TableCell>
-              <TableCell>Escalation Assigner</TableCell>
-              <TableCell>Auto-Reopen</TableCell>
-              <TableCell>Final Feedback (Channels)</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>MD Feedback</TableCell>
-              <TableCell>Rate Task</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {tasks.map((task, index) => (
-              <TableRow key={task.id}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell className="task-id clickable" onClick={() => handleTaskClick(task)}>{task.id}</TableCell>
-                <TableCell>{task.service}</TableCell>
-                <TableCell>{task.area}</TableCell>
-                <TableCell>{task.category}</TableCell>
-                <TableCell>{task.issue}</TableCell>
-                <TableCell>{task.assignee}</TableCell>
-                <TableCell>{task.sla}</TableCell>
-                <TableCell>{task.escalation}</TableCell>
-                <TableCell>
-                  <Switch checked={task.autoReopen} size="small" className="green-switch" onChange={() => handleToggle(index)} />
-                </TableCell>
-                <TableCell>{task.feedbackChannels}</TableCell>
-                <TableCell>{task.status}</TableCell>
-                <TableCell className="add-text clickable" onClick={() => setMdFeedbackModalOpen(true)}>
-                  + Add
-                </TableCell>
-                <TableCell
-                  className={`add-text ${task.status === "Resolved" ? "enabled" : "disabled"}`}
-                  onClick={() => task.status === 'Resolved' && setRiskTaskOpen(task)}
-                >
-                  + Add
-                </TableCell>
+        <TableContainer className="MDtaskservice-table-container">
+          <Table className="MDtaskservice-task-table" stickyHeader>
+            <TableHead>
+              <TableRow>
+                <TableCell>S.No</TableCell>
+                <TableCell>Task ID</TableCell>
+                <TableCell>Service</TableCell>
+                <TableCell>Area</TableCell>
+                <TableCell>Category</TableCell>
+                <TableCell>Issue</TableCell>
+                <TableCell>Assignee</TableCell>
+                <TableCell>SLA (hrs)</TableCell>
+                <TableCell>Escalation Assigner</TableCell>
+                <TableCell>Auto-Reopen</TableCell>
+                <TableCell>Final Feedback (Channels)</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Rate Task</TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {tasks
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((task, index) => (
+                <TableRow key={task.id}>
+                  <TableCell>{page * rowsPerPage + index + 1}</TableCell>
+                  <TableCell className="MDtaskservice-task-id MDtaskservice-clickable" onClick={() => handleTaskClick(task)}>{task.id}</TableCell>
+                  <TableCell>{task.service}</TableCell>
+                  <TableCell>{task.area}</TableCell>
+                  <TableCell>{task.category}</TableCell>
+                  <TableCell>{task.issue}</TableCell>
+                  <TableCell>{task.assignee}</TableCell>
+                  <TableCell>{task.sla}</TableCell>
+                  <TableCell>{task.escalation}</TableCell>
+                  <TableCell>
+                    <Switch checked={task.autoReopen} size="small" className="MDtaskservice-green-switch" onChange={() => handleToggle(index)} />
+                  </TableCell>
+                  <TableCell>{task.feedbackChannels}</TableCell>
+                  <TableCell>{task.status}</TableCell>
+                  <TableCell>
+                    <Box display="flex" justifyContent="center">
+                      <Rating
+                        name={`rating-${task.id}`}
+                        value={task.rating || 0}
+                        readOnly={task.status !== "Resolved"}
+                        onChange={(_event, newValue) => handleRatingChange(task.id, newValue)}
+                        emptyIcon={<StarBorderIcon fontSize="inherit" />}
+                      />
+                    </Box>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+        <TablePagination
+          rowsPerPageOptions={[10]}
+          component="div"
+          count={tasks.length}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        />
       </Card>
 
       {taskDetailsOpen && (

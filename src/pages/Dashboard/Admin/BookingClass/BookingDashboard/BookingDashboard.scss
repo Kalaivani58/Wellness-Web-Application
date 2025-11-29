@@ -1,43 +1,38 @@
+@use "../../../../../styles/mixins" as *;
+@use "../../../../../styles/variables" as *;
 
 .booking-dashboard {
-  display: flex;
-  gap: 1rem; 
-  flex-wrap: wrap; 
+  margin-top: 2rem;
+ display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+   margin-bottom: 1.5rem;
 
- 
-  > :first-child {
-    flex: 2 1 0%; 
-    min-width: 400px; 
+  > * {
+    flex: 1;
+    min-width: 18.75rem;
   }
-
-  > :nth-child(2) {
-    flex: 1 1 0%; 
-    min-width: 300px;
-  }
-  
 }
 
 .booking-dashboard-middle {
   display: flex;
-  gap: 1rem; 
-  margin-top: 1rem; 
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
   flex-wrap: wrap;
 
   > * {
-    flex: 1; 
-    min-width: 300px; 
+    flex: 1;
+    min-width: 18.75rem;
   }
 }
 
-
 .booking-dashboard-bottom {
   display: flex;
-  gap: 1rem; 
-  margin-top: 1rem; 
-  flex-wrap: wrap; 
+  gap: 1.5rem;
+  flex-wrap: wrap;
 
   > * {
-    flex: 1; 
-    min-width: 300px; 
+    flex: 1;
+    min-width: 18.75rem;
   }
 }

@@ -7,7 +7,6 @@ import {
   FormControl,
   Select,
   MenuItem,
-
   SelectChangeEvent,
 } from '@mui/material';
 
@@ -23,6 +22,9 @@ import {
 } from 'recharts';
 import best from '../../../../../../assets/media/gif/best.gif';
 import './PriceFluctuationChart.scss';
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
 
 const data = [
   { name: 'Week 1', 'Vendor 1': 70, 'Vendor 2': 110, 'Vendor 3': 130, 'Vendor 4': 180 },
@@ -41,10 +43,42 @@ const legendPayload = [
   { value: 'Vendor 4', type: 'line' as const, id: 'v4', color: '#00CED1' },
 ];
 
-const PriceFluctuationChart: React.FC = () => {
+const PriceFluctuationChart: React.FC<{ branchId: number }> = ({ branchId }) => {
   const dataPointWidth = 120;
   const calculatedChartWidth = dataPointWidth * data.length;
   const [product, setProduct] = useState('product');
+
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<
+    'error' | 'warning' | 'info' | 'success'
+  >('success');
+
+  const showAlert = (
+    message: string,
+    severity: 'error' | 'warning' | 'info' | 'success'
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const fetchPriceFluctuation = (params: any, callback: (data: any) => void) => {
+    apiGet(`${API.GET_VENDOR_PRICE_FLUCTUATION_API}?${params}`)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          if (callback) callback(res.data);
+        } else {
+          showAlert(
+            res?.status?.message || 'Failed to fetch price fluctuation.',
+            'error'
+          );
+        }
+      })
+      .catch(() => {
+        showAlert('Error occurred while fetching price fluctuation.', 'error');
+      });
+  };
 
   const handleProductChange = (event: SelectChangeEvent) => {
     setProduct(event.target.value as string);
@@ -52,6 +86,12 @@ const PriceFluctuationChart: React.FC = () => {
 
   return (
     <Card className="price-fluctuation-card">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <CardContent>
         <Box className="price-fluctuation-header">
           <Box className="price-fluctuation-title">

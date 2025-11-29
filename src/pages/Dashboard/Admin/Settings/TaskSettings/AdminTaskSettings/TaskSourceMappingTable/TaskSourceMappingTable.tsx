@@ -16,7 +16,8 @@ import {
   Menu,
   MenuItem,
   Typography,
-  Link as MuiLink
+  Link as MuiLink,
+  TablePagination
 } from '@mui/material';
 import { ArrowDropDown, FilterList, Category, Build, CheckCircle } from '@mui/icons-material';
 import searchGif from "../../../../../../../assets/media/gif/search.gif";
@@ -24,9 +25,32 @@ import FeedbackModal from './FeedbackModal/FeedbackModal';
 import InventoryModal from './InventoryModal/InventoryModal';
 import './TaskSourceMappingTable.scss';
 
+interface TaskRow {
+  sNo: number;
+  taskId: string;
+  service: string;
+  area: string;
+  category: string;
+  issue: string;
+  assignee: string;
+  sla: string;
+  escalation: string;
+  autoReopen: boolean;
+  notification: string;
+  status: string;
+}
+
 const filterOptions = {
   service: ['Feedback', 'Inventory', 'Survey'],
-  area: ['Membership', 'PT Session', 'Class', 'Campaign', 'Engagement Session', 'Operational Inventory', 'Promotional Inventory'],
+  area: [
+    'Membership', 
+    'PT Session', 
+    'Class', 
+    'Campaign', 
+    'Engagement Session', 
+    'Operational Inventory', 
+    'Promotional Inventory'
+  ],
   category: {
     'Feedback': ['Employee', 'Service'],
     'Promotional Inventory': ['Item Not Found', 'Mismatch'],
@@ -35,10 +59,11 @@ const filterOptions = {
   status: ['Open', 'In Progress', 'Resolved']
 };
 
-const initialMockData = [
+const initialMockData: TaskRow[] = [
   { sNo: 1, taskId: '#TK1234', service: 'Feedback', area: 'PT Session', category: 'Employee', issue: 'Score < 3', assignee: 'Front Desk', sla: '10 hrs', escalation: 'Service Head', autoReopen: true, notification: 'Email, In-App', status: 'Open' },
   { sNo: 2, taskId: '#TK1235', service: 'Inventory', area: 'Operational', category: 'Needs Maintenance', issue: 'Treadmill', assignee: 'Admin', sla: '20 hrs', escalation: 'Maintenance Head', autoReopen: true, notification: 'Email, SMS', status: 'In Process' },
   { sNo: 3, taskId: '#TK1236', service: 'Inventory', area: 'Promotional', category: 'Mismatch', issue: 'T-Shirt count', assignee: 'Admin', sla: '20 hrs', escalation: 'Inventory Head', autoReopen: true, notification: 'Email', status: 'Resolved' },
+  { sNo: 4, taskId: '#TK1237', service: 'Feedback', area: 'Class', category: 'Service', issue: 'Music Volume', assignee: 'Floor Manager', sla: '5 hrs', escalation: 'Branch Manager', autoReopen: false, notification: 'In-App', status: 'Open' },
 ];
 
 const TaskSourceMappingTable: React.FC = () => {
@@ -47,10 +72,12 @@ const TaskSourceMappingTable: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState<{ [key: string]: string }>({});
   const [isFeedbackModalOpen, setFeedbackModalOpen] = useState(false);
   const [isInventoryModalOpen, setInventoryModalOpen] = useState(false);
-  const [selectedTask, setSelectedTask] = useState<any>(null);
-  const [rows, setRows] = useState(initialMockData);
+  const [selectedTask, setSelectedTask] = useState<TaskRow | null>(null);
+  const [rows, setRows] = useState<TaskRow[]>(initialMockData);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
-  const handleOpenModal = (task: any) => {
+  const handleOpenModal = (task: TaskRow) => {
     setSelectedTask(task);
     if (task.service === 'Feedback') setFeedbackModalOpen(true);
     else if (task.service === 'Inventory') setInventoryModalOpen(true);
@@ -75,13 +102,23 @@ const TaskSourceMappingTable: React.FC = () => {
   };
 
   const getCategoryOptions = () => {
-    return Object.values(filterOptions.category).flat();
+    const allCategories = Object.values(filterOptions.category).flat();
+    return [...new Set(allCategories)];
   };
 
   const handleToggle = (index: number) => {
     setRows(prev =>
       prev.map((row, i) => (i === index ? { ...row, autoReopen: !row.autoReopen } : row))
     );
+  };
+
+  const handleChangePage = (_event: unknown, newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
   };
 
   const getIcon = (menu: string) => {
@@ -93,6 +130,16 @@ const TaskSourceMappingTable: React.FC = () => {
     }
   };
 
+  const getMenuOptions = () => {
+    if (!currentMenu) return [];
+    
+    if (currentMenu === 'category') {
+      return getCategoryOptions();
+    }
+    
+    return (filterOptions[currentMenu] as string[]) || [];
+  };
+
   return (
     <Box className="tasks-source-mapping-container">
       <Card className="tasks-card-container">
@@ -100,13 +147,13 @@ const TaskSourceMappingTable: React.FC = () => {
           <Box className="tasks-header">
             <Typography variant="h6" className="tasks-title">Task Source Mapping Table</Typography>
             <Box className="tasks-filters">
-              {['service', 'area', 'category', 'status'].map(menu => (
+              {(['service', 'area', 'category', 'status'] as const).map((menu) => (
                 <Button
                   key={menu}
                   className="tasks-filter-button"
                   endIcon={<ArrowDropDown />}
                   startIcon={getIcon(menu)}
-                  onClick={(e) => handleClick(e, menu as keyof typeof filterOptions)}
+                  onClick={(e) => handleClick(e, menu)}
                 >
                   {selectedFilter[menu] || menu.charAt(0).toUpperCase() + menu.slice(1)}
                 </Button>
@@ -131,7 +178,7 @@ const TaskSourceMappingTable: React.FC = () => {
           </Box>
 
           <TableContainer className="tasks-table-container-wrapper">
-            <Table className="tasks-table">
+            <Table className="tasks-table" stickyHeader>
               <TableHead>
                 <TableRow>
                   <TableCell>S.No</TableCell>
@@ -150,9 +197,11 @@ const TaskSourceMappingTable: React.FC = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {rows.map((row, index) => (
+                {rows
+                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  .map((row, index) => (
                   <TableRow key={row.sNo}>
-                    <TableCell>{row.sNo}</TableCell>
+                    <TableCell>{page * rowsPerPage + index + 1}</TableCell>
                     <TableCell>
                       <MuiLink
                         component="button"
@@ -190,21 +239,26 @@ const TaskSourceMappingTable: React.FC = () => {
               </TableBody>
             </Table>
           </TableContainer>
+          <TablePagination
+            rowsPerPageOptions={[10]}
+            component="div"
+            count={rows.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
 
           <Menu
             anchorEl={anchorEl}
             open={Boolean(anchorEl)}
             onClose={() => handleClose()}
           >
-            {currentMenu && filterOptions[currentMenu] && Array.isArray(filterOptions[currentMenu])
-              ? (filterOptions[currentMenu] as string[]).map(option => (
-                <MenuItem key={option} onClick={() => handleClose(option)}>{option}</MenuItem>
-              ))
-              : currentMenu === 'category' ? getCategoryOptions().map(option => (
-                <MenuItem key={option} onClick={() => handleClose(option)}>{option}</MenuItem>
-              ))
-              : null
-            }
+            {getMenuOptions().map((option) => (
+               <MenuItem key={option} onClick={() => handleClose(option)}>
+                 {option}
+               </MenuItem>
+            ))}
           </Menu>
         </CardContent>
       </Card>

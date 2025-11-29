@@ -1,0 +1,112 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.md-resettings-outer-card-container {
+  border-radius: 0.75rem;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  padding: 1rem;
+  background-color: #f9fafb;
+  margin-bottom: 1rem;
+
+  .md-resettings-card {
+    border: 0.0625rem solid #eef2f6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    height: auto; 
+
+    .md-resettings-card-header {
+      background-color: rgb(46, 171, 131); 
+      color: white;
+      padding: 0.625rem 1rem;
+
+      .md-resettings-header-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+    }
+
+    .md-resettings-card-content {
+      padding: 1rem;
+
+      .md-resettings-setting-row {
+        @include flexBox($justify-content: space-between, $align-items: center);
+      }
+
+      .md-resettings-setting-label {
+        color: #616161;
+      }
+
+      .md-resettings-setting-value-group {
+        @include flexBox($align-items: center);
+        gap: 0.5rem;
+
+        .md-resettings-adornment-text {
+          color: #616161;
+          font-size: 0.9rem;
+        }
+      }
+
+      .md-resettings-limit-input {
+        width: 6.25rem; 
+
+        .MuiOutlinedInput-root {
+          height: 2.1875rem;
+
+          .md-resettings-input-adornment {
+              margin-left: 0.5rem;
+              margin-right: -0.25rem; 
+          }
+
+          input {
+            text-align: center;
+            padding: 0.5rem 0.2rem 0.5rem 0.5rem;
+          }
+        }
+      }
+    }
+  }
+  
+  .md-resettings-divider {
+    border: none;
+    border-top: 0.0625rem solid #eef2f6;
+    margin: 1rem -1rem; 
+  }
+  
+  .md-resettings-custom-switch {
+    width: 2.625rem;
+    height: 1.6rem;
+    padding: 0;
+    display: flex;
+
+    .MuiSwitch-switchBase {
+      padding: 0.1rem;
+
+      &.Mui-checked {
+        transform: translateX(1rem);
+        color: #fff;
+
+        & + .MuiSwitch-track {
+          background-color: #00b074;
+          opacity: 1;
+          border: 0;
+        }
+      }
+    }
+
+    .MuiSwitch-thumb {
+      background-color: rgb(249, 245, 245);
+      box-shadow: none;
+      margin-top: 0.05rem;
+      width: 1.3rem;
+      height: 1.25rem;
+    }
+
+    .MuiSwitch-track {
+      background-color: #d1d1d1;
+      opacity: 1;
+      border-radius: 0.8125rem;
+    }
+  }
+}

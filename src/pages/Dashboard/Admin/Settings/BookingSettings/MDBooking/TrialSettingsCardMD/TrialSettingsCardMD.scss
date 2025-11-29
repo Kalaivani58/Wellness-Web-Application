@@ -1,0 +1,101 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.MDtrial-outer-card-container {
+  border-radius: 0.75rem;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  padding: 1rem;
+  background-color: #f9fafb;
+  margin-bottom: 1rem;
+
+  .MDtrial-settings-card {
+    border: 0.0625rem solid #eef2f6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    height: 17.1rem;
+
+    .MDcard-header {
+      background-color: rgb(46, 171, 131);
+      color: white;
+      padding: 0.625rem 1rem;
+
+      .MDheader-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+    }
+
+    .MDtrial-card-content {
+      padding: 1rem;
+
+      .MDsetting-row {
+        @include flexBox($justify-content: space-between, $align-items: center);
+
+        &:not(:last-child) {
+          margin-bottom: 1rem;
+        }
+      }
+
+      .MDsetting-label {
+        color: #616161;
+      }
+
+      .MDdivider {
+        border-top: 0.0625rem solid #eeeeee;
+        margin-top: -0.5rem;
+        padding-top: 1rem;
+      }
+
+      .MDlimit-input {
+        width: 3.75rem;
+
+        .MuiOutlinedInput-root {
+          height: 2.1875rem;
+
+          input {
+            text-align: center;
+            padding: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+
+  .MDcustom-switch {
+    width: 2.625rem;
+    height: 1.6rem;
+    padding: 0;
+    display: flex;
+
+    .MuiSwitch-switchBase {
+      padding: 0.1rem;
+
+      &.Mui-checked {
+        transform: translateX(1rem);
+        color: #fff;
+
+        & + .MuiSwitch-track {
+          background-color: #00b074;
+          opacity: 1;
+          border: 0;
+        }
+      }
+    }
+
+    .MuiSwitch-thumb {
+      background-color: rgb(249, 245, 245);
+      box-shadow: none;
+      margin-top: 0.05rem;
+      width: 1.3rem;
+      height: 1.25rem;
+    }
+
+    .MuiSwitch-track {
+      background-color: #d1d1d1;
+      opacity: 1;
+      border-radius: 0.8125rem;
+    }
+  }
+}

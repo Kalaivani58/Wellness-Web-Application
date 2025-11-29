@@ -61,14 +61,14 @@ const PointsExpiryManagement = () => {
   };
 
   const handleFrequencyChange = (indexToChange: number, newValue: number) => {
-    // Check if the new value is already in the list (excluding the current position)
+
     if (frequencies.some((freq, index) => index !== indexToChange && freq === newValue)) {
-      return; // Already exists, do nothing
+      return; 
     }
 
     const updatedFrequencies = [...frequencies];
     updatedFrequencies[indexToChange] = newValue;
-    // Re-sort the array after update
+
     updatedFrequencies.sort((a, b) => b - a);
     setFrequencies(updatedFrequencies);
   };
@@ -128,7 +128,11 @@ const PointsExpiryManagement = () => {
                   <Box className="points_exp_frequency-list">
                     {frequencies.map((day, index) => (
                       <Box className="points_exp_frequency-item" key={day}>
-                        <FormControl variant="outlined" size="small">
+                        <FormControl
+                          variant="outlined"
+                          size="small"
+                          className="points_exp_days-form-control" // <-- This class was added
+                        >
                           <Select
                             value={day}
                             className="points_exp_days-select"
@@ -138,7 +142,7 @@ const PointsExpiryManagement = () => {
                               <MenuItem
                                 key={option}
                                 value={option}
-                                // Disable if it's in frequencies AND it's not the current day
+                            
                                 disabled={frequencies.includes(option) && option !== day}
                               >
                                 {option} Days

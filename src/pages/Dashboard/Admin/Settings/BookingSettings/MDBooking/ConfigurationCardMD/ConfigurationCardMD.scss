@@ -1,0 +1,89 @@
+@use "../../../../../../../styles/mixins" as *;
+@use "../../../../../../../styles/variables" as *;
+
+.MDouter-card-container {
+  border-radius: 0.75rem;
+  box-shadow: 0.1563rem 0.1563rem rgb(160, 178, 174);
+  border: 0.0313rem solid rgb(116, 116, 116);
+  padding: 1rem;
+  background-color: #f9fafb;
+
+  .MDconfig-settings-card {
+    border: 0.0625rem solid #eef2f6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    height: auto; 
+
+    .MDcard-header {
+      background-color: rgb(46, 171, 131);
+      color: white;
+      padding: 0.625rem 1rem;
+
+      .MDheader-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+    }
+
+    .MDconfig-card-content {
+      padding: 0;
+
+      .MDsetting-row {
+        @include flexBox($justify-content: space-between, $align-items: center);
+        padding: 1rem; 
+        border-bottom: 1px solid #eef2f6; 
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+
+      .MDsetting-label {
+        color: #333;
+        font-weight: 500;
+      }
+
+ 
+      .MDstatic-value-box {
+        border: 1px solid #c4c4c4;
+        border-radius: 0.25rem;
+        padding: 0.4rem 1rem;
+        color: #333;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background-color: #fff;
+        min-width: 3rem;
+        text-align: center;
+      }
+
+      .MDpolicy-controls {
+        @include flexBox($align-items: center);
+        gap: 0.75rem;
+      }
+
+      .MDbefore-label {
+        color: #616161;
+      }
+
+      .MDtime-select {
+        .MuiOutlinedInput-root {
+          height: 2.375rem;
+          width: 9rem; 
+          border-radius: 0.375rem;
+          font-size: 0.9rem;
+
+          .MuiSelect-select {
+            padding-right: 2rem;
+            padding-left: 0.8rem;
+          }
+          
+ 
+          fieldset {
+            border-color: #c4c4c4; 
+          }
+        }
+      }
+    }
+  }
+}

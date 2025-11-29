@@ -1,5 +1,4 @@
 import { Card, CardHeader, Box, Typography, CardContent } from '@mui/material';
-// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine, Tooltip } from 'recharts';
 import './TopClassesChart.scss';
 import booknow from '../../../../../../assets/media/gif/booknow.gif';
@@ -21,29 +20,44 @@ const TopClassesIcon = () => (
   </Box>
 );
 
-const LollipopBar = (props: any) => {
+const DiamondBarShape = (props: any) => {
   const { x, y, width, height } = props;
-  const circleColor = '#38bdf8';
-  const lineColor = '#9ca3af';
-  const glowColor = '#c7e9ff';
+  const barColor = '#9ca3af';
+  const diamondColor = '#38bdf8';
 
   if (width <= 0) return null;
 
-  const circleRadius = height * 0.6;
-  const lineHeight = 2;
-  const glowHeight = height * 1.2;
-  const verticalCenter = y + height / 2;
+  const diamondSize = height * 1.2;
+  const barRadius = height / 2;
+  const centerY = y + height / 2;
+  const endX = x + width;
 
   return (
     <g>
-      <rect x={x} y={verticalCenter - glowHeight / 2} height={glowHeight} width={width} fill={glowColor} opacity={0.7} rx={glowHeight / 2} ry={glowHeight / 2} />
-      <rect x={x} y={verticalCenter - lineHeight / 2} height={lineHeight} width={width} fill={lineColor} />
-      <circle cx={x + width} cy={verticalCenter} r={circleRadius} fill={circleColor} />
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        fill={barColor}
+        rx={barRadius}
+        ry={barRadius}
+      />
+      <rect
+        x={endX - diamondSize / 2}
+        y={centerY - diamondSize / 2}
+        width={diamondSize}
+        height={diamondSize}
+        fill={diamondColor}
+        rx={2}
+        ry={2}
+        transform={`rotate(45 ${endX} ${centerY})`}
+      />
     </g>
   );
 };
 
-const CustomTooltip:React.FC = ({ active, payload, label }: any) => {
+const CustomTooltip: React.FC = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <Box className="top-classes-custom-tooltip">
@@ -55,8 +69,7 @@ const CustomTooltip:React.FC = ({ active, payload, label }: any) => {
   return null;
 };
 
-
-const TopClassesChart:React.FC = () => {
+const TopClassesChart: React.FC = () => {
   const xAxisDomain = [0, 5000];
   const xAxisTicks = [0, 1000, 2000, 3000, 4000, 5000];
   const yAxisWidth = 100;
@@ -72,7 +85,6 @@ const TopClassesChart:React.FC = () => {
       <CardHeader
         avatar={<Box className="card-header-avatar-container"> <TopClassesIcon /> </Box>}
         title={<Typography variant="h6" component="div" className="card-header-title"> Top 5 Most Booked Classes </Typography>}
-      // action={<IconButton aria-label="settings"> <MoreVertIcon /> </IconButton>}  may be used in the future
       />
       <CardContent className="top-chart-content-area">
         <Box className="chart-layout-container-top-classes">
@@ -90,7 +102,7 @@ const TopClassesChart:React.FC = () => {
                     width={yAxisWidth}
                   />
                   <Tooltip cursor={false} content={<CustomTooltip />} />
-                  <Bar dataKey="bookings" shape={<LollipopBar />} barSize={12} />
+                  <Bar dataKey="bookings" shape={<DiamondBarShape />} barSize={10} />
                 </BarChart>
               </ResponsiveContainer>
             </Box>

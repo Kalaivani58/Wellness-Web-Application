@@ -1,8 +1,8 @@
-import React from 'react';
-import { 
-  Card, 
-  CardContent, 
-  Typography, 
+import React, { useState } from 'react';
+import {
+  Card,
+  CardContent,
+  Typography,
   Box,
   Select,
   MenuItem,
@@ -17,11 +17,53 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import './OrderPerformanceCard.scss';
 import Performance from '../../../../../../assets/media/gif/performance.gif';
 
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
+
 const OrderPerformanceCard: React.FC = () => {
   const [vendor, setVendor] = React.useState('Vendor');
 
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState("");
+  const [alertSeverity, setAlertSeverity] = useState<
+    "error" | "warning" | "info" | "success"
+  >("success");
+
+  const showAlert = (
+    message: string,
+    severity: "error" | "warning" | "info" | "success"
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+  const fetchOrderPerformance = (params: any, callback: (data: any) => void) => {
+    apiGet(`${API.GET_VENDOR_ORDER_PERFORMANCE_API}?${params}`)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          if (callback) callback(res.data);
+        } else {
+          showAlert(
+            res?.status?.message || "Failed to fetch order performance.",
+            "error"
+          );
+        }
+      })
+      .catch(() => {
+        showAlert("Error occurred while fetching order performance.", "error");
+      });
+  };
+
   return (
     <Card className="order-performance-card">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <CardContent className="order-card-content">
         <Box className="order-header">
           <Box className="order-title-wrapper">
@@ -40,12 +82,10 @@ const OrderPerformanceCard: React.FC = () => {
               value={vendor}
               onChange={(e) => setVendor(e.target.value)}
               IconComponent={KeyboardArrowDownIcon}
-              className="vendor-select"
             >
               <MenuItem value="Vendor">Vendor</MenuItem>
-              <MenuItem value="Vendor 1">Vendor 1</MenuItem>
-              <MenuItem value="Vendor 2">Vendor 2</MenuItem>
-              <MenuItem value="Vendor 3">Vendor 3</MenuItem>
+              <MenuItem value="Vendor1">Vendor 1</MenuItem>
+              <MenuItem value="Vendor2"> Vendor 2 </MenuItem>
             </Select>
           </FormControl>
         </Box>
@@ -53,13 +93,13 @@ const OrderPerformanceCard: React.FC = () => {
         <Box className="top-cards">
           <Box className="metric-card">
             <Box className="metric-header">
-              <ReceiptIcon className="metric-icon purple" />
+              <ReceiptIcon className="metric-icon blue" />
               <Typography variant="caption" className="metric-label">
                 Total Orders
               </Typography>
             </Box>
             <Typography variant="h6" className="metric-value">
-              248
+              2,137
             </Typography>
           </Box>
 

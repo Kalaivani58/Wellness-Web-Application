@@ -6,6 +6,7 @@ import {
   MenuItem,
   SelectChangeEvent,
   Typography,
+  Button,
 } from "@mui/material";
 import { ExpandMore } from "@mui/icons-material";
 import dayjs from "dayjs";
@@ -25,6 +26,11 @@ const BookingClass: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
     "BookingDataStructure" | "BookingDashboard"
   >("BookingDataStructure");
+
+  const [activeSubTab, setActiveSubTab] = useState<"Active" | "Cancelled">(
+    "Active"
+  );
+
   const [branches, setBranches] = useState<Branch[]>([]);
   const [branchId, setBranchId] = useState<number | null>(null);
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -44,7 +50,7 @@ const BookingClass: React.FC = () => {
 
   useEffect(() => {
     fetchBranches();
-  });
+  }, []);
 
   const fetchBranches = (searchQuery: string = "") => {
     const url = `${API.GET_BRANCHES_LIST}?searchQuery=${encodeURIComponent(
@@ -119,7 +125,7 @@ const BookingClass: React.FC = () => {
           }`}
           onClick={() => setActiveTab("BookingDataStructure")}
         >
-          DataStructure
+          Data Structure
         </button>
         <button
           className={`booking-tab ${
@@ -133,10 +139,33 @@ const BookingClass: React.FC = () => {
 
       <Box className="booking-tab-content">
         {activeTab === "BookingDataStructure" && branchId !== null && (
-          <BookingDataStructure  />
+          <>
+            <Box className="booking-sub-tab-navigation">
+              <Button
+                disableRipple
+                onClick={() => setActiveSubTab("Active")}
+                className={`booking-sub-tab ${
+                  activeSubTab === "Active" ? "active" : ""
+                }`}
+              >
+                Active Bookings
+              </Button>
+              <Button
+                disableRipple
+                onClick={() => setActiveSubTab("Cancelled")}
+                className={`booking-sub-tab ${
+                  activeSubTab === "Cancelled" ? "active" : ""
+                }`}
+              >
+                Cancelled Bookings
+              </Button>
+            </Box>
+
+            <BookingDataStructure activeSubTab={activeSubTab} />
+          </>
         )}
         {activeTab === "BookingDashboard" && branchId !== null && (
-          <BookingDashboard  />
+          <BookingDashboard />
         )}
       </Box>
     </Box>

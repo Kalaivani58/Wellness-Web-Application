@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import './RedemptionPreferenceChart.scss';
 // import MoreVertIcon from '@mui/icons-material/MoreVert';
+import ewallet from '../../../../../../assets/media/gif/ewallet.gif'; 
 
 interface RedemptionPreferenceChartProps{
   branchId : Number
@@ -55,17 +56,14 @@ const RedemptionPreferenceChart:React.FC<RedemptionPreferenceChartProps> = () =>
       <CardContent>
         <Box className="red-card-header">
           <Box className="red-card-title">
-            
             <Box className="red-card-icon-wrapper">
-              <Typography className="red-card-icon-text">Y</Typography>
+              <img src={ewallet} alt="Ewallet Icon" className="rotate-gif-icon" />
             </Box>
             <Typography variant="h6">Redemption Preference</Typography>
           </Box>
           {/* <IconButton size="small"><MoreVertIcon /></IconButton> */}
-        </Box>
-        
-        <Box className="red-chart-container">
-    
+        </Box>      
+        <Box className="red-chart-container">   
           <Box className="red-fixed-y-axis">
             <Box style={{ width: '60px', height: '240px' }}>
               <ResponsiveContainer width="100%" height="100%">
@@ -84,8 +82,6 @@ const RedemptionPreferenceChart:React.FC<RedemptionPreferenceChartProps> = () =>
               </ResponsiveContainer>
             </Box>
           </Box>
-
-    
           <Box className="red-chart-scroll-container">
             <Box style={{ width: `${calculatedChartWidth}px`, height: '240px' }}>
               <ResponsiveContainer width="100%" height="100%">
@@ -103,8 +99,6 @@ const RedemptionPreferenceChart:React.FC<RedemptionPreferenceChartProps> = () =>
                     dy={15} 
                     interval={0} 
                   />
-                  
-           
                   <YAxis
                     hide
                     domain={[0, 5000]} 

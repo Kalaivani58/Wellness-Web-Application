@@ -22,6 +22,10 @@ import {
 import price from '../../../../../../assets/media/gif/price.gif';
 import './PriceComparisonChart.scss';
 
+import { apiGet } from '../../../../../../services/ApiServices';
+import * as API from '../../../../../../constants/api';
+import CustomAlert from '../../../../../../components/Alert/CustomAlert';
+
 const chartData = [
   { name: 'Vendor A', price: 56 },
   { name: 'Vendor B', price: 64 },
@@ -31,21 +35,61 @@ const chartData = [
   { name: 'Vendor F', price: 37 },
   { name: 'Vendor G', price: 59 },
   { name: 'Vendor H', price: 88 },
-  
 ];
 
-const PriceComparisonChart: React.FC = () => {
 
+const PriceComparisonChart:React.FC<{ branchId: number }> = ({ branchId }) => {
   const dataPointWidth = 120;
   const calculatedChartWidth = dataPointWidth * chartData.length;
   const [product, setProduct] = useState('product1');
+
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState<
+    'error' | 'warning' | 'info' | 'success'
+  >('success');
+
+  const showAlert = (
+    message: string,
+    severity: 'error' | 'warning' | 'info' | 'success'
+  ) => {
+    setIsAlertVisible(true);
+    setAlertMessage(message);
+    setAlertSeverity(severity);
+  };
+
+
+  const fetchPriceComparison = (params: any, callback: (data: any) => void) => {
+    apiGet(`${API.GET_VENDOR_PRICE_COMPARISON_API}?${params}`)
+      .then((res) => {
+        if (res?.status?.code === 1000) {
+          if (callback) callback(res.data);
+        } else {
+          showAlert(
+            res?.status?.message || 'Failed to fetch price comparison.',
+            'error'
+          );
+        }
+      })
+      .catch(() => {
+        showAlert('Error occurred while fetching price comparison.', 'error');
+      });
+  };
 
   const handleProductChange = (event: SelectChangeEvent) => {
     setProduct(event.target.value as string);
   };
 
+
+
   return (
     <Card className="price-comparison-card">
+      <CustomAlert
+        message={alertMessage}
+        severity={alertSeverity}
+        isVisible={isAlertVisible}
+        onClose={() => setIsAlertVisible(false)}
+      />
       <CardContent>
         <Box className="price-comparison-header">
           <Box className="price-comparison-title">
@@ -68,13 +112,21 @@ const PriceComparisonChart: React.FC = () => {
           <Box className="price-comparison-fixed-y-axis">
             <Box style={{ width: '60px', height: '100%' }}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 15, right: 0, left: 0, bottom: 40 }}>
+                <BarChart
+                  data={chartData} // Using the static chartData
+                  margin={{ top: 15, right: 0, left: 0, bottom: 40 }}
+                >
                   <YAxis
                     domain={[0, 120]}
                     ticks={[0, 20, 40, 60, 80, 100, 120]}
                     tickLine={false}
                     axisLine={false}
-                    label={{ value: 'Price', angle: -90, position: 'insideLeft', offset: 10 }}
+                    label={{
+                      value: 'Price',
+                      angle: -90,
+                      position: 'insideLeft',
+                      offset: 10,
+                    }}
                   />
                 </BarChart>
               </ResponsiveContainer>
@@ -83,7 +135,11 @@ const PriceComparisonChart: React.FC = () => {
           <Box className="price-comparison-chart-scroll-container">
             <Box style={{ width: `${calculatedChartWidth}px`, height: '100%' }}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 15, right: 10, left: 0, bottom: 5 }} barSize={60}>
+                <BarChart
+                  data={chartData} // Using the static chartData
+                  margin={{ top: 15, right: 10, left: 0, bottom: 5 }}
+                  barSize={60}
+                >
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="name"
@@ -91,9 +147,18 @@ const PriceComparisonChart: React.FC = () => {
                     axisLine={false}
                     interval={0}
                   />
-                  <YAxis hide domain={[0, 120]} ticks={[0, 20, 40, 60, 80, 100, 120]} />
+                  <YAxis
+                    hide
+                    domain={[0, 120]}
+                    ticks={[0, 20, 40, 60, 80, 100, 120]}
+                  />
                   <Tooltip cursor={false} contentStyle={{ display: 'none' }} />
-                  <Bar dataKey="price" fill="#60a5fa" radius={[6, 6, 0, 0]} background={{ fill: '#dbeafe' }}>
+                  <Bar
+                    dataKey="price"
+                    fill="#60a5fa"
+                    radius={[6, 6, 0, 0]}
+                    background={{ fill: '#dbeafe' }}
+                  >
                     <LabelList
                       dataKey="price"
                       position="top"

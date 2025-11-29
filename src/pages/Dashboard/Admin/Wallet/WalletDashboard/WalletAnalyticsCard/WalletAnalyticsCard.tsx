@@ -3,7 +3,7 @@ import { Card, CardContent, Typography, Box } from '@mui/material';
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import LocalOfferOutlinedIcon from '@mui/icons-material/LocalOfferOutlined';
 import LoopOutlinedIcon from '@mui/icons-material/LoopOutlined';
-import Wallet_ana from '../../../../../../assets/media/gif/wallet.gif';
+import Wallet from '../../../../../../assets/media/gif/wallet.gif';
 import './WalletAnalyticsCard.scss';
 
 interface CircularProgressProps {
@@ -66,7 +66,7 @@ const WalletAnalyticsCard: React.FC<WalletAnalyticsCardProps> = () => {
         <Box className="stat-card-header">
           <Box className="stat-card-title">
             <Box className="stat-wallet-icon-box">
-              <img src={Wallet_ana} alt="Wallet Icon" className="stat-wallet-icon" />
+              <img src={Wallet} alt="Wallet Icon" className="stat-wallet-icon" />
             </Box>
             <Typography variant="h6" >
               Wallet Analytics

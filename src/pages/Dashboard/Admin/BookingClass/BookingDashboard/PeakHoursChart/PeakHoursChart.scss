@@ -11,7 +11,7 @@
   max-width: 29rem;
   position: relative;
   padding-bottom: 0.5rem;
-  height: 23.5rem;
+  height: 22.5rem;
 
   .MuiCardHeader-root {
     padding-bottom: 0.5rem;
@@ -47,6 +47,7 @@
     .scroll-container {
       max-height: 15.625rem;
       overflow-y: auto;
+      overflow-x: hidden;
 
       &::-webkit-scrollbar {
         width: 0.375rem;

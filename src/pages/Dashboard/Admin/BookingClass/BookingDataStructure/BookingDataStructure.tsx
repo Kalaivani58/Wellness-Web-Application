@@ -1,10 +1,20 @@
-import React from 'react'
-import ClassSchedule from './ClassSchedule/ClassSchedule'
+import React from "react";
+import ActiveBookings from "./ActiveBookings/ActiveBookings";
+import CancelledBookings from "./CancelledBookings/CancelledBookings";
 
-const BookingDataStructure:React.FC = () => {
-    return(
-       <ClassSchedule/>
-    )
+interface BookingDataStructureProps {
+  activeSubTab: "Active" | "Cancelled";
 }
 
-export default BookingDataStructure
+const BookingDataStructure: React.FC<BookingDataStructureProps> = ({
+  activeSubTab,
+}) => {
+  return (
+    <>
+      {activeSubTab === "Active" && <ActiveBookings />}
+      {activeSubTab === "Cancelled" && <CancelledBookings />}
+    </>
+  );
+};
+
+export default BookingDataStructure;

@@ -27,18 +27,23 @@
       }
 
       .header-select {
+       
+        background-color: #ffffff;
+        border-radius: 0.25rem;
+
         .MuiOutlinedInput-notchedOutline {
-          color: #ffffff;
-          border-color: #ffffff;
+
+          border-color: transparent; 
         }
 
         &:hover .MuiOutlinedInput-notchedOutline {
-          border-color: #ffffff;
+          border-color: transparent;
         }
 
         .MuiSvgIcon-root,
         .MuiSelect-select {
-          color: #ffffff;
+       
+          color: #333333;
         }
       }
     }

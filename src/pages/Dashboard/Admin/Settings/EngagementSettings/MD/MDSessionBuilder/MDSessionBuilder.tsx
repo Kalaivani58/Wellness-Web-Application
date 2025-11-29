@@ -11,68 +11,52 @@ import {
   FormGroup,
   FormControlLabel,
   Popover,
-  styled,
-  Chip,
   Tooltip,
-
+  InputLabel,
 } from '@mui/material';
-import { LocalizationProvider, StaticDatePicker, PickersDay } from '@mui/x-date-pickers'; 
+import { LocalizationProvider, StaticDateTimePicker, PickersDay } from '@mui/x-date-pickers'; 
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import FileUploadIcon from '@mui/icons-material/FileUpload';
 import MDSessionScheduleEvent from '../MDSessionScheduleEvent/MDSessionScheduleEvent';
 import './MDSessionBuilder.scss';
 
-
 dayjs.extend(isBetween);
 
-const VisuallyHiddenInput = styled('input')({
-  display: 'none',
-});
-
-const ALLOWED_MEDIA_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/gif',
-  'image/webp',
-  'video/mp4',
-  'video/webm',
-  'video/quicktime',
-];
-
 const MDSessionBuilder = () => {
+
+  const [sessionName, setSessionName] = useState('');
+  const [description, setDescription] = useState('');
+  const [location, setLocation] = useState('');
+  const [targetAudience, setTargetAudience] = useState('');
+  const [estimatedAttendance, setEstimatedAttendance] = useState('');
+  const [expectedBudget, setExpectedBudget] = useState('');
   const [isPayable, setIsPayable] = useState<boolean>(true);
+  const [price, setPrice] = useState('');
+  const [mediaFileName, setMediaFileName] = useState('Media Upload');
+
   const [startDate, setStartDate] = useState<Dayjs | null>(null);
   const [endDate, setEndDate] = useState<Dayjs | null>(null);
+  
   const [startDatePickerAnchor, setStartDatePickerAnchor] = useState<null | HTMLElement>(null);
   const [endDatePickerAnchor, setEndDatePickerAnchor] = useState<null | HTMLElement>(null);
+  
   const [mdBufferDays, setMdBufferDays] = useState<number>(1); 
 
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-  const [uploadError, setUploadError] = useState<string>('');
-
- 
   useEffect(() => {
     const handleBufferDaysChange = (event: CustomEvent) => {
       const newBufferDays = parseInt(event.detail) || 1;
       setMdBufferDays(newBufferDays);
     };
-
     const savedBufferDays = localStorage.getItem('mdBufferDays');
-    if (savedBufferDays) {
-      setMdBufferDays(parseInt(savedBufferDays) || 1);
-    }
-
+    if (savedBufferDays) setMdBufferDays(parseInt(savedBufferDays) || 1);
+    
     window.addEventListener('bufferDaysChanged', handleBufferDaysChange as EventListener);
-
-    return () => {
-      window.removeEventListener('bufferDaysChanged', handleBufferDaysChange as EventListener);
-    };
+    return () => window.removeEventListener('bufferDaysChanged', handleBufferDaysChange as EventListener);
   }, []);
-
 
   const { minSelectableDate, bufferStartDate, bufferEndDate } = useMemo(() => {
     const today = dayjs().startOf('day');
@@ -82,162 +66,183 @@ const MDSessionBuilder = () => {
       bufferEndDate: today.add(mdBufferDays - 1, 'day'),
     };
   }, [mdBufferDays]);
-  
 
-  const shouldDisableDate = (date: Dayjs) => {
-    return date.isBetween(bufferStartDate, bufferEndDate, null, '[]');
-  };
-
+  const shouldDisableDate = (date: Dayjs) => date.isBetween(bufferStartDate, bufferEndDate, null, '[]');
 
   const renderDay = (date: Dayjs, _selectedDates: Array<Dayjs | null>, pickersDayProps: any) => {
-    const isDisabled = shouldDisableDate(date);
-    
-    if (isDisabled) {
+    if (shouldDisableDate(date)) {
       return (
         <Tooltip title="Not available – falls within MD-defined restriction" arrow>
-          <span>
-            <PickersDay {...pickersDayProps} />
-          </span>
+          <span><PickersDay {...pickersDayProps} /></span>
         </Tooltip>
       );
     }
-    
     return <PickersDay {...pickersDayProps} />;
   };
 
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setUploadError('');
-    const files = event.target.files;
-    if (!files) return;
-
-    const validFiles: File[] = [];
-    const invalidFiles: string[] = [];
-
-    Array.from(files).forEach((file) => {
-      if (ALLOWED_MEDIA_TYPES.includes(file.type)) {
-        validFiles.push(file);
-      } else {
-        invalidFiles.push(file.name);
-      }
-    });
-
-    if (invalidFiles.length > 0) {
-      setUploadError(`Invalid file type(s): ${invalidFiles.join(', ')}. Please upload supported image or video files.`);
-    }
-
-    setSelectedFiles((prevFiles) => {
-        const newFiles = validFiles.filter(vf => !prevFiles.some(pf => pf.name === vf.name && pf.size === vf.size));
-        return [...prevFiles, ...newFiles];
-    });
-    event.target.value = '';
-  };
-
-  const handleRemoveFile = (fileNameToRemove: string) => {
-    setSelectedFiles((prevFiles) => prevFiles.filter((file) => file.name !== fileNameToRemove));
-  };
-
-
   const handleStartDateClick = (event: React.MouseEvent<HTMLElement>) => setStartDatePickerAnchor(event.currentTarget);
   const handleEndDateClick = (event: React.MouseEvent<HTMLElement>) => setEndDatePickerAnchor(event.currentTarget);
+  
   const handleCloseStartDatePicker = () => setStartDatePickerAnchor(null);
   const handleCloseEndDatePicker = () => setEndDatePickerAnchor(null);
+
+  const handleMediaChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setMediaFileName(file.name);
+    }
+  };
+
+  const handleCreate = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newSession = {
+      id: Date.now(),
+      startDate: startDate || dayjs(),
+      endDate: endDate || dayjs(),
+      sessionName: sessionName || "Untitled Session",
+      location: location || "TBD",
+      targetAudience: targetAudience || "All",
+      estimatedAttendance: Number(estimatedAttendance) || 0,
+      expectedBudget: Number(expectedBudget) || 0,
+      price: isPayable ? Number(price) : 0,
+      payable: isPayable ? "Yes" : "No",
+      status: "Approved", 
+      mediaFile: mediaFileName !== 'Media Upload' ? mediaFileName : null
+    };
+
+    const existingSessions = JSON.parse(localStorage.getItem('scheduledSessions') || '[]');
+    const updatedSessions = [...existingSessions, newSession];
+    localStorage.setItem('scheduledSessions', JSON.stringify(updatedSessions));
+
+    window.dispatchEvent(new Event('sessionListUpdated'));
+    
+    setSessionName('');
+    setDescription('');
+    setLocation('');
+    setTargetAudience('');
+    setEstimatedAttendance('');
+    setExpectedBudget('');
+    setPrice('');
+    setIsPayable(true);
+    setStartDate(null);
+    setEndDate(null);
+    setMediaFileName('Media Upload');
+  };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box className="md-session-builder-container">
-        <Typography variant="h5" component="h2" className="builder-title">
-          Session Settings Builder
-        </Typography>
-        <FormControl onSubmit={(e) => e.preventDefault()}>
+        <Typography variant="h5" className="builder-title">Session Settings Builder</Typography>
+        <form onSubmit={handleCreate}>
           <Box className="form-layout-container">
             <Box className="form-column">
               <Button onClick={handleStartDateClick} className="date-picker-button">
                 <Typography component="span" className="date-picker-label">Start Date</Typography>
                 <Box className="date-value-container">
-                  <span>{startDate ? startDate.format('DD/MM/YYYY') : 'Set Date/Time'}</span>
+                  <span>{startDate ? startDate.format('DD/MM/YYYY hh:mm A') : 'Set Date/Time'}</span>
                   <CalendarTodayIcon />
                 </Box>
               </Button>
-              <Popover open={Boolean(startDatePickerAnchor)} anchorEl={startDatePickerAnchor} onClose={handleCloseStartDatePicker} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
-                <StaticDatePicker
-                  value={startDate}
-                  onChange={(newValue) => { setStartDate(newValue); handleCloseStartDatePicker(); } }
-                  minDate={minSelectableDate}
-                  shouldDisableDate={shouldDisableDate}
-                  renderDay={renderDay} renderInput={function (): React.ReactElement {
-                    throw new Error('Function not implemented.');
-                  } }                />
+              <Popover 
+                open={Boolean(startDatePickerAnchor)} 
+                anchorEl={startDatePickerAnchor} 
+                onClose={handleCloseStartDatePicker} 
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+              >
+                <StaticDateTimePicker 
+                  value={startDate} 
+                  onChange={(newValue) => setStartDate(newValue)} 
+                  onAccept={handleCloseStartDatePicker}
+                  minDate={minSelectableDate} 
+                  shouldDisableDate={shouldDisableDate} 
+                  renderDay={renderDay} 
+                  renderInput={(params) => <TextField {...params} />} 
+                />
               </Popover>
+
               <Button onClick={handleEndDateClick} className="date-picker-button" disabled={!startDate}>
                 <Typography component="span" className="date-picker-label">End Date</Typography>
                 <Box className="date-value-container">
-                    <span>{endDate ? endDate.format('DD/MM/YYYY') : 'Set Date/Time'}</span>
-                    <CalendarTodayIcon />
+                  <span>{endDate ? endDate.format('DD/MM/YYYY hh:mm A') : 'Set Date/Time'}</span>
+                  <CalendarTodayIcon />
                 </Box>
               </Button>
-               <Popover open={Boolean(endDatePickerAnchor)} anchorEl={endDatePickerAnchor} onClose={handleCloseEndDatePicker} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
-                <StaticDatePicker 
-                  value={endDate}
-                  onChange={(newValue) => { setEndDate(newValue); handleCloseEndDatePicker(); } }
-                  minDate={startDate || minSelectableDate}
-                  shouldDisableDate={shouldDisableDate}
-                  renderDay={renderDay} renderInput={function (): React.ReactElement {
-                    throw new Error('Function not implemented.');
-                  } }                />
+              <Popover 
+                open={Boolean(endDatePickerAnchor)} 
+                anchorEl={endDatePickerAnchor} 
+                onClose={handleCloseEndDatePicker} 
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+              >
+                <StaticDateTimePicker 
+                  value={endDate} 
+                  onChange={(newValue) => setEndDate(newValue)} 
+                  onAccept={handleCloseEndDatePicker}
+                  minDate={startDate || minSelectableDate} 
+                  shouldDisableDate={shouldDisableDate} 
+                  renderDay={renderDay} 
+                  renderInput={(params) => <TextField {...params} />} 
+                />
               </Popover>
-              <TextField label="Session Name"  />
-              <TextField label="Session Description"  multiline  />
+
+              <TextField label="Session Name" value={sessionName} onChange={(e) => setSessionName(e.target.value)} fullWidth />
+              <TextField label="Session Description" multiline value={description} onChange={(e) => setDescription(e.target.value)} fullWidth />
+              
+              <Button component="label" className="media-upload-container">
+                <Typography component="span" className="media-upload-label" noWrap>{mediaFileName}</Typography>
+                <Box className="upload-button-inner">
+                  <FileUploadIcon />
+                </Box>
+                <input type="file" hidden onChange={handleMediaChange} />
+              </Button>
             </Box>
+
             <Box className="form-column">
-              <TextField label="Location" fullWidth />
-              <TextField label="Estimated Attendance" type="number" fullWidth />
-              <TextField label="Expected Budget (₹)" type="number" fullWidth />
-              <Box className="media-upload-container">
-                <Typography variant="body1" className="media-upload-label">
-                  Media Upload
-                </Typography>
-                <Button component="label" variant="outlined" className="upload-button-inner" endIcon={<ArrowUpwardIcon />}>
-                  Upload
-                  <VisuallyHiddenInput
-                    type="file"
-                    multiple
-                    accept={ALLOWED_MEDIA_TYPES.join(',')}
-                    onChange={handleFileChange}
-                  />
-                </Button>
-              </Box>
-        
-              <Box className="file-display-area">
-                {selectedFiles.length > 0 && (
-                    <Box className="file-chip-container">
-                        {selectedFiles.map((file) => (
-                            <Chip
-                                key={file.name + file.lastModified}
-                                label={file.name}
-                                onDelete={() => handleRemoveFile(file.name)}
-                                size="small"
-                            />
-                        ))}
-                    </Box>
-                )}
-                {uploadError && (
-                  <Typography color="error" variant="caption" >
-                    {uploadError}
-                  </Typography>
-                )}
-              </Box>
+              <FormControl fullWidth sx={{ mb: 2 }} className="green-select">
+                <InputLabel id="md-location-label">Location</InputLabel>
+                <Select labelId="md-location-label" value={location} label="Location" onChange={(e) => setLocation(e.target.value)}>
+                  <MenuItem value="RB Ground">RB Ground</MenuItem>
+                  <MenuItem value="Slam Hall">Slam Hall</MenuItem>
+                  <MenuItem value="Auditorium">Auditorium</MenuItem>
+                  <MenuItem value="Conference Room">Conference Room</MenuItem>
+                </Select>
+              </FormControl>
+
+              <TextField label="Estimated Attendance" type="number" fullWidth value={estimatedAttendance} onChange={(e) => setEstimatedAttendance(e.target.value)} sx={{ mb: 2 }} />
+              <TextField label="Expected Budget (₹)" type="number" fullWidth value={expectedBudget} onChange={(e) => setExpectedBudget(e.target.value)} sx={{ mb: 2 }} />
+
+              <FormControl fullWidth className="green-select">
+                <InputLabel id="md-audience-label">Target Audience</InputLabel>
+                <Select labelId="md-audience-label" value={targetAudience} label="Target Audience" onChange={(e) => setTargetAudience(e.target.value)}>
+                  <MenuItem value="Students">Students</MenuItem>
+                  <MenuItem value="Faculty">Faculty</MenuItem>
+                  <MenuItem value="Staff">Staff</MenuItem>
+                  <MenuItem value="All">All</MenuItem>
+                </Select>
+              </FormControl>
             </Box>
+
             <Box className="form-column">
               <FormControl fullWidth className="payable-selector">
-                <Select value={isPayable ? 'payable' : 'non-payable'} onChange={(e) => setIsPayable(e.target.value === 'payable')}>
+                <InputLabel id="md-payment-type-label">Payment Type</InputLabel>
+                <Select
+                  labelId="md-payment-type-label"
+                  label="Payment Type"
+                  value={isPayable ? 'payable' : 'non-payable'}
+                  onChange={(e) => setIsPayable(e.target.value === 'payable')}
+                >
                   <MenuItem value="payable">Payable</MenuItem>
                   <MenuItem value="non-payable">Non-Payable</MenuItem>
                 </Select>
               </FormControl>
               {isPayable && (
                 <Box className="payable-config-box">
-                  <TextField label="Session Cost per head (₹)" type="number" fullWidth />
+                  <TextField 
+                    label="Session Cost per head (₹)" 
+                    type="number" 
+                    fullWidth 
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                  />
                   <FormGroup>
                     <FormControlLabel control={<Checkbox defaultChecked />} label="Wallet" />
                     <FormControlLabel control={<Checkbox defaultChecked />} label="UPI / Card (Direct Payment)" />
@@ -249,10 +254,10 @@ const MDSessionBuilder = () => {
           </Box>
           <Box className="submit-action-container">
             <Button type="submit" variant="contained" className="submit-button" endIcon={<ArrowForwardIosIcon />}>
-              Send for Approval
+              Create
             </Button>
           </Box>
-        </FormControl>
+        </form>
      <MDSessionScheduleEvent/>
       </Box>
     </LocalizationProvider>
