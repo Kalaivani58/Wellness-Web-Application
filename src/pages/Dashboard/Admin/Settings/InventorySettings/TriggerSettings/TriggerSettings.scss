@@ -1,21 +1,23 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables.scss" as *;
+
 .trigger-settings-outer-card {
   padding: 1.5rem;
   border-radius: 0.75rem;
   background-color: #ffffff;
-   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
 
   .trigger-settings-card-inner {
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border: 0.0625rem solid #e0e0e0;
+    border-radius: 0.5rem;
     overflow: hidden;
     height: 100%;
-    display: flex;
-    flex-direction: column;
+   @include flexBox($direction: column);
 
     .trigger-settings-card-header {
-      background-color: #43b98e;
-      padding: 12px 24px;
+      background-color: rgb(46, 171, 131);
+      padding: 0.75rem 1.5rem;
 
       .header-title {
         color: #fff;
@@ -25,17 +27,14 @@
     }
 
     .trigger-settings-card-content {
-      padding: 16px 24px;
+      padding: 1rem 1.5rem;
       background-color: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+  @include flexBox($direction: column);
+      gap: 1rem;
       flex-grow: 1;
 
       .form-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+           @include flexBox($justify-content: space-between, $align-items: center);
 
         .form-label {
           font-weight: 500;
@@ -47,9 +46,9 @@
         }
 
         .checkbox-group {
-          display: flex;
+        
           gap: 1rem;
-          justify-content: flex-end;
+          @include flexBox($justify-content: flex-end);
           flex-basis: 65%;
 
           .MuiFormControlLabel-root {
@@ -57,7 +56,7 @@
             margin-right: 0;
 
             .MuiCheckbox-root {
-              padding: 4px;
+              padding: 0.25rem;
               color: #bdbdbd;
 
               &.Mui-checked {
@@ -83,42 +82,45 @@
           .MuiOutlinedInput-notchedOutline {
             border-color: #e0e0e0;
           }
+
           &:hover .MuiOutlinedInput-notchedOutline {
             border-color: #bdbdbd;
           }
+
           &.Mui-focused .MuiOutlinedInput-notchedOutline {
             border-color: #43b98e;
           }
 
           .MuiSelect-select {
-            padding-top: 8px;
-            padding-bottom: 8px;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
             font-size: 0.9rem;
           }
         }
 
         .radio-group {
-          display: flex;
+         
           flex-grow: 1;
-          justify-content: flex-end;
+            @include flexBox($justify-content: flex-end);
           flex-basis: 65%;
 
           .MuiFormControlLabel-root {
             margin-left: 0;
-            margin-right: 16px;
+            margin-right: 1rem;
 
             &:last-of-type {
               margin-right: 0;
             }
 
             .MuiRadio-root {
-              padding: 4px;
+              padding: 0.25rem;
               color: #bdbdbd;
 
               &.Mui-checked {
                 color: #43b98e;
               }
             }
+
             .MuiTypography-root {
               font-size: 0.85rem;
               color: #555;
@@ -128,21 +130,26 @@
 
         .form-textarea {
           flex-basis: 65%;
+
           .MuiOutlinedInput-root {
             background-color: #f9f9f9;
             width: 100%;
+
             .MuiOutlinedInput-notchedOutline {
               border-color: #e0e0e0;
             }
+
             &:hover .MuiOutlinedInput-notchedOutline {
               border-color: #bdbdbd;
             }
+
             &.Mui-focused .MuiOutlinedInput-notchedOutline {
               border-color: #43b98e;
             }
           }
+
           .MuiInputBase-input {
-            padding: 8px 12px;
+            padding: 0.5rem 0.75rem;
             font-size: 0.9rem;
           }
         }
@@ -151,8 +158,7 @@
   }
 
   .save-changes-button-container {
-    display: flex;
-    justify-content: flex-end;
+    @include flexBox($justify-content: flex-end);
     padding-top: 1.5rem;
 
     .save-changes-button {

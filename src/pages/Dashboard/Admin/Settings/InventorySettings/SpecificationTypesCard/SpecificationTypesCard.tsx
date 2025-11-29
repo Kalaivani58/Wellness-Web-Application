@@ -103,6 +103,7 @@ const SpecTypeModal: React.FC<SpecTypeModalProps> = ({
                     <FormControlLabel
                       control={
                         <Checkbox
+                          className="spec-modal-custom-checkbox"
                           checked={checked}
                           onChange={(e) =>
                             handleOptionCheck(option, e.target.checked)
@@ -127,7 +128,7 @@ const SpecTypeModal: React.FC<SpecTypeModalProps> = ({
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <Button onClick={handleAddOption}>Add</Button>
+                      <Button onClick={handleAddOption} className="spec-input-add-button">Add</Button>
                     </InputAdornment>
                   ),
                 }}
@@ -141,7 +142,8 @@ const SpecTypeModal: React.FC<SpecTypeModalProps> = ({
             variant="contained"
             fullWidth
             onClick={handleSave}
-            endIcon={<CheckIcon />}
+            startIcon={<CheckIcon />}
+            className="spec-modal-save-button"
           >
             Save
           </Button>
@@ -204,7 +206,7 @@ const SpecificationTypesCard: React.FC<SpecificationTypesCardProps> = ({
       <Card className="spec-outer-card">
         <Box className="spec-inner-box">
           <Box className="spec-card-header">
-            <Typography variant="h6">Define Specification Types</Typography>
+            <Typography variant="h6" className="spec-header-title">Define Specification Types</Typography>
           </Box>
 
           <Box className="spec-card-content">
@@ -218,7 +220,7 @@ const SpecificationTypesCard: React.FC<SpecificationTypesCardProps> = ({
                       {Object.entries(options).map(([optionName, checked]) => (
                         <Grid item xs={6} key={optionName}>
                           <FormControlLabel
-                            control={<Checkbox checked={checked} />}
+                            control={<Checkbox checked={checked} className="custom-checkbox" />}
                             label={optionName}
                           />
                         </Grid>
@@ -240,7 +242,7 @@ const SpecificationTypesCard: React.FC<SpecificationTypesCardProps> = ({
         </Box>
 
         <Box className="spec-card-add-button-container">
-          <Button variant="contained" onClick={openAddModal}>
+          <Button variant="contained" onClick={openAddModal} className="add-spec-button">
             Add +
           </Button>
         </Box>

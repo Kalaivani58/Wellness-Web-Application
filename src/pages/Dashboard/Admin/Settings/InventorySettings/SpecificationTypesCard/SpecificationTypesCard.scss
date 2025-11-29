@@ -5,7 +5,7 @@
   padding: 1.5rem;
   border-radius: 0.75rem;
   background-color: #ffffff;
-   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
+  box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
 
   .spec-inner-box {
@@ -13,14 +13,15 @@
     overflow: hidden;
 
     .spec-card-header {
-      background-color: #43b98e;
+      background-color: rgb(46, 171, 131);
       color: #fff;
-      padding: 12px 24px;
+     padding: 0.8rem 1.5rem;
 
       .spec-header-title {
         color: #fff;
-        font-weight: 600;
-        font-size: 0.95rem;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+      
       }
     }
 
@@ -46,27 +47,27 @@
         display: flex;
         align-items: center;
         padding: 16px 24px;
-      }
 
-      .spec-label {
-        font-weight: 500;
-        color: #333;
-        flex-basis: 25%;
-        flex-shrink: 0;
-      }
+        .spec-label {
+          font-weight: 500;
+          color: #333;
+          flex-basis: 25%;
+          flex-shrink: 0;
+        }
 
-      .spec-options-container {
-        flex-basis: 65%;
-        flex-grow: 1;
-      }
+        .spec-options-container {
+          flex-basis: 65%;
+          flex-grow: 1;
+        }
 
-      .spec-edit-action {
-        flex-basis: 10%;
-        flex-shrink: 0;
-        text-align: right;
+        .spec-edit-action {
+          flex-basis: 10%;
+          flex-shrink: 0;
+          text-align: right;
 
-        .MuiIconButton-root {
-          color: #757575;
+          .MuiIconButton-root {
+            color: #757575;
+          }
         }
       }
 
@@ -75,9 +76,10 @@
       }
 
       .custom-checkbox {
-        color: #43b98e;
+        color: rgb(46, 171, 131) !important;
+
         &.Mui-checked {
-          color: #43b98e;
+          color: rgb(46, 171, 131) !important;
         }
       }
     }
@@ -94,7 +96,7 @@
     margin-top: 1.5rem;
 
     .add-spec-button {
-      background-color: #43b98e;
+      background-color: rgb(46, 171, 131);
       color: #fff;
       font-weight: 600;
       border-radius: 6px;
@@ -104,173 +106,202 @@
   }
 }
 
-.spec-modal-box {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 650px;
-  max-width: 50vw;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  padding: 2rem;
-  outline: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-
-  .spec-modal-close-button {
+.spec-modal {
+  &-box {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    color: #9e9e9e;
-    z-index: 10;
-    margin-top: -0.7rem;
-  }
-}
-
-.spec-modal-top-section {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-
-  .spec-modal-header {
-    display: flex;
-    background-color: #43b98e;
-    padding: 10px 1.5rem;
-    color: #fff;
-    font-weight: 600;
-
-    .spec-modal-header-field {
-      flex-basis: 40%;
-      font-size: 0.9rem;
-    }
-    .spec-modal-header-input {
-      flex-basis: 60%;
-      font-size: 0.9rem;
-    }
-  }
-
-  .spec-modal-field-row {
-    display: flex;
-    align-items: center;
-    padding: 1rem 1.5rem;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 650px;
+    max-width: 50vw;
     background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    outline: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 
-    .spec-modal-field-label {
-      flex-basis: 40%;
-      font-weight: 500;
-      font-size: 0.95rem;
-      color: #333;
+    .spec-modal-close-button {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      color: #9e9e9e;
+      z-index: 10;
+      margin-top: -0.7rem;
     }
-    .spec-modal-field-input-text-field {
-      flex-basis: 60%;
-      .MuiInputBase-root {
-        border-radius: 6px;
-        background-color: #f9f9f9;
-        font-size: 0.9rem;
-      }
-      .MuiOutlinedInput-input {
-        padding: 10px 14px;
+
+    .spec-modal-custom-checkbox {
+      color: rgb(46, 171, 131) !important;
+
+      &.Mui-checked {
+        color: rgb(46, 171, 131) !important;
       }
     }
-  }
-}
 
-.spec-modal-options-card-wrapper {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-top: 1rem;
-}
+    .spec-input-add-button {
+      color: rgb(46, 171, 131);
+      text-transform: none;
+      font-weight: 600;
+    }
 
-.spec-modal-options-section {
-  width: 50%;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-
-  .spec-options-header {
-    background-color: #43b98e;
-    padding: 12px 1.5rem;
-    .spec-options-header-title {
+    .spec-modal-save-button {
+      background-color: rgb(46, 171, 131);
+      text-transform: none;
       color: #fff;
       font-weight: 600;
-      font-size: 0.95rem;
     }
   }
 
-  .spec-options-list {
-    padding: 0;
-    max-height: 200px;
-    overflow-y: auto;
+  &-top-section {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-    .spec-options-list-item {
-      padding: 0px 1.5rem 0px 1rem;
-      &:last-child {
-        margin-bottom: 0;
+    .spec-modal-header {
+      display: flex;
+      background-color: rgb(46, 171, 131);
+      padding: 10px 1.5rem;
+      color: #fff;
+      font-weight: 600;
+
+      .spec-modal-header-field {
+        flex-basis: 40%;
+        font-size: 0.9rem;
       }
 
-      .spec-modal-custom-checkbox {
-        color: #43b98e;
-        &.Mui-checked {
-          color: #43b98e;
+      .spec-modal-header-input {
+        flex-basis: 60%;
+        font-size: 0.9rem;
+      }
+    }
+
+    .spec-modal-field-row {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background-color: #ffffff;
+
+      .spec-modal-field-label {
+        flex-basis: 40%;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #333;
+      }
+
+      .spec-modal-field-input-text-field {
+        flex-basis: 60%;
+
+        .MuiInputBase-root {
+          border-radius: 6px;
+          background-color: #f9f9f9;
+          font-size: 0.9rem;
+        }
+
+        .MuiOutlinedInput-input {
+          padding: 10px 14px;
         }
       }
     }
-
-    .spec-option-item-divider {
-      margin: 0;
-      border-color: #e0e0e0;
-    }
   }
 
-  .spec-add-option-row {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid #e0e0e0;
-    background-color: #ffffff;
+  &-options-card-wrapper {
     display: flex;
     justify-content: center;
+    width: 100%;
+    margin-top: 1rem;
 
-    .spec-add-option-button-bordered {
-      text-transform: none;
-      color: #757575;
-      font-weight: 500;
-      font-size: 0.95rem;
+    .spec-modal-options-section {
+      width: 50%;
       border: 1px solid #e0e0e0;
-      border-radius: 6px;
-      padding: 0 16px;
-      min-height: auto;
-      line-height: 1.6;
-      justify-content: center;
-      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-      &:hover {
-        background-color: #f5f5f5;
+      .spec-options-header {
+        background-color: rgb(46, 171, 131);
+        padding: 12px 1.5rem;
+
+        .spec-options-header-title {
+          color: #fff;
+          font-weight: 600;
+          font-size: 0.95rem;
+        }
       }
 
-      .MuiButton-startIcon {
-        margin-right: 4px;
-        color: inherit;
+      .spec-options-list {
+        padding: 0;
+        max-height: 200px;
+        overflow-y: auto;
+
+        .spec-options-list-item {
+          padding: 0px 1.5rem 0px 1rem;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          .spec-modal-custom-checkbox {
+            color: rgb(46, 171, 131);
+
+            &.Mui-checked {
+              color: rgb(46, 171, 131);
+            }
+          }
+        }
+
+        .spec-option-item-divider {
+          margin: 0;
+          border-color: #e0e0e0;
+        }
+      }
+
+      .spec-add-option-row {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #e0e0e0;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: center;
+
+        .spec-add-option-button-bordered {
+          text-transform: none;
+          color: #757575;
+          font-weight: 500;
+          font-size: 0.95rem;
+          border: 1px solid #e0e0e0;
+          border-radius: 6px;
+          padding: 0 16px;
+          min-height: auto;
+          line-height: 1.6;
+          background-color: #fff;
+
+          &:hover {
+            background-color: #f5f5f5;
+          }
+
+          .MuiButton-startIcon {
+            margin-right: 4px;
+            color: inherit;
+          }
+        }
       }
     }
   }
-}
 
-.spec-modal-footer {
-  display: flex;
-  justify-content: flex-end;
+  &-footer {
+    display: flex;
+    justify-content: flex-end;
 
-  .spec-modal-save-button {
-    background-color: #43b98e;
-    color: #fff;
-    font-weight: 600;
-    border-radius: 6px;
-    text-transform: none;
-    font-size: 0.9rem;
+    .spec-modal-save-button {
+      background-color: rgb(46, 171, 131);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 6px;
+      text-transform: none;
+      font-size: 0.9rem;
+    }
   }
 }

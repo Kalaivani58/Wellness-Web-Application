@@ -8,6 +8,7 @@
   box-shadow: 0.2rem 0.2rem rgb(160, 178, 174);
   border: 0.01rem solid rgb(116, 116, 116);
   height: 24.5rem;
+  @include flexBox($direction: column);
 
   &.MuiCard-root {
     padding: 1rem;
@@ -17,6 +18,7 @@
     border: 0.0625rem solid #e0e0e0;
     border-radius: 0.5rem;
     overflow: hidden;
+    flex: 1;
 
     .verification-header {
       background-color: rgb(46, 171, 131);
@@ -33,12 +35,14 @@
       padding: 0 1.5rem;
 
       .verification-section {
-        padding: 1.25rem 0;
+        padding: 0.5rem 0;
+        @include flexBox($justify-content: space-between, $align-items: center);
 
         &__label {
           font-weight: 500;
           color: #444;
           font-size: 0.9rem;
+          margin-top: 1rem;
         }
       }
 
@@ -48,8 +52,8 @@
       }
 
       .verification-radio-group-container {
-        display: flex;
-        justify-content: flex-end;
+       @include flexBox($justify-content: flex-end);
+        margin-top: 1rem;
 
         .MuiRadioGroup-row {
           .MuiFormControlLabel-root {
@@ -67,49 +71,28 @@
       }
 
       .verification-checkbox-group {
-        display: flex;
-        flex-direction: column;
+       @include flexBox($direction: column);
         gap: 0.125rem;
         margin-left: -0.5rem;
         padding-left: 0.5rem;
-
-        /* ADD THESE */
-        max-height: 100px; // or any height you want
-        overflow-y: auto; // enables scrollbar
-        padding-right: 4px; // prevents scrollbar from hiding content
-
-        /* Optional: smooth scrollbar */
-        scrollbar-width: thin; // Firefox
+        max-height: 6.25rem;
+        overflow-y: auto;
+        padding-right: 0.25rem;
+        scrollbar-width: thin;
         scrollbar-color: #c1c1c1 transparent;
 
         &::-webkit-scrollbar {
-          // Chrome/Edge/Safari
-          width: 6px;
+          width: 0.375rem;
         }
         &::-webkit-scrollbar-thumb {
           background: #bfbfbf;
-          border-radius: 4px;
+          border-radius: 0.25rem;
         }
-
-        // .verification-checkbox-row {
-        //   display: flex;
-        //   flex-direction: row;
-        //   width: 100%;
-
-        //   .MuiFormControlLabel-root {
-        //     flex-basis: 50%;
-
-        //     .MuiTypography-root {
-        //       white-space: nowrap;
-        //       font-size: 0.85rem;
-        //     }
-        //   }
-        // }
       }
 
       .verification-select-right-align {
-        display: flex;
-        justify-content: flex-end;
+       @include flexBox($justify-content: flex-end);
+        margin-top: 1rem;
 
         .verification-select-form {
           min-width: 9.375rem;
@@ -138,13 +121,19 @@
   }
 
   .card-save-button-container {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 0.5rem;
+    @include flexBox($justify-content: flex-end);
+    padding-top: 1rem;
 
     .save-settings-button {
       background-color: rgb(46, 171, 131);
-      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+      text-transform: none;
+      font-weight: 600;
+
+      &:hover {
+        background-color: #299976;
+      }
     }
   }
 }

@@ -47,19 +47,16 @@
       }
 
       .vendor-item-right-align {
-        display: flex;
-        justify-content: flex-end;
+       @include flexBox($justify-content: flex-end);
       }
 
       .vendor-checkbox-group {
-        display: flex;
-        flex-direction: column;
+       @include flexBox($direction: column);
         gap: 0.5rem;
         padding-left: 0.625rem;
 
         .vendor-checkbox-row {
-          display: flex;
-          flex-direction: row;
+           @include flexBox($direction: row);
           width: 100%;
 
           .MuiFormControlLabel-root {
@@ -120,14 +117,14 @@
   }
 
   .card-save-button-container {
-    display: flex;
-    justify-content: flex-end;
+ @include flexBox($justify-content: flex-end);
   }
 
   .save-settings-button {
     &.MuiButton-root {
       background-color: rgb(46, 171, 131);
       margin-top: 1rem;
+      text-transform: none;
     }
   }
 }
