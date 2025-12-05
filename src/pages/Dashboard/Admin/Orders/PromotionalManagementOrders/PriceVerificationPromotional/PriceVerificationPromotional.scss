@@ -16,8 +16,8 @@
   }
 
   .priceverpromo-header {
-    @include flexBox($align-items: center);
-    gap: 0.9375rem;
+    @include flexBox($align-items: center, $gap: 0.9375rem);
+    
   }
 
   .priceverpromo-back-link {
@@ -93,7 +93,7 @@
 
   .priceverpromo-table-header-row .MuiTableCell-root {
     font-weight: 600;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 0.0625rem  solid #e0e0e0;
 
     &:nth-of-type(odd) {
       background-color: #f4f6f8;
@@ -102,7 +102,7 @@
 
   .priceverpromo-table-body-row {
     .MuiTableCell-root {
-      border-top: 1px solid #e0e0e0;
+      border-top: 0.0625rem  solid #e0e0e0;
 
       &:nth-of-type(odd) {
         background-color: #f4f6f8;

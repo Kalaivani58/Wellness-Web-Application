@@ -9,7 +9,6 @@ import {
   FormControl,
   SelectChangeEvent,
 } from "@mui/material";
-// import { MoreVert } from '@mui/icons-material';
 import {
   BarChart,
   Bar,
@@ -30,12 +29,6 @@ import CustomAlert from "../../../../../../components/Alert/CustomAlert";
 interface TaskTrendOverTimeProps {
   branchId: number | null;
 }
-
-// const chartData = [
-//   { name: "Low", value: 72, color: "#22c55e" },
-//   { name: "Medium", value: 85, color: "#f59e0b" },
-//   { name: "High", value: 95, color: "#ef4444" },
-// ];
 
 const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
   branchId,
@@ -99,9 +92,13 @@ const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyCategories(response?.data || []);
-          if (response?.data.length > 0) {
-            setCategory(response?.data[0]);
+        
+          const categories = (response?.data || []).map((item: any) => 
+            typeof item === 'string' ? item : item.label || item.value || item
+          );
+          setSurveyCategories(categories);
+          if (categories.length > 0) {
+            setCategory(categories[0]);
           }
         } else {
           setSurveyCategories([]);
@@ -174,7 +171,10 @@ const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
   };
 
   useEffect(() => {
-    if (category !== "") fetchSurveyConfidenceDistribution();
+   
+    if (category !== "" && selectedSurvey?.id) {
+        fetchSurveyConfidenceDistribution();
+    }
   }, [branchId, category, selectedSurvey]);
 
   return (
@@ -202,9 +202,6 @@ const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
                 Confidence Level Distribution
               </Typography>
             </Box>
-            {/* <IconButton size="small">
-            <MoreVert />
-          </IconButton> */}
           </Box>
 
           <Box className="confidence-card-controls">
@@ -234,9 +231,9 @@ const ConfidenceLevelCard: React.FC<TaskTrendOverTimeProps> = ({
                 value={category}
                 onChange={(e: SelectChangeEvent) => setCategory(e.target.value)}
               >
-                {surveyCategories.map((category) => (
-                  <MenuItem key={category} value={category}>
-                    {category}
+                {surveyCategories.map((cat) => (
+                  <MenuItem key={cat} value={cat}>
+                    {cat}
                   </MenuItem>
                 ))}
               </Select>

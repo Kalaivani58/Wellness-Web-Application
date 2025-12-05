@@ -199,9 +199,13 @@ const SurveyConsole: React.FC<SurveyConsoleProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyAudiences(response?.data || []);
-          if (response?.data.length > 0) {
-            setAudience(response?.data[0]);
+         
+          const audiences = (response?.data || []).map((item: any) => 
+            typeof item === 'string' ? item : item.label || item.value || item
+          );
+          setSurveyAudiences(audiences);
+          if (audiences.length > 0) {
+            setAudience(audiences[0]);
           }
         } else {
           setSurveyAudiences([]);
@@ -216,7 +220,7 @@ const SurveyConsole: React.FC<SurveyConsoleProps> = ({ branchId }) => {
 
   const fetchSurveyForms = () => {
     if (!branchId) return;
-    // Build params object
+    
     const params: Record<string, string> = {};
     if (createdDate) params.createdAt = createdDate.format("YYYY-MM-DD");
     if (audience) params.audience = audience;
@@ -315,9 +319,9 @@ const SurveyConsole: React.FC<SurveyConsoleProps> = ({ branchId }) => {
             className="survey-type-dropdown"
             size="small"
           >
-            {surveyAudiences.map((audience) => (
-              <MenuItem key={audience} value={audience}>
-                {audience}
+            {surveyAudiences.map((aud) => (
+              <MenuItem key={aud} value={aud}>
+                {aud}
               </MenuItem>
             ))}
           </Select>

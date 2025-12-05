@@ -16,8 +16,7 @@
     margin-bottom: 2rem;
 
     .header-section {
-      @include flexBox($direction: column);
-      gap: 0.9375rem;
+      @include flexBox($direction: column,$gap: 0.9375rem);
       margin-bottom: 1.5rem;
 
       @media (min-width: 48rem) {
@@ -34,8 +33,8 @@
       }
 
       .header-actions {
-        @include flexBox($direction: column);
-        gap: 0.625rem;
+        @include flexBox($direction: column,$gap: 0.625rem);
+  
 
         @media (min-width: 48rem) {
           flex-direction: row;
@@ -109,8 +108,7 @@
         }
 
         .survey-details {
-          @include flexBox($direction: column);
-          gap: 0.5rem;
+          @include flexBox($direction: column,$gap: 0.5rem);
         
           .detail-item {
             display: grid;
@@ -179,8 +177,8 @@
     border-radius: 0.5rem;
     width: 90%;
     max-width: 25rem;
-    @include flexBox($direction: column);
-    gap: 1.5rem;
+    @include flexBox($direction: column,$gap: 1.5rem);
+ 
 
     .modal-header-survey-del {
       @include flexBox(center, space-between);

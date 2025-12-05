@@ -51,8 +51,8 @@
       }
 
       .vendor-checkbox-group {
-       @include flexBox($direction: column);
-        gap: 0.5rem;
+       @include flexBox($direction: column,    $gap: 0.5rem);
+    
         padding-left: 0.625rem;
 
         .vendor-checkbox-row {

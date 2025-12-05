@@ -142,7 +142,7 @@ const AddInventoryItemModal: React.FC<{
     sku: "",
     offerType: "",
     fileUrl: "",
-    expiryDate: null, // Added expiry date
+    expiryDate: null, 
     description: "",
     vendorId: null,
     vendorName: "",
@@ -513,7 +513,7 @@ const AddInventoryItemModal: React.FC<{
                                 </Typography>
                               )}
                             </TableCell>
-                            {/* Added Expiry Date Picker */}
+                       
                             <TableCell>
                               <TextField
                                 size="small"
@@ -987,7 +987,7 @@ const PromotionalInventoryCard: React.FC<PromotionalInventoryCardProps> = ({
                   </TableCell>
 
                   <TableCell>{renderMedia(row)}</TableCell>
-                  {/* Added Expiry Date display */}
+                
                   <TableCell>
                     {row.expiryDate
                       ? new Date(row.expiryDate).toLocaleDateString()

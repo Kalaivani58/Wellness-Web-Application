@@ -32,7 +32,7 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
     "error" | "warning" | "info" | "success"
   >("success");
   
-  // Add state to manage payment processing
+
   const [isPaying, setIsPaying] = useState(false);
 
   const finalPriceTotal = items.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
@@ -53,17 +53,17 @@ const OrderSuccessPromotional: React.FC<OrderSuccessPromotionalProps> = ({
   };
 
   const handlePay = () => {
-    // Prevent multiple clicks
+ 
     if (isPaying) return; 
 
     setIsPaying(true);
     showAlert("payed succedfully", "success");
 
-    // Call onPay after a delay to allow the alert to be seen
+   
     setTimeout(() => {
       onPay(totalBill);
-      // No need to set isPaying(false) as component will likely unmount
-    }, 2000); // 2-second delay
+  
+    }, 2000); 
   };
 
   return (

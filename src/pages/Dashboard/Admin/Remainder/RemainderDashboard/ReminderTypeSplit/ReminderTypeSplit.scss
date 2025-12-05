@@ -15,8 +15,8 @@
     margin-bottom: 1.2rem;
 
     .header-left-split {
-      @include flexBox($align-items: center);
-      gap: 0.75rem;
+      @include flexBox($align-items: center,  $gap: 0.75rem);
+    
 
 
       .header-gif-split {
@@ -40,8 +40,8 @@
       }
 
       .card-title-split {
-        @include flexBox($align-items: center);
-        gap: 0.5rem;
+        @include flexBox($align-items: center,  $gap: 0.5rem);
+      
         font-size: 1rem;
         font-weight: 600;
       }
@@ -69,8 +69,8 @@
   }
 
   .card-content-split {
-    @include flexBox($align-items: center, $justify-content: center);
-    gap: 2rem;
+    @include flexBox($align-items: center, $justify-content: center, $gap: 2rem);
+    
     flex: 1;
 
     .chart-container-split {
@@ -96,8 +96,8 @@
 
 
       .legend-item-split {
-        @include flexBox($align-items: center);
-        gap: 0.75rem;
+        @include flexBox($align-items: center,  $gap: 0.75rem);
+      
 
         .legend-dot-split {
           width: 0.75rem;

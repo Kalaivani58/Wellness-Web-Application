@@ -54,8 +54,7 @@
     margin-bottom: 1.25rem;
 
     .selopr-promo-header-left {
-      @include flexBox($align-items: center);
-      gap: 0.9375rem;
+     @include flexBox($align-items: center,   $gap: 0.9375rem);
 
       h5 {
         margin: 0;

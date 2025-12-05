@@ -16,8 +16,7 @@
   }
 
   .opradd-spec-screen-header {
-    @include flexBox($align-items: center);
-    gap: 0.9375rem;
+    @include flexBox($align-items: center, $gap: 0.9375rem);
   }
 
   .opradd-spec-screen-back-link {
@@ -91,11 +90,9 @@
 
     .MuiTableCell-root {
       &:first-child {
-  
         width: 4rem;
       }
       &:nth-of-type(5) {
-   
         width: 6rem;
       }
     }
@@ -128,8 +125,7 @@
     }
 
     .oprspec-item-display-box {
-      @include flexBox($align-items: center, $justify-content: center);
-      gap: 0.5rem;
+      @include flexBox($align-items: center, $justify-content: center, $gap: 0.5rem);
     }
 
     .oprspec-item-edit-link {
@@ -156,7 +152,7 @@
     box-shadow: none;
 
     &:hover {
-     background-color: #259d75 ;
+      background-color: #259d75;
     }
 
     &:disabled {
@@ -165,7 +161,6 @@
     }
   }
 }
-
 
 .oprspec-modal-wrapper {
   @include flexBox($align-items: center, $justify-content: center);
@@ -204,7 +199,7 @@
 
 .oprspec-modal-table-wrapper {
   border-radius: 0.375rem;
-  border: 1px solid #e0e0e0;
+  border: 0.0625rem solid #e0e0e0;
   overflow: hidden;
   max-height: 60vh;
   overflow-y: auto;
@@ -237,7 +232,7 @@
 
   .MuiTableCell-root {
     text-align: center;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 0.0625rem solid #e0e0e0;
     padding: 0.5rem;
 
     &:last-child {
@@ -256,8 +251,9 @@
 
   .MuiInputBase-root {
     &.MuiOutlinedInput-root {
-      width: 100px;
+      width: 6.25rem;
       border-radius: 0.375rem;
+
       .MuiOutlinedInput-notchedOutline {
         border-color: #ccc;
       }
@@ -277,7 +273,7 @@
     box-shadow: none;
 
     &:hover {
-    background-color: #259d75;
+      background-color: #259d75;
     }
   }
 }

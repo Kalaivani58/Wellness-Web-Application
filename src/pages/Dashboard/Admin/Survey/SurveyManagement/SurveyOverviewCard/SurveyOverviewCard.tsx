@@ -195,9 +195,22 @@ const SurveyOverviewCard: React.FC<SurveyOverviewCardProps> = ({
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyCategories(response?.data || []);
-          if (response?.data.length > 0) {
-            setCategory(response?.data[0]);
+
+          const rawData = response?.data || [];
+          const categories = rawData.map((item: any) => {
+       
+            if (typeof item === 'string') return item;
+          
+            if (typeof item === 'object' && item !== null) {
+              return String(item.label || item.value || '');
+            }
+            
+            return String(item);
+          }).filter((cat: string) => cat !== ''); 
+
+          setSurveyCategories(categories);
+          if (categories.length > 0) {
+            setCategory(categories[0]);
           }
         } else {
           setSurveyCategories([]);
@@ -270,7 +283,10 @@ const SurveyOverviewCard: React.FC<SurveyOverviewCardProps> = ({
   };
 
   useEffect(() => {
-    if (category !== "") fetchSurveyOverview();
+
+    if (category !== "" && selectedSurvey?.id) {
+        fetchSurveyOverview();
+    }
   }, [branchId, category, selectedSurvey]);
 
   return (
@@ -295,7 +311,6 @@ const SurveyOverviewCard: React.FC<SurveyOverviewCardProps> = ({
                 </Box>
                 <Typography variant="h6">Survey Overview</Typography>
               </Box>
-              {/* <IconButton size="small"><MoreVertIcon /></IconButton> */}
             </Box>
 
             <Box className="filter-section-sv">
@@ -327,10 +342,17 @@ const SurveyOverviewCard: React.FC<SurveyOverviewCardProps> = ({
                   onChange={(e: SelectChangeEvent) =>
                     setCategory(e.target.value)
                   }
+                  displayEmpty
+                  renderValue={(selected) => {
+                    if (!selected) {
+                      return <span style={{ opacity: 0.6 }}>Select Category</span>;
+                    }
+                    return String(selected);
+                  }}
                 >
-                  {surveyCategories.map((category) => (
-                    <MenuItem key={category} value={category}>
-                      {category}
+                  {surveyCategories.map((cat, index) => (
+                    <MenuItem key={`${cat}-${index}`} value={cat}>
+                      {String(cat)}
                     </MenuItem>
                   ))}
                 </Select>

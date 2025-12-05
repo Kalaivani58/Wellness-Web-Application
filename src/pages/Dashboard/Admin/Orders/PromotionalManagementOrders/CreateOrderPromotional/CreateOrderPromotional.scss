@@ -42,9 +42,9 @@
   }
 
   .promo-header {
-    @include flexBox($align-items: center, $justify-content: space-between);
+    @include flexBox($align-items: center, $justify-content: space-between,$gap: 1rem);
     margin-bottom: 1.25rem;
-    gap: 1rem;
+    
 
     .promo-search-input {
       max-width: 15.625rem;

@@ -116,9 +116,22 @@ const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyAudiences(response?.data || []);
-          if (response?.data.length > 0) {
-            setAudience(response?.data[0]);
+        
+          const rawData = response?.data || [];
+          const audiences = rawData.map((item: any) => {
+        
+            if (typeof item === 'string') return item;
+       
+            if (typeof item === 'object' && item !== null) {
+              return String(item.label || item.value || '');
+            }
+        
+            return String(item);
+          }).filter((aud: string) => aud !== ''); 
+
+          setSurveyAudiences(audiences);
+          if (audiences.length > 0) {
+            setAudience(audiences[0]);
           }
         } else {
           setSurveyAudiences([]);
@@ -138,9 +151,22 @@ const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyCategories(response?.data || []);
-          if (response?.data.length > 0) {
-            setCategory(response?.data[0]);
+        
+          const rawData = response?.data || [];
+          const categories = rawData.map((item: any) => {
+           
+            if (typeof item === 'string') return item;
+          
+            if (typeof item === 'object' && item !== null) {
+              return String(item.label || item.value || '');
+            }
+    
+            return String(item);
+          }).filter((cat: string) => cat !== ''); 
+
+          setSurveyCategories(categories);
+          if (categories.length > 0) {
+            setCategory(categories[0]);
           }
         } else {
           setSurveyCategories([]);
@@ -157,38 +183,6 @@ const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
     fetchSurveyAudience();
     fetchSurveyCategories();
   }, [branchId]);
-
-  //   const fetchSurveyResponses = () => {
-  //     const params = {
-  //       search: "Customer Feedback",
-  //       serviceType: "Customer",
-  //       category: "Feedback",
-  //       dateRangeStart: "2025-10-01",
-  //       dateRangeEnd: "2025-10-02",
-  //     };
-
-  //     const queryString = new URLSearchParams(
-  //       Object.entries(params).filter(([_, v]) => v !== undefined && v !== null)
-  //     ).toString();
-
-  //     apiGet(`${API.GET_SURVEY_RESPONSES_API}?branchId=${branchId}${queryString}`)
-  //       .then((response) => {
-  //         const statusCode: number = response?.status?.code;
-  //         const message: string = response?.status?.message;
-
-  //         if (statusCode === 1000) {
-  //           const responses: SurveyResponse[] = response?.data || [];
-  //           setSurveyResponses(responses);
-  //         } else {
-  //           setSurveyResponses([]);
-  //           showAlert(message || "Failed to fetch survey responses", "error");
-  //         }
-  //       })
-  //       .catch(() => {
-  //         setSurveyResponses([]);
-  //         showAlert("Error occurred while fetching survey responses", "error");
-  //       });
-  //   };
 
   return (
     <>
@@ -228,14 +222,14 @@ const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
                   displayEmpty
                   renderValue={(selected) => {
                     if (!selected) {
-                      return <span style={{ opacity: 0.9 }}>Category</span>;
+                      return <span style={{ opacity: 0.6 }}>Category</span>;
                     }
-                    return selected;
+                    return String(selected);
                   }}
                 >
-                  {surveyCategories.map((category) => (
-                    <MenuItem key={category} value={category}>
-                      {category}
+                  {surveyCategories.map((cat, index) => (
+                    <MenuItem key={`${cat}-${index}`} value={cat}>
+                      {String(cat)}
                     </MenuItem>
                   ))}
                 </Select>
@@ -265,17 +259,17 @@ const SurveyTable: React.FC<SurveyTableProps> = ({ branchId }) => {
                   renderValue={(selected) => {
                     if (!selected) {
                       return (
-                        <span style={{ opacity: 0.9 }}>
+                        <span style={{ opacity: 0.6 }}>
                           Who Should receive this Survey
                         </span>
                       );
                     }
-                    return selected;
+                    return String(selected);
                   }}
                 >
-                  {surveyAudiences.map((audience) => (
-                    <MenuItem key={audience} value={audience}>
-                      {audience}
+                  {surveyAudiences.map((aud, index) => (
+                    <MenuItem key={`${aud}-${index}`} value={aud}>
+                      {String(aud)}
                     </MenuItem>
                   ))}
                 </Select>

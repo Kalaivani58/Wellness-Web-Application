@@ -30,8 +30,8 @@
     margin-bottom: 1.25rem;
 
     .plaorder-order-header {
-      @include flexBox($align-items: center);
-      gap: 0.9375rem;
+      @include flexBox($align-items: center, $gap: 0.9375rem);
+     
 
       .plaorder-order-id {
         font-weight: 600;

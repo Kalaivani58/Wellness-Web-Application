@@ -54,8 +54,8 @@
     }
 
     .promo-status-indicator {
-      @include flexBox($align-items: center);
-      gap: 0.5rem;
+      @include flexBox($align-items: center,   $gap: 0.5rem);
+   
       white-space: nowrap;
       text-transform: capitalize;
       justify-content: center;
@@ -234,9 +234,7 @@
     }
 
     .modal-footer-del-pro-inv {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.75rem;
+      @include flexBox($justify-content: flex-end,$gap: 0.75rem);
       margin-top: 1.5rem;
       padding: 0;
 

@@ -30,8 +30,8 @@
     margin-bottom: 1.25rem;
 
     .plaodropr-order-header {
-         @include flexBox($align-items: center);
-      gap: 0.9375rem;
+         @include flexBox($align-items: center, $gap: 0.9375rem);
+     
 
       .plaodropr-order-id {
         font-weight: 600;
@@ -107,7 +107,7 @@
       thead {
         tr {
           background-color: #fff;
-          border-bottom: 1px solid #d2cfcf;
+          border-bottom: 0.0625rem  solid #d2cfcf;
 
           th {
             font-weight: 600;
@@ -157,7 +157,7 @@
           td {
             padding: 0;
             height: 0.0625rem;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 0.0625rem  solid #e0e0e0;
             background-color: #e0e0e0;
           }
         }

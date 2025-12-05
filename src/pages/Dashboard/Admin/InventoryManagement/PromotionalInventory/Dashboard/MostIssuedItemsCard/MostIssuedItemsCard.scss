@@ -23,8 +23,8 @@
     padding: 0 1rem;
 
     .title-container {
-      @include flexBox($align-items: center);
-      gap: 1rem;
+      @include flexBox($align-items: center,$gap: 1rem);
+   
       margin-top: -1rem;
 
       .icon-item-action {

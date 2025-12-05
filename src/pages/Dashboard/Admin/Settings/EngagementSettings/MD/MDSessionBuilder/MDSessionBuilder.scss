@@ -15,8 +15,8 @@
   }
 
   .form-layout-container {
-    @include flexBox($justify-content: space-between);
-    gap: 4rem;
+    @include flexBox($justify-content: space-between, $gap: 4rem);
+   
 
     .form-column {
       flex: 1;

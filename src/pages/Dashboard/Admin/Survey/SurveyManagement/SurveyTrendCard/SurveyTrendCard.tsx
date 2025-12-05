@@ -34,40 +34,6 @@ interface SurveyTrendData {
   value: number;
 }
 
-// const dailyData = [
-//   { name: "12 AM", value: 10 },
-//   { name: "3 AM", value: 15 },
-//   { name: "6 AM", value: 45 },
-//   { name: "9 AM", value: 110 },
-//   { name: "12 PM", value: 150 },
-//   { name: "3 PM", value: 135 },
-//   { name: "6 PM", value: 90 },
-//   { name: "9 PM", value: 50 },
-// ];
-
-// const weeklyData = [
-//   { name: "Week 1", value: 120 },
-//   { name: "Week 2", value: 380 },
-//   { name: "Week 3", value: 280 },
-//   { name: "Week 4", value: 220 },
-//   { name: "Week 5", value: 350 },
-// ];
-
-// const monthlyData = [
-//   { name: "Jan", value: 400 },
-//   { name: "Feb", value: 300 },
-//   { name: "Mar", value: 500 },
-//   { name: "Apr", value: 450 },
-//   { name: "May", value: 500 },
-//   { name: "Jun", value: 400 },
-//   { name: "Jul", value: 100 },
-//   { name: "Aug", value: 450 },
-//   { name: "Sep", value: 150 },
-//   { name: "Oct", value: 200 },
-//   { name: "Nov", value: 380 },
-//   { name: "Dec", value: 300 },
-// ];
-
 const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
   const [timeRange, setTimeRange] = useState("W");
   const [surveyTrendData, setSurveyTrendData] = useState<SurveyTrendData[]>([]);
@@ -92,18 +58,6 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
     setAlertMessage(message);
     setAlertSeverity(severity);
   };
-
-  // const { data, width } = useMemo(() => {
-  //   switch (timeRange) {
-  //     case "D":
-  //       return { data: surveyTrendData, width: 1500 };
-  //     case "W":
-  //       return { data: surveyTrendData, width: 2000 };
-  //     case "M":
-  //     default:
-  //       return { data: surveyTrendData, width: 1500 };
-  //   }
-  // }, [timeRange]);
 
   const chartColors = useMemo(() => {
     return category === "customer"
@@ -161,9 +115,13 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyCategories(response?.data || []);
-          if (response?.data.length > 0) {
-            setCategory(response?.data[0]);
+       
+          const categories = (response?.data || []).map((item: any) => 
+            typeof item === 'string' ? item : item.label || item.value || item
+          );
+          setSurveyCategories(categories);
+          if (categories.length > 0) {
+            setCategory(categories[0]);
           }
         } else {
           setSurveyCategories([]);
@@ -214,7 +172,10 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
   }, [branchId]);
 
   useEffect(() => {
-    if (category !== "") fetchSurveyTrend();
+
+    if (category !== "" && selectedSurvey?.id) {
+        fetchSurveyTrend();
+    }
   }, [branchId, timeRange, selectedSurvey, category]);
 
   return (
@@ -302,9 +263,9 @@ const SurveyTrendCard: React.FC<SurveyTrendCardProps> = ({ branchId }) => {
                     setCategory(e.target.value)
                   }
                 >
-                  {surveyCategories.map((category) => (
-                    <MenuItem key={category} value={category}>
-                      {category}
+                  {surveyCategories.map((cat) => (
+                    <MenuItem key={cat} value={cat}>
+                      {cat}
                     </MenuItem>
                   ))}
                 </Select>

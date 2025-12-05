@@ -15,7 +15,7 @@
   }
 
   .oprcrete-stepper-wrapper {
-    // Styles copied from .promo-stepper-wrapper
+ 
     position: sticky;
     top: 11rem;
     z-index: 97;
@@ -44,9 +44,9 @@
   }
 
   .oprcrete-header {
-    @include flexBox($align-items: center, $justify-content: space-between);
+    @include flexBox($align-items: center, $justify-content: space-between,$gap: 1rem);
     margin-bottom: 1.25rem;
-    gap: 1rem;
+
 
     .oprcrete-search-input {
       max-width: 15.625rem;

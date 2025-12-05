@@ -132,9 +132,13 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyAudiences(response?.data || []);
-          if (response?.data.length > 0) {
-            setAudience(response?.data[0]);
+     
+          const audiences = (response?.data || []).map((item: any) => 
+            typeof item === 'string' ? item : item.label || item.value || item
+          );
+          setSurveyAudiences(audiences);
+          if (audiences.length > 0) {
+            setAudience(audiences[0]);
           }
         } else {
           setSurveyAudiences([]);
@@ -154,9 +158,13 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
         const message: string = response?.status?.message;
 
         if (statusCode === 1000) {
-          setSurveyCategories(response?.data || []);
-          if (response?.data.length > 0) {
-            setCategory(response?.data[0]);
+      
+          const categories = (response?.data || []).map((item: any) => 
+            typeof item === 'string' ? item : item.label || item.value || item
+          );
+          setSurveyCategories(categories);
+          if (categories.length > 0) {
+            setCategory(categories[0]);
           }
         } else {
           setSurveyCategories([]);
@@ -333,9 +341,9 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
                     return selected;
                   }}
                 >
-                  {surveyCategories.map((category) => (
-                    <MenuItem key={category} value={category}>
-                      {category}
+                  {surveyCategories.map((cat) => (
+                    <MenuItem key={cat} value={cat}>
+                      {cat}
                     </MenuItem>
                   ))}
                 </Select>
@@ -356,9 +364,9 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({ branchId }) => {
                     return selected;
                   }}
                 >
-                  {surveyAudiences.map((audience) => (
-                    <MenuItem key={audience} value={audience}>
-                      {audience}
+                  {surveyAudiences.map((aud) => (
+                    <MenuItem key={aud} value={aud}>
+                      {aud}
                     </MenuItem>
                   ))}
                 </Select>

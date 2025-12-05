@@ -22,8 +22,8 @@
   }
 
   .card-title-container-fatigue {
-    @include flexBox($align-items: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center, $gap: 0.5rem);
+   
   }
 
   .icon-container-fatigue {
@@ -48,8 +48,8 @@
   }
 
   .card-controls-fatigue {
-    @include flexBox($align-items: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center,   $gap: 0.5rem);
+ 
   }
 
   .service-select-form-fatigue {

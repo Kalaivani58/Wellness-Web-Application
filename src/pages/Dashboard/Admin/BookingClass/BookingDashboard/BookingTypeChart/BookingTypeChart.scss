@@ -43,8 +43,7 @@
   }
 
   .booking-type-chart-container {
-    @include flexBox($justify-content: center, $align-items: center);
-    gap: 2rem;
+    @include flexBox($justify-content: center, $align-items: center, $gap: 2rem);
     padding: 1rem;
     height: 13.75rem;
 
@@ -70,13 +69,10 @@
     }
 
     .legend-container-booking-type {
-      @include flexBox($direction: column);
-      gap: 0.75rem;
+      @include flexBox($direction: column, $gap: 0.75rem);
 
       .legend-item-booking-type {
-        @include flexBox($align-items: center);
-        gap: 0.5rem;
-
+        @include flexBox($align-items: center, $gap: 0.5rem);
         .legend-color-dot-booking-type{
           width: 0.75rem;
           height: 0.75rem;

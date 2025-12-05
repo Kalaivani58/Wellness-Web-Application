@@ -14,8 +14,8 @@
   }
 
   .settings-content-wrapper {
-    @include flexBox($align-items: stretch);
-    gap: 1.5rem;
+    @include flexBox($align-items: stretch,$gap: 1.5rem);
+    
   }
 
   .settings-inner-card {

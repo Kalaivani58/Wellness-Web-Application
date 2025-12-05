@@ -113,7 +113,7 @@ const PriceComparisonChart:React.FC<{ branchId: number }> = ({ branchId }) => {
             <Box style={{ width: '60px', height: '100%' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
-                  data={chartData} // Using the static chartData
+                  data={chartData} 
                   margin={{ top: 15, right: 0, left: 0, bottom: 40 }}
                 >
                   <YAxis
@@ -136,7 +136,7 @@ const PriceComparisonChart:React.FC<{ branchId: number }> = ({ branchId }) => {
             <Box style={{ width: `${calculatedChartWidth}px`, height: '100%' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
-                  data={chartData} // Using the static chartData
+                  data={chartData} 
                   margin={{ top: 15, right: 10, left: 0, bottom: 5 }}
                   barSize={60}
                 >

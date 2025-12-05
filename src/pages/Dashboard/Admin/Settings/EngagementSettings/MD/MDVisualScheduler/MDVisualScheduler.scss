@@ -57,13 +57,13 @@
     border-bottom: 0.0625rem solid #e0e0e0;
 
     .md-header-section {
-      @include flexBox($align-items: center);
-      gap: 1rem;
+      @include flexBox($align-items: center,  $gap: 1rem);
+    
     }
 
     .md-month-navigation {
-      @include flexBox($align-items: center);
-      gap: 1.25rem;
+      @include flexBox($align-items: center,   $gap: 1.25rem);
+   
     }
 
     .md-month-display {

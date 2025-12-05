@@ -17,8 +17,7 @@
     background-color: rgba(251, 252, 254, 0.8);
     backdrop-filter: blur(0.3125rem);
     height: 100%;
-    display: flex;
-    flex-direction: column;
+      @include flexBox($direction: column);
   }
 
 
@@ -48,9 +47,8 @@
   }
 
   .class-cancellation-header-action {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  @include flexBox($align-items: center, $gap: 0.5rem);
+  
     margin-top: 3rem;
     margin-left: -4rem;
 

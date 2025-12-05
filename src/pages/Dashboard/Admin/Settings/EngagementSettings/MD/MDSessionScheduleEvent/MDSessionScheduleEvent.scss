@@ -263,8 +263,8 @@
     }
 
     .md-modal-footer-session-edit {
-      @include flexBox($justify-content: flex-end);
-      gap: 1rem;
+      @include flexBox($justify-content: flex-end,   $gap: 1rem);
+  
       margin-top: 1.5rem;
 
       .md-cancel-btn-session-edit {

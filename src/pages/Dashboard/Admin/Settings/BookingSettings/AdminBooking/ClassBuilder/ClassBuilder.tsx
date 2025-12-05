@@ -13,7 +13,7 @@ import { LocalizationProvider, DateTimePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { Dayjs } from 'dayjs';
 import './ClassBuilder.scss';
-import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined'; // This is now used
+import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined'; 
 
 interface ClassBuilderProps {
   onClassCreate: (newClass: any) => void;

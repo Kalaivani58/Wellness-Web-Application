@@ -22,8 +22,7 @@
   }
 
   .card-title-container-session {
-    @include flexBox($align-items: center);
-    gap: 0.75rem;
+    @include flexBox($align-items: center,$gap: 0.75rem);
   }
 
   .icon-Attended-action {

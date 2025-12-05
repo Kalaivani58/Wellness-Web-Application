@@ -19,9 +19,7 @@
     height: 2.25rem;
     border: 0.0625rem solid #e0e0e0;
     border-radius: 0.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  @include flexBox($align-items: center, $justify-content: center);
     margin-right: 0.5rem;
   }
 
@@ -37,9 +35,7 @@
   }
 
   .header-actions-container {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+     @include flexBox($align-items: center, $gap: 1rem);
 
     .view-toggle-container {
       background-color: #F3F4F6;
@@ -71,8 +67,7 @@
   }
 
   .chart-container-hashtags {
-    display: flex;
-    flex-direction: row;
+      @include flexBox($direction: row);
     height: auto;
     width: 100%;
     overflow: hidden;

@@ -14,12 +14,12 @@ import {
   Select,
   MenuItem,
   InputAdornment,
-  IconButton, // Added IconButton import for the action icon
+  IconButton, 
 } from "@mui/material";
 import {
   Star,
   Sort as SortIcon,
-  CalendarMonth, // Added CalendarMonth import for the reschedule icon
+  CalendarMonth, 
 } from "@mui/icons-material";
 import {
   LocalizationProvider,

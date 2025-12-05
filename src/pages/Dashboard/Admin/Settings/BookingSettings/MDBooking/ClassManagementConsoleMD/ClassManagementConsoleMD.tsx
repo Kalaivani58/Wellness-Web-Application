@@ -125,7 +125,7 @@ const ClassManagementConsoleMD: React.FC = () => {
         <TableContainer component={Paper} className="MDconsole-table-container">
           <Table>
             <TableHead><TableRow className="MDconsole-table-header">
-              {/* Replaced Description with Class Name as requested */}
+     
               <TableCell>Class Name</TableCell>
               <TableCell>Class Name</TableCell> 
               <TableCell>Date & Time</TableCell>

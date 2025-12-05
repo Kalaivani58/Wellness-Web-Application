@@ -34,8 +34,8 @@
       flex: 1;
 
       .order-confirmation-title-section {
-        @include flexBox($align-items: center);
-        gap: 0.9375rem;
+        @include flexBox($align-items: center, $gap: 0.9375rem);
+       
         margin-bottom: 0.625rem;
       }
 
@@ -174,7 +174,7 @@
       }
 
       .order-confirmation-bill-content-wrapper {
-        @include flexBox($justify-content: space-between);
+        @include flexBox($justify-content: center);
         padding: 0.5rem;
       }
 

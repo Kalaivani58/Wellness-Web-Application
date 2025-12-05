@@ -45,8 +45,8 @@
   }
 
   .card-header-action {
-    @include flexBox($align-items: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center,$gap: 0.5rem);
+   
     margin-top: 0;
 
     .card-header-select {

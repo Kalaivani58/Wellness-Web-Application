@@ -49,8 +49,8 @@
       }
 
       .pay-gst-source-right {
-          @include flexBox($justify-content: flex-end, $align-items: center);
-        gap: 0.5rem;
+          @include flexBox($justify-content: flex-end, $align-items: center, $gap: 0.5rem);
+       
 
         .pay-gst-text {
           color: #555;
@@ -116,8 +116,8 @@
       }
 
       .pay-payment-modes-group {
-          @include flexBox($direction: column);
-        gap: 0.5rem;
+          @include flexBox($direction: column,   $gap: 0.5rem);
+     
         margin-left: -0.9rem;
 
         .pay-payment-modes-row {

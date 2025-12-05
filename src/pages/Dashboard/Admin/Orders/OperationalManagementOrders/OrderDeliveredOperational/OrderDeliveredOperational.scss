@@ -19,8 +19,7 @@
     margin-bottom: 1.5rem;
 
     .ordelopr-back-link {
-        @include flexBox($align-items: center);
-      gap: 0.5rem;
+        @include flexBox($align-items: center,  $gap: 0.5rem);
       color: #000;
 
       .MuiSvgIcon-root {
@@ -45,10 +44,10 @@
   }
 
   .ordelopr-header-info {
-      @include flexBox($justify-content: space-between);
+      @include flexBox($justify-content: space-between,   $gap: 1rem);
     margin-bottom: 2rem;
     flex-wrap: wrap;
-    gap: 1rem;
+
 
     .header-line {
       font-size: 1rem;

@@ -19,8 +19,8 @@
     margin-bottom: 1.5rem;
 
     .ordertrackpro-back-link {
-      @include flexBox($align-items: center);
-      gap: 0.5rem;
+      @include flexBox($align-items: center, $gap: 0.5rem);
+    
       color: #000;
 
       .MuiSvgIcon-root {
@@ -48,10 +48,10 @@
   }
 
   .ordertrackpro-header-info {
-    @include flexBox($justify-content: space-between);
+    @include flexBox($justify-content: space-between,   $gap: 1rem);
     margin-bottom: 2rem;
     flex-wrap: wrap;
-    gap: 1rem;
+ 
 
     .header-line {
       font-size: 0.9rem;
@@ -101,12 +101,12 @@
       font-size: 0.8rem;
       color: #333;
       background-color: #fff;
-      border-bottom: 1px solid #e0e0e0;
+      border-bottom: 0.0625rem  solid #e0e0e0;
       padding: 0.75rem 1rem;
       text-transform: uppercase;
 
       &:not(:last-child) {
-        border-right: 1px solid #e0e0e0;
+        border-right: 0.0625rem  solid #e0e0e0;
       }
     }
 
@@ -119,11 +119,11 @@
         background-color: #fff;
 
         &:not(:last-child) {
-          border-right: 1px solid #e0e0e0;
+          border-right: 0.0625rem  solid #e0e0e0;
         }
       }
 
-      border-bottom: 1px solid #e0e0e0;
+      border-bottom: 0.0625rem  solid #e0e0e0;
 
       &:last-child {
         border-bottom: none;
@@ -167,10 +167,10 @@
       font-size: 0.9rem;
       color: #333;
       background-color: #fff;
-      border-bottom: 1px solid #e0e0e0;
+      border-bottom: 0.0625rem  solid #e0e0e0;
       padding: 0.75rem 1rem;
       text-transform: none;
-      border-right: 1px solid #e0e0e0;
+      border-right: 0.0625rem  solid #e0e0e0;
 
       &:last-child {
         border-right: none;
@@ -186,7 +186,7 @@
         color: #333;
         font-weight: 500;
         border: none;
-        border-right: 1px solid #e0e0e0;
+        border-right: 0.0625rem  solid #e0e0e0;
 
         &:first-child {
           font-weight: 500;

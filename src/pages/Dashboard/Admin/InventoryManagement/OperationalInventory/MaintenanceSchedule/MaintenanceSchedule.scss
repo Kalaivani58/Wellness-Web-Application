@@ -56,8 +56,7 @@
   }
 
   .priority-indicator {
-    @include flexBox($align-items: center, $justify-content: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center, $justify-content: center, $gap: 0.5rem);
     white-space: nowrap;
 
     .priority-dot {

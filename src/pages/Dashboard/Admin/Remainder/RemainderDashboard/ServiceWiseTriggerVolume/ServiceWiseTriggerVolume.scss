@@ -22,8 +22,8 @@
     padding-bottom: 1rem;
 
     .header-left-service-volume {
-      @include flexBox($align-items: center);
-      gap: 0.5rem;
+      @include flexBox($align-items: center,   $gap: 0.5rem);
+   
 
       .header-icon-container-service-volume {
         width: 2.5rem;

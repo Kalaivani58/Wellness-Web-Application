@@ -34,7 +34,7 @@
       flex: 1;
 
       .ordsusopr-title-section {
-        @include flexBox($align-items: center);
+        @include flexBox($align-items: center, $gap: 0.9375rem);
         gap: 0.9375rem;
         margin-bottom: 0.625rem;
       }

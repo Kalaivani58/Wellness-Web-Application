@@ -20,8 +20,8 @@
   }
 
   .orddisopr-back-link {
-    @include flexBox($align-items: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center,   $gap: 0.5rem);
+ 
     font-size: 0.9rem;
     color: #000;
     font-weight: 600;
@@ -43,10 +43,10 @@
   }
 
   .orddisopr-header-info {
-    @include flexBox($justify-content: space-between);
+    @include flexBox($justify-content: space-between, $gap: 1rem);
     margin-bottom: 2rem;
     flex-wrap: wrap;
-    gap: 1rem;
+   
 
     .header-line {
       font-size: 0.9rem;

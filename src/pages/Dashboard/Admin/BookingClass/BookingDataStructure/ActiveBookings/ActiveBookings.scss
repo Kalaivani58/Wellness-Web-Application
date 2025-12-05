@@ -10,11 +10,9 @@
   padding: 1rem;
 
   .class-schedule-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    @include flexBox($align-items: center, $justify-content: space-between, $gap: 1rem);
     flex-wrap: nowrap;
-    gap: 1rem;
+
     margin-bottom: 1.5rem;
     overflow-x: auto;
     padding-bottom: 0.5rem;
@@ -33,12 +31,11 @@
     }
 
     .filters-container-schedule {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
+      @include flexBox($align-items: center, $justify-content: flex-end, $gap: 0.5rem);
+
       flex-wrap: nowrap;
       flex: 1;
-      justify-content: flex-end;
+
 
       .sort-icon {
         font-size: 1rem;
@@ -48,26 +45,28 @@
 
       .filter-dropdown-schedule {
         min-width: 6.875rem;
+
         .MuiOutlinedInput-root {
           border-radius: 0.5rem;
         }
+
         .MuiSelect-select {
-           padding-right: 1.5rem !important;
+          padding-right: 1.5rem !important;
         }
       }
 
 
       .schedule-date-picker {
         width: 12.5rem;
-        
+
         .MuiInputBase-root {
           border-radius: 0.5rem;
           background-color: transparent;
         }
-        
+
         input {
-           padding-right: 0;
-           font-size: 0.9rem;
+          padding-right: 0;
+          font-size: 0.9rem;
         }
       }
     }
@@ -109,9 +108,7 @@
   }
 
   .member-cell-schedule {
-    @include flexBox($align-items: center);
-    gap: 0.75rem;
-    justify-content: flex-start;
+    @include flexBox($align-items: center, $justify-content: flex-start, $gap: 0.75rem);
 
     .member-avatar-schedule {
       width: 2rem;
@@ -120,8 +117,8 @@
   }
 
   .feedback-score-cell {
-    @include flexBox($justify-content: center, $align-items: center);
-    gap: 0.25rem;
+    @include flexBox($justify-content: center, $align-items: center, $gap: 0.25rem);
+ 
 
     .feedback-star-icon {
       color: #ffc107;

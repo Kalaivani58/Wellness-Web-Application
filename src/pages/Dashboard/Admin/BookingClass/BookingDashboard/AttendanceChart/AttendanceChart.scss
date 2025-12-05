@@ -98,14 +98,12 @@
   }
 
   .legend-wrapper-att {
-    @include flexBox($justify-content: center);
-    gap: 1.5rem;
+      @include flexBox($justify-content: center, $gap: 1.25rem);
     padding: 1rem 1rem 0 1rem;
     margin-top: -1rem;
 
     .legend-item-att {
-      @include flexBox($align-items: center);
-      gap: 0.5rem;
+      @include flexBox($align-items: center, $gap: 0.5rem);
 
       .legend-dot-att {
         width: 0.75rem;

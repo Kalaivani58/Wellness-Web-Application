@@ -10,8 +10,8 @@
   border: 0.0625rem solid rgb(116, 116, 116);
 
   .list-header {
-    @include flexBox($direction: column);
-    gap: 1rem;
+    @include flexBox($direction: column,  $gap: 1rem);
+  
     margin-bottom: 1.25rem;
 
     &-top,
@@ -25,8 +25,8 @@
     }
 
     &-actions {
-      gap: 1rem;
-      @include flexBox($align-items: center);
+      @include flexBox($align-items: center, $gap: 1rem);
+    
     }
 
     .list-search-input {
@@ -92,8 +92,7 @@
   }
 
   .list-status-cell {
-    @include flexBox($align-items: center, $justify-content: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center, $justify-content: center,  $gap: 0.5rem);
     font-weight: 500;
   }
 

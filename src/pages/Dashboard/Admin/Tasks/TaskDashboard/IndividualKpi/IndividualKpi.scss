@@ -50,8 +50,8 @@
     margin-bottom: 0.75rem;
 
     .card-title-section-kpi {
-      @include flexBox($align-items: center);
-      gap: 0.6rem;
+      @include flexBox($align-items: center, $gap: 0.6rem);
+
       min-width: 0;
 
       .title-icon-kpi {
@@ -89,8 +89,8 @@
     flex-grow: 1;
     overflow-y: auto;
     min-height: 0;
-    @include flexBox($direction: column);
-    gap: 0.8rem;
+    @include flexBox($direction: column, $gap: 0.8rem);
+ 
     margin-bottom: 1rem;
     padding-right: 0.4rem;
 
@@ -157,9 +157,9 @@
   }
 
   .kpi-summary {
-    @include flexBox($justify-content: center);
+    @include flexBox($justify-content: center, $gap: 0.8rem);
     flex-wrap: wrap;
-    gap: 0.8rem;
+ 
     margin-top: auto;
     margin-left: -1rem;
 
@@ -177,8 +177,7 @@
       }
 
       &.rating-box {
-        @include flexBox($align-items: center);
-        gap: 0.25rem;
+        @include flexBox($align-items: center, $gap: 0.25rem);
 
         .MuiSvgIcon-root {
           font-size: 0.9rem;

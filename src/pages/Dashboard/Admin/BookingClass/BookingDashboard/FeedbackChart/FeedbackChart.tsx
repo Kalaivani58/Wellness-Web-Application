@@ -1,7 +1,6 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, Box, Typography } from '@mui/material';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
-// import MoreVertIcon from '@mui/icons-material/MoreVert';
 import StarIcon from '@mui/icons-material/Star';
 import './FeedbackChart.scss';
 import ratingscore from '../../../../../../assets/media/gif/ratingscore.gif';
@@ -40,11 +39,7 @@ const FeedbackChart:React.FC = () => {
               Feedback Rating Comparison
             </Typography>
           }
-        // action={
-        //   <IconButton aria-label="settings">
-        //     <MoreVertIcon />
-        //   </IconButton>
-        // }  may be used in the future
+     
         />
         <CardContent>
           <Box className="feedback-rating-chart-layout-box">

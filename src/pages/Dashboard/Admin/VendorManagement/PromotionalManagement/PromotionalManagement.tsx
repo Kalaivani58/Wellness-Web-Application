@@ -18,9 +18,9 @@ import {
   Modal,
   Fade,
   Backdrop,
-  Select, // Added
-  MenuItem, // Added
-  FormControl, // Added
+  Select, 
+  MenuItem, 
+  FormControl, 
   FormHelperText,
   SelectChangeEvent,
 } from "@mui/material";
@@ -200,12 +200,10 @@ const AddVendorModal: React.FC<{
   useEffect(() => {
     if (vendorToEdit) {
       setFormData(vendorToEdit);
-      // const productNames = // Removed as requested
-      //   vendorToEdit.products?.map((p) => p.item).filter(Boolean) || [];
-      // setSuppliedItemsText(productNames.join(", ")); // Removed as requested
+     
     } else {
       setFormData(initialVendorState);
-      // setSuppliedItemsText(""); // Removed as requested
+     
     }
     setErrors({});
   }, [vendorToEdit, open]);
@@ -593,7 +591,7 @@ const VerificationModal: React.FC<{
         const settings = response.data.settings;
         const vTypes = settings?.verificationRules?.verificationTypes || {};
 
-        // Only active verification types
+   
         const activeTypes = Object.keys(vTypes).filter(
           (k) => vTypes[k] === true
         );
@@ -608,10 +606,9 @@ const VerificationModal: React.FC<{
         let finalState: Record<string, boolean> = {};
         const vendorV = vendorData?.verification || {};
 
-        // Normalize for safe comparison (fixing spelling mismatch too)
+     
         const normalize = (str: string) => str.trim().toLowerCase();
 
-        // --- VIEW MODE ---
         if (mode === "view") {
           finalState = Object.fromEntries(
             activeTypes.map((type) => {
@@ -626,7 +623,7 @@ const VerificationModal: React.FC<{
           return;
         }
 
-        // --- ADD MODE ---
+      
         if (mode === "add") {
           finalState = Object.fromEntries(
             activeTypes.map((type) => [type, false])
@@ -635,7 +632,7 @@ const VerificationModal: React.FC<{
           return;
         }
 
-        // --- EDIT MODE ---
+  
         if (mode === "edit") {
           finalState = Object.fromEntries(
             activeTypes.map((type) => {
@@ -869,7 +866,7 @@ const ViewProductsModal: React.FC<{
                       <TableRow key={index}>
                         <TableCell>{index + 1}</TableCell>
                         <TableCell>
-                          {/* --- MODIFICATION START --- */}
+                 
                           {isEditMode ? (
                             <FormControl fullWidth size="small">
                               <Select
@@ -902,7 +899,7 @@ const ViewProductsModal: React.FC<{
                               }}
                             />
                           )}
-                          {/* --- MODIFICATION END --- */}
+                   
                         </TableCell>
                         <TableCell>
                           <TextField
@@ -1086,7 +1083,7 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
     vendor: VendorData | null
   ) => {
     setVerificationOpenMode(mode);
-    setVerificationVendor(vendor); // <-- USE THIS
+    setVerificationVendor(vendor); 
     setIsVerificationModalOpen(true);
   };
 
@@ -1340,16 +1337,8 @@ const PromotionalManagement: React.FC<PromotionalManagementProps> = ({
     fetchVendorItems();
   }, [branchId, debouncedSearchQuery]);
 
-  // --- API CALL COMMENTED OUT ---
-  // Added useEffect to fetch master products on load
-  // useEffect(() => {
-  //   // Fetch master products list on component mount
-  //   // Using a placeholder '1' for entityId as it's not specified
-  //   // how to get this value. You might want to replace '1'
-  //   // with a dynamic value, e.g., from branchId or another source.
-  //   fetchProductMaster(1);
-  // }, []); // Empty dependency array means this runs once on mount
-  // --- END OF COMMENTED OUT BLOCK ---
+
+  
 
   return (
     <>

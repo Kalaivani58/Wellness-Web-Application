@@ -25,8 +25,8 @@
   }
 
   .card-title-container-action {
-    @include flexBox($align-items: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center, $gap: 0.5rem);
+   
   }
 
   .icon-container-action {
@@ -53,8 +53,8 @@
   }
 
   .card-controls-action {
-    @include flexBox($align-items: center);
-    gap: 0.4rem;
+    @include flexBox($align-items: center,  $gap: 0.4rem);
+  
   }
 
   .time-toggle-action {

@@ -32,9 +32,7 @@
   }
   
   .rem-filters-container {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
+       @include flexBox($align-items: center,  $gap: 0.75rem);
   }
 
   .rem-filter-select {
@@ -47,8 +45,8 @@
     }
 
     .MuiSelect-select {
-      @include flexBox($align-items: center);
-      gap: 0.5rem;
+      @include flexBox($align-items: center,  $gap: 0.5rem);
+    
       color: #334155;
     }
   }

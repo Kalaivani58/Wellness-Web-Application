@@ -31,9 +31,9 @@
       background-color: #fff;
 
       .mapping-row {
-        @include flexBox($justify-content: space-between, $align-items: center);
+        @include flexBox($justify-content: space-between, $align-items: center, $gap: 1rem);
         padding: 1rem 1.5rem;
-        gap: 1rem;
+       
       }
 
       .category-name {
@@ -42,8 +42,8 @@
       }
 
       .spec-select-container {
-        @include flexBox($align-items: center);
-        gap: 0.5rem;
+        @include flexBox($align-items: center, $gap: 0.5rem);
+       
       }
 
       .spec-select-form {
@@ -81,8 +81,8 @@
         }
 
         .spec-select-container {
-          @include flexBox($align-items: center);
-          gap: 0.5rem;
+          @include flexBox($align-items: center,  $gap: 0.5rem);
+        
         }
 
         .spec-select {

@@ -46,8 +46,8 @@
         }
 
         .alert-slider-container {
-          @include flexBox($align-items: center);
-          gap: 0.875rem;
+          @include flexBox($align-items: center,  $gap: 0.875rem);
+        
           margin-top: 1.5rem;
           flex-basis: 70%;
 
@@ -102,8 +102,8 @@
         }
 
         .alert-expiry-container {
-          @include flexBox($align-items: center);
-          gap: 0.5rem;
+          @include flexBox($align-items: center,   $gap: 0.5rem);
+       
 
           .alert-expiry-before-text {
             font-size: 0.85rem;

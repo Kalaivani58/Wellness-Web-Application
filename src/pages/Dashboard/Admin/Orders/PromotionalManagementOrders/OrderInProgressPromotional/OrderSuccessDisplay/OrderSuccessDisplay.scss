@@ -20,8 +20,8 @@
   }
 
   .orderdispro-back-link {
-    @include flexBox($align-items: center);
-    gap: 0.5rem;
+    @include flexBox($align-items: center, $gap: 0.5rem);
+   
     font-size: 0.9rem;
     color: #000;
     font-weight: 600;

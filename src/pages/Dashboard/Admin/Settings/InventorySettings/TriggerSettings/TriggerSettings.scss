@@ -13,7 +13,7 @@
     border-radius: 0.5rem;
     overflow: hidden;
     height: 100%;
-   @include flexBox($direction: column);
+    @include flexBox($direction: column);
 
     .trigger-settings-card-header {
       background-color: rgb(46, 171, 131);
@@ -29,12 +29,11 @@
     .trigger-settings-card-content {
       padding: 1rem 1.5rem;
       background-color: #fff;
-  @include flexBox($direction: column);
-      gap: 1rem;
+      @include flexBox($direction: column, $gap: 1rem);
       flex-grow: 1;
 
       .form-row {
-           @include flexBox($justify-content: space-between, $align-items: center);
+        @include flexBox($justify-content: space-between, $align-items: center);
 
         .form-label {
           font-weight: 500;
@@ -46,7 +45,7 @@
         }
 
         .checkbox-group {
-        
+
           gap: 1rem;
           @include flexBox($justify-content: flex-end);
           flex-basis: 65%;
@@ -99,9 +98,9 @@
         }
 
         .radio-group {
-         
+
           flex-grow: 1;
-            @include flexBox($justify-content: flex-end);
+          @include flexBox($justify-content: flex-end);
           flex-basis: 65%;
 
           .MuiFormControlLabel-root {

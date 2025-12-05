@@ -1195,7 +1195,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
     showAlert("Vendor created successfully ", "success");
 
     /*
-    // Replace with actual API endpoint for operational vendors
+  
     apiPost(`${API.CREATE_VENDOR_ITEM_API}`, payload)
       .then((res) => {
         if (res?.status?.code === 1000) {
@@ -1226,7 +1226,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
     showAlert("Vendor updated successfully ", "success");
 
     /*
-    // Replace with actual API endpoint for operational vendors
+ 
     apiPut(`${API.UPDATE_VENDOR_ITEM_API}/${id}`, updatedData)
       .then((res) => {
         if (res?.status?.code === 1000) {
@@ -1397,57 +1397,7 @@ const OperationalManagement: React.FC<OperationalManagementProps> = ({
 
 
 
-  // const handleDeleteVendor = (id: number) => { // Removed as requested
-  //   setVendorIdToDelete(id);
-  //   setDeleteModalOpen(true);
-  // };
 
-  // const confirmDelete = () => { // Removed as requested
-  //   if (vendorIdToDelete !== null) {
-  //     const index = MOCK_VENDOR_DATA.findIndex(
-  //       (v) => v.id === vendorIdToDelete
-  //     );
-  //     if (index !== -1) {
-  //       MOCK_VENDOR_DATA.splice(index, 1);
-  //     }
-  //     showAlert("Vendor deleted successfully ", "success");
-
-  //     /*
-  //     // Replace with actual API endpoint for operational vendors
-  //     apiDelete(`${API.DELETE_VENDOR_ITEM_API}/${vendorIdToDelete}`)
-  //       .then((res) => {
-  //         if (res?.status?.code === 1000) {
-  //           fetchVendorItems();
-  //           showAlert("Vendor deleted successfully.", "success");
-  //         } else {
-  //           showAlert(
-  //             res?.status?.message || "Failed to delete vendor item.",
-  //             "error"
-  //           );
-  //         }
-  //       })
-  //       .catch(() => {
-  //         showAlert(
-  //           "Error occurred while deleting vendor item. Please try again later.",
-  //           "error"
-  //         );
-  //       });
-  //     */
-  //     setDeleteModalOpen(false);
-  //     setVendorIdToDelete(null);
-  //     fetchVendorItems();
-  //   }
-  // };
-
-
-  // --- API Call Commented Out to preserve mock data ---
-  // useEffect(() => {
-  //   // Fetch master products list on component mount
-  //   // Using a placeholder '1' for entityId.
-  //   // You should replace '1' with a dynamic value.
-  //   fetchProductMaster(1);
-  // }, []); // Empty dependency array means this runs once on mount
-  // ---
 
   return (
     <>
